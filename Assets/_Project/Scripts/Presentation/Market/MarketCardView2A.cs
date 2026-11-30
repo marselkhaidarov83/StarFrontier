@@ -94,10 +94,10 @@ public sealed class MarketCardView2A : MonoBehaviour
         float w = root.rect.width, h = root.rect.height; if (w <= 0 || h <= 0) return;
         ResearchPanelUi2A.Place(_header.rectTransform, 0, 0, w, TitleBandHeight);
         float badge = Mathf.Min(58, w * .2f);
-        // Equal margins keep the title at the card's true center, independent of its volume badge.
-        float titleMargin = badge + 8;
+        // Keep the full title width; put the volume badge in the image corner.
+        float titleMargin = 8;
         ResearchPanelUi2A.Place(_name.rectTransform, titleMargin, 3, w - 2 * titleMargin, TitleBandHeight - 6);
-        ResearchPanelUi2A.Place(_sizeBadge.rectTransform, w - badge - 8, 4, badge, 48);
+        ResearchPanelUi2A.Place(_sizeBadge.rectTransform, w - badge - 8, TitleBandHeight + 4, badge, 48);
         float bodyCenter = h * .5f;
         ResearchPanelUi2A.Place(_placeholder.rectTransform, 12, bodyCenter - 24, w - 24, 48);
         ResearchPanelUi2A.Place(_quantity.rectTransform, 12, h - (HasFooter ? 102 : GoodsPriceRowHeight), (w - 32) * .42f, 44);

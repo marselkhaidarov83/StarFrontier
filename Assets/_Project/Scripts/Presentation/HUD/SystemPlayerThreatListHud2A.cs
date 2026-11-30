@@ -436,26 +436,12 @@ public sealed class SystemPlayerThreatListHud2A :
         if (threat != null && !string.IsNullOrWhiteSpace(threat.DisplayName))
             displayName = threat.DisplayName.Trim();
 
-        string color = IsNpcAimingAtPlayer(threat) ? "#FF4A4A" : "#FFFFFF";
-        string status = BuildEnemyStatusText(threat);
+        string color = IsNpcAimingAtPlayer(threat) ? "#FF8585" : "#FFFFFF";
 
         return
             "<color=" + color + ">" +
-            EscapeRichText(displayName + " " + status) +
+            EscapeRichText(displayName) +
             "</color>";
-    }
-
-    private static string BuildEnemyStatusText(SystemNpcRuntimeState threat)
-    {
-        if (threat == null)
-            return "(0/0)";
-
-        return
-            "(" +
-            Mathf.Max(0, threat.CurrentHull) +
-            "/" +
-            Mathf.Max(0, threat.CurrentShield) +
-            ")";
     }
 
     private static string EscapeRichText(string value)

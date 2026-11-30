@@ -48,8 +48,12 @@ public class SettingsController : MonoBehaviour
         Button template = null;
         foreach (var root in gameObject.scene.GetRootGameObjects())
         {
-            var canvas = root.GetComponentInChildren<Canvas>();
-            template = canvas?.transform.Find("MainMenuPanel/BackButton")?.GetComponent<Button>();
+            foreach (var candidate in root.GetComponentsInChildren<Button>(true))
+            {
+                if (candidate.name != "BackButton" || candidate.transform.parent.name != "MainMenuPanel") continue;
+                template = candidate;
+                break;
+            }
             if (template != null) break;
         }
         if (template == null || template.transform.parent.Find("InterfaceScaleTitle") != null) return;
@@ -59,7 +63,7 @@ public class SettingsController : MonoBehaviour
         title.alignment = TextAlignmentOptions.Center;
         var titleRect = title.rectTransform;
         titleRect.anchorMin = titleRect.anchorMax = new Vector2(.5f, .5f);
-        titleRect.anchoredPosition = new Vector2(0f, -360f);
+        titleRect.anchoredPosition = new Vector2(0f, -390f);
         titleRect.sizeDelta = new Vector2(900f, 80f);
         var labels = new TMP_Text[3];
         for (int i = 0; i < 3; i++)
@@ -69,7 +73,7 @@ public class SettingsController : MonoBehaviour
             button.name = "InterfaceScale" + percent;
             var rect = (RectTransform)button.transform;
             rect.anchorMin = rect.anchorMax = new Vector2(.5f, .5f);
-            rect.anchoredPosition = new Vector2((i - 1) * 295f, -465f);
+            rect.anchoredPosition = new Vector2((i - 1) * 295f, -495f);
             rect.sizeDelta = new Vector2(275f, 110f);
             button.onClick = new Button.ButtonClickedEvent();
             var label = button.GetComponentInChildren<TMP_Text>();
@@ -99,15 +103,17 @@ public class SettingsController : MonoBehaviour
     {
         var analytics = PlayerAnalyticsSafe.Get();
         if (analytics == null) return;
-        Canvas canvas = null;
+        Button template = null;
         foreach (var root in gameObject.scene.GetRootGameObjects())
         {
-            var candidate = root.GetComponentInChildren<Canvas>();
-            if (candidate != null && candidate.transform.Find("MainMenuPanel/BackButton") != null)
-            { canvas = candidate; break; }
+            foreach (var candidate in root.GetComponentsInChildren<Button>(true))
+            {
+                if (candidate.name != "BackButton" || candidate.transform.parent.name != "MainMenuPanel") continue;
+                template = candidate;
+                break;
+            }
+            if (template != null) break;
         }
-        if (canvas == null) return;
-        var template = canvas.transform.Find("MainMenuPanel/BackButton")?.GetComponent<Button>();
         if (template == null || template.transform.parent.Find("AnalyticsButton") != null) return;
 
         _analyticsButton = Instantiate(template, template.transform.parent);

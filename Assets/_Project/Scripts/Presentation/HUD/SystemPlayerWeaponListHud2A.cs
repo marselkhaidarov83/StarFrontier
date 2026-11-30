@@ -999,8 +999,10 @@ public sealed class SystemPlayerWeaponListHud2A :
             if (rowCount > 0)
             {
                 height +=
-                    rowCount * Mathf.Max(1f, rowHeight) +
-                    Mathf.Max(0, rowCount - 1) * Mathf.Max(0f, rowSpacing);
+                    Mathf.Max(rowCount * Mathf.Max(1f, rowHeight) +
+                    Mathf.Max(0, rowCount - 1) * Mathf.Max(0f, rowSpacing),
+                    rowsText != null ? rowsText.GetPreferredValues(rowsText.text,
+                        Mathf.Max(1f, rowsText.rectTransform.rect.width), Mathf.Infinity).y : 0f);
             }
         }
 

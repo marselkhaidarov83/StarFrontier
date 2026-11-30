@@ -102,7 +102,8 @@ public class MissionCardView : MonoBehaviour
             {
                 buttonText.text = offered ? "Принять миссию" :
                     ready ? "Забрать награду" : canFly ? "Лететь" : "Выполняется";
-                buttonText.fontSize = 24f;
+                buttonText.enableAutoSizing = false;
+                buttonText.fontSize = 32f * UiReadability2A.Percent / 100f;
                 buttonText.fontStyle = FontStyles.Normal;
                 buttonText.color = Color.white;
                 buttonText.alignment = TextAlignmentOptions.Center;
@@ -150,14 +151,14 @@ public class MissionCardView : MonoBehaviour
         if (titleText != null)
         {
             titleText.enableAutoSizing = false;
-            titleText.fontSize = 34f;
+            titleText.fontSize = 42f * UiReadability2A.Percent / 100f;
             titleText.alignment = TextAlignmentOptions.Left;
         }
         foreach (TMP_Text bodyText in new[] { shortDescriptionText, rewardText, progressText })
         {
             if (bodyText == null) continue;
             bodyText.enableAutoSizing = false;
-            bodyText.fontSize = 25f;
+            bodyText.fontSize = 34f * UiReadability2A.Percent / 100f;
             bodyText.textWrappingMode = TextWrappingModes.Normal;
         }
 
@@ -168,10 +169,10 @@ public class MissionCardView : MonoBehaviour
             rect.anchorMax = new Vector2(1f, 0f);
             rect.pivot = new Vector2(1f, 0f);
             rect.anchoredPosition = new Vector2(-22f, 24f);
-            rect.sizeDelta = new Vector2(260f, 66f);
+            rect.sizeDelta = new Vector2(360f, 88f);
             stateBadgeText.alignment = TextAlignmentOptions.Center;
             stateBadgeText.textWrappingMode = TextWrappingModes.Normal;
-            stateBadgeText.fontSize = 23f;
+            stateBadgeText.fontSize = 30f * UiReadability2A.Percent / 100f;
         }
 
         if (doneButton != null)
@@ -181,7 +182,7 @@ public class MissionCardView : MonoBehaviour
             rect.anchorMax = new Vector2(1f, 0f);
             rect.pivot = new Vector2(1f, 0f);
             rect.anchoredPosition = new Vector2(-22f, 24f);
-            rect.sizeDelta = new Vector2(260f, 66f);
+            rect.sizeDelta = new Vector2(360f, 88f);
         }
         if (missionTypeIcon != null)
         {
@@ -214,7 +215,7 @@ public class MissionCardView : MonoBehaviour
         LayoutText(rewardText, rewardTop, rewardHeight, left, 1f);
         LayoutText(progressText, stepTop, stepHeight, left, 1f);
         // Reserve a separate action row so multiline text cannot overlap it.
-        float actionRow = doneButton != null && doneButton.gameObject.activeSelf ? 78f : 0f;
+        float actionRow = doneButton != null && doneButton.gameObject.activeSelf ? 104f : 0f;
         LayoutElement layout = GetComponent<LayoutElement>();
         if (layout != null)
             layout.preferredHeight = Mathf.Max(310f, stepTop + stepHeight + actionRow + bottom);

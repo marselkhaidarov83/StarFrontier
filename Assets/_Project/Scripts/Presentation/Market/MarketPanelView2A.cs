@@ -50,7 +50,9 @@ public sealed class MarketPanelView2A : MonoBehaviour
         string[] labels = { "Товары", "Корпуса", "Оружие", "Модули", "Все" };
         for (int i = 0; i < labels.Length; i++)
         {
-            int index = i; var button = ResearchPanelUi2A.Button(_left, template, "Kind_" + i, labels[i], out _);
+            int index = i; var button = ResearchPanelUi2A.Button(_left, template, "Kind_" + i, labels[i], out var kindLabel);
+            kindLabel.textWrappingMode = TextWrappingModes.NoWrap;
+            kindLabel.margin = new Vector4(4, 2, 4, 2);
             button.onClick.AddListener(() => kind((MarketKindFilter2A)index)); _kindButtons.Add(button);
         }
         _categories = ResearchPanelUi2A.Scroll(_left, "CategoryFilters", true, out _categoryContent);
@@ -125,7 +127,8 @@ public sealed class MarketPanelView2A : MonoBehaviour
         {
             bool visible = i < categories.Count; _categoryButtons[i].gameObject.SetActive(visible); if (!visible) continue;
             _categoryKeys.Add(categories[i].Key); _categoryLabels[i].SetText(categories[i].Value);
-            _categoryButtons[i].GetComponent<LayoutElement>().preferredWidth = Mathf.Max(170, categories[i].Value.Length * 15 + 36);
+            _categoryLabels[i].textWrappingMode = TextWrappingModes.NoWrap;
+            _categoryButtons[i].GetComponent<LayoutElement>().preferredWidth = Mathf.Max(170, _categoryLabels[i].GetPreferredValues(categories[i].Value).x + 48);
             Highlight(_categoryButtons[i], categories[i].Key == selected);
         }
     }
@@ -386,12 +389,17 @@ public sealed class MarketPanelView2A : MonoBehaviour
         float panelHeight = Mathf.Max(0, workHeight - 36);
         ResearchPanelUi2A.Place(_left, 18, 18, left, panelHeight);
         ResearchPanelUi2A.Place(_right, 36 + left, 18, right, panelHeight);
-        float buttonWidth = Mathf.Max(0, (left - 28 - 12 * (_kindButtons.Count - 1)) / _kindButtons.Count);
-        for (int i = 0; i < _kindButtons.Count; i++) ResearchPanelUi2A.Place((RectTransform)_kindButtons[i].transform, 14 + i * (buttonWidth + 12), 14, buttonWidth, 64);
-        ResearchPanelUi2A.Place(_groups, 10, 92, left - 20, 72);
+        for (int i = 0; i < _kindButtons.Count; i++)
+        {
+            int row = i / 3, column = i % 3;
+            int rowCount = Mathf.Min(3, _kindButtons.Count - row * 3);
+            float rowWidth = (left - 28 - (rowCount - 1) * 10) / rowCount;
+            ResearchPanelUi2A.Place((RectTransform)_kindButtons[i].transform, 14 + column * (rowWidth + 10), 14 + row * 70, rowWidth, 62);
+        }
+        ResearchPanelUi2A.Place(_groups, 10, 156, left - 20, 72);
         // Horizontal fitting controls width only; retain a real button-height content rectangle.
         _categoryContent.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 72f);
-        ResearchPanelUi2A.Place((RectTransform)_marketScroll.transform, 10, 176, left - 20, Mathf.Max(0, panelHeight - 176 - 144));
+        ResearchPanelUi2A.Place((RectTransform)_marketScroll.transform, 10, 240, left - 20, Mathf.Max(0, panelHeight - 240 - 144));
         ResearchPanelUi2A.Place((RectTransform)_ownedScroll.transform, 10, 176, right - 20, Mathf.Max(0, panelHeight - 176 - 188));
         ResearchPanelUi2A.Place((RectTransform)_cargo.transform, 14, 14, right - 28, 64);
         ResearchPanelUi2A.Place((RectTransform)_storage.transform, 14, 94, right - 28, 64);
@@ -400,7 +408,7 @@ public sealed class MarketPanelView2A : MonoBehaviour
         ResearchPanelUi2A.Place((RectTransform)_buy.transform, 14, panelHeight - 82, left - 28, 68);
         ResearchPanelUi2A.Place((RectTransform)_transfer.transform, 14, panelHeight - 140, right - 28, 48);
         ResearchPanelUi2A.Place((RectTransform)_sell.transform, 14, panelHeight - 82, right - 28, 68);
-        ResearchPanelUi2A.Place(_marketEmpty.rectTransform, 20, 188, left - 40, 80);
+        ResearchPanelUi2A.Place(_marketEmpty.rectTransform, 20, 252, left - 40, 80);
         ResearchPanelUi2A.Place(_ownedEmpty.rectTransform, 20, 188, right - 40, 80);
         if (_infoOverlay.gameObject.activeSelf) LayoutInfoWindow();
         _grid.constraintCount = left >= 820 ? 3 : 2;

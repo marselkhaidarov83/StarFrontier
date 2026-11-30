@@ -213,7 +213,7 @@ public class GalaxySystemInfoPanel2A : CustomMonoBehaviour
             return;
         }
         int level = targetSystemState?.Station?.Level ?? station.InitialLevel;
-        baseText.text = "Станция: " + StationInterfaceRules.TypeName(station.StationType);
+        baseText.text = StationInterfaceRules.TypeName(station.StationType);
         baseText.color = level > 0 ? Color.white : Color.gray;
         AppLog.Info(DebugLogChannel.GalaxyMap, typeof(GalaxySystemInfoPanel2A),
             "Station info | System=" + targetSystemConfig.Id + " | Station=" + station.Id + " | Level=" + level);
@@ -233,7 +233,7 @@ public class GalaxySystemInfoPanel2A : CustomMonoBehaviour
         else if (!targetSystemState.IsDiscovered)
             text = "Статус: скрыта";
         else if (targetSystemConfig.Id == currentSystemId)
-            text = "Статус: текущая система";
+            text = "Статус: текущая";
         else if (targetSystemState.IsVisited)
             text = "Статус: посещена";
         else
@@ -294,17 +294,17 @@ public class GalaxySystemInfoPanel2A : CustomMonoBehaviour
         routePriceText.color = routePriceNormalColor;
         if (path == null)
         {
-            routePriceText.text = "Стоимость:";
+            routePriceText.text = "Топливо:";
             return;
         }
 
         int totalPrice = CalculateTotalRoutePrice(path);
         int firstJumpPrice = CalculateFirstJumpPrice(currentSystemId, nextSystemId);
-        string value = "всего " + totalPrice + " / первый прыжок " + firstJumpPrice;
+        string value = totalPrice + " / шаг " + firstJumpPrice;
         if (travelFailReason == TravelFailReason.NotEnoughFuel)
             value = ColorValue(value, routePriceNotEnoughFuelColor);
 
-        routePriceText.text = "Стоимость: " + value;
+        routePriceText.text = "Топливо: " + value;
     }
 
     private int CalculateFirstJumpPrice(
