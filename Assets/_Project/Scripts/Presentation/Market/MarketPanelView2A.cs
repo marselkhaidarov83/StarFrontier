@@ -60,6 +60,8 @@ public sealed class MarketPanelView2A : MonoBehaviour
             kindSize.preferredWidth = Mathf.Max(170, kindLabel.GetPreferredValues(labels[i]).x * 1.2f + 36f);
             button.onClick.AddListener(() => kind((MarketKindFilter2A)index)); _kindButtons.Add(button);
         }
+        // Change only visual order; the indexed list remains aligned with MarketKindFilter2A.
+        _kindButtons[(int)MarketKindFilter2A.All].transform.SetAsFirstSibling();
         _categories = ResearchPanelUi2A.Scroll(_left, "CategoryFilters", true, out _categoryContent);
         _groups = (RectTransform)_categories.transform;
         _marketScroll = GridScroll(_left, out _leftContent);

@@ -13,3 +13,11 @@ Base: stage-2a-prereliz @ d5b98b29fbf7d6de19f66e3144241efea79b83f3. User-approve
 - Scripts/Presentation/Market/MarketPanelView2A.cs: separate horizontal scroll for primary kinds, existing category scroll retained.
 - Service panel offsets adjusted in MarketPanelView2A, HangarPanelView2A, StationResearchPanelView2A, RefuelPanelView2A, MissionScreenController, PlanetGovernmentMissionPresenter and PlanetController (top 234/240, bottom 212; small artwork seam retained).
 - No authoritative Config/State/Save changes, no new artwork. Static changes only; compile, PlayMode, Android, QA and UA pending. No main integration.
+
+## Follow-up correction (user request, 2026-11-30)
+
+- Removed the runtime sector label from GalaxySystemInfoPanel2A; the three existing bottom HUD rows are centered again. Unlocked sector map titles remain hidden; closed sector artwork titles remain unchanged.
+- Shared top HUD resource groups moved up 10 units; system bottom HUD row separation reduced from 84 to 68 units with time buttons aligned. Both HUD root heights remain 240/220.
+- PlanetTitle anchored Y changed from -11 to -9.5.
+- Market primary filter All moved to first visual sibling; enum values, callbacks and indexed highlighting unchanged.
+- Static changes only; compile, PlayMode and UA pending.
