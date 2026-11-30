@@ -14,7 +14,7 @@ using UnityEngine.UI;
 /// - режим игрового времени;
 /// - текущую цель;
 /// - статус корабля;
-/// - текущую скорость корабля.
+/// - текущую и максимальную скорость корабля.
 ///
 /// Контроллер:
 /// - не создаёт игровые сервисы;
@@ -1105,10 +1105,17 @@ public sealed class SystemTravelHudController :
         displayedShipSpeed =
             currentSpeed;
 
+        // Use the same engine-speed calculation as SystemTravelService and
+        // ShipMovementService2A, not the current route's reduced speed.
+        var activeShip = _hangarService?.GetActiveShipState();
+        string maximumSpeedText = activeShip != null && _configService != null
+            ? SanitizeSpeed(ShipStatCalculator.GetEngineSpeed(activeShip, _configService)).ToString("0")
+            : "—";
+
         string nextText =
             "Скорость: " +
-            currentSpeed.ToString(
-                "0");
+            currentSpeed.ToString("0") +
+            " / " + maximumSpeedText;
 
         if (!force &&
             nextText ==

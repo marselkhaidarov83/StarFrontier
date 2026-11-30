@@ -40,3 +40,7 @@ Base: stage-2a-prereliz @ d5b98b29fbf7d6de19f66e3144241efea79b83f3. User-approve
 - LoadingScene.unity / BottomText: anchor Y 210 and top pivot; preferred height expands downwards, keeping a 15-unit gap below the progress bar regardless of one/two-line caption. Existing progress bar unchanged.
 - PF_SystemHudBottomRoot.prefab / DayText: center Y 33, height 94, vertical margins 1; matches TargetText vertical center and bounds. Speed and time-control row unchanged.
 - Static source changes only; compile, PlayMode and UA pending.
+
+## Follow-up: current / maximum speed
+
+- SystemTravelHudController.RefreshStatusTextWithSpeed renders `Скорость: X / Y` with integer formatting. X retains the existing actual speed logic. Y reads ShipStatCalculator.GetEngineSpeed(activeShip, config), the same maximum used by SystemTravelService and ShipMovementService2A. No ship/config displays a dash for Y; an installed loadout without an engine retains the existing zero speed semantics. Existing refresh interval and layout unchanged. Compile, PlayMode and UA pending.
