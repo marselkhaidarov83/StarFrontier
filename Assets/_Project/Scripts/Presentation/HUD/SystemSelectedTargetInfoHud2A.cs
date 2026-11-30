@@ -307,8 +307,8 @@ public sealed class SystemSelectedTargetInfoHud2A :
 
         rows += AppendNpcWeapons(npc);
 
-        ApplyHeight(rows);
         SetRowsText();
+        ApplyHeight(rows);
 
         return true;
     }
@@ -331,16 +331,22 @@ public sealed class SystemSelectedTargetInfoHud2A :
 
         rows += AppendLegacyEnemyWeapon(enemy);
 
-        ApplyHeight(rows);
         SetRowsText();
+        ApplyHeight(rows);
 
         return true;
     }
 
     private int AppendNpcWeapons(SystemNpcRuntimeState npc)
     {
-        if (npc.Weapons == null || npc.Weapons.Count == 0)
-            return 0;
+        if (npc.Weapons == null || npc.Weapons.Count == 0 || System.Linq.Enumerable.All(npc.Weapons, w => w == null))
+        {
+            if (!npc.IsHostileToPlayer) return 0;
+            int missingRows = CountGroupSpacerRows();
+            AppendGroup("Оружие");
+            _builder.AppendLine("Нет данных");
+            return missingRows + 2;
+        }
 
         int rows = CountGroupSpacerRows();
         AppendGroup("Оружие");
@@ -530,12 +536,17 @@ public sealed class SystemSelectedTargetInfoHud2A :
         if (panelRect == null)
             return;
 
-        float rowsHeight =
-            Mathf.Max(0, visualRows) * rowHeight;
+        float rowsHeight = Mathf.Max(0, visualRows) * rowHeight;
+        if (rowsText != null)
+        {
+            float width = Mathf.Max(1f, panelRect.rect.width - 24f);
+            rowsHeight = Mathf.Max(rowsHeight, rowsText.GetPreferredValues(
+                rowsText.text, width, Mathf.Infinity).y + 16f);
+        }
 
         float targetHeight =
             Mathf.Clamp(
-                headerHeight + verticalPadding + rowsHeight,
+                Mathf.Max(72f, headerHeight + verticalPadding + 16f) + rowsHeight,
                 minPanelHeight,
                 maxPanelHeight);
 

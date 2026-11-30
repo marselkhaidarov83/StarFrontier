@@ -8,7 +8,8 @@ using UnityEngine.UI;
 public sealed class MarketPanelView2A : MonoBehaviour
 {
     private RectTransform _screen, _work, _left, _right, _groups, _categoryContent, _leftContent, _rightContent;
-    private ScrollRect _categories, _marketScroll, _ownedScroll;
+    private ScrollRect _kinds, _categories, _marketScroll, _ownedScroll;
+    private RectTransform _kindContent;
     private GridLayoutGroup _grid;
     private TMP_Text _template, _buyInfo, _sellInfo, _ownedEmpty, _marketEmpty, _storageLabel, _transferLabel;
     private readonly List<Button> _kindButtons = new List<Button>(), _categoryButtons = new List<Button>();
@@ -47,12 +48,16 @@ public sealed class MarketPanelView2A : MonoBehaviour
         _work = ResearchPanelUi2A.Picture(_screen, "MarketWorkspace", MissionPanelStyle2A.Workspace).rectTransform;
         _work.GetComponent<Image>().raycastTarget = true;
         _left = Panel(_work, "MarketInventory"); _right = Panel(_work, "PersonalInventory");
+        _kinds = ResearchPanelUi2A.Scroll(_left, "KindFilters", true, out _kindContent);
         string[] labels = { "Товары", "Корпуса", "Оружие", "Модули", "Все" };
         for (int i = 0; i < labels.Length; i++)
         {
-            int index = i; var button = ResearchPanelUi2A.Button(_left, template, "Kind_" + i, labels[i], out var kindLabel);
+            int index = i; var button = ResearchPanelUi2A.Button(_kindContent, template, "Kind_" + i, labels[i], out var kindLabel);
             kindLabel.textWrappingMode = TextWrappingModes.NoWrap;
-            kindLabel.margin = new Vector4(4, 2, 4, 2);
+            kindLabel.margin = new Vector4(8, 2, 8, 2);
+            var kindSize = button.gameObject.AddComponent<LayoutElement>();
+            kindSize.minHeight = 64; kindSize.preferredHeight = 64;
+            kindSize.preferredWidth = Mathf.Max(170, kindLabel.GetPreferredValues(labels[i]).x * 1.2f + 36f);
             button.onClick.AddListener(() => kind((MarketKindFilter2A)index)); _kindButtons.Add(button);
         }
         _categories = ResearchPanelUi2A.Scroll(_left, "CategoryFilters", true, out _categoryContent);
@@ -382,24 +387,19 @@ public sealed class MarketPanelView2A : MonoBehaviour
         if (width <= 0 || height <= 0) return;
         float hero = Header.sprite != null && Header.sprite.rect.width > 0 ? width * Header.sprite.rect.height / Header.sprite.rect.width : width * 4f / 9f;
         hero = Mathf.Max(300f, hero);
-        ResearchPanelUi2A.Place(Header.rectTransform, 0, 194, width, hero);
-        ResearchPanelUi2A.Place(_work, 0, 194 + hero, width, Mathf.Max(0, height - 194 - hero - 142));
-        float workHeight = Mathf.Max(0, height - 194 - hero - 142);
+        ResearchPanelUi2A.Place(Header.rectTransform, 0, 234, width, hero);
+        ResearchPanelUi2A.Place(_work, 0, 234 + hero, width, Mathf.Max(0, height - 234 - hero - 212));
+        float workHeight = Mathf.Max(0, height - 234 - hero - 212);
         float contentWidth = Mathf.Max(0, width - 54), left = contentWidth * .677f, right = contentWidth - left;
         float panelHeight = Mathf.Max(0, workHeight - 36);
         ResearchPanelUi2A.Place(_left, 18, 18, left, panelHeight);
         ResearchPanelUi2A.Place(_right, 36 + left, 18, right, panelHeight);
-        for (int i = 0; i < _kindButtons.Count; i++)
-        {
-            int row = i / 3, column = i % 3;
-            int rowCount = Mathf.Min(3, _kindButtons.Count - row * 3);
-            float rowWidth = (left - 28 - (rowCount - 1) * 10) / rowCount;
-            ResearchPanelUi2A.Place((RectTransform)_kindButtons[i].transform, 14 + column * (rowWidth + 10), 14 + row * 70, rowWidth, 62);
-        }
-        ResearchPanelUi2A.Place(_groups, 10, 156, left - 20, 72);
+        ResearchPanelUi2A.Place((RectTransform)_kinds.transform, 10, 10, left - 20, 72);
+        _kindContent.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 72f);
+        ResearchPanelUi2A.Place(_groups, 10, 92, left - 20, 72);
         // Horizontal fitting controls width only; retain a real button-height content rectangle.
         _categoryContent.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 72f);
-        ResearchPanelUi2A.Place((RectTransform)_marketScroll.transform, 10, 240, left - 20, Mathf.Max(0, panelHeight - 240 - 144));
+        ResearchPanelUi2A.Place((RectTransform)_marketScroll.transform, 10, 176, left - 20, Mathf.Max(0, panelHeight - 176 - 144));
         ResearchPanelUi2A.Place((RectTransform)_ownedScroll.transform, 10, 176, right - 20, Mathf.Max(0, panelHeight - 176 - 188));
         ResearchPanelUi2A.Place((RectTransform)_cargo.transform, 14, 14, right - 28, 64);
         ResearchPanelUi2A.Place((RectTransform)_storage.transform, 14, 94, right - 28, 64);
@@ -408,7 +408,7 @@ public sealed class MarketPanelView2A : MonoBehaviour
         ResearchPanelUi2A.Place((RectTransform)_buy.transform, 14, panelHeight - 82, left - 28, 68);
         ResearchPanelUi2A.Place((RectTransform)_transfer.transform, 14, panelHeight - 140, right - 28, 48);
         ResearchPanelUi2A.Place((RectTransform)_sell.transform, 14, panelHeight - 82, right - 28, 68);
-        ResearchPanelUi2A.Place(_marketEmpty.rectTransform, 20, 252, left - 40, 80);
+        ResearchPanelUi2A.Place(_marketEmpty.rectTransform, 20, 188, left - 40, 80);
         ResearchPanelUi2A.Place(_ownedEmpty.rectTransform, 20, 188, right - 40, 80);
         if (_infoOverlay.gameObject.activeSelf) LayoutInfoWindow();
         _grid.constraintCount = left >= 820 ? 3 : 2;

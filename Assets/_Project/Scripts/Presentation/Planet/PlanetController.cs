@@ -160,9 +160,9 @@ public class PlanetController : CustomMonoBehaviour
         }
 
         // The root and the HUD share the same Safe Area. Preserve the original
-        // 10-unit gap below the 200-unit HUD, then fit before the panel content.
-        const float top = 210f, margin = 35f, gap = 8f;
-        float bottom = Mathf.Min(root.rect.height - 142f, top + 470f + gap);
+        // 10-unit gap below the 240-unit HUD, then fit before the panel content.
+        const float top = 250f, margin = 35f, gap = 8f;
+        float bottom = Mathf.Min(root.rect.height - 212f, top + 470f + gap);
         if (_menuArea != null && _menuArea.gameObject.activeInHierarchy)
         {
             _menuArea.GetWorldCorners(_menuAreaCorners);
@@ -170,7 +170,7 @@ public class PlanetController : CustomMonoBehaviour
                 root.rect.yMax - root.InverseTransformPoint(_menuAreaCorners[0]).y);
         }
         else if (host != null)
-            bottom = Mathf.Min(bottom, 194f + 300f);
+            bottom = Mathf.Min(bottom, 234f + 300f);
 
         int count = 0;
         foreach (Transform child in group)

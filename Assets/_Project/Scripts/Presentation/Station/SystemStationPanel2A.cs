@@ -62,6 +62,9 @@ public sealed class SystemStationPanel2A : MonoBehaviour
             AppLog.Warning(DebugLogChannel.StationInterface, "[StationInterface] Planet-list style panel unavailable"); return;
         }
         _panel = StationPanelStyle2A.Clone(source); _panelRect = _panel.GetComponent<RectTransform>();
+        var parentRect = _panelRect.parent as RectTransform;
+        float panelWidth = parentRect != null && parentRect.rect.width > 40f ? Mathf.Min(920f, parentRect.rect.width - 40f) : 920f;
+        _panelRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, panelWidth);
         _header = _panel.transform.Find("HeaderText")?.GetComponent<TMP_Text>();
         _style = _panel.transform.Find("RowsText")?.GetComponent<TMP_Text>();
         if (_header == null || _style == null) { Destroy(_panel); _panel = null; return; }
@@ -292,13 +295,13 @@ public sealed class SystemStationPanel2A : MonoBehaviour
         string metricLine = string.IsNullOrEmpty(metric) ? string.Empty : "\n" + metric;
         if (IsDestroyedOverview(card))
             return "Тип станции: " + StationInterfaceRules.TypeName(s.StationType) +
-                "\nСостояние: Уровень станции " + s.Level + "/" + StationLifecycleRules.MaxLevel +
+                "\nУровень станции: " + s.Level + "/" + StationLifecycleRules.MaxLevel +
                 "\nЗдоровье: " + s.Health + " / " + s.MaxHealth +
                 metricLine +
                 "\nПовреждение: разрушена";
         if (IsBuiltOverview(card))
             return "Тип станции: " + StationInterfaceRules.TypeName(s.StationType) +
-                "\nСостояние: Уровень станции: " + s.Level + "/10" +
+                "\nУровень станции: " + s.Level + "/10" +
                 "\nЗдоровье: " + s.Health + " / " + s.MaxHealth +
                 metricLine +
                 "\nПовреждения: " + (card.Damage > 0 ? Mathf.Clamp(card.Damage, 0, 100) + "%" : "нет");
@@ -354,7 +357,12 @@ public sealed class SystemStationPanel2A : MonoBehaviour
     private void Fit(TMP_Text text)
     {
         var element = text.GetComponent<LayoutElement>();
-        element.preferredHeight = Mathf.Max(34, text.GetPreferredValues(text.text, Mathf.Max(120, _panelRect.rect.width - 40), Mathf.Infinity).y + 12);
+        float width = Mathf.Max(120, _panelRect.rect.width - 40);
+        // Preserve explicit line breaks; only exceptional long descriptions wrap.
+        text.textWrappingMode = TextWrappingModes.NoWrap;
+        if (text.GetPreferredValues(text.text, Mathf.Infinity, Mathf.Infinity).x > width)
+            text.textWrappingMode = TextWrappingModes.Normal;
+        element.preferredHeight = Mathf.Max(34, text.GetPreferredValues(text.text, width, Mathf.Infinity).y + 12);
     }
     private void FitButton(Button button, TMP_Text text)
     {

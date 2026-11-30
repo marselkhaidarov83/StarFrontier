@@ -53,6 +53,7 @@ public class GalaxySectorNodeView2A : CustomMonoBehaviour
         if (sectorTitle == null)
             return;
 
+        sectorTitle.gameObject.SetActive(!isUnlocked);
         sectorTitle.text = config.Description;
 
         RectTransform titleRect = sectorTitle.rectTransform;

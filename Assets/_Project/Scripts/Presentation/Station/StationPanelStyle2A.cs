@@ -45,7 +45,7 @@ public static class StationPanelStyle2A
         position.x = panel.rect.width * .5f + offset - textWidth * .5f - gap - iconWidth * .5f;
         icon.rectTransform.anchoredPosition = position;
     }
-    public static void FitHeightToCanvas(RectTransform panel, float desiredHeight, float bottomMargin = 100f)
+    public static void FitHeightToCanvas(RectTransform panel, float desiredHeight, float bottomMargin = 220f)
     {
         if (panel == null) return;
         float height = desiredHeight;
@@ -53,7 +53,7 @@ public static class StationPanelStyle2A
         var canvasRect = canvas != null ? canvas.rootCanvas.transform as RectTransform : null;
         if (canvasRect != null)
         {
-            // The immediate parent is the 200-unit top HUD, not the screen bounds.
+            // The immediate parent is the top HUD, not the screen bounds.
             var topInCanvas = canvasRect.InverseTransformPoint(panel.TransformPoint(new Vector3(0f, panel.rect.yMax, 0f)));
             var bottomWorld = canvasRect.TransformPoint(new Vector3(topInCanvas.x, canvasRect.rect.yMin + bottomMargin, 0f));
             float available = panel.rect.yMax - panel.InverseTransformPoint(bottomWorld).y;

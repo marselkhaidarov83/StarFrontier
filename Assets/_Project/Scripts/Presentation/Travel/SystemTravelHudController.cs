@@ -1105,16 +1105,8 @@ public sealed class SystemTravelHudController :
         displayedShipSpeed =
             currentSpeed;
 
-        string statusLabel =
-            string.IsNullOrWhiteSpace(
-                _currentStatusLabel)
-                ? UnknownStatusText
-                : _currentStatusLabel;
-
         string nextText =
-            "Статус: " +
-            statusLabel +
-            "  •  Скорость: " +
+            "Скорость: " +
             currentSpeed.ToString(
                 "0");
 

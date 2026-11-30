@@ -148,8 +148,8 @@ public sealed class StationResearchPanelView2A : MonoBehaviour
         float width = root.rect.width;
         float hero = _hero.sprite != null && _hero.sprite.rect.width > 0 ? width * _hero.sprite.rect.height / _hero.sprite.rect.width : width * 4f / 9f;
         hero = Mathf.Max(300f, hero);
-        ResearchPanelUi2A.Place(_hero.rectTransform, 0, 194, width, hero);
-        ResearchPanelUi2A.Place(_work.rectTransform, 0, 194 + hero, width, root.rect.height - 194 - hero - 142);
+        ResearchPanelUi2A.Place(_hero.rectTransform, 0, 234, width, hero);
+        ResearchPanelUi2A.Place(_work.rectTransform, 0, 234 + hero, width, root.rect.height - 234 - hero - 212);
         float w = Mathf.Max(0, width - 36);
         float scienceHeight = _sciencePower.gameObject.activeSelf ? 32 : 0;
         float infoHeight = (_repair.gameObject.activeSelf ? 194 : 122) + scienceHeight;

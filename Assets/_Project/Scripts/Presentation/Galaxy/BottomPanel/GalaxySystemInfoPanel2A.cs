@@ -36,6 +36,7 @@ public class GalaxySystemInfoPanel2A : CustomMonoBehaviour
     private List<string> _currentPath = new();
 
     private bool _isInitialized;
+    private TMP_Text _sectorText;
 
     public void Initialize()
     {
@@ -51,6 +52,7 @@ public class GalaxySystemInfoPanel2A : CustomMonoBehaviour
 
         SubscribeToEvents();
         SetupFlyButton();
+        EnsureSectorLabel();
 
         Hide();
 
@@ -134,6 +136,7 @@ public class GalaxySystemInfoPanel2A : CustomMonoBehaviour
             ? new List<string>(path)
             : new List<string>();
 
+        SetSectorText(targetSystemConfig);
         SetPlanetsText(targetSystemConfig);
         SetBaseText(targetSystemConfig, targetSystemState);
         SetStatusText(targetSystemConfig, targetSystemState, currentSystemId);
@@ -159,6 +162,7 @@ public class GalaxySystemInfoPanel2A : CustomMonoBehaviour
         _nextSystemId = string.Empty;
         _currentPath.Clear();
 
+        SetSectorText(FindSystemConfig(_gameSessionService?.State?.Player?.CurrentSystemId));
         SetPlanetsText(null);
         SetBaseText(null);
         SetStatusText(null, null, null);
@@ -171,6 +175,30 @@ public class GalaxySystemInfoPanel2A : CustomMonoBehaviour
 
         if (flyButton != null)
             flyButton.interactable = false;
+    }
+
+    private void EnsureSectorLabel()
+    {
+        if (_sectorText != null || targetSystemText == null) return;
+        var root = targetSystemText.transform.parent.parent;
+        _sectorText = ResearchPanelUi2A.Text(root, targetSystemText, "SectorText", "");
+        _sectorText.fontSize = _sectorText.fontSizeMax = 36f;
+        _sectorText.fontSizeMin = 28f;
+        _sectorText.alignment = TextAlignmentOptions.Left;
+        _sectorText.textWrappingMode = TextWrappingModes.NoWrap;
+        var rect = _sectorText.rectTransform;
+        rect.anchorMin = new Vector2(.08f, .5f);
+        rect.anchorMax = new Vector2(.85f, .5f);
+        rect.anchoredPosition = new Vector2(0f, 70f);
+        rect.sizeDelta = new Vector2(-10f, 44f);
+    }
+
+    private void SetSectorText(StarSystemConfig system)
+    {
+        if (_sectorText == null) return;
+        var sector = _configService?.GalaxyConfig?.Sectors?.FirstOrDefault(
+            s => s != null && s.Systems != null && s.Systems.Any(x => x != null && x.Id == system?.Id));
+        _sectorText.text = sector == null ? "Сектор: —" : "Сектор: " + sector.Description;
     }
 
     private void ClearText(TMP_Text text)

@@ -265,8 +265,8 @@ public sealed class SystemObjectsListHud2A :
                 "[SystemObjectsHUD] Current system is null.");
             AppendMutedLine("Система не найдена");
             visualRows++;
-            ApplyHeight(visualRows);
             SetRowsText();
+            ApplyHeight(visualRows);
             return;
         }
 
@@ -274,8 +274,8 @@ public sealed class SystemObjectsListHud2A :
         visualRows += AppendStation(system);
         visualRows += AppendExits(system);
 
-        ApplyHeight(visualRows);
         SetRowsText();
+        ApplyHeight(visualRows);
     }
 
     private int AppendPlanets(
@@ -315,7 +315,7 @@ public sealed class SystemObjectsListHud2A :
             _planets.Add(planet);
             AppendLink(
                 PlanetPrefix + index,
-                planet.DisplayName + (planet.IsInhabited ? string.Empty : " - необитаемая"),
+                planet.DisplayName,
                 GetObjectNameColor(!planet.IsInhabited));
             rows++;
         }
@@ -821,6 +821,10 @@ public sealed class SystemObjectsListHud2A :
             headerHeight +
             verticalPadding +
             visualRows * rowHeight;
+
+        if (rowsText != null)
+            height = Mathf.Max(height, 82f + rowsText.GetPreferredValues(rowsText.text,
+                Mathf.Max(1f, panelRect.rect.width - 24f), Mathf.Infinity).y);
 
         height =
             Mathf.Clamp(
