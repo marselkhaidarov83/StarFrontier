@@ -34,3 +34,9 @@ Base: stage-2a-prereliz @ d5b98b29fbf7d6de19f66e3144241efea79b83f3. User-approve
 - System bottom HUD: target, date, speed, time controls moved down 16 units as a group. Target retains 94-unit wrapping rectangle, with 5-unit separation from speed. Root height remains 220.
 - LoadingScene.unity / ProgressBar (RectTransform 1253510240): bottom anchor Y 160 -> 225; size 846 x 40 -> 760 x 32. Existing slider and loading progress logic unchanged. Applies to shared loading scene, including intersystem travel.
 - Static changes only; compile, PlayMode and UA pending.
+
+## Follow-up: loading caption and bottom HUD alignment
+
+- LoadingScene.unity / BottomText: anchor Y 210 and top pivot; preferred height expands downwards, keeping a 15-unit gap below the progress bar regardless of one/two-line caption. Existing progress bar unchanged.
+- PF_SystemHudBottomRoot.prefab / DayText: center Y 33, height 94, vertical margins 1; matches TargetText vertical center and bounds. Speed and time-control row unchanged.
+- Static source changes only; compile, PlayMode and UA pending.
