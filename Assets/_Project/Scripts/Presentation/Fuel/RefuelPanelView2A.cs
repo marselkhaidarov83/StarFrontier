@@ -5,7 +5,7 @@ using UnityEngine.UI;
 /// <summary>One shared refuelling layout for both landed planets and stations.</summary>
 public sealed class RefuelPanelView2A : MonoBehaviour
 {
-    private const float TopHud = 234f;
+    private const float TopHud = 214f;
     private const float BottomHud = 212f;
     private RectTransform _screen, _work, _left, _right, _shipArea, _sliderArea, _handleArea;
     private TMP_Text _levelLabel, _maximum, _zero;

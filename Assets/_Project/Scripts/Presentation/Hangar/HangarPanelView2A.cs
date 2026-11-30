@@ -87,7 +87,7 @@ public sealed partial class HangarPanelView2A : MonoBehaviour
         float width = _lastSize.x, height = _lastSize.y;
         if (width <= 0 || height <= 0) return;
         if (_modalCard != null) LayoutEquipmentModal();
-        const float topBar = 234;
+        const float topBar = 214;
         const float bottomBar = 212;
         float hero = _lastSprite != null && _lastSprite.rect.width > 0
             ? width * _lastSprite.rect.height / _lastSprite.rect.width : 0;

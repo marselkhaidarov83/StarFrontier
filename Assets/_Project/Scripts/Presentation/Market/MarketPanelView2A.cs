@@ -420,9 +420,9 @@ public sealed class MarketPanelView2A : MonoBehaviour
         if (width <= 0 || height <= 0) return;
         float hero = Header.sprite != null && Header.sprite.rect.width > 0 ? width * Header.sprite.rect.height / Header.sprite.rect.width : width * 4f / 9f;
         hero = Mathf.Max(300f, hero);
-        ResearchPanelUi2A.Place(Header.rectTransform, 0, 234, width, hero);
-        ResearchPanelUi2A.Place(_work, 0, 234 + hero, width, Mathf.Max(0, height - 234 - hero - 212));
-        float workHeight = Mathf.Max(0, height - 234 - hero - 212);
+        ResearchPanelUi2A.Place(Header.rectTransform, 0, 214, width, hero);
+        ResearchPanelUi2A.Place(_work, 0, 214 + hero, width, Mathf.Max(0, height - 214 - hero - 212));
+        float workHeight = Mathf.Max(0, height - 214 - hero - 212);
         float contentWidth = Mathf.Max(0, width - 54), left = contentWidth * .677f, right = contentWidth - left;
         float panelHeight = Mathf.Max(0, workHeight - 36);
         ResearchPanelUi2A.Place(_left, 18, 18, left, panelHeight);

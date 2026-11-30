@@ -27,3 +27,10 @@ Base: stage-2a-prereliz @ d5b98b29fbf7d6de19f66e3144241efea79b83f3. User-approve
 - PF_SystemHudBottomRoot.prefab / TargetText: height 62 -> 94, center Y 34 -> 49; wrapping remains enabled, ellipsis only as overflow fallback. Target stays within left column; speed row unchanged and separated by 5 units. Root height unchanged.
 - MarketPanelView2A.cs / CreateQuantityPicker and LayoutQuantity: button font 32, quantity font 34, minimum 26; use wider 64-unit-high controls and a second row on narrow columns. Scroll areas reserve the quantity controls and action buttons. Buy/sell callbacks and rules unchanged.
 - Static source change; compile, PlayMode and UA pending.
+
+## Follow-up: compact HUD and loading progress
+
+- Shared top HUD height 240 -> 220 in prefab and SystemScene/GalaxyScene overrides. Resource groups preserve their absolute offset from top; target/list panels and right-side controls move up 20 units. Service screen insets adjusted accordingly.
+- System bottom HUD: target, date, speed, time controls moved down 16 units as a group. Target retains 94-unit wrapping rectangle, with 5-unit separation from speed. Root height remains 220.
+- LoadingScene.unity / ProgressBar (RectTransform 1253510240): bottom anchor Y 160 -> 225; size 846 x 40 -> 760 x 32. Existing slider and loading progress logic unchanged. Applies to shared loading scene, including intersystem travel.
+- Static changes only; compile, PlayMode and UA pending.

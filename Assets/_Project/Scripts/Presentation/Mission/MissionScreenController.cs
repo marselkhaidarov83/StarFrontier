@@ -23,7 +23,7 @@ public class MissionScreenController : CustomMonoBehaviour
     private TMP_Text _emptyText;
     private MissionInstanceData _selectedMission;
     private ScrollRect _missionScroll;
-    private float _listTopInset = 240f;
+    private float _listTopInset = 220f;
     // The bottom HUD draws above the board; a small overlap removes the seam.
     private const float BottomHudHeight = 212f;
 

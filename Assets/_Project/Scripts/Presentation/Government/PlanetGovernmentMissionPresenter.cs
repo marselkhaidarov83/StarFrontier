@@ -27,7 +27,7 @@ public class PlanetGovernmentMissionPresenter : CustomMonoBehaviour
     public RectTransform ActionMenuArea => _heroFrame;
     private float _lastLayoutWidth = -1f;
     // Slightly underlap the HUD artwork so the illustration meets its lower trim.
-    private const float TopHudHeight = 234f;
+    private const float TopHudHeight = 214f;
 
     public void Initialize()
     {
