@@ -22,7 +22,7 @@ public class MapCameraController : MonoBehaviour
 
     [Header("Zoom")]
     [Min(0.01f)]
-    [SerializeField] private float minZoom = 30f;
+    [SerializeField] private float minZoom = 20f;
 
     [Min(0.01f)]
     [SerializeField] private float maxZoom = 2000f;
@@ -37,12 +37,15 @@ public class MapCameraController : MonoBehaviour
 
     [Tooltip("Чем меньше значение, тем быстрее камера достигает выбранного масштаба.")]
     [Min(0.001f)]
-    [SerializeField] private float zoomSmoothTime = 0.03f;
+    [SerializeField] private float zoomSmoothTime = 0.12f;
 
     private Camera cam;
 
     private float targetZoom;
     private float zoomVelocity;
+    private bool zoomPreferenceDirty;
+    private float lastManualZoomTime;
+    private const float ZoomSaveDelay = 0.25f;
 
     private Vector3 dragOriginWorld;
     private bool isDragging;
@@ -118,7 +121,45 @@ public class MapCameraController : MonoBehaviour
 
     private void OnDisable()
     {
+        FlushZoomPreference();
         EnhancedTouchSupport.Disable();
+    }
+
+    private void OnApplicationPause(bool paused)
+    {
+        if (paused) FlushZoomPreference();
+    }
+
+    private void OnApplicationQuit() => FlushZoomPreference();
+
+    public void FlushZoomPreference()
+    {
+        if (!zoomPreferenceDirty) return;
+        PlayerPrefs.Save();
+        zoomPreferenceDirty = false;
+    }
+
+    // Only deliberate system-map zoom changes replace the local preference.
+    // Automatic framing and clamping must not overwrite it.
+    private void SetManualZoom(float value)
+    {
+        float next = ClampZoom(value);
+        if (Mathf.Approximately(targetZoom, next)) return;
+        targetZoom = next;
+        if (!IsSystemCameraControllingPosition()) return;
+        PlayerPrefs.SetFloat(SystemCameraConfig.LocalZoomPreferenceKey, next);
+        zoomPreferenceDirty = true;
+        lastManualZoomTime = Time.unscaledTime;
+    }
+
+    public bool TryRestoreRememberedZoom()
+    {
+        float value = PlayerPrefs.GetFloat(SystemCameraConfig.LocalZoomPreferenceKey, 0f);
+        if (float.IsNaN(value) || float.IsInfinity(value) || value <= 0f) return false;
+        ResolveCamera();
+        if (cam == null) return false;
+        SetZoomImmediate(value);
+        return true;
     }
 
     private void Start()
@@ -171,7 +212,7 @@ public class MapCameraController : MonoBehaviour
             phaseStartedAt =
                 Time.realtimeSinceStartupAsDouble;
 
-            if (handleZoom)
+            if (handleZoom && (systemCameraController == null || IsSystemCameraControllingPosition()))
             {
                 if (touchCount == 0)
                     HandleMouseZoom();
@@ -180,6 +221,9 @@ public class MapCameraController : MonoBehaviour
 
                 ApplyZoom();
             }
+
+            if (zoomPreferenceDirty && Time.unscaledTime - lastManualZoomTime >= ZoomSaveDelay)
+                FlushZoomPreference();
 
             zoomMs =
                 (Time.realtimeSinceStartupAsDouble - phaseStartedAt) * 1000.0;
@@ -229,6 +273,12 @@ public class MapCameraController : MonoBehaviour
     private void ApplyZoom()
     {
         targetZoom = ClampZoom(targetZoom);
+        if (Mathf.Abs(cam.orthographicSize - targetZoom) <= Mathf.Max(0.001f, targetZoom * 0.0001f))
+        {
+            cam.orthographicSize = targetZoom;
+            zoomVelocity = 0f;
+            return;
+        }
 
         cam.orthographicSize = Mathf.SmoothDamp(
             cam.orthographicSize,
@@ -298,7 +348,7 @@ public class MapCameraController : MonoBehaviour
     private void ApplyManualZoomSteps(float steps)
     {
         BeginManualZoom();
-        targetZoom = ClampZoom(targetZoom - steps * mouseZoomSpeed);
+        SetManualZoom(targetZoom - steps * mouseZoomSpeed);
     }
 
 #if UNITY_EDITOR
@@ -311,7 +361,7 @@ public class MapCameraController : MonoBehaviour
         // Keep the wheel and touch sensitivity unchanged.
         BeginManualZoom();
         const float editorZoomFactor = 1.10f;
-        targetZoom = ClampZoom(targetZoom * (zoomIn
+        SetManualZoom(targetZoom * (zoomIn
             ? 1f / editorZoomFactor
             : editorZoomFactor));
     }
@@ -402,7 +452,7 @@ public class MapCameraController : MonoBehaviour
         /*
          * Игнорируем микродрожание пальцев.
          */
-        if (Mathf.Abs(distanceDelta) < 0.1f)
+        if (Mathf.Abs(distanceDelta) < 0.25f)
             return;
 
         BeginManualZoom();
@@ -425,30 +475,12 @@ public class MapCameraController : MonoBehaviour
             sensitivity
         );
 
-        targetZoom *= zoomFactor;
-        targetZoom = ClampZoom(targetZoom);
+        SetManualZoom(targetZoom * zoomFactor);
     }
 
     private void BeginManualZoom()
     {
-        /*
-         * При ручном зуме отменяем автоматическое
-         * восстановление масштаба кнопкой «К кораблю».
-         */
-        if (systemCameraController != null &&
-            systemCameraController.Mode ==
-                SystemCameraMode2A.ReturningToShip)
-        {
-            systemCameraController.NotifyManualZoomStarted();
-
-            /*
-             * Начинаем жест от фактического масштаба,
-             * а не от старой автоматической цели.
-             */
-            SyncTargetZoomWithCamera();
-            return;
-        }
-
+        // Camera positioning modes do not own the zoom target.
         systemCameraController?.NotifyManualZoomStarted();
     }
 

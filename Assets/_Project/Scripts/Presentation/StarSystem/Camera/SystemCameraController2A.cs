@@ -236,8 +236,9 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
         ApplyCameraSizeForCurrentSystem();
 
-        bool startFrameApplied =
-            TryApplyNewGameStartFrame();
+        bool restoredZoom = _mapCameraController != null &&
+            _mapCameraController.TryRestoreRememberedZoom();
+        bool startFrameApplied = !restoredZoom && TryApplyNewGameStartFrame();
 
         if (!startFrameApplied)
         {
@@ -360,7 +361,6 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         _cameraVelocity = Vector3.zero;
         _zoomVelocity = 0f;
         ResolveMapCameraController();
-        _mapCameraController?.SyncTargetZoomWithCamera();
         UpdateFollowNpc();
         return true;
     }
@@ -385,7 +385,6 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         _cameraVelocity = Vector3.zero;
         _zoomVelocity = 0f;
         ResolveMapCameraController();
-        _mapCameraController?.SyncTargetZoomWithCamera();
         UpdateFollowLoot();
         return true;
     }
@@ -454,8 +453,6 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             return;
         }
 
-        float preservedZoom = targetCamera.orthographicSize;
-
         if (!_isSystemCameraActive)
         {
             AppLog.Warning(DebugLogChannel.SystemMap,
@@ -464,11 +461,6 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
                 "Reactivating.");
 
             ActivateSystemCameraSafely();
-            ResolveMapCameraController();
-            if (_mapCameraController != null)
-                _mapCameraController.SetZoomImmediate(preservedZoom);
-            else
-                targetCamera.orthographicSize = preservedZoom;
         }
 
         ResolveMapCameraController();
@@ -480,7 +472,6 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         _cameraVelocity = Vector3.zero;
         _zoomVelocity = 0f;
 
-        _mapCameraController?.SyncTargetZoomWithCamera();
     }
 
     /// <summary>
@@ -555,7 +546,6 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         _zoomVelocity =
             0f;
 
-        _mapCameraController?.SyncTargetZoomWithCamera();
 
         return true;
     }
@@ -678,7 +668,10 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             )
         );
 
-        if (distance <= cameraConfig.FollowDeadZone)
+        // Sub-pixel tolerance avoids stopping and restarting the camera at close zoom.
+        float stopTolerance = Mathf.Min(cameraConfig.FollowDeadZone,
+            GetWorldUnitsPerScreenPixel() * 0.5f);
+        if (distance <= stopTolerance)
         {
             _cameraVelocity = Vector3.zero;
 
@@ -686,7 +679,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
              * Даже стоящую камеру повторно ограничиваем:
              * это необходимо после изменения зума.
              */
-            MoveCameraTo(cameraPosition);
+            MoveCameraTo(clampedDesiredPosition);
             return;
         }
 
@@ -695,9 +688,16 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
                 cameraPosition,
                 clampedDesiredPosition,
                 ref _cameraVelocity,
-                cameraConfig.FollowSmoothTime
+                cameraConfig.FollowSmoothTime,
+                Mathf.Infinity,
+                Time.unscaledDeltaTime
             );
 
+        // Prevent smoothing lag from pushing the ship outside the useful
+        // viewport at close zoom. Preserve map-bound clamping.
+        float halfShortSide = targetCamera.orthographicSize * Mathf.Min(1f, targetCamera.aspect);
+        float maxLag = Mathf.Max(0.001f, halfShortSide * 0.35f);
+        smoothedPosition = Vector3.MoveTowards(clampedDesiredPosition, smoothedPosition, maxLag);
         MoveCameraTo(smoothedPosition);
     }
 
@@ -1017,6 +1017,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     {
         if (evt.Inside)
         {
+            _mapCameraController?.FlushZoomPreference();
             _followedNpcId = null; _followedLootId = null;
             _isSystemCameraActive = false; mode = SystemCameraMode2A.FreeLook;
             _cameraVelocity = Vector3.zero; _zoomVelocity = 0f;
@@ -1029,6 +1030,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         StarSystemEnteredEvent evt
     )
     {
+        _mapCameraController?.FlushZoomPreference();
         ActivateSystemCameraSafely();
     }
 
@@ -1036,6 +1038,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         GalaxyEnteredEvent evt
     )
     {
+        _mapCameraController?.FlushZoomPreference();
         _followedNpcId = null;
         _followedLootId = null;
         _isSystemCameraActive = false;
@@ -1048,6 +1051,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         PlanetEnteredEvent evt
     )
     {
+        _mapCameraController?.FlushZoomPreference();
         _followedNpcId = null;
         _followedLootId = null;
         _isSystemCameraActive = false;

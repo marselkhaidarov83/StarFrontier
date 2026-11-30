@@ -7,6 +7,8 @@ using UnityEngine;
 )]
 public sealed class SystemCameraConfig : BaseConfig
 {
+    public const string LocalZoomPreferenceKey = "starfrontier.systemCamera.zoom.v1";
+
     [Header("Follow")]
     [Tooltip("Параметр followSmoothTime. Используется связанными игровыми системами этого конфига.")]
     [SerializeField] private float followSmoothTime = 0.18f;

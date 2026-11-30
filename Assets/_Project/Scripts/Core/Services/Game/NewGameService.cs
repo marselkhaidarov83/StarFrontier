@@ -128,6 +128,10 @@ public class NewGameService : CustomService, INewGameService
             "[NewGame] Owned ships count: " +
             save.Player.PlayerShipState.OwnedShips.Count);
 
+        // A genuinely new game keeps its designed opening frame. Continuing
+        // an existing save takes the earlier return path and retains local zoom.
+        PlayerPrefs.DeleteKey(SystemCameraConfig.LocalZoomPreferenceKey);
+        PlayerPrefs.Save();
         _gameSessionService.StartNewSession(save);
         if (Bootstrapper.Instance.ServiceRegistry.TryGet<SystemSpaceLootService>(
                 out SystemSpaceLootService spaceLootService))

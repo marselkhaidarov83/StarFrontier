@@ -8992,11 +8992,11 @@ MonoBehaviour:
   clampPosition: 0
   mapWidth: 2400
   mapHeight: 4000
-  minZoom: 30
+  minZoom: 20
   maxZoom: 2000
   touchZoomSpeed: 75
   mouseZoomSpeed: 1000
-  zoomSmoothTime: 0.005
+  zoomSmoothTime: 0.12
 --- !u!114 &757877085
 MonoBehaviour:
   m_ObjectHideFlags: 0
