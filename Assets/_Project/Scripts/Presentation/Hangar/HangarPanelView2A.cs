@@ -50,7 +50,7 @@ public sealed partial class HangarPanelView2A : MonoBehaviour
         size.minHeight = height; size.preferredHeight = height; size.flexibleHeight = 0;
         if (control is TMP_Text text)
         {
-            text.fontSize = 28; text.enableAutoSizing = true; text.fontSizeMax = 28; text.fontSizeMin = 20;
+            text.fontSize = 32; text.enableAutoSizing = true; text.fontSizeMax = 32; text.fontSizeMin = 26;
             text.color = Color.white; text.alignment = TextAlignmentOptions.Left;
             text.overflowMode = TextOverflowModes.Ellipsis; text.raycastTarget = false;
         }
@@ -63,7 +63,7 @@ public sealed partial class HangarPanelView2A : MonoBehaviour
             {
                 ResearchPanelUi2A.Stretch(label.rectTransform); label.margin = new Vector4(8, 2, 8, 2);
                 label.alignment = TextAlignmentOptions.Center;
-                label.fontSize = 24; label.enableAutoSizing = true; label.fontSizeMin = 18; label.fontSizeMax = 24;
+                label.fontSize = 32; label.enableAutoSizing = true; label.fontSizeMin = 26; label.fontSizeMax = 32;
             }
         }
     }

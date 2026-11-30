@@ -5,8 +5,9 @@ using UnityEngine.UI;
 
 public sealed class MarketCardView2A : MonoBehaviour
 {
-    private const float CardBandHeight = 44f;
-    private const float GoodsPriceRowHeight = 42f;
+    private const float CardBandHeight = 60f;
+    private const float TitleBandHeight = 90f;
+    private const float GoodsPriceRowHeight = 54f;
     private const float ImageHorizontalPadding = 12f;
     private const float ImageVerticalPadding = 8f;
 
@@ -46,8 +47,9 @@ public sealed class MarketCardView2A : MonoBehaviour
         _size = ResearchPanelUi2A.Text(_sizeBadge.transform, template, "CargoSize", "");
         ResearchPanelUi2A.Stretch(_size.rectTransform); _size.alignment = TextAlignmentOptions.Center;
         foreach (var text in new[] { _name, _quantity, _price, _size, _placeholder })
-        { text.fontSize = 24; text.fontSizeMax = 24; text.fontSizeMin = 18; }
-        gameObject.AddComponent<LayoutElement>().preferredHeight = 236;
+        { text.fontSize = 30; text.fontSizeMax = 30; text.fontSizeMin = 26; }
+        _name.fontSize = 34; _name.fontSizeMax = 34;
+        gameObject.AddComponent<LayoutElement>().preferredHeight = 300;
     }
     public void Bind(MarketCardData2A item, bool selected)
     {
@@ -55,10 +57,10 @@ public sealed class MarketCardView2A : MonoBehaviour
         _selected = selected;
         _equipment = item.Equipment || item.Component;
         _hasCondition = item.MaximumDurability > 0;
-        GetComponent<LayoutElement>().preferredHeight = HasFooter ? 300 : 236;
+        GetComponent<LayoutElement>().preferredHeight = HasFooter ? 380 : 300;
         float bottomBandHeight = HasFooter ? CardBandHeight : GoodsPriceRowHeight;
         _icon.rectTransform.offsetMin = new Vector2(ImageHorizontalPadding, bottomBandHeight + ImageVerticalPadding);
-        _icon.rectTransform.offsetMax = new Vector2(-ImageHorizontalPadding, -CardBandHeight - ImageVerticalPadding);
+        _icon.rectTransform.offsetMax = new Vector2(-ImageHorizontalPadding, -TitleBandHeight - ImageVerticalPadding);
         _footer.gameObject.SetActive(HasFooter);
         _price.transform.SetParent(HasFooter ? _footer.transform : transform, false);
         _price.alignment = HasFooter ? TextAlignmentOptions.Center : TextAlignmentOptions.Right;
@@ -90,21 +92,21 @@ public sealed class MarketCardView2A : MonoBehaviour
     {
         var root = (RectTransform)transform; _lastSize = root.rect.size;
         float w = root.rect.width, h = root.rect.height; if (w <= 0 || h <= 0) return;
-        ResearchPanelUi2A.Place(_header.rectTransform, 0, 0, w, CardBandHeight);
+        ResearchPanelUi2A.Place(_header.rectTransform, 0, 0, w, TitleBandHeight);
         float badge = Mathf.Min(58, w * .2f);
         // Equal margins keep the title at the card's true center, independent of its volume badge.
         float titleMargin = badge + 8;
-        ResearchPanelUi2A.Place(_name.rectTransform, titleMargin, 3, w - 2 * titleMargin, 38);
-        ResearchPanelUi2A.Place(_sizeBadge.rectTransform, w - badge - 8, 4, badge, 36);
+        ResearchPanelUi2A.Place(_name.rectTransform, titleMargin, 3, w - 2 * titleMargin, TitleBandHeight - 6);
+        ResearchPanelUi2A.Place(_sizeBadge.rectTransform, w - badge - 8, 4, badge, 48);
         float bodyCenter = h * .5f;
         ResearchPanelUi2A.Place(_placeholder.rectTransform, 12, bodyCenter - 24, w - 24, 48);
-        ResearchPanelUi2A.Place(_quantity.rectTransform, 12, h - (HasFooter ? 76 : GoodsPriceRowHeight), (w - 32) * .42f, 32);
+        ResearchPanelUi2A.Place(_quantity.rectTransform, 12, h - (HasFooter ? 102 : GoodsPriceRowHeight), (w - 32) * .42f, 44);
         ResearchPanelUi2A.Place(_footer.rectTransform, 0, h - CardBandHeight, w, CardBandHeight);
-        if (HasFooter) ResearchPanelUi2A.Place(_price.rectTransform, 8, 4, w - 16, 36);
+        if (HasFooter) ResearchPanelUi2A.Place(_price.rectTransform, 8, 4, w - 16, 52);
         else
         {
             float priceX = 20 + (w - 32) * .42f;
-            ResearchPanelUi2A.Place(_price.rectTransform, priceX, h - GoodsPriceRowHeight, w - priceX - 12, 32);
+            ResearchPanelUi2A.Place(_price.rectTransform, priceX, h - GoodsPriceRowHeight, w - priceX - 12, 44);
         }
     }
 }

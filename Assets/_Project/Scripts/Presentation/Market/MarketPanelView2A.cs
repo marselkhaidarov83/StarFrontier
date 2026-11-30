@@ -76,7 +76,7 @@ public sealed class MarketPanelView2A : MonoBehaviour
         _marketEmpty = ResearchPanelUi2A.Text(_left, template, "MarketEmpty", "Нет предложений этого типа");
         _ownedEmpty = ResearchPanelUi2A.Text(_right, template, "OwnedEmpty", "Здесь пока пусто");
         foreach (var text in new[] { _buyInfo, _sellInfo, _marketEmpty, _ownedEmpty })
-        { text.fontSize = 24; text.fontSizeMax = 24; text.fontSizeMin = 18; }
+        { text.fontSize = 30; text.fontSizeMax = 30; text.fontSizeMin = 26; }
         BuildInfoWindow();
         Layout();
     }
@@ -404,6 +404,6 @@ public sealed class MarketPanelView2A : MonoBehaviour
         ResearchPanelUi2A.Place(_ownedEmpty.rectTransform, 20, 188, right - 40, 80);
         if (_infoOverlay.gameObject.activeSelf) LayoutInfoWindow();
         _grid.constraintCount = left >= 820 ? 3 : 2;
-        _grid.cellSize = new Vector2(Mathf.Max(80, (left - 28 - 14 * (_grid.constraintCount - 1)) / _grid.constraintCount), _equipmentVisible ? 300 : 236);
+        _grid.cellSize = new Vector2(Mathf.Max(80, (left - 28 - 14 * (_grid.constraintCount - 1)) / _grid.constraintCount), _equipmentVisible ? 380 : 300);
     }
 }

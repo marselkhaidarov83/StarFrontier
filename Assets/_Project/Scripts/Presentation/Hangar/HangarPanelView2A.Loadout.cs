@@ -18,7 +18,7 @@ public sealed partial class HangarPanelView2A
         public Color LevelColor;
     }
 
-    private const float CardTitleSize = 25;
+    private const float CardTitleSize = 32;
     private static readonly Color EmptySlotBackground = new Color(.35f, .26f, .07f);
     private static readonly Color SelectedEmptySlotBackground = new Color(.52f, .39f, .10f);
     private static readonly Color EmptySlotAccent = new Color(1f, .81f, .23f);
@@ -95,7 +95,7 @@ public sealed partial class HangarPanelView2A
         _removeAll.onClick.AddListener(() => removeAll?.Invoke());
         SetButton(_removeAll, false, false);
         _status = ResearchPanelUi2A.Text(_left, template, "HangarStatus", string.Empty);
-        _status.fontSizeMin = 16;
+        _status.fontSizeMin = 26;
         _status.gameObject.SetActive(false);
 
         _cargoTab = ResearchPanelUi2A.Button(_right, template, "Hold", "Трюм", out _);

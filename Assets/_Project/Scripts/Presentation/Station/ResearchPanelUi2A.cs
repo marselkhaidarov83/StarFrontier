@@ -25,9 +25,10 @@ public static class ResearchPanelUi2A
     {
         var text = Rect(parent, name).gameObject.AddComponent<TextMeshProUGUI>();
         StationPanelStyle2A.CopyTypography(template, text);
-        text.fontSize = 30; text.enableAutoSizing = true; text.fontSizeMin = 20; text.fontSizeMax = 30;
+        text.fontSize = 32; text.enableAutoSizing = true; text.fontSizeMin = 26; text.fontSizeMax = 32;
         text.fontStyle = FontStyles.Normal; text.color = Color.white; text.raycastTarget = false;
-        text.alignment = TextAlignmentOptions.Left; text.SetText(value); return text;
+        text.alignment = TextAlignmentOptions.Left; text.SetText(value);
+        UiReadability2A.Register(text); return text;
     }
     public static Button Button(Transform parent, TMP_Text template, string name, string label, out TMP_Text text)
     {

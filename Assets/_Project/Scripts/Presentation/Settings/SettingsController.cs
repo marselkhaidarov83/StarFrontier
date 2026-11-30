@@ -40,6 +40,59 @@ public class SettingsController : MonoBehaviour
     private void Start()
     {
         CreateAnalyticsSetting();
+        CreateInterfaceScaleSetting();
+    }
+
+    private void CreateInterfaceScaleSetting()
+    {
+        Button template = null;
+        foreach (var root in gameObject.scene.GetRootGameObjects())
+        {
+            var canvas = root.GetComponentInChildren<Canvas>();
+            template = canvas?.transform.Find("MainMenuPanel/BackButton")?.GetComponent<Button>();
+            if (template != null) break;
+        }
+        if (template == null || template.transform.parent.Find("InterfaceScaleTitle") != null) return;
+        var source = template.GetComponentInChildren<TMP_Text>();
+        var title = ResearchPanelUi2A.Text(template.transform.parent, source, "InterfaceScaleTitle", "Масштаб интерфейса");
+        title.fontSize = title.fontSizeMax = 44f;
+        title.alignment = TextAlignmentOptions.Center;
+        var titleRect = title.rectTransform;
+        titleRect.anchorMin = titleRect.anchorMax = new Vector2(.5f, .5f);
+        titleRect.anchoredPosition = new Vector2(0f, -360f);
+        titleRect.sizeDelta = new Vector2(900f, 80f);
+        var labels = new TMP_Text[3];
+        for (int i = 0; i < 3; i++)
+        {
+            int percent = 100 + i * 10;
+            var button = Instantiate(template, template.transform.parent);
+            button.name = "InterfaceScale" + percent;
+            var rect = (RectTransform)button.transform;
+            rect.anchorMin = rect.anchorMax = new Vector2(.5f, .5f);
+            rect.anchoredPosition = new Vector2((i - 1) * 295f, -465f);
+            rect.sizeDelta = new Vector2(275f, 110f);
+            button.onClick = new Button.ButtonClickedEvent();
+            var label = button.GetComponentInChildren<TMP_Text>();
+            labels[i] = label;
+            if (label != null)
+            {
+                label.enableAutoSizing = true; label.fontSize = label.fontSizeMax = 40f; label.fontSizeMin = 30f;
+                UiReadability2A.Register(label);
+            }
+            button.onClick.AddListener(() => { UiReadability2A.SetPercent(percent); RefreshScaleLabels(labels); });
+        }
+        RefreshScaleLabels(labels);
+    }
+
+    private static void RefreshScaleLabels(TMP_Text[] labels)
+    {
+        for (int i = 0; i < labels.Length; i++)
+        {
+            if (labels[i] == null) continue;
+            int value = 100 + i * 10;
+            labels[i].text = value + "%";
+            labels[i].color = UiReadability2A.Percent == value ? new Color(.3f, .85f, 1f) : Color.white;
+        }
     }
 
     private void CreateAnalyticsSetting()
