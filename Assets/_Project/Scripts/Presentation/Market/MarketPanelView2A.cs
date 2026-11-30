@@ -332,10 +332,16 @@ public sealed class MarketPanelView2A : MonoBehaviour
         max = ResearchPanelUi2A.Button(root, _template, "Max", "Макс", out var maxLabel);
         min = ResearchPanelUi2A.Button(root, _template, "Min", "Мин", out var minLabel);
         foreach (var text in new[] { minusLabel, plusLabel, maxLabel, minLabel })
-        { text.fontSizeMax = 22; text.fontSizeMin = 16; text.margin = Vector4.zero; }
+        {
+            text.fontSize = text.fontSizeMax = 32f;
+            text.fontSizeMin = 26f;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            text.margin = new Vector4(2, 1, 2, 1);
+        }
         label = ResearchPanelUi2A.Text(root, _template, "Quantity", "0");
         label.alignment = TextAlignmentOptions.Center;
-        label.fontSizeMax = 24; label.fontSizeMin = 16;
+        label.fontSize = label.fontSizeMax = 34f; label.fontSizeMin = 26f;
+        label.textWrappingMode = TextWrappingModes.NoWrap;
         minus.onClick.AddListener(() => change?.Invoke(-1));
         plus.onClick.AddListener(() => change?.Invoke(1));
         max.onClick.AddListener(() => maximum?.Invoke());
@@ -361,21 +367,46 @@ public sealed class MarketPanelView2A : MonoBehaviour
         SetQuantity(_salePicker, _saleQuantityLabel, _saleMinus, _salePlus, _saleMaximum, _saleMinimum, goods, quantity, maximum);
         _sellLabel.SetText("Продать за " + totalPrice.ToString("N0") + " кр"); Layout();
     }
+    private static float QuantityRowHeight(float width)
+        => width - 28f >= 430f ? 72f : 132f;
+
     private static void LayoutQuantity(RectTransform row, RectTransform picker, TMP_Text info, float width, float y)
     {
         bool visible = picker.gameObject.activeSelf;
-        float rowWidth = Mathf.Min(288, Mathf.Max(0, width - 28));
-        ResearchPanelUi2A.Place(row, (width - rowWidth) / 2, y, rowWidth, 40);
-        float scale = Mathf.Min(1, rowWidth / 288);
-        ResearchPanelUi2A.Place(picker, 0, 0, rowWidth, 40);
-        ResearchPanelUi2A.Place((RectTransform)picker.Find("Min"), 0, 2, 64 * scale, 36);
-        ResearchPanelUi2A.Place((RectTransform)picker.Find("Minus"), 72 * scale, 2, 36 * scale, 36);
-        ResearchPanelUi2A.Place((RectTransform)picker.Find("Quantity"), 116 * scale, 0, 56 * scale, 40);
-        ResearchPanelUi2A.Place((RectTransform)picker.Find("Plus"), 180 * scale, 2, 36 * scale, 36);
-        ResearchPanelUi2A.Place((RectTransform)picker.Find("Max"), 224 * scale, 2, 64 * scale, 36);
+        float rowWidth = Mathf.Min(560f, Mathf.Max(0f, width - 28f));
+        float rowHeight = QuantityRowHeight(width);
+        ResearchPanelUi2A.Place(row, (width - rowWidth) / 2f, y, rowWidth, rowHeight);
+        ResearchPanelUi2A.Place(picker, 0, 0, rowWidth, rowHeight);
+
+        if (rowHeight == 72f)
+        {
+            const float gap = 8f;
+            float usable = Mathf.Max(0, rowWidth - 4f * gap);
+            float edge = usable * .23f, step = usable * .13f, number = usable * .28f;
+            float x = 0f;
+            ResearchPanelUi2A.Place((RectTransform)picker.Find("Min"), x, 4, edge, 64); x += edge + gap;
+            ResearchPanelUi2A.Place((RectTransform)picker.Find("Minus"), x, 4, step, 64); x += step + gap;
+            ResearchPanelUi2A.Place((RectTransform)picker.Find("Quantity"), x, 0, number, 72); x += number + gap;
+            ResearchPanelUi2A.Place((RectTransform)picker.Find("Plus"), x, 4, step, 64); x += step + gap;
+            ResearchPanelUi2A.Place((RectTransform)picker.Find("Max"), x, 4, edge, 64);
+        }
+        else
+        {
+            // The narrow inventory column needs two rows to keep all five controls readable.
+            const float gap = 8f;
+            float step = Mathf.Max(0f, rowWidth * .23f);
+            float number = Mathf.Max(0f, rowWidth - 2f * step - 2f * gap);
+            float edge = Mathf.Max(0f, (rowWidth - gap) / 2f);
+            ResearchPanelUi2A.Place((RectTransform)picker.Find("Minus"), 0, 0, step, 60);
+            ResearchPanelUi2A.Place((RectTransform)picker.Find("Quantity"), step + gap, 0, number, 60);
+            ResearchPanelUi2A.Place((RectTransform)picker.Find("Plus"), rowWidth - step, 0, step, 60);
+            ResearchPanelUi2A.Place((RectTransform)picker.Find("Min"), 0, 68, edge, 64);
+            ResearchPanelUi2A.Place((RectTransform)picker.Find("Max"), edge + gap, 68, edge, 64);
+        }
+
         info.gameObject.SetActive(!visible);
         info.alignment = TextAlignmentOptions.Center;
-        ResearchPanelUi2A.Place(info.rectTransform, 0, 0, rowWidth, 40);
+        ResearchPanelUi2A.Place(info.rectTransform, 0, 0, rowWidth, rowHeight);
     }
     private static void SetButton(Button button, bool enabled)
     { button.interactable = enabled; MissionPanelStyle2A.Action(button, enabled); }
@@ -401,12 +432,14 @@ public sealed class MarketPanelView2A : MonoBehaviour
         ResearchPanelUi2A.Place(_groups, 10, 92, left - 20, 72);
         // Horizontal fitting controls width only; retain a real button-height content rectangle.
         _categoryContent.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 72f);
-        ResearchPanelUi2A.Place((RectTransform)_marketScroll.transform, 10, 176, left - 20, Mathf.Max(0, panelHeight - 176 - 144));
-        ResearchPanelUi2A.Place((RectTransform)_ownedScroll.transform, 10, 176, right - 20, Mathf.Max(0, panelHeight - 176 - 188));
+        float purchaseTop = panelHeight - 90f - QuantityRowHeight(left);
+        float saleTop = panelHeight - 148f - QuantityRowHeight(right);
+        ResearchPanelUi2A.Place((RectTransform)_marketScroll.transform, 10, 176, left - 20, Mathf.Max(0, purchaseTop - 176 - 8));
+        ResearchPanelUi2A.Place((RectTransform)_ownedScroll.transform, 10, 176, right - 20, Mathf.Max(0, saleTop - 176 - 8));
         ResearchPanelUi2A.Place((RectTransform)_cargo.transform, 14, 14, right - 28, 64);
         ResearchPanelUi2A.Place((RectTransform)_storage.transform, 14, 94, right - 28, 64);
-        LayoutQuantity(_purchaseRow, _quantityPicker, _buyInfo, left, panelHeight - 132);
-        LayoutQuantity(_saleRow, _salePicker, _sellInfo, right, panelHeight - 184);
+        LayoutQuantity(_purchaseRow, _quantityPicker, _buyInfo, left, purchaseTop);
+        LayoutQuantity(_saleRow, _salePicker, _sellInfo, right, saleTop);
         ResearchPanelUi2A.Place((RectTransform)_buy.transform, 14, panelHeight - 82, left - 28, 68);
         ResearchPanelUi2A.Place((RectTransform)_transfer.transform, 14, panelHeight - 140, right - 28, 48);
         ResearchPanelUi2A.Place((RectTransform)_sell.transform, 14, panelHeight - 82, right - 28, 68);

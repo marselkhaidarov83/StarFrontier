@@ -21,3 +21,9 @@ Base: stage-2a-prereliz @ d5b98b29fbf7d6de19f66e3144241efea79b83f3. User-approve
 - PlanetTitle anchored Y changed from -11 to -9.5.
 - Market primary filter All moved to first visual sibling; enum values, callbacks and indexed highlighting unchanged.
 - Static changes only; compile, PlayMode and UA pending.
+
+## Follow-up: long target and quantity controls
+
+- PF_SystemHudBottomRoot.prefab / TargetText: height 62 -> 94, center Y 34 -> 49; wrapping remains enabled, ellipsis only as overflow fallback. Target stays within left column; speed row unchanged and separated by 5 units. Root height unchanged.
+- MarketPanelView2A.cs / CreateQuantityPicker and LayoutQuantity: button font 32, quantity font 34, minimum 26; use wider 64-unit-high controls and a second row on narrow columns. Scroll areas reserve the quantity controls and action buttons. Buy/sell callbacks and rules unchanged.
+- Static source change; compile, PlayMode and UA pending.
