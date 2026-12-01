@@ -12,6 +12,9 @@ internal static class GalaxySectorSystemYLayout2A
     // The title sits below the icon, so the two rows are slightly biased up.
     internal const float LowerRow = 0.35f;
     internal const float UpperRow = 0.75f;
+    // Extra clearance for sector 1 captions next to the bottom HUD.
+    internal const float FirstSectorLowerRow = 0.46f;
+    internal const float FirstSectorUpperRow = 0.78f;
 
     internal static Dictionary<string, Vector2> Calculate(
         IReadOnlyList<SectorConfig> sectors, float bottom, float top)
@@ -34,7 +37,9 @@ internal static class GalaxySectorSystemYLayout2A
                 // Sector 10 has source rows 6.5/6.6; normalize that existing
                 // variation instead of creating a new X ordering or straight line.
                 float t=max-min>0.0001f?Mathf.InverseLerp(min,max,system.MapPosition.y):0.5f;
-                float y=bottom+(i+Mathf.Lerp(LowerRow,UpperRow,t))*h;
+                float rowBottom = i == 0 ? FirstSectorLowerRow : LowerRow;
+                float rowTop = i == 0 ? FirstSectorUpperRow : UpperRow;
+                float y=bottom+(i+Mathf.Lerp(rowBottom,rowTop,t))*h;
                 result.Add(system.Id,new Vector2(system.MapPosition.x,y));
             }
         }
