@@ -25,6 +25,11 @@ public sealed class DebugSettings : MonoBehaviour
     [Tooltip("Неуязвимость игрока при включённом Mobile Test Mode.")]
     public bool mobileTestGodMode = true;
 
+    [Tooltip("Разблокировать все существующие маршруты при создании тестовой новой игры. Действует только при Mobile Test Mode; доступ к секторам регулируется отдельно.")]
+    public bool mobileTestUnlockAllRoutes = false;
+
+    public bool IsUnlockAllRoutesEnabled => mobileTestMode && mobileTestUnlockAllRoutes;
+
     [Tooltip("Сколько первых секторов по Order открыто в тестовой новой игре. Остальные закрыты.")]
     [Min(0)] public int mobileTestUnlockedSectorCount = 5;
 

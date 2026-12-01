@@ -19,7 +19,7 @@ public class NewGameFactory
             Galaxy = GalaxyRuntimeStateFactory.CreateNewGalaxyRuntimeState(
                 _configService.GalaxyConfig,
                 false,
-                false,
+                _configService.DebugSettings != null && _configService.DebugSettings.IsUnlockAllRoutesEnabled,
                 IsMobileTestMode,
                 _configService.DebugSettings != null ? _configService.DebugSettings.mobileTestUnlockedSectorCount : 0,
                 _configService.DebugSettings != null ? _configService.DebugSettings.mobileTestAlliedSectorCount : 0)
