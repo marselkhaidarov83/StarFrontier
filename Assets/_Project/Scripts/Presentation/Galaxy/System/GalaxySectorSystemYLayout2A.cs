@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-/// <summary>SF07 vertical projection. The original assets remain the source
+/// <summary>SF07 reference vertical projection for all supported profiles. The original assets remain the source
 /// of X, ordering and the fallback layout. No sprite, text or route styling.</summary>
 internal static class GalaxySectorSystemYLayout2A
 {

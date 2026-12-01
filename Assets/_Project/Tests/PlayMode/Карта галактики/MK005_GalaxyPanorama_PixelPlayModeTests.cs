@@ -21,7 +21,7 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
 {
     private const string PrefabPath = "Assets/_Project/Prefabs/Sector/GalaxySector_Prefab_02A.prefab";
     private const string GalaxyPath = "Assets/_Project/Content/Configs/Galaxy/galaxyConfig_01.asset";
-    private const string ShaderPath = "Assets/_Project/Tests/PlayMode/MK005PanoramaCoverage.shader";
+    private const string ShaderPath = "Assets/_Project/Tests/PlayMode/Карта галактики/MK005PanoramaCoverage.shader";
     private const int TestLayer = 31; // Unassigned in the checked-in TagManager.
     private const int BackgroundTolerance = 4; // RGB byte difference, not pixel count.
     private const int CoverageStep = 16;
@@ -95,6 +95,208 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
     public IEnumerator RealHud_NoVisibleGapOrClippedTitles([ValueSource(nameof(Profiles))] Profile profile)
     {
         yield return Run(profile,false,true);
+    }
+
+
+    // Separate from the 53 background/seam cases: real system prefab,
+    // real 51-system config, actual HUD prefabs and production fitters.
+    [UnityTest]
+    public IEnumerator SystemLayoutAndHudTypography_MatchSF07([ValueSource(nameof(Profiles))] Profile p)
+    {
+        GameObject root=null;
+        RenderTexture target=null;
+        yield return null;
+        try
+        {
+            target=new RenderTexture(p.Width,p.Height,24);
+            root=new GameObject("MK005 Systems and HUD QA");
+            root.SetActive(false);
+            var cameraObject=new GameObject("Camera");
+            cameraObject.transform.SetParent(root.transform,false);
+            cameraObject.transform.position=new Vector3(0,0,-10);
+            var camera=cameraObject.AddComponent<Camera>();
+            camera.enabled=false;
+            camera.orthographic=true;
+            camera.targetTexture=target;
+            camera.aspect=(float)p.Width/p.Height;
+            var sectorRoot=new GameObject("Sectors").transform;
+            sectorRoot.SetParent(root.transform,false);
+            var systemRoot=new GameObject("Systems").transform;
+            systemRoot.SetParent(root.transform,false);
+            var routeRoot=new GameObject("Routes").transform;
+            routeRoot.SetParent(root.transform,false);
+            var map=cameraObject.AddComponent<GalaxyMapViewFitter>();
+            Set(map,"mapCamera",camera);
+            Set(map,"fitOnEnable",false);
+            Set(map,"recalculateOnResolutionChange",false);
+            Set(map,"contentPadding",0f);
+            Set(map,"contentRoots",new[]{systemRoot,routeRoot});
+            var art=cameraObject.AddComponent<GalaxySectorVisualFitter2A>();
+            Set(art,"mapCamera",camera);
+            Set(art,"sectorNodesRoot",sectorRoot);
+            var builder=cameraObject.AddComponent<GalaxyMapSystemBuilder>();
+            var routeBuilder=cameraObject.AddComponent<GalaxyMapRoutesBuilder2A>();
+            Set(builder,"routesBuilder",routeBuilder);
+            var canvas=BuildHud(root.transform,camera,p,out var topHud,out var bottomHud);
+            Set(map,"topHudRoot",topHud);
+            Set(map,"bottomHudRoot",bottomHud);
+
+            var sectorPrefab=AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+            var systemPrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/System/SystemNodePrefab2A.prefab");
+            var routePrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Route/GalaxyRouteLineView_prefab.prefab");
+            var galaxy=AssetDatabase.LoadAssetAtPath<GalaxyConfig>(GalaxyPath);
+            Assert.That(sectorPrefab,Is.Not.Null);
+            Assert.That(systemPrefab,Is.Not.Null);
+            Assert.That(routePrefab,Is.Not.Null);
+            Assert.That(galaxy,Is.Not.Null);
+            var sectors=galaxy.Sectors.OrderBy(s=>s.Order).ToArray();
+            Assert.That(sectors.Length,Is.EqualTo(10));
+            var nodes=new List<StarSystemNodeView2A>();
+            foreach(var sector in sectors)
+            {
+                var sectorView=Object.Instantiate(sectorPrefab,sectorRoot,false).GetComponent<GalaxySectorNodeView2A>();
+                sectorView.Initialize(sector,true);
+                foreach(var config in sector.Systems)
+                {
+                    var node=Object.Instantiate(systemPrefab,systemRoot,false).GetComponent<StarSystemNodeView2A>();
+                    node.enabled=false; // no gameplay service calls in this fixture
+                    Set(node,"starSystemConfig",config);
+                    node.transform.position=config.MapPosition;
+                    Get<SpriteRenderer>(node,"starSystemImage").sprite=config.Icon;
+                    Get<SpriteRenderer>(node,"starSystemCurrentIcon").gameObject.SetActive(config.IsStartSystem);
+                    Get<SpriteRenderer>(node,"warStateIcon").gameObject.SetActive(false);
+                    Get<SpriteRenderer>(node,"fuelImage").gameObject.SetActive(false);
+                    Get<TMP_Text>(node,"fuelText").gameObject.SetActive(false);
+                    Get<TMP_Text>(node,"titleText").text=config.DisplayName;
+                    nodes.Add(node);
+                }
+            }
+            Assert.That(nodes.Count,Is.EqualTo(51));
+            Set(builder,"systemNodes",nodes.ToArray());
+            var original=nodes.ToDictionary(n=>n.SystemId,n=>n.transform.localScale);
+            var configs=nodes.ToDictionary(n=>n.SystemId,n=>n.Config);
+            var routeConfig=configs.Values.SelectMany(c=>c.Routes).First(r=>r!=null &&
+                r.FromSystem!=null && r.ToSystem!=null && configs.ContainsKey(r.FromSystem.Id) &&
+                configs.ContainsKey(r.ToSystem.Id));
+            var route=Object.Instantiate(routePrefab,routeRoot,false).GetComponent<GalaxyRouteLineView>();
+            route.Initialize(routeConfig,routeConfig.FromSystem.Id,routeConfig.ToSystem.Id,
+                routeConfig.FromSystem.MapPosition,routeConfig.ToSystem.MapPosition,0f,
+                GalaxyMapRouteVisualState.SelectedPath);
+            var routeConfigs=Get<Dictionary<string,StarSystemConfig>>(routeBuilder,"_systemConfigsById");
+            foreach(var pair in configs) routeConfigs.Add(pair.Key,pair.Value);
+            Get<Dictionary<string,GalaxyRouteLineView>>(routeBuilder,"_routeViewsByKey").Add(route.RouteKey,route);
+
+            // Representative player-facing values from the accepted SF07 view.
+            var samples=new Dictionary<string,string> {
+                {"SystemText","Система: Солярия"},{"HealthText","278 / 278"},
+                {"ShieldText","563 / 563"},{"FuelText","0 / 479"},
+                {"CargoText","125 / 159"},{"CreditsText","99 999"},{"DiamondText","10 000"},
+                {"TargetSystemText","Цель: не определена"},{"RouteSystemCountText","Прыжков:"},
+                {"RoutePriceText","Топливо:"},{"StatusText","Статус:"},
+                {"PlanetsText","Планеты:"},{"BaseText","Станция:"}
+            };
+            var hudTexts=topHud.GetComponentsInChildren<TMP_Text>(true)
+                .Concat(bottomHud.GetComponentsInChildren<TMP_Text>(true))
+                .Where(t=>samples.ContainsKey(t.name)).ToArray();
+            Assert.That(hudTexts.Length,Is.EqualTo(samples.Count));
+            var baseline=hudTexts.ToDictionary(t=>t.name,t=>new Vector2(t.fontSizeMin,t.fontSizeMax));
+            foreach(var text in hudTexts) text.text=samples[text.name];
+
+            using(GalaxyMapScreenMetrics2A.OverrideForTests(p.Width,p.Height,p.Safe))
+            {
+                root.SetActive(true);
+                foreach(var adapter in canvas.GetComponentsInChildren<SystemHudSafeAreaAdapter2A>(true))
+                    adapter.ApplySafeAreaNow();
+                Canvas.ForceUpdateCanvases();
+                Assert.That(map.FitNow(),Is.GreaterThan(0));
+                art.FitNow();
+                Rect area=ExpectedContent(p);
+                float bottom=camera.ViewportToWorldPoint(new Vector3(0,area.yMin/p.Height,10)).y;
+                float top=camera.ViewportToWorldPoint(new Vector3(0,area.yMax/p.Height,10)).y;
+                float band=(top-bottom)/10f;
+                var projected=nodes.ToDictionary(n=>n.SystemId,n=>n.transform.position);
+                float expectedScale=p.Id==7?1f:Mathf.Min(1f,(top-bottom)/
+                    Mathf.Max(map.ContentBounds.size.y,map.ContentBounds.size.x*2372.34f/1440f));
+                foreach(var sector in sectors)
+                {
+                    float min=sector.Systems.Min(c=>c.MapPosition.y);
+                    float max=sector.Systems.Max(c=>c.MapPosition.y);
+                    foreach(var config in sector.Systems)
+                    {
+                        var node=nodes.Single(n=>n.SystemId==config.Id);
+                        float t=max-min>0.0001f?(config.MapPosition.y-min)/(max-min):0.5f;
+                        float fraction=sector.Order==1?0.46f+0.32f*t:0.35f+0.40f*t;
+                        float y=bottom+(sector.Order-1+fraction)*band;
+                        Assert.That(node.transform.position.x,Is.EqualTo(config.MapPosition.x).Within(0.002f),p+" "+config.Id);
+                        Assert.That(node.transform.position.y,Is.EqualTo(y).Within(0.002f),p+" "+config.Id);
+                        Assert.That(Vector3.Distance(node.transform.localScale,original[node.SystemId]*expectedScale),
+                            Is.LessThan(0.00001f),p+" "+config.Id+" scale");
+                        var title=Get<TMP_Text>(node,"titleText");
+                        title.ForceMeshUpdate(true,true);
+                        foreach(var renderer in new[]{Get<SpriteRenderer>(node,"starSystemImage") as Renderer,
+                            title.GetComponent<Renderer>()})
+                        {
+                            var bounds=renderer.bounds;
+                            var lo=camera.WorldToViewportPoint(bounds.min);
+                            var hi=camera.WorldToViewportPoint(bounds.max);
+                            Assert.That(lo.x*p.Width,Is.GreaterThanOrEqualTo(area.xMin-1f),p+" "+config.Id+" left");
+                            Assert.That(hi.x*p.Width,Is.LessThanOrEqualTo(area.xMax+1f),p+" "+config.Id+" right");
+                            Assert.That(lo.y*p.Height,Is.GreaterThanOrEqualTo(area.yMin-1f),p+" "+config.Id+" bottom HUD");
+                            Assert.That(hi.y*p.Height,Is.LessThanOrEqualTo(area.yMax+1f),p+" "+config.Id+" top HUD");
+                        }
+                    }
+                }
+                Assert.That(Vector2.Distance(Get<Vector2>(route,"_fromPosition"),projected[route.FromSystemId]),Is.LessThan(0.002f));
+                Assert.That(Vector2.Distance(Get<Vector2>(route,"_toPosition"),projected[route.ToSystemId]),Is.LessThan(0.002f));
+                Assert.That(Get<GalaxyMapRouteVisualState>(route,"_visualState"),Is.EqualTo(GalaxyMapRouteVisualState.SelectedPath));
+
+                float fontFactor=Mathf.Min(1f,Mathf.Sqrt((float)p.Width*3120f/(p.Height*1440f)));
+                foreach(var text in hudTexts)
+                {
+                    Assert.That(text.fontSizeMin,Is.EqualTo(baseline[text.name].x*fontFactor).Within(0.01f),p+" "+text.name);
+                    Assert.That(text.fontSizeMax,Is.EqualTo(baseline[text.name].y*fontFactor).Within(0.01f),p+" "+text.name);
+                    text.ForceMeshUpdate(true,true);
+                    Assert.That(text.isTextOverflowing,Is.False,p+" "+text.name+" clipped: "+text.text);
+                }
+
+                // Repeated fit must neither compound scaling nor move the nodes.
+                map.FitNow();
+                foreach(var node in nodes)
+                {
+                    Assert.That(node.transform.position,Is.EqualTo(node.Config.MapPosition));
+                    Assert.That(node.transform.localScale,Is.EqualTo(original[node.SystemId]));
+                }
+                art.FitNow();
+                foreach(var node in nodes)
+                    Assert.That(Vector3.Distance(node.transform.position,projected[node.SystemId]),Is.LessThan(0.002f));
+            }
+
+            // Unsupported display retains the original map positions/scales.
+            using(GalaxyMapScreenMetrics2A.OverrideForTests(1000,2000,new Rect(0,0,1000,2000)))
+            {
+                camera.aspect=0.5f;
+                map.FitNow();
+                art.FitNow();
+                foreach(var node in nodes)
+                {
+                    Assert.That(node.transform.position,Is.EqualTo(node.Config.MapPosition));
+                    Assert.That(node.transform.localScale,Is.EqualTo(original[node.SystemId]));
+                }
+            }
+        }
+        finally
+        {
+            if(root!=null) Object.Destroy(root);
+            if(target!=null) { target.Release(); Object.Destroy(target); }
+        }
+        yield return null;
+    }
+
+    private static T Get<T>(object target,string field)
+    {
+        var info=target.GetType().GetField(field,BindingFlags.Instance|BindingFlags.NonPublic);
+        Assert.That(info,Is.Not.Null,field);
+        return (T)info.GetValue(target);
     }
 
     private static IEnumerator Run(Profile p,bool inject,bool withHud=false)
@@ -448,6 +650,7 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
         rect.pivot=new Vector2(0.5f,edge);
         rect.sizeDelta=new Vector2(0,220); rect.anchoredPosition=Vector2.zero;
         var adapter=safe.AddComponent<SystemHudSafeAreaAdapter2A>();
+        Set(adapter,"useGalaxyReferenceTypography",true);
         Sprite tall=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/HUD/hud_top_panel_02_sf03_tall.png");
         Sprite medium=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/HUD/hud_top_panel_02_sf04_tall.png");
         Assert.That(tall,Is.Not.Null); Assert.That(medium,Is.Not.Null);

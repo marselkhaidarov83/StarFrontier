@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -47,6 +49,8 @@ public sealed class SystemHudSafeAreaAdapter2A :
     [SerializeField] private Sprite sf03TallTopArtwork;
     [SerializeField] private Sprite sf04TallTopArtwork;
     [SerializeField] private bool reviewedBottomProfilesOnly;
+    [SerializeField] private bool useGalaxyReferenceTypography;
+    private readonly Dictionary<TMP_Text, Vector3> _galaxyFontSizes = new();
     [SerializeField] private Sprite sf15BottomArtwork;
     [SerializeField] private Sprite sf16BottomArtwork;
     private Image _originalTopArtwork;
@@ -395,6 +399,9 @@ public sealed class SystemHudSafeAreaAdapter2A :
         else
             HideInsetCaps();
 
+        if (useGalaxyReferenceTypography)
+            ApplyGalaxyReferenceTypography(effectiveSafeArea, screenWidth, screenHeight);
+
         _isApplying = false;
 
         _cachedSafeArea =
@@ -432,6 +439,33 @@ public sealed class SystemHudSafeAreaAdapter2A :
                 " to " +
                 gameObject.name +
                 ".");
+        }
+    }
+
+    // Keep the accepted SF07 TMP sizes, colors, alignment, wrapping and
+    // auto-size behavior. On narrower/taller displays cap the font's pixel
+    // size relative to screen width; on wider displays keep the original
+    // row-height limit instead of enlarging text beyond its existing slot.
+    // Only the two explicitly opted-in GalaxyScene adapters use this rule.
+    private void ApplyGalaxyReferenceTypography(Rect area, int width, int height)
+    {
+        int profile = GalaxySectorVisualFitter2A.GetPanoramaProfile(area, width, height);
+        float factor = profile == 0 || profile == 7 ? 1f :
+            Mathf.Min(1f, Mathf.Sqrt((float)width / height / (1440f / 3120f)));
+        var hud = transform.Find("PF_HudTopRoot") ?? transform.Find("PF_GalaxyHudBottomRoot");
+        if (hud == null) return;
+        foreach (var text in hud.GetComponentsInChildren<TMP_Text>(true))
+        {
+            // Transient popup header/body typography is not part of the HUD rows.
+            if (text.name == "HeaderText" || text.name == "RowsText") continue;
+            if (!_galaxyFontSizes.TryGetValue(text, out Vector3 original))
+            {
+                original = new Vector3(text.fontSize, text.fontSizeMin, text.fontSizeMax);
+                _galaxyFontSizes.Add(text, original);
+            }
+            text.fontSizeMin = original.y * factor;
+            text.fontSizeMax = original.z * factor;
+            text.fontSize = original.x * factor;
         }
     }
 

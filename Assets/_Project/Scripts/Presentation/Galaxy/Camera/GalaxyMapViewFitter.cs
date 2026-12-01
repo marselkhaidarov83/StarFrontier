@@ -279,6 +279,17 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
 
     public Rect GetUsableScreenRectForSectorArtwork() => CalculateUsableScreenRect();
 
+    // SF07 is the accepted reference: 1440 px wide, 2372.34 px of map
+    // between its HUDs. Preserve its prefab size exactly. Shorter map
+    // viewports reduce all node visuals uniformly to retain row clearance.
+    internal float GetPanoramaSystemScale(int profile, float worldHeight)
+    {
+        if (profile == 7) return 1f;
+        float referenceHeight = Mathf.Max(ContentBounds.size.y + contentPadding * 2f,
+            (ContentBounds.size.x + contentPadding * 2f) * (2372.34f / 1440f));
+        return referenceHeight > 0f ? Mathf.Clamp01(worldHeight / referenceHeight) : 1f;
+    }
+
     private static bool Approximately(Rect a, Rect b) =>
         Mathf.Abs(a.xMin-b.xMin)<0.25f && Mathf.Abs(a.xMax-b.xMax)<0.25f &&
         Mathf.Abs(a.yMin-b.yMin)<0.25f && Mathf.Abs(a.yMax-b.yMax)<0.25f;

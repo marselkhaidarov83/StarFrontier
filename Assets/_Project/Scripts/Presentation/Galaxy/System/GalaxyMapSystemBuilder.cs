@@ -66,10 +66,12 @@ public class GalaxyMapSystemBuilder : CustomMonoBehaviour
 
     private bool isInitialized;
     private Dictionary<string, Vector2> _projectedPositions;
+    private readonly Dictionary<StarSystemNodeView2A, Vector3> _originalNodeScales = new();
 
-    // Presentation only. Preserve every original X, prefab scale, child
-    // transform, title/fuel style, state, and collider geometry.
-    internal void ApplySectorVerticalPositions(SectorConfig[] sectors, float bottom, float top)
+    // Presentation only. Preserve original X, ordering and child geometry.
+    // The entire node (including its click target) scales uniformly only
+    // when the available band height is smaller than the SF07 reference.
+    internal void ApplySectorVerticalPositions(SectorConfig[] sectors, float bottom, float top, float visualScale = 1f)
     {
         if (systemNodes == null || systemNodes.Length == 0) return;
         var positions = GalaxySectorSystemYLayout2A.Calculate(sectors, bottom, top);
@@ -79,6 +81,12 @@ public class GalaxyMapSystemBuilder : CustomMonoBehaviour
         foreach (var node in systemNodes)
         {
             Vector2 position = positions[node.SystemId];
+            if (!_originalNodeScales.TryGetValue(node, out Vector3 originalScale))
+            {
+                originalScale = node.transform.localScale;
+                _originalNodeScales.Add(node, originalScale);
+            }
+            node.transform.localScale = originalScale * visualScale;
             node.transform.position = new Vector3(position.x, position.y, node.transform.position.z);
         }
         _projectedPositions = positions;
@@ -94,8 +102,11 @@ public class GalaxyMapSystemBuilder : CustomMonoBehaviour
                 if (node == null || node.Config == null) continue;
                 Vector2 original = node.Config.MapPosition;
                 node.transform.position = new Vector3(original.x, original.y, node.transform.position.z);
+                if (_originalNodeScales.TryGetValue(node, out Vector3 originalScale))
+                    node.transform.localScale = originalScale;
             }
         _projectedPositions = null;
+        _originalNodeScales.Clear();
         routesBuilder?.SetProjectedSystemPositions(null);
     }
 

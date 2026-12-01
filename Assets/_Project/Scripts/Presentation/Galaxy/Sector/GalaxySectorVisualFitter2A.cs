@@ -231,13 +231,13 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
             node.PositionPanoramaTitle(pos);
         }
         var systems = GetComponent<GalaxyMapSystemBuilder>();
-        if (profile == 7 && systems != null)
+        if (systems != null)
         {
             var sectors = new SectorConfig[10];
             for (int i = 0; i < sectors.Length; i++) sectors[i] = ordered[i].PanoramaConfig;
-            systems.ApplySectorVerticalPositions(sectors, bottom.y, top.y);
+            systems.ApplySectorVerticalPositions(sectors, bottom.y, top.y,
+                viewFitter.GetPanoramaSystemScale(profile, top.y - bottom.y));
         }
-        else systems?.RestoreOriginalSystemPositions();
         return true;
     }
 
