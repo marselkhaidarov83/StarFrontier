@@ -236,7 +236,8 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
             var sectors = new SectorConfig[ordered.Length];
             for (int i = 0; i < ordered.Length; i++) sectors[i] = ordered[i].PanoramaConfig;
             systemBuilder?.ApplySf07MapLayout(sectors,
-                Rect.MinMaxRect(bottom.x, bottom.y, top.x, top.y));
+                Rect.MinMaxRect(bottom.x, bottom.y, top.x, top.y),
+                viewFitter.GetSf07HudFontPixels() * (top.y-bottom.y)/area.height);
         }
         else systemBuilder?.RestoreLegacyMapLayout();
         return true;

@@ -287,6 +287,28 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
 
     public Rect GetUsableScreenRectForSectorArtwork() => CalculateUsableScreenRect();
 
+    // Reference the actual bottom HUD text, not its raw Inspector font size:
+    // world TMP and UI TMP use different units and CanvasScaler changes pixels.
+    internal TMP_Text GetSf07HudFontReference()
+    {
+        if (bottomHudRoot == null) return null;
+        foreach (var label in bottomHudRoot.GetComponentsInChildren<TMP_Text>(true))
+            if (label.name == "PlanetsText") return label;
+        return null;
+    }
+
+    internal float GetSf07HudFontPixels()
+    {
+        var label = GetSf07HudFontReference();
+        if (label == null) return 0f;
+        Canvas canvas = label.GetComponentInParent<Canvas>();
+        RectTransform root = canvas != null ? canvas.rootCanvas.transform as RectTransform : null;
+        if (root == null || root.rect.height <= 0f) return 0f;
+        label.ForceMeshUpdate(true, false);
+        float units = root.InverseTransformVector(label.transform.TransformVector(Vector3.up)).magnitude;
+        return label.fontSize * units * GalaxyMapScreenMetrics2A.Height / root.rect.height;
+    }
+
     private static bool Approximately(Rect a, Rect b) =>
         Mathf.Abs(a.xMin-b.xMin)<0.25f && Mathf.Abs(a.xMax-b.xMax)<0.25f &&
         Mathf.Abs(a.yMin-b.yMin)<0.25f && Mathf.Abs(a.yMax-b.yMax)<0.25f;

@@ -14,6 +14,12 @@ internal sealed class GalaxySystemLayout2A
         internal Vector3 Position, Scale;
         internal Vector2 Center;
         internal float BandHeight, CellLeft, CellRight;
+        internal bool Upper;
+        internal int Sector;
+        internal float IconWidth, MarkerWidth, TitleScale;
+        internal Rect ArtBox, TitleBox;
+        internal Vector2 TitleSize;
+        internal readonly List<Rect> Parts = new();
         internal readonly List<VisualSnapshot> Visuals = new();
         internal CircleCollider2D Collider;
         internal float ColliderRadius;
@@ -37,15 +43,21 @@ internal sealed class GalaxySystemLayout2A
     private readonly List<Entry> _entries = new();
     internal readonly Dictionary<string, Vector2> Positions = new();
     internal readonly Dictionary<string, Rect> Obstacles = new();
+    internal readonly Dictionary<string, List<Rect>> VisualParts = new();
+    private static readonly Dictionary<Sprite, Rect> AlphaRects = new();
+    internal readonly List<string> PlacementIssues = new();
     internal readonly Rect Area;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ClearAlphaCache() => AlphaRects.Clear();
 
     private GalaxySystemLayout2A(Rect area) { Area = area; }
 
     internal static GalaxySystemLayout2A TryApply(
-        IReadOnlyList<StarSystemNodeView2A> nodes, IReadOnlyList<SectorConfig> sectors, Rect area)
+        IReadOnlyList<StarSystemNodeView2A> nodes, IReadOnlyList<SectorConfig> sectors, Rect area, float hudFontWorld)
     {
         if (nodes == null || sectors == null || sectors.Count != 10 ||
-            area.width <= 0f || area.height <= 0f) return null;
+            area.width <= 0f || area.height <= 0f || hudFontWorld <= 0f) return null;
         var byId = new Dictionary<string, StarSystemNodeView2A>();
         foreach (var node in nodes)
         {
@@ -91,30 +103,228 @@ internal sealed class GalaxySystemLayout2A
                 Vector2 center=new Vector2(x,area.yMin+(i+(upper?0.815f:0.315f))*bandHeight);
                 result._entries.Add(new Entry { Node=node, Position=node.transform.position,
                     Scale=node.transform.localScale, Center=center, BandHeight=bandHeight,
-                    CellLeft=x-half, CellRight=x+half });
+                    CellLeft=x-half, CellRight=x+half, Upper=upper, Sector=i });
             }
         }
         if (used.Count != byId.Count) return null; // no partial projection
 
-        // Use the same effective font size for every name. The longest
-        // full name determines the common scale, not each individual title.
-        float titleScale=result._entries.Min(e=>
-        {
-            var label=e.Node.LayoutTitle;
-            if(label==null) return float.PositiveInfinity;
-            Vector2 size=label.GetPreferredValues(e.Node.Config.DisplayName,
-                float.PositiveInfinity,float.PositiveInfinity);
-            return Mathf.Min((e.CellRight-e.CellLeft)*0.95f/Mathf.Max(0.01f,size.x*1.04f),
-                bandHeight*0.135f/Mathf.Max(0.01f,size.y*1.04f));
-        });
-        if(float.IsInfinity(titleScale)||float.IsNaN(titleScale)||titleScale<=0f) return null;
+        foreach (var e in result._entries)
+            result.PrepareEntry(e,hudFontWorld);
+        for(int i=0;i<10;i++)
+            result.PlaceSector(result._entries.Where(e=>e.Sector==i).ToArray(),i);
         foreach (var e in result._entries)
         {
             e.Node.transform.position = new Vector3(e.Center.x, e.Center.y, e.Position.z);
-            result.ApplyCompactVisuals(e,titleScale);
+            result.ApplyCompactVisuals(e,e.TitleScale);
             result.Positions.Add(e.Node.SystemId, e.Center);
         }
+        if(result.PlacementIssues.Count>0)
+            Debug.LogWarning("SF07 layout constraints: "+string.Join("; ",result.PlacementIssues));
         return result;
+    }
+
+    // Sprite assets are non-readable. Read a small GPU copy once per distinct
+    // sprite; reserve alpha-visible pixels plus a one-texel safety margin.
+    // The full sprite size and scale remain exactly as accepted by the owner.
+    internal static Rect VisibleSpriteRect(Sprite sprite)
+    {
+        if(sprite==null) return new Rect(-.5f,-.5f,1f,1f);
+        if(AlphaRects.TryGetValue(sprite,out var cached)) return cached;
+        Rect result=new Rect(-.5f,-.5f,1f,1f);
+        if(!sprite.packed && sprite.texture!=null &&
+            SystemInfo.graphicsDeviceType!=UnityEngine.Rendering.GraphicsDeviceType.Null)
+        {
+            const int n=256;
+            var target=RenderTexture.GetTemporary(n,n,0,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Linear);
+            var prior=RenderTexture.active;
+            Texture2D copy=null;
+            try
+            {
+                Rect r=sprite.rect;
+                var tex=sprite.texture;
+                Graphics.Blit(tex,target,new Vector2(r.width/tex.width,r.height/tex.height),
+                    new Vector2(r.x/tex.width,r.y/tex.height));
+                RenderTexture.active=target;
+                copy=new Texture2D(n,n,TextureFormat.RGBA32,false,true);
+                copy.ReadPixels(new Rect(0,0,n,n),0,0,false);
+                var pixels=copy.GetPixels32();
+                int x0=n,y0=n,x1=-1,y1=-1;
+                for(int y=0;y<n;y++) for(int x=0;x<n;x++)
+                {
+                    if(pixels[y*n+x].a<8) continue;
+                    x0=Mathf.Min(x0,x); x1=Mathf.Max(x1,x);
+                    y0=Mathf.Min(y0,y); y1=Mathf.Max(y1,y);
+                }
+                if(x1>=x0 && y1>=y0)
+                    result=Rect.MinMaxRect(Mathf.Max(0,x0-1)/(float)n-.5f,
+                        Mathf.Max(0,y0-1)/(float)n-.5f,
+                        Mathf.Min(n,x1+2)/(float)n-.5f,Mathf.Min(n,y1+2)/(float)n-.5f);
+            }
+            finally
+            {
+                RenderTexture.active=prior;
+                RenderTexture.ReleaseTemporary(target);
+                if(copy!=null) UnityEngine.Object.Destroy(copy);
+            }
+        }
+        AlphaRects[sprite]=result;
+        return result;
+    }
+
+    private static Rect Union(Rect a,Rect b)=>Rect.MinMaxRect(Mathf.Min(a.xMin,b.xMin),
+        Mathf.Min(a.yMin,b.yMin),Mathf.Max(a.xMax,b.xMax),Mathf.Max(a.yMax,b.yMax));
+    private static Rect Translate(Rect r,Vector2 v)=>new Rect(r.position+v,r.size);
+    private static Rect Centered(Vector2 c,float w,float h)=>new Rect(c-new Vector2(w,h)*.5f,new Vector2(w,h));
+
+    internal static Rect VisibleFittedRect(Sprite sprite,float width,float height)
+    {
+        if(sprite==null) return Centered(Vector2.zero,width,height);
+        Vector3 size=sprite.bounds.size;
+        float k=Mathf.Min(width/Mathf.Max(size.x,.000001f),height/Mathf.Max(size.y,.000001f));
+        Rect a=VisibleSpriteRect(sprite);
+        return Rect.MinMaxRect(a.xMin*size.x*k,a.yMin*size.y*k,a.xMax*size.x*k,a.yMax*size.y*k);
+    }
+
+    private void PrepareEntry(Entry e,float hudFontWorld)
+    {
+        float h=e.BandHeight;
+        float cellWidth=e.CellRight-e.CellLeft;
+        e.IconWidth=Mathf.Min(h*.94f,cellWidth*.88f);
+        e.MarkerWidth=Mathf.Min(h*.96f,cellWidth*.90f);
+        bool hasArt=false;
+        e.Node.VisitLayoutSprites((r,s)=>
+        {
+            if(r==null||s==null) return;
+            if(r!=e.Node.LayoutMainIcon && r!=e.Node.LayoutCurrentIcon) return;
+            float w=r==e.Node.LayoutMainIcon?e.IconWidth:e.MarkerWidth;
+            Rect box=VisibleFittedRect(s,w*Sf07ArtworkScale,h*.35f*Sf07ArtworkScale);
+            e.ArtBox=hasArt?Union(e.ArtBox,box):box;
+            hasArt=true;
+        });
+        if(!hasArt) e.ArtBox=Centered(Vector2.zero,e.IconWidth*2f,h*.70f);
+        float badgeWidth=Mathf.Min(h*.20f,e.IconWidth*.35f);
+        float badgeX=e.IconWidth*.5f-badgeWidth*.5f;
+        e.ArtBox=Union(e.ArtBox,Centered(new Vector2(badgeX,0f),badgeWidth,h*.35f));
+        var title=e.Node.LayoutTitle;
+        // TextMeshPro (3D) font units are 0.1 of TextMeshProUGUI units.
+        // Match effective font size to the live HUD reference, not a per-name fit.
+        e.TitleScale=hudFontWorld/Mathf.Max(.001f,title.fontSize*(title is TextMeshProUGUI?1f:.1f));
+        Vector2 pref=title.GetPreferredValues(e.Node.Config.DisplayName,float.PositiveInfinity,float.PositiveInfinity);
+        e.TitleSize=Vector2.Max(pref*1.04f,new Vector2(.01f,.01f))*e.TitleScale;
+        float gap=h*.025f;
+        e.TitleBox=Centered(new Vector2(0,e.ArtBox.yMin-gap-e.TitleSize.y*.5f),e.TitleSize.x,e.TitleSize.y);
+        e.Parts.Add(e.ArtBox);
+        e.Parts.Add(e.TitleBox);
+    }
+
+    // Search positions, not sizes. Never silently shrink the accepted artwork
+    // or the HUD-sized font. Every band has its own bounds and the two rows
+    // retain a shared Y. Use individual artwork/title boxes, not the empty
+    // corners of the union, when minimizing collisions.
+    private void PlaceSector(Entry[] entries,int sector)
+    {
+        if(entries.Length==0) return;
+        float h=Area.height/10f;
+        float margin=h*.025f;
+        Rect band=Rect.MinMaxRect(Area.xMin+margin,Area.yMin+sector*h+margin,
+            Area.xMax-margin,Area.yMin+(sector+1)*h-margin);
+        var lower=entries.Where(e=>!e.Upper).OrderBy(e=>e.Center.x).ToArray();
+        var upper=entries.Where(e=>e.Upper).OrderBy(e=>e.Center.x).ToArray();
+        var preferred=entries.ToDictionary(e=>e,e=>e.Center);
+        foreach(var row in new[]{lower,upper})
+        {
+            if(row.Length==0) continue;
+            for(int j=0;j<row.Length;j++)
+            {
+                var e=row[j];
+                Rect ext=Union(e.ArtBox,e.TitleBox);
+                float left=band.xMin-ext.xMin, right=band.xMax-ext.xMax;
+                // Widen the 3-node row toward both edges; keep the 2-node
+                // row staggered between those columns.
+                float x=row.Length==1?band.center.x:
+                    row.Length>=3?Mathf.Lerp(left,right,j/(float)(row.Length-1)):
+                    Mathf.Lerp(band.xMin,band.xMax,(j+.5f)/row.Length);
+                if(left<=right) x=Mathf.Clamp(x,left,right);
+                preferred[e]=new Vector2(x,preferred[e].y);
+                e.Center=preferred[e];
+            }
+        }
+        // Shared row intervals ensure the visible top/bottom and full names
+        // stay inside the nominal sector (including the first/last HUD edge).
+        Vector2 Range(Entry[] row)
+        {
+            if(row.Length==0) return new Vector2(band.yMin,band.yMax);
+            float min=row.Max(e=>band.yMin-Mathf.Min(e.ArtBox.yMin,e.TitleBox.yMin));
+            float max=row.Min(e=>band.yMax-Mathf.Max(e.ArtBox.yMax,e.TitleBox.yMax));
+            return new Vector2(min,max);
+        }
+        Vector2 lr=Range(lower),ur=Range(upper);
+        float ClampRange(float value,Vector2 r)=>r.x<=r.y?Mathf.Clamp(value,r.x,r.y):(r.x+r.y)*.5f;
+        void SetRow(Entry[] row,float y) { foreach(var e in row) e.Center=new Vector2(e.Center.x,y); }
+        SetRow(lower,ClampRange(lr.x,lr)); SetRow(upper,ClampRange(ur.y,ur));
+        float Score()
+        {
+            float score=0f;
+            for(int i=0;i<entries.Length;i++)
+            {
+                var e=entries[i];
+                foreach(var local in e.Parts)
+                {
+                    Rect r=Translate(local,e.Center);
+                    score+=100000f*(Mathf.Max(0,band.xMin-r.xMin)+Mathf.Max(0,r.xMax-band.xMax)
+                        +Mathf.Max(0,band.yMin-r.yMin)+Mathf.Max(0,r.yMax-band.yMax))/h;
+                    for(int j=0;j<i;j++) foreach(var other in entries[j].Parts)
+                    {
+                        Rect q=Translate(other,entries[j].Center);
+                        float w=Mathf.Min(r.xMax,q.xMax)-Mathf.Max(r.xMin,q.xMin);
+                        float v=Mathf.Min(r.yMax,q.yMax)-Mathf.Max(r.yMin,q.yMin);
+                        if(w>0f&&v>0f) score+=1000f+1000f*w*v/(h*h);
+                    }
+                }
+                float dx=(e.Center.x-preferred[e].x)/h;
+                score+=dx*dx;
+            }
+            if(lower.Length>0 && upper.Length>0 && lower[0].Center.y>=upper[0].Center.y)
+                score+=100000f;
+            foreach(var row in new[]{lower,upper})
+                for(int j=1;j<row.Length;j++)
+                    if(row[j].Center.x<=row[j-1].Center.x) score+=100000f;
+            // Preserve the full legacy alternating left-to-right sequence.
+            for(int j=1;j<entries.Length;j++)
+                if(entries[j].Center.x<=entries[j-1].Center.x) score+=100000f;
+            return score;
+        }
+        for(int pass=0;pass<4;pass++)
+        {
+            foreach(var row in new[]{lower,upper})
+            {
+                if(row.Length==0) continue;
+                Vector2 range=row==lower?lr:ur;
+                float bestY=row[0].Center.y,best=Score();
+                for(int s=0;s<=16;s++)
+                {
+                    float y=ClampRange(Mathf.Lerp(range.x,range.y,s/16f),range);
+                    SetRow(row,y); float v=Score();
+                    if(v<best-.0001f){best=v;bestY=y;}
+                }
+                SetRow(row,bestY);
+            }
+            foreach(var e in entries)
+            {
+                Rect ext=Union(e.ArtBox,e.TitleBox);
+                float min=band.xMin-ext.xMin,max=band.xMax-ext.xMax;
+                if(min>max) continue;
+                float oldY=e.Center.y,bestX=e.Center.x,best=Score();
+                for(int s=0;s<=48;s++)
+                {
+                    float x=Mathf.Lerp(min,max,s/48f);
+                    e.Center=new Vector2(x,oldY); float v=Score();
+                    if(v<best-.0001f){best=v;bestX=x;}
+                }
+                e.Center=new Vector2(bestX,oldY);
+            }
+        }
+        if(Score()>=1000f) PlacementIssues.Add("sector "+(sector+1)+" has residual overlap or insufficient room");
     }
 
     // SF07 has two half-height rows per sector. Allocate independent slots
@@ -140,18 +350,17 @@ internal sealed class GalaxySystemLayout2A
         // Consistent vertical composition: wide artwork, centered name
         // underneath, small status badges on the side. No lateral titles,
         // word splitting, or per-name font-size variation.
-        float cellWidth=e.CellRight-e.CellLeft;
-        float iconWidth=Mathf.Min(h*0.94f,cellWidth*0.88f);
+        float iconWidth=e.IconWidth;
         float iconHeight=h*0.35f;
-        float markerWidth=Mathf.Min(h*0.96f,cellWidth*0.90f);
+        float markerWidth=e.MarkerWidth;
         float badgeWidth=Mathf.Min(h*0.20f,iconWidth*0.35f);
         float badgeX=iconWidth*0.5f-badgeWidth*0.5f;
         var warCenter=e.Center+new Vector2(badgeX,h*0.115f);
         var fuelCenter=e.Center+new Vector2(badgeX,-h*0.115f);
         n.RefreshCompactLayout=()=>
         {
-            // Owner requested exactly 2x artwork versus the preceding SF07 layout.
-            // Do not resize the root, labels or badges, or move route endpoints.
+            // Owner accepted the exact 2x artwork size.
+            // Preserve accepted artwork size while the layout moves the centers.
             FitSprite(n.LayoutMainIcon,e.Center,iconWidth*Sf07ArtworkScale,iconHeight*Sf07ArtworkScale);
             FitSprite(n.LayoutCurrentIcon,e.Center,markerWidth*Sf07ArtworkScale,h*0.35f*Sf07ArtworkScale);
             FitSprite(n.LayoutWarIcon,warCenter,badgeWidth,h*0.12f);
@@ -159,18 +368,12 @@ internal sealed class GalaxySystemLayout2A
         };
         n.RefreshCompactLayout();
 
-        // The row spans [center-0.315h, center+0.185h]. Give the
-        // caption a separate band [center-0.3125h, center-0.1775h].
-        float titleWidth=FitUniformTitle(n.LayoutTitle,n.Config.DisplayName,
-            e.Center-new Vector2(0,h*0.245f),titleScale);
-        FitLabel(n.LayoutFuelText,"9999",fuelCenter,badgeWidth*0.88f,h*0.10f);
+        FitUniformTitle(n.LayoutTitle,n.Config.DisplayName,e.Center+e.TitleBox.center,titleScale);
+        FitLabel(n.LayoutFuelText,"9999",fuelCenter,badgeWidth*.88f,h*.10f);
 
-        // Conservative envelope includes the enlarged artwork, even if its
-        // outer pixels are transparent. Keep existing collision QA strict.
-        float half=Mathf.Max(markerWidth*Sf07ArtworkScale,titleWidth)*0.5f;
-        float verticalHalf=h*0.175f*Sf07ArtworkScale;
-        Obstacles.Add(n.SystemId,Rect.MinMaxRect(e.Center.x-half,e.Center.y-Mathf.Max(h*0.3125f,verticalHalf),
-            e.Center.x+half,e.Center.y+verticalHalf));
+        var parts=e.Parts.Select(r=>Translate(r,e.Center)).ToList();
+        VisualParts.Add(n.SystemId,parts);
+        Obstacles.Add(n.SystemId,Union(parts[0],parts[1]));
     }
 
     private static float FitUniformTitle(TMP_Text label,string sample,Vector2 center,float scale)
@@ -272,14 +475,17 @@ internal sealed class GalaxySystemLayout2A
         foreach (var pair in Obstacles)
         {
             if (pair.Key == from || pair.Key == to) continue;
-            Rect r = pair.Value;
-            r = Rect.MinMaxRect(r.xMin-clearance,r.yMin-clearance,r.xMax+clearance,r.yMax+clearance);
-            if (r.xMin>max.x || r.xMax<min.x || r.yMin>max.y || r.yMax<min.y) continue;
-            for (int i=1;i<=steps;i++)
+            var boxes=VisualParts.TryGetValue(pair.Key,out var parts)?parts:new List<Rect>{pair.Value};
+            bool hit=false;
+            foreach(var box in boxes)
             {
-                if (!Intersects(points[i-1],points[i],r)) continue;
-                hits++; break;
+                Rect r=Rect.MinMaxRect(box.xMin-clearance,box.yMin-clearance,box.xMax+clearance,box.yMax+clearance);
+                if(r.xMin>max.x || r.xMax<min.x || r.yMin>max.y || r.yMax<min.y) continue;
+                for(int i=1;i<=steps;i++)
+                    if(Intersects(points[i-1],points[i],r)){hit=true;break;}
+                if(hit) break;
             }
+            if(hit) hits++;
         }
         return (outside ? 10000 : 0)+hits;
     }

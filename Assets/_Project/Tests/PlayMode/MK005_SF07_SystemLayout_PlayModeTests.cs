@@ -147,7 +147,6 @@ public sealed class MK005_SF07_SystemLayout_PlayModeTests
     {
         Build();
         Fit07();
-        AssertPlacement();
         Assert.That(SystemInfo.graphicsDeviceType,Is.Not.EqualTo(GraphicsDeviceType.Null));
         var folder=Path.GetFullPath(Path.Combine(Application.dataPath,"..","Logs","MK005_SF07_SystemLayout",
             DateTime.UtcNow.ToString("yyyyMMdd_HHmmss_fff")));
@@ -176,6 +175,8 @@ public sealed class MK005_SF07_SystemLayout_PlayModeTests
             TestContext.WriteLine(folder);
         }
         finally { Object.Destroy(readback); }
+        // Keep screenshots available even when a layout constraint fails.
+        AssertPlacement();
     }
 
     [Test]
@@ -311,18 +312,26 @@ public sealed class MK005_SF07_SystemLayout_PlayModeTests
         Fit07();
         AssertPlacement();
         float fontScale=_nodes[0].LayoutTitle.transform.lossyScale.y*_nodes[0].LayoutTitle.fontSize;
+        var hudFont=_map.GetSf07HudFontReference();
+        Assert.That(hudFont,Is.Not.Null);
+        hudFont.ForceMeshUpdate(true,false);
+        var root=(RectTransform)hudFont.GetComponentInParent<Canvas>().rootCanvas.transform;
+        float hudUnits=root.InverseTransformVector(hudFont.transform.TransformVector(Vector3.up)).magnitude;
+        float hudPixels=hudFont.fontSize*hudUnits*Profile.Height/root.rect.height;
+        float worldPixels=Profile.Height/(2f*_camera.orthographicSize);
+        Assert.That(fontScale*.1f*worldPixels,Is.EqualTo(hudPixels).Within(1f),"screen font size equals PlanetsText");
         foreach(var n in _nodes)
         {
             AssertVisibleSize(n,n.LayoutMainIcon);
             n.LayoutTitle.ForceMeshUpdate(true,true);
             var title=PixelRect(n.LayoutTitle.GetComponent<Renderer>().bounds);
-            var icon=PixelRect(n.LayoutMainIcon.bounds);
+            var icon=PixelRect(VisibleBounds(n.LayoutMainIcon));
             Assert.That(title.height,Is.GreaterThanOrEqualTo(16f),n.SystemId+" actual title height");
             Assert.That(n.LayoutTitle.textInfo.lineCount,Is.EqualTo(1),n.SystemId+" title line count");
             Assert.That(n.LayoutTitle.transform.lossyScale.y*n.LayoutTitle.fontSize,
                 Is.EqualTo(fontScale).Within(0.0001f),n.SystemId+" common font scale");
             Assert.That(title.center.x,Is.EqualTo(icon.center.x).Within(3f),n.SystemId+" centered title");
-            Assert.That(title.yMax,Is.LessThanOrEqualTo(icon.yMin+1f),n.SystemId+" title below icon");
+            Assert.That(title.yMax,Is.LessThanOrEqualTo(icon.yMin-1f),n.SystemId+" title below visible icon");
         }
         _systems.RestoreLegacyMapLayout();
         foreach(var n in _nodes)
@@ -346,11 +355,20 @@ public sealed class MK005_SF07_SystemLayout_PlayModeTests
         foreach(var sector in _sectors)
         {
             var members=sector.Systems.Select(c=>_nodes.Single(n=>n.SystemId==c.Id)).ToArray();
-            int maxRow=members.GroupBy(n=>n.transform.position.y).Max(g=>g.Count());
-            float pitch=layout.Area.width/maxRow;
-            foreach(var n in members)
+            var ordered=members.OrderBy(n=>n.Config.MapPosition.x).ThenBy(n=>n.SystemId,StringComparer.Ordinal).ToArray();
+            float minY=ordered.Min(n=>n.Config.MapPosition.y),maxY=ordered.Max(n=>n.Config.MapPosition.y);
+            bool[] rows=ordered.Select((n,j)=>maxY-minY>.001f?n.Config.MapPosition.y>(minY+maxY)*.5f:j%2==1).ToArray();
+            int lowCount=rows.Count(v=>!v),highCount=rows.Count(v=>v);
+            float pitch=layout.Area.width/Mathf.Max(lowCount,highCount);
+            int lowRank=0,highRank=0;
+            for(int j=0;j<ordered.Length;j++)
             {
-                float x=n.transform.position.x;
+                var n=ordered[j];
+                bool upper=rows[j];
+                int count=upper?highCount:lowCount;
+                int rank=upper?highRank++:lowRank++;
+                float offset=lowCount==highCount&&count>1?(upper ? .10f : -.10f)*pitch:0f;
+                float x=layout.Area.center.x+(rank-(count-1)*.5f)*pitch+offset;
                 float half=Mathf.Min(pitch*0.5f,Mathf.Min(x-layout.Area.xMin,layout.Area.xMax-x));
                 float oldWidth=Mathf.Min(h*0.94f,2f*half*0.88f);
                 float oldHeight=h*0.35f;
@@ -365,55 +383,121 @@ public sealed class MK005_SF07_SystemLayout_PlayModeTests
         }
     }
 
+    [Test]
+    public void SF07_TitleGlyphHeight_MatchesBottomHudAtNativeResolution()
+    {
+        Build();
+        Fit07();
+        var hud=_map.GetSf07HudFontReference();
+        Assert.That(hud,Is.Not.Null);
+        hud.ForceMeshUpdate(true,false);
+        float size=hud.fontSize;
+        string original=hud.text;
+        bool auto=hud.enableAutoSizing;
+        var title=_nodes[0].LayoutTitle;
+        string oldTitle=title.text;
+        try
+        {
+            // Compare the same rendered glyph, rather than raw Inspector values.
+            hud.enableAutoSizing=false;
+            hud.fontSize=size;
+            hud.text="М";
+            title.text="М";
+            hud.ForceMeshUpdate(true,true);
+            title.ForceMeshUpdate(true,true);
+            var root=(RectTransform)hud.GetComponentInParent<Canvas>().rootCanvas.transform;
+            var hc=hud.textInfo.characterInfo[0];
+            float h1=root.InverseTransformPoint(hud.transform.TransformPoint(hc.topLeft)).y;
+            float h0=root.InverseTransformPoint(hud.transform.TransformPoint(hc.bottomLeft)).y;
+            float hp=Mathf.Abs(h1-h0)*Profile.Height/root.rect.height;
+            var tc=title.textInfo.characterInfo[0];
+            float t1=_camera.WorldToViewportPoint(title.transform.TransformPoint(tc.topLeft)).y;
+            float t0=_camera.WorldToViewportPoint(title.transform.TransformPoint(tc.bottomLeft)).y;
+            float tp=Mathf.Abs(t1-t0)*Profile.Height;
+            Assert.That(hp,Is.GreaterThan(0f));
+            Assert.That(tp,Is.EqualTo(hp).Within(1.5f),"actual rendered glyph height");
+        }
+        finally
+        {
+            hud.text=original; hud.fontSize=size; hud.enableAutoSizing=auto;
+            title.text=oldTitle;
+        }
+    }
+
+    private static Bounds VisibleBounds(SpriteRenderer renderer)
+    {
+        Bounds full=renderer.bounds;
+        Rect alpha=GalaxySystemLayout2A.VisibleSpriteRect(renderer.sprite);
+        Vector3 min=new Vector3(full.center.x+alpha.xMin*full.size.x,
+            full.center.y+alpha.yMin*full.size.y,full.min.z);
+        Vector3 max=new Vector3(full.center.x+alpha.xMax*full.size.x,
+            full.center.y+alpha.yMax*full.size.y,full.max.z);
+        var result=new Bounds(); result.SetMinMax(min,max); return result;
+    }
+
     private void AssertPlacement()
     {
         Assert.That(_nodes.Length,Is.EqualTo(51));
         var layout=Field<GalaxySystemLayout2A>(_systems,"_sf07Layout");
         Assert.That(layout,Is.Not.Null);
         Assert.That(layout.Positions.Count,Is.EqualTo(51));
-        var boxes=new List<Rect>();
+        var errors=new List<string>();
+        var all=new List<(string id,Rect rect)>();
         for(int i=0;i<10;i++)
         {
-            var imageRenderer=_bands[i].SectorImageRenderer;
-            bool wasVisible=imageRenderer.gameObject.activeSelf;
-            imageRenderer.gameObject.SetActive(true);
-            Bounds image=imageRenderer.bounds;
-            imageRenderer.gameObject.SetActive(wasVisible);
-            float low=Mathf.Max(image.min.y,layout.Area.yMin);
-            float high=Mathf.Min(image.max.y,layout.Area.yMax);
+            float low=layout.Area.yMin+i*layout.Area.height/10f;
+            float high=layout.Area.yMin+(i+1)*layout.Area.height/10f;
+            var sectorBoxes=new List<Rect>();
             foreach(var config in _sectors[i].Systems)
             {
                 var node=_nodes.Single(n=>n.SystemId==config.Id);
-                Rect box=layout.Obstacles[node.SystemId];
-                // Check actual sprite bounds and text rectangles independently
-                // from the planned obstacle envelope.
+                var actual=new List<Rect>();
                 foreach(var renderer in node.GetComponentsInChildren<SpriteRenderer>(false))
                 {
                     if(renderer.sprite==null || !renderer.enabled) continue;
-                    Bounds visual=renderer.bounds;
-                    Assert.That(visual.min.x,Is.GreaterThanOrEqualTo(box.xMin-Eps),config.Id+" sprite left");
-                    Assert.That(visual.max.x,Is.LessThanOrEqualTo(box.xMax+Eps),config.Id+" sprite right");
-                    Assert.That(visual.min.y,Is.GreaterThanOrEqualTo(box.yMin-Eps),config.Id+" sprite bottom");
-                    Assert.That(visual.max.y,Is.LessThanOrEqualTo(box.yMax+Eps),config.Id+" sprite top");
+                    Bounds visual=VisibleBounds(renderer);
+                    actual.Add(Rect.MinMaxRect(visual.min.x,visual.min.y,visual.max.x,visual.max.y));
                 }
                 var corners=new Vector3[4];
                 foreach(var label in node.GetComponentsInChildren<TMP_Text>(false))
                 {
+                    if(string.IsNullOrEmpty(label.text)) continue;
                     label.rectTransform.GetWorldCorners(corners);
-                    foreach(var corner in corners)
-                    {
-                        Assert.That(corner.x,Is.InRange(box.xMin-Eps,box.xMax+Eps),config.Id+" label x");
-                        Assert.That(corner.y,Is.InRange(box.yMin-Eps,box.yMax+Eps),config.Id+" label y");
-                    }
+                    actual.Add(Rect.MinMaxRect(corners.Min(c=>c.x),corners.Min(c=>c.y),
+                        corners.Max(c=>c.x),corners.Max(c=>c.y)));
                 }
-                Assert.That(box.yMin,Is.GreaterThanOrEqualTo(low-Eps),config.Id);
-                Assert.That(box.yMax,Is.LessThanOrEqualTo(high+Eps),config.Id);
-                Assert.That(box.xMin,Is.GreaterThanOrEqualTo(image.min.x-Eps),config.Id);
-                Assert.That(box.xMax,Is.LessThanOrEqualTo(image.max.x+Eps),config.Id);
-                foreach(var previous in boxes) Assert.That(box.Overlaps(previous),Is.False,config.Id);
-                boxes.Add(box);
+                // Validate both actual state and reserved variant envelopes.
+                foreach(var box in actual.Concat(layout.VisualParts[node.SystemId]))
+                {
+                    if(box.yMin<low-Eps||box.yMax>high+Eps||box.xMin<layout.Area.xMin-Eps||box.xMax>layout.Area.xMax+Eps)
+                        errors.Add(config.Id+" outside sector/HUD-safe area: "+box);
+                }
+                foreach(var box in layout.VisualParts[node.SystemId])
+                {
+                    foreach(var previous in all)
+                        if(previous.id!=config.Id&&box.Overlaps(previous.rect))
+                            errors.Add(config.Id+" overlaps "+previous.id);
+                    all.Add((config.Id,box));
+                    sectorBoxes.Add(box);
+                }
+                var main=VisibleBounds(node.LayoutMainIcon);
+                if(node.LayoutTitle!=null&&!string.IsNullOrEmpty(node.LayoutTitle.text))
+                {
+                    node.LayoutTitle.rectTransform.GetWorldCorners(corners);
+                    if(corners.Max(c=>c.y)>=main.min.y-Eps)
+                        errors.Add(config.Id+" title touches artwork");
+                }
+            }
+            if(sectorBoxes.Count>0)
+            {
+                if(sectorBoxes.Min(r=>r.xMin)>layout.Area.xMin+layout.Area.width*.10f)
+                    errors.Add("sector "+(i+1)+" left margin");
+                if(sectorBoxes.Max(r=>r.xMax)<layout.Area.xMax-layout.Area.width*.10f)
+                    errors.Add("sector "+(i+1)+" right margin");
             }
         }
+        errors.AddRange(layout.PlacementIssues);
+        Assert.That(errors,Is.Empty,string.Join("\n",errors.Distinct()));
         string[] ids={"s01_system_frontier_point_02","s01_system_helios_gate_02",
             "s01_system_solaria_02","s01_system_new_horizon_02","s01_system_vega_reach_02"};
         var first=ids.Select(id=>layout.Positions[id]).ToArray();

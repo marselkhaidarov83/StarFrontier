@@ -67,11 +67,11 @@ public class GalaxyMapSystemBuilder : CustomMonoBehaviour
     private bool isInitialized;
     private GalaxySystemLayout2A _sf07Layout;
 
-    internal void ApplySf07MapLayout(SectorConfig[] sectors, Rect area)
+    internal void ApplySf07MapLayout(SectorConfig[] sectors, Rect area, float hudFontWorld)
     {
         if (systemNodes == null || systemNodes.Length == 0) return;
         RestoreLegacyMapLayout();
-        _sf07Layout = GalaxySystemLayout2A.TryApply(systemNodes, sectors, area);
+        _sf07Layout = GalaxySystemLayout2A.TryApply(systemNodes, sectors, area, hudFontWorld);
         if (_sf07Layout != null) routesBuilder?.ApplyMapLayout(_sf07Layout);
     }
 
