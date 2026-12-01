@@ -11,6 +11,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 using TMPro;
 using Object = UnityEngine.Object;
 
@@ -86,7 +87,13 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
         yield return Run(Profiles[14],true);
     }
 
-    private static IEnumerator Run(Profile p,bool inject)
+    [UnityTest]
+    public IEnumerator RealHud_NoVisibleGapOrClippedTitles([ValueSource(nameof(Profiles))] Profile profile)
+    {
+        yield return Run(profile,false,true);
+    }
+
+    private static IEnumerator Run(Profile p,bool inject,bool withHud=false)
     {
         Assert.That(SystemInfo.graphicsDeviceType, Is.Not.EqualTo(GraphicsDeviceType.Null),
             "Pixel QA requires a graphics device; do not use -nographics.");
@@ -102,7 +109,7 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
         Material coverage=null;
         Camera camera=null;
         var previousActive=RenderTexture.active;
-        var name=p+(inject ? "_INJECTED" : "");
+        var name=p+(inject ? "_INJECTED" : withHud ? "_HUD" : "");
         var directory=Path.Combine(RunDirectory,name);
         Directory.CreateDirectory(directory);
         try
@@ -151,6 +158,20 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
             Set(art,"mapCamera",camera);
             Set(art,"sectorNodesRoot",nodesRoot);
 
+            Canvas hudCanvas=null;
+            RectTransform topHud=null, bottomHud=null;
+            MapCameraController2A cameraController=null;
+            if(withHud)
+            {
+                // The scene puts the camera controller on MainCamera, while the
+                // two fitters live together on GalaxyMapRoot. Exercise the same
+                // relationship; disable user input, explicitly test its clamp.
+                cameraController=cameraObject.AddComponent<MapCameraController2A>();
+                cameraController.enabled=false;
+                hudCanvas=BuildHud(root.transform,camera,p,out topHud,out bottomHud);
+                Set(map,"topHudRoot",topHud);
+                Set(map,"bottomHudRoot",bottomHud);
+            }
             var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
             var galaxy=AssetDatabase.LoadAssetAtPath<GalaxyConfig>(GalaxyPath);
             Assert.That(prefab,Is.Not.Null);
@@ -168,11 +189,30 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
                 nodes[i]=node;
             }
             root.SetActive(true);
+            Rect expectedContent=p.Safe, expectedArt=p.Safe;
             using(GalaxyMapScreenMetrics2A.OverrideForTests(p.Width,p.Height,p.Safe))
             {
                 Assert.That(GalaxySectorVisualFitter2A.GetPanoramaProfile(p.Safe,p.Width,p.Height),Is.EqualTo(p.Id));
+                if(withHud)
+                {
+                    foreach(var adapter in hudCanvas.GetComponentsInChildren<SystemHudSafeAreaAdapter2A>(true))
+                        adapter.ApplySafeAreaNow();
+                    Canvas.ForceUpdateCanvases();
+                }
                 Assert.That(map.FitNow(),Is.GreaterThan(0));
                 art.FitNow();
+                if(withHud)
+                {
+                    Vector3 center=camera.transform.position;
+                    typeof(MapCameraController2A).GetMethod("ClampCameraPosition",BindingFlags.Instance|BindingFlags.NonPublic)
+                        .Invoke(cameraController,null);
+                    Assert.That(Vector3.Distance(camera.transform.position,center),Is.LessThan(0.0001f),"Camera clamp moved fitted overview");
+                    Canvas.ForceUpdateCanvases();
+                    expectedContent=ExpectedContent(p,camera,topHud,bottomHud);
+                    expectedArt=map.GetPanoramaArtworkRect(expectedContent);
+                    Assert.That(map.GetUsableScreenRectForSectorArtwork().yMin,Is.EqualTo(expectedContent.yMin).Within(1f));
+                    Assert.That(map.GetUsableScreenRectForSectorArtwork().yMax,Is.EqualTo(expectedContent.yMax).Within(1f));
+                }
                 Assert.That(GalaxySectorNodeView2A.TryTogglePanorama(nodesRoot),Is.True);
             }
 
@@ -191,10 +231,36 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
                 renderers[7].color=new Color(1,1,1,0.25f);
             }
 
-            yield return null; // let SpriteRenderer/TMP finish their runtime updates
+            // Do not yield with simulated HUD metrics reverted: the real adapters
+            // would reapply the host Game View on their next Update.
+            if(!withHud) yield return null;
+            Canvas.ForceUpdateCanvases();
             Capture(camera,target,readback,Color.black);
             // Convert linear RGB to display-space for the human PNG only.
             SavePreview(readback,directory,"panorama.png");
+
+            Color32[] hudBlack=null,hudWhite=null;
+            if(withHud)
+            {
+                // Independent rendered HUD mask (actual prefab textures, not
+                // RectTransform alone). A title must also stay in its nominal slot.
+                foreach(var node in nodes)
+                {
+                    var title=node.GetComponentInChildren<TMP_Text>(true);
+                    Assert.That(title,Is.Not.Null);
+                    var plate=title.transform.Find("SectorTitlePlate");
+                    Assert.That(plate,Is.Not.Null);
+                    Bounds bounds=plate.GetComponent<SpriteRenderer>().bounds;
+                    Vector3 lo=camera.WorldToViewportPoint(bounds.min),hi=camera.WorldToViewportPoint(bounds.max);
+                    Assert.That(lo.y*p.Height,Is.GreaterThanOrEqualTo(expectedContent.yMin-1f),$"SF{p.Id:00} {title.text} below HUD");
+                    Assert.That(hi.y*p.Height,Is.LessThanOrEqualTo(expectedContent.yMax+1f),$"SF{p.Id:00} {title.text} above HUD");
+                    node.gameObject.SetActive(false);
+                }
+                Capture(camera,target,readback,Color.black); hudBlack=readback.GetPixels32();
+                Capture(camera,target,readback,Color.white); hudWhite=readback.GetPixels32();
+                foreach(var node in nodes) node.gameObject.SetActive(true);
+                hudCanvas.gameObject.SetActive(false);
+            }
 
             // Titles must not hide a missing picture. Remove them for diagnostics.
             foreach(var title in root.GetComponentsInChildren<TMP_Text>(true))
@@ -216,18 +282,34 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
             Capture(camera,target,readback,Color.black);
             Color32[] occupancy=readback.GetPixels32();
 
-            var report=new Report { profile=p.ToString(), scenario=inject?"intentional defects":"all ten sectors visible",
+            var report=new Report { profile=p.ToString(), scenario=inject?"intentional defects":withHud?"real HUD prefabs and overview camera":"all ten sectors visible",
                 width=p.Width,height=p.Height,safeBottom=p.Bottom,safeTop=p.Top,checkedPixels=p.Width*p.Height };
             var diagnostic=new Color32[occupancy.Length];
             for(int y=0;y<p.Height;y++)
             for(int x=0;x<p.Width;x++)
             {
                 int i=y*p.Width+x;
-                bool inside=y>=p.Bottom && y<p.Height-p.Top;
+                bool inside=withHud
+                    ? y+0.5f>=expectedArt.yMin && y+0.5f<expectedArt.yMax
+                    : y>=p.Bottom && y<p.Height-p.Top;
                 Color32 pixel=occupancy[i];
                 int count=Mathf.RoundToInt(pixel.r/(float)CoverageStep);
                 bool badMask=Math.Abs(pixel.r-count*CoverageStep)>2 || pixel.g>2 || pixel.b>2;
                 bool gap=inside && count==0;
+                if(withHud && !inside && count==0 && x>=p.Width/10 && x<p.Width-p.Width/10)
+                {
+                    // Search for a horizontal gap immediately beyond the intended
+                    // bleed: if the adjacent HUD has not become opaque, the
+                    // panorama has stopped too soon. Ignore outer decorated corners.
+                    bool nearEdge=(y+0.5f>=expectedArt.yMin-expectedContent.height/10f && y+0.5f<expectedArt.yMin)
+                        || (y+0.5f>=expectedArt.yMax && y+0.5f<expectedArt.yMax+expectedContent.height/10f);
+                    if(nearEdge)
+                    {
+                        int delta=Math.Max(Math.Abs(hudWhite[i].r-hudBlack[i].r),Math.Max(
+                            Math.Abs(hudWhite[i].g-hudBlack[i].g),Math.Abs(hudWhite[i].b-hudBlack[i].b)));
+                        gap=delta>BackgroundTolerance;
+                    }
+                }
                 bool overlap=count>1;
                 bool overflow=!inside && count>0;
                 int contrast=Math.Max(Math.Abs(white[i].r-black[i].r),
@@ -273,6 +355,69 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
             if(pipeline!=null) Object.Destroy(pipeline);
         }
         yield return null;
+    }
+
+    private static Rect ExpectedContent(Profile p,Camera camera,RectTransform top,RectTransform bottom)
+    {
+        var corners=new Vector3[4];
+        top.GetWorldCorners(corners);
+        float topEdge=corners.Min(c=>camera.WorldToViewportPoint(c).y*p.Height);
+        bottom.GetWorldCorners(corners);
+        float bottomEdge=corners.Max(c=>camera.WorldToViewportPoint(c).y*p.Height);
+        return Rect.MinMaxRect(p.Safe.xMin,Mathf.Max(p.Safe.yMin,bottomEdge),p.Safe.xMax,Mathf.Min(p.Safe.yMax,topEdge));
+    }
+
+    private static Canvas BuildHud(Transform parent,Camera camera,Profile p,out RectTransform top,out RectTransform bottom)
+    {
+        var go=new GameObject("Galaxy HUD QA",typeof(RectTransform),typeof(Canvas));
+        go.transform.SetParent(parent,false);
+        var canvas=go.GetComponent<Canvas>();
+        canvas.renderMode=RenderMode.ScreenSpaceCamera;
+        canvas.worldCamera=camera;
+        canvas.planeDistance=1f;
+        canvas.sortingOrder=100;
+        // Same 1080x1920, match=0.5 as the GalaxyScene CanvasScaler.
+        canvas.scaleFactor=Mathf.Sqrt(p.Width/1080f*p.Height/1920f);
+        top=BuildHudSide(go.transform,true);
+        bottom=BuildHudSide(go.transform,false);
+        return canvas;
+    }
+
+    private static RectTransform BuildHudSide(Transform parent,bool top)
+    {
+        var safe=new GameObject(top?"SafeAreaRoot_TopHud":"SafeAreaRoot_BottomHud",typeof(RectTransform));
+        safe.transform.SetParent(parent,false);
+        var safeRect=(RectTransform)safe.transform;
+        safeRect.anchorMin=Vector2.zero; safeRect.anchorMax=Vector2.one;
+        safeRect.offsetMin=safeRect.offsetMax=Vector2.zero;
+        string name=top?"PF_HudTopRoot":"PF_GalaxyHudBottomRoot";
+        var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Project/Prefabs/Hud/"+name+".prefab");
+        Assert.That(prefab,Is.Not.Null);
+        var instance=Object.Instantiate(prefab,safe.transform,false);
+        instance.name=name;
+        // Layout/graphics are real; gameplay services are intentionally absent.
+        foreach(var behaviour in instance.GetComponentsInChildren<MonoBehaviour>(true))
+            if(behaviour.GetType().Assembly==typeof(GalaxyMapViewFitter).Assembly) behaviour.enabled=false;
+        var rect=(RectTransform)instance.transform;
+        float edge=top?1f:0f;
+        rect.anchorMin=new Vector2(0,edge); rect.anchorMax=new Vector2(1,edge);
+        rect.pivot=new Vector2(0.5f,edge);
+        rect.sizeDelta=new Vector2(0,220); rect.anchoredPosition=Vector2.zero;
+        var adapter=safe.AddComponent<SystemHudSafeAreaAdapter2A>();
+        Sprite tall=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/HUD/hud_top_panel_02_sf03_tall.png");
+        Sprite medium=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/HUD/hud_top_panel_02_sf04_tall.png");
+        Assert.That(tall,Is.Not.Null); Assert.That(medium,Is.Not.Null);
+        if(top)
+        {
+            Set(adapter,"reviewedTopProfilesOnly",true);
+            Set(adapter,"sf03TallTopArtwork",tall); Set(adapter,"sf04TallTopArtwork",medium);
+        }
+        else
+        {
+            Set(adapter,"reviewedBottomProfilesOnly",true);
+            Set(adapter,"sf15BottomArtwork",medium); Set(adapter,"sf16BottomArtwork",tall);
+        }
+        return rect;
     }
 
     private static void Capture(Camera camera,RenderTexture target,Texture2D readback,Color background)

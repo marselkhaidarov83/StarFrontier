@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Применяет Screen.safeArea к RectTransform HUD.
+/// Применяет GalaxyMapScreenMetrics2A.SafeArea к RectTransform HUD.
 ///
 /// Компонент должен находиться на объекте,
 /// который является прямым дочерним объектом
@@ -64,7 +64,7 @@ public sealed class SystemHudSafeAreaAdapter2A :
 
     [Tooltip(
         "Работает только в Unity Editor. " +
-        "В Android build всегда используется Screen.safeArea.")]
+        "В Android build всегда используется GalaxyMapScreenMetrics2A.SafeArea.")]
     [SerializeField]
     private bool simulateSafeAreaInEditor;
 
@@ -148,8 +148,8 @@ public sealed class SystemHudSafeAreaAdapter2A :
             string details =
                 "Name=" + name +
                 " | HasApplied=" + _hasApplied +
-                " | Screen=" + Screen.width + "x" + Screen.height +
-                " | SafeArea=" + Screen.safeArea +
+                " | Screen=" + GalaxyMapScreenMetrics2A.Width + "x" + GalaxyMapScreenMetrics2A.Height +
+                " | SafeArea=" + GalaxyMapScreenMetrics2A.SafeArea +
                 " | ApplyMs=" + applyMs.ToString("F3");
 
             VisualUpdateAggregateLog.Record(
@@ -288,10 +288,10 @@ public sealed class SystemHudSafeAreaAdapter2A :
         CacheRectTransform();
 
         int screenWidth =
-            Screen.width;
+            GalaxyMapScreenMetrics2A.Width;
 
         int screenHeight =
-            Screen.height;
+            GalaxyMapScreenMetrics2A.Height;
 
         if (_rectTransform == null ||
             screenWidth <= 0 ||
@@ -667,7 +667,7 @@ public sealed class SystemHudSafeAreaAdapter2A :
         int screenHeight)
     {
         Rect safeArea =
-            Screen.safeArea;
+            GalaxyMapScreenMetrics2A.SafeArea;
 
 #if UNITY_EDITOR
         if (simulateSafeAreaInEditor)

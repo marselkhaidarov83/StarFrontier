@@ -192,11 +192,16 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
         }
         Rect area = viewFitter.GetUsableScreenRectForSectorArtwork();
         if (area.width < 2f || area.height < 10f) return false;
+        Rect artworkArea = viewFitter.GetPanoramaArtworkRect(area);
         var sprites = GetPanoramaBands(profile, area);
         if (sprites == null || sprites.Length != 10) return false;
         float z = Mathf.Abs(mapCamera.transform.position.z - sectorNodesRoot.position.z);
         Vector3 bottom = GalaxyMapScreenMetrics2A.ScreenToWorldPoint(mapCamera, new Vector3(area.xMin, area.yMin, z));
         Vector3 top = GalaxyMapScreenMetrics2A.ScreenToWorldPoint(mapCamera, new Vector3(area.xMax, area.yMax, z));
+        Vector3 artworkBottom = GalaxyMapScreenMetrics2A.ScreenToWorldPoint(mapCamera,
+            new Vector3(artworkArea.xMin, artworkArea.yMin, z));
+        Vector3 artworkTop = GalaxyMapScreenMetrics2A.ScreenToWorldPoint(mapCamera,
+            new Vector3(artworkArea.xMax, artworkArea.yMax, z));
         float width = top.x - bottom.x;
         float bandHeight = (top.y - bottom.y) / 10f;
         if (width <= 0f || bandHeight <= 0f) return false;
@@ -210,12 +215,18 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
             float worldHeight = GetSpriteWorldHeight(renderer);
             if (worldWidth <= 0f || worldHeight <= 0f) continue;
             scale.x *= width / worldWidth;
-            scale.y *= bandHeight / worldHeight;
+            float nominalBottom = bottom.y + i * bandHeight;
+            float nominalTop = bottom.y + (i + 1) * bandHeight;
+            float bandBottom = i == 0 ? artworkBottom.y : nominalBottom;
+            float bandTop = i == 9 ? artworkTop.y : nominalTop;
+            scale.y *= (bandTop-bandBottom) / worldHeight;
             renderer.transform.localScale = scale;
             Vector3 pos = renderer.transform.position;
             pos.x = (bottom.x + top.x) * 0.5f;
-            pos.y = bottom.y + (i + 0.5f) * bandHeight;
+            pos.y = (bandBottom+bandTop)*0.5f;
             renderer.transform.position = pos;
+            // Bleed is decorative only. Keep the label in its nominal slot.
+            pos.y = (nominalBottom+nominalTop)*0.5f;
             node.PositionPanoramaTitle(pos);
         }
         return true;

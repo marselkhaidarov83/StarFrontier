@@ -34,6 +34,11 @@ internal static class GalaxyMapScreenMetrics2A
     {
         Vector2 pixels = RectTransformUtility.WorldToScreenPoint(camera, point);
         if (!_override.HasValue) return pixels;
+        // Screen-space camera canvases rendered into a native-sized target
+        // already return coordinates in that target's pixel space.
+        if (camera != null && camera.targetTexture != null &&
+            camera.targetTexture.width == Width && camera.targetTexture.height == Height)
+            return pixels;
         return new Vector2(pixels.x * Width / Mathf.Max(1, Screen.width),
             pixels.y * Height / Mathf.Max(1, Screen.height));
     }

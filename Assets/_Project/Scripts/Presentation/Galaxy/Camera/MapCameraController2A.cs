@@ -16,6 +16,8 @@ public class MapCameraController2A : MonoBehaviour
     [SerializeField] private float touchZoomSpeed = 0.5f;
     [SerializeField] private float mouseZoomSpeed = 0.15f;
     private float maxZoom;
+    private bool _hasGalaxyOverviewFit;
+    private Vector3 _galaxyOverviewCenter;
 
     private Camera cam;
 
@@ -268,6 +270,14 @@ public class MapCameraController2A : MonoBehaviour
 
     private void ClampCameraPosition()
     {
+        // At the fitted overview the HUD may be asymmetric. The fitter's
+        // center, not the legacy symmetric map clamp, is authoritative.
+        if (_hasGalaxyOverviewFit && cam.orthographicSize >= maxZoom - 0.0001f)
+        {
+            transform.position = _galaxyOverviewCenter;
+            return;
+        }
+
         float halfMapWidth = mapWidth / 2f;
         float halfMapHeight = mapHeight / 2f;
 
@@ -287,6 +297,16 @@ public class MapCameraController2A : MonoBehaviour
         position.z = -10f;
 
         transform.position = position;
+    }
+
+    internal void SetGalaxyOverviewFit(float size, Vector3 center, bool enabled)
+    {
+        _hasGalaxyOverviewFit = enabled;
+        _galaxyOverviewCenter = center;
+        if (!enabled) return;
+        maxZoom = Mathf.Max(minZoom, size);
+        cam.orthographicSize = maxZoom;
+        ClampCameraPosition();
     }
 
     public void SetZoomOutLimit(

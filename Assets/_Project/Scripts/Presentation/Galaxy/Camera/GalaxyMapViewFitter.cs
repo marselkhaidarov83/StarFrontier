@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 
+[DefaultExecutionOrder(100)]
 public sealed class GalaxyMapViewFitter : MonoBehaviour
 {
     [Header("Камера")]
@@ -40,6 +41,8 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
     private int _lastReviewedLayoutProfile;
     private int _lastPanoramaProfile;
     private Rect _lastSafeArea;
+    private Rect _lastUsableArea;
+    private float _lastCameraAspect;
 
     public float FitOrthographicSize { get; private set; }
     public Bounds ContentBounds { get; private set; }
@@ -58,7 +61,7 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (!recalculateOnResolutionChange)
+        if (!recalculateOnResolutionChange || mapCamera == null)
             return;
 
         Rect safeArea = GalaxyMapScreenMetrics2A.SafeArea;
@@ -66,7 +69,9 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
         int panoramaProfile = GalaxySectorVisualFitter2A.GetPanoramaProfile(safeArea, GalaxyMapScreenMetrics2A.Width, GalaxyMapScreenMetrics2A.Height);
         if (_lastScreenWidth == GalaxyMapScreenMetrics2A.Width &&
             _lastScreenHeight == GalaxyMapScreenMetrics2A.Height && _lastReviewedLayoutProfile == layoutProfile &&
-            _lastPanoramaProfile == panoramaProfile && _lastSafeArea == safeArea)
+            _lastPanoramaProfile == panoramaProfile && _lastSafeArea == safeArea &&
+            Mathf.Abs(_lastCameraAspect - mapCamera.aspect) < 0.0001f &&
+            (panoramaProfile == 0 || Approximately(_lastUsableArea, CalculateUsableScreenRect())))
         {
             return;
         }
@@ -123,6 +128,7 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
             return 0f;
         }
 
+        Canvas.ForceUpdateCanvases();
         ForceTextMeshUpdate();
 
         ContentBounds = CalculateContentBounds();
@@ -170,7 +176,19 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
         mapCamera.orthographicSize = FitOrthographicSize;
 
         PositionCameraForUsableArea(usableScreenRect);
+        // The camera controller previously clamped this fitted center to zero,
+        // invalidating the artwork projection after a profile change.
+        var controller = mapCamera.GetComponent<MapCameraController2A>();
+        if (controller != null)
+        {
+            bool panorama = GalaxySectorVisualFitter2A.GetPanoramaProfile(
+                GalaxyMapScreenMetrics2A.SafeArea, GalaxyMapScreenMetrics2A.Width,
+                GalaxyMapScreenMetrics2A.Height) != 0;
+            controller.SetGalaxyOverviewFit(FitOrthographicSize, mapCamera.transform.position, panorama);
+        }
         FitBackgroundToCamera();
+        _lastUsableArea = usableScreenRect;
+        _lastCameraAspect = mapCamera.aspect;
 
         _lastScreenWidth = GalaxyMapScreenMetrics2A.Width;
         _lastScreenHeight = GalaxyMapScreenMetrics2A.Height;
@@ -258,13 +276,37 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
 
     public Rect GetUsableScreenRectForSectorArtwork() => CalculateUsableScreenRect();
 
+    private static bool Approximately(Rect a, Rect b) =>
+        Mathf.Abs(a.xMin-b.xMin)<0.25f && Mathf.Abs(a.xMax-b.xMax)<0.25f &&
+        Mathf.Abs(a.yMin-b.yMin)<0.25f && Mathf.Abs(a.yMax-b.yMax)<0.25f;
+
+    // Reserve the HUD content rectangles for titles, but let the two outer
+    // artwork bands extend behind the decorative, partly transparent frames.
+    // No extra gap or overlap is introduced at the nine internal seams.
+    internal Rect GetPanoramaArtworkRect(Rect content)
+    {
+        Rect result = content;
+        if (topHudRoot != null && topHudRoot.gameObject.activeInHierarchy)
+        {
+            GetScreenVerticalBounds(topHudRoot, out float bottom, out float top);
+            result.yMax = Mathf.Min(GalaxyMapScreenMetrics2A.Height,
+                Mathf.Max(result.yMax, bottom + (top-bottom)*0.20f));
+        }
+        if (bottomHudRoot != null && bottomHudRoot.gameObject.activeInHierarchy)
+        {
+            GetScreenVerticalBounds(bottomHudRoot, out float bottom, out float top);
+            result.yMin = Mathf.Max(0f, Mathf.Min(result.yMin, top - (top-bottom)*0.20f));
+        }
+        return result;
+    }
+
     private Rect CalculateUsableScreenRect()
     {
         Rect result = useSafeArea
             ? GalaxyMapScreenMetrics2A.SafeArea
             : new Rect(0f, 0f, GalaxyMapScreenMetrics2A.Width, GalaxyMapScreenMetrics2A.Height);
 
-        if (topHudRoot != null)
+        if (topHudRoot != null && topHudRoot.gameObject.activeInHierarchy)
         {
             GetScreenVerticalBounds(
                 topHudRoot,
@@ -278,7 +320,7 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
             );
         }
 
-        if (bottomHudRoot != null)
+        if (bottomHudRoot != null && bottomHudRoot.gameObject.activeInHierarchy)
         {
             GetScreenVerticalBounds(
                 bottomHudRoot,
