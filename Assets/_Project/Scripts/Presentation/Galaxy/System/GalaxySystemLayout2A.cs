@@ -13,7 +13,7 @@ internal sealed class GalaxySystemLayout2A
         internal StarSystemNodeView2A Node;
         internal Vector3 Position, Scale;
         internal Vector2 Center;
-        internal float BandHeight, LabelWidth;
+        internal float BandHeight, CellLeft, CellRight;
         internal readonly List<VisualSnapshot> Visuals = new();
         internal CircleCollider2D Collider;
         internal float ColliderRadius;
@@ -74,19 +74,22 @@ internal sealed class GalaxySystemLayout2A
                 // Equal-Y sectors receive a deterministic stagger instead.
                 bool upper = maxY - minY > 0.001f ? config.MapPosition.y > middleY : j % 2 == 1;
                 Vector2 center = new Vector2(area.xMin + (j + 0.5f) * cellWidth,
-                    area.yMin + (i + (upper ? 0.825f : 0.325f)) * bandHeight);
-                // Adjacent systems in the opposite row do not constrain title
-                // width. Reserve room up to the nearest system in this row.
-                float halfWidth = Mathf.Min(center.x-area.xMin,area.xMax-center.x);
+                    area.yMin + (i + (upper ? 0.75f : 0.25f)) * bandHeight);
+                // Each staggered row has its own horizontal cells. Their edges
+                // lie halfway between consecutive systems in that same row.
+                float left=area.xMin, right=area.xMax;
                 for (int k=0;k<ordered.Length;k++)
                 {
                     if (k==j) continue;
                     bool otherUpper=maxY-minY>0.001f?ordered[k].MapPosition.y>middleY:k%2==1;
-                    if (upper==otherUpper) halfWidth=Mathf.Min(halfWidth,Mathf.Abs(k-j)*cellWidth*0.5f);
+                    if (upper!=otherUpper) continue;
+                    float midpoint=area.xMin+(j+k+1)*cellWidth*0.5f;
+                    if(k<j) left=Mathf.Max(left,midpoint);
+                    else right=Mathf.Min(right,midpoint);
                 }
                 result._entries.Add(new Entry { Node = node, Position = node.transform.position,
                     Scale = node.transform.localScale, Center = center, BandHeight=bandHeight,
-                    LabelWidth=halfWidth*1.88f });
+                    CellLeft=left, CellRight=right });
             }
         }
         if (used.Count != byId.Count) return null; // no partial projection
@@ -117,36 +120,45 @@ internal sealed class GalaxySystemLayout2A
         if(e.Collider!=null)
         {
             e.ColliderRadius=e.Collider.radius;
-            e.Collider.radius=h*0.19f/Mathf.Max(Mathf.Abs(n.transform.lossyScale.x),0.000001f);
+            e.Collider.radius=h*0.235f/Mathf.Max(Mathf.Abs(n.transform.lossyScale.x),0.000001f);
         }
 
-        // All primary icons use the same maximum screen dimension, regardless
-        // of texture import dimensions or runtime discovery/war state.
-        float iconSize=h*0.33f;
-        float badgeX=Mathf.Min(h*0.255f,e.LabelWidth*0.32f);
-        // Keep badges inside the row's horizontal territory even at the edge.
-        float badgeWidth=Mathf.Min(h*0.20f,Mathf.Max(h*0.08f,e.LabelWidth*0.48f-badgeX)*2f);
-        var warCenter=e.Center+new Vector2(badgeX,h*0.08f);
-        var fuelCenter=e.Center+new Vector2(badgeX,-h*0.07f);
+        // Use the entire half-row height for the artwork, and put the title
+        // beside it rather than spending that height on stacked text.
+        float margin=h*0.018f;
+        float leftSpace=e.Center.x-e.CellLeft;
+        float rightSpace=e.CellRight-e.Center.x;
+        float iconWidth=Mathf.Min(h*0.64f,2f*(Mathf.Min(leftSpace,rightSpace)-margin));
+        float iconHeight=h*0.44f;
+        bool titleRight=rightSpace>=leftSpace;
+        float titleLeft=titleRight?e.Center.x+iconWidth*0.5f+margin:e.CellLeft+margin;
+        float titleRightEdge=titleRight?e.CellRight-margin:e.Center.x-iconWidth*0.5f-margin;
+        float titleCapacity=Mathf.Max(0.001f,titleRightEdge-titleLeft);
+        var titleCenter=new Vector2((titleLeft+titleRightEdge)*0.5f,e.Center.y);
+        // Keep small status badges over the edge of the icon, on the side
+        // away from the title, so they cannot reduce the available text width.
+        float badgeDirection=titleRight?-1f:1f;
+        float badgeWidth=Mathf.Min(h*0.21f,iconWidth*0.40f);
+        float badgeHeight=h*0.12f;
+        float badgeX=badgeDirection*(iconWidth*0.5f-badgeWidth*0.5f);
+        var warCenter=e.Center+new Vector2(badgeX,h*0.15f);
+        var fuelCenter=e.Center+new Vector2(badgeX,-h*0.15f);
         n.RefreshCompactLayout=()=>
         {
-            FitSprite(n.LayoutMainIcon,e.Center,iconSize,iconSize);
-            FitSprite(n.LayoutCurrentIcon,e.Center,h*0.34f,h*0.34f);
-            FitSprite(n.LayoutWarIcon,warCenter,h*0.13f,h*0.13f);
-            FitSprite(n.LayoutFuelIcon,fuelCenter,badgeWidth,h*0.13f);
+            FitSprite(n.LayoutMainIcon,e.Center,iconWidth,iconHeight);
+            FitSprite(n.LayoutCurrentIcon,e.Center,iconWidth,h*0.46f);
+            FitSprite(n.LayoutWarIcon,warCenter,badgeWidth,badgeHeight);
+            FitSprite(n.LayoutFuelIcon,fuelCenter,badgeWidth,badgeHeight);
         };
         n.RefreshCompactLayout();
-        float titleWidth=FitLabel(n.LayoutTitle,n.Config.DisplayName,
-            e.Center-new Vector2(0,h*0.245f),e.LabelWidth,h*0.145f);
-        FitLabel(n.LayoutFuelText,"9999",fuelCenter,badgeWidth*0.88f,h*0.10f);
+        float titleWidth=FitLabel(n.LayoutTitle,n.Config.DisplayName,titleCenter,titleCapacity,h*0.42f,true);
+        FitLabel(n.LayoutFuelText,"9999",fuelCenter,badgeWidth*0.88f,h*0.10f,false);
 
-        // Independent, stable reserved envelope; no transient TMP mesh or
-        // currently active state can change the route obstacle geometry.
-        float left=Mathf.Min(e.Center.x-h*0.17f,e.Center.x-titleWidth*0.5f);
-        float right=Mathf.Max(e.Center.x+h*0.17f,e.Center.x+titleWidth*0.5f);
-        right=Mathf.Max(right,fuelCenter.x+badgeWidth*0.5f);
-        right=Mathf.Max(right,warCenter.x+h*0.065f);
-        Obstacles.Add(n.SystemId,Rect.MinMaxRect(left,e.Center.y-h*0.3175f,right,e.Center.y+h*0.17f));
+        // Reserve only the actual compact row. The neighboring row is
+        // disjoint even when its label is horizontally staggered.
+        float left=Mathf.Min(e.Center.x-iconWidth*0.5f,titleCenter.x-titleWidth*0.5f);
+        float right=Mathf.Max(e.Center.x+iconWidth*0.5f,titleCenter.x+titleWidth*0.5f);
+        Obstacles.Add(n.SystemId,Rect.MinMaxRect(left,e.Center.y-h*0.23f,right,e.Center.y+h*0.23f));
     }
 
     private static void FitSprite(SpriteRenderer r,Vector2 center,float width,float height)
@@ -165,21 +177,43 @@ internal sealed class GalaxySystemLayout2A
         t.position=world-t.TransformVector(new Vector3(bounds.center.x,bounds.center.y,0f));
     }
 
-    private static float FitLabel(TMP_Text label,string sample,Vector2 center,float width,float height)
+    private static float FitLabel(TMP_Text label,string sample,Vector2 center,float width,float height,bool allowTwoLines)
     {
         if(label==null) return 0f;
         var rect=label.rectTransform;
-        // Measure the full configured name even for an undiscovered system.
         Vector2 preferred=label.GetPreferredValues(sample,float.PositiveInfinity,float.PositiveInfinity);
         float w=Mathf.Max(preferred.x,0.01f)*1.025f;
         float h=Mathf.Max(preferred.y,0.01f)*1.025f;
-        rect.sizeDelta=new Vector2(w,h);
         float k=Mathf.Min(width/w,height/h);
+        float boxW=w, boxH=h;
+        // Try the largest useful scale within a two-line box. TMP does the
+        // normal word wrapping; the label's runtime content is not changed.
+        if(allowTwoLines)
+        {
+            float lo=k, hi=Mathf.Max(k,height/h);
+            for(int i=0;i<16;i++)
+            {
+                float candidate=(lo+hi)*0.5f;
+                float availableWidth=width/Mathf.Max(candidate,0.000001f);
+                Vector2 wrapped=label.GetPreferredValues(sample,availableWidth,float.PositiveInfinity);
+                if(wrapped.x*candidate<=width && wrapped.y*candidate*1.025f<=height &&
+                    wrapped.y<=h*2.15f)
+                    lo=candidate;
+                else hi=candidate;
+            }
+            if(lo>k*1.001f)
+            {
+                k=lo;
+                boxW=width/k;
+                boxH=height/k;
+            }
+        }
+        rect.sizeDelta=new Vector2(boxW,boxH);
         Vector3 parentScale=rect.parent.lossyScale;
         rect.localScale=new Vector3(k/Mathf.Max(Mathf.Abs(parentScale.x),0.000001f),
             k/Mathf.Max(Mathf.Abs(parentScale.y),0.000001f),rect.localScale.z);
         rect.position=new Vector3(center.x,center.y,rect.position.z);
-        return w*k;
+        return boxW*k;
     }
 
     internal void Restore()

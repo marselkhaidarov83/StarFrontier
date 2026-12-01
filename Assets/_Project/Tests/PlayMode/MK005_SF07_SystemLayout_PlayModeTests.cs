@@ -251,7 +251,7 @@ public sealed class MK005_SF07_SystemLayout_PlayModeTests
                     if(c.r>8 || c.g>8 || c.b>8) count++;
                 }
                 report.Add(FormattableString.Invariant($"{n.SystemId},{rect.width:F2},{rect.height:F2},{count}"));
-                if(Mathf.Max(rect.width,rect.height)<72 || Mathf.Min(rect.width,rect.height)<40 || count<100)
+                if(Mathf.Max(rect.width,rect.height)<100 || Mathf.Min(rect.width,rect.height)<55 || count<150)
                     failures.Add($"{n.SystemId}: {rect.width:F2}x{rect.height:F2}px, visible={count}");
             }
             MK005_GalaxyPanorama_PixelPlayModeTests.SavePreview(readback,folder,"system_icons_only.png");
@@ -273,8 +273,8 @@ public sealed class MK005_SF07_SystemLayout_PlayModeTests
     private void AssertVisibleSize(StarSystemNodeView2A node,SpriteRenderer sprite)
     {
         Rect rect=PixelRect(sprite.bounds);
-        Assert.That(Mathf.Max(rect.width,rect.height),Is.GreaterThanOrEqualTo(72f),node.SystemId+" primary icon native pixels");
-        Assert.That(Mathf.Min(rect.width,rect.height),Is.GreaterThanOrEqualTo(40f),node.SystemId+" primary icon short side");
+        Assert.That(Mathf.Max(rect.width,rect.height),Is.GreaterThanOrEqualTo(100f),node.SystemId+" primary icon native pixels");
+        Assert.That(Mathf.Min(rect.width,rect.height),Is.GreaterThanOrEqualTo(55f),node.SystemId+" primary icon short side");
     }
 
     private void ApplyMixedRuntimeVisuals()
@@ -315,8 +315,8 @@ public sealed class MK005_SF07_SystemLayout_PlayModeTests
             AssertVisibleSize(n,n.LayoutMainIcon);
             n.LayoutTitle.ForceMeshUpdate(true,true);
             var title=PixelRect(n.LayoutTitle.GetComponent<Renderer>().bounds);
-            Assert.That(title.height,Is.GreaterThanOrEqualTo(16f),n.SystemId+" actual title glyph height");
-            Assert.That(n.LayoutTitle.textInfo.lineCount,Is.EqualTo(1),n.SystemId+" title line count");
+            Assert.That(title.height/Mathf.Max(1,n.LayoutTitle.textInfo.lineCount),Is.GreaterThanOrEqualTo(20f),n.SystemId+" actual title height per line");
+            Assert.That(n.LayoutTitle.textInfo.lineCount,Is.InRange(1,2),n.SystemId+" title line count");
         }
         _systems.RestoreLegacyMapLayout();
         foreach(var n in _nodes)
