@@ -38,6 +38,8 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
     private int _lastScreenWidth;
     private int _lastScreenHeight;
     private int _lastReviewedLayoutProfile;
+    private int _lastPanoramaProfile;
+    private Rect _lastSafeArea;
 
     public float FitOrthographicSize { get; private set; }
     public Bounds ContentBounds { get; private set; }
@@ -59,9 +61,12 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
         if (!recalculateOnResolutionChange)
             return;
 
-        int layoutProfile = SystemHudSafeAreaAdapter2A.GetReviewedLayoutProfile(Screen.safeArea, Screen.width, Screen.height);
+        Rect safeArea = Screen.safeArea;
+        int layoutProfile = SystemHudSafeAreaAdapter2A.GetReviewedLayoutProfile(safeArea, Screen.width, Screen.height);
+        int panoramaProfile = GalaxySectorVisualFitter2A.GetPanoramaProfile(safeArea, Screen.width, Screen.height);
         if (_lastScreenWidth == Screen.width &&
-            _lastScreenHeight == Screen.height && _lastReviewedLayoutProfile == layoutProfile)
+            _lastScreenHeight == Screen.height && _lastReviewedLayoutProfile == layoutProfile &&
+            _lastPanoramaProfile == panoramaProfile && _lastSafeArea == safeArea)
         {
             return;
         }
@@ -87,8 +92,12 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
         yield return new WaitForEndOfFrame();
 
         int previousLayoutProfile = _lastReviewedLayoutProfile;
+        int previousPanoramaProfile = _lastPanoramaProfile;
         FitNow();
-        if (previousLayoutProfile != _lastReviewedLayoutProfile)
+        // Full-screen profiles (including SF01/02/09/11/12/13) may all
+        // return zero from the HUD-specific matcher. Refit their artwork too.
+        if (previousLayoutProfile != _lastReviewedLayoutProfile ||
+            previousPanoramaProfile != 0 || _lastPanoramaProfile != 0)
             GetComponent<GalaxySectorVisualFitter2A>()?.FitNow();
 
         _fitCoroutine = null;
@@ -165,7 +174,9 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
 
         _lastScreenWidth = Screen.width;
         _lastScreenHeight = Screen.height;
-        _lastReviewedLayoutProfile = SystemHudSafeAreaAdapter2A.GetReviewedLayoutProfile(Screen.safeArea, Screen.width, Screen.height);
+        _lastSafeArea = Screen.safeArea;
+        _lastReviewedLayoutProfile = SystemHudSafeAreaAdapter2A.GetReviewedLayoutProfile(_lastSafeArea, Screen.width, Screen.height);
+        _lastPanoramaProfile = GalaxySectorVisualFitter2A.GetPanoramaProfile(_lastSafeArea, Screen.width, Screen.height);
 
         return FitOrthographicSize;
     }

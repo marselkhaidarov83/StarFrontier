@@ -24,6 +24,96 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
     private readonly Dictionary<SpriteRenderer, BaseVisualState> _baseStates = new();
     private readonly Dictionary<Transform, Vector3> _baseTitleLocalPositions = new();
 
+    // SF07 retains the approved pre-cut sprites. Other supported profiles
+    // use ten equal, contiguous regions of a shared original texture.
+    private Texture2D _panoramaMaster;
+    private readonly Dictionary<Vector2Int, Sprite[]> _panoramaBands = new();
+
+    public static int GetPanoramaProfile(Rect area, int width, int height)
+    {
+        if (Matches(area, width, height, 1440, 2560, 0, 0)) return 1;
+        if (Matches(area, width, height, 1440, 2960, 0, 0)) return 2;
+        if (Matches(area, width, height, 1440, 2960, 180, 0)) return 3;
+        if (Matches(area, width, height, 720, 1640, 50, 0)) return 4;
+        if (Matches(area, width, height, 1080, 2400, 75, 0)) return 5;
+        if (Matches(area, width, height, 1080, 2340, 75, 0)) return 6;
+        if (Matches(area, width, height, 1440, 3120, 100, 0)) return 7;
+        if (Matches(area, width, height, 1440, 3040, 110, 0)) return 8;
+        if (Matches(area, width, height, 1644, 3840, 0, 0)) return 9;
+        if (Matches(area, width, height, 968, 2376, 70, 0)) return 10;
+        if (Matches(area, width, height, 1856, 2160, 0, 0)) return 11;
+        if (Matches(area, width, height, 1440, 2200, 0, 0)) return 12;
+        if (Matches(area, width, height, 1080, 2400, 0, 0)) return 13;
+        if (Matches(area, width, height, 1080, 2400, 72, 0)) return 14;
+        if (Matches(area, width, height, 1080, 2400, 144, 72)) return 15;
+        if (Matches(area, width, height, 1080, 2400, 0, 120)) return 16;
+        return 0;
+    }
+
+    private static bool Matches(Rect area, int width, int height,
+        int profileWidth, int profileHeight, int topInset, int bottomInset)
+    {
+        return width == profileWidth && height == profileHeight &&
+            Mathf.Abs(area.xMin) < 1f && Mathf.Abs(area.width - profileWidth) < 1f &&
+            Mathf.Abs(area.yMin - bottomInset) < 1f &&
+            Mathf.Abs(area.yMax - (profileHeight - topInset)) < 1f;
+    }
+
+    private Sprite[] GetPanoramaBands(int profile, Rect area)
+    {
+        if (profile == 7)
+        {
+            var approved = new Sprite[10];
+            for (int i = 0; i < approved.Length; i++)
+            {
+                approved[i] = Resources.Load<Sprite>($"SF07GalaxyPanorama/sector_{i + 1:00}");
+                if (approved[i] == null) return null;
+            }
+            return approved;
+        }
+
+        if (_panoramaMaster == null)
+            _panoramaMaster = Resources.Load<Texture2D>("GalaxyPanorama/master");
+        if (_panoramaMaster == null) return null;
+
+        // Cover the actual map viewport with a centered crop. Round the
+        // source height down to a multiple of ten, so every sprite uses
+        // exactly the same number of rows and adjacent bands share an edge.
+        float aspect = area.width / area.height;
+        int availableHeight = Mathf.Min(_panoramaMaster.height,
+            Mathf.FloorToInt(_panoramaMaster.width / aspect));
+        int height = availableHeight / 10 * 10;
+        int width = Mathf.Min(_panoramaMaster.width, Mathf.RoundToInt(height * aspect));
+        if (height < 10 || width < 1) return null;
+
+        var key = new Vector2Int(width, height);
+        if (_panoramaBands.TryGetValue(key, out var cached)) return cached;
+
+        int left = (_panoramaMaster.width - width) / 2;
+        int bottom = (_panoramaMaster.height - height) / 2;
+        int bandHeight = height / 10;
+        var bands = new Sprite[10];
+        for (int i = 0; i < bands.Length; i++)
+        {
+            // Sprite.Create uses bottom-left texture coordinates, matching sector order.
+            bands[i] = Sprite.Create(_panoramaMaster,
+                new Rect(left, bottom + i * bandHeight, width, bandHeight),
+                new Vector2(0.5f, 0.5f), 100f, 0,
+                SpriteMeshType.FullRect, Vector4.zero, false);
+            bands[i].name = $"GalaxyPanorama_{width}x{height}_sector_{i + 1:00}";
+        }
+        _panoramaBands.Add(key, bands);
+        return bands;
+    }
+
+    private void OnDestroy()
+    {
+        foreach (var bands in _panoramaBands.Values)
+            foreach (var sprite in bands)
+                if (sprite != null) Destroy(sprite);
+        _panoramaBands.Clear();
+    }
+
     private struct BaseVisualState
     {
         public Vector3 LocalPosition;
@@ -72,7 +162,7 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
         CacheBaseStates(sectorImages);
         RestoreBaseStates(sectorImages);
 
-        if (TryFitSf07Panorama()) return;
+        if (TryFitPanorama()) return;
         foreach (var node in sectorNodesRoot.GetComponentsInChildren<GalaxySectorNodeView2A>(true))
             node.ConfigurePanorama(null);
 
@@ -83,29 +173,27 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
             ExtendTopSectorImage(sectorImages);
     }
 
-    // SF07 pilot only. Never apply partial artwork: preserve the old visual
-    // until all ten approved sector sprites are present.
-    private bool TryFitSf07Panorama()
+    // Never apply partial artwork. Unsupported layouts retain the old visuals.
+    private bool TryFitPanorama()
     {
-        if (SystemHudSafeAreaAdapter2A.GetReviewedLayoutProfile(Screen.safeArea, Screen.width, Screen.height) != 7)
-            return false;
+        int profile = GetPanoramaProfile(Screen.safeArea, Screen.width, Screen.height);
+        if (profile == 0) return false;
         var viewFitter = GetComponent<GalaxyMapViewFitter>();
         if (viewFitter == null) return false;
         var nodes = sectorNodesRoot.GetComponentsInChildren<GalaxySectorNodeView2A>(true);
         if (nodes.Length != 10) return false;
         var ordered = new GalaxySectorNodeView2A[10];
-        var sprites = new Sprite[10];
         foreach (var node in nodes)
         {
             int index = node.PanoramaOrder - 1;
             if (index < 0 || index >= 10 || ordered[index] != null) return false;
             ordered[index] = node;
-            sprites[index] = Resources.Load<Sprite>($"SF07GalaxyPanorama/sector_{index + 1:00}");
-            if (sprites[index] == null || node.SectorImageRenderer == null)
-                return false;
+            if (node.SectorImageRenderer == null) return false;
         }
         Rect area = viewFitter.GetUsableScreenRectForSectorArtwork();
         if (area.width < 2f || area.height < 10f) return false;
+        var sprites = GetPanoramaBands(profile, area);
+        if (sprites == null || sprites.Length != 10) return false;
         float z = Mathf.Abs(mapCamera.transform.position.z - sectorNodesRoot.position.z);
         Vector3 bottom = mapCamera.ScreenToWorldPoint(new Vector3(area.xMin, area.yMin, z));
         Vector3 top = mapCamera.ScreenToWorldPoint(new Vector3(area.xMax, area.yMax, z));
