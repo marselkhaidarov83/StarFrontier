@@ -63,9 +63,10 @@ public class GalaxySectorNodeView2A : CustomMonoBehaviour, IPointerClickHandler
     private void RefreshPanoramaVisibility()
     {
         bool visible = !_isUnlocked || _showOpenedPanorama;
-        sectorImage.color = new Color(1f, 1f, 1f, _isUnlocked ? 0.35f : 1f);
+        // Every visible panorama band is opaque and covers systems and routes.
+        sectorImage.color = Color.white;
         sectorImage.sortingLayerName = sortingLayerName;
-        sectorImage.sortingOrder = _isUnlocked ? -90 : closedImageOrder;
+        sectorImage.sortingOrder = closedImageOrder;
         sectorImage.gameObject.SetActive(visible);
         if (_panoramaCollider != null) _panoramaCollider.enabled = visible;
         RefreshPanoramaTitle(visible);
@@ -77,12 +78,10 @@ public class GalaxySectorNodeView2A : CustomMonoBehaviour, IPointerClickHandler
         sectorTitle.gameObject.SetActive(visible);
         if (!visible) return;
 
-        Color titleColor = _sectorConfig.SectorTitleColor;
-        titleColor.a = closedTitleAlpha;
-        sectorTitle.color = titleColor;
-        // Open-sector labels remain below system icons and their labels (20+).
-        // Closed labels and their plates stay above the opaque sector artwork.
-        int titleOrder = _isUnlocked ? 15 : Mathf.Max(closedTitleOrder, closedImageOrder + 2);
+        // In the SF07 panorama the title color alone distinguishes access.
+        sectorTitle.color = _isUnlocked ? Color.white : new Color(1f, 0.6f, 0.15f, 1f);
+        // Keep both title plates and titles above the opaque artwork.
+        int titleOrder = Mathf.Max(closedTitleOrder, closedImageOrder + 2);
         var titleRenderer = sectorTitle.GetComponent<Renderer>();
         if (titleRenderer != null)
         {
