@@ -65,39 +65,52 @@ internal sealed class GalaxySystemLayout2A
             float minY = ordered.Min(c => c.MapPosition.y);
             float maxY = ordered.Max(c => c.MapPosition.y);
             float middleY = (minY + maxY) * 0.5f;
-            float cellWidth = area.width / ordered.Length;
-            for (int j = 0; j < ordered.Length; j++)
+            // Fit each row into equal cells, with the original stagger/order.
+            // For a 3+2 sector the two-node row occupies the gaps of the
+            // three-node row. The three-node row no longer wastes its edges.
+            bool[] upperRows=ordered.Select((c,j)=>maxY-minY>0.001f?
+                c.MapPosition.y>middleY:j%2==1).ToArray();
+            int lowerCount=upperRows.Count(v=>!v);
+            int upperCount=ordered.Length-lowerCount;
+            int lowerRank=0,upperRank=0;
+            for (int j=0;j<ordered.Length;j++)
             {
-                var config = ordered[j];
-                if (!used.Add(config.Id) || !byId.TryGetValue(config.Id, out var node)) return null;
-                // Preserve the existing upper/lower row and left-to-right order.
-                // Equal-Y sectors receive a deterministic stagger instead.
-                bool upper = maxY - minY > 0.001f ? config.MapPosition.y > middleY : j % 2 == 1;
-                Vector2 center = new Vector2(area.xMin + (j + 0.5f) * cellWidth,
-                    area.yMin + (i + (upper ? 0.75f : 0.25f)) * bandHeight);
-                // Each staggered row has its own horizontal cells. Their edges
-                // lie halfway between consecutive systems in that same row.
-                float left=area.xMin, right=area.xMax;
-                for (int k=0;k<ordered.Length;k++)
-                {
-                    if (k==j) continue;
-                    bool otherUpper=maxY-minY>0.001f?ordered[k].MapPosition.y>middleY:k%2==1;
-                    if (upper!=otherUpper) continue;
-                    float midpoint=area.xMin+(j+k+1)*cellWidth*0.5f;
-                    if(k<j) left=Mathf.Max(left,midpoint);
-                    else right=Mathf.Min(right,midpoint);
-                }
-                result._entries.Add(new Entry { Node = node, Position = node.transform.position,
-                    Scale = node.transform.localScale, Center = center, BandHeight=bandHeight,
-                    CellLeft=left, CellRight=right });
+                var config=ordered[j];
+                if (!used.Add(config.Id)||!byId.TryGetValue(config.Id,out var node)) return null;
+                bool upper=upperRows[j];
+                int count=upper?upperCount:lowerCount;
+                int rank=upper?upperRank++:lowerRank++;
+                int maxCount=Mathf.Max(lowerCount,upperCount);
+                float pitch=area.width/Mathf.Max(1,maxCount);
+                // Equal-length rows retain a small opposite offset.
+                float offset=lowerCount==upperCount && count>1?
+                    (upper?0.10f:-0.10f)*pitch:0f;
+                float x=area.center.x+(rank-(count-1)*0.5f)*pitch+offset;
+                float half=Mathf.Min(pitch*0.5f,Mathf.Min(x-area.xMin,area.xMax-x));
+                Vector2 center=new Vector2(x,area.yMin+(i+(upper?0.815f:0.315f))*bandHeight);
+                result._entries.Add(new Entry { Node=node, Position=node.transform.position,
+                    Scale=node.transform.localScale, Center=center, BandHeight=bandHeight,
+                    CellLeft=x-half, CellRight=x+half });
             }
         }
         if (used.Count != byId.Count) return null; // no partial projection
 
+        // Use the same effective font size for every name. The longest
+        // full name determines the common scale, not each individual title.
+        float titleScale=result._entries.Min(e=>
+        {
+            var label=e.Node.LayoutTitle;
+            if(label==null) return float.PositiveInfinity;
+            Vector2 size=label.GetPreferredValues(e.Node.Config.DisplayName,
+                float.PositiveInfinity,float.PositiveInfinity);
+            return Mathf.Min((e.CellRight-e.CellLeft)*0.95f/Mathf.Max(0.01f,size.x*1.04f),
+                bandHeight*0.135f/Mathf.Max(0.01f,size.y*1.04f));
+        });
+        if(float.IsInfinity(titleScale)||float.IsNaN(titleScale)||titleScale<=0f) return null;
         foreach (var e in result._entries)
         {
             e.Node.transform.position = new Vector3(e.Center.x, e.Center.y, e.Position.z);
-            result.ApplyCompactVisuals(e);
+            result.ApplyCompactVisuals(e,titleScale);
             result.Positions.Add(e.Node.SystemId, e.Center);
         }
         return result;
@@ -105,7 +118,7 @@ internal sealed class GalaxySystemLayout2A
 
     // SF07 has two half-height rows per sector. Allocate independent slots
     // instead of letting the largest legacy text rectangle shrink every icon.
-    private void ApplyCompactVisuals(Entry e)
+    private void ApplyCompactVisuals(Entry e,float titleScale)
     {
         var n=e.Node;
         float h=e.BandHeight;
@@ -120,45 +133,52 @@ internal sealed class GalaxySystemLayout2A
         if(e.Collider!=null)
         {
             e.ColliderRadius=e.Collider.radius;
-            e.Collider.radius=h*0.235f/Mathf.Max(Mathf.Abs(n.transform.lossyScale.x),0.000001f);
+            e.Collider.radius=h*0.23f/Mathf.Max(Mathf.Abs(n.transform.lossyScale.x),0.000001f);
         }
 
-        // Use the entire half-row height for the artwork, and put the title
-        // beside it rather than spending that height on stacked text.
-        float margin=h*0.018f;
-        float leftSpace=e.Center.x-e.CellLeft;
-        float rightSpace=e.CellRight-e.Center.x;
-        float iconWidth=Mathf.Min(h*0.64f,2f*(Mathf.Min(leftSpace,rightSpace)-margin));
-        float iconHeight=h*0.44f;
-        bool titleRight=rightSpace>=leftSpace;
-        float titleLeft=titleRight?e.Center.x+iconWidth*0.5f+margin:e.CellLeft+margin;
-        float titleRightEdge=titleRight?e.CellRight-margin:e.Center.x-iconWidth*0.5f-margin;
-        float titleCapacity=Mathf.Max(0.001f,titleRightEdge-titleLeft);
-        var titleCenter=new Vector2((titleLeft+titleRightEdge)*0.5f,e.Center.y);
-        // Keep small status badges over the edge of the icon, on the side
-        // away from the title, so they cannot reduce the available text width.
-        float badgeDirection=titleRight?-1f:1f;
-        float badgeWidth=Mathf.Min(h*0.21f,iconWidth*0.40f);
-        float badgeHeight=h*0.12f;
-        float badgeX=badgeDirection*(iconWidth*0.5f-badgeWidth*0.5f);
-        var warCenter=e.Center+new Vector2(badgeX,h*0.15f);
-        var fuelCenter=e.Center+new Vector2(badgeX,-h*0.15f);
+        // Consistent vertical composition: wide artwork, centered name
+        // underneath, small status badges on the side. No lateral titles,
+        // word splitting, or per-name font-size variation.
+        float cellWidth=e.CellRight-e.CellLeft;
+        float iconWidth=Mathf.Min(h*0.94f,cellWidth*0.88f);
+        float iconHeight=h*0.35f;
+        float markerWidth=Mathf.Min(h*0.96f,cellWidth*0.90f);
+        float badgeWidth=Mathf.Min(h*0.20f,iconWidth*0.35f);
+        float badgeX=iconWidth*0.5f-badgeWidth*0.5f;
+        var warCenter=e.Center+new Vector2(badgeX,h*0.115f);
+        var fuelCenter=e.Center+new Vector2(badgeX,-h*0.115f);
         n.RefreshCompactLayout=()=>
         {
             FitSprite(n.LayoutMainIcon,e.Center,iconWidth,iconHeight);
-            FitSprite(n.LayoutCurrentIcon,e.Center,iconWidth,h*0.46f);
-            FitSprite(n.LayoutWarIcon,warCenter,badgeWidth,badgeHeight);
-            FitSprite(n.LayoutFuelIcon,fuelCenter,badgeWidth,badgeHeight);
+            FitSprite(n.LayoutCurrentIcon,e.Center,markerWidth,h*0.35f);
+            FitSprite(n.LayoutWarIcon,warCenter,badgeWidth,h*0.12f);
+            FitSprite(n.LayoutFuelIcon,fuelCenter,badgeWidth,h*0.12f);
         };
         n.RefreshCompactLayout();
-        float titleWidth=FitLabel(n.LayoutTitle,n.Config.DisplayName,titleCenter,titleCapacity,h*0.42f,true);
-        FitLabel(n.LayoutFuelText,"9999",fuelCenter,badgeWidth*0.88f,h*0.10f,false);
 
-        // Reserve only the actual compact row. The neighboring row is
-        // disjoint even when its label is horizontally staggered.
-        float left=Mathf.Min(e.Center.x-iconWidth*0.5f,titleCenter.x-titleWidth*0.5f);
-        float right=Mathf.Max(e.Center.x+iconWidth*0.5f,titleCenter.x+titleWidth*0.5f);
-        Obstacles.Add(n.SystemId,Rect.MinMaxRect(left,e.Center.y-h*0.23f,right,e.Center.y+h*0.23f));
+        // The row spans [center-0.315h, center+0.185h]. Give the
+        // caption a separate band [center-0.3125h, center-0.1775h].
+        float titleWidth=FitUniformTitle(n.LayoutTitle,n.Config.DisplayName,
+            e.Center-new Vector2(0,h*0.245f),titleScale);
+        FitLabel(n.LayoutFuelText,"9999",fuelCenter,badgeWidth*0.88f,h*0.10f);
+
+        float half=Mathf.Max(markerWidth,titleWidth)*0.5f;
+        Obstacles.Add(n.SystemId,Rect.MinMaxRect(e.Center.x-half,e.Center.y-h*0.3125f,
+            e.Center.x+half,e.Center.y+h*0.175f));
+    }
+
+    private static float FitUniformTitle(TMP_Text label,string sample,Vector2 center,float scale)
+    {
+        if(label==null) return 0f;
+        Vector2 preferred=label.GetPreferredValues(sample,float.PositiveInfinity,float.PositiveInfinity);
+        Vector2 size=new Vector2(Mathf.Max(0.01f,preferred.x*1.04f),Mathf.Max(0.01f,preferred.y*1.04f));
+        var rect=label.rectTransform;
+        rect.sizeDelta=size;
+        Vector3 parentScale=rect.parent.lossyScale;
+        rect.localScale=new Vector3(scale/Mathf.Max(Mathf.Abs(parentScale.x),0.000001f),
+            scale/Mathf.Max(Mathf.Abs(parentScale.y),0.000001f),rect.localScale.z);
+        rect.position=new Vector3(center.x,center.y,rect.position.z);
+        return size.x*scale;
     }
 
     private static void FitSprite(SpriteRenderer r,Vector2 center,float width,float height)
@@ -177,43 +197,20 @@ internal sealed class GalaxySystemLayout2A
         t.position=world-t.TransformVector(new Vector3(bounds.center.x,bounds.center.y,0f));
     }
 
-    private static float FitLabel(TMP_Text label,string sample,Vector2 center,float width,float height,bool allowTwoLines)
+    private static float FitLabel(TMP_Text label,string sample,Vector2 center,float width,float height)
     {
         if(label==null) return 0f;
-        var rect=label.rectTransform;
         Vector2 preferred=label.GetPreferredValues(sample,float.PositiveInfinity,float.PositiveInfinity);
         float w=Mathf.Max(preferred.x,0.01f)*1.025f;
         float h=Mathf.Max(preferred.y,0.01f)*1.025f;
         float k=Mathf.Min(width/w,height/h);
-        float boxW=w, boxH=h;
-        // Try the largest useful scale within a two-line box. TMP does the
-        // normal word wrapping; the label's runtime content is not changed.
-        if(allowTwoLines)
-        {
-            float lo=k, hi=Mathf.Max(k,height/h);
-            for(int i=0;i<16;i++)
-            {
-                float candidate=(lo+hi)*0.5f;
-                float availableWidth=width/Mathf.Max(candidate,0.000001f);
-                Vector2 wrapped=label.GetPreferredValues(sample,availableWidth,float.PositiveInfinity);
-                if(wrapped.x*candidate<=width && wrapped.y*candidate*1.025f<=height &&
-                    wrapped.y<=h*2.15f)
-                    lo=candidate;
-                else hi=candidate;
-            }
-            if(lo>k*1.001f)
-            {
-                k=lo;
-                boxW=width/k;
-                boxH=height/k;
-            }
-        }
-        rect.sizeDelta=new Vector2(boxW,boxH);
+        var rect=label.rectTransform;
+        rect.sizeDelta=new Vector2(w,h);
         Vector3 parentScale=rect.parent.lossyScale;
         rect.localScale=new Vector3(k/Mathf.Max(Mathf.Abs(parentScale.x),0.000001f),
             k/Mathf.Max(Mathf.Abs(parentScale.y),0.000001f),rect.localScale.z);
         rect.position=new Vector3(center.x,center.y,rect.position.z);
-        return boxW*k;
+        return w*k;
     }
 
     internal void Restore()
