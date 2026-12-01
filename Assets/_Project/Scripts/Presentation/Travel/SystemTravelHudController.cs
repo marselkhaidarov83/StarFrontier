@@ -729,10 +729,7 @@ public sealed class SystemTravelHudController :
                 return "космос";
 
             case TravelDestinationType.Npc:
-                return
-                    "корабль\n" +
-                    GetNpcDisplayName(
-                        evt.RuntimeNpcId);
+                return BuildNpcTargetLabel(evt.RuntimeNpcId);
 
             case TravelDestinationType.SystemExit:
                 return BuildSystemExitTargetLabel(evt.TargetSystemId);
@@ -768,11 +765,7 @@ public sealed class SystemTravelHudController :
                 return "космос";
 
             case TravelDestinationType.Npc:
-                return
-                    "корабль\n" +
-                    GetNpcDisplayName(
-                        state.Destination
-                            .RuntimeNpcId);
+                return BuildNpcTargetLabel(state.Destination.RuntimeNpcId);
 
             case TravelDestinationType.SystemExit:
                 return BuildSystemExitTargetLabel(state.Destination.TargetSystemId);
@@ -864,11 +857,10 @@ public sealed class SystemTravelHudController :
         return systemConfig.Id;
     }
 
-    private string GetNpcDisplayName(
-        string runtimeNpcId)
+    private string BuildNpcTargetLabel(string runtimeNpcId)
     {
         if (string.IsNullOrWhiteSpace(runtimeNpcId))
-            return "цель";
+            return NoTargetText;
 
         if (Bootstrapper.Instance != null &&
             Bootstrapper.Instance.ServiceRegistry != null &&
@@ -877,13 +869,17 @@ public sealed class SystemTravelHudController :
             npcRuntimeService.TryGetNpc(
                 runtimeNpcId,
                 out SystemNpcRuntimeState npc) &&
-            npc != null &&
-            !string.IsNullOrWhiteSpace(npc.DisplayName))
+            npc != null)
         {
-            return npc.DisplayName.Trim();
+            string targetType = npc.IsHostileToPlayer ? "враг" : npc.IsAlly ? "союзник" : "корабль";
+            string displayName = string.IsNullOrWhiteSpace(npc.DisplayName)
+                ? runtimeNpcId
+                : npc.DisplayName.Trim();
+            return targetType + "\n" + displayName;
         }
 
-        return runtimeNpcId;
+        // Do not label an unresolved NPC as friendly or hostile.
+        return "корабль\n" + runtimeNpcId;
     }
 
     private string GetStationDisplayName(

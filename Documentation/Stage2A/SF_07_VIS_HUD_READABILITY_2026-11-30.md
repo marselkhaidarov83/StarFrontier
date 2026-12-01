@@ -50,3 +50,7 @@ Base: stage-2a-prereliz @ d5b98b29fbf7d6de19f66e3144241efea79b83f3. User-approve
 - SystemTravelHudController: explicit newline separates target type and object name for planet, station, system exit, NPC (player-facing label корабль) and explicit enemy selection. Existing planet/system color rules and name resolution retained. Unnamed map point and no target retain their single-line labels. Both event and state-based target builders updated.
 - PF_SystemHudBottomRoot.prefab: TargetText and DayText anchored Y = 24, as manually checked by the owner; existing height and speed row unchanged. No corresponding scene overrides found in SystemScene.
 - Static source change; compile, PlayMode and UA pending.
+
+## Follow-up: distinguish allied and hostile NPC targets (2026-12-01)
+
+- SystemTravelHudController.BuildNpcTargetLabel uses the runtime NPC classification: IsHostileToPlayer (enemy or pirate) -> враг; IsAlly -> союзник. Both destination event and state-based paths use the same formatter. The object name stays on the second line. Unresolved/other NPCs retain the generic корабль fallback rather than a false affiliation. Explicit SetEnemyTarget remains unchanged. No HUD geometry or gameplay changes. Compile, PlayMode and UA pending.
