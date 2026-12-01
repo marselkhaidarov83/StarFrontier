@@ -465,7 +465,7 @@ public sealed class SystemExitNodeView2A :
         float distance = diameter * 0.5f + iconHalfExtent + diameter * Mathf.Max(0f, warIconGapFactor);
         Vector3 localOffset = localDirection * distance;
         warStateIcon.transform.localPosition = new Vector3(localOffset.x, localOffset.y, -0.01f);
-        warStateIcon.transform.rotation = Quaternion.identity;
+        warStateIcon.transform.rotation = transform.rotation;
 
         Vector2 spriteSize = warStateIcon.sprite.bounds.size;
         float longestSide = Mathf.Max(spriteSize.x, spriteSize.y);
@@ -528,8 +528,8 @@ public sealed class SystemExitNodeView2A :
         Vector3 localOffset = localDirection * distance;
         fuelImage.transform.localPosition = new Vector3(localOffset.x, localOffset.y, -0.01f);
         fuelText.transform.localPosition = new Vector3(localOffset.x, localOffset.y, -0.02f);
-        fuelImage.transform.rotation = Quaternion.identity;
-        fuelText.transform.rotation = Quaternion.identity;
+        fuelImage.transform.rotation = transform.rotation;
+        fuelText.transform.rotation = transform.rotation;
 
         if (fuelImage.sprite != null)
         {

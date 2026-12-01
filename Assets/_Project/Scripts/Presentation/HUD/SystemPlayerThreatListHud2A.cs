@@ -227,8 +227,21 @@ public sealed class SystemPlayerThreatListHud2A :
         SetPanelVisible(false);
     }
 
+    private bool _duelCollapseActive;
+    private bool _collapsedBeforeDuel;
+
+    public void SetDuelCollapsed(bool active)
+    {
+        if (_duelCollapseActive == active) return;
+        if (active) _collapsedBeforeDuel = isCollapsed;
+        _duelCollapseActive = active;
+        isCollapsed = active || _collapsedBeforeDuel;
+        RefreshCollapsedState();
+    }
+
     private void ToggleCollapsed()
     {
+        if (_duelCollapseActive) return;
         isCollapsed = !isCollapsed;
         RefreshCollapsedState();
     }

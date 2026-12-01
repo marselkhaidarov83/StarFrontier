@@ -241,10 +241,21 @@ public sealed class SystemSelectedTargetInfoHud2A :
             HidePanel();
     }
 
+    private bool _duelInfoSuppressed;
+
+    public void SetDuelInfoSuppressed(bool active)
+    {
+        if (_duelInfoSuppressed == active) return;
+        _duelInfoSuppressed = active;
+        // A presentation-only close: don't clear selected target or weapon assignments.
+        if (active) HidePanel();
+    }
+
     private void ShowTarget(
         string targetId,
         SystemGameplayTargetType targetType)
     {
+        if (_duelInfoSuppressed) return;
         if (!IsSystemScene())
         {
             HidePanel();

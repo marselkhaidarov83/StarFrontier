@@ -68,6 +68,14 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     private string _duelNpcId;
     private Vector2 _duelLastPlayerPosition, _duelLastNpcPosition;
     private bool _duelHasPreviousPositions, _duelPlayerAbove;
+    private RectTransform _duelTopHud, _duelBottomHud;
+    private readonly Vector3[] _duelHudCorners = new Vector3[4];
+    private SystemPlayerWeaponListHud2A _duelWeaponHud;
+    private SystemPlayerThreatListHud2A _duelThreatHud;
+    private SystemSelectedTargetInfoHud2A _duelInfoHud;
+    private bool _duelHudActive;
+    private readonly Dictionary<Transform, Quaternion> _combatMapVisualRotations = new();
+    private float _nextMapVisualRefresh;
 
     public bool IsCombatFraming => mode == SystemCameraMode2A.CombatDuel ||
                                   mode == SystemCameraMode2A.CombatGroup;
@@ -758,6 +766,8 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         _cameraVelocity = Vector3.zero;
         _zoomVelocity = 0f;
         mode = requested;
+        SetDuelHud(duel);
+        if (!duel) RestoreCombatMapVisuals();
         UpdateCombatFraming();
         return IsCombatFraming;
     }
@@ -766,6 +776,8 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     {
         if (!IsCombatFraming) return;
         mode = SystemCameraMode2A.FollowShip;
+        SetDuelHud(false);
+        RestoreCombatMapVisuals();
         if (_combatNpcBinder != null) _combatNpcBinder.ApplyCombatCameraPresentation(null, 0f);
         _combatVisibleNpcIds.Clear();
         _duelNpcId = null;
@@ -859,6 +871,10 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         {
             var npc = ResolveDuelNpc(systemId);
             if (npc == null) { ReturnToShip(); return; }
+            // Assign all weapons, without issuing a new movement command.
+            // Idempotent: no events or state changes when all slots are already assigned.
+            if (_combatAttackService is PlayerAttackService attack)
+                attack.AssignAllWeaponsForDuel(npc.RuntimeNpcId);
             UpdateDuelRotation(npc, player, GetCombatNpcPosition(npc, out _));
             _combatVisibleNpcIds.Add(npc.RuntimeNpcId);
         }
@@ -892,15 +908,111 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         }
         Vector2 middle = (minimum + maximum) * .5f;
         Vector2 half = (maximum - minimum) * .5f;
-        Vector2 center = right * middle.x + up * middle.y;
-        float required = Mathf.Max(half.y / .58f, half.x / (.68f * Mathf.Max(.01f, targetCamera.aspect)));
-        required = Mathf.Max(required, cameraConfig != null ? cameraConfig.MinOrthographicSize : 1f);
+        bool duel = mode == SystemCameraMode2A.CombatDuel;
+        float lower = .21f, upper = .79f;
+        if (duel) ResolveDuelViewport(out lower, out upper);
+        float required = Mathf.Max(half.y / Mathf.Max(.1f, upper - lower),
+            half.x / (.82f * Mathf.Max(.01f, targetCamera.aspect)));
+        if (!duel)
+        {
+            // Preserve the established group-camera framing.
+            required = Mathf.Max(half.y / .58f, half.x / (.68f * Mathf.Max(.01f, targetCamera.aspect)));
+            required = Mathf.Max(required, cameraConfig != null ? cameraConfig.MinOrthographicSize : 1f);
+        }
+        else required = Mathf.Max(.01f, required);
         // Temporary framing may exceed ordinary map clamp. Do not write manual zoom preference.
-        targetCamera.orthographicSize = required >= targetCamera.orthographicSize ? required :
+        // In duel mode the bounds fill the actual visible height between the HUDs.
+        // Set the fit immediately, so no distant/undersized frame is retained.
+        targetCamera.orthographicSize = duel || required >= targetCamera.orthographicSize ? required :
             Mathf.Lerp(targetCamera.orthographicSize, required, 1f - Mathf.Exp(-8f * Time.unscaledDeltaTime));
+        float viewportCenter = (lower + upper) * .5f;
+        Vector2 center = right * middle.x + up * (middle.y -
+            (viewportCenter - .5f) * 2f * targetCamera.orthographicSize);
         targetCamera.transform.position = new Vector3(center.x, center.y, targetCamera.transform.position.z);
         float roll = Vector3.SignedAngle(_combatOriginalRotation * Vector3.up, targetCamera.transform.up, Vector3.forward);
         _combatNpcBinder.ApplyCombatCameraPresentation(_combatVisibleNpcIds, roll);
+        if (duel) ApplyCombatMapVisualRoll(roll);
+    }
+
+    private void SetDuelHud(bool active)
+    {
+        if (_duelHudActive == active) return;
+        _duelHudActive = active;
+        if (active)
+        {
+            _duelWeaponHud = FindFirstObjectByType<SystemPlayerWeaponListHud2A>(FindObjectsInactive.Include);
+            _duelThreatHud = FindFirstObjectByType<SystemPlayerThreatListHud2A>(FindObjectsInactive.Include);
+            _duelInfoHud = FindFirstObjectByType<SystemSelectedTargetInfoHud2A>(FindObjectsInactive.Include);
+            _duelTopHud = GameObject.Find("SafeAreaRoot_TopHud")?.transform.Find("PF_HudTopRoot") as RectTransform;
+            _duelBottomHud = GameObject.Find("SafeAreaRoot_BottomHud")?.transform.Find("PF_SystemHudBottomRoot") as RectTransform;
+        }
+        if (_duelWeaponHud != null) _duelWeaponHud.SetDuelCollapsed(active);
+        if (_duelThreatHud != null) _duelThreatHud.SetDuelCollapsed(active);
+        if (_duelInfoHud != null) _duelInfoHud.SetDuelInfoSuppressed(active);
+        if (active) Canvas.ForceUpdateCanvases();
+        else
+        {
+            _duelWeaponHud = null; _duelThreatHud = null; _duelInfoHud = null;
+            _duelTopHud = null; _duelBottomHud = null;
+        }
+    }
+
+    private float GetHudEdgeViewport(RectTransform rect, bool upperHud, float fallback)
+    {
+        if (rect == null || targetCamera == null) return fallback;
+        rect.GetWorldCorners(_duelHudCorners);
+        var canvas = rect.GetComponentInParent<Canvas>();
+        Camera uiCamera = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay
+            ? canvas.worldCamera : null;
+        float edge = upperHud ? float.PositiveInfinity : float.NegativeInfinity;
+        for (int i = 0; i < 4; i++)
+        {
+            float y = RectTransformUtility.WorldToScreenPoint(uiCamera, _duelHudCorners[i]).y;
+            edge = upperHud ? Mathf.Min(edge, y) : Mathf.Max(edge, y);
+        }
+        Rect pixels = targetCamera.pixelRect;
+        if (pixels.height <= 0f) return fallback;
+        return Mathf.Clamp01((edge - pixels.yMin) / pixels.height);
+    }
+
+    private void ResolveDuelViewport(out float lower, out float upper)
+    {
+        // Leave a narrow gutter for the ship silhouette and its combat indicators.
+        const float gap = .015f;
+        lower = GetHudEdgeViewport(_duelBottomHud, false, .13f) + gap;
+        upper = GetHudEdgeViewport(_duelTopHud, true, .87f) - gap;
+        if (upper - lower < .25f) { lower = .15f; upper = .85f; }
+    }
+
+    private void RememberCombatMapVisual(Transform visual)
+    {
+        if (visual != null && !_combatMapVisualRotations.ContainsKey(visual))
+            _combatMapVisualRotations.Add(visual, visual.rotation);
+    }
+
+    private void ApplyCombatMapVisualRoll(float roll)
+    {
+        if (Time.unscaledTime >= _nextMapVisualRefresh || _combatMapVisualRotations.Count == 0)
+        {
+            _nextMapVisualRefresh = Time.unscaledTime + .5f;
+            foreach (var planet in FindObjectsByType<PlanetNodeView2>(FindObjectsSortMode.None))
+                RememberCombatMapVisual(planet.CombatCameraVisual);
+            foreach (var station in FindObjectsByType<StationNodeView2A>(FindObjectsSortMode.None))
+                RememberCombatMapVisual(station.transform);
+            foreach (var exit in FindObjectsByType<SystemExitNodeView2A>(FindObjectsSortMode.None))
+                RememberCombatMapVisual(exit.transform);
+        }
+        Quaternion delta = Quaternion.AngleAxis(roll, Vector3.forward);
+        foreach (var pair in _combatMapVisualRotations)
+            if (pair.Key != null) pair.Key.rotation = delta * pair.Value;
+    }
+
+    private void RestoreCombatMapVisuals()
+    {
+        foreach (var pair in _combatMapVisualRotations)
+            if (pair.Key != null) pair.Key.rotation = pair.Value;
+        _combatMapVisualRotations.Clear();
+        _nextMapVisualRefresh = 0f;
     }
 
     private void UpdateFollowShip()

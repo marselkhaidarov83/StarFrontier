@@ -12,6 +12,9 @@ public class PlanetNodeView2 : CustomMonoBehaviour
 
     private PlanetConfig _planet;
 
+    // Rotate the planet image and its title together, not the orbit or world position.
+    public Transform CombatCameraVisual => planetImage != null ? planetImage.transform : null;
+
     public void Initialize(
         PlanetConfig planet,
         GameVisualConfig visualConfig = null)

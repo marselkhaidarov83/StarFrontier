@@ -49,7 +49,7 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
         image.color = combatIcon != null ? Color.white : CombatButtonColor(false);
         var outline = go.AddComponent<Outline>();
         outline.effectColor = new Color(.35f, .85f, 1f, 1f);
-        outline.effectDistance = new Vector2(2f, -2f);
+        outline.effectDistance = new Vector2(1.5f, -1.5f);
         outline.useGraphicAlpha = true;
         outline.enabled = false;
         var button = go.GetComponent<Button>();
