@@ -163,6 +163,7 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
         RestoreBaseStates(sectorImages);
 
         if (TryFitPanorama()) return;
+        GetComponent<GalaxyMapSystemBuilder>()?.RestoreLegacyMapLayout();
         foreach (var node in sectorNodesRoot.GetComponentsInChildren<GalaxySectorNodeView2A>(true))
             node.ConfigurePanorama(null);
 
@@ -229,6 +230,15 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
             pos.y = (nominalBottom+nominalTop)*0.5f;
             node.PositionPanoramaTitle(pos);
         }
+        var systemBuilder = GetComponent<GalaxyMapSystemBuilder>();
+        if (profile == 7)
+        {
+            var sectors = new SectorConfig[ordered.Length];
+            for (int i = 0; i < ordered.Length; i++) sectors[i] = ordered[i].PanoramaConfig;
+            systemBuilder?.ApplySf07MapLayout(sectors,
+                Rect.MinMaxRect(bottom.x, bottom.y, top.x, top.y));
+        }
+        else systemBuilder?.RestoreLegacyMapLayout();
         return true;
     }
 

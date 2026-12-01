@@ -128,6 +128,9 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
             return 0f;
         }
 
+        // Fit against the legacy content envelope, never recursively fit against
+        // the previously projected SF07 nodes or curved routes.
+        GetComponent<GalaxyMapSystemBuilder>()?.RestoreLegacyMapLayout();
         Canvas.ForceUpdateCanvases();
         ForceTextMeshUpdate();
 
