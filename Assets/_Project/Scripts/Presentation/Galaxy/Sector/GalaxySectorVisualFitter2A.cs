@@ -236,7 +236,8 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
             var sectors = new SectorConfig[10];
             for (int i = 0; i < sectors.Length; i++) sectors[i] = ordered[i].PanoramaConfig;
             systems.ApplySectorVerticalPositions(sectors, bottom.y, top.y,
-                viewFitter.GetPanoramaSystemScale(profile, top.y - bottom.y));
+                viewFitter.GetPanoramaSystemScale(profile, top.y - bottom.y),
+                profile, bottom.x, top.x);
         }
         return true;
     }

@@ -4,7 +4,8 @@ using System.Linq;
 using UnityEngine;
 
 /// <summary>SF07 reference vertical projection for all supported profiles. The original assets remain the source
-/// of X, ordering and the fallback layout. No sprite, text or route styling.</summary>
+/// of ordering and fallback coordinates. Only SF11/SF12 expand the X span.
+/// No sprite, text or route styling.</summary>
 internal static class GalaxySectorSystemYLayout2A
 {
     // Provisional visual spacing for the accepted legacy prefab: lower and
@@ -17,7 +18,8 @@ internal static class GalaxySectorSystemYLayout2A
     internal const float FirstSectorUpperRow = 0.78f;
 
     internal static Dictionary<string, Vector2> Calculate(
-        IReadOnlyList<SectorConfig> sectors, float bottom, float top)
+        IReadOnlyList<SectorConfig> sectors, float bottom, float top,
+        int profile = 0, float left = 0f, float right = 0f)
     {
         if (sectors == null || sectors.Count != 10 || !(top > bottom)) return null;
         var result = new Dictionary<string, Vector2>(StringComparer.Ordinal);
@@ -41,6 +43,25 @@ internal static class GalaxySectorSystemYLayout2A
                 float rowTop = i == 0 ? FirstSectorUpperRow : UpperRow;
                 float y=bottom+(i+Mathf.Lerp(rowBottom,rowTop,t))*h;
                 result.Add(system.Id,new Vector2(system.MapPosition.x,y));
+            }
+        }
+        // Wide displays alone use the same relative horizontal layout, with
+        // outer system centers at 12% and 88% of the usable map width.
+        if ((profile == 11 || profile == 12) && right > left)
+        {
+            float sourceMin = result.Values.Min(p => p.x);
+            float sourceMax = result.Values.Max(p => p.x);
+            if (sourceMax - sourceMin > 0.0001f)
+            {
+                float targetMin = Mathf.Lerp(left, right, 0.12f);
+                float targetMax = Mathf.Lerp(left, right, 0.88f);
+                foreach (string id in result.Keys.ToArray())
+                {
+                    Vector2 p = result[id];
+                    p.x = Mathf.Lerp(targetMin, targetMax,
+                        Mathf.InverseLerp(sourceMin, sourceMax, p.x));
+                    result[id] = p;
+                }
             }
         }
         return result;

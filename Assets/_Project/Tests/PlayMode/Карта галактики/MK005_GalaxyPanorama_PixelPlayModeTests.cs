@@ -214,7 +214,17 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
                 float bottom=camera.ViewportToWorldPoint(new Vector3(0,area.yMin/p.Height,10)).y;
                 float top=camera.ViewportToWorldPoint(new Vector3(0,area.yMax/p.Height,10)).y;
                 float band=(top-bottom)/10f;
+                bool wide=p.Id==11||p.Id==12;
+                float left=camera.ViewportToWorldPoint(new Vector3(area.xMin/p.Width,0,10)).x;
+                float right=camera.ViewportToWorldPoint(new Vector3(area.xMax/p.Width,0,10)).x;
+                float sourceMin=configs.Values.Min(c=>c.MapPosition.x);
+                float sourceMax=configs.Values.Max(c=>c.MapPosition.x);
                 var projected=nodes.ToDictionary(n=>n.SystemId,n=>n.transform.position);
+                if(wide)
+                {
+                    Assert.That(projected.Values.Min(v=>v.x),Is.EqualTo(left+(right-left)*0.12f).Within(0.002f));
+                    Assert.That(projected.Values.Max(v=>v.x),Is.EqualTo(left+(right-left)*0.88f).Within(0.002f));
+                }
                 float expectedScale=p.Id==7?1f:Mathf.Min(1f,(top-bottom)/
                     Mathf.Max(map.ContentBounds.size.y,map.ContentBounds.size.x*2372.34f/1440f));
                 foreach(var sector in sectors)
@@ -227,7 +237,9 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
                         float t=max-min>0.0001f?(config.MapPosition.y-min)/(max-min):0.5f;
                         float fraction=sector.Order==1?0.46f+0.32f*t:0.35f+0.40f*t;
                         float y=bottom+(sector.Order-1+fraction)*band;
-                        Assert.That(node.transform.position.x,Is.EqualTo(config.MapPosition.x).Within(0.002f),p+" "+config.Id);
+                        float x=wide?left+(right-left)*(0.12f+0.76f*
+                            (config.MapPosition.x-sourceMin)/(sourceMax-sourceMin)):config.MapPosition.x;
+                        Assert.That(node.transform.position.x,Is.EqualTo(x).Within(0.002f),p+" "+config.Id);
                         Assert.That(node.transform.position.y,Is.EqualTo(y).Within(0.002f),p+" "+config.Id);
                         Assert.That(Vector3.Distance(node.transform.localScale,original[node.SystemId]*expectedScale),
                             Is.LessThan(0.00001f),p+" "+config.Id+" scale");

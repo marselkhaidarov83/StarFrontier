@@ -68,13 +68,15 @@ public class GalaxyMapSystemBuilder : CustomMonoBehaviour
     private Dictionary<string, Vector2> _projectedPositions;
     private readonly Dictionary<StarSystemNodeView2A, Vector3> _originalNodeScales = new();
 
-    // Presentation only. Preserve original X, ordering and child geometry.
+    // Presentation only. Preserve original ordering and child geometry.
+    // X is unchanged except for the explicit SF11/SF12 wide layout.
     // The entire node (including its click target) scales uniformly only
     // when the available band height is smaller than the SF07 reference.
-    internal void ApplySectorVerticalPositions(SectorConfig[] sectors, float bottom, float top, float visualScale = 1f)
+    internal void ApplySectorVerticalPositions(SectorConfig[] sectors, float bottom, float top,
+        float visualScale = 1f, int profile = 0, float left = 0f, float right = 0f)
     {
         if (systemNodes == null || systemNodes.Length == 0) return;
-        var positions = GalaxySectorSystemYLayout2A.Calculate(sectors, bottom, top);
+        var positions = GalaxySectorSystemYLayout2A.Calculate(sectors, bottom, top, profile, left, right);
         if (positions == null || positions.Count != systemNodes.Length) return;
         foreach (var node in systemNodes)
             if (node == null || !positions.ContainsKey(node.SystemId)) return;
