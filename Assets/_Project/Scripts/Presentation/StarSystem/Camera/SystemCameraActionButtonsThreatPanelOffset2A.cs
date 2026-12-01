@@ -7,6 +7,8 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
     MonoBehaviour
 {
     private const string ThreatPanelName = "PlayerThreatListPanel";
+    private const string DuelIconPath = "UI/ui_camera_combat_duel_01";
+    private const string GroupIconPath = "UI/ui_camera_combat_group_01";
 
     [SerializeField] private RectTransform actionButtonsRoot;
     [SerializeField] private RectTransform threatPanel;
@@ -40,8 +42,16 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
         layout.preferredWidth = templateLayout != null ? templateLayout.preferredWidth : 90f;
         layout.preferredHeight = templateLayout != null ? templateLayout.preferredHeight : 90f;
         var image = go.GetComponent<Image>();
-        image.sprite = editorZoomButtonBackground;
-        image.color = CombatButtonColor(false);
+        Sprite combatIcon = Resources.Load<Sprite>(duel ? DuelIconPath : GroupIconPath);
+        image.sprite = combatIcon != null ? combatIcon : editorZoomButtonBackground;
+        image.type = Image.Type.Simple;
+        image.preserveAspect = true;
+        image.color = combatIcon != null ? Color.white : CombatButtonColor(false);
+        var outline = go.AddComponent<Outline>();
+        outline.effectColor = new Color(.35f, .85f, 1f, 1f);
+        outline.effectDistance = new Vector2(2f, -2f);
+        outline.useGraphicAlpha = true;
+        outline.enabled = false;
         var button = go.GetComponent<Button>();
         button.targetGraphic = image;
         button.colors = template.colors;
@@ -54,6 +64,9 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
             RefreshCombatButtons();
         });
 
+        // The illustration replaces the old label. Keep the text only as a missing-asset fallback.
+        if (combatIcon != null) return button;
+        Debug.LogWarning("[CombatCamera] Missing icon: " + (duel ? DuelIconPath : GroupIconPath));
         var labelObject = new GameObject("ModeLabel", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
         labelObject.layer = go.layer;
         var lr = labelObject.GetComponent<RectTransform>();
@@ -68,6 +81,16 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
         label.color = new Color(.55f, .89f, 1f, 1f);
         label.raycastTarget = false;
         return button;
+    }
+
+    private void RefreshCombatButtonAppearance(Button button, bool active)
+    {
+        if (button.transform.Find("ModeLabel") != null)
+            button.image.color = CombatButtonColor(active);
+        else
+            button.image.color = Color.white;
+        if (button.TryGetComponent<Outline>(out var outline))
+            outline.enabled = active;
     }
 
     private Color CombatButtonColor(bool active)
@@ -85,8 +108,8 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
         bool groupActive = _combatCamera != null && _combatCamera.Mode == SystemCameraMode2A.CombatGroup;
         _duelButton.interactable = duelActive || (_combatCamera != null && _combatCamera.CanUseCombatCamera(true));
         _groupButton.interactable = groupActive || (_combatCamera != null && _combatCamera.CanUseCombatCamera(false));
-        _duelButton.image.color = CombatButtonColor(duelActive);
-        _groupButton.image.color = CombatButtonColor(groupActive);
+        RefreshCombatButtonAppearance(_duelButton, duelActive);
+        RefreshCombatButtonAppearance(_groupButton, groupActive);
     }
 
 #if UNITY_EDITOR

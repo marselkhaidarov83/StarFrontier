@@ -9,3 +9,10 @@ Base: stage-2a-prereliz @ efd9643ff63eed838dc3f837968da130a08455cd. Presentation
 - Assets/_Project/Tests/EditMode/Sprint4Verification/S04_02_SystemSceneNpcViewTests.cs: Mk005CombatCameraRulesTests adds four rule tests.
 - Defaults: same button toggles back; ReturnToShip, drag, manual zoom, object focus or scene/docking transitions leave special mode; no eligible target returns to normal; temporary framing may exceed ordinary map clamp. Other objects and combat FX are not suppressed.
 - Static change only. Compile, automatic test execution, Unity PlayMode, Android, performance, owner UA and main integration pending. The existing map background at wide/rotated framing, HUD fit and damage-popup readability require manual validation.
+
+## Follow-up — illustrated combat camera buttons (2026-12-01)
+
+- Owner requested only two new illustrations. Existing ReturnToShipButton artwork and behavior remain untouched.
+- Assets/Resources/UI/ui_camera_combat_duel_01.jpg and ui_camera_combat_group_01.jpg: generated MK-005 art, resized to 128x128, JPEG, Sprite (2D and UI), single sprite, no mipmaps, no texture compression on import; GUIDs 59c55c44115e42dfb1dc0a962800a1c9 and 9df5bb0a01e445b6a19ebdbe83419238.
+- SystemCameraActionButtonsThreatPanelOffset2A.CreateCombatButton loads these two sprites through Resources.Load<Sprite>; original layout, click handler and interactability unchanged. Text only serves as a missing-resource fallback. Active mode is marked by cyan outline without tinting the artwork. No new scene wiring or Inspector changes needed.
+- Asset bytes verified by Git blob SHA; visual acceptance, compile, Unity PlayMode and Android pending. No production-status or main changes.
