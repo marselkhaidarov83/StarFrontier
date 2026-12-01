@@ -360,6 +360,29 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
         Vector3[] worldCorners = new Vector3[4];
         rectTransform.GetWorldCorners(worldCorners);
 
+        // A screen-space Canvas is a two-dimensional layout coordinate
+        // system. Projecting its world corners with the moving map camera
+        // can use stale camera-relative geometry (notably RenderTexture and
+        // Device Simulator). Normalize in the root Canvas rect instead.
+        Canvas canvas = rectTransform.GetComponentInParent<Canvas>();
+        Canvas root = canvas != null ? canvas.rootCanvas : null;
+        RectTransform canvasRect = root != null ? root.transform as RectTransform : null;
+        if (canvasRect != null && root.renderMode != RenderMode.WorldSpace &&
+            canvasRect.rect.height > 0.001f)
+        {
+            Rect layout = canvasRect.rect;
+            minY = float.MaxValue;
+            maxY = float.MinValue;
+            foreach (Vector3 corner in worldCorners)
+            {
+                float localY = canvasRect.InverseTransformPoint(corner).y;
+                float y = (localY - layout.yMin) / layout.height * GalaxyMapScreenMetrics2A.Height;
+                minY = Mathf.Min(minY, y);
+                maxY = Mathf.Max(maxY, y);
+            }
+            return;
+        }
+
         Camera canvasCamera = GetCanvasCamera(rectTransform);
 
         minY = float.MaxValue;

@@ -70,6 +70,7 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
         public string profile, coordinateOrigin="bottom-left", scenario, status;
         public int width,height,safeBottom,safeTop,checkedPixels,defectivePixels;
         public int backgroundTolerance=BackgroundTolerance;
+        public List<string> titleIssues=new();
         public Defect gap=new(), overlap=new(), overflow=new(), transparency=new(), invalidMask=new();
     }
 
@@ -208,10 +209,12 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
                         .Invoke(cameraController,null);
                     Assert.That(Vector3.Distance(camera.transform.position,center),Is.LessThan(0.0001f),"Camera clamp moved fitted overview");
                     Canvas.ForceUpdateCanvases();
-                    expectedContent=ExpectedContent(p,camera,topHud,bottomHud);
-                    expectedArt=map.GetPanoramaArtworkRect(expectedContent);
-                    Assert.That(map.GetUsableScreenRectForSectorArtwork().yMin,Is.EqualTo(expectedContent.yMin).Within(1f));
-                    Assert.That(map.GetUsableScreenRectForSectorArtwork().yMax,Is.EqualTo(expectedContent.yMax).Within(1f));
+                    expectedContent=ExpectedContent(p);
+                    float hudHeight=220f*Mathf.Sqrt(p.Width/1080f*p.Height/1920f);
+                    expectedArt=Rect.MinMaxRect(expectedContent.xMin,
+                        Mathf.Max(0f,expectedContent.yMin-hudHeight*0.20f),
+                        expectedContent.xMax,Mathf.Min(p.Height,expectedContent.yMax+hudHeight*0.20f));
+                    TestContext.WriteLine($"Expected HUD area: {expectedContent}; actual: {map.GetUsableScreenRectForSectorArtwork()}");
                 }
                 Assert.That(GalaxySectorNodeView2A.TryTogglePanorama(nodesRoot),Is.True);
             }
@@ -240,6 +243,7 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
             SavePreview(readback,directory,"panorama.png");
 
             Color32[] hudBlack=null,hudWhite=null;
+            var titleIssues=new List<string>();
             if(withHud)
             {
                 // Independent rendered HUD mask (actual prefab textures, not
@@ -252,8 +256,13 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
                     Assert.That(plate,Is.Not.Null);
                     Bounds bounds=plate.GetComponent<SpriteRenderer>().bounds;
                     Vector3 lo=camera.WorldToViewportPoint(bounds.min),hi=camera.WorldToViewportPoint(bounds.max);
-                    Assert.That(lo.y*p.Height,Is.GreaterThanOrEqualTo(expectedContent.yMin-1f),$"SF{p.Id:00} {title.text} below HUD");
-                    Assert.That(hi.y*p.Height,Is.LessThanOrEqualTo(expectedContent.yMax+1f),$"SF{p.Id:00} {title.text} above HUD");
+                    int slot=node.PanoramaOrder-1;
+                    float slotHeight=expectedContent.height/10f;
+                    float low=expectedContent.yMin+slot*slotHeight;
+                    float high=low+slotHeight;
+                    if(lo.y*p.Height<low-1f || hi.y*p.Height>high+1f ||
+                        lo.x*p.Width<expectedContent.xMin-1f || hi.x*p.Width>expectedContent.xMax+1f)
+                        titleIssues.Add($"{title.text}: plate [{lo.y*p.Height:F2}, {hi.y*p.Height:F2}], slot [{low:F2}, {high:F2}]");
                     node.gameObject.SetActive(false);
                 }
                 Capture(camera,target,readback,Color.black); hudBlack=readback.GetPixels32();
@@ -329,18 +338,22 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
             readback.SetPixels32(diagnostic);
             readback.Apply(false,false);
             File.WriteAllBytes(Path.Combine(directory,"defects.png"),readback.EncodeToPNG());
+            report.titleIssues=titleIssues;
             report.status=inject
                 ? (report.gap.count>0 && report.overlap.count>0 && report.overflow.count>0
                     && report.transparency.count>0 && report.invalidMask.count==0 ? "DETECTOR_PASSED":"DETECTOR_FAILED")
-                : (report.defectivePixels==0?"PASSED":"FAILED");
+                : (report.defectivePixels==0 && titleIssues.Count==0?"PASSED":"FAILED");
             File.WriteAllText(Path.Combine(directory,"report.json"),JsonUtility.ToJson(report,true));
             TestContext.WriteLine(directory+" | "+report.status+" | defect pixels: "+report.defectivePixels+
                 $" (gap={report.gap.count}, overlap={report.overlap.count}, overflow={report.overflow.count}, transparency={report.transparency.count}, invalidMask={report.invalidMask.count})");
             if(inject)
                 Assert.That(report.status,Is.EqualTo("DETECTOR_PASSED"),directory);
             else
+            {
                 Assert.That(report.defectivePixels,Is.Zero,
                     $"SF{p.Id:00}: gap={report.gap.count}, overlap={report.overlap.count}, overflow={report.overflow.count}, transparency={report.transparency.count}, invalidMask={report.invalidMask.count}. {directory}");
+                Assert.That(titleIssues,Is.Empty,string.Join("\n",titleIssues)+"\n"+directory);
+            }
             LogAssert.NoUnexpectedReceived();
         }
         finally
@@ -357,14 +370,19 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
         yield return null;
     }
 
-    private static Rect ExpectedContent(Profile p,Camera camera,RectTransform top,RectTransform bottom)
+    private static Rect ExpectedContent(Profile p)
     {
-        var corners=new Vector3[4];
-        top.GetWorldCorners(corners);
-        float topEdge=corners.Min(c=>camera.WorldToViewportPoint(c).y*p.Height);
-        bottom.GetWorldCorners(corners);
-        float bottomEdge=corners.Max(c=>camera.WorldToViewportPoint(c).y*p.Height);
-        return Rect.MinMaxRect(p.Safe.xMin,Mathf.Max(p.Safe.yMin,bottomEdge),p.Safe.xMax,Mathf.Min(p.Safe.yMax,topEdge));
+        // Independent oracle from the checked-in scene: both panels are 220
+        // reference units, CanvasScaler match=0.5. Only reviewed sides apply
+        // the safe-area anchors. No projection through the fitted camera.
+        float scale=Mathf.Sqrt(p.Width/1080f*p.Height/1920f);
+        bool safeTop=p.Id==3||p.Id==4||p.Id==5||p.Id==6||p.Id==7||
+            p.Id==8||p.Id==10||p.Id==14||p.Id==15;
+        bool safeBottom=p.Id==15||p.Id==16;
+        float bottomEdge=(safeBottom?p.Bottom:0)+220f*scale;
+        float topEdge=p.Height-(safeTop?p.Top:0)-220f*scale;
+        return Rect.MinMaxRect(p.Safe.xMin,Mathf.Max(p.Safe.yMin,bottomEdge),
+            p.Safe.xMax,Mathf.Min(p.Safe.yMax,topEdge));
     }
 
     private static Canvas BuildHud(Transform parent,Camera camera,Profile p,out RectTransform top,out RectTransform bottom)

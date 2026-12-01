@@ -23,7 +23,8 @@ internal static class GalaxyMapScreenMetrics2A
 
     internal static Vector3 ScreenToWorldPoint(Camera camera, Vector3 point)
     {
-        if (!_override.HasValue) return camera.ScreenToWorldPoint(point);
+        // Screen metrics and viewport fractions must refer to the same
+        // logical display, including Device Simulator and render targets.
         Rect rect = camera.rect;
         return camera.ViewportToWorldPoint(new Vector3(
             (point.x / Width - rect.x) / rect.width,
