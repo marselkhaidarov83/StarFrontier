@@ -411,7 +411,7 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
             p.Safe.xMax,Mathf.Min(p.Safe.yMax,topEdge));
     }
 
-    internal static Canvas BuildHud(Transform parent,Camera camera,Profile p,out RectTransform top,out RectTransform bottom)
+    private static Canvas BuildHud(Transform parent,Camera camera,Profile p,out RectTransform top,out RectTransform bottom)
     {
         var go=new GameObject("Galaxy HUD QA",typeof(RectTransform),typeof(Canvas));
         go.transform.SetParent(parent,false);
@@ -464,7 +464,7 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
         return rect;
     }
 
-    internal static void Capture(Camera camera,RenderTexture target,Texture2D readback,Color background)
+    private static void Capture(Camera camera,RenderTexture target,Texture2D readback,Color background)
     {
         camera.backgroundColor=background;
         var request=new UniversalRenderPipeline.SingleCameraRequest { destination=target };
@@ -481,7 +481,7 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
         finally { RenderTexture.active=old; }
     }
 
-    internal static void SavePreview(Texture2D readback,string directory,string filename)
+    private static void SavePreview(Texture2D readback,string directory,string filename)
     {
         var pixels=readback.GetPixels32();
         // PNG encoding does not convert linear render-target RGB to sRGB.

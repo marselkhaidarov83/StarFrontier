@@ -24,37 +24,6 @@ public class GalaxyMapRoutesBuilder2A : CustomMonoBehaviour
     private readonly List<string> _selectedPath = new();
 
     private bool _isInitialized;
-    private GalaxySystemLayout2A _mapLayout;
-
-    // Geometry only: preserve current selection, route state and graph.
-    internal void ApplyMapLayout(GalaxySystemLayout2A layout)
-    {
-        _mapLayout = layout;
-        foreach (var view in _routeViewsByKey.Values)
-        {
-            if (view == null) continue;
-            var from = FindSystemConfig(view.FromSystemId);
-            var to = FindSystemConfig(view.ToSystemId);
-            var route = FindRouteConfigBySystems(view.FromSystemId, view.ToSystemId);
-            if (from != null && to != null && route != null)
-                SetMapRouteGeometry(view, route, from, to);
-        }
-    }
-
-    private void SetMapRouteGeometry(GalaxyRouteLineView view, RouteConfig route,
-        StarSystemConfig from, StarSystemConfig to)
-    {
-        Vector2 a = from.MapPosition, b = to.MapPosition;
-        float? curve = null;
-        if (_mapLayout != null && _mapLayout.Positions.TryGetValue(from.Id, out var fittedA)
-            && _mapLayout.Positions.TryGetValue(to.Id, out var fittedB))
-        {
-            a = fittedA; b = fittedB;
-            curve = _mapLayout.ChooseCurve(from.Id, to.Id, route.GalaxyMapCurveStrength,
-                view.PointClearance);
-        }
-        view.SetMapGeometry(a, b, curve);
-    }
 
     public IReadOnlyList<string> SelectedPath => _selectedPath;
 
@@ -134,12 +103,7 @@ public class GalaxyMapRoutesBuilder2A : CustomMonoBehaviour
         if (routesRoot != null)
         {
             for (int i = routesRoot.childCount - 1; i >= 0; i--)
-            {
-                var child = routesRoot.GetChild(i).gameObject;
-                child.SetActive(false);
-                child.transform.SetParent(null, true);
-                Destroy(child);
-            }
+                Destroy(routesRoot.GetChild(i).gameObject);
         }
 
         _routeViewsByKey.Clear();
@@ -251,7 +215,6 @@ public class GalaxyMapRoutesBuilder2A : CustomMonoBehaviour
         string routeKey = MakeRouteKey(fromSystemId, toSystemId);
 
         _routeViewsByKey[routeKey] = view;
-        if (_mapLayout != null) SetMapRouteGeometry(view, routeConfig, fromConfig, toConfig);
     }
 
     private float GetGalaxyMapRoutePointSpacing() =>

@@ -128,9 +128,6 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
             return 0f;
         }
 
-        // Fit against the legacy content envelope, never recursively fit against
-        // the previously projected SF07 nodes or curved routes.
-        GetComponent<GalaxyMapSystemBuilder>()?.RestoreLegacyMapLayout();
         Canvas.ForceUpdateCanvases();
         ForceTextMeshUpdate();
 
@@ -202,13 +199,8 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
         return FitOrthographicSize;
     }
 
-    private bool IsSf07Layout() => GalaxySectorVisualFitter2A.GetPanoramaProfile(
-        GalaxyMapScreenMetrics2A.SafeArea, GalaxyMapScreenMetrics2A.Width,
-        GalaxyMapScreenMetrics2A.Height) == 7;
-
     private Bounds CalculateContentBounds()
     {
-        bool sf07 = IsSf07Layout();
         Bounds result = new Bounds(
             new Vector3(
                 fallbackContentCenter.x,
@@ -244,8 +236,6 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
                     continue;
                 }
 
-                if (sf07 && renderer.TryGetComponent<TMP_Text>(out var label) &&
-                    string.IsNullOrWhiteSpace(label.text)) continue;
                 Bounds rendererBounds = renderer.bounds;
 
                 if (rendererBounds.size.sqrMagnitude <= 0.0001f)
@@ -260,7 +250,6 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
 
     private void ForceTextMeshUpdate()
     {
-        bool sf07 = IsSf07Layout();
         if (contentRoots == null)
             return;
 
@@ -274,7 +263,7 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
 
             foreach (TMP_Text text in texts)
             {
-                if (text == null || (sf07 && string.IsNullOrWhiteSpace(text.text)))
+                if (text == null)
                     continue;
 
                 text.ForceMeshUpdate(
@@ -286,28 +275,6 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
     }
 
     public Rect GetUsableScreenRectForSectorArtwork() => CalculateUsableScreenRect();
-
-    // Reference the actual bottom HUD text, not its raw Inspector font size:
-    // world TMP and UI TMP use different units and CanvasScaler changes pixels.
-    internal TMP_Text GetSf07HudFontReference()
-    {
-        if (bottomHudRoot == null) return null;
-        foreach (var label in bottomHudRoot.GetComponentsInChildren<TMP_Text>(true))
-            if (label.name == "PlanetsText") return label;
-        return null;
-    }
-
-    internal float GetSf07HudFontPixels()
-    {
-        var label = GetSf07HudFontReference();
-        if (label == null) return 0f;
-        Canvas canvas = label.GetComponentInParent<Canvas>();
-        RectTransform root = canvas != null ? canvas.rootCanvas.transform as RectTransform : null;
-        if (root == null || root.rect.height <= 0f) return 0f;
-        label.ForceMeshUpdate(true, false);
-        float units = root.InverseTransformVector(label.transform.TransformVector(Vector3.up)).magnitude;
-        return label.fontSize * units * GalaxyMapScreenMetrics2A.Height / root.rect.height;
-    }
 
     private static bool Approximately(Rect a, Rect b) =>
         Mathf.Abs(a.xMin-b.xMin)<0.25f && Mathf.Abs(a.xMax-b.xMax)<0.25f &&

@@ -29,7 +29,6 @@ public class GalaxySectorNodeView2A : CustomMonoBehaviour, IPointerClickHandler
     private static Sprite _titlePlateSprite;
     public SpriteRenderer SectorImageRenderer => sectorImage;
     public bool PanoramaEnabled => _panoramaEnabled;
-    internal SectorConfig PanoramaConfig => _sectorConfig;
     public int PanoramaOrder => _sectorConfig != null ? _sectorConfig.Order : 0;
 
     public void ConfigurePanorama(Sprite sprite)
