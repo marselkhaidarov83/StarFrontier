@@ -1443,6 +1443,33 @@ MonoBehaviour:
   showEmptyPanel: 0
   isCollapsed: 0
   currentWeaponLineCount: 0
+--- !u!114 &9210000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 596079668931163624}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b7b7f1335c14e8fb63646555bc6e73e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Presentation::SystemOffscreenEnemyIndicatorsHud2A
+--- !u!114 &9210001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 596079668931163624}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecf66cb3d10d4029a8e9032720454c72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Presentation::SystemInvasionWarningHud2A
+  _debugEnabled: 0
+  _debugStop: 0
+  isBound: 0
 --- !u!1 &1196559497264024634
 GameObject:
   m_ObjectHideFlags: 0
@@ -2271,7 +2298,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Target Text
+  m_text: Target TextTarget TextTarget TextTarget TextTarget Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2601,29 +2628,3 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
-
---- !u!114 &9210000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 596079668931163624}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b7b7f1335c14e8fb63646555bc6e73e, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Presentation::SystemOffscreenEnemyIndicatorsHud2A
-
---- !u!114 &9210001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 596079668931163624}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ecf66cb3d10d4029a8e9032720454c72, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Presentation::SystemInvasionWarningHud2A
