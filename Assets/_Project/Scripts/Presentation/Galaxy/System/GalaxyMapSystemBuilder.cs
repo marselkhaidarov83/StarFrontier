@@ -65,6 +65,39 @@ public class GalaxyMapSystemBuilder : CustomMonoBehaviour
     private Coroutine currentRoutine;
 
     private bool isInitialized;
+    private Dictionary<string, Vector2> _projectedPositions;
+
+    // Presentation only. Preserve every original X, prefab scale, child
+    // transform, title/fuel style, state, and collider geometry.
+    internal void ApplySectorVerticalPositions(SectorConfig[] sectors, float bottom, float top)
+    {
+        if (systemNodes == null || systemNodes.Length == 0) return;
+        var positions = GalaxySectorSystemYLayout2A.Calculate(sectors, bottom, top);
+        if (positions == null || positions.Count != systemNodes.Length) return;
+        foreach (var node in systemNodes)
+            if (node == null || !positions.ContainsKey(node.SystemId)) return;
+        foreach (var node in systemNodes)
+        {
+            Vector2 position = positions[node.SystemId];
+            node.transform.position = new Vector3(position.x, position.y, node.transform.position.z);
+        }
+        _projectedPositions = positions;
+        routesBuilder?.SetProjectedSystemPositions(positions);
+    }
+
+    internal void RestoreOriginalSystemPositions()
+    {
+        if (_projectedPositions == null) return;
+        if (systemNodes != null)
+            foreach (var node in systemNodes)
+            {
+                if (node == null || node.Config == null) continue;
+                Vector2 original = node.Config.MapPosition;
+                node.transform.position = new Vector3(original.x, original.y, node.transform.position.z);
+            }
+        _projectedPositions = null;
+        routesBuilder?.SetProjectedSystemPositions(null);
+    }
 
     public void Initialize()
     {

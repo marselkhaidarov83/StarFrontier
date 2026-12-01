@@ -128,6 +128,9 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
             return 0f;
         }
 
+        // Always fit the original map envelope. Projected node/route positions
+        // must not change the accepted overview scale on a subsequent fit.
+        GetComponent<GalaxyMapSystemBuilder>()?.RestoreOriginalSystemPositions();
         Canvas.ForceUpdateCanvases();
         ForceTextMeshUpdate();
 

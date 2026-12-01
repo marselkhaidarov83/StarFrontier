@@ -24,6 +24,27 @@ public class GalaxyMapRoutesBuilder2A : CustomMonoBehaviour
     private readonly List<string> _selectedPath = new();
 
     private bool _isInitialized;
+    private IReadOnlyDictionary<string, Vector2> _projectedPositions;
+
+    private Vector2 GetMapPosition(StarSystemConfig config)
+    {
+        if (_projectedPositions != null && _projectedPositions.TryGetValue(config.Id, out var pos))
+            return pos;
+        return config.MapPosition;
+    }
+
+    internal void SetProjectedSystemPositions(IReadOnlyDictionary<string, Vector2> positions)
+    {
+        _projectedPositions = positions;
+        foreach (var view in _routeViewsByKey.Values)
+        {
+            if (view == null) continue;
+            var from = FindSystemConfig(view.FromSystemId);
+            var to = FindSystemConfig(view.ToSystemId);
+            if (from != null && to != null)
+                view.UpdateEndpoints(GetMapPosition(from), GetMapPosition(to));
+        }
+    }
 
     public IReadOnlyList<string> SelectedPath => _selectedPath;
 
@@ -206,8 +227,8 @@ public class GalaxyMapRoutesBuilder2A : CustomMonoBehaviour
             routeConfig,
             fromSystemId,
             toSystemId,
-            fromConfig.MapPosition,
-            toConfig.MapPosition,
+            GetMapPosition(fromConfig),
+            GetMapPosition(toConfig),
             GetGalaxyMapRoutePointSpacing(),
             GalaxyMapRouteVisualState.Hidden
         );

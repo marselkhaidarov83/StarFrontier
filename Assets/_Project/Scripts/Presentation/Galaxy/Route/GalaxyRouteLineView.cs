@@ -97,6 +97,19 @@ public class GalaxyRouteLineView :
     private string _fromSystemId;
     private string _toSystemId;
     private string _routeKey;
+    private Vector2 _fromPosition, _toPosition;
+    private bool _hasEndpoints;
+    private GalaxyMapRouteVisualState _visualState;
+
+    internal void UpdateEndpoints(Vector2 from, Vector2 to)
+    {
+        if (_hasEndpoints && _fromPosition == from && _toPosition == to) return;
+        _fromPosition = from;
+        _toPosition = to;
+        _hasEndpoints = true;
+        BuildRoutePoints(from, to);
+        SetVisualState(_visualState);
+    }
 
     public string FromSystemId =>
         _fromSystemId;
@@ -154,12 +167,9 @@ public class GalaxyRouteLineView :
                 fromSystemId,
                 toSystemId);
 
-        BuildRoutePoints(
-            fromPosition,
-            toPosition);
-
-        SetVisualState(
-            visualState);
+        _hasEndpoints = false;
+        _visualState = visualState;
+        UpdateEndpoints(fromPosition, toPosition);
 
         if (debugLogs)
         {
@@ -179,6 +189,7 @@ public class GalaxyRouteLineView :
     public void SetVisualState(
         GalaxyMapRouteVisualState visualState)
     {
+        _visualState = visualState;
         switch (visualState)
         {
             case GalaxyMapRouteVisualState
@@ -278,8 +289,6 @@ public class GalaxyRouteLineView :
             return;
         }
 
-        ClearGeneratedPoints();
-
         int visiblePointCount =
             CalculateVisiblePointCount(
                 fromPosition,
@@ -297,10 +306,9 @@ public class GalaxyRouteLineView :
             i < positions.Count;
             i++)
         {
-            SpriteRenderer point =
-                Instantiate(
-                    pointTemplate,
-                    pointsRoot);
+            SpriteRenderer point = i < _routePoints.Count
+                ? _routePoints[i]
+                : Instantiate(pointTemplate, pointsRoot);
 
             point.gameObject.name =
                 "RoutePoint_" +
@@ -321,8 +329,17 @@ public class GalaxyRouteLineView :
              * Каждая копия наследует одинаковый Scale
              * от PointTemplate.
              */
-            _routePoints.Add(
-                point);
+            if (i >= _routePoints.Count) _routePoints.Add(point);
+        }
+        for (int i = _routePoints.Count - 1; i >= positions.Count; i--)
+        {
+            var point = _routePoints[i];
+            _routePoints.RemoveAt(i);
+            if (point == null) continue;
+            point.gameObject.SetActive(false);
+            point.transform.SetParent(null, true);
+            if (Application.isPlaying) Destroy(point.gameObject);
+            else DestroyImmediate(point.gameObject);
         }
     }
 
@@ -364,35 +381,6 @@ public class GalaxyRouteLineView :
          * точка — промежуток — точка.
          */
         return segmentsCount + 1;
-    }
-
-    private void ClearGeneratedPoints()
-    {
-        _routePoints.Clear();
-
-        if (pointsRoot == null)
-            return;
-
-        for (
-            int i =
-                pointsRoot.childCount - 1;
-            i >= 0;
-            i--)
-        {
-            GameObject child =
-                pointsRoot
-                    .GetChild(i)
-                    .gameObject;
-
-            if (Application.isPlaying)
-            {
-                Destroy(child);
-            }
-            else
-            {
-                DestroyImmediate(child);
-            }
-        }
     }
 
     private float GetCurveStrength()
