@@ -10,3 +10,6 @@ Owner screenshot 16:30:02 MSK accepts SF07 map overall and requests the same lay
 
 ## Test assembly naming
 Assembly and asmdef renamed to `GalaxyMap` (`GalaxyMap.dll` in Test Runner), preserving its .meta GUID and all 69 test cases. The `InternalsVisibleTo` declaration in GalaxyMapScreenMetrics2A uses the new assembly name. No tests run for this naming-only change.
+
+## Route error banner clearance
+Owner SF01 screenshot 16:48 MSK shows ErrorImage overlapping the bottom HUD. GalaxyScene: move existing ErrorImage RectTransform (562178307) from Canvas (691586607) to SafeAreaRoot_BottomHud (1118958437), after PF_GalaxyHudBottomRoot (15177284). Bottom-center anchors and pivot retained; Y=236 reference units (220 HUD height + 16 gap). Both siblings now share the same safe-area offset for all reviewed profiles, including SF15/16. ErrorText child, size 700x100, image/text bindings, duration and gameplay logic unchanged. Static scene verification only; Unity visual check pending, no production status change.
