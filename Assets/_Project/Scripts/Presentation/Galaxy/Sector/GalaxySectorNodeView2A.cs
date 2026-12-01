@@ -25,6 +25,10 @@ public class GalaxySectorNodeView2A : CustomMonoBehaviour, IPointerClickHandler
     private bool _panoramaEnabled;
     private bool _showOpenedPanorama;
     private BoxCollider2D _panoramaCollider;
+    private SpriteRenderer _panoramaTitlePlate;
+    private static Sprite _titlePlateSprite;
+    public SpriteRenderer SectorImageRenderer => sectorImage;
+    public bool PanoramaEnabled => _panoramaEnabled;
     public int PanoramaOrder => _sectorConfig != null ? _sectorConfig.Order : 0;
 
     public void ConfigurePanorama(Sprite sprite)
@@ -37,6 +41,8 @@ public class GalaxySectorNodeView2A : CustomMonoBehaviour, IPointerClickHandler
             _showOpenedPanorama = false;
             if (_panoramaCollider != null) _panoramaCollider.enabled = false;
             sectorImage.color = Color.white;
+            if (_panoramaTitlePlate != null)
+                _panoramaTitlePlate.gameObject.SetActive(false);
             ApplyImage(_sectorConfig, _isUnlocked);
             ApplyTitle(_sectorConfig, _isUnlocked);
             return;
@@ -62,6 +68,119 @@ public class GalaxySectorNodeView2A : CustomMonoBehaviour, IPointerClickHandler
         sectorImage.sortingOrder = _isUnlocked ? -90 : closedImageOrder;
         sectorImage.gameObject.SetActive(visible);
         if (_panoramaCollider != null) _panoramaCollider.enabled = visible;
+        RefreshPanoramaTitle(visible);
+    }
+
+    private void RefreshPanoramaTitle(bool visible)
+    {
+        if (sectorTitle == null) return;
+        sectorTitle.gameObject.SetActive(visible);
+        if (!visible) return;
+
+        Color titleColor = _sectorConfig.SectorTitleColor;
+        titleColor.a = closedTitleAlpha;
+        sectorTitle.color = titleColor;
+        // Open-sector labels remain below system icons and their labels (20+).
+        // Closed labels and their plates stay above the opaque sector artwork.
+        int titleOrder = _isUnlocked ? 15 : Mathf.Max(closedTitleOrder, closedImageOrder + 2);
+        var titleRenderer = sectorTitle.GetComponent<Renderer>();
+        if (titleRenderer != null)
+        {
+            titleRenderer.sortingLayerName = sortingLayerName;
+            titleRenderer.sortingOrder = titleOrder;
+        }
+
+        if (_panoramaTitlePlate == null)
+        {
+            var plate = new GameObject("SectorTitlePlate");
+            plate.transform.SetParent(sectorTitle.transform, false);
+            _panoramaTitlePlate = plate.AddComponent<SpriteRenderer>();
+            _panoramaTitlePlate.sprite = GetTitlePlateSprite();
+            _panoramaTitlePlate.sharedMaterial = sectorImage.sharedMaterial;
+        }
+        _panoramaTitlePlate.gameObject.SetActive(true);
+        _panoramaTitlePlate.sortingLayerName = sortingLayerName;
+        _panoramaTitlePlate.sortingOrder = titleOrder - 1;
+        sectorTitle.ForceMeshUpdate(true, true);
+        Bounds bounds = sectorTitle.textBounds;
+        if (bounds.size.x <= 0f || bounds.size.y <= 0f)
+        {
+            _panoramaTitlePlate.gameObject.SetActive(false);
+            return;
+        }
+        float height = bounds.size.y * 1.65f;
+        float width = bounds.size.x + height * 1.15f;
+        Vector3 spriteSize = _panoramaTitlePlate.sprite.bounds.size;
+        _panoramaTitlePlate.transform.localScale =
+            new Vector3(width / spriteSize.x, height / spriteSize.y, 1f);
+        _panoramaTitlePlate.transform.localPosition =
+            new Vector3(bounds.center.x, bounds.center.y, 0f);
+    }
+
+    private static Sprite GetTitlePlateSprite()
+    {
+        if (_titlePlateSprite != null) return _titlePlateSprite;
+        const int width = 256;
+        const int height = 64;
+        var texture = new Texture2D(width, height, TextureFormat.RGBA32, false);
+        texture.name = "SF07_SectorTitlePlate_Texture";
+        texture.wrapMode = TextureWrapMode.Clamp;
+        texture.filterMode = FilterMode.Bilinear;
+        var pixels = new Color32[width * height];
+        for (int y = 0; y < height; y++)
+        {
+            for (int x = 0; x < width; x++)
+            {
+                float dx = Mathf.Min(x, width - 1 - x);
+                float dy = Mathf.Min(y, height - 1 - y);
+                float edge = Mathf.Min(Mathf.Min(dx, dy), (dx + dy - 14f) * 0.7071068f);
+                if (edge < 0f) continue;
+                float coverage = Mathf.Clamp01(edge);
+                Color32 color = edge < 2.4f
+                    ? new Color32(81, 183, 231, 210)
+                    : new Color32(5, 15, 33, 224);
+                color.a = (byte)Mathf.RoundToInt(color.a * coverage);
+                pixels[y * width + x] = color;
+            }
+        }
+        texture.SetPixels32(pixels);
+        texture.Apply(false, true);
+        _titlePlateSprite = Sprite.Create(texture, new Rect(0, 0, width, height),
+            new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, Vector4.zero, false);
+        _titlePlateSprite.name = "SF07_SectorTitlePlate";
+        return _titlePlateSprite;
+    }
+
+    public void PositionPanoramaTitle(Vector3 center)
+    {
+        if (sectorTitle == null) return;
+        Vector3 position = sectorTitle.transform.position;
+        position.x = center.x;
+        position.y = center.y;
+        sectorTitle.transform.position = position;
+    }
+
+    public static bool TryTogglePanorama(Transform root)
+    {
+        if (root == null) return false;
+        var nodes = root.GetComponentsInChildren<GalaxySectorNodeView2A>(true);
+        bool show = false;
+        bool found = false;
+        foreach (var node in nodes)
+        {
+            if (!node._panoramaEnabled || !node.isActiveAndEnabled) continue;
+            show = !node._showOpenedPanorama;
+            found = true;
+            break;
+        }
+        if (!found) return false;
+        foreach (var node in nodes)
+        {
+            if (!node._panoramaEnabled || !node.isActiveAndEnabled) continue;
+            node._showOpenedPanorama = show;
+            node.RefreshPanoramaVisibility();
+        }
+        return true;
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -72,14 +191,7 @@ public class GalaxySectorNodeView2A : CustomMonoBehaviour, IPointerClickHandler
         float threshold = EventSystem.current != null ? EventSystem.current.pixelDragThreshold : 10f;
         if ((eventData.position - eventData.pressPosition).sqrMagnitude > threshold * threshold)
             return;
-        bool show = !_showOpenedPanorama;
-        if (transform.parent == null) return;
-        foreach (var node in transform.parent.GetComponentsInChildren<GalaxySectorNodeView2A>(true))
-        {
-            if (!node._panoramaEnabled) continue;
-            node._showOpenedPanorama = show;
-            node.RefreshPanoramaVisibility();
-        }
+        TryTogglePanorama(transform.parent);
     }
 
     public void Initialize(SectorConfig config, bool isUnlocked)

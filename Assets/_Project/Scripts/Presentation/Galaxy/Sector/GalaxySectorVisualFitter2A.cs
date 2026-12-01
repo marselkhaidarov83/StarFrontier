@@ -58,11 +58,16 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
             return;
         }
 
-        SpriteRenderer[] sectorImages =
-            sectorNodesRoot.GetComponentsInChildren<SpriteRenderer>(true);
-
-        if (sectorImages == null || sectorImages.Length == 0)
-            return;
+        // Title plates are also SpriteRenderers. Fit only the actual sector artwork.
+        var views = sectorNodesRoot.GetComponentsInChildren<GalaxySectorNodeView2A>(true);
+        var images = new List<SpriteRenderer>(views.Length);
+        foreach (var view in views)
+        {
+            if (view.SectorImageRenderer != null)
+                images.Add(view.SectorImageRenderer);
+        }
+        SpriteRenderer[] sectorImages = images.ToArray();
+        if (sectorImages.Length == 0) return;
 
         CacheBaseStates(sectorImages);
         RestoreBaseStates(sectorImages);
@@ -96,7 +101,7 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
             if (index < 0 || index >= 10 || ordered[index] != null) return false;
             ordered[index] = node;
             sprites[index] = Resources.Load<Sprite>($"SF07GalaxyPanorama/sector_{index + 1:00}");
-            if (sprites[index] == null || node.GetComponentInChildren<SpriteRenderer>(true) == null)
+            if (sprites[index] == null || node.SectorImageRenderer == null)
                 return false;
         }
         Rect area = viewFitter.GetUsableScreenRectForSectorArtwork();
@@ -111,7 +116,7 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
         {
             var node = ordered[i];
             node.ConfigurePanorama(sprites[i]);
-            var renderer = node.GetComponentInChildren<SpriteRenderer>(true);
+            var renderer = node.SectorImageRenderer;
             Vector3 scale = renderer.transform.localScale;
             float worldWidth = GetSpriteWorldWidth(renderer);
             float worldHeight = GetSpriteWorldHeight(renderer);
@@ -123,7 +128,7 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
             pos.x = (bottom.x + top.x) * 0.5f;
             pos.y = bottom.y + (i + 0.5f) * bandHeight;
             renderer.transform.position = pos;
-            CenterSectorTitle(renderer);
+            node.PositionPanoramaTitle(pos);
         }
         return true;
     }
