@@ -71,6 +71,9 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
         public int width,height,safeBottom,safeTop,checkedPixels,defectivePixels;
         public int backgroundTolerance=BackgroundTolerance;
         public List<string> titleIssues=new();
+        public List<string> layoutIssues=new();
+        public Defect outerHudTransparency=new();
+        public float seamProbeMinY,seamProbeMaxY;
         public Defect gap=new(), overlap=new(), overflow=new(), transparency=new(), invalidMask=new();
     }
 
@@ -191,6 +194,8 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
             }
             root.SetActive(true);
             Rect expectedContent=p.Safe, expectedArt=p.Safe;
+            var layoutIssues=new List<string>();
+            float seamProbeMinY=p.Safe.yMin, seamProbeMaxY=p.Safe.yMax;
             using(GalaxyMapScreenMetrics2A.OverrideForTests(p.Width,p.Height,p.Safe))
             {
                 Assert.That(GalaxySectorVisualFitter2A.GetPanoramaProfile(p.Safe,p.Width,p.Height),Is.EqualTo(p.Id));
@@ -214,7 +219,18 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
                     expectedArt=Rect.MinMaxRect(expectedContent.xMin,
                         Mathf.Max(0f,expectedContent.yMin-hudHeight*0.20f),
                         expectedContent.xMax,Mathf.Min(p.Height,expectedContent.yMax+hudHeight*0.20f));
-                    TestContext.WriteLine($"Expected HUD area: {expectedContent}; actual: {map.GetUsableScreenRectForSectorArtwork()}");
+                    // Probe the inner half of each HUD panel, adjacent to the
+                    // panorama. The outer half contains deliberate frame alpha
+                    // and is not part of the HUD/panorama seam.
+                    seamProbeMinY=Mathf.Max(0f,expectedContent.yMin-hudHeight*0.5f);
+                    seamProbeMaxY=Mathf.Min(p.Height,expectedContent.yMax+hudHeight*0.5f);
+                    Rect actual=map.GetUsableScreenRectForSectorArtwork();
+                    TestContext.WriteLine($"Expected HUD area: {expectedContent}; actual: {actual}");
+                    if(Mathf.Abs(actual.xMin-expectedContent.xMin)>1f ||
+                        Mathf.Abs(actual.xMax-expectedContent.xMax)>1f ||
+                        Mathf.Abs(actual.yMin-expectedContent.yMin)>1f ||
+                        Mathf.Abs(actual.yMax-expectedContent.yMax)>1f)
+                        layoutIssues.Add($"Expected HUD area: {expectedContent}; actual: {actual}");
                 }
                 Assert.That(GalaxySectorNodeView2A.TryTogglePanorama(nodesRoot),Is.True);
             }
@@ -305,18 +321,23 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
                 int count=Mathf.RoundToInt(pixel.r/(float)CoverageStep);
                 bool badMask=Math.Abs(pixel.r-count*CoverageStep)>2 || pixel.g>2 || pixel.b>2;
                 bool gap=inside && count==0;
+                bool outerHudAlpha=false;
                 if(withHud && !inside && count==0 && x>=p.Width/10 && x<p.Width-p.Width/10)
                 {
-                    // Search for a horizontal gap immediately beyond the intended
-                    // bleed: if the adjacent HUD has not become opaque, the
-                    // panorama has stopped too soon. Ignore outer decorated corners.
-                    bool nearEdge=(y+0.5f>=expectedArt.yMin-expectedContent.height/10f && y+0.5f<expectedArt.yMin)
-                        || (y+0.5f>=expectedArt.yMax && y+0.5f<expectedArt.yMax+expectedContent.height/10f);
-                    if(nearEdge)
+                    float sampleY=y+0.5f;
+                    bool nearSeam=sampleY>=seamProbeMinY && sampleY<seamProbeMaxY;
+                    // Retain the previous, excessively broad diagnostic probe
+                    // as non-blocking evidence of exterior frame transparency.
+                    // It may reach the physical screen edge on tall displays.
+                    bool legacyProbe=(sampleY>=expectedArt.yMin-expectedContent.height/10f && sampleY<expectedArt.yMin)
+                        || (sampleY>=expectedArt.yMax && sampleY<expectedArt.yMax+expectedContent.height/10f);
+                    if(nearSeam || legacyProbe)
                     {
                         int delta=Math.Max(Math.Abs(hudWhite[i].r-hudBlack[i].r),Math.Max(
                             Math.Abs(hudWhite[i].g-hudBlack[i].g),Math.Abs(hudWhite[i].b-hudBlack[i].b)));
-                        gap=delta>BackgroundTolerance;
+                        gap=nearSeam && delta>BackgroundTolerance;
+                        outerHudAlpha=!nearSeam && delta>BackgroundTolerance;
+                        if(outerHudAlpha) report.outerHudTransparency.Add(x,y);
                     }
                 }
                 bool overlap=count>1;
@@ -332,6 +353,7 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
                 bool bad=badMask||gap||overlap||overflow||transparent;
                 if(bad) report.defectivePixels++;
                 diagnostic[i]=bad?new Color32(255,0,0,255):
+                    outerHudAlpha?new Color32(230,160,40,255):
                     inside?new Color32(24,105,63,255):new Color32(12,20,30,255);
             }
 
@@ -339,13 +361,16 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
             readback.Apply(false,false);
             File.WriteAllBytes(Path.Combine(directory,"defects.png"),readback.EncodeToPNG());
             report.titleIssues=titleIssues;
+            report.layoutIssues=layoutIssues;
+            report.seamProbeMinY=seamProbeMinY;
+            report.seamProbeMaxY=seamProbeMaxY;
             report.status=inject
                 ? (report.gap.count>0 && report.overlap.count>0 && report.overflow.count>0
                     && report.transparency.count>0 && report.invalidMask.count==0 ? "DETECTOR_PASSED":"DETECTOR_FAILED")
-                : (report.defectivePixels==0 && titleIssues.Count==0?"PASSED":"FAILED");
+                : (report.defectivePixels==0 && titleIssues.Count==0 && layoutIssues.Count==0?"PASSED":"FAILED");
             File.WriteAllText(Path.Combine(directory,"report.json"),JsonUtility.ToJson(report,true));
             TestContext.WriteLine(directory+" | "+report.status+" | defect pixels: "+report.defectivePixels+
-                $" (gap={report.gap.count}, overlap={report.overlap.count}, overflow={report.overflow.count}, transparency={report.transparency.count}, invalidMask={report.invalidMask.count})");
+                $" (gap={report.gap.count}, overlap={report.overlap.count}, overflow={report.overflow.count}, transparency={report.transparency.count}, invalidMask={report.invalidMask.count}, outerHudTransparency={report.outerHudTransparency.count})");
             if(inject)
                 Assert.That(report.status,Is.EqualTo("DETECTOR_PASSED"),directory);
             else
@@ -353,6 +378,7 @@ public sealed class MK005_GalaxyPanorama_PixelPlayModeTests
                 Assert.That(report.defectivePixels,Is.Zero,
                     $"SF{p.Id:00}: gap={report.gap.count}, overlap={report.overlap.count}, overflow={report.overflow.count}, transparency={report.transparency.count}, invalidMask={report.invalidMask.count}. {directory}");
                 Assert.That(titleIssues,Is.Empty,string.Join("\n",titleIssues)+"\n"+directory);
+                Assert.That(layoutIssues,Is.Empty,string.Join("\n",layoutIssues)+"\n"+directory);
             }
             LogAssert.NoUnexpectedReceived();
         }
