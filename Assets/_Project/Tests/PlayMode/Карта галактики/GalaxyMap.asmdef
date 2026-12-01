@@ -1,5 +1,5 @@
 {
-    "name": "MK005GalaxyPanoramaPlayMode",
+    "name": "GalaxyMap",
     "rootNamespace": "",
     "references": [
         "UnityEngine.TestRunner",

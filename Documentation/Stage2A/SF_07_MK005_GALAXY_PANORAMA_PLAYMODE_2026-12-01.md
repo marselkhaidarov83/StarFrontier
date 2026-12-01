@@ -4,7 +4,7 @@ Date: 2026-12-01. Branch: stage-2a-prereliz. Implementation baseline: 93246e14d8
 - Assets/_Project/Scripts/Presentation/Galaxy/Camera/GalaxyMapViewFitter.cs: usable area, camera fit and change detection consume the shared metrics.
 - Assets/_Project/Scripts/Presentation/Galaxy/Sector/GalaxySectorVisualFitter2A.cs: profile selection, ten-band resource loading, fitting and fallback consume the shared metrics.
 - Assets/_Project/Scripts/Presentation/Galaxy/Background/GalaxyMapBackgroundClickHandler.cs: profile detection shares the same metrics. GalaxySectorNodeView2A.cs remains unchanged.
-- Assets/_Project/Tests/PlayMode/Карта галактики/MK005_GalaxyPanorama_PlayModeTests.cs; MK005GalaxyPanoramaPlayMode.asmdef: 16 independently reported device-profile cases from checked-in .device definitions plus four runtime regression cases. Run via Window > General > Test Runner > PlayMode.
+- Assets/_Project/Tests/PlayMode/Карта галактики/MK005_GalaxyPanorama_PlayModeTests.cs; GalaxyMap.asmdef: 16 independently reported device-profile cases from checked-in .device definitions plus four runtime regression cases. Run via Window > General > Test Runner > PlayMode.
 - Runtime fixture constructs actual components and loads actual Resources assets; no bootstrap or save mutation. Screen metrics are simulated, not actual Android/Device Simulator rendering. Camera auto-refit coroutine, real HUD bindings, physical touch/multitouch, real star-system coordinates and visual quality remain outside this fixture; verify separately. No production status changes; compilation and test execution pending.
 
 ## Native pixel verification (2026-12-01)

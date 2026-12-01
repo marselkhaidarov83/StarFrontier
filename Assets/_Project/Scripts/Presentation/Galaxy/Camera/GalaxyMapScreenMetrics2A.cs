@@ -2,7 +2,7 @@ using System;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-[assembly: InternalsVisibleTo("MK005GalaxyPanoramaPlayMode")]
+[assembly: InternalsVisibleTo("GalaxyMap")]
 
 /// <summary>Single source of screen metrics for the galaxy map. The normal
 /// path uses Unity Screen and camera APIs unchanged. PlayMode tests can
