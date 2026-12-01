@@ -730,7 +730,7 @@ public sealed class SystemTravelHudController :
 
             case TravelDestinationType.Npc:
                 return
-                    "NPC " +
+                    "корабль\n" +
                     GetNpcDisplayName(
                         evt.RuntimeNpcId);
 
@@ -769,7 +769,7 @@ public sealed class SystemTravelHudController :
 
             case TravelDestinationType.Npc:
                 return
-                    "NPC " +
+                    "корабль\n" +
                     GetNpcDisplayName(
                         state.Destination
                             .RuntimeNpcId);
@@ -784,7 +784,7 @@ public sealed class SystemTravelHudController :
 
     private string BuildSystemExitTargetLabel(string targetSystemId)
     {
-        string label = "система " + GetSystemDisplayName(targetSystemId);
+        string label = "система\n" + GetSystemDisplayName(targetSystemId);
         string fromSystemId = _gameSessionService?.State?.Player?.CurrentSystemId;
         if (string.IsNullOrWhiteSpace(fromSystemId))
             fromSystemId = _travelService?.State?.CurrentSystemId;
@@ -802,7 +802,7 @@ public sealed class SystemTravelHudController :
 
     private string BuildPlanetTargetLabel(string planetId)
     {
-        string label = "планета " + GetPlanetDisplayName(planetId);
+        string label = "планета\n" + GetPlanetDisplayName(planetId);
         PlanetConfig planet = FindPlanetConfig(planetId);
         return planet != null && !planet.IsInhabited
             ? "<color=#E9AB63>" + label + "</color>"
@@ -811,7 +811,7 @@ public sealed class SystemTravelHudController :
 
     private string BuildStationTargetLabel(string stationId)
     {
-        return "станция " + GetStationDisplayName(stationId);
+        return "станция\n" + GetStationDisplayName(stationId);
     }
 
     private string GetPlanetDisplayName(
@@ -1040,7 +1040,7 @@ public sealed class SystemTravelHudController :
         }
 
         _currentTargetLabel =
-            "враг " +
+            "враг\n" +
             enemyName;
 
         SetTargetText(

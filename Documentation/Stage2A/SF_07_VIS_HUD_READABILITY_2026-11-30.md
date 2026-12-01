@@ -44,3 +44,9 @@ Base: stage-2a-prereliz @ d5b98b29fbf7d6de19f66e3144241efea79b83f3. User-approve
 ## Follow-up: current / maximum speed
 
 - SystemTravelHudController.RefreshStatusTextWithSpeed renders `Скорость: X / Y` with integer formatting. X retains the existing actual speed logic. Y reads ShipStatCalculator.GetEngineSpeed(activeShip, config), the same maximum used by SystemTravelService and ShipMovementService2A. No ship/config displays a dash for Y; an installed loadout without an engine retains the existing zero speed semantics. Existing refresh interval and layout unchanged. Compile, PlayMode and UA pending.
+
+## Follow-up: two-line target and accepted HUD offset (2026-12-01)
+
+- SystemTravelHudController: explicit newline separates target type and object name for planet, station, system exit, NPC (player-facing label корабль) and explicit enemy selection. Existing planet/system color rules and name resolution retained. Unnamed map point and no target retain their single-line labels. Both event and state-based target builders updated.
+- PF_SystemHudBottomRoot.prefab: TargetText and DayText anchored Y = 24, as manually checked by the owner; existing height and speed row unchanged. No corresponding scene overrides found in SystemScene.
+- Static source change; compile, PlayMode and UA pending.
