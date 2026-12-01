@@ -69,6 +69,13 @@ public class StarSystemNodeView2A : CustomMonoBehaviour, IPointerClickHandler
 
     public string SystemId => starSystemConfig != null ? starSystemConfig.Id : string.Empty;
     public StarSystemConfig Config => starSystemConfig;
+    internal Action RefreshCompactLayout;
+    internal SpriteRenderer LayoutMainIcon => starSystemImage;
+    internal SpriteRenderer LayoutCurrentIcon => starSystemCurrentIcon;
+    internal SpriteRenderer LayoutWarIcon => warStateIcon;
+    internal SpriteRenderer LayoutFuelIcon => fuelImage;
+    internal TMP_Text LayoutTitle => titleText;
+    internal TMP_Text LayoutFuelText => fuelText;
 
     // Layout must not depend on the current discovery, travel or war state.
     // Reserve every possible visual using the same real prefab bindings as SetState.
@@ -311,6 +318,7 @@ public class StarSystemNodeView2A : CustomMonoBehaviour, IPointerClickHandler
             fuelText.text = fuelCount;
             fuelText.gameObject.SetActive(fuelVisible);
         }
+        RefreshCompactLayout?.Invoke();
     }
 
     private void ApplyWarStateIcon(StarSystemRuntimeState runtimeState)

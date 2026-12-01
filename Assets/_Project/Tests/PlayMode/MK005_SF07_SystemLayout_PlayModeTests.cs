@@ -251,7 +251,7 @@ public sealed class MK005_SF07_SystemLayout_PlayModeTests
                     if(c.r>8 || c.g>8 || c.b>8) count++;
                 }
                 report.Add(FormattableString.Invariant($"{n.SystemId},{rect.width:F2},{rect.height:F2},{count}"));
-                if(rect.width<24 || rect.height<24 || count<32)
+                if(Mathf.Max(rect.width,rect.height)<72 || Mathf.Min(rect.width,rect.height)<40 || count<100)
                     failures.Add($"{n.SystemId}: {rect.width:F2}x{rect.height:F2}px, visible={count}");
             }
             MK005_GalaxyPanorama_PixelPlayModeTests.SavePreview(readback,folder,"system_icons_only.png");
@@ -273,8 +273,8 @@ public sealed class MK005_SF07_SystemLayout_PlayModeTests
     private void AssertVisibleSize(StarSystemNodeView2A node,SpriteRenderer sprite)
     {
         Rect rect=PixelRect(sprite.bounds);
-        Assert.That(rect.width,Is.GreaterThanOrEqualTo(24f),node.SystemId+" width in pixels");
-        Assert.That(rect.height,Is.GreaterThanOrEqualTo(24f),node.SystemId+" height in pixels");
+        Assert.That(Mathf.Max(rect.width,rect.height),Is.GreaterThanOrEqualTo(72f),node.SystemId+" primary icon native pixels");
+        Assert.That(Mathf.Min(rect.width,rect.height),Is.GreaterThanOrEqualTo(40f),node.SystemId+" primary icon short side");
     }
 
     private void ApplyMixedRuntimeVisuals()
@@ -302,6 +302,33 @@ public sealed class MK005_SF07_SystemLayout_PlayModeTests
         }
     }
 
+    [Test]
+    public void SF07_CompactLayout_UsesReadableIconsAndTitles_AndRestoresPrefab()
+    {
+        Build();
+        var legacy=_nodes.ToDictionary(n=>n.SystemId,n=>(n.LayoutMainIcon.transform.localScale,
+            n.LayoutTitle.rectTransform.sizeDelta,n.LayoutTitle.transform.localPosition));
+        Fit07();
+        AssertPlacement();
+        foreach(var n in _nodes)
+        {
+            AssertVisibleSize(n,n.LayoutMainIcon);
+            n.LayoutTitle.ForceMeshUpdate(true,true);
+            var title=PixelRect(n.LayoutTitle.GetComponent<Renderer>().bounds);
+            Assert.That(title.height,Is.GreaterThanOrEqualTo(16f),n.SystemId+" actual title glyph height");
+            Assert.That(n.LayoutTitle.textInfo.lineCount,Is.EqualTo(1),n.SystemId+" title line count");
+        }
+        _systems.RestoreLegacyMapLayout();
+        foreach(var n in _nodes)
+        {
+            var old=legacy[n.SystemId];
+            Assert.That(n.LayoutMainIcon.transform.localScale,Is.EqualTo(old.Item1));
+            Assert.That(n.LayoutTitle.rectTransform.sizeDelta,Is.EqualTo(old.Item2));
+            Assert.That(n.LayoutTitle.transform.localPosition,Is.EqualTo(old.Item3));
+            Assert.That(n.RefreshCompactLayout,Is.Null);
+        }
+    }
+
     private void AssertPlacement()
     {
         Assert.That(_nodes.Length,Is.EqualTo(51));
@@ -321,9 +348,28 @@ public sealed class MK005_SF07_SystemLayout_PlayModeTests
             foreach(var config in _sectors[i].Systems)
             {
                 var node=_nodes.Single(n=>n.SystemId==config.Id);
-                Vector2 center=node.transform.position;
-                Vector2 half=GalaxySystemLayout2A.MeasureExtents(node);
-                Rect box=new Rect(center-half,half*2f);
+                Rect box=layout.Obstacles[node.SystemId];
+                // Check actual sprite bounds and text rectangles independently
+                // from the planned obstacle envelope.
+                foreach(var renderer in node.GetComponentsInChildren<SpriteRenderer>(false))
+                {
+                    if(renderer.sprite==null || !renderer.enabled) continue;
+                    Bounds visual=renderer.bounds;
+                    Assert.That(visual.min.x,Is.GreaterThanOrEqualTo(box.xMin-Eps),config.Id+" sprite left");
+                    Assert.That(visual.max.x,Is.LessThanOrEqualTo(box.xMax+Eps),config.Id+" sprite right");
+                    Assert.That(visual.min.y,Is.GreaterThanOrEqualTo(box.yMin-Eps),config.Id+" sprite bottom");
+                    Assert.That(visual.max.y,Is.LessThanOrEqualTo(box.yMax+Eps),config.Id+" sprite top");
+                }
+                var corners=new Vector3[4];
+                foreach(var label in node.GetComponentsInChildren<TMP_Text>(false))
+                {
+                    label.rectTransform.GetWorldCorners(corners);
+                    foreach(var corner in corners)
+                    {
+                        Assert.That(corner.x,Is.InRange(box.xMin-Eps,box.xMax+Eps),config.Id+" label x");
+                        Assert.That(corner.y,Is.InRange(box.yMin-Eps,box.yMax+Eps),config.Id+" label y");
+                    }
+                }
                 Assert.That(box.yMin,Is.GreaterThanOrEqualTo(low-Eps),config.Id);
                 Assert.That(box.yMax,Is.LessThanOrEqualTo(high+Eps),config.Id);
                 Assert.That(box.xMin,Is.GreaterThanOrEqualTo(image.min.x-Eps),config.Id);
