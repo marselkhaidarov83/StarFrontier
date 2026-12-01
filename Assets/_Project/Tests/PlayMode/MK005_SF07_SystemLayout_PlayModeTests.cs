@@ -178,6 +178,130 @@ public sealed class MK005_SF07_SystemLayout_PlayModeTests
         finally { Object.Destroy(readback); }
     }
 
+    [Test]
+    public void SF07_RuntimeVisualStates_DoNotCollapseOrMoveSystems()
+    {
+        Build();
+        Fit07();
+        var originalScales=_nodes.ToDictionary(n=>n.SystemId,n=>n.transform.localScale);
+        // Apply the real production visual method, including empty/disabled TMP
+        // fuel labels, hidden systems, current system and invasion indicators.
+        ApplyMixedRuntimeVisuals();
+        Fit07();
+        AssertPlacement();
+        foreach(var n in _nodes)
+        {
+            Assert.That(Vector3.Distance(n.transform.localScale,originalScales[n.SystemId]),Is.LessThan(Eps),n.SystemId);
+            // Compare placement within the actual fitted band rather than exact
+            // world position: the camera's legacy content envelope can change.
+            var sprite=Field<SpriteRenderer>(n,"starSystemImage");
+            Assert.That(sprite.gameObject.activeInHierarchy && sprite.enabled,Is.True,n.SystemId);
+            Assert.That(sprite.sprite,Is.Not.Null,n.SystemId);
+            AssertVisibleSize(n,sprite);
+        }
+    }
+
+    [Test]
+    public void SF07_All51RuntimeSystemIconsProduceVisiblePixels()
+    {
+        Build();
+        ApplyMixedRuntimeVisuals();
+        Fit07();
+        AssertPlacement();
+        Assert.That(SystemInfo.graphicsDeviceType,Is.Not.EqualTo(GraphicsDeviceType.Null));
+        var folder=Path.GetFullPath(Path.Combine(Application.dataPath,"..","Logs","MK005_SF07_SystemLayout",
+            DateTime.UtcNow.ToString("yyyyMMdd_HHmmss_fff")+"_RUNTIME"));
+        Directory.CreateDirectory(folder);
+        var readback=new Texture2D(Profile.Width,Profile.Height,TextureFormat.RGBA32,false,true);
+        try
+        {
+            foreach(var band in _bands)
+            {
+                band.SectorImageRenderer.gameObject.SetActive(false);
+                foreach(var label in band.GetComponentsInChildren<TMP_Text>(true)) label.gameObject.SetActive(false);
+            }
+            foreach(var view in _views.Values) view.SetVisualState(GalaxyMapRouteVisualState.Normal);
+            Canvas.ForceUpdateCanvases();
+            MK005_GalaxyPanorama_PixelPlayModeTests.Capture(_camera,_target,readback,Color.black);
+            MK005_GalaxyPanorama_PixelPlayModeTests.SavePreview(readback,folder,"all_51_runtime_states.png");
+
+            // Render actual system sprites only, without HUD, route markers,
+            // text or state icons that could falsely satisfy a visibility check.
+            _hud.gameObject.SetActive(false);
+            foreach(var view in _views.Values) view.gameObject.SetActive(false);
+            var mainSprites=new HashSet<SpriteRenderer>(_nodes.Select(n=>Field<SpriteRenderer>(n,"starSystemImage")));
+            foreach(var renderer in _root.GetComponentsInChildren<Renderer>(true))
+                if(!(renderer is SpriteRenderer sprite && mainSprites.Contains(sprite))) renderer.enabled=false;
+            MK005_GalaxyPanorama_PixelPlayModeTests.Capture(_camera,_target,readback,Color.black);
+            var pixels=readback.GetPixels32();
+            var failures=new List<string>();
+            var report=new List<string>{"systemId,widthPx,heightPx,visiblePixels"};
+            foreach(var n in _nodes)
+            {
+                var sprite=Field<SpriteRenderer>(n,"starSystemImage");
+                Rect rect=PixelRect(sprite.bounds);
+                int x0=Mathf.Clamp(Mathf.FloorToInt(rect.xMin),0,Profile.Width);
+                int x1=Mathf.Clamp(Mathf.CeilToInt(rect.xMax),0,Profile.Width);
+                int y0=Mathf.Clamp(Mathf.FloorToInt(rect.yMin),0,Profile.Height);
+                int y1=Mathf.Clamp(Mathf.CeilToInt(rect.yMax),0,Profile.Height);
+                int count=0;
+                for(int y=y0;y<y1;y++) for(int x=x0;x<x1;x++)
+                {
+                    Color32 c=pixels[y*Profile.Width+x];
+                    if(c.r>8 || c.g>8 || c.b>8) count++;
+                }
+                report.Add(FormattableString.Invariant($"{n.SystemId},{rect.width:F2},{rect.height:F2},{count}"));
+                if(rect.width<24 || rect.height<24 || count<32)
+                    failures.Add($"{n.SystemId}: {rect.width:F2}x{rect.height:F2}px, visible={count}");
+            }
+            MK005_GalaxyPanorama_PixelPlayModeTests.SavePreview(readback,folder,"system_icons_only.png");
+            File.WriteAllLines(Path.Combine(folder,"visibility.csv"),report);
+            TestContext.WriteLine(folder);
+            Assert.That(failures,Is.Empty,string.Join("\n",failures));
+        }
+        finally { Object.Destroy(readback); }
+    }
+
+    private Rect PixelRect(Bounds bounds)
+    {
+        Vector3 low=_camera.WorldToViewportPoint(bounds.min);
+        Vector3 high=_camera.WorldToViewportPoint(bounds.max);
+        return Rect.MinMaxRect(low.x*Profile.Width,low.y*Profile.Height,
+            high.x*Profile.Width,high.y*Profile.Height);
+    }
+
+    private void AssertVisibleSize(StarSystemNodeView2A node,SpriteRenderer sprite)
+    {
+        Rect rect=PixelRect(sprite.bounds);
+        Assert.That(rect.width,Is.GreaterThanOrEqualTo(24f),node.SystemId+" width in pixels");
+        Assert.That(rect.height,Is.GreaterThanOrEqualTo(24f),node.SystemId+" height in pixels");
+    }
+
+    private void ApplyMixedRuntimeVisuals()
+    {
+        var method=typeof(StarSystemNodeView2A).GetMethod("ApplyVisual",BindingFlags.Instance|BindingFlags.NonPublic);
+        Assert.That(method,Is.Not.Null);
+        for(int i=0;i<_nodes.Length;i++)
+        {
+            var n=_nodes[i];
+            var title=Field<TMP_Text>(n,"titleText");
+            if(i%5==1)
+            {
+                // Real undiscovered branch: null runtime state and no travel call.
+                n.SetState();
+                continue;
+            }
+            title.text=n.Config.DisplayName;
+            bool fuel=i%5==3 || i%5==4;
+            var state=new StarSystemRuntimeState { SystemId=n.SystemId, IsDiscovered=true,
+                SystemStatus=i%5==3?StarSystemStatus.Threat:i%5==4?StarSystemStatus.Invasion:StarSystemStatus.Stable };
+            Sprite system=i%5==2?Field<Sprite>(n,"disabledSystemSprite"):n.Config.Icon;
+            Sprite fuelSprite=Field<Sprite>(n,i%5==4?"fuelNotEnoughSprite":"fuelNormalSprite");
+            method.Invoke(n,new object[]{system,Color.white,fuelSprite,Color.white,fuel,
+                fuel?"125":string.Empty,i==0,state});
+        }
+    }
+
     private void AssertPlacement()
     {
         Assert.That(_nodes.Length,Is.EqualTo(51));

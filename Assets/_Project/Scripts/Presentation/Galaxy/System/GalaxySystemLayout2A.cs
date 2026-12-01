@@ -92,8 +92,9 @@ internal sealed class GalaxySystemLayout2A
         }
     }
 
-    // Include inactive state icons, both TMP rectangles and actual text mesh.
-    // The full-size rectangle reserves room even when undiscovered text is "???".
+    // Measure stable prefab layout, not TMP's transient mesh bounds. An empty
+    // or inactive TMP label can have stale/uninitialized text geometry.
+    // The global scale must never depend on that transient geometry.
     internal static Vector2 MeasureExtents(StarSystemNodeView2A node)
     {
         Vector3 origin = node.transform.position;
@@ -101,35 +102,28 @@ internal sealed class GalaxySystemLayout2A
         void Include(Vector3 point)
         {
             Vector3 d = point-origin;
+            if (float.IsNaN(d.x) || float.IsNaN(d.y) ||
+                float.IsInfinity(d.x) || float.IsInfinity(d.y)) return;
             e.x = Mathf.Max(e.x, Mathf.Abs(d.x));
             e.y = Mathf.Max(e.y, Mathf.Abs(d.y));
         }
-        void IncludeBounds(Transform transform, Bounds bounds)
+        void IncludeSprite(SpriteRenderer renderer, Sprite sprite)
         {
+            if (renderer == null || sprite == null) return;
+            Bounds bounds = sprite.bounds;
             for (int x = 0; x < 2; x++)
                 for (int y = 0; y < 2; y++)
-                    Include(transform.TransformPoint(new Vector3(x == 0 ? bounds.min.x : bounds.max.x,
+                    Include(renderer.transform.TransformPoint(new Vector3(
+                        x == 0 ? bounds.min.x : bounds.max.x,
                         y == 0 ? bounds.min.y : bounds.max.y, bounds.center.z)));
         }
-        foreach (var sprite in node.GetComponentsInChildren<SpriteRenderer>(true))
-        {
-            if (sprite.sprite != null) IncludeBounds(sprite.transform, sprite.sprite.bounds);
-            // Reserve the discovered system sprite even in the hidden state.
-            if (sprite.name == "StarSystemImage" && node.Config.Icon != null)
-                IncludeBounds(sprite.transform, node.Config.Icon.bounds);
-        }
+        node.VisitLayoutSprites(IncludeSprite);
         var corners = new Vector3[4];
         foreach (var label in node.GetComponentsInChildren<TMP_Text>(true))
         {
             label.rectTransform.GetWorldCorners(corners);
             foreach (var corner in corners) Include(corner);
-            if (label.font != null)
-            {
-                label.ForceMeshUpdate(true, true);
-                IncludeBounds(label.transform, label.textBounds);
-            }
         }
-        // Reserve a small minimum envelope for unassigned artwork, too.
         return Vector2.Max(e, new Vector2(0.10f, 0.10f));
     }
 

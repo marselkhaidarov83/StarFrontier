@@ -202,8 +202,13 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
         return FitOrthographicSize;
     }
 
+    private bool IsSf07Layout() => GalaxySectorVisualFitter2A.GetPanoramaProfile(
+        GalaxyMapScreenMetrics2A.SafeArea, GalaxyMapScreenMetrics2A.Width,
+        GalaxyMapScreenMetrics2A.Height) == 7;
+
     private Bounds CalculateContentBounds()
     {
+        bool sf07 = IsSf07Layout();
         Bounds result = new Bounds(
             new Vector3(
                 fallbackContentCenter.x,
@@ -239,6 +244,8 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
                     continue;
                 }
 
+                if (sf07 && renderer.TryGetComponent<TMP_Text>(out var label) &&
+                    string.IsNullOrWhiteSpace(label.text)) continue;
                 Bounds rendererBounds = renderer.bounds;
 
                 if (rendererBounds.size.sqrMagnitude <= 0.0001f)
@@ -253,6 +260,7 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
 
     private void ForceTextMeshUpdate()
     {
+        bool sf07 = IsSf07Layout();
         if (contentRoots == null)
             return;
 
@@ -266,7 +274,7 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
 
             foreach (TMP_Text text in texts)
             {
-                if (text == null)
+                if (text == null || (sf07 && string.IsNullOrWhiteSpace(text.text)))
                     continue;
 
                 text.ForceMeshUpdate(

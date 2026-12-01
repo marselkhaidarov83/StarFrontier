@@ -70,6 +70,22 @@ public class StarSystemNodeView2A : CustomMonoBehaviour, IPointerClickHandler
     public string SystemId => starSystemConfig != null ? starSystemConfig.Id : string.Empty;
     public StarSystemConfig Config => starSystemConfig;
 
+    // Layout must not depend on the current discovery, travel or war state.
+    // Reserve every possible visual using the same real prefab bindings as SetState.
+    internal void VisitLayoutSprites(Action<SpriteRenderer, Sprite> visit)
+    {
+        visit(starSystemImage, starSystemConfig != null ? starSystemConfig.Icon : null);
+        visit(starSystemImage, hiddenSystemSprite);
+        visit(starSystemImage, disabledSystemSprite);
+        visit(starSystemCurrentIcon, starSystemCurrentIcon != null ? starSystemCurrentIcon.sprite : null);
+        visit(warStateIcon, warThreatSprite);
+        visit(warStateIcon, warInvasionSprite);
+        visit(warStateIcon, warCapturedSprite);
+        visit(fuelImage, fuelNormalSprite);
+        visit(fuelImage, fuelEnemySprite);
+        visit(fuelImage, fuelNotEnoughSprite);
+    }
+
     public void Initialize(StarSystemConfig systemConfig, Action<string> onClick)
     {
         starSystemConfig = systemConfig;
