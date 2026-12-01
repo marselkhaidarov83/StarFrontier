@@ -176,7 +176,7 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
     // Never apply partial artwork. Unsupported layouts retain the old visuals.
     private bool TryFitPanorama()
     {
-        int profile = GetPanoramaProfile(Screen.safeArea, Screen.width, Screen.height);
+        int profile = GetPanoramaProfile(GalaxyMapScreenMetrics2A.SafeArea, GalaxyMapScreenMetrics2A.Width, GalaxyMapScreenMetrics2A.Height);
         if (profile == 0) return false;
         var viewFitter = GetComponent<GalaxyMapViewFitter>();
         if (viewFitter == null) return false;
@@ -195,8 +195,8 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
         var sprites = GetPanoramaBands(profile, area);
         if (sprites == null || sprites.Length != 10) return false;
         float z = Mathf.Abs(mapCamera.transform.position.z - sectorNodesRoot.position.z);
-        Vector3 bottom = mapCamera.ScreenToWorldPoint(new Vector3(area.xMin, area.yMin, z));
-        Vector3 top = mapCamera.ScreenToWorldPoint(new Vector3(area.xMax, area.yMax, z));
+        Vector3 bottom = GalaxyMapScreenMetrics2A.ScreenToWorldPoint(mapCamera, new Vector3(area.xMin, area.yMin, z));
+        Vector3 top = GalaxyMapScreenMetrics2A.ScreenToWorldPoint(mapCamera, new Vector3(area.xMax, area.yMax, z));
         float width = top.x - bottom.x;
         float bandHeight = (top.y - bottom.y) / 10f;
         if (width <= 0f || bandHeight <= 0f) return false;
@@ -322,19 +322,19 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
         );
 
         Vector3 leftWorldPoint =
-            mapCamera.ScreenToWorldPoint(
+            GalaxyMapScreenMetrics2A.ScreenToWorldPoint(mapCamera, 
                 new Vector3(
                     0f,
-                    Screen.height * 0.5f,
+                    GalaxyMapScreenMetrics2A.Height * 0.5f,
                     cameraDistance
                 )
             );
 
         Vector3 rightWorldPoint =
-            mapCamera.ScreenToWorldPoint(
+            GalaxyMapScreenMetrics2A.ScreenToWorldPoint(mapCamera, 
                 new Vector3(
-                    Screen.width,
-                    Screen.height * 0.5f,
+                    GalaxyMapScreenMetrics2A.Width,
+                    GalaxyMapScreenMetrics2A.Height * 0.5f,
                     cameraDistance
                 )
             );
@@ -393,9 +393,9 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
         );
 
         Vector3 hudBottomWorldPoint =
-            mapCamera.ScreenToWorldPoint(
+            GalaxyMapScreenMetrics2A.ScreenToWorldPoint(mapCamera, 
                 new Vector3(
-                    Screen.width * 0.5f,
+                    GalaxyMapScreenMetrics2A.Width * 0.5f,
                     hudBottomScreenY,
                     cameraDistance
                 )
@@ -495,7 +495,7 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
         foreach (Vector3 corner in corners)
         {
             Vector2 screenPoint =
-                RectTransformUtility.WorldToScreenPoint(
+                GalaxyMapScreenMetrics2A.WorldToScreenPoint(
                     canvasCamera,
                     corner
                 );

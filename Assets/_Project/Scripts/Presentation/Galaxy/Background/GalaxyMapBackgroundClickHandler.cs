@@ -80,7 +80,7 @@ public class GalaxyMapBackgroundClickHandler : CustomMonoBehaviour,
     private bool HasPanorama()
     {
         if (GalaxySectorVisualFitter2A.GetPanoramaProfile(
-                Screen.safeArea, Screen.width, Screen.height) == 0 ||
+                GalaxyMapScreenMetrics2A.SafeArea, GalaxyMapScreenMetrics2A.Width, GalaxyMapScreenMetrics2A.Height) == 0 ||
             transform.parent == null) return false;
         foreach (var node in transform.parent.GetComponentsInChildren<GalaxySectorNodeView2A>(true))
         {

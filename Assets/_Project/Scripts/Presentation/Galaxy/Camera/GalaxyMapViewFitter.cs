@@ -61,11 +61,11 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
         if (!recalculateOnResolutionChange)
             return;
 
-        Rect safeArea = Screen.safeArea;
-        int layoutProfile = SystemHudSafeAreaAdapter2A.GetReviewedLayoutProfile(safeArea, Screen.width, Screen.height);
-        int panoramaProfile = GalaxySectorVisualFitter2A.GetPanoramaProfile(safeArea, Screen.width, Screen.height);
-        if (_lastScreenWidth == Screen.width &&
-            _lastScreenHeight == Screen.height && _lastReviewedLayoutProfile == layoutProfile &&
+        Rect safeArea = GalaxyMapScreenMetrics2A.SafeArea;
+        int layoutProfile = SystemHudSafeAreaAdapter2A.GetReviewedLayoutProfile(safeArea, GalaxyMapScreenMetrics2A.Width, GalaxyMapScreenMetrics2A.Height);
+        int panoramaProfile = GalaxySectorVisualFitter2A.GetPanoramaProfile(safeArea, GalaxyMapScreenMetrics2A.Width, GalaxyMapScreenMetrics2A.Height);
+        if (_lastScreenWidth == GalaxyMapScreenMetrics2A.Width &&
+            _lastScreenHeight == GalaxyMapScreenMetrics2A.Height && _lastReviewedLayoutProfile == layoutProfile &&
             _lastPanoramaProfile == panoramaProfile && _lastSafeArea == safeArea)
         {
             return;
@@ -130,10 +130,10 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
         Rect usableScreenRect = CalculateUsableScreenRect();
 
         float usableWidthFraction =
-            usableScreenRect.width / Screen.width;
+            usableScreenRect.width / GalaxyMapScreenMetrics2A.Width;
 
         float usableHeightFraction =
-            usableScreenRect.height / Screen.height;
+            usableScreenRect.height / GalaxyMapScreenMetrics2A.Height;
 
         usableWidthFraction = Mathf.Clamp01(usableWidthFraction);
         usableHeightFraction = Mathf.Clamp01(usableHeightFraction);
@@ -172,11 +172,11 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
         PositionCameraForUsableArea(usableScreenRect);
         FitBackgroundToCamera();
 
-        _lastScreenWidth = Screen.width;
-        _lastScreenHeight = Screen.height;
-        _lastSafeArea = Screen.safeArea;
-        _lastReviewedLayoutProfile = SystemHudSafeAreaAdapter2A.GetReviewedLayoutProfile(_lastSafeArea, Screen.width, Screen.height);
-        _lastPanoramaProfile = GalaxySectorVisualFitter2A.GetPanoramaProfile(_lastSafeArea, Screen.width, Screen.height);
+        _lastScreenWidth = GalaxyMapScreenMetrics2A.Width;
+        _lastScreenHeight = GalaxyMapScreenMetrics2A.Height;
+        _lastSafeArea = GalaxyMapScreenMetrics2A.SafeArea;
+        _lastReviewedLayoutProfile = SystemHudSafeAreaAdapter2A.GetReviewedLayoutProfile(_lastSafeArea, GalaxyMapScreenMetrics2A.Width, GalaxyMapScreenMetrics2A.Height);
+        _lastPanoramaProfile = GalaxySectorVisualFitter2A.GetPanoramaProfile(_lastSafeArea, GalaxyMapScreenMetrics2A.Width, GalaxyMapScreenMetrics2A.Height);
 
         return FitOrthographicSize;
     }
@@ -261,8 +261,8 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
     private Rect CalculateUsableScreenRect()
     {
         Rect result = useSafeArea
-            ? Screen.safeArea
-            : new Rect(0f, 0f, Screen.width, Screen.height);
+            ? GalaxyMapScreenMetrics2A.SafeArea
+            : new Rect(0f, 0f, GalaxyMapScreenMetrics2A.Width, GalaxyMapScreenMetrics2A.Height);
 
         if (topHudRoot != null)
         {
@@ -302,8 +302,8 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
             return new Rect(
                 0f,
                 0f,
-                Screen.width,
-                Screen.height
+                GalaxyMapScreenMetrics2A.Width,
+                GalaxyMapScreenMetrics2A.Height
             );
         }
 
@@ -326,7 +326,7 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
         foreach (Vector3 corner in worldCorners)
         {
             Vector2 screenPoint =
-                RectTransformUtility.WorldToScreenPoint(
+                GalaxyMapScreenMetrics2A.WorldToScreenPoint(
                     canvasCamera,
                     corner
                 );
@@ -352,10 +352,10 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
     private void PositionCameraForUsableArea(Rect usableScreenRect)
     {
         float normalizedCenterX =
-            usableScreenRect.center.x / Screen.width;
+            usableScreenRect.center.x / GalaxyMapScreenMetrics2A.Width;
 
         float normalizedCenterY =
-            usableScreenRect.center.y / Screen.height;
+            usableScreenRect.center.y / GalaxyMapScreenMetrics2A.Height;
 
         float normalizedOffsetX =
             normalizedCenterX - 0.5f;
