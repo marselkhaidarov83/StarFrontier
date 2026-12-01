@@ -67,11 +67,65 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
         CacheBaseStates(sectorImages);
         RestoreBaseStates(sectorImages);
 
+        if (TryFitSf07Panorama()) return;
+        foreach (var node in sectorNodesRoot.GetComponentsInChildren<GalaxySectorNodeView2A>(true))
+            node.ConfigurePanorama(null);
+
         if (fillScreenWidth)
             FillSectorImagesByScreenWidth(sectorImages);
 
         if (extendTopSectorToHud)
             ExtendTopSectorImage(sectorImages);
+    }
+
+    // SF07 pilot only. Never apply partial artwork: preserve the old visual
+    // until all ten approved sector sprites are present.
+    private bool TryFitSf07Panorama()
+    {
+        if (SystemHudSafeAreaAdapter2A.GetReviewedLayoutProfile(Screen.safeArea, Screen.width, Screen.height) != 7)
+            return false;
+        var viewFitter = GetComponent<GalaxyMapViewFitter>();
+        if (viewFitter == null) return false;
+        var nodes = sectorNodesRoot.GetComponentsInChildren<GalaxySectorNodeView2A>(true);
+        if (nodes.Length != 10) return false;
+        var ordered = new GalaxySectorNodeView2A[10];
+        var sprites = new Sprite[10];
+        foreach (var node in nodes)
+        {
+            int index = node.PanoramaOrder - 1;
+            if (index < 0 || index >= 10 || ordered[index] != null) return false;
+            ordered[index] = node;
+            sprites[index] = Resources.Load<Sprite>($"SF07GalaxyPanorama/sector_{index + 1:00}");
+            if (sprites[index] == null || node.GetComponentInChildren<SpriteRenderer>(true) == null)
+                return false;
+        }
+        Rect area = viewFitter.GetUsableScreenRectForSectorArtwork();
+        if (area.width < 2f || area.height < 10f) return false;
+        float z = Mathf.Abs(mapCamera.transform.position.z - sectorNodesRoot.position.z);
+        Vector3 bottom = mapCamera.ScreenToWorldPoint(new Vector3(area.xMin, area.yMin, z));
+        Vector3 top = mapCamera.ScreenToWorldPoint(new Vector3(area.xMax, area.yMax, z));
+        float width = top.x - bottom.x;
+        float bandHeight = (top.y - bottom.y) / 10f;
+        if (width <= 0f || bandHeight <= 0f) return false;
+        for (int i = 0; i < 10; i++)
+        {
+            var node = ordered[i];
+            node.ConfigurePanorama(sprites[i]);
+            var renderer = node.GetComponentInChildren<SpriteRenderer>(true);
+            Vector3 scale = renderer.transform.localScale;
+            float worldWidth = GetSpriteWorldWidth(renderer);
+            float worldHeight = GetSpriteWorldHeight(renderer);
+            if (worldWidth <= 0f || worldHeight <= 0f) continue;
+            scale.x *= width / worldWidth;
+            scale.y *= bandHeight / worldHeight;
+            renderer.transform.localScale = scale;
+            Vector3 pos = renderer.transform.position;
+            pos.x = (bottom.x + top.x) * 0.5f;
+            pos.y = bottom.y + (i + 0.5f) * bandHeight;
+            renderer.transform.position = pos;
+            CenterSectorTitle(renderer);
+        }
+        return true;
     }
 
     private void CacheBaseStates(SpriteRenderer[] sectorImages)

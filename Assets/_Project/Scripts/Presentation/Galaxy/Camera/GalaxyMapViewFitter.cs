@@ -245,6 +245,8 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
         }
     }
 
+    public Rect GetUsableScreenRectForSectorArtwork() => CalculateUsableScreenRect();
+
     private Rect CalculateUsableScreenRect()
     {
         Rect result = useSafeArea

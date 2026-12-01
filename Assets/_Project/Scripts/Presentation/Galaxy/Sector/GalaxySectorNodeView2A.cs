@@ -1,7 +1,8 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-public class GalaxySectorNodeView2A : CustomMonoBehaviour
+public class GalaxySectorNodeView2A : CustomMonoBehaviour, IPointerClickHandler
 {
     [Header("Элементы")]
     [SerializeField] private SpriteRenderer sectorImage;
@@ -19,10 +20,75 @@ public class GalaxySectorNodeView2A : CustomMonoBehaviour
     [SerializeField] private float openedTitleAlpha = 0.15f;
     [SerializeField] private float closedTitleAlpha = 0.9f;
 
+    private SectorConfig _sectorConfig;
+    private bool _isUnlocked;
+    private bool _panoramaEnabled;
+    private bool _showOpenedPanorama;
+    private BoxCollider2D _panoramaCollider;
+    public int PanoramaOrder => _sectorConfig != null ? _sectorConfig.Order : 0;
+
+    public void ConfigurePanorama(Sprite sprite)
+    {
+        if (sectorImage == null || _sectorConfig == null) return;
+        if (sprite == null)
+        {
+            if (!_panoramaEnabled) return;
+            _panoramaEnabled = false;
+            _showOpenedPanorama = false;
+            if (_panoramaCollider != null) _panoramaCollider.enabled = false;
+            sectorImage.color = Color.white;
+            ApplyImage(_sectorConfig, _isUnlocked);
+            ApplyTitle(_sectorConfig, _isUnlocked);
+            return;
+        }
+
+        _panoramaEnabled = true;
+        sectorImage.sprite = sprite;
+        if (_panoramaCollider == null)
+        {
+            _panoramaCollider = sectorImage.gameObject.AddComponent<BoxCollider2D>();
+            _panoramaCollider.isTrigger = true;
+        }
+        _panoramaCollider.size = sprite.bounds.size;
+        _panoramaCollider.offset = sprite.bounds.center;
+        RefreshPanoramaVisibility();
+    }
+
+    private void RefreshPanoramaVisibility()
+    {
+        bool visible = !_isUnlocked || _showOpenedPanorama;
+        sectorImage.color = new Color(1f, 1f, 1f, _isUnlocked ? 0.35f : 1f);
+        sectorImage.sortingLayerName = sortingLayerName;
+        sectorImage.sortingOrder = _isUnlocked ? -90 : closedImageOrder;
+        sectorImage.gameObject.SetActive(visible);
+        if (_panoramaCollider != null) _panoramaCollider.enabled = visible;
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (!_panoramaEnabled || sectorImage == null || !sectorImage.gameObject.activeInHierarchy)
+            return;
+        if (eventData.button != PointerEventData.InputButton.Left) return;
+        float threshold = EventSystem.current != null ? EventSystem.current.pixelDragThreshold : 10f;
+        if ((eventData.position - eventData.pressPosition).sqrMagnitude > threshold * threshold)
+            return;
+        bool show = !_showOpenedPanorama;
+        if (transform.parent == null) return;
+        foreach (var node in transform.parent.GetComponentsInChildren<GalaxySectorNodeView2A>(true))
+        {
+            if (!node._panoramaEnabled) continue;
+            node._showOpenedPanorama = show;
+            node.RefreshPanoramaVisibility();
+        }
+    }
+
     public void Initialize(SectorConfig config, bool isUnlocked)
     {
         if (config == null)
             return;
+
+        _sectorConfig = config;
+        _isUnlocked = isUnlocked;
 
         transform.position = new Vector3(
             config.MapPosition.x,
