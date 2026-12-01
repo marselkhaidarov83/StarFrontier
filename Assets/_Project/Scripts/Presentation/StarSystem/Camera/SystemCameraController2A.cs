@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum SystemCameraMode2A
@@ -7,7 +8,9 @@ public enum SystemCameraMode2A
     ReturningToShip,
     CenteringOnTarget,
     FollowNpc,
-    FollowLoot
+    FollowLoot,
+    CombatDuel,
+    CombatGroup
 }
 
 public sealed class SystemCameraController2A : CustomMonoBehaviour
@@ -54,6 +57,20 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
     private float
         _defaultOrthographicSizeForCurrentSystem;
+
+    private IPlayerAttackService _combatAttackService;
+    private IPlayerCombatTargetService _combatPlayerTargetService;
+    private SystemNpcViewBinder _combatNpcBinder;
+    private SpriteRenderer _combatPlayerRenderer;
+    private readonly HashSet<string> _combatVisibleNpcIds = new();
+    private Quaternion _combatOriginalRotation;
+    private float _combatOriginalZoom;
+    private string _duelNpcId;
+    private Vector2 _duelLastPlayerPosition, _duelLastNpcPosition;
+    private bool _duelHasPreviousPositions, _duelPlayerAbove;
+
+    public bool IsCombatFraming => mode == SystemCameraMode2A.CombatDuel ||
+                                  mode == SystemCameraMode2A.CombatGroup;
 
     public SystemCameraMode2A Mode => mode;
 
@@ -216,6 +233,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
     private void ActivateSystemCameraSafely()
     {
+        StopCombatFraming();
         LogCustom(
             "[SystemCameraController2A] " +
             "ActivateSystemCameraSafely started"
@@ -272,8 +290,14 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         );
     }
 
+    private void OnDisable()
+    {
+        StopCombatFraming();
+    }
+
     private void OnDestroy()
     {
+        StopCombatFraming();
         UnsubscribeFromEvents();
     }
 
@@ -315,6 +339,11 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
                     UpdateFollowLoot();
                     break;
 
+                case SystemCameraMode2A.CombatDuel:
+                case SystemCameraMode2A.CombatGroup:
+                    UpdateCombatFraming();
+                    break;
+
                 case SystemCameraMode2A.FreeLook:
                     ReclampCurrentPosition();
                     break;
@@ -334,6 +363,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         if (!_isSystemCameraActive)
             return;
 
+        StopCombatFraming();
         mode = SystemCameraMode2A.FreeLook;
         _followedNpcId = null;
         _followedLootId = null;
@@ -357,6 +387,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             return false;
         }
 
+        StopCombatFraming();
         mode = SystemCameraMode2A.FollowNpc;
         _cameraVelocity = Vector3.zero;
         _zoomVelocity = 0f;
@@ -380,6 +411,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             return false;
         }
 
+        StopCombatFraming();
         _followedNpcId = null;
         mode = SystemCameraMode2A.FollowLoot;
         _cameraVelocity = Vector3.zero;
@@ -465,6 +497,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
         ResolveMapCameraController();
 
+        StopCombatFraming();
         _followedNpcId = null;
         _followedLootId = null;
         mode = SystemCameraMode2A.ReturningToShip;
@@ -530,6 +563,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
          * на момент нажатия и не будет следовать
          * за ней дальше.
          */
+        StopCombatFraming();
         _followedNpcId = null;
         _followedLootId = null;
         _centerOnTargetPosition =
@@ -554,6 +588,12 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     {
         if (!_isSystemCameraActive)
             return;
+
+        if (IsCombatFraming)
+        {
+            StopCombatFraming();
+            return;
+        }
 
         if (mode ==
             SystemCameraMode2A.ReturningToShip)
@@ -623,6 +663,8 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
     public void ReclampCurrentPosition()
     {
+        if (IsCombatFraming) return;
+
         if (!_isSystemCameraActive)
             return;
 
@@ -632,6 +674,233 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         MoveCameraTo(
             targetCamera.transform.position
         );
+    }
+
+    // Read the existing combat state; never command movement, targeting or attack from the camera.
+    public static bool IsPlayerAttackerForCamera(SystemNpcRuntimeState npc, string systemId)
+    {
+        return npc != null && !string.IsNullOrEmpty(systemId) &&
+            npc.IsAvailableForCombat() && npc.CurrentSystemId == systemId &&
+            npc.IsHostileToPlayer && npc.IsFighting &&
+            (npc.CombatState == SystemNpcCombatState.HasTarget ||
+             npc.CombatState == SystemNpcCombatState.Attacking) &&
+            string.IsNullOrEmpty(npc.CurrentTargetRuntimeNpcId) &&
+            !StationAttackRules2A.IsAttack(npc.CurrentBehavior);
+    }
+
+    private bool ResolveCombatCameraContext(out string systemId)
+    {
+        systemId = _gameSessionService?.State?.Player?.CurrentSystemId;
+        if (!_isInitialized || !_isSystemCameraActive || targetCamera == null ||
+            !targetCamera.orthographic || string.IsNullOrEmpty(systemId)) return false;
+        var registry = Bootstrapper.Instance?.ServiceRegistry;
+        if (registry == null) return false;
+        if (_npcRuntimeService == null) registry.TryGet(out _npcRuntimeService);
+        if (_combatAttackService == null) registry.TryGet(out _combatAttackService);
+        if (_combatPlayerTargetService == null) registry.TryGet(out _combatPlayerTargetService);
+        if (_combatNpcBinder == null)
+            _combatNpcBinder = FindFirstObjectByType<SystemNpcViewBinder>();
+        return _npcRuntimeService != null && _combatNpcBinder != null &&
+            _combatPlayerTargetService != null &&
+            _combatPlayerTargetService.IsPlayerAvailableInSystem(systemId);
+    }
+
+    private bool TryGetDuelNpc(string npcId, string systemId, out SystemNpcRuntimeState npc)
+    {
+        npc = null;
+        return !string.IsNullOrEmpty(npcId) &&
+            _npcRuntimeService.TryGetNpc(npcId, out npc) && npc != null &&
+            npc.IsAvailableForCombat() && npc.IsHostileToPlayer && npc.CurrentSystemId == systemId;
+    }
+
+    private SystemNpcRuntimeState ResolveDuelNpc(string systemId)
+    {
+        if (TryGetDuelNpc(_combatAttackService?.CurrentTargetNpcId, systemId, out var selected))
+            return selected;
+        if (TryGetDuelNpc(_duelNpcId, systemId, out var previous)) return previous;
+        Vector2 player = GetShipTargetPosition();
+        SystemNpcRuntimeState nearest = null;
+        float best = float.PositiveInfinity;
+        foreach (var npc in _npcRuntimeService.Npcs)
+        {
+            if (!IsPlayerAttackerForCamera(npc, systemId)) continue;
+            float distance = ((Vector2)npc.CurrentPosition - player).sqrMagnitude;
+            if (distance < best) { best = distance; nearest = npc; }
+        }
+        return nearest;
+    }
+
+    public bool CanUseCombatCamera(bool duel)
+    {
+        if (!ResolveCombatCameraContext(out string systemId)) return false;
+        if (duel) return ResolveDuelNpc(systemId) != null;
+        foreach (var npc in _npcRuntimeService.Npcs)
+            if (IsPlayerAttackerForCamera(npc, systemId)) return true;
+        return false;
+    }
+
+    public bool ToggleCombatCamera(bool duel)
+    {
+        var requested = duel ? SystemCameraMode2A.CombatDuel : SystemCameraMode2A.CombatGroup;
+        if (mode == requested) { ReturnToShip(); return true; }
+        if (!CanUseCombatCamera(duel)) return false;
+        if (!IsCombatFraming)
+        {
+            ResolveMapCameraController();
+            _combatOriginalRotation = targetCamera.transform.rotation;
+            float ordinaryZoom = _mapCameraController != null ? _mapCameraController.TargetZoom : 0f;
+            _combatOriginalZoom = ordinaryZoom > 0f ? ordinaryZoom : targetCamera.orthographicSize;
+        }
+        _duelNpcId = null;
+        _duelHasPreviousPositions = false;
+        _duelPlayerAbove = false;
+        _followedNpcId = _followedLootId = null;
+        _cameraVelocity = Vector3.zero;
+        _zoomVelocity = 0f;
+        mode = requested;
+        UpdateCombatFraming();
+        return IsCombatFraming;
+    }
+
+    private void StopCombatFraming()
+    {
+        if (!IsCombatFraming) return;
+        mode = SystemCameraMode2A.FollowShip;
+        if (_combatNpcBinder != null) _combatNpcBinder.ApplyCombatCameraPresentation(null, 0f);
+        _combatVisibleNpcIds.Clear();
+        _duelNpcId = null;
+        _duelHasPreviousPositions = false;
+        _cameraVelocity = Vector3.zero;
+        _zoomVelocity = 0f;
+        if (targetCamera != null && _combatOriginalZoom > 0f)
+        {
+            targetCamera.transform.rotation = _combatOriginalRotation;
+            SetZoomImmediate(_combatOriginalZoom);
+        }
+        _combatOriginalZoom = 0f;
+    }
+
+    public static bool ResolveDuelPlayerAbove(Vector2 playerMinusEnemy, Vector2 playerVelocity,
+        Vector2 enemyVelocity, bool enemyRetreating, bool previous)
+    {
+        if (enemyRetreating) return false;
+        if (playerMinusEnemy.sqrMagnitude < 0.0001f) return previous;
+        Vector2 axis = playerMinusEnemy.normalized;
+        float playerAway = Vector2.Dot(playerVelocity, axis);
+        float enemyAway = Vector2.Dot(enemyVelocity, -axis);
+        const float epsilon = .05f;
+        if (playerAway > epsilon && playerAway > enemyAway + epsilon) return true;
+        if (enemyAway > epsilon && enemyAway > playerAway + epsilon) return false;
+        if (playerAway < -epsilon && enemyAway >= -epsilon) return false;
+        if (enemyAway < -epsilon && playerAway >= -epsilon) return true;
+        return previous;
+    }
+
+    private void UpdateDuelRotation(SystemNpcRuntimeState npc, Vector2 player, Vector2 enemy)
+    {
+        if (_duelNpcId != npc.RuntimeNpcId)
+        {
+            _duelNpcId = npc.RuntimeNpcId;
+            _duelHasPreviousPositions = false;
+        }
+        float dt = Mathf.Max(Time.unscaledDeltaTime, .0001f);
+        Vector2 pv = Vector2.zero, ev = Vector2.zero;
+        if (_duelHasPreviousPositions)
+        {
+            pv = (player - _duelLastPlayerPosition) / dt;
+            ev = (enemy - _duelLastNpcPosition) / dt;
+        }
+        else
+        {
+            if (_systemTravelService?.State != null && _systemTravelService.State.HasDestination)
+                pv = ((Vector2)_systemTravelService.GetCurrentDestinationPosition() - player).normalized;
+            ev = (Vector2)npc.TickMovementDirection;
+        }
+        _duelLastPlayerPosition = player;
+        _duelLastNpcPosition = enemy;
+        _duelHasPreviousPositions = true;
+
+        Vector2 axis = player - enemy;
+        _duelPlayerAbove = ResolveDuelPlayerAbove(axis, pv, ev,
+            npc.CombatState == SystemNpcCombatState.Retreating, _duelPlayerAbove);
+        if (axis.sqrMagnitude < .0001f) return;
+        Vector3 screenUp = _duelPlayerAbove ? (Vector3)axis : (Vector3)(-axis);
+        float roll = Vector3.SignedAngle(_combatOriginalRotation * Vector3.up, screenUp, Vector3.forward);
+        Quaternion desired = Quaternion.AngleAxis(roll, Vector3.forward) * _combatOriginalRotation;
+        targetCamera.transform.rotation = Quaternion.RotateTowards(targetCamera.transform.rotation, desired, 540f * dt);
+    }
+
+    private Vector2 GetCombatNpcPosition(SystemNpcRuntimeState npc, out float radius)
+    {
+        radius = 4f;
+        if (_combatNpcBinder.TryGetView(npc.RuntimeNpcId, out var view))
+        {
+            radius = Mathf.Max(radius, view.WorldSize * .5f);
+            return view.transform.position;
+        }
+        return npc.CurrentPosition;
+    }
+
+    private static void ExpandCombatBounds(Vector2 position, float radius, Vector2 right, Vector2 up,
+        ref Vector2 minimum, ref Vector2 maximum)
+    {
+        Vector2 projected = new Vector2(Vector2.Dot(position, right), Vector2.Dot(position, up));
+        Vector2 padding = Vector2.one * Mathf.Max(1f, radius);
+        minimum = Vector2.Min(minimum, projected - padding);
+        maximum = Vector2.Max(maximum, projected + padding);
+    }
+
+    private void UpdateCombatFraming()
+    {
+        if (!ResolveCombatCameraContext(out string systemId)) { ReturnToShip(); return; }
+        Vector2 player = GetShipTargetPosition();
+        _combatVisibleNpcIds.Clear();
+        if (mode == SystemCameraMode2A.CombatDuel)
+        {
+            var npc = ResolveDuelNpc(systemId);
+            if (npc == null) { ReturnToShip(); return; }
+            UpdateDuelRotation(npc, player, GetCombatNpcPosition(npc, out _));
+            _combatVisibleNpcIds.Add(npc.RuntimeNpcId);
+        }
+        else
+        {
+            targetCamera.transform.rotation = Quaternion.RotateTowards(targetCamera.transform.rotation,
+                _combatOriginalRotation, 540f * Mathf.Max(Time.unscaledDeltaTime, .0001f));
+            foreach (var npc in _npcRuntimeService.Npcs)
+                if (IsPlayerAttackerForCamera(npc, systemId)) _combatVisibleNpcIds.Add(npc.RuntimeNpcId);
+            if (_combatVisibleNpcIds.Count == 0) { ReturnToShip(); return; }
+        }
+
+        Vector2 right = ((Vector2)targetCamera.transform.right).normalized;
+        Vector2 up = ((Vector2)targetCamera.transform.up).normalized;
+        Vector2 minimum = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
+        Vector2 maximum = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
+        float playerRadius = 4f;
+        if (shipTarget != null)
+        {
+            if (_combatPlayerRenderer == null)
+                _combatPlayerRenderer = shipTarget.GetComponentInChildren<SpriteRenderer>();
+            if (_combatPlayerRenderer != null)
+                playerRadius = Mathf.Max(playerRadius, _combatPlayerRenderer.bounds.extents.magnitude);
+        }
+        ExpandCombatBounds(player, playerRadius, right, up, ref minimum, ref maximum);
+        foreach (string npcId in _combatVisibleNpcIds)
+        {
+            if (!_npcRuntimeService.TryGetNpc(npcId, out var npc) || npc == null) continue;
+            Vector2 position = GetCombatNpcPosition(npc, out float radius);
+            ExpandCombatBounds(position, radius, right, up, ref minimum, ref maximum);
+        }
+        Vector2 middle = (minimum + maximum) * .5f;
+        Vector2 half = (maximum - minimum) * .5f;
+        Vector2 center = right * middle.x + up * middle.y;
+        float required = Mathf.Max(half.y / .58f, half.x / (.68f * Mathf.Max(.01f, targetCamera.aspect)));
+        required = Mathf.Max(required, cameraConfig != null ? cameraConfig.MinOrthographicSize : 1f);
+        // Temporary framing may exceed ordinary map clamp. Do not write manual zoom preference.
+        targetCamera.orthographicSize = required >= targetCamera.orthographicSize ? required :
+            Mathf.Lerp(targetCamera.orthographicSize, required, 1f - Mathf.Exp(-8f * Time.unscaledDeltaTime));
+        targetCamera.transform.position = new Vector3(center.x, center.y, targetCamera.transform.position.z);
+        float roll = Vector3.SignedAngle(_combatOriginalRotation * Vector3.up, targetCamera.transform.up, Vector3.forward);
+        _combatNpcBinder.ApplyCombatCameraPresentation(_combatVisibleNpcIds, roll);
     }
 
     private void UpdateFollowShip()
@@ -1017,6 +1286,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     {
         if (evt.Inside)
         {
+            StopCombatFraming();
             _mapCameraController?.FlushZoomPreference();
             _followedNpcId = null; _followedLootId = null;
             _isSystemCameraActive = false; mode = SystemCameraMode2A.FreeLook;
@@ -1038,6 +1308,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         GalaxyEnteredEvent evt
     )
     {
+        StopCombatFraming();
         _mapCameraController?.FlushZoomPreference();
         _followedNpcId = null;
         _followedLootId = null;
@@ -1051,6 +1322,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         PlanetEnteredEvent evt
     )
     {
+        StopCombatFraming();
         _mapCameraController?.FlushZoomPreference();
         _followedNpcId = null;
         _followedLootId = null;

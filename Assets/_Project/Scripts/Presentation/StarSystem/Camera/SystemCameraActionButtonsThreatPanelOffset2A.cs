@@ -1,7 +1,6 @@
 using UnityEngine;
-#if UNITY_EDITOR
 using UnityEngine.UI;
-#endif
+using TMPro;
 
 [DisallowMultipleComponent]
 public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
@@ -13,8 +12,84 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
     [SerializeField] private RectTransform threatPanel;
     [SerializeField] private float panelGap = 18f;
 
-#if UNITY_EDITOR
     [SerializeField] private Sprite editorZoomButtonBackground;
+    private SystemCameraController2A _combatCamera;
+    private Button _duelButton, _groupButton;
+    private float _nextCombatButtonRefresh;
+
+    private void EnsureCombatButtons()
+    {
+        if (_duelButton != null || actionButtonsRoot == null) return;
+        var returnButton = actionButtonsRoot.Find("ReturnToShipButton");
+        if (returnButton == null || !returnButton.TryGetComponent<Button>(out var template)) return;
+        _duelButton = CreateCombatButton(template, true);
+        _groupButton = CreateCombatButton(template, false);
+        LayoutRebuilder.MarkLayoutForRebuild(actionButtonsRoot);
+    }
+
+    private Button CreateCombatButton(Button template, bool duel)
+    {
+        var go = new GameObject(duel ? "CombatDuelCameraButton" : "CombatGroupCameraButton",
+            typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button), typeof(LayoutElement));
+        go.layer = template.gameObject.layer;
+        var rect = go.GetComponent<RectTransform>();
+        rect.SetParent(actionButtonsRoot, false);
+        rect.SetSiblingIndex(template.transform.GetSiblingIndex());
+        var layout = go.GetComponent<LayoutElement>();
+        var templateLayout = template.GetComponent<LayoutElement>();
+        layout.preferredWidth = templateLayout != null ? templateLayout.preferredWidth : 90f;
+        layout.preferredHeight = templateLayout != null ? templateLayout.preferredHeight : 90f;
+        var image = go.GetComponent<Image>();
+        image.sprite = editorZoomButtonBackground;
+        image.color = CombatButtonColor(false);
+        var button = go.GetComponent<Button>();
+        button.targetGraphic = image;
+        button.colors = template.colors;
+        button.transition = Selectable.Transition.ColorTint;
+        button.interactable = false;
+        button.onClick.AddListener(() =>
+        {
+            if (_combatCamera != null) _combatCamera.ToggleCombatCamera(duel);
+            _nextCombatButtonRefresh = 0f;
+            RefreshCombatButtons();
+        });
+
+        var labelObject = new GameObject("ModeLabel", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+        labelObject.layer = go.layer;
+        var lr = labelObject.GetComponent<RectTransform>();
+        lr.SetParent(rect, false);
+        lr.anchorMin = Vector2.zero; lr.anchorMax = Vector2.one;
+        lr.offsetMin = new Vector2(4f, 4f); lr.offsetMax = new Vector2(-4f, -4f);
+        var label = labelObject.GetComponent<TextMeshProUGUI>();
+        label.text = duel ? "1:1" : "1:N";
+        label.alignment = TextAlignmentOptions.Center;
+        label.fontSize = 30f; label.enableAutoSizing = true;
+        label.fontSizeMin = 18f; label.fontSizeMax = 34f;
+        label.color = new Color(.55f, .89f, 1f, 1f);
+        label.raycastTarget = false;
+        return button;
+    }
+
+    private Color CombatButtonColor(bool active)
+    {
+        if (active) return new Color(.35f, .85f, 1f, 1f);
+        return editorZoomButtonBackground != null ? Color.white : new Color(.08f, .23f, .38f);
+    }
+
+    private void RefreshCombatButtons()
+    {
+        if (_duelButton == null || _groupButton == null || Time.unscaledTime < _nextCombatButtonRefresh) return;
+        _nextCombatButtonRefresh = Time.unscaledTime + .2f;
+        if (_combatCamera == null) _combatCamera = FindFirstObjectByType<SystemCameraController2A>();
+        bool duelActive = _combatCamera != null && _combatCamera.Mode == SystemCameraMode2A.CombatDuel;
+        bool groupActive = _combatCamera != null && _combatCamera.Mode == SystemCameraMode2A.CombatGroup;
+        _duelButton.interactable = duelActive || (_combatCamera != null && _combatCamera.CanUseCombatCamera(true));
+        _groupButton.interactable = groupActive || (_combatCamera != null && _combatCamera.CanUseCombatCamera(false));
+        _duelButton.image.color = CombatButtonColor(duelActive);
+        _groupButton.image.color = CombatButtonColor(groupActive);
+    }
+
+#if UNITY_EDITOR
     private MapCameraController _editorMapCamera;
     private Button _zoomInButton;
     private Button _zoomOutButton;
@@ -89,6 +164,7 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
         ResolveActionButtonsRoot();
         CaptureBasePosition();
         ResolveThreatPanel();
+        EnsureCombatButtons();
 #if UNITY_EDITOR
         EnsureEditorZoomButtons();
 #endif
@@ -105,6 +181,7 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
 
     private void LateUpdate()
     {
+        RefreshCombatButtons();
 #if UNITY_EDITOR
         RefreshEditorZoomButtons();
 #endif

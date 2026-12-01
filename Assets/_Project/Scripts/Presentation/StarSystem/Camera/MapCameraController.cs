@@ -50,6 +50,7 @@ public class MapCameraController : MonoBehaviour
     private Vector3 dragOriginWorld;
     private bool isDragging;
 
+    public float TargetZoom => targetZoom;
     public float MapWidth => mapWidth;
     public float MapHeight => mapHeight;
 
@@ -219,7 +220,8 @@ public class MapCameraController : MonoBehaviour
                 else if (touchCount == 2)
                     HandleTouchZoom();
 
-                ApplyZoom();
+                if (systemCameraController == null || !systemCameraController.IsCombatFraming)
+                    ApplyZoom();
             }
 
             if (zoomPreferenceDirty && Time.unscaledTime - lastManualZoomTime >= ZoomSaveDelay)
