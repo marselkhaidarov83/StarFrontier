@@ -12,12 +12,12 @@ internal sealed class GalaxySystemLayout2A
     {
         internal StarSystemNodeView2A Node;
         internal Vector3 Position, Scale;
-        internal Vector2 Center;
+        internal Vector2 Center, BaselineCenter;
         internal float BandHeight, CellLeft, CellRight;
         internal bool Upper;
         internal int Sector;
-        internal float IconWidth, MarkerWidth, TitleScale;
-        internal Rect ArtBox, TitleBox;
+        internal float IconWidth, MarkerWidth, TitleScale, LegacyTitleWidth;
+        internal Rect ArtBox, TitleBox, MarkerBox;
         internal Vector2 TitleSize;
         internal readonly List<Rect> Parts = new();
         internal readonly List<VisualSnapshot> Visuals = new();
@@ -103,15 +103,31 @@ internal sealed class GalaxySystemLayout2A
                 Vector2 center=new Vector2(x,area.yMin+(i+(upper?0.815f:0.315f))*bandHeight);
                 result._entries.Add(new Entry { Node=node, Position=node.transform.position,
                     Scale=node.transform.localScale, Center=center, BandHeight=bandHeight,
-                    CellLeft=x-half, CellRight=x+half, Upper=upper, Sector=i });
+                    CellLeft=x-half, CellRight=x+half, Upper=upper, Sector=i, BaselineCenter=center });
             }
         }
         if (used.Count != byId.Count) return null; // no partial projection
 
+        // Preserve the old route obstacle sizes as well as the old curve
+        // search. This computes the historical title width without rendering it.
+        float legacyTitleScale=result._entries.Min(e=>
+        {
+            var label=e.Node.LayoutTitle;
+            if(label==null) return float.PositiveInfinity;
+            Vector2 size=label.GetPreferredValues(e.Node.Config.DisplayName,
+                float.PositiveInfinity,float.PositiveInfinity);
+            return Mathf.Min((e.CellRight-e.CellLeft)*.95f/Mathf.Max(.01f,size.x*1.04f),
+                bandHeight*.135f/Mathf.Max(.01f,size.y*1.04f));
+        });
         foreach (var e in result._entries)
+        {
             result.PrepareEntry(e,hudFontWorld);
-        for(int i=0;i<10;i++)
-            result.PlaceSector(result._entries.Where(e=>e.Sector==i).ToArray(),i);
+            var pref=e.Node.LayoutTitle.GetPreferredValues(e.Node.Config.DisplayName,
+                float.PositiveInfinity,float.PositiveInfinity);
+            e.LegacyTitleWidth=Mathf.Max(.01f,pref.x*1.04f)*legacyTitleScale;
+        }
+        result.AdjustOnlyRequestedEdges();
+        result.PlaceTitles();
         foreach (var e in result._entries)
         {
             e.Node.transform.position = new Vector3(e.Center.x, e.Center.y, e.Position.z);
@@ -198,6 +214,11 @@ internal sealed class GalaxySystemLayout2A
             if(r!=e.Node.LayoutMainIcon && r!=e.Node.LayoutCurrentIcon) return;
             float w=r==e.Node.LayoutMainIcon?e.IconWidth:e.MarkerWidth;
             Rect box=VisibleFittedRect(s,w*Sf07ArtworkScale,h*.35f*Sf07ArtworkScale);
+            if(r==e.Node.LayoutCurrentIcon)
+            {
+                e.MarkerBox=box;
+                return;
+            }
             e.ArtBox=hasArt?Union(e.ArtBox,box):box;
             hasArt=true;
         });
@@ -217,114 +238,117 @@ internal sealed class GalaxySystemLayout2A
         e.Parts.Add(e.TitleBox);
     }
 
-    // Search positions, not sizes. Never silently shrink the accepted artwork
-    // or the HUD-sized font. Every band has its own bounds and the two rows
-    // retain a shared Y. Use individual artwork/title boxes, not the empty
-    // corners of the union, when minimizing collisions.
-    private void PlaceSector(Entry[] entries,int sector)
+    // Restore b70025e's stagger: no optimizer may move interior systems,
+    // merge rows, change row membership, or change the accepted sprite scale.
+    private void AdjustOnlyRequestedEdges()
     {
-        if(entries.Length==0) return;
         float h=Area.height/10f;
         float margin=h*.025f;
-        Rect band=Rect.MinMaxRect(Area.xMin+margin,Area.yMin+sector*h+margin,
-            Area.xMax-margin,Area.yMin+(sector+1)*h-margin);
-        var lower=entries.Where(e=>!e.Upper).OrderBy(e=>e.Center.x).ToArray();
-        var upper=entries.Where(e=>e.Upper).OrderBy(e=>e.Center.x).ToArray();
-        var preferred=entries.ToDictionary(e=>e,e=>e.Center);
-        foreach(var row in new[]{lower,upper})
+        foreach(var group in _entries.GroupBy(e=>e.Sector))
         {
-            if(row.Length==0) continue;
-            for(int j=0;j<row.Length;j++)
+            var ordered=group.OrderBy(e=>e.BaselineCenter.x).ToArray();
+            if(ordered.Length>1)
             {
-                var e=row[j];
-                Rect ext=Union(e.ArtBox,e.TitleBox);
-                float left=band.xMin-ext.xMin, right=band.xMax-ext.xMax;
-                // Widen the 3-node row toward both edges; keep the 2-node
-                // row staggered between those columns.
-                float x=row.Length==1?band.center.x:
-                    row.Length>=3?Mathf.Lerp(left,right,j/(float)(row.Length-1)):
-                    Mathf.Lerp(band.xMin,band.xMax,(j+.5f)/row.Length);
-                if(left<=right) x=Mathf.Clamp(x,left,right);
-                preferred[e]=new Vector2(x,preferred[e].y);
-                e.Center=preferred[e];
+                var left=ordered[0];
+                var right=ordered[ordered.Length-1];
+                Rect a=Union(Union(left.ArtBox,left.MarkerBox),left.TitleBox);
+                Rect b=Union(Union(right.ArtBox,right.MarkerBox),right.TitleBox);
+                // Only move the two outside systems, never the inner columns.
+                float xLeft=Mathf.Max(Area.xMin+margin-a.xMin,
+                    left.BaselineCenter.x-Area.width*.07f);
+                float xRight=Mathf.Min(Area.xMax-margin-b.xMax,
+                    right.BaselineCenter.x+Area.width*.07f);
+                left.Center=new Vector2(Mathf.Min(left.BaselineCenter.x,xLeft),left.Center.y);
+                right.Center=new Vector2(Mathf.Max(right.BaselineCenter.x,xRight),right.Center.y);
             }
         }
-        // Shared row intervals ensure the visible top/bottom and full names
-        // stay inside the nominal sector (including the first/last HUD edge).
-        Vector2 Range(Entry[] row)
+        // Only the two HUD-facing rows may move vertically. All members
+        // move together, so the existing horizontal row remains intact.
+        var top=_entries.Where(e=>e.Sector==9&&e.Upper).ToArray();
+        var bottom=_entries.Where(e=>e.Sector==0&&!e.Upper).ToArray();
+        if(top.Length>0)
         {
-            if(row.Length==0) return new Vector2(band.yMin,band.yMax);
-            float min=row.Max(e=>band.yMin-Mathf.Min(e.ArtBox.yMin,e.TitleBox.yMin));
-            float max=row.Min(e=>band.yMax-Mathf.Max(e.ArtBox.yMax,e.TitleBox.yMax));
-            return new Vector2(min,max);
+            float dy=top.Min(e=>Area.yMax-margin-e.Center.y-
+                Mathf.Max(e.ArtBox.yMax,e.MarkerBox.yMax));
+            dy=Mathf.Clamp(dy,-h*.23f,0f);
+            foreach(var e in top) e.Center+=Vector2.up*dy;
         }
-        Vector2 lr=Range(lower),ur=Range(upper);
-        float ClampRange(float value,Vector2 r)=>r.x<=r.y?Mathf.Clamp(value,r.x,r.y):(r.x+r.y)*.5f;
-        void SetRow(Entry[] row,float y) { foreach(var e in row) e.Center=new Vector2(e.Center.x,y); }
-        SetRow(lower,ClampRange(lr.x,lr)); SetRow(upper,ClampRange(ur.y,ur));
-        float Score()
+        if(bottom.Length>0)
         {
-            float score=0f;
-            for(int i=0;i<entries.Length;i++)
-            {
-                var e=entries[i];
-                foreach(var local in e.Parts)
-                {
-                    Rect r=Translate(local,e.Center);
-                    score+=100000f*(Mathf.Max(0,band.xMin-r.xMin)+Mathf.Max(0,r.xMax-band.xMax)
-                        +Mathf.Max(0,band.yMin-r.yMin)+Mathf.Max(0,r.yMax-band.yMax))/h;
-                    for(int j=0;j<i;j++) foreach(var other in entries[j].Parts)
-                    {
-                        Rect q=Translate(other,entries[j].Center);
-                        float w=Mathf.Min(r.xMax,q.xMax)-Mathf.Max(r.xMin,q.xMin);
-                        float v=Mathf.Min(r.yMax,q.yMax)-Mathf.Max(r.yMin,q.yMin);
-                        if(w>0f&&v>0f) score+=1000f+1000f*w*v/(h*h);
-                    }
-                }
-                float dx=(e.Center.x-preferred[e].x)/h;
-                score+=dx*dx;
-            }
-            if(lower.Length>0 && upper.Length>0 && lower[0].Center.y>=upper[0].Center.y)
-                score+=100000f;
-            foreach(var row in new[]{lower,upper})
-                for(int j=1;j<row.Length;j++)
-                    if(row[j].Center.x<=row[j-1].Center.x) score+=100000f;
-            // Preserve the full legacy alternating left-to-right sequence.
-            for(int j=1;j<entries.Length;j++)
-                if(entries[j].Center.x<=entries[j-1].Center.x) score+=100000f;
-            return score;
+            float dy=bottom.Max(e=>Area.yMin+margin-e.Center.y-
+                Mathf.Min(e.TitleBox.yMin,Mathf.Min(e.ArtBox.yMin,e.MarkerBox.yMin)));
+            dy=Mathf.Clamp(dy,0f,h*.23f);
+            foreach(var e in bottom) e.Center+=Vector2.up*dy;
         }
-        for(int pass=0;pass<4;pass++)
+    }
+
+    private Rect CurrentArt(Entry e)
+    {
+        // Only the real current-system marker is drawn. Do not reserve a
+        // current-system marker at all 51 nodes when laying out captions.
+        var marker=e.Node.LayoutCurrentIcon;
+        return marker!=null&&marker.gameObject.activeSelf&&marker.enabled
+            ?Union(e.ArtBox,e.MarkerBox):e.ArtBox;
+    }
+
+    // Only captions may be adjusted after the requested edge corrections.
+    // Keep the text centered and on one line, with the HUD font unchanged.
+    // Find the closest free vertical slot below its own visible artwork;
+    // if none exists, retain a diagnostic instead of moving a system.
+    private void PlaceTitles()
+    {
+        float h=Area.height/10f, gap=h*.025f;
+        var placed=new List<Rect>();
+        var art=_entries.ToDictionary(e=>e,e=>Translate(CurrentArt(e),e.Center));
+        foreach(var e in _entries.OrderBy(e=>e.Center.y).ThenBy(e=>e.Center.x))
         {
-            foreach(var row in new[]{lower,upper})
+            Rect own=art[e];
+            float bandBottom=Area.yMin+e.Sector*h;
+            float maxY=own.yMin-gap-e.TitleSize.y*.5f;
+            float minY=bandBottom+gap+e.TitleSize.y*.5f;
+            float bestY=maxY, best=float.PositiveInfinity;
+            // Keep name directly underneath. A bounded downward search can
+            // avoid another caption or sprite without moving any system.
+            for(int i=0;i<=24;i++)
             {
-                if(row.Length==0) continue;
-                Vector2 range=row==lower?lr:ur;
-                float bestY=row[0].Center.y,best=Score();
-                for(int s=0;s<=16;s++)
-                {
-                    float y=ClampRange(Mathf.Lerp(range.x,range.y,s/16f),range);
-                    SetRow(row,y); float v=Score();
-                    if(v<best-.0001f){best=v;bestY=y;}
-                }
-                SetRow(row,bestY);
+                float y=Mathf.Lerp(maxY,Mathf.Min(maxY,minY),i/24f);
+                Rect box=Centered(new Vector2(e.Center.x,y),e.TitleSize.x,e.TitleSize.y);
+                float score=0f;
+                if(box.yMin<bandBottom+gap) score+=10000f;
+                if(box.xMin<Area.xMin+gap||box.xMax>Area.xMax-gap) score+=10000f;
+                foreach(var pair in art)
+                    if(pair.Key!=e&&box.Overlaps(pair.Value)) score+=1000f;
+                foreach(var other in placed)
+                    if(box.Overlaps(other)) score+=1000f;
+                score+=(maxY-y)/h;
+                if(score<best){best=score;bestY=y;}
+                if(score<1f) break;
             }
-            foreach(var e in entries)
+            e.TitleBox=Centered(new Vector2(0,bestY-e.Center.y),e.TitleSize.x,e.TitleSize.y);
+            e.Parts.Clear();
+            e.Parts.Add(CurrentArt(e));
+            e.Parts.Add(e.TitleBox);
+            placed.Add(Translate(e.TitleBox,e.Center));
+            if(best>=1000f) PlacementIssues.Add(e.Node.SystemId+": caption has insufficient free space at HUD font size");
+        }
+        // Record geometry conflicts rather than change the approved layout.
+        for(int i=0;i<_entries.Count;i++)
+        {
+            var e=_entries[i];
+            Rect band=Rect.MinMaxRect(Area.xMin,Area.yMin+e.Sector*h,
+                Area.xMax,Area.yMin+(e.Sector+1)*h);
+            foreach(var part in e.Parts)
             {
-                Rect ext=Union(e.ArtBox,e.TitleBox);
-                float min=band.xMin-ext.xMin,max=band.xMax-ext.xMax;
-                if(min>max) continue;
-                float oldY=e.Center.y,bestX=e.Center.x,best=Score();
-                for(int s=0;s<=48;s++)
-                {
-                    float x=Mathf.Lerp(min,max,s/48f);
-                    e.Center=new Vector2(x,oldY); float v=Score();
-                    if(v<best-.0001f){best=v;bestX=x;}
-                }
-                e.Center=new Vector2(bestX,oldY);
+                Rect r=Translate(part,e.Center);
+                if(r.xMin<band.xMin-.0001f||r.xMax>band.xMax+.0001f||
+                    r.yMin<band.yMin-.0001f||r.yMax>band.yMax+.0001f)
+                    PlacementIssues.Add(e.Node.SystemId+": visible element outside own sector");
+                for(int j=0;j<i;j++)
+                    foreach(var q in _entries[j].Parts)
+                        if(r.Overlaps(Translate(q,_entries[j].Center)))
+                            PlacementIssues.Add(e.Node.SystemId+": overlap with "+_entries[j].Node.SystemId);
             }
         }
-        if(Score()>=1000f) PlacementIssues.Add("sector "+(sector+1)+" has residual overlap or insufficient room");
     }
 
     // SF07 has two half-height rows per sector. Allocate independent slots
@@ -366,14 +390,25 @@ internal sealed class GalaxySystemLayout2A
             FitSprite(n.LayoutWarIcon,warCenter,badgeWidth,h*0.12f);
             FitSprite(n.LayoutFuelIcon,fuelCenter,badgeWidth,h*0.12f);
         };
+        var refreshSprites=n.RefreshCompactLayout;
+        n.RefreshCompactLayout=()=>
+        {
+            refreshSprites();
+            float titleY=Mathf.Min(e.TitleBox.center.y,CurrentArt(e).yMin-h*.025f-e.TitleSize.y*.5f);
+            FitUniformTitle(n.LayoutTitle,n.Config.DisplayName,
+                e.Center+new Vector2(0,titleY),titleScale);
+        };
         n.RefreshCompactLayout();
-
-        FitUniformTitle(n.LayoutTitle,n.Config.DisplayName,e.Center+e.TitleBox.center,titleScale);
         FitLabel(n.LayoutFuelText,"9999",fuelCenter,badgeWidth*.88f,h*.10f);
 
         var parts=e.Parts.Select(r=>Translate(r,e.Center)).ToList();
         VisualParts.Add(n.SystemId,parts);
-        Obstacles.Add(n.SystemId,Union(parts[0],parts[1]));
+        // Original b70025e obstacle geometry and route scoring. The enlarged
+        // marker bounds dominate the former small title width.
+        float oldHalf=Mathf.Max(markerWidth*Sf07ArtworkScale,e.LegacyTitleWidth)*.5f;
+        float verticalHalf=h*.175f*Sf07ArtworkScale;
+        Obstacles.Add(n.SystemId,Rect.MinMaxRect(e.Center.x-oldHalf,e.Center.y-Mathf.Max(h*.3125f,verticalHalf),
+            e.Center.x+oldHalf,e.Center.y+verticalHalf));
     }
 
     private static float FitUniformTitle(TMP_Text label,string sample,Vector2 center,float scale)
@@ -475,17 +510,14 @@ internal sealed class GalaxySystemLayout2A
         foreach (var pair in Obstacles)
         {
             if (pair.Key == from || pair.Key == to) continue;
-            var boxes=VisualParts.TryGetValue(pair.Key,out var parts)?parts:new List<Rect>{pair.Value};
-            bool hit=false;
-            foreach(var box in boxes)
+            Rect r = pair.Value;
+            r = Rect.MinMaxRect(r.xMin-clearance,r.yMin-clearance,r.xMax+clearance,r.yMax+clearance);
+            if (r.xMin>max.x || r.xMax<min.x || r.yMin>max.y || r.yMax<min.y) continue;
+            for (int i=1;i<=steps;i++)
             {
-                Rect r=Rect.MinMaxRect(box.xMin-clearance,box.yMin-clearance,box.xMax+clearance,box.yMax+clearance);
-                if(r.xMin>max.x || r.xMax<min.x || r.yMin>max.y || r.yMax<min.y) continue;
-                for(int i=1;i<=steps;i++)
-                    if(Intersects(points[i-1],points[i],r)){hit=true;break;}
-                if(hit) break;
+                if (!Intersects(points[i-1],points[i],r)) continue;
+                hits++; break;
             }
-            if(hit) hits++;
         }
         return (outside ? 10000 : 0)+hits;
     }

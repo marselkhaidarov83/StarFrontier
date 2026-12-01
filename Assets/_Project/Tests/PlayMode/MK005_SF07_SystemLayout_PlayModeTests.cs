@@ -51,7 +51,7 @@ public sealed class MK005_SF07_SystemLayout_PlayModeTests
         first.SetVisualState(GalaxyMapRouteVisualState.SelectedPath);
         Fit07();
         var layout=Field<GalaxySystemLayout2A>(_systems,"_sf07Layout");
-        int residual=0, baseline=0, improved=0;
+        int residual=0, baseline=0, improved=0, curved=0;
         var unique=_sectors.SelectMany(s=>s.Systems).SelectMany(s=>s.Routes)
             .Where(r=>r!=null).GroupBy(r=>GalaxyRouteLineView.MakeRouteKey(r.FromSystem.Id,r.ToSystem.Id))
             .Select(g=>g.First()).ToArray();
@@ -65,6 +65,13 @@ public sealed class MK005_SF07_SystemLayout_PlayModeTests
             Assert.That(Vector2.Distance(dots[0].transform.position,layout.Positions[view.FromSystemId]),Is.LessThan(Eps),key);
             Assert.That(Vector2.Distance(dots[dots.Count-1].transform.position,layout.Positions[view.ToSystemId]),Is.LessThan(Eps),key);
             float curve=Field<float?>(view,"_mapCurveOverride").Value;
+            if(Mathf.Abs(curve)>.0001f)
+            {
+                curved++;
+                Vector2 a=layout.Positions[view.FromSystemId], b=layout.Positions[view.ToSystemId];
+                Vector2 mid=GalaxyRouteLineView.EvaluateCurvePoint(a,b,.5f,curve);
+                Assert.That(Vector2.Distance(mid,(a+b)*.5f),Is.GreaterThan(0f),key+" nonzero bend");
+            }
             int old=layout.ScoreCurve(view.FromSystemId,view.ToSystemId,config.GalaxyMapCurveStrength,view.PointClearance);
             int now=layout.ScoreCurve(view.FromSystemId,view.ToSystemId,curve,view.PointClearance);
             Assert.That(now,Is.LessThanOrEqualTo(old),key);
@@ -74,11 +81,12 @@ public sealed class MK005_SF07_SystemLayout_PlayModeTests
                 Assert.That(now,Is.LessThanOrEqualTo(layout.ScoreCurve(view.FromSystemId,view.ToSystemId,i*0.025f,view.PointClearance)),key);
             baseline+=old; residual+=now; if(now<old) improved++;
         }
+        Assert.That(curved,Is.GreaterThan(0),"curved routes must remain");
         Assert.That(Field<GalaxyMapRouteVisualState>(first,"_visualState"),Is.EqualTo(GalaxyMapRouteVisualState.SelectedPath));
         Assert.That(Field<List<SpriteRenderer>>(first,"_routePoints").All(d=>d.gameObject.activeSelf),Is.True);
         Assert.That(_views.Values.Count(v=>Field<GalaxyMapRouteVisualState>(v,"_visualState")==GalaxyMapRouteVisualState.Hidden),
             Is.EqualTo(_views.Count-1));
-        TestContext.WriteLine($"SF07 routes={unique.Length}, legacy-curve score={baseline}, optimized score={residual}, improved={improved}; residual crossings are reported, not silently deleted.");
+        TestContext.WriteLine($"SF07 routes={unique.Length}, legacy-curve score={baseline}, optimized score={residual}, improved={improved}, curved={curved}; residual crossings are reported, not silently deleted.");
     }
 
     [Test]
@@ -421,6 +429,55 @@ public sealed class MK005_SF07_SystemLayout_PlayModeTests
         {
             hud.text=original; hud.fontSize=size; hud.enableAutoSizing=auto;
             title.text=oldTitle;
+        }
+    }
+
+    [Test]
+    public void SF07_OnlyRequestedEdgesMove_StaggerMatchesAcceptedLayout()
+    {
+        Build();
+        Fit07();
+        var layout=Field<GalaxySystemLayout2A>(_systems,"_sf07Layout");
+        Assert.That(layout,Is.Not.Null);
+        float h=layout.Area.height/10f;
+        for(int i=0;i<10;i++)
+        {
+            var nodes=_sectors[i].Systems.Select(c=>_nodes.Single(n=>n.SystemId==c.Id))
+                .OrderBy(n=>n.Config.MapPosition.x).ThenBy(n=>n.SystemId,StringComparer.Ordinal).ToArray();
+            float min=nodes.Min(n=>n.Config.MapPosition.y),max=nodes.Max(n=>n.Config.MapPosition.y);
+            bool[] upper=nodes.Select((n,j)=>max-min>.001f?n.Config.MapPosition.y>(min+max)*.5f:j%2==1).ToArray();
+            int lc=upper.Count(v=>!v),uc=upper.Count(v=>v),lr=0,ur=0;
+            float pitch=layout.Area.width/Mathf.Max(lc,uc);
+            var baseline=new Dictionary<StarSystemNodeView2A,Vector2>();
+            for(int j=0;j<nodes.Length;j++)
+            {
+                bool u=upper[j];int count=u?uc:lc,rank=u?ur++:lr++;
+                float offset=lc==uc&&count>1?(u ? .10f : -.10f)*pitch:0f;
+                baseline[nodes[j]]=new Vector2(layout.Area.center.x+(rank-(count-1)*.5f)*pitch+offset,
+                    layout.Area.yMin+(i+(u ? .815f : .315f))*h);
+            }
+            var ordered=nodes.OrderBy(n=>baseline[n].x).ToArray();
+            for(int j=0;j<ordered.Length;j++)
+            {
+                var n=ordered[j];var old=baseline[n];Vector2 pos=n.transform.position;
+                if(j==0) Assert.That(pos.x,Is.LessThanOrEqualTo(old.x+Eps),n.SystemId);
+                else if(j==ordered.Length-1) Assert.That(pos.x,Is.GreaterThanOrEqualTo(old.x-Eps),n.SystemId);
+                else Assert.That(pos.x,Is.EqualTo(old.x).Within(Eps),n.SystemId+" interior X");
+                bool top=i==9&&old.y>layout.Area.yMin+(i+.5f)*h;
+                bool bottom=i==0&&old.y<layout.Area.yMin+(i+.5f)*h;
+                if(top) Assert.That(pos.y,Is.InRange(old.y-.23f*h-Eps,old.y+Eps));
+                else if(bottom) Assert.That(pos.y,Is.InRange(old.y-Eps,old.y+.23f*h+Eps));
+                else Assert.That(pos.y,Is.EqualTo(old.y).Within(Eps),n.SystemId+" interior Y");
+            }
+            var lower=nodes.Where((n,j)=>!upper[j]).ToArray();
+            var high=nodes.Where((n,j)=>upper[j]).ToArray();
+            if(lower.Length>0&&high.Length>0)
+            {
+                Assert.That(high.Min(n=>n.transform.position.y)-lower.Max(n=>n.transform.position.y),
+                    Is.GreaterThanOrEqualTo(h*.27f-Eps),"sector "+(i+1)+" stagger");
+                Assert.That(lower.Max(n=>n.transform.position.y)-lower.Min(n=>n.transform.position.y),Is.LessThan(Eps));
+                Assert.That(high.Max(n=>n.transform.position.y)-high.Min(n=>n.transform.position.y),Is.LessThan(Eps));
+            }
         }
     }
 
