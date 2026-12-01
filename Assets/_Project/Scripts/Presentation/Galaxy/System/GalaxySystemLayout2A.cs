@@ -33,6 +33,7 @@ internal sealed class GalaxySystemLayout2A
         }
     }
 
+    private const float Sf07ArtworkScale = 2f;
     private readonly List<Entry> _entries = new();
     internal readonly Dictionary<string, Vector2> Positions = new();
     internal readonly Dictionary<string, Rect> Obstacles = new();
@@ -149,8 +150,10 @@ internal sealed class GalaxySystemLayout2A
         var fuelCenter=e.Center+new Vector2(badgeX,-h*0.115f);
         n.RefreshCompactLayout=()=>
         {
-            FitSprite(n.LayoutMainIcon,e.Center,iconWidth,iconHeight);
-            FitSprite(n.LayoutCurrentIcon,e.Center,markerWidth,h*0.35f);
+            // Owner requested exactly 2x artwork versus the preceding SF07 layout.
+            // Do not resize the root, labels or badges, or move route endpoints.
+            FitSprite(n.LayoutMainIcon,e.Center,iconWidth*Sf07ArtworkScale,iconHeight*Sf07ArtworkScale);
+            FitSprite(n.LayoutCurrentIcon,e.Center,markerWidth*Sf07ArtworkScale,h*0.35f*Sf07ArtworkScale);
             FitSprite(n.LayoutWarIcon,warCenter,badgeWidth,h*0.12f);
             FitSprite(n.LayoutFuelIcon,fuelCenter,badgeWidth,h*0.12f);
         };
@@ -162,9 +165,12 @@ internal sealed class GalaxySystemLayout2A
             e.Center-new Vector2(0,h*0.245f),titleScale);
         FitLabel(n.LayoutFuelText,"9999",fuelCenter,badgeWidth*0.88f,h*0.10f);
 
-        float half=Mathf.Max(markerWidth,titleWidth)*0.5f;
-        Obstacles.Add(n.SystemId,Rect.MinMaxRect(e.Center.x-half,e.Center.y-h*0.3125f,
-            e.Center.x+half,e.Center.y+h*0.175f));
+        // Conservative envelope includes the enlarged artwork, even if its
+        // outer pixels are transparent. Keep existing collision QA strict.
+        float half=Mathf.Max(markerWidth*Sf07ArtworkScale,titleWidth)*0.5f;
+        float verticalHalf=h*0.175f*Sf07ArtworkScale;
+        Obstacles.Add(n.SystemId,Rect.MinMaxRect(e.Center.x-half,e.Center.y-Mathf.Max(h*0.3125f,verticalHalf),
+            e.Center.x+half,e.Center.y+verticalHalf));
     }
 
     private static float FitUniformTitle(TMP_Text label,string sample,Vector2 center,float scale)

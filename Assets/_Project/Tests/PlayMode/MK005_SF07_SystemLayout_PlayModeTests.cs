@@ -335,6 +335,36 @@ public sealed class MK005_SF07_SystemLayout_PlayModeTests
         }
     }
 
+    [Test]
+    public void SF07_SystemArtwork_IsExactlyTwicePreviousLayoutSize()
+    {
+        Build();
+        Fit07();
+        var layout=Field<GalaxySystemLayout2A>(_systems,"_sf07Layout");
+        Assert.That(layout,Is.Not.Null);
+        float h=layout.Area.height/10f;
+        foreach(var sector in _sectors)
+        {
+            var members=sector.Systems.Select(c=>_nodes.Single(n=>n.SystemId==c.Id)).ToArray();
+            int maxRow=members.GroupBy(n=>n.transform.position.y).Max(g=>g.Count());
+            float pitch=layout.Area.width/maxRow;
+            foreach(var n in members)
+            {
+                float x=n.transform.position.x;
+                float half=Mathf.Min(pitch*0.5f,Mathf.Min(x-layout.Area.xMin,layout.Area.xMax-x));
+                float oldWidth=Mathf.Min(h*0.94f,2f*half*0.88f);
+                float oldHeight=h*0.35f;
+                var sprite=n.LayoutMainIcon;
+                Assert.That(sprite.sprite,Is.Not.Null,n.SystemId);
+                Vector3 original=sprite.sprite.bounds.size;
+                float baseline=Mathf.Min(oldWidth/original.x,oldHeight/original.y);
+                Assert.That(sprite.bounds.size.x,Is.EqualTo(original.x*baseline*2f).Within(Eps),n.SystemId+" width");
+                Assert.That(sprite.bounds.size.y,Is.EqualTo(original.y*baseline*2f).Within(Eps),n.SystemId+" height");
+                Assert.That(Vector2.Distance(sprite.bounds.center,n.transform.position),Is.LessThan(Eps),n.SystemId+" unchanged center");
+            }
+        }
+    }
+
     private void AssertPlacement()
     {
         Assert.That(_nodes.Length,Is.EqualTo(51));
