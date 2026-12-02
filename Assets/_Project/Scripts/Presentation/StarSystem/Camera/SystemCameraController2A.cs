@@ -306,6 +306,14 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         );
     }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    private void OnDisable()
+    {
+        if (_captureCanvas != null) _captureCanvas.gameObject.SetActive(false);
+        if (_captureActive) StopCombatCapture();
+    }
+#endif
+
     private void OnDestroy()
     {
         #if UNITY_EDITOR || DEVELOPMENT_BUILD
