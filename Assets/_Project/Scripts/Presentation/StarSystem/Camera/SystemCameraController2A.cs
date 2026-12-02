@@ -74,6 +74,8 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     private float _combatPanUntil;
     private float _combatZoomVelocity, _zoomInSince = -1f;
     private Rect _combatViewport, _combatPreferredViewport, _combatFallbackViewport;
+    private RectTransform _combatTopHud, _combatBottomHud;
+    private float _combatHudUpper, _combatHudLower;
     private SystemPlayerWeaponListHud2A _combatWeaponHud;
     private SystemPlayerThreatListHud2A _combatThreatHud;
     private SystemSelectedTargetInfoHud2A _combatInfoHud;
@@ -910,23 +912,33 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
     private void CaptureCombatViewport()
     {
-        var top = GameObject.Find("SafeAreaRoot_TopHud")?.transform.Find("PF_HudTopRoot") as RectTransform;
-        var bottom = GameObject.Find("SafeAreaRoot_BottomHud")?.transform.Find("PF_SystemHudBottomRoot") as RectTransform;
-        float upper = CombatHudEdge(top, true, .86f);
-        float lower = CombatHudEdge(bottom, false, .14f);
+        if (_combatTopHud == null)
+            _combatTopHud = GameObject.Find("SafeAreaRoot_TopHud")?.transform.Find("PF_HudTopRoot") as RectTransform;
+        if (_combatBottomHud == null)
+            _combatBottomHud = GameObject.Find("SafeAreaRoot_BottomHud")?.transform.Find("PF_SystemHudBottomRoot") as RectTransform;
+        float upper = CombatHudEdge(_combatTopHud, true, .86f);
+        float lower = CombatHudEdge(_combatBottomHud, false, .14f);
         upper = Mathf.Min(upper, CombatHudEdge(_combatInfoHud?.CombatPanelRect, true, upper));
         lower = Mathf.Max(lower, CombatHudEdge(_combatWeaponHud?.CombatPanelRect, false, lower));
         lower = Mathf.Max(lower, CombatHudEdge(_combatThreatHud?.CombatPanelRect, false, lower));
-        if (upper - lower < .25f) { lower = .15f; upper = .85f; }
-        // Leave visible breathing room around the entire battle, not just
-        // enough space to keep hull sprites on screen.
-        float side = Mathf.Max(.10f, cameraConfig.CombatFramePadding);
-        float vertical = Mathf.Max(.05f, cameraConfig.CombatFramePadding);
+        _combatHudUpper = upper;
+        _combatHudLower = lower;
+        // Never invent an unobstructed viewport if expanded HUDs occupy it.
+        // A tiny positive interval keeps geometry valid; the real HUD bounds
+        // are separately logged for diagnosis.
+        if (upper <= lower + .002f)
+        {
+            float middle = Mathf.Clamp((upper + lower) * .5f, .001f, .999f);
+            lower = middle - .001f;
+            upper = middle + .001f;
+        }
+        float side = Mathf.Clamp(Mathf.Max(.10f, cameraConfig.CombatFramePadding), 0f, .45f);
+        float vertical = Mathf.Min(Mathf.Max(.05f, cameraConfig.CombatFramePadding), (upper - lower) * .20f);
         _combatPreferredViewport = Rect.MinMaxRect(side, lower + vertical, 1f - side, upper - vertical);
-        float fallback = cameraConfig.CombatFramePadding;
-        _combatFallbackViewport = Rect.MinMaxRect(fallback, lower + fallback, 1f - fallback, upper - fallback);
+        float fallback = Mathf.Clamp(cameraConfig.CombatFramePadding, 0f, .45f);
+        float fallbackVertical = Mathf.Min(fallback, (upper - lower) * .10f);
+        _combatFallbackViewport = Rect.MinMaxRect(fallback, lower + fallbackVertical, 1f - fallback, upper - fallbackVertical);
         _combatViewport = _combatPreferredViewport;
-        // Deliberately fixed until leaving combat: expanded panels may occlude ships.
     }
 
     private static void ExpandCombatBounds(ref Vector2 min, ref Vector2 max, Vector2 position, Vector2 radius)
@@ -959,7 +971,9 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         if (_combatRanges.Count == 0) { ExitCombatMode(); return; }
         _combatInfoHud?.EnsureCombatInfoTarget(PreferredCombatTarget());
         Rect previousViewport = _combatViewport;
-        _combatViewport = _combatPreferredViewport;
+        // Read actual panel geometry each frame so an expanded HUD cannot
+        // silently overlap the previously captured fixed battle viewport.
+        CaptureCombatViewport();
         Vector2 player = GetShipTargetPosition();
         Vector2 playerRadius = Vector2.one * 4f;
         float shipWidth = 8f;
@@ -1942,7 +1956,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     private string _capturePendingFile;
     private int _capturePendingWidth, _capturePendingHeight;
     private Task<long> _captureEncodeTask;
-    private bool _captureUseAsync;
+    private bool _captureUseAsync, _captureGodModeAtStart;
     private double _captureEnd;
     private bool _captureActive, _captureShown;
     private const float CaptureMaxSeconds = 120f;
@@ -1973,7 +1987,9 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         public Quaternion cameraRotation;
         public float zoom, requiredZoom, desiredZoom, maxZoom;
         public Rect viewport, cameraPixelRect;
-        public bool manualPan, automaticLoss, relaxedCombatMargins;
+        public bool manualPan, automaticLoss, relaxedCombatMargins, godModeEnabled;
+        public float hudUpper, hudLower;
+        public bool hudBlocksBattleArea;
         public List<CaptureShip> ships = new();
         public List<CaptureAssignment> assignments = new();
     }
@@ -2000,7 +2016,8 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     private sealed class CaptureSummary
     {
         public int frames, automaticLossFrames, savedImages, droppedImages;
-        public bool asyncGpuReadback;
+        public bool asyncGpuReadback, godModeAtStart, godModeAtEnd;
+        public string graphicsDevice;
         public double seconds;
         public string unity, platform, version, note;
     }
@@ -2025,6 +2042,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             _captureImageBytes = 0;
             _captureCount = _captureLossFrames = _captureSavedImages = _captureDroppedImages = 0;
             _captureUseAsync = SystemInfo.supportsAsyncGPUReadback;
+            _captureGodModeAtStart = _configService?.DebugSettings?.IsGodModeEnabled == true;
             _captureEnd = 0;
             _capturePreviousPositions.Clear();
             _capturePreviousSample = 0;
@@ -2088,6 +2106,9 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
                 seconds = _captureEnd - _captureStart,
                 savedImages = _captureSavedImages, droppedImages = _captureDroppedImages,
                 asyncGpuReadback = _captureUseAsync,
+                godModeAtStart = _captureGodModeAtStart,
+                godModeAtEnd = _configService?.DebugSettings?.IsGodModeEnabled == true,
+                graphicsDevice = SystemInfo.graphicsDeviceType.ToString(),
                 unity = Application.unityVersion, platform = Application.platform.ToString(),
                 version = Application.version,
                 note = "10 Hz target JPEG, max 720x1600, asynchronous readback where supported, bounded encoder + rendered-frame JSONL. " +
@@ -2235,7 +2256,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
                 RenderTexture.active = _captureSmallRT;
                 texture = new Texture2D(width, height, TextureFormat.RGBA32, false);
                 texture.ReadPixels(new Rect(0, 0, width, height), 0, 0, false);
-                QueueCaptureEncode(texture.GetRawTextureData());
+                QueueCaptureEncode(texture.GetRawTextureData(), false);
             }
             finally
             {
@@ -2248,7 +2269,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         sample.imageHeight = height;
     }
 
-    private void QueueCaptureEncode(byte[] pixels)
+    private void QueueCaptureEncode(byte[] pixels, bool flipRows)
     {
         string file = _capturePendingFile;
         int width = _capturePendingWidth, height = _capturePendingHeight;
@@ -2257,6 +2278,20 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         // cross the thread boundary. No Texture2D, Camera or scene calls here.
         _captureEncodeTask = Task.Run(() =>
         {
+            // Metal/top-origin GPU readback in the supplied OSXEditor archive
+            // produced upside-down JPEGs. Convert to the CPU texture row order.
+            if (flipRows)
+            {
+                int stride = width * 4;
+                var row = new byte[stride];
+                for (int y = 0; y < height / 2; y++)
+                {
+                    int a = y * stride, b = (height - 1 - y) * stride;
+                    System.Buffer.BlockCopy(pixels, a, row, 0, stride);
+                    System.Buffer.BlockCopy(pixels, b, pixels, a, stride);
+                    System.Buffer.BlockCopy(row, 0, pixels, b, stride);
+                }
+            }
             byte[] jpg = ImageConversion.EncodeArrayToJPG(pixels, GraphicsFormat.R8G8B8A8_UNorm,
                 (uint)width, (uint)height, 0, 75);
             if (jpg == null || jpg.Length == 0) return 0L;
@@ -2281,7 +2316,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
                         _captureDroppedImages++;
                         _captureUseAsync = false;
                     }
-                    else QueueCaptureEncode(_captureReadback.GetData<byte>().ToArray());
+                    else QueueCaptureEncode(_captureReadback.GetData<byte>().ToArray(), SystemInfo.graphicsUVStartsAtTop);
                 }
                 catch (System.Exception ex)
                 {
@@ -2320,6 +2355,10 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             cameraPixelRect = targetCamera.pixelRect, zoom = targetCamera.orthographicSize, mode = mode.ToString(),
             viewport = IsCombatMode ? _combatViewport : new Rect(0, 0, 1, 1),
             relaxedCombatMargins = IsCombatMode && _combatViewport != _combatPreferredViewport,
+            godModeEnabled = _configService?.DebugSettings?.IsGodModeEnabled == true,
+            hudUpper = IsCombatMode ? _combatHudUpper : 1f,
+            hudLower = IsCombatMode ? _combatHudLower : 0f,
+            hudBlocksBattleArea = IsCombatMode && _combatHudUpper <= _combatHudLower,
             manualPan = IsCombatMode && (_combatManualPanning || Time.unscaledTime < _combatPanUntil),
             requiredZoom = IsCombatMode ? _captureRequiredZoom : 0f,
             desiredZoom = IsCombatMode ? _captureDesiredZoom : 0f,
@@ -2588,15 +2627,22 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             float edge = CombatHudEdge(_captureTopHud, true, .88f);
             y = Screen.height - (targetCamera.pixelRect.yMin + edge * targetCamera.pixelRect.height);
         }
-        y = Mathf.Clamp(y, top, top + safe.height * .28f) + 8f * scale;
-        float height = 48f * scale;
-        float width = Mathf.Min(148f * scale, safe.xMax - x - 8f * scale);
+        // Keep the entire selected-target header unobstructed. In combat
+        // place the recorder below the live info panel, even when expanded.
+        if (IsCombatMode && _combatInfoHud != null)
+        {
+            float edge = CombatHudEdge(_combatInfoHud.CombatPanelRect, true, 1f);
+            y = Mathf.Max(y, Screen.height - (targetCamera.pixelRect.yMin + edge * targetCamera.pixelRect.height));
+        }
+        y = Mathf.Clamp(y, top, top + safe.height * .55f) + 8f * scale;
+        float height = (_captureActive ? 36f : 48f) * scale;
+        float width = Mathf.Min((_captureActive ? 118f : 148f) * scale, safe.xMax - x - 8f * scale);
         bool showPanel = !_captureActive && _captureShown;
         _captureToggle.gameObject.SetActive(!showPanel);
         _capturePanel.gameObject.SetActive(showPanel);
         SetCaptureRect(_captureToggleRect, x, y, width, height);
         _captureToggleText.text = _captureActive ? "STOP REC" : "SF REC";
-        _captureToggleText.fontSize = Mathf.RoundToInt(21f * scale);
+        _captureToggleText.fontSize = Mathf.RoundToInt((_captureActive ? 17f : 21f) * scale);
         _captureToggle.image.color = _captureActive ? new Color(.7f, .13f, .12f) : new Color(.09f, .33f, .49f);
         if (!showPanel) return;
         float panelWidth = Mathf.Min(360f * scale, safe.xMax - x - 8f * scale);
