@@ -227,6 +227,19 @@ public sealed class SystemPlayerThreatListHud2A :
         SetPanelVisible(false);
     }
 
+    private bool _combatHudMode, _collapsedBeforeCombat;
+    public RectTransform CombatPanelRect => panelRoot != null ? panelRoot.GetComponent<RectTransform>() : null;
+
+    public void SetCombatHudMode(bool active)
+    {
+        if (_combatHudMode == active) return;
+        if (active) _collapsedBeforeCombat = isCollapsed;
+        _combatHudMode = active;
+        isCollapsed = active || _collapsedBeforeCombat;
+        if (_isBound) RefreshThreats();
+        RefreshCollapsedState();
+    }
+
     private void ToggleCollapsed()
     {
         isCollapsed = !isCollapsed;
@@ -291,7 +304,7 @@ public sealed class SystemPlayerThreatListHud2A :
         currentThreatCount = _threats.Count;
         RebuildRows();
 
-        SetPanelVisible(hasNearbyHostile || showEmptyPanel);
+        SetPanelVisible(hasNearbyHostile || showEmptyPanel || _combatHudMode);
         RefreshHeaderText();
         RefreshPanelHeight();
         LogRefreshSummary(hasNearbyHostile);

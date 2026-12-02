@@ -25,6 +25,27 @@ public sealed class SystemCameraConfig : BaseConfig
     [Tooltip("Максимальное значение параметра maxOrthographicSize. Используется как верхняя граница диапазона.")]
     [SerializeField] private float maxOrthographicSize = 1900f;
 
+    [Header("Combat Camera")]
+    [SerializeField, Range(.01f, .5f)] private float combatMinShipWidth = .10f;
+    [SerializeField, Min(.01f)] private float combatMoveSmoothTime = .35f;
+    [SerializeField, Min(.01f)] private float combatZoomOutSmoothTime = .30f;
+    [SerializeField, Min(.01f)] private float combatZoomInSmoothTime = .80f;
+    [SerializeField, Range(0f, .2f)] private float combatDeadZone = .05f;
+    [SerializeField, Min(0f)] private float combatZoomInDelay = 1f;
+    [SerializeField, Min(1f)] private float combatExcludeRangeFactor = 1.50f;
+    [SerializeField, Min(1f)] private float combatIncludeRangeFactor = 1.30f;
+    [SerializeField, Range(0f, .1f)] private float combatFramePadding = .03f;
+
+    public float CombatMinShipWidth => Mathf.Clamp(combatMinShipWidth, .01f, .5f);
+    public float CombatMoveSmoothTime => Mathf.Max(.01f, combatMoveSmoothTime);
+    public float CombatZoomOutSmoothTime => Mathf.Max(.01f, combatZoomOutSmoothTime);
+    public float CombatZoomInSmoothTime => Mathf.Max(.01f, combatZoomInSmoothTime);
+    public float CombatDeadZone => Mathf.Clamp(combatDeadZone, 0f, .2f);
+    public float CombatZoomInDelay => Mathf.Max(0f, combatZoomInDelay);
+    public float CombatExcludeRangeFactor => Mathf.Max(1f, combatExcludeRangeFactor);
+    public float CombatIncludeRangeFactor => Mathf.Clamp(combatIncludeRangeFactor, 1f, CombatExcludeRangeFactor);
+    public float CombatFramePadding => Mathf.Clamp(combatFramePadding, 0f, .1f);
+
     [Header("New Game Start Frame")]
     [Tooltip("Переключатель useNewGameStartFrame. Включает или выключает соответствующее правило или отображение.")]
     [SerializeField] private bool useNewGameStartFrame = true;

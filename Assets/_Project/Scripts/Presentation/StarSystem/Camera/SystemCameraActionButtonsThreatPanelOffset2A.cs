@@ -1,13 +1,52 @@
 using UnityEngine;
-#if UNITY_EDITOR
 using UnityEngine.UI;
-#endif
 
 [DisallowMultipleComponent]
 public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
     MonoBehaviour
 {
     private const string ThreatPanelName = "PlayerThreatListPanel";
+    private Button _combatButton;
+    private SystemCameraController2A _combatCamera;
+    private float _nextCombatRefresh;
+
+    private void BindCombatButton()
+    {
+        if (_combatButton != null || actionButtonsRoot == null) return;
+        var child = actionButtonsRoot.Find("CombatModeButton");
+        if (child == null || !child.TryGetComponent<Button>(out _combatButton)) return;
+        _combatButton.onClick.AddListener(ToggleCombatMode);
+        _combatButton.gameObject.SetActive(false);
+    }
+
+    private void ToggleCombatMode()
+    {
+        if (_combatCamera != null) _combatCamera.ToggleCombatMode();
+        _nextCombatRefresh = 0f;
+        RefreshCombatButton();
+    }
+
+    private void RefreshCombatButton()
+    {
+        if (_combatButton == null || Time.unscaledTime < _nextCombatRefresh) return;
+        _nextCombatRefresh = Time.unscaledTime + .15f;
+        if (_combatCamera == null) _combatCamera = FindFirstObjectByType<SystemCameraController2A>();
+        bool visible = _combatCamera != null && _combatCamera.HasCombatEnemies();
+        bool active = _combatCamera != null && _combatCamera.IsCombatMode;
+        if (_combatButton.gameObject.activeSelf != visible)
+        {
+            _combatButton.gameObject.SetActive(visible);
+            LayoutRebuilder.MarkLayoutForRebuild(actionButtonsRoot);
+        }
+        _combatButton.interactable = visible && (active || _combatCamera.CanEnterCombatMode());
+        if (_combatButton.image != null)
+            _combatButton.image.color = active ? new Color(.40f, 1f, .65f, 1f) : Color.white;
+    }
+
+    private void OnDestroy()
+    {
+        if (_combatButton != null) _combatButton.onClick.RemoveListener(ToggleCombatMode);
+    }
 
     [SerializeField] private RectTransform actionButtonsRoot;
     [SerializeField] private RectTransform threatPanel;
@@ -75,7 +114,8 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
             if (controller != null && controller.TargetCamera != null)
                 _editorMapCamera = controller.TargetCamera.GetComponent<MapCameraController>();
         }
-        bool available = _editorMapCamera != null && _editorMapCamera.isActiveAndEnabled;
+        bool available = _editorMapCamera != null && _editorMapCamera.isActiveAndEnabled &&
+            (_combatCamera == null || !_combatCamera.IsCombatMode);
         _zoomInButton.interactable = available;
         _zoomOutButton.interactable = available;
     }
@@ -89,6 +129,7 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
         ResolveActionButtonsRoot();
         CaptureBasePosition();
         ResolveThreatPanel();
+        BindCombatButton();
 #if UNITY_EDITOR
         EnsureEditorZoomButtons();
 #endif
@@ -105,6 +146,7 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
 
     private void LateUpdate()
     {
+        RefreshCombatButton();
 #if UNITY_EDITOR
         RefreshEditorZoomButtons();
 #endif

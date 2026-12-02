@@ -212,7 +212,8 @@ public class MapCameraController : MonoBehaviour
             phaseStartedAt =
                 Time.realtimeSinceStartupAsDouble;
 
-            if (handleZoom && (systemCameraController == null || IsSystemCameraControllingPosition()))
+            if (handleZoom && (systemCameraController == null || IsSystemCameraControllingPosition()) &&
+                (systemCameraController == null || !systemCameraController.IsCombatMode))
             {
                 if (touchCount == 0)
                     HandleMouseZoom();
@@ -355,7 +356,7 @@ public class MapCameraController : MonoBehaviour
     public void EditorZoomStep(bool zoomIn)
     {
         if (!isActiveAndEnabled || !handleZoom || cam == null ||
-            !IsSystemCameraControllingPosition()) return;
+            !IsSystemCameraControllingPosition() || systemCameraController.IsCombatMode) return;
 
         // Smaller proportional steps for the simulator, including close zoom.
         // Keep the wheel and touch sensitivity unchanged.

@@ -43,6 +43,65 @@ public sealed class SystemSelectedTargetInfoHud2A :
     private SystemGameplayTargetType _currentTargetType;
     private float _refreshTimer;
     private bool _isBound;
+    private bool _combatHudMode, _combatCollapsed, _infoWasVisible;
+    private string _infoBeforeCombat;
+    private SystemGameplayTargetType _infoTypeBeforeCombat;
+    private Button _combatHeaderButton;
+    public RectTransform CombatPanelRect => panelRect;
+
+    public void SetCombatHudMode(bool active, string targetId)
+    {
+        if (_combatHudMode == active) return;
+        if (active)
+        {
+            _infoWasVisible = panelRoot != null && panelRoot.activeSelf;
+            _infoBeforeCombat = _currentTargetId;
+            _infoTypeBeforeCombat = _currentTargetType;
+            _combatHudMode = true;
+            _combatCollapsed = true;
+            EnsureCombatHeader();
+            ShowTarget(targetId, SystemGameplayTargetType.Enemy);
+        }
+        else
+        {
+            _combatHudMode = false;
+            _combatCollapsed = false;
+            if (rowsText != null) rowsText.gameObject.SetActive(true);
+            if (_infoWasVisible) ShowTarget(_infoBeforeCombat, _infoTypeBeforeCombat);
+            else HidePanel();
+        }
+    }
+
+    public void EnsureCombatInfoTarget(string targetId)
+    {
+        if (!_combatHudMode || string.IsNullOrEmpty(targetId)) return;
+        if (panelRoot == null || !panelRoot.activeSelf || string.IsNullOrEmpty(_currentTargetId))
+            ShowTarget(targetId, SystemGameplayTargetType.Enemy);
+    }
+
+    private void EnsureCombatHeader()
+    {
+        if (_combatHeaderButton != null || panelRoot == null) return;
+        var background = panelRoot.transform.Find("HeaderBackground");
+        if (background == null || !background.TryGetComponent<Image>(out var image)) return;
+        image.raycastTarget = true;
+        _combatHeaderButton = background.GetComponent<Button>();
+        if (_combatHeaderButton == null) _combatHeaderButton = background.gameObject.AddComponent<Button>();
+        _combatHeaderButton.targetGraphic = image;
+        _combatHeaderButton.transition = Selectable.Transition.None;
+        _combatHeaderButton.onClick.AddListener(ToggleCombatInfo);
+        // Let the header background receive clicks through the text and icon.
+        if (headerText != null) headerText.raycastTarget = false;
+        if (headerIcon != null) headerIcon.raycastTarget = false;
+    }
+
+    private void ToggleCombatInfo()
+    {
+        if (!_combatHudMode) return;
+        _combatCollapsed = !_combatCollapsed;
+        if (rowsText != null) rowsText.gameObject.SetActive(!_combatCollapsed);
+        RefreshCurrentTarget();
+    }
 
     public bool IsBound => _isBound;
 
@@ -536,6 +595,12 @@ public sealed class SystemSelectedTargetInfoHud2A :
         if (panelRect == null)
             return;
 
+        if (rowsText != null) rowsText.gameObject.SetActive(!_combatHudMode || !_combatCollapsed);
+        if (_combatHudMode && _combatCollapsed)
+        {
+            panelRect.sizeDelta = new Vector2(panelRect.sizeDelta.x, Mathf.Max(1f, headerHeight + verticalPadding));
+            return;
+        }
         float rowsHeight = Mathf.Max(0, visualRows) * rowHeight;
         if (rowsText != null)
         {

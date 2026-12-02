@@ -243,7 +243,7 @@ public sealed class SystemPlayerWeaponListHud2A :
         bool hasSelectedLoot = _playerAttackService != null &&
             TryGetLoot(_playerAttackService.CurrentTargetNpcId, out _);
 
-        if (!hasNearbyHostile && !hasSelectedLoot && !showEmptyPanel)
+        if (!hasNearbyHostile && !hasSelectedLoot && !showEmptyPanel && !_combatHudMode)
         {
             _weaponSlotByVisualLine.Clear();
             currentWeaponLineCount = 0;
@@ -256,6 +256,19 @@ public sealed class SystemPlayerWeaponListHud2A :
         RebuildRows(activeShip);
         RefreshCollapsedState();
         RefreshPanelHeight();
+    }
+
+    private bool _combatHudMode, _collapsedBeforeCombat;
+    public RectTransform CombatPanelRect => panelRoot != null ? panelRoot.GetComponent<RectTransform>() : null;
+
+    public void SetCombatHudMode(bool active)
+    {
+        if (_combatHudMode == active) return;
+        if (active) _collapsedBeforeCombat = isCollapsed;
+        _combatHudMode = active;
+        isCollapsed = active || _collapsedBeforeCombat;
+        if (_isBound) RefreshState();
+        RefreshCollapsedState();
     }
 
     private void ToggleCollapsed()

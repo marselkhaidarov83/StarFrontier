@@ -57,6 +57,17 @@ public sealed class PlayerAttackService : CustomService, IPlayerAttackService
 
     private void OnNpcDestroyed(SystemNpcDestroyedEvent evt)
     {
+        // Check before clearing assignments, including allied kills of our targets.
+        bool pause = (evt.NpcType == SystemNpcType.Enemy || evt.NpcType == SystemNpcType.Pirate) &&
+            evt.SystemId == _gameSessionService?.State?.Player?.CurrentSystemId &&
+            HasAssignedWeaponForTarget(evt.RuntimeNpcId);
+        if (pause && Bootstrapper.Instance.ServiceRegistry.TryGet<IGameTimeService>(out var time) &&
+            time != null && !time.IsPaused)
+        {
+            // Same selected-pause indication and tick-boundary behavior as the Pause button.
+            _eventBus.Publish(new GameTimePauseModeSelectedEvent(true));
+            time.SetPaused(true);
+        }
         ClearNpcTarget(evt.RuntimeNpcId);
     }
 

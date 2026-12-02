@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public enum SystemCameraMode2A
 {
@@ -7,7 +8,8 @@ public enum SystemCameraMode2A
     ReturningToShip,
     CenteringOnTarget,
     FollowNpc,
-    FollowLoot
+    FollowLoot,
+    Combat
 }
 
 public sealed class SystemCameraController2A : CustomMonoBehaviour
@@ -55,6 +57,26 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     private float
         _defaultOrthographicSizeForCurrentSystem;
 
+    private IPlayerAttackService _combatAttack;
+    private SystemNpcViewBinder _combatBinder;
+    private SpriteRenderer _combatPlayerSprite;
+    private SystemCameraMode2A _modeBeforeCombat;
+    private Vector3 _positionBeforeCombat;
+    private float _zoomBeforeCombat;
+    private Vector3 _combatMoveVelocity;
+    private float _combatZoomVelocity, _zoomInSince = -1f;
+    private Rect _combatViewport;
+    private SystemPlayerWeaponListHud2A _combatWeaponHud;
+    private SystemPlayerThreatListHud2A _combatThreatHud;
+    private SystemSelectedTargetInfoHud2A _combatInfoHud;
+    private readonly Dictionary<string, float> _combatRanges = new();
+    private readonly HashSet<string> _combatNear = new();
+    private readonly HashSet<string> _combatSeen = new();
+    private readonly List<SystemNpcRuntimeState> _combatCandidates = new();
+    private readonly Vector3[] _combatCorners = new Vector3[4];
+    private Vector2 _combatSortOrigin;
+
+    public bool IsCombatMode => mode == SystemCameraMode2A.Combat;
     public SystemCameraMode2A Mode => mode;
 
     public Camera TargetCamera => targetCamera;
@@ -216,6 +238,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
     private void ActivateSystemCameraSafely()
     {
+        ExitCombatMode();
         LogCustom(
             "[SystemCameraController2A] " +
             "ActivateSystemCameraSafely started"
@@ -274,6 +297,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
     private void OnDestroy()
     {
+        ExitCombatMode();
         UnsubscribeFromEvents();
     }
 
@@ -295,6 +319,10 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
             switch (mode)
             {
+                case SystemCameraMode2A.Combat:
+                    UpdateCombatMode();
+                    break;
+
                 case SystemCameraMode2A.FollowShip:
                     UpdateFollowShip();
                     break;
@@ -331,6 +359,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
     public void EnterFreeLook()
     {
+        if (IsCombatMode) return;
         if (!_isSystemCameraActive)
             return;
 
@@ -343,6 +372,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     // Follow the selected ship without changing zoom or the player's movement target.
     public bool FocusOnNpc(string runtimeNpcId)
     {
+        if (IsCombatMode) return false;
         if (!_isInitialized || !_isSystemCameraActive || targetCamera == null)
             return false;
 
@@ -367,6 +397,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
     public bool FocusOnLoot(string lootId)
     {
+        if (IsCombatMode) return false;
         if (!_isInitialized || !_isSystemCameraActive || targetCamera == null)
             return false;
 
@@ -444,6 +475,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
     public void ReturnToShip()
     {
+        ExitCombatMode();
         if (targetCamera == null)
         {
             AppLog.Error(DebugLogChannel.SystemMap,
@@ -510,6 +542,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     /// </summary>
     public bool CenterOnMovementTarget()
     {
+        ExitCombatMode();
         if (!CanCenterOnMovementTarget)
         {
             AppLog.Warning(DebugLogChannel.SystemMap,
@@ -552,6 +585,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
     public void NotifyManualZoomStarted()
     {
+        if (IsCombatMode) return;
         if (!_isSystemCameraActive)
             return;
 
@@ -594,6 +628,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         Vector2 screenDelta
     )
     {
+        if (IsCombatMode) return;
         if (!_isSystemCameraActive)
             return;
 
@@ -632,6 +667,281 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         MoveCameraTo(
             targetCamera.transform.position
         );
+    }
+
+    private bool ResolveCombatServices()
+    {
+        if (!_isInitialized || !_isSystemCameraActive || targetCamera == null ||
+            Bootstrapper.Instance == null || cameraConfig == null) return false;
+        var registry = Bootstrapper.Instance.ServiceRegistry;
+        if (_npcRuntimeService == null) registry.TryGet(out _npcRuntimeService);
+        if (_combatAttack == null) registry.TryGet(out _combatAttack);
+        return _npcRuntimeService != null && _combatAttack != null &&
+            !string.IsNullOrEmpty(_gameSessionService?.State?.Player?.CurrentSystemId);
+    }
+
+    private bool IsCombatEnemy(SystemNpcRuntimeState npc, string systemId)
+        => npc != null && npc.IsAlive && npc.IsHostileToPlayer && npc.CurrentSystemId == systemId;
+
+    public bool HasCombatEnemies()
+    {
+        if (!ResolveCombatServices()) return false;
+        string systemId = _gameSessionService.State.Player.CurrentSystemId;
+        foreach (var npc in _npcRuntimeService.Npcs)
+            if (IsCombatEnemy(npc, systemId)) return true;
+        return false;
+    }
+
+    private void CollectCombatTargets()
+    {
+        _combatRanges.Clear();
+        if (!ResolveCombatServices()) return;
+        var player = _gameSessionService.State.Player;
+        var ship = player.PlayerShipState.GetActiveShip();
+        if (ship?.EquippedWeaponIds == null || ship.CurrentHull <= 0) return;
+        foreach (var pair in _combatAttack.WeaponTargetNpcIdsBySlot)
+        {
+            if (pair.Key < 0 || pair.Key >= ship.EquippedWeaponIds.Count ||
+                string.IsNullOrEmpty(ship.EquippedWeaponIds[pair.Key]) ||
+                string.IsNullOrEmpty(pair.Value) ||
+                !_npcRuntimeService.TryGetNpc(pair.Value, out var npc) ||
+                !IsCombatEnemy(npc, player.CurrentSystemId) || !npc.IsAvailableForCombat()) continue;
+            var installed = ShipLoadoutRules.Weapon(ship, pair.Key);
+            float range = installed?.RolledStats.Range ??
+                (_configService?.GetWeaponConfigById(ship.EquippedWeaponIds[pair.Key])?.RangeMax ?? 0f);
+            _combatRanges.TryGetValue(pair.Value, out float previous);
+            _combatRanges[pair.Value] = Mathf.Max(previous, range);
+        }
+    }
+
+    public bool CanEnterCombatMode()
+    {
+        CollectCombatTargets();
+        return _combatRanges.Count != 0;
+    }
+
+    public void ToggleCombatMode()
+    {
+        if (IsCombatMode) { ExitCombatMode(); return; }
+        if (!CanEnterCombatMode()) return;
+        _modeBeforeCombat = mode;
+        _positionBeforeCombat = targetCamera.transform.position;
+        _zoomBeforeCombat = targetCamera.orthographicSize;
+        _combatMoveVelocity = Vector3.zero;
+        _combatZoomVelocity = 0f;
+        _zoomInSince = -1f;
+        _combatNear.Clear(); _combatSeen.Clear();
+        _combatPlayerSprite = shipTarget != null ? shipTarget.GetComponentInChildren<SpriteRenderer>() : null;
+        if (_combatPlayerSprite == null)
+        {
+            var playerView = FindFirstObjectByType<PlayerSystemMapShipView>();
+            if (playerView != null) _combatPlayerSprite = playerView.GetComponentInChildren<SpriteRenderer>();
+        }
+        _combatBinder = FindFirstObjectByType<SystemNpcViewBinder>();
+        _combatWeaponHud = FindFirstObjectByType<SystemPlayerWeaponListHud2A>(FindObjectsInactive.Include);
+        _combatThreatHud = FindFirstObjectByType<SystemPlayerThreatListHud2A>(FindObjectsInactive.Include);
+        _combatInfoHud = FindFirstObjectByType<SystemSelectedTargetInfoHud2A>(FindObjectsInactive.Include);
+        mode = SystemCameraMode2A.Combat;
+        _combatWeaponHud?.SetCombatHudMode(true);
+        _combatThreatHud?.SetCombatHudMode(true);
+        _combatInfoHud?.SetCombatHudMode(true, PreferredCombatTarget());
+        Canvas.ForceUpdateCanvases();
+        CaptureCombatViewport();
+    }
+
+    private string PreferredCombatTarget()
+    {
+        if (_combatAttack != null && !string.IsNullOrEmpty(_combatAttack.CurrentTargetNpcId) &&
+            _combatRanges.ContainsKey(_combatAttack.CurrentTargetNpcId)) return _combatAttack.CurrentTargetNpcId;
+        string closest = null;
+        float best = float.PositiveInfinity;
+        Vector2 player = GetShipTargetPosition();
+        foreach (var pair in _combatRanges)
+            if (_npcRuntimeService.TryGetNpc(pair.Key, out var npc))
+            {
+                float distance = ((Vector2)npc.CurrentPosition - player).sqrMagnitude;
+                if (distance < best) { best = distance; closest = pair.Key; }
+            }
+        return closest;
+    }
+
+    private void ExitCombatMode()
+    {
+        if (!IsCombatMode) return;
+        mode = _modeBeforeCombat;
+        if (mode == SystemCameraMode2A.Combat) mode = SystemCameraMode2A.FollowShip;
+        if (_combatWeaponHud != null) _combatWeaponHud.SetCombatHudMode(false);
+        if (_combatThreatHud != null) _combatThreatHud.SetCombatHudMode(false);
+        if (_combatInfoHud != null) _combatInfoHud.SetCombatHudMode(false, null);
+        _combatWeaponHud = null; _combatThreatHud = null; _combatInfoHud = null;
+        _combatRanges.Clear(); _combatNear.Clear(); _combatSeen.Clear(); _combatCandidates.Clear();
+        _cameraVelocity = Vector3.zero; _zoomVelocity = 0f;
+        _combatMoveVelocity = Vector3.zero; _combatZoomVelocity = 0f;
+        if (targetCamera != null && _zoomBeforeCombat > 0f)
+        {
+            SetZoomImmediate(_zoomBeforeCombat);
+            if (mode == SystemCameraMode2A.FreeLook) MoveCameraTo(_positionBeforeCombat);
+        }
+    }
+
+    private float CombatHudEdge(RectTransform rect, bool top, float fallback)
+    {
+        if (rect == null || !rect.gameObject.activeInHierarchy) return fallback;
+        rect.GetWorldCorners(_combatCorners);
+        var canvas = rect.GetComponentInParent<Canvas>();
+        var uiCamera = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
+        float y = top ? float.PositiveInfinity : float.NegativeInfinity;
+        for (int i = 0; i < 4; i++)
+        {
+            float screenY = RectTransformUtility.WorldToScreenPoint(uiCamera, _combatCorners[i]).y;
+            y = top ? Mathf.Min(y, screenY) : Mathf.Max(y, screenY);
+        }
+        return Mathf.Clamp01((y - targetCamera.pixelRect.yMin) / Mathf.Max(1f, targetCamera.pixelRect.height));
+    }
+
+    private void CaptureCombatViewport()
+    {
+        var top = GameObject.Find("SafeAreaRoot_TopHud")?.transform.Find("PF_HudTopRoot") as RectTransform;
+        var bottom = GameObject.Find("SafeAreaRoot_BottomHud")?.transform.Find("PF_SystemHudBottomRoot") as RectTransform;
+        float upper = CombatHudEdge(top, true, .86f);
+        float lower = CombatHudEdge(bottom, false, .14f);
+        upper = Mathf.Min(upper, CombatHudEdge(_combatInfoHud?.CombatPanelRect, true, upper));
+        lower = Mathf.Max(lower, CombatHudEdge(_combatWeaponHud?.CombatPanelRect, false, lower));
+        lower = Mathf.Max(lower, CombatHudEdge(_combatThreatHud?.CombatPanelRect, false, lower));
+        if (upper - lower < .25f) { lower = .15f; upper = .85f; }
+        float padding = cameraConfig.CombatFramePadding;
+        _combatViewport = Rect.MinMaxRect(padding, lower + padding, 1f - padding, upper - padding);
+        // Deliberately fixed until leaving combat: expanded panels may occlude ships.
+    }
+
+    private static void ExpandCombatBounds(ref Vector2 min, ref Vector2 max, Vector2 position, Vector2 radius)
+    {
+        min = Vector2.Min(min, position - radius);
+        max = Vector2.Max(max, position + radius);
+    }
+
+    private float CombatRequiredZoom(Vector2 min, Vector2 max)
+    {
+        Vector2 size = max - min;
+        return Mathf.Max(.01f, Mathf.Max(size.x / (2f * targetCamera.aspect * _combatViewport.width),
+            size.y / (2f * _combatViewport.height)));
+    }
+
+    private int CompareCombatDistance(SystemNpcRuntimeState a, SystemNpcRuntimeState b)
+    {
+        float da = ((Vector2)a.CurrentPosition - _combatSortOrigin).sqrMagnitude;
+        float db = ((Vector2)b.CurrentPosition - _combatSortOrigin).sqrMagnitude;
+        int result = da.CompareTo(db);
+        return result != 0 ? result : System.StringComparer.Ordinal.Compare(a.RuntimeNpcId, b.RuntimeNpcId);
+    }
+
+    private void UpdateCombatMode()
+    {
+        CollectCombatTargets();
+        if (_combatRanges.Count == 0) { ExitCombatMode(); return; }
+        _combatInfoHud?.EnsureCombatInfoTarget(PreferredCombatTarget());
+        Vector2 player = GetShipTargetPosition();
+        Vector2 playerRadius = Vector2.one * 4f;
+        float shipWidth = 8f;
+        if (_combatPlayerSprite != null && _combatPlayerSprite.sprite != null)
+        {
+            var bounds = _combatPlayerSprite.bounds;
+            player = bounds.center;
+            playerRadius = Vector2.Max(Vector2.one * .01f, (Vector2)bounds.extents);
+            // Current visible width, not the sprite texture's unscaled pixel size.
+            shipWidth = Mathf.Max(.02f, bounds.size.x);
+        }
+        float maxZoom = Mathf.Max(.01f, Mathf.Min(MaxOrthographicSizeWithoutEmptySpace,
+            shipWidth / (2f * Mathf.Max(.01f, targetCamera.aspect) * cameraConfig.CombatMinShipWidth)));
+        Vector2 min = player - playerRadius, max = player + playerRadius;
+        _combatNear.RemoveWhere(id => !_combatRanges.ContainsKey(id));
+        _combatSeen.RemoveWhere(id => !_combatRanges.ContainsKey(id));
+        _combatCandidates.Clear();
+        foreach (var pair in _combatRanges)
+        {
+            if (!_npcRuntimeService.TryGetNpc(pair.Key, out var npc)) continue;
+            float limit = pair.Value * (_combatNear.Contains(pair.Key)
+                ? cameraConfig.CombatExcludeRangeFactor : cameraConfig.CombatIncludeRangeFactor);
+            // Newly assigned targets start with the full exclusion radius.
+            if (_combatSeen.Add(pair.Key))
+                limit = pair.Value * cameraConfig.CombatExcludeRangeFactor;
+            if (Vector2.Distance(player, npc.CurrentPosition) > limit)
+            {
+                _combatNear.Remove(pair.Key);
+                continue;
+            }
+            _combatNear.Add(pair.Key);
+            _combatCandidates.Add(npc);
+        }
+        _combatSortOrigin = player;
+        _combatCandidates.Sort(CompareCombatDistance);
+        foreach (var npc in _combatCandidates)
+        {
+            Vector2 position = npc.CurrentPosition;
+            Vector2 radius = playerRadius;
+            if (_combatBinder != null && _combatBinder.TryGetView(npc.RuntimeNpcId, out var view))
+            {
+                var renderer = view.GetComponentInChildren<SpriteRenderer>();
+                if (renderer != null)
+                {
+                    position = renderer.bounds.center;
+                    radius = renderer.bounds.extents;
+                }
+                else position = view.transform.position;
+            }
+            Vector2 nextMin = min, nextMax = max;
+            ExpandCombatBounds(ref nextMin, ref nextMax, position, radius);
+            if (CombatRequiredZoom(nextMin, nextMax) > maxZoom) continue;
+            min = nextMin; max = nextMax;
+        }
+        float required = Mathf.Min(maxZoom, CombatRequiredZoom(min, max));
+        float dt = Mathf.Max(0f, Time.unscaledDeltaTime);
+        float current = targetCamera.orthographicSize;
+        float desired = current;
+        if (required > current)
+        {
+            _zoomInSince = -1f;
+            desired = required;
+        }
+        else if (required < current * (1f - cameraConfig.CombatDeadZone))
+        {
+            if (_zoomInSince < 0f) _zoomInSince = Time.unscaledTime;
+            if (Time.unscaledTime - _zoomInSince >= cameraConfig.CombatZoomInDelay) desired = required;
+        }
+        else _zoomInSince = -1f;
+        desired = Mathf.Min(desired, maxZoom);
+        if (Mathf.Approximately(desired, current)) _combatZoomVelocity = 0f;
+        float zoom = Mathf.SmoothDamp(current, desired, ref _combatZoomVelocity,
+            desired > current ? cameraConfig.CombatZoomOutSmoothTime : cameraConfig.CombatZoomInSmoothTime,
+            Mathf.Infinity, dt);
+        // Hard limit: never sacrifice the minimum player ship size for a distant enemy.
+        targetCamera.orthographicSize = Mathf.Clamp(zoom, .01f, maxZoom);
+        float height = 2f * targetCamera.orthographicSize;
+        float width = height * targetCamera.aspect;
+        Vector2 center = (min + max) * .5f - new Vector2(
+            (_combatViewport.center.x - .5f) * width, (_combatViewport.center.y - .5f) * height);
+        Vector3 actual = targetCamera.transform.position;
+        Vector3 desiredPosition = new Vector3(center.x, center.y, actual.z);
+        bool fits = min.x >= actual.x + (_combatViewport.xMin - .5f) * width &&
+            max.x <= actual.x + (_combatViewport.xMax - .5f) * width &&
+            min.y >= actual.y + (_combatViewport.yMin - .5f) * height &&
+            max.y <= actual.y + (_combatViewport.yMax - .5f) * height;
+        Vector2 dead = new Vector2(width * _combatViewport.width, height * _combatViewport.height) * cameraConfig.CombatDeadZone;
+        if (fits && Mathf.Abs(center.x - actual.x) <= dead.x && Mathf.Abs(center.y - actual.y) <= dead.y)
+        {
+            desiredPosition = actual;
+            _combatMoveVelocity = Vector3.zero;
+        }
+        Vector3 smooth = Vector3.SmoothDamp(actual, desiredPosition, ref _combatMoveVelocity,
+            cameraConfig.CombatMoveSmoothTime, Mathf.Infinity, dt);
+        // The player has priority even during the smooth camera transition.
+        float xMin = player.x + playerRadius.x - (_combatViewport.xMax - .5f) * width;
+        float xMax = player.x - playerRadius.x - (_combatViewport.xMin - .5f) * width;
+        float yMin = player.y + playerRadius.y - (_combatViewport.yMax - .5f) * height;
+        float yMax = player.y - playerRadius.y - (_combatViewport.yMin - .5f) * height;
+        if (xMin <= xMax) smooth.x = Mathf.Clamp(smooth.x, xMin, xMax);
+        if (yMin <= yMax) smooth.y = Mathf.Clamp(smooth.y, yMin, yMax);
+        targetCamera.transform.position = smooth;
     }
 
     private void UpdateFollowShip()
@@ -1017,6 +1327,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     {
         if (evt.Inside)
         {
+            ExitCombatMode();
             _mapCameraController?.FlushZoomPreference();
             _followedNpcId = null; _followedLootId = null;
             _isSystemCameraActive = false; mode = SystemCameraMode2A.FreeLook;
@@ -1030,6 +1341,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         StarSystemEnteredEvent evt
     )
     {
+        ExitCombatMode();
         _mapCameraController?.FlushZoomPreference();
         ActivateSystemCameraSafely();
     }
@@ -1038,6 +1350,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         GalaxyEnteredEvent evt
     )
     {
+        ExitCombatMode();
         _mapCameraController?.FlushZoomPreference();
         _followedNpcId = null;
         _followedLootId = null;
@@ -1051,6 +1364,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         PlanetEnteredEvent evt
     )
     {
+        ExitCombatMode();
         _mapCameraController?.FlushZoomPreference();
         _followedNpcId = null;
         _followedLootId = null;
