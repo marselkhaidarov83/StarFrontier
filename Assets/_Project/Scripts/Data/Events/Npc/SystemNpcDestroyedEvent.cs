@@ -34,3 +34,18 @@ public readonly struct SystemNpcDestroyedEvent
         Position = position;
     }
 }
+
+/// <summary>Actual lethal damage, before regular destruction/encounter cleanup. Not emitted for despawn.</summary>
+public readonly struct SystemNpcDeathConfirmedEvent2A
+{
+    public readonly string RuntimeNpcId;
+    public readonly SystemNpcType NpcType;
+    public readonly string SystemId;
+
+    public SystemNpcDeathConfirmedEvent2A(string runtimeNpcId, SystemNpcType npcType, string systemId)
+    {
+        RuntimeNpcId = runtimeNpcId;
+        NpcType = npcType;
+        SystemId = systemId;
+    }
+}

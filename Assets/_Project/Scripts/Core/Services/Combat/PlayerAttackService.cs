@@ -43,6 +43,7 @@ public sealed class PlayerAttackService : CustomService, IPlayerAttackService
 
         _eventBus.Subscribe<GameTickStartedEvent>(OnGameTickStarted);
         _eventBus.Subscribe<SystemNpcDestroyedEvent>(OnNpcDestroyed);
+        _eventBus.Subscribe<SystemNpcDeathConfirmedEvent2A>(OnNpcDeathConfirmed);
         _eventBus.Subscribe<SpaceLootDestroyedEvent>(OnLootDestroyed);
         _eventBus.Subscribe<SystemEncounterResolvedEvent>(OnEncounterResolved);
         _eventBus.Subscribe<SystemEncounterDefeatedEvent>(OnEncounterDefeated);
@@ -57,7 +58,12 @@ public sealed class PlayerAttackService : CustomService, IPlayerAttackService
 
     private void OnNpcDestroyed(SystemNpcDestroyedEvent evt)
     {
-        // Check before clearing assignments, including allied kills of our targets.
+        ClearNpcTarget(evt.RuntimeNpcId);
+    }
+
+    private void OnNpcDeathConfirmed(SystemNpcDeathConfirmedEvent2A evt)
+    {
+        // Lethal damage only, before encounter notifications or assignment cleanup.
         bool pause = (evt.NpcType == SystemNpcType.Enemy || evt.NpcType == SystemNpcType.Pirate) &&
             evt.SystemId == _gameSessionService?.State?.Player?.CurrentSystemId &&
             HasAssignedWeaponForTarget(evt.RuntimeNpcId);
@@ -68,7 +74,6 @@ public sealed class PlayerAttackService : CustomService, IPlayerAttackService
             _eventBus.Publish(new GameTimePauseModeSelectedEvent(true));
             time.SetPaused(true);
         }
-        ClearNpcTarget(evt.RuntimeNpcId);
     }
 
     private void OnLootDestroyed(SpaceLootDestroyedEvent evt)

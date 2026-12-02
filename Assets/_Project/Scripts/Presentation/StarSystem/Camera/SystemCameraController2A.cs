@@ -848,8 +848,12 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             var bounds = _combatPlayerSprite.bounds;
             player = bounds.center;
             playerRadius = Vector2.Max(Vector2.one * .01f, (Vector2)bounds.extents);
-            // Current visible width, not the sprite texture's unscaled pixel size.
-            shipWidth = Mathf.Max(.02f, bounds.size.x);
+            // Use a conservative, orientation-independent sprite width for the zoom cap.
+            // Ship turns must not constantly change the maximum allowed zoom.
+            var localSize = _combatPlayerSprite.sprite.bounds.size;
+            var scale = _combatPlayerSprite.transform.lossyScale;
+            shipWidth = Mathf.Max(.02f, Mathf.Min(
+                localSize.x * Mathf.Abs(scale.x), localSize.y * Mathf.Abs(scale.y)));
         }
         float maxZoom = Mathf.Max(.01f, Mathf.Min(MaxOrthographicSizeWithoutEmptySpace,
             shipWidth / (2f * Mathf.Max(.01f, targetCamera.aspect) * cameraConfig.CombatMinShipWidth)));

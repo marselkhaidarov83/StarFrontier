@@ -178,6 +178,12 @@ public sealed class SystemNpcRuntimeService : CustomService, ISystemNpcRuntimeSe
             result.CurrentShield,
             result.CurrentHull);
 
+        // Publish the actual lethal transition before other subscribers can clear assigned targets.
+        // DespawnNpc deliberately continues to publish only SystemNpcDestroyedEvent.
+        if (!npc.IsAlive)
+            _eventBus.Publish(new SystemNpcDeathConfirmedEvent2A(
+                npc.RuntimeNpcId, npc.NpcType, npc.CurrentSystemId));
+
         if (Bootstrapper.Instance.ServiceRegistry.TryGet<SystemSpaceLootService>(out var spaceLoot))
             NpcLootProcessor.ProcessDamage(npc, hullBefore, shieldBefore, GetCurrentQuantTick(),
                 Bootstrapper.Instance.ServiceRegistry.Get<IConfigService>(), spaceLoot);
