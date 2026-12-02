@@ -18,3 +18,14 @@ Owner reported a crowded galaxy map on a real Samsung phone compared with Device
 
 Code commits: 1b172b86d5c4dbef7e5fcfbe32c049e3d2f9cda3, d4eafc947b2d4b8abc70670b92cfb99c5b87d6ea, ec1943a432a4b4dff8eb8452bf2eb3048314decb, cbb2ab73e082e1bdf7c952424c05e7b28e48576b, 25eb30e6b1ba499619af28295c48054724ba39fb, 9770c6bf93a55a79b748e953360a0cc373f210fc, c4eb0e2b98ea284825d116e0d4082ee34f343c11.
 Status IMPLEMENTED_UNVERIFIED. Compile, existing SF01–SF16 screenshot regression, PlayMode and Android-device verification pending. Check real phone, nonmatching safe-area inset, navigation mode change, map reopening, zoom/pan, system selection, routes, locked/opened sectors and label readability. Extremely short/wide or dense layouts may still need product-specific readable minimum-size policy; fit uses conservative bounds, not pixel-perfect OCR. Do not claim Android acceptance or main integration. No production-status register changes.
+
+
+## Owner correction — real-phone system icons and labels too small
+
+Evidence: Screen_Recording_20261202_205736_Star Frontier.mp4 (1080×2340, 2.443 s). The new recording shows systems distributed across the available map height, but icons and captions are visibly too small. Actual device Screen.safeArea, selected profile and numeric node-scale values are not embedded in the video.
+
+- Code inspection identified the additional generic-only CalculateResponsiveNodeScale worst-pair envelope restriction as the likely regression: one tight pair or oversized renderer/title envelope can reduce every node's scale. Reviewed simulator profiles bypassed this restriction.
+- Commit cfc0edf5350656b750ee5b9160cea03e00fa2fe7 removes the extra restriction and its helper from GalaxyMapSystemBuilder.ApplySectorVerticalPositions. All profiles again use the existing SF07-reference GetPanoramaSystemScale supplied by GalaxyMapViewFitter. Original prefab scale, icons, labels, state indicators and click targets scale together. The previous collision-aware sizing policy in the implementation section above is superseded.
+- Responsive positions, artwork, Safe Area, HUD, routes, camera pan/zoom and exact SF01–SF16 profile behavior are unchanged. No arbitrary screen-pixel or device-specific multiplier was added.
+- Tradeoff: the removed worst-pair limit no longer guarantees geometrical separation of every label on arbitrary screens; check longest names and neighboring systems visually. If local collisions remain, address those labels/positions locally rather than shrinking all nodes again.
+- Status IMPLEMENTED_UNVERIFIED. Code review only; compile, PlayMode and S25 Ultra APK retest pending. The specific on-device scale factor and achieved readability still require confirmation. No main integration or production status changes.
