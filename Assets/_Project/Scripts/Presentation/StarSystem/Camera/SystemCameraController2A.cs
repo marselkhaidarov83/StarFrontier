@@ -2006,7 +2006,9 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     {
         public int frame, damage, hull, shield;
         public double seconds;
-        public string kind, actor, target, weapon, system, projectile, targetType;
+        public string kind, actor, target, weapon, system, projectile, targetType, reason;
+        public int requestedDamage, appliedDamage;
+        public bool allowDamage, damageOnArrival, targetAvailable, spawnHitFx, godModeEnabled;
         public Vector3 position, targetPosition;
         public float projectileSpeed;
         public bool didHit;
@@ -2054,6 +2056,8 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             _eventBus.Subscribe<SystemNpcProjectileHitEvent>(CaptureNpcHit);
             _eventBus.Subscribe<SystemNpcDamagedEvent>(CaptureNpcDamage);
             _eventBus.Subscribe<PlayerDamagedByNpcEvent>(CapturePlayerDamage);
+            _eventBus.Subscribe<PlayerCombatTargetService.DamageDiagnosticEvent>(CapturePlayerDamageDiagnostic);
+            _eventBus.Subscribe<SystemNpcCombatService.ProjectileResolutionDiagnosticEvent>(CaptureProjectileResolutionDiagnostic);
             _captureCoroutine = StartCoroutine(CaptureCombatFrames());
         }
         catch (System.Exception ex)
@@ -2092,6 +2096,8 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             _eventBus.Unsubscribe<SystemNpcProjectileHitEvent>(CaptureNpcHit);
             _eventBus.Unsubscribe<SystemNpcDamagedEvent>(CaptureNpcDamage);
             _eventBus.Unsubscribe<PlayerDamagedByNpcEvent>(CapturePlayerDamage);
+            _eventBus.Unsubscribe<PlayerCombatTargetService.DamageDiagnosticEvent>(CapturePlayerDamageDiagnostic);
+            _eventBus.Unsubscribe<SystemNpcCombatService.ProjectileResolutionDiagnosticEvent>(CaptureProjectileResolutionDiagnostic);
         }
         try
         {
@@ -2113,7 +2119,9 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
                 version = Application.version,
                 note = "10 Hz target JPEG, max 720x1600, asynchronous readback where supported, bounded encoder + rendered-frame JSONL. " +
                     "Image names are scheduled frame IDs; an exceptional dropped image may be absent from ZIP. " +
-                    "insideSafe uses projected hull AABB and fixed combat viewport, not pixel occlusion. " +
+                    "insideSafe uses projected hull AABB and dynamic HUD-aware combat viewport, not pixel occlusion. " +
+                    "projectile_impact.didHit is the legacy visual FX flag; projectile_damage_resolution.didHit indicates actual damage. " +
+                    "player_damage_resolution provides the damage disposition, including god_mode. " +
                     "Group-center error is normalized screen distance from hull group midpoint to safe viewport center. " +
                     "Excluded range/size targets and manual pan are not automatic framing failures."
             };
@@ -2505,7 +2513,28 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         {
             kind = "projectile_impact", projectile = evt.ProjectileId, system = evt.SystemId,
             actor = evt.ShooterNpcId, target = evt.TargetNpcId, targetType = evt.TargetType.ToString(),
-            damage = evt.Damage, position = evt.HitPosition, didHit = evt.DidHit
+            damage = evt.Damage, position = evt.HitPosition, didHit = evt.DidHit, spawnHitFx = evt.DidHit
+        });
+    }
+
+    private void CapturePlayerDamageDiagnostic(PlayerCombatTargetService.DamageDiagnosticEvent evt)
+        => WriteCaptureEvent(new CaptureEvent
+        {
+            kind = "player_damage_resolution", target = "player", reason = evt.Reason,
+            requestedDamage = evt.Requested, appliedDamage = evt.Applied,
+            godModeEnabled = _configService?.DebugSettings?.IsGodModeEnabled == true
+        });
+
+    private void CaptureProjectileResolutionDiagnostic(SystemNpcCombatService.ProjectileResolutionDiagnosticEvent evt)
+    {
+        if (evt.SystemId != _gameSessionService?.State?.Player?.CurrentSystemId) return;
+        WriteCaptureEvent(new CaptureEvent
+        {
+            kind = "projectile_damage_resolution", system = evt.SystemId, projectile = evt.ProjectileId,
+            actor = evt.ShooterId, target = evt.TargetId, targetType = evt.TargetType, weapon = evt.WeaponId,
+            requestedDamage = evt.Damage, allowDamage = evt.AllowDamage, damageOnArrival = evt.DamageOnArrival,
+            targetAvailable = evt.TargetAvailable, didHit = evt.DidHit, spawnHitFx = evt.SpawnHitFx,
+            godModeEnabled = _configService?.DebugSettings?.IsGodModeEnabled == true
         });
     }
 
