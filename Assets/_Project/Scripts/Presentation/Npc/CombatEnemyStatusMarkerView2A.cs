@@ -51,6 +51,15 @@ public sealed class CombatEnemyStatusMarkerView2A : MonoBehaviour
     private static string _aggregateMaxObjectName = string.Empty;
     private static string _aggregateMaxRuntimeNpcId = string.Empty;
 
+    public bool TryGetCombatVisualBounds(out Bounds bounds)
+    {
+        bounds = default;
+        if (markerRoot == null || !markerRoot.activeInHierarchy ||
+            backgroundRenderer == null || !backgroundRenderer.enabled) return false;
+        bounds = backgroundRenderer.bounds;
+        return true;
+    }
+
     private void Awake()
     {
         _npcView = GetComponent<SystemNpcView>();
