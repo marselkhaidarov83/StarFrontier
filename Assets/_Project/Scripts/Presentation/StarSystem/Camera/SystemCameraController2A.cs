@@ -738,7 +738,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     }
 
     private bool IsValidCameraNpc(string id, string systemId) =>
-        !string.IsNullOrEmpty(id) && _npcRuntimeService != null &&
+        !string.IsNullOrEmpty(id) && !string.IsNullOrEmpty(systemId) && _npcRuntimeService != null &&
         _npcRuntimeService.TryGetNpc(id, out var npc) && npc != null &&
         npc.IsAvailableForCombat() && npc.CurrentSystemId == systemId;
 
@@ -746,6 +746,12 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     {
         _selectedCameraNpcId = evt.TargetType == SystemGameplayTargetType.Enemy ||
             evt.TargetType == SystemGameplayTargetType.Ally ? evt.TargetId : null;
+    }
+
+    private void OnCameraDestinationSelected(DestinationSelectedEvent evt)
+    {
+        _selectedCameraNpcId = evt.DestinationType == TravelDestinationType.Npc
+            ? evt.RuntimeNpcId : null;
     }
 
     private void OnCameraNpcSelectionClosed(SystemSelectedTargetInfoPanelCloseRequestedEvent2A evt)
@@ -1458,6 +1464,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             return;
         }
 
+        _eventBus.Subscribe<DestinationSelectedEvent>(OnCameraDestinationSelected);
         _eventBus.Subscribe<SystemSelectedTargetInfoPanelRequestedEvent2A>(OnCameraNpcSelected);
         _eventBus.Subscribe<SystemSelectedTargetInfoPanelCloseRequestedEvent2A>(OnCameraNpcSelectionClosed);
         _eventBus.Subscribe<SystemObjectsPanelRequestedEvent2A>(OnCameraObjectsOpened);
@@ -1486,6 +1493,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         if (_eventBus == null)
             return;
 
+        _eventBus.Unsubscribe<DestinationSelectedEvent>(OnCameraDestinationSelected);
         _eventBus.Unsubscribe<SystemSelectedTargetInfoPanelRequestedEvent2A>(OnCameraNpcSelected);
         _eventBus.Unsubscribe<SystemSelectedTargetInfoPanelCloseRequestedEvent2A>(OnCameraNpcSelectionClosed);
         _eventBus.Unsubscribe<SystemObjectsPanelRequestedEvent2A>(OnCameraObjectsOpened);
@@ -2103,7 +2111,8 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             system = _gameSessionService?.State?.Player?.CurrentSystemId
         };
         ResolveCombatServices();
-        frame.selectedTarget = ResolveCameraPursuitTarget(frame.system) ?? _combatAttack?.CurrentTargetNpcId;
+        string pursuitId = IsCombatMode ? _combatPursuitId : ResolveCameraPursuitTarget(frame.system);
+        frame.selectedTarget = pursuitId ?? _combatAttack?.CurrentTargetNpcId;
         if (_combatAttack != null)
             foreach (var pair in _combatAttack.WeaponTargetNpcIdsBySlot)
                 frame.assignments.Add(new CaptureAssignment { slot = pair.Key, npc = pair.Value });
@@ -2130,12 +2139,11 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             {
                 if (npc == null || !npc.IsAlive || npc.CurrentSystemId != frame.system || npc.IsOnPlanet) continue;
                 bool candidate = _combatRanges.TryGetValue(npc.RuntimeNpcId, out float range);
-                bool assigned = false;
-                foreach (var assignment in frame.assignments)
-                    if (assignment.npc == npc.RuntimeNpcId) { assigned = true; break; }
-                bool pursuit = npc.RuntimeNpcId == frame.selectedTarget &&
-                    (IsCombatMode ? npc.RuntimeNpcId == _combatPursuitId :
-                    npc.RuntimeNpcId == ResolveCameraPursuitTarget(frame.system));
+                bool assigned = IsCombatMode && _combatWeaponTargets.Contains(npc.RuntimeNpcId);
+                if (!IsCombatMode)
+                    foreach (var assignment in frame.assignments)
+                        if (assignment.npc == npc.RuntimeNpcId) { assigned = true; break; }
+                bool pursuit = npc.RuntimeNpcId == pursuitId;
                 string framing = !IsCombatMode ? "normal" : !candidate ? "unassigned" :
                     !_combatNear.Contains(npc.RuntimeNpcId) ? "range_excluded" :
                     _combatFramed.Contains(npc.RuntimeNpcId) ? "included" : "size_cap_excluded";
