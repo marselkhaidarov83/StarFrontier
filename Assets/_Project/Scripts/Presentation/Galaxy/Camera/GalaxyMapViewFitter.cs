@@ -66,7 +66,7 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
 
         Rect safeArea = GalaxyMapScreenMetrics2A.SafeArea;
         int layoutProfile = SystemHudSafeAreaAdapter2A.GetReviewedLayoutProfile(safeArea, GalaxyMapScreenMetrics2A.Width, GalaxyMapScreenMetrics2A.Height);
-        int panoramaProfile = GalaxySectorVisualFitter2A.GetPanoramaProfile(safeArea, GalaxyMapScreenMetrics2A.Width, GalaxyMapScreenMetrics2A.Height);
+        int panoramaProfile = GalaxySectorVisualFitter2A.GetEffectivePanoramaProfile(safeArea, GalaxyMapScreenMetrics2A.Width, GalaxyMapScreenMetrics2A.Height);
         if (_lastScreenWidth == GalaxyMapScreenMetrics2A.Width &&
             _lastScreenHeight == GalaxyMapScreenMetrics2A.Height && _lastReviewedLayoutProfile == layoutProfile &&
             _lastPanoramaProfile == panoramaProfile && _lastSafeArea == safeArea &&
@@ -184,7 +184,7 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
         var controller = mapCamera.GetComponent<MapCameraController2A>();
         if (controller != null)
         {
-            bool panorama = GalaxySectorVisualFitter2A.GetPanoramaProfile(
+            bool panorama = GalaxySectorVisualFitter2A.GetEffectivePanoramaProfile(
                 GalaxyMapScreenMetrics2A.SafeArea, GalaxyMapScreenMetrics2A.Width,
                 GalaxyMapScreenMetrics2A.Height) != 0;
             controller.SetGalaxyOverviewFit(FitOrthographicSize, mapCamera.transform.position, panorama);
@@ -197,7 +197,7 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
         _lastScreenHeight = GalaxyMapScreenMetrics2A.Height;
         _lastSafeArea = GalaxyMapScreenMetrics2A.SafeArea;
         _lastReviewedLayoutProfile = SystemHudSafeAreaAdapter2A.GetReviewedLayoutProfile(_lastSafeArea, GalaxyMapScreenMetrics2A.Width, GalaxyMapScreenMetrics2A.Height);
-        _lastPanoramaProfile = GalaxySectorVisualFitter2A.GetPanoramaProfile(_lastSafeArea, GalaxyMapScreenMetrics2A.Width, GalaxyMapScreenMetrics2A.Height);
+        _lastPanoramaProfile = GalaxySectorVisualFitter2A.GetEffectivePanoramaProfile(_lastSafeArea, GalaxyMapScreenMetrics2A.Width, GalaxyMapScreenMetrics2A.Height);
 
         return FitOrthographicSize;
     }
