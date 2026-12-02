@@ -69,9 +69,9 @@ public class GalaxyMapSystemBuilder : CustomMonoBehaviour
     private readonly Dictionary<StarSystemNodeView2A, Vector3> _originalNodeScales = new();
 
     // Presentation only. Preserve original ordering and child geometry.
-    // X is unchanged except for the explicit SF11/SF12 wide layout.
-    // The entire node (including its click target) scales uniformly only
-    // when the available band height is smaller than the SF07 reference.
+    // Reviewed profiles retain their accepted coordinates and scale.
+    // On other devices the entire node, including text and click target,
+    // is fitted uniformly to its available space.
     internal void ApplySectorVerticalPositions(SectorConfig[] sectors, float bottom, float top,
         float visualScale = 1f, int profile = 0, float left = 0f, float right = 0f)
     {
@@ -80,6 +80,8 @@ public class GalaxyMapSystemBuilder : CustomMonoBehaviour
         if (positions == null || positions.Count != systemNodes.Length) return;
         foreach (var node in systemNodes)
             if (node == null || !positions.ContainsKey(node.SystemId)) return;
+        if (profile == GalaxySectorVisualFitter2A.AdaptivePanoramaProfile)
+            visualScale = CalculateResponsiveNodeScale(positions, visualScale, left, right, bottom, top);
         foreach (var node in systemNodes)
         {
             Vector2 position = positions[node.SystemId];
@@ -93,6 +95,81 @@ public class GalaxyMapSystemBuilder : CustomMonoBehaviour
         }
         _projectedPositions = positions;
         routesBuilder?.SetProjectedSystemPositions(positions);
+    }
+
+    // Only the generic path uses collision-aware scaling. Measure the actual
+    // prefab renderers at original scale; reserve undiscovered system titles
+    // as well, so discovery does not immediately introduce label collisions.
+    private float CalculateResponsiveNodeScale(Dictionary<string, Vector2> positions,
+        float referenceScale, float left, float right, float bottom, float top)
+    {
+        if (right <= left || top <= bottom) return referenceScale;
+        int count = systemNodes.Length;
+        var centers = new Vector2[count];
+        var extents = new Vector2[count];
+        float limit = Mathf.Clamp01(referenceScale);
+        float gap = Mathf.Min((right - left) * .012f, (top - bottom) * .004f);
+        for (int i = 0; i < count; i++)
+        {
+            var node = systemNodes[i];
+            if (_originalNodeScales.TryGetValue(node, out var original))
+                node.transform.localScale = original;
+            Vector3 origin = node.transform.position;
+            Bounds envelope = new Bounds(origin, Vector3.zero);
+            foreach (var renderer in node.GetComponentsInChildren<Renderer>(true))
+            {
+                if (renderer == null) continue;
+                if (renderer is SpriteRenderer sprite && sprite.sprite == null) continue;
+                envelope.Encapsulate(renderer.bounds);
+            }
+            foreach (var label in node.GetComponentsInChildren<TMP_Text>(true))
+            {
+                if (label == null) continue;
+                string value = label.name == "TitleText" && node.Config != null
+                    ? node.Config.DisplayName : label.text;
+                if (string.IsNullOrEmpty(value)) continue;
+                Vector2 preferred = label.GetPreferredValues(value);
+                if (preferred.x <= 0f || preferred.y <= 0f) continue;
+                Vector3 center = label.transform.TransformPoint(label.textBounds.center);
+                Vector3 scale = label.transform.lossyScale;
+                var textBounds = new Bounds(center,
+                    new Vector3(preferred.x * Mathf.Abs(scale.x),
+                        preferred.y * Mathf.Abs(scale.y), 0f));
+                envelope.Encapsulate(textBounds);
+            }
+            // Symmetric extents are conservative even for off-center fuel
+            // badges. The center of a node remains the route endpoint.
+            extents[i] = new Vector2(
+                Mathf.Max(.001f, Mathf.Abs(envelope.min.x - origin.x), Mathf.Abs(envelope.max.x - origin.x)),
+                Mathf.Max(.001f, Mathf.Abs(envelope.min.y - origin.y), Mathf.Abs(envelope.max.y - origin.y)));
+            centers[i] = positions[node.SystemId];
+            Vector2 centerPoint = centers[i];
+            float edgeX = Mathf.Min(centerPoint.x - left, right - centerPoint.x);
+            float edgeY = Mathf.Min(centerPoint.y - bottom, top - centerPoint.y);
+            limit = Mathf.Min(limit, Mathf.Max(0f, edgeX - gap) / extents[i].x,
+                Mathf.Max(0f, edgeY - gap) / extents[i].y);
+        }
+
+        for (int i = 0; i < count; i++)
+        for (int j = i + 1; j < count; j++)
+        {
+            Vector2 delta = centers[i] - centers[j];
+            Vector2 sum = extents[i] + extents[j];
+            // Two axis-aligned envelopes are disjoint if at least one axis
+            // separates them; take the larger permissible scale for this pair.
+            float sx = Mathf.Max(0f, Mathf.Abs(delta.x) - gap) / sum.x;
+            float sy = Mathf.Max(0f, Mathf.Abs(delta.y) - gap) / sum.y;
+            limit = Mathf.Min(limit, Mathf.Max(sx, sy));
+        }
+        // Reject corrupt identical coordinates rather than collapse every
+        // clickable object to zero. Canonical positions have distinct centers.
+        if (limit <= .001f)
+        {
+            AppLog.Warning(DebugLogChannel.GalaxyMap, typeof(GalaxyMapSystemBuilder),
+                "Responsive galaxy layout: no positive collision-free scale; using reference scale.");
+            return referenceScale;
+        }
+        return Mathf.Clamp01(limit);
     }
 
     internal void RestoreOriginalSystemPositions()
