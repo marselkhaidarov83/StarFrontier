@@ -72,6 +72,8 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     private SystemPlayerThreatListHud2A _combatThreatHud;
     private SystemSelectedTargetInfoHud2A _combatInfoHud;
     private readonly Dictionary<string, float> _combatRanges = new();
+    private readonly HashSet<string> _combatWeaponTargets = new();
+    private string _selectedCameraNpcId, _combatPursuitId;
     private readonly HashSet<string> _combatNear = new();
     private readonly HashSet<string> _combatSeen = new();
     private readonly List<SystemNpcRuntimeState> _combatCandidates = new();
@@ -722,13 +724,49 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         return false;
     }
 
+    // The travel destination is the authoritative pursuit state. The explicit
+    // panel request also covers selection before/without a successful route.
+    private string ResolveCameraPursuitTarget(string systemId)
+    {
+        if (IsValidCameraNpc(_selectedCameraNpcId, systemId))
+            return _selectedCameraNpcId;
+        var destination = _systemTravelService?.State?.Destination;
+        if (destination != null && destination.Type == TravelDestinationType.Npc &&
+            IsValidCameraNpc(destination.RuntimeNpcId, systemId))
+            return destination.RuntimeNpcId;
+        return null;
+    }
+
+    private bool IsValidCameraNpc(string id, string systemId) =>
+        !string.IsNullOrEmpty(id) && _npcRuntimeService != null &&
+        _npcRuntimeService.TryGetNpc(id, out var npc) && npc != null &&
+        npc.IsAvailableForCombat() && npc.CurrentSystemId == systemId;
+
+    private void OnCameraNpcSelected(SystemSelectedTargetInfoPanelRequestedEvent2A evt)
+    {
+        _selectedCameraNpcId = evt.TargetType == SystemGameplayTargetType.Enemy ||
+            evt.TargetType == SystemGameplayTargetType.Ally ? evt.TargetId : null;
+    }
+
+    private void OnCameraNpcSelectionClosed(SystemSelectedTargetInfoPanelCloseRequestedEvent2A evt)
+        => _selectedCameraNpcId = null;
+
+    private void OnCameraObjectsOpened(SystemObjectsPanelRequestedEvent2A evt)
+        => _selectedCameraNpcId = null;
+
+    private void OnCameraObjectsClosed(SystemObjectsPanelCloseRequestedEvent2A evt)
+        => _selectedCameraNpcId = null;
+
     private void CollectCombatTargets()
     {
         _combatRanges.Clear();
+        _combatWeaponTargets.Clear();
+        _combatPursuitId = null;
         if (!ResolveCombatServices()) return;
         var player = _gameSessionService.State.Player;
         var ship = player.PlayerShipState.GetActiveShip();
-        if (ship?.EquippedWeaponIds == null || ship.CurrentHull <= 0) return;
+        if (ship == null || ship.CurrentHull <= 0) return;
+        if (ship.EquippedWeaponIds != null)
         foreach (var pair in _combatAttack.WeaponTargetNpcIdsBySlot)
         {
             if (pair.Key < 0 || pair.Key >= ship.EquippedWeaponIds.Count ||
@@ -747,7 +785,11 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             }
             _combatRanges.TryGetValue(pair.Value, out float previous);
             _combatRanges[pair.Value] = Mathf.Max(previous, range);
+            _combatWeaponTargets.Add(pair.Value);
         }
+        _combatPursuitId = ResolveCameraPursuitTarget(player.CurrentSystemId);
+        if (!string.IsNullOrEmpty(_combatPursuitId) && !_combatRanges.ContainsKey(_combatPursuitId))
+            _combatRanges.Add(_combatPursuitId, 0f);
     }
 
     public bool CanEnterCombatMode()
@@ -790,6 +832,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
     private string PreferredCombatTarget()
     {
+        if (!string.IsNullOrEmpty(_combatPursuitId)) return _combatPursuitId;
         if (_combatAttack != null && !string.IsNullOrEmpty(_combatAttack.CurrentTargetNpcId) &&
             _combatRanges.ContainsKey(_combatAttack.CurrentTargetNpcId)) return _combatAttack.CurrentTargetNpcId;
         string closest = null;
@@ -813,7 +856,8 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         if (_combatThreatHud != null) _combatThreatHud.SetCombatHudMode(false);
         if (_combatInfoHud != null) _combatInfoHud.SetCombatHudMode(false, null);
         _combatWeaponHud = null; _combatThreatHud = null; _combatInfoHud = null;
-        _combatRanges.Clear(); _combatNear.Clear(); _combatSeen.Clear(); _combatCandidates.Clear();
+        _combatRanges.Clear(); _combatWeaponTargets.Clear(); _combatPursuitId = null;
+        _combatNear.Clear(); _combatSeen.Clear(); _combatCandidates.Clear();
         _combatFramed.Clear(); _combatPreviousFramed.Clear(); _combatPreviousTime = -1f;
         _cameraVelocity = Vector3.zero; _zoomVelocity = 0f;
         _combatMoveVelocity = Vector3.zero; _combatZoomVelocity = 0f;
@@ -870,6 +914,9 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
     private int CompareCombatDistance(SystemNpcRuntimeState a, SystemNpcRuntimeState b)
     {
+        bool ap = a.RuntimeNpcId == _combatPursuitId;
+        bool bp = b.RuntimeNpcId == _combatPursuitId;
+        if (ap != bp) return ap ? -1 : 1;
         float da = ((Vector2)a.CurrentPosition - _combatSortOrigin).sqrMagnitude;
         float db = ((Vector2)b.CurrentPosition - _combatSortOrigin).sqrMagnitude;
         int result = da.CompareTo(db);
@@ -913,7 +960,9 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
                 limit = pair.Value * cameraConfig.CombatExcludeRangeFactor;
             // Unknown/invalid range cannot by itself disqualify an assigned enemy;
             // the geometric player-size cap still limits zoom.
-            if (pair.Value > 0f && Vector2.Distance(player, npc.CurrentPosition) > limit)
+            // Pursuit is independent of weapon reach; only the existing geometric
+            // player-size cap limits how far a selected ship can be framed.
+            if (pair.Key != _combatPursuitId && pair.Value > 0f && Vector2.Distance(player, npc.CurrentPosition) > limit)
             {
                 _combatNear.Remove(pair.Key);
                 continue;
@@ -1409,6 +1458,10 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             return;
         }
 
+        _eventBus.Subscribe<SystemSelectedTargetInfoPanelRequestedEvent2A>(OnCameraNpcSelected);
+        _eventBus.Subscribe<SystemSelectedTargetInfoPanelCloseRequestedEvent2A>(OnCameraNpcSelectionClosed);
+        _eventBus.Subscribe<SystemObjectsPanelRequestedEvent2A>(OnCameraObjectsOpened);
+        _eventBus.Subscribe<SystemObjectsPanelCloseRequestedEvent2A>(OnCameraObjectsClosed);
         _eventBus.Subscribe<StationVisitChangedEvent>(OnStationVisitChanged);
         _eventBus.Subscribe<GalaxyEnteredEvent>(
             OnGalaxyEntered
@@ -1433,6 +1486,10 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         if (_eventBus == null)
             return;
 
+        _eventBus.Unsubscribe<SystemSelectedTargetInfoPanelRequestedEvent2A>(OnCameraNpcSelected);
+        _eventBus.Unsubscribe<SystemSelectedTargetInfoPanelCloseRequestedEvent2A>(OnCameraNpcSelectionClosed);
+        _eventBus.Unsubscribe<SystemObjectsPanelRequestedEvent2A>(OnCameraObjectsOpened);
+        _eventBus.Unsubscribe<SystemObjectsPanelCloseRequestedEvent2A>(OnCameraObjectsClosed);
         _eventBus.Unsubscribe<StationVisitChangedEvent>(OnStationVisitChanged);
         _eventBus.Unsubscribe<GalaxyEnteredEvent>(
             OnGalaxyEntered
@@ -1453,6 +1510,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     {
         if (evt.Inside)
         {
+            _selectedCameraNpcId = null;
             ExitCombatMode();
             _mapCameraController?.FlushZoomPreference();
             _followedNpcId = null; _followedLootId = null;
@@ -1467,6 +1525,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         StarSystemEnteredEvent evt
     )
     {
+        _selectedCameraNpcId = null;
         ExitCombatMode();
         _mapCameraController?.FlushZoomPreference();
         ActivateSystemCameraSafely();
@@ -1476,6 +1535,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         GalaxyEnteredEvent evt
     )
     {
+        _selectedCameraNpcId = null;
         ExitCombatMode();
         _mapCameraController?.FlushZoomPreference();
         _followedNpcId = null;
@@ -1490,6 +1550,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         PlanetEnteredEvent evt
     )
     {
+        _selectedCameraNpcId = null;
         ExitCombatMode();
         _mapCameraController?.FlushZoomPreference();
         _followedNpcId = null;
@@ -1817,7 +1878,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         public Rect viewportBounds;
         public float range;
         public int hull, shield, speed;
-        public bool visible, insideSafe, hasRenderer, assigned;
+        public bool visible, insideSafe, hasRenderer, assigned, pursuit;
     }
 
     [System.Serializable]
@@ -2042,7 +2103,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             system = _gameSessionService?.State?.Player?.CurrentSystemId
         };
         ResolveCombatServices();
-        frame.selectedTarget = _combatAttack?.CurrentTargetNpcId;
+        frame.selectedTarget = ResolveCameraPursuitTarget(frame.system) ?? _combatAttack?.CurrentTargetNpcId;
         if (_combatAttack != null)
             foreach (var pair in _combatAttack.WeaponTargetNpcIdsBySlot)
                 frame.assignments.Add(new CaptureAssignment { slot = pair.Key, npc = pair.Value });
@@ -2068,8 +2129,14 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             foreach (var npc in _npcRuntimeService.Npcs)
             {
                 if (npc == null || !npc.IsAlive || npc.CurrentSystemId != frame.system || npc.IsOnPlanet) continue;
-                bool assigned = _combatRanges.TryGetValue(npc.RuntimeNpcId, out float range);
-                string framing = !IsCombatMode ? "normal" : !assigned ? "unassigned" :
+                bool candidate = _combatRanges.TryGetValue(npc.RuntimeNpcId, out float range);
+                bool assigned = false;
+                foreach (var assignment in frame.assignments)
+                    if (assignment.npc == npc.RuntimeNpcId) { assigned = true; break; }
+                bool pursuit = npc.RuntimeNpcId == frame.selectedTarget &&
+                    (IsCombatMode ? npc.RuntimeNpcId == _combatPursuitId :
+                    npc.RuntimeNpcId == ResolveCameraPursuitTarget(frame.system));
+                string framing = !IsCombatMode ? "normal" : !candidate ? "unassigned" :
                     !_combatNear.Contains(npc.RuntimeNpcId) ? "range_excluded" :
                     _combatFramed.Contains(npc.RuntimeNpcId) ? "included" : "size_cap_excluded";
                 var item = new CaptureShip
@@ -2078,7 +2145,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
                     behavior = npc.CurrentBehavior.ToString(), combatState = npc.CombatState.ToString(),
                     target = npc.CurrentTargetRuntimeNpcId, world = npc.CurrentPosition, statePosition = npc.CurrentPosition,
                     direction = npc.FacingDirection, speed = npc.Speed, hull = npc.CurrentHull, shield = npc.CurrentShield,
-                    framing = framing, range = range, assigned = assigned
+                    framing = framing, range = range, assigned = assigned, pursuit = pursuit
                 };
                 SpriteRenderer renderer = null;
                 if (_combatBinder != null && _combatBinder.TryGetView(npc.RuntimeNpcId, out var view))
@@ -2168,32 +2235,59 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     private void CapturePlayerDamage(PlayerDamagedByNpcEvent evt) => WriteCaptureEvent(new CaptureEvent
     { kind = "player_damage", target = "player", damage = evt.Damage, hull = evt.CurrentHull, shield = evt.CurrentShield });
 
+    private RectTransform _captureTopHud;
+    private GUIStyle _captureButtonStyle, _captureLabelStyle;
+
     private void OnGUI()
     {
         if (!Application.isPlaying || !_isInitialized || !_isSystemCameraActive) return;
-        // Opt-in small debug panel. Use a single toggle when closed.
-        float x = Screen.safeArea.xMin + 8f;
-        float y = Screen.height - Screen.safeArea.yMax + Screen.safeArea.height * .32f;
-        if (_captureActive)
+        // Scale with actual screen width (including high-DPI Android screens).
+        Rect safe = Screen.safeArea;
+        float scale = Mathf.Max(.65f, safe.width / 400f);
+        float x = safe.xMin + 8f * scale;
+        float top = Screen.height - safe.yMax;
+        if (_captureTopHud == null)
+            _captureTopHud = GameObject.Find("SafeAreaRoot_TopHud")?.transform.Find("PF_HudTopRoot") as RectTransform;
+        float y = top + safe.height * .12f;
+        if (_captureTopHud != null && targetCamera != null)
         {
-            // Avoid covering the actual battle with the diagnostic panel.
-            if (GUI.Button(new Rect(x, y, 100, 32), "STOP REC")) StopCombatCapture();
+            float edge = CombatHudEdge(_captureTopHud, true, .88f);
+            y = Screen.height - (targetCamera.pixelRect.yMin + edge * targetCamera.pixelRect.height);
+        }
+        y = Mathf.Clamp(y, top, top + safe.height * .28f) + 8f * scale;
+        float buttonHeight = 48f * scale;
+        float buttonWidth = Mathf.Min(148f * scale, safe.xMax - x - 8f * scale);
+        _captureButtonStyle ??= new GUIStyle(GUI.skin.button);
+        _captureLabelStyle ??= new GUIStyle(GUI.skin.label);
+        _captureButtonStyle.fontSize = Mathf.RoundToInt(21f * scale);
+        _captureButtonStyle.fontStyle = FontStyle.Bold;
+        _captureLabelStyle.fontSize = Mathf.RoundToInt(17f * scale);
+        if (_captureActive || !_captureShown)
+        {
+            Color prior = GUI.backgroundColor;
+            GUI.backgroundColor = _captureActive ? new Color(1f, .45f, .38f) : new Color(.6f, .9f, 1f);
+            bool pressed = GUI.Button(new Rect(x, y, buttonWidth, buttonHeight),
+                _captureActive ? "STOP REC" : "SF REC", _captureButtonStyle);
+            GUI.backgroundColor = prior;
+            if (pressed)
+            {
+                if (_captureActive) StopCombatCapture();
+                else _captureShown = true;
+            }
             return;
         }
-        if (!_captureShown)
-        {
-            if (GUI.Button(new Rect(x, y, 85, 32), "SF REC")) _captureShown = true;
-            return;
-        }
-        GUILayout.BeginArea(new Rect(x, y, Mathf.Min(300f, Screen.width - x - 8f), 150f), GUI.skin.box);
-        GUILayout.Label("Combat Visual Analyzer");
-        GUILayout.Label(_captureStatus);
-        if (GUILayout.Button("Start (10 fps, max 120s)")) StartCombatCapture();
+        float panelWidth = Mathf.Min(360f * scale, safe.xMax - x - 8f * scale);
+        GUILayout.BeginArea(new Rect(x, y, panelWidth, 275f * scale), GUI.skin.box);
+        GUILayout.Label("Combat Visual Analyzer", _captureLabelStyle);
+        GUILayout.Label(_captureStatus, _captureLabelStyle);
+        if (GUILayout.Button("Start (10 fps, max 120s)", _captureButtonStyle, GUILayout.Height(buttonHeight)))
+            StartCombatCapture();
         #if UNITY_EDITOR
-        if (!string.IsNullOrEmpty(_captureArchive) && GUILayout.Button("Show ZIP"))
+        if (!string.IsNullOrEmpty(_captureArchive) &&
+            GUILayout.Button("Show ZIP", _captureButtonStyle, GUILayout.Height(buttonHeight)))
             UnityEditor.EditorUtility.RevealInFinder(_captureArchive);
         #endif
-        if (GUILayout.Button("Hide")) _captureShown = false;
+        if (GUILayout.Button("Hide", _captureButtonStyle, GUILayout.Height(buttonHeight))) _captureShown = false;
         GUILayout.EndArea();
     }
 #endif
