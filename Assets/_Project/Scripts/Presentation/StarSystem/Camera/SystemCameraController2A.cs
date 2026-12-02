@@ -2,6 +2,9 @@ using UnityEngine;
 using System.Collections.Generic;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
 using UnityEngine.UI;
+using UnityEngine.Rendering;
+using UnityEngine.Experimental.Rendering;
+using System.Threading.Tasks;
 #endif
 
 public enum SystemCameraMode2A
@@ -1908,7 +1911,15 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     private string _captureDirectory, _captureArchive, _captureStatus = "";
     private double _captureStart, _captureNextImage;
     private long _captureImageBytes;
-    private int _captureCount, _captureLossFrames;
+    private int _captureCount, _captureLossFrames, _captureSavedImages, _captureDroppedImages;
+    private RenderTexture _captureFullRT, _captureSmallRT;
+    private AsyncGPUReadbackRequest _captureReadback;
+    private bool _captureReadbackPending;
+    private string _capturePendingFile;
+    private int _capturePendingWidth, _capturePendingHeight;
+    private Task<long> _captureEncodeTask;
+    private bool _captureUseAsync;
+    private double _captureEnd;
     private bool _captureActive, _captureShown;
     private const float CaptureMaxSeconds = 120f;
     private const long CaptureMaxBytes = 200L * 1024L * 1024L;
@@ -1929,7 +1940,9 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     [System.Serializable]
     private sealed class CaptureFrame
     {
-        public int frame, width, height;
+        public int frame, width, height, imageWidth, imageHeight;
+        public Vector2 compositionOffset;
+        public float groupCenterErrorX, groupCenterErrorY;
         public double seconds, frameMs, previousCaptureMs;
         public string mode, system, image, selectedTarget;
         public Vector3 camera, desiredCamera;
@@ -1962,7 +1975,8 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     [System.Serializable]
     private sealed class CaptureSummary
     {
-        public int frames, automaticLossFrames;
+        public int frames, automaticLossFrames, savedImages, droppedImages;
+        public bool asyncGpuReadback;
         public double seconds;
         public string unity, platform, version, note;
     }
@@ -1985,7 +1999,9 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             _captureStart = Time.realtimeSinceStartupAsDouble;
             _captureNextImage = _captureStart;
             _captureImageBytes = 0;
-            _captureCount = _captureLossFrames = 0;
+            _captureCount = _captureLossFrames = _captureSavedImages = _captureDroppedImages = 0;
+            _captureUseAsync = SystemInfo.supportsAsyncGPUReadback;
+            _captureEnd = 0;
             _capturePreviousPositions.Clear();
             _capturePreviousSample = 0;
             _captureActive = true;
@@ -2024,6 +2040,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             _captureEvents?.Dispose(); _captureEvents = null;
             return;
         }
+        _captureEnd = Time.realtimeSinceStartupAsDouble;
         _captureActive = false;
         if (_eventBus != null)
         {
@@ -2036,16 +2053,23 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         }
         try
         {
+            // Drain the single in-flight readback/encode before creating the ZIP.
+            try { DrainCaptureImage(true); }
+            finally { ReleaseCaptureTextures(); }
             _captureFrames?.Dispose(); _captureFrames = null;
             _captureEvents?.Dispose(); _captureEvents = null;
             var summary = new CaptureSummary
             {
                 frames = _captureCount, automaticLossFrames = _captureLossFrames,
-                seconds = Time.realtimeSinceStartupAsDouble - _captureStart,
+                seconds = _captureEnd - _captureStart,
+                savedImages = _captureSavedImages, droppedImages = _captureDroppedImages,
+                asyncGpuReadback = _captureUseAsync,
                 unity = Application.unityVersion, platform = Application.platform.ToString(),
                 version = Application.version,
-                note = "10 Hz target JPEG + rendered-frame JSONL; capture can affect timing. " +
-                    "insideSafe uses projected renderer AABB and fixed combat viewport, not pixel occlusion. " +
+                note = "10 Hz target JPEG, max 720x1600, asynchronous readback where supported, bounded encoder + rendered-frame JSONL. " +
+                    "Image names are scheduled frame IDs; an exceptional dropped image may be absent from ZIP. " +
+                    "insideSafe uses projected hull AABB and fixed combat viewport, not pixel occlusion. " +
+                    "Group-center error is normalized screen distance from hull group midpoint to safe viewport center. " +
                     "Excluded range/size targets and manual pan are not automatic framing failures."
             };
             System.IO.File.WriteAllText(System.IO.Path.Combine(_captureDirectory, "summary.json"),
@@ -2095,26 +2119,15 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             {
                 var sample = BuildCaptureFrame(now);
                 sample.previousCaptureMs = previousCost;
+                DrainCaptureImage(false);
                 if (now >= _captureNextImage)
                 {
-                    _captureNextImage = now + .1;
-                    Texture2D texture = null;
-                    try
-                    {
-                        texture = ScreenCapture.CaptureScreenshotAsTexture();
-                        if (texture != null)
-                        {
-                            byte[] bytes = texture.EncodeToJPG(80);
-                            if (bytes != null && _captureImageBytes + bytes.Length <= CaptureMaxBytes)
-                            {
-                                sample.image = "frames/" + sample.frame.ToString("D08") + ".jpg";
-                                System.IO.File.WriteAllBytes(System.IO.Path.Combine(_captureDirectory, sample.image), bytes);
-                                _captureImageBytes += bytes.Length;
-                            }
-                            else _captureImageBytes = CaptureMaxBytes;
-                        }
-                    }
-                    finally { if (texture != null) Destroy(texture); }
+                    _captureNextImage += .1;
+                    if (_captureNextImage <= now) _captureNextImage = now + .1;
+                    if (_captureReadbackPending || _captureEncodeTask != null)
+                        _captureDroppedImages++;
+                    else
+                        ScheduleCaptureImage(sample);
                 }
                 _captureFrames.WriteLine(JsonUtility.ToJson(sample));
                 _captureCount++;
@@ -2129,6 +2142,128 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         }
         _captureCoroutine = null;
         FinishCombatCapture();
+    }
+
+    private void EnsureCaptureTextures(int width, int height, int smallWidth, int smallHeight)
+    {
+        if (_captureFullRT != null && _captureFullRT.width == width && _captureFullRT.height == height &&
+            _captureSmallRT != null && _captureSmallRT.width == smallWidth && _captureSmallRT.height == smallHeight)
+            return;
+        ReleaseCaptureTextures();
+        _captureFullRT = new RenderTexture(width, height, 0, RenderTextureFormat.ARGB32);
+        _captureSmallRT = new RenderTexture(smallWidth, smallHeight, 0, RenderTextureFormat.ARGB32);
+        _captureFullRT.filterMode = FilterMode.Bilinear;
+        _captureSmallRT.filterMode = FilterMode.Bilinear;
+        _captureFullRT.Create();
+        _captureSmallRT.Create();
+    }
+
+    private void ReleaseCaptureTextures()
+    {
+        if (_captureFullRT != null) { _captureFullRT.Release(); Destroy(_captureFullRT); _captureFullRT = null; }
+        if (_captureSmallRT != null) { _captureSmallRT.Release(); Destroy(_captureSmallRT); _captureSmallRT = null; }
+    }
+
+    private void ScheduleCaptureImage(CaptureFrame sample)
+    {
+        if (_captureImageBytes >= CaptureMaxBytes) return;
+        float ratio = Mathf.Min(1f, 720f / Mathf.Max(1, Screen.width), 1600f / Mathf.Max(1, Screen.height));
+        int width = Mathf.Max(1, Mathf.RoundToInt(Screen.width * ratio));
+        int height = Mathf.Max(1, Mathf.RoundToInt(Screen.height * ratio));
+        EnsureCaptureTextures(Screen.width, Screen.height, width, height);
+        ScreenCapture.CaptureScreenshotIntoRenderTexture(_captureFullRT);
+        Graphics.Blit(_captureFullRT, _captureSmallRT);
+        _capturePendingFile = System.IO.Path.Combine(_captureDirectory, "frames/" + sample.frame.ToString("D08") + ".jpg");
+        _capturePendingWidth = width;
+        _capturePendingHeight = height;
+        if (_captureUseAsync)
+        {
+            _captureReadback = AsyncGPUReadback.Request(_captureSmallRT, 0, TextureFormat.RGBA32);
+            _captureReadbackPending = true;
+        }
+        else
+        {
+            // Unsupported GPU: read only the reduced image, not the full Game View.
+            RenderTexture prior = RenderTexture.active;
+            Texture2D texture = null;
+            try
+            {
+                RenderTexture.active = _captureSmallRT;
+                texture = new Texture2D(width, height, TextureFormat.RGBA32, false);
+                texture.ReadPixels(new Rect(0, 0, width, height), 0, 0, false);
+                QueueCaptureEncode(texture.GetRawTextureData());
+            }
+            finally
+            {
+                RenderTexture.active = prior;
+                if (texture != null) Destroy(texture);
+            }
+        }
+        sample.image = "frames/" + sample.frame.ToString("D08") + ".jpg";
+        sample.imageWidth = width;
+        sample.imageHeight = height;
+    }
+
+    private void QueueCaptureEncode(byte[] pixels)
+    {
+        string file = _capturePendingFile;
+        int width = _capturePendingWidth, height = _capturePendingHeight;
+        long remaining = CaptureMaxBytes - _captureImageBytes;
+        // Only managed bytes and Unity's documented thread-safe array encoder
+        // cross the thread boundary. No Texture2D, Camera or scene calls here.
+        _captureEncodeTask = Task.Run(() =>
+        {
+            byte[] jpg = ImageConversion.EncodeArrayToJPG(pixels, GraphicsFormat.R8G8B8A8_UNorm,
+                (uint)width, (uint)height, 0, 75);
+            if (jpg == null || jpg.Length == 0) return 0L;
+            if (jpg.Length > remaining) return -1L;
+            System.IO.File.WriteAllBytes(file, jpg);
+            return (long)jpg.Length;
+        });
+    }
+
+    private void DrainCaptureImage(bool wait)
+    {
+        if (_captureReadbackPending)
+        {
+            if (wait && !_captureReadback.done) _captureReadback.WaitForCompletion();
+            if (_captureReadback.done)
+            {
+                _captureReadbackPending = false;
+                try
+                {
+                    if (_captureReadback.hasError)
+                    {
+                        _captureDroppedImages++;
+                        _captureUseAsync = false;
+                    }
+                    else QueueCaptureEncode(_captureReadback.GetData<byte>().ToArray());
+                }
+                catch (System.Exception ex)
+                {
+                    _captureDroppedImages++;
+                    _captureUseAsync = false;
+                    Debug.LogWarning("Combat Analyzer readback: " + ex.Message);
+                }
+            }
+        }
+        if (_captureEncodeTask == null || (!wait && !_captureEncodeTask.IsCompleted)) return;
+        try
+        {
+            long length = _captureEncodeTask.GetAwaiter().GetResult();
+            if (length > 0) { _captureImageBytes += length; _captureSavedImages++; }
+            else
+            {
+                _captureDroppedImages++;
+                if (length < 0) _captureImageBytes = CaptureMaxBytes;
+            }
+        }
+        catch (System.Exception ex)
+        {
+            _captureDroppedImages++;
+            Debug.LogWarning("Combat Analyzer encode: " + ex.Message);
+        }
+        finally { _captureEncodeTask = null; }
     }
 
     private CaptureFrame BuildCaptureFrame(double now)
@@ -2200,6 +2335,25 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
                     frame.automaticLoss = true;
                 frame.ships.Add(item);
             }
+        if (IsCombatMode)
+        {
+            Vector2 min = new Vector2(player.viewportBounds.xMin, player.viewportBounds.yMin);
+            Vector2 max = new Vector2(player.viewportBounds.xMax, player.viewportBounds.yMax);
+            bool included = false;
+            foreach (var item in frame.ships)
+            {
+                if (item.framing != "included" || !item.hasRenderer) continue;
+                min = Vector2.Min(min, new Vector2(item.viewportBounds.xMin, item.viewportBounds.yMin));
+                max = Vector2.Max(max, new Vector2(item.viewportBounds.xMax, item.viewportBounds.yMax));
+                included = true;
+            }
+            if (included)
+            {
+                frame.compositionOffset = (min + max) * .5f - frame.viewport.center;
+                frame.groupCenterErrorX = Mathf.Abs(frame.compositionOffset.x);
+                frame.groupCenterErrorY = Mathf.Abs(frame.compositionOffset.y);
+            }
+        }
         _capturePreviousSample = now;
         return frame;
     }
