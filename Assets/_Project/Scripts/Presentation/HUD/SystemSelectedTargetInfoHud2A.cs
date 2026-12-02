@@ -60,7 +60,7 @@ public sealed class SystemSelectedTargetInfoHud2A :
             _combatHudMode = true;
             _combatCollapsed = true;
             EnsureCombatHeader();
-            ShowTarget(targetId, SystemGameplayTargetType.Enemy);
+            ShowTarget(targetId, ResolveCombatInfoTargetType(targetId));
         }
         else
         {
@@ -75,8 +75,16 @@ public sealed class SystemSelectedTargetInfoHud2A :
     public void EnsureCombatInfoTarget(string targetId)
     {
         if (!_combatHudMode || string.IsNullOrEmpty(targetId)) return;
-        if (panelRoot == null || !panelRoot.activeSelf || string.IsNullOrEmpty(_currentTargetId))
-            ShowTarget(targetId, SystemGameplayTargetType.Enemy);
+        if (panelRoot == null || !panelRoot.activeSelf || _currentTargetId != targetId)
+            ShowTarget(targetId, ResolveCombatInfoTargetType(targetId));
+    }
+
+    private SystemGameplayTargetType ResolveCombatInfoTargetType(string targetId)
+    {
+        if (!string.IsNullOrEmpty(targetId) && _npcRuntimeService != null &&
+            _npcRuntimeService.TryGetNpc(targetId, out var npc) && npc != null && !npc.IsHostileToPlayer)
+            return SystemGameplayTargetType.Ally;
+        return SystemGameplayTargetType.Enemy;
     }
 
     private void EnsureCombatHeader()
