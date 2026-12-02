@@ -77,6 +77,10 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     private readonly List<SystemNpcRuntimeState> _combatCandidates = new();
     private readonly Vector3[] _combatCorners = new Vector3[4];
     private Vector2 _combatSortOrigin;
+    private readonly HashSet<string> _combatFramed = new();
+    private readonly HashSet<string> _combatPreviousFramed = new();
+    private Vector2 _combatPreviousMin, _combatPreviousMax;
+    private float _combatPreviousTime = -1f;
 
     public bool IsCombatMode => mode == SystemCameraMode2A.Combat;
     public SystemCameraMode2A Mode => mode;
@@ -299,6 +303,9 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
     private void OnDestroy()
     {
+        #if UNITY_EDITOR || DEVELOPMENT_BUILD
+        StopCombatCapture();
+        #endif
         ExitCombatMode();
         UnsubscribeFromEvents();
     }
@@ -762,6 +769,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         _combatPanUntil = 0f;
         _zoomInSince = -1f;
         _combatNear.Clear(); _combatSeen.Clear();
+        _combatFramed.Clear(); _combatPreviousFramed.Clear(); _combatPreviousTime = -1f;
         _combatPlayerSprite = shipTarget != null ? shipTarget.GetComponentInChildren<SpriteRenderer>() : null;
         if (_combatPlayerSprite == null)
         {
@@ -806,6 +814,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         if (_combatInfoHud != null) _combatInfoHud.SetCombatHudMode(false, null);
         _combatWeaponHud = null; _combatThreatHud = null; _combatInfoHud = null;
         _combatRanges.Clear(); _combatNear.Clear(); _combatSeen.Clear(); _combatCandidates.Clear();
+        _combatFramed.Clear(); _combatPreviousFramed.Clear(); _combatPreviousTime = -1f;
         _cameraVelocity = Vector3.zero; _zoomVelocity = 0f;
         _combatMoveVelocity = Vector3.zero; _combatZoomVelocity = 0f;
         _combatManualPanning = false; _combatPanUntil = 0f;
@@ -893,6 +902,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         _combatNear.RemoveWhere(id => !_combatRanges.ContainsKey(id));
         _combatSeen.RemoveWhere(id => !_combatRanges.ContainsKey(id));
         _combatCandidates.Clear();
+        _combatFramed.Clear();
         foreach (var pair in _combatRanges)
         {
             if (!_npcRuntimeService.TryGetNpc(pair.Key, out var npc)) continue;
@@ -939,6 +949,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             }
             if (CombatRequiredZoom(nextMin, nextMax) > maxZoom) continue;
             min = nextMin; max = nextMax;
+            _combatFramed.Add(npc.RuntimeNpcId);
             hasFittingEnemy = true;
         }
         // If a target is assigned but none fit the 10% player-size limit,
@@ -948,9 +959,30 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         {
             min = closestMin; max = closestMax;
         }
-        float required = hasFittingEnemy
-            ? Mathf.Min(maxZoom, CombatRequiredZoom(min, max))
-            : maxZoom;
+        // Only forecast when the selected set is stable; never use prediction
+        // to drop a target that fits now or violate the existing player-size cap.
+        float hardRequired = hasFittingEnemy ? CombatRequiredZoom(min, max) :
+            CombatRequiredZoom(player - playerRadius, player + playerRadius);
+        float required = hasFittingEnemy ? hardRequired : maxZoom;
+        Vector2 predictedMin = min, predictedMax = max;
+        float now = Time.unscaledTime;
+        float elapsed = now - _combatPreviousTime;
+        if (hasFittingEnemy && _combatPreviousTime >= 0f && elapsed > .001f && elapsed < .2f &&
+            _combatPreviousFramed.SetEquals(_combatFramed))
+        {
+            const float lead = .35f;
+            predictedMin = Vector2.Min(min, min + (min - _combatPreviousMin) * (lead / elapsed));
+            predictedMax = Vector2.Max(max, max + (max - _combatPreviousMax) * (lead / elapsed));
+            required = Mathf.Max(required, Mathf.Min(maxZoom, CombatRequiredZoom(predictedMin, predictedMax)));
+        }
+        _combatPreviousMin = min; _combatPreviousMax = max; _combatPreviousTime = now;
+        _combatPreviousFramed.Clear();
+        _combatPreviousFramed.UnionWith(_combatFramed);
+        #if UNITY_EDITOR || DEVELOPMENT_BUILD
+        _captureRequiredZoom = hardRequired;
+        _captureDesiredZoom = required;
+        _captureMaxZoom = maxZoom;
+        #endif
         float dt = Mathf.Max(0f, Time.unscaledDeltaTime);
         float current = targetCamera.orthographicSize;
         float desired = current;
@@ -970,10 +1002,18 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         float zoom = Mathf.SmoothDamp(current, desired, ref _combatZoomVelocity,
             desired > current ? cameraConfig.CombatZoomOutSmoothTime : cameraConfig.CombatZoomInSmoothTime,
             Mathf.Infinity, dt);
-        // Hard limit: never sacrifice the minimum player ship size for a distant enemy.
+        // Smooth zoom is preferred, but must never delay a geometrically
+        // possible fit. Manual pan keeps its existing priority.
+        bool manual = _combatManualPanning || Time.unscaledTime < _combatPanUntil;
+        if (!manual && zoom < hardRequired && hardRequired <= maxZoom)
+        {
+            zoom = hardRequired;
+            _combatZoomVelocity = 0f;
+        }
+        // Never sacrifice the minimum player ship size for a distant enemy.
         targetCamera.orthographicSize = Mathf.Clamp(zoom, .01f, maxZoom);
         // Keep combat zoom automatic, but give manual pan priority over automatic centering.
-        if (_combatManualPanning || Time.unscaledTime < _combatPanUntil)
+        if (manual)
         {
             _combatMoveVelocity = Vector3.zero;
             targetCamera.transform.position = ClampCameraPosition(targetCamera.transform.position);
@@ -997,13 +1037,33 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         }
         Vector3 smooth = Vector3.SmoothDamp(actual, desiredPosition, ref _combatMoveVelocity,
             cameraConfig.CombatMoveSmoothTime, Mathf.Infinity, dt);
-        // The player has priority even during the smooth camera transition.
-        float xMin = player.x + playerRadius.x - (_combatViewport.xMax - .5f) * width;
-        float xMax = player.x - playerRadius.x - (_combatViewport.xMin - .5f) * width;
-        float yMin = player.y + playerRadius.y - (_combatViewport.yMax - .5f) * height;
-        float yMax = player.y - playerRadius.y - (_combatViewport.yMin - .5f) * height;
-        if (xMin <= xMax) smooth.x = Mathf.Clamp(smooth.x, xMin, xMax);
-        if (yMin <= yMax) smooth.y = Mathf.Clamp(smooth.y, yMin, yMax);
+        // Clamp to the feasible center interval for ALL admitted ships.
+        // If they cannot fit under the agreed zoom cap, preserve player priority.
+        Vector2 safeMin = hasFittingEnemy && hardRequired <= targetCamera.orthographicSize
+            ? min : player - playerRadius;
+        Vector2 safeMax = hasFittingEnemy && hardRequired <= targetCamera.orthographicSize
+            ? max : player + playerRadius;
+        float xMin = safeMax.x - (_combatViewport.xMax - .5f) * width;
+        float xMax = safeMin.x - (_combatViewport.xMin - .5f) * width;
+        float yMin = safeMax.y - (_combatViewport.yMax - .5f) * height;
+        float yMax = safeMin.y - (_combatViewport.yMin - .5f) * height;
+        if (xMin <= xMax)
+        {
+            float x = Mathf.Clamp(smooth.x, xMin, xMax);
+            if (x != smooth.x) _combatMoveVelocity.x = 0f;
+            smooth.x = x;
+        }
+        else { smooth.x = (xMin + xMax) * .5f; _combatMoveVelocity.x = 0f; }
+        if (yMin <= yMax)
+        {
+            float y = Mathf.Clamp(smooth.y, yMin, yMax);
+            if (y != smooth.y) _combatMoveVelocity.y = 0f;
+            smooth.y = y;
+        }
+        else { smooth.y = (yMin + yMax) * .5f; _combatMoveVelocity.y = 0f; }
+        #if UNITY_EDITOR || DEVELOPMENT_BUILD
+        _captureDesiredPosition = desiredPosition;
+        #endif
         targetCamera.transform.position = smooth;
     }
 
@@ -1728,4 +1788,383 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
         return null;
     }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    // Developer-only recorder. No scene wiring, saves, combat-state mutation
+    // or production UI. Capture the actual composed Game View at end of frame.
+    private float _captureRequiredZoom, _captureDesiredZoom, _captureMaxZoom;
+    private Vector3 _captureDesiredPosition;
+    private System.IO.StreamWriter _captureFrames, _captureEvents;
+    private Coroutine _captureCoroutine;
+    private string _captureDirectory, _captureArchive, _captureStatus = "";
+    private double _captureStart, _captureNextImage;
+    private long _captureImageBytes;
+    private int _captureCount, _captureLossFrames;
+    private bool _captureActive, _captureShown;
+    private const float CaptureMaxSeconds = 120f;
+    private const long CaptureMaxBytes = 200L * 1024L * 1024L;
+    private readonly Dictionary<string, Vector3> _capturePreviousPositions = new();
+    private double _capturePreviousSample;
+
+    [System.Serializable]
+    private sealed class CaptureShip
+    {
+        public string id, name, type, behavior, combatState, target, framing;
+        public Vector3 world, statePosition, direction, velocity;
+        public Rect viewportBounds;
+        public float range;
+        public int hull, shield, speed;
+        public bool visible, insideSafe, hasRenderer, assigned;
+    }
+
+    [System.Serializable]
+    private sealed class CaptureFrame
+    {
+        public int frame, width, height;
+        public double seconds, frameMs, previousCaptureMs;
+        public string mode, system, image, selectedTarget;
+        public Vector3 camera, desiredCamera;
+        public Quaternion cameraRotation;
+        public float zoom, requiredZoom, desiredZoom, maxZoom;
+        public Rect viewport, cameraPixelRect;
+        public bool manualPan, automaticLoss;
+        public List<CaptureShip> ships = new();
+        public List<CaptureAssignment> assignments = new();
+    }
+
+    [System.Serializable]
+    private sealed class CaptureAssignment
+    {
+        public int slot;
+        public string npc;
+    }
+
+    [System.Serializable]
+    private sealed class CaptureEvent
+    {
+        public int frame, damage, hull, shield;
+        public double seconds;
+        public string kind, actor, target, weapon;
+        public Vector3 position;
+    }
+
+    [System.Serializable]
+    private sealed class CaptureSummary
+    {
+        public int frames, automaticLossFrames;
+        public double seconds;
+        public string unity, platform, version, note;
+    }
+
+    [ContextMenu("Combat Analyzer/Start recording")]
+    private void StartCombatCapture()
+    {
+        if (!Application.isPlaying || _captureActive || !_isInitialized || !_isSystemCameraActive ||
+            targetCamera == null || _eventBus == null) return;
+        try
+        {
+            string root = System.IO.Path.Combine(Application.persistentDataPath, "CombatVisualAnalyzer");
+            _captureDirectory = System.IO.Path.Combine(root,
+                System.DateTime.UtcNow.ToString("yyyyMMdd_HHmmss_fff") + "_" + System.Guid.NewGuid().ToString("N").Substring(0, 6));
+            System.IO.Directory.CreateDirectory(_captureDirectory);
+            System.IO.Directory.CreateDirectory(System.IO.Path.Combine(_captureDirectory, "frames"));
+            _captureFrames = new System.IO.StreamWriter(System.IO.Path.Combine(_captureDirectory, "telemetry.jsonl"));
+            _captureEvents = new System.IO.StreamWriter(System.IO.Path.Combine(_captureDirectory, "events.jsonl"));
+            _captureArchive = null;
+            _captureStart = Time.realtimeSinceStartupAsDouble;
+            _captureNextImage = _captureStart;
+            _captureImageBytes = 0;
+            _captureCount = _captureLossFrames = 0;
+            _capturePreviousPositions.Clear();
+            _capturePreviousSample = 0;
+            _captureActive = true;
+            _captureStatus = "REC";
+            _eventBus.Subscribe<SystemNpcWeaponFiredEvent>(CaptureNpcFire);
+            _eventBus.Subscribe<SystemNpcProjectileHitEvent>(CaptureNpcHit);
+            _eventBus.Subscribe<SystemNpcDamagedEvent>(CaptureNpcDamage);
+            _eventBus.Subscribe<PlayerDamagedByNpcEvent>(CapturePlayerDamage);
+            _captureCoroutine = StartCoroutine(CaptureCombatFrames());
+        }
+        catch (System.Exception ex)
+        {
+            Debug.LogWarning("Combat Analyzer start: " + ex.Message);
+            StopCombatCapture();
+        }
+    }
+
+    [ContextMenu("Combat Analyzer/Stop and export ZIP")]
+    private void StopCombatCapture()
+    {
+        if (_captureCoroutine != null)
+        {
+            StopCoroutine(_captureCoroutine);
+            _captureCoroutine = null;
+        }
+        FinishCombatCapture();
+    }
+
+    private void FinishCombatCapture()
+    {
+        if (!_captureActive)
+        {
+            _captureFrames?.Dispose(); _captureFrames = null;
+            _captureEvents?.Dispose(); _captureEvents = null;
+            return;
+        }
+        _captureActive = false;
+        if (_eventBus != null)
+        {
+            _eventBus.Unsubscribe<SystemNpcWeaponFiredEvent>(CaptureNpcFire);
+            _eventBus.Unsubscribe<SystemNpcProjectileHitEvent>(CaptureNpcHit);
+            _eventBus.Unsubscribe<SystemNpcDamagedEvent>(CaptureNpcDamage);
+            _eventBus.Unsubscribe<PlayerDamagedByNpcEvent>(CapturePlayerDamage);
+        }
+        try
+        {
+            _captureFrames?.Dispose(); _captureFrames = null;
+            _captureEvents?.Dispose(); _captureEvents = null;
+            var summary = new CaptureSummary
+            {
+                frames = _captureCount, automaticLossFrames = _captureLossFrames,
+                seconds = Time.realtimeSinceStartupAsDouble - _captureStart,
+                unity = Application.unityVersion, platform = Application.platform.ToString(),
+                version = Application.version,
+                note = "10 Hz target JPEG + rendered-frame JSONL; capture can affect timing. " +
+                    "insideSafe uses projected renderer AABB and fixed combat viewport, not pixel occlusion. " +
+                    "Excluded range/size targets and manual pan are not automatic framing failures."
+            };
+            System.IO.File.WriteAllText(System.IO.Path.Combine(_captureDirectory, "summary.json"),
+                JsonUtility.ToJson(summary, true));
+            string archive = _captureDirectory + ".zip";
+            // Store already-compressed JPEGs without recompressing. Keep source
+            // files if export fails so diagnostics are recoverable.
+            using (var stream = System.IO.File.Create(archive))
+            using (var zip = new System.IO.Compression.ZipArchive(stream, System.IO.Compression.ZipArchiveMode.Create))
+            {
+                foreach (string file in System.IO.Directory.GetFiles(_captureDirectory, "*", System.IO.SearchOption.AllDirectories))
+                {
+                    string relative = file.Substring(_captureDirectory.Length + 1).Replace('\\', '/');
+                    var entry = zip.CreateEntry(relative, file.EndsWith(".jpg")
+                        ? System.IO.Compression.CompressionLevel.NoCompression
+                        : System.IO.Compression.CompressionLevel.Fastest);
+                    using (var input = System.IO.File.OpenRead(file))
+                    using (var output = entry.Open()) input.CopyTo(output);
+                }
+            }
+            _captureArchive = archive;
+            _captureStatus = "ZIP saved";
+            Debug.Log("Combat Analyzer ZIP: " + archive);
+            try { System.IO.Directory.Delete(_captureDirectory, true); }
+            catch (System.Exception cleanup) { Debug.LogWarning("Combat Analyzer cleanup: " + cleanup.Message); }
+        }
+        catch (System.Exception ex)
+        {
+            _captureStatus = "Export failed (raw files kept)";
+            Debug.LogWarning("Combat Analyzer export failed; raw folder: " + _captureDirectory + " / " + ex.Message);
+        }
+    }
+
+    private System.Collections.IEnumerator CaptureCombatFrames()
+    {
+        var end = new WaitForEndOfFrame();
+        double previousCost = 0;
+        while (_captureActive)
+        {
+            yield return end;
+            if (!_captureActive) break;
+            double now = Time.realtimeSinceStartupAsDouble;
+            if (!_isSystemCameraActive || targetCamera == null || now - _captureStart >= CaptureMaxSeconds ||
+                _captureImageBytes >= CaptureMaxBytes)
+                break;
+            try
+            {
+                var sample = BuildCaptureFrame(now);
+                sample.previousCaptureMs = previousCost;
+                if (now >= _captureNextImage)
+                {
+                    _captureNextImage = now + .1;
+                    Texture2D texture = null;
+                    try
+                    {
+                        texture = ScreenCapture.CaptureScreenshotAsTexture();
+                        if (texture != null)
+                        {
+                            byte[] bytes = texture.EncodeToJPG(80);
+                            if (bytes != null && _captureImageBytes + bytes.Length <= CaptureMaxBytes)
+                            {
+                                sample.image = "frames/" + sample.frame.ToString("D08") + ".jpg";
+                                System.IO.File.WriteAllBytes(System.IO.Path.Combine(_captureDirectory, sample.image), bytes);
+                                _captureImageBytes += bytes.Length;
+                            }
+                            else _captureImageBytes = CaptureMaxBytes;
+                        }
+                    }
+                    finally { if (texture != null) Destroy(texture); }
+                }
+                _captureFrames.WriteLine(JsonUtility.ToJson(sample));
+                _captureCount++;
+                if (sample.automaticLoss) _captureLossFrames++;
+                previousCost = (Time.realtimeSinceStartupAsDouble - now) * 1000;
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogWarning("Combat Analyzer capture: " + ex.Message);
+                break;
+            }
+        }
+        _captureCoroutine = null;
+        FinishCombatCapture();
+    }
+
+    private CaptureFrame BuildCaptureFrame(double now)
+    {
+        var frame = new CaptureFrame
+        {
+            frame = Time.frameCount, seconds = now - _captureStart, frameMs = Time.unscaledDeltaTime * 1000,
+            width = Screen.width, height = Screen.height,
+            camera = targetCamera.transform.position, cameraRotation = targetCamera.transform.rotation,
+            cameraPixelRect = targetCamera.pixelRect, zoom = targetCamera.orthographicSize, mode = mode.ToString(),
+            viewport = IsCombatMode ? _combatViewport : new Rect(0, 0, 1, 1),
+            manualPan = IsCombatMode && (_combatManualPanning || Time.unscaledTime < _combatPanUntil),
+            requiredZoom = IsCombatMode ? _captureRequiredZoom : 0f,
+            desiredZoom = IsCombatMode ? _captureDesiredZoom : 0f,
+            maxZoom = IsCombatMode ? _captureMaxZoom : 0f,
+            desiredCamera = IsCombatMode ? _captureDesiredPosition : targetCamera.transform.position,
+            system = _gameSessionService?.State?.Player?.CurrentSystemId
+        };
+        ResolveCombatServices();
+        frame.selectedTarget = _combatAttack?.CurrentTargetNpcId;
+        if (_combatAttack != null)
+            foreach (var pair in _combatAttack.WeaponTargetNpcIdsBySlot)
+                frame.assignments.Add(new CaptureAssignment { slot = pair.Key, npc = pair.Value });
+        if (_combatPlayerSprite == null)
+        {
+            _combatPlayerSprite = shipTarget != null ? shipTarget.GetComponentInChildren<SpriteRenderer>() : null;
+            if (_combatPlayerSprite == null)
+                _combatPlayerSprite = FindFirstObjectByType<PlayerSystemMapShipView>()?.GetComponentInChildren<SpriteRenderer>();
+        }
+        if (_combatBinder == null) _combatBinder = FindFirstObjectByType<SystemNpcViewBinder>();
+        var ship = _gameSessionService?.State?.Player?.PlayerShipState?.GetActiveShip();
+        var player = new CaptureShip
+        {
+            id = "player", type = "Player", framing = "player", world = GetShipTargetPosition(),
+            statePosition = GetShipTargetPosition(), hull = ship != null ? ship.CurrentHull : 0,
+            shield = ship != null ? ship.CurrentShield : 0
+        };
+        ProjectCaptureShip(player, _combatPlayerSprite, frame.viewport, now);
+        frame.ships.Add(player);
+        if (IsCombatMode && !frame.manualPan && player.hasRenderer && !player.insideSafe)
+            frame.automaticLoss = true;
+        if (_npcRuntimeService != null && !string.IsNullOrEmpty(frame.system))
+            foreach (var npc in _npcRuntimeService.Npcs)
+            {
+                if (npc == null || !npc.IsAlive || npc.CurrentSystemId != frame.system || npc.IsOnPlanet) continue;
+                bool assigned = _combatRanges.TryGetValue(npc.RuntimeNpcId, out float range);
+                string framing = !IsCombatMode ? "normal" : !assigned ? "unassigned" :
+                    !_combatNear.Contains(npc.RuntimeNpcId) ? "range_excluded" :
+                    _combatFramed.Contains(npc.RuntimeNpcId) ? "included" : "size_cap_excluded";
+                var item = new CaptureShip
+                {
+                    id = npc.RuntimeNpcId, name = npc.DisplayName, type = npc.NpcType.ToString(),
+                    behavior = npc.CurrentBehavior.ToString(), combatState = npc.CombatState.ToString(),
+                    target = npc.CurrentTargetRuntimeNpcId, world = npc.CurrentPosition, statePosition = npc.CurrentPosition,
+                    direction = npc.FacingDirection, speed = npc.Speed, hull = npc.CurrentHull, shield = npc.CurrentShield,
+                    framing = framing, range = range, assigned = assigned
+                };
+                SpriteRenderer renderer = null;
+                if (_combatBinder != null && _combatBinder.TryGetView(npc.RuntimeNpcId, out var view))
+                    renderer = view.GetComponentInChildren<SpriteRenderer>();
+                ProjectCaptureShip(item, renderer, frame.viewport, now);
+                if (IsCombatMode && !frame.manualPan && framing == "included" && (!item.hasRenderer || !item.insideSafe))
+                    frame.automaticLoss = true;
+                frame.ships.Add(item);
+            }
+        _capturePreviousSample = now;
+        return frame;
+    }
+
+    private void ProjectCaptureShip(CaptureShip ship, SpriteRenderer renderer, Rect safe, double now)
+    {
+        ship.hasRenderer = renderer != null && renderer.sprite != null;
+        if (ship.hasRenderer)
+        {
+            Bounds bounds = renderer.bounds;
+            ship.world = bounds.center;
+            if (ship.id == "player") ship.direction = renderer.transform.up;
+            Vector2 min = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
+            Vector2 max = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
+            bool inFront = true;
+            for (int i = 0; i < 8; i++)
+            {
+                var p = targetCamera.WorldToViewportPoint(bounds.center + Vector3.Scale(bounds.extents,
+                    new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1)));
+                min = Vector2.Min(min, p);
+                max = Vector2.Max(max, p);
+                inFront &= p.z > 0;
+            }
+            ship.viewportBounds = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+            bool drawn = renderer.enabled && renderer.gameObject.activeInHierarchy && !renderer.forceRenderingOff;
+            ship.visible = drawn && inFront && max.x >= 0 && min.x <= 1 && max.y >= 0 && min.y <= 1;
+            const float epsilon = .0001f;
+            ship.insideSafe = drawn && inFront && min.x >= safe.xMin - epsilon && max.x <= safe.xMax + epsilon &&
+                min.y >= safe.yMin - epsilon && max.y <= safe.yMax + epsilon;
+        }
+        if (_capturePreviousPositions.TryGetValue(ship.id, out var previous) && now > _capturePreviousSample)
+            ship.velocity = (ship.world - previous) / (float)(now - _capturePreviousSample);
+        _capturePreviousPositions[ship.id] = ship.world;
+    }
+
+    private void WriteCaptureEvent(CaptureEvent evt)
+    {
+        if (!_captureActive || _captureEvents == null) return;
+        try
+        {
+            evt.frame = Time.frameCount;
+            evt.seconds = Time.realtimeSinceStartupAsDouble - _captureStart;
+            _captureEvents.WriteLine(JsonUtility.ToJson(evt));
+        }
+        catch (System.Exception ex) { Debug.LogWarning("Combat Analyzer event: " + ex.Message); }
+    }
+
+    private void CaptureNpcFire(SystemNpcWeaponFiredEvent evt) => WriteCaptureEvent(new CaptureEvent
+    { kind = "npc_fire", actor = evt.ShooterNpcId, target = evt.TargetNpcId, weapon = evt.WeaponConfigId, damage = evt.Damage, position = evt.StartPosition });
+    private void CaptureNpcHit(SystemNpcProjectileHitEvent evt) => WriteCaptureEvent(new CaptureEvent
+    { kind = "npc_hit", actor = evt.ShooterNpcId, target = evt.TargetNpcId, damage = evt.Damage, position = evt.HitPosition });
+    private void CaptureNpcDamage(SystemNpcDamagedEvent evt) => WriteCaptureEvent(new CaptureEvent
+    { kind = "npc_damage", target = evt.RuntimeNpcId, damage = evt.Damage, hull = evt.CurrentHull, shield = evt.CurrentShield });
+    private void CapturePlayerDamage(PlayerDamagedByNpcEvent evt) => WriteCaptureEvent(new CaptureEvent
+    { kind = "player_damage", target = "player", damage = evt.Damage, hull = evt.CurrentHull, shield = evt.CurrentShield });
+
+    private void OnGUI()
+    {
+        if (!Application.isPlaying || !_isInitialized || !_isSystemCameraActive) return;
+        // Opt-in small debug panel. Use a single toggle when closed.
+        float x = Screen.safeArea.xMin + 8f;
+        float y = Screen.height - Screen.safeArea.yMax + Screen.safeArea.height * .32f;
+        if (!_captureShown && !_captureActive)
+        {
+            if (GUI.Button(new Rect(x, y, 85, 32), "SF REC")) _captureShown = true;
+            return;
+        }
+        GUILayout.BeginArea(new Rect(x, y, Mathf.Min(300f, Screen.width - x - 8f), 150f), GUI.skin.box);
+        GUILayout.Label("Combat Visual Analyzer");
+        if (_captureActive)
+        {
+            GUILayout.Label("REC " + (Time.realtimeSinceStartupAsDouble - _captureStart).ToString("F1") + "s");
+            if (GUILayout.Button("Stop / export ZIP")) StopCombatCapture();
+        }
+        else
+        {
+            GUILayout.Label(_captureStatus);
+            if (GUILayout.Button("Start (10 fps, max 120s)")) StartCombatCapture();
+            #if UNITY_EDITOR
+            if (!string.IsNullOrEmpty(_captureArchive) && GUILayout.Button("Show ZIP"))
+                UnityEditor.EditorUtility.RevealInFinder(_captureArchive);
+            #endif
+            if (GUILayout.Button("Hide")) _captureShown = false;
+        }
+        GUILayout.EndArea();
+    }
+#endif
+
 }
