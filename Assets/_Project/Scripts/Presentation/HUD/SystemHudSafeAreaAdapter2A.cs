@@ -346,6 +346,13 @@ public sealed class SystemHudSafeAreaAdapter2A :
         int bottomProfile = GetReviewedBottomProfile(effectiveSafeArea, screenWidth, screenHeight);
         bool legacyFullScreen = (reviewedTopProfilesOnly && topProfile == 0) ||
             (reviewedBottomProfilesOnly && bottomProfile == 0);
+        // Only the two opted-in GalaxyScene HUD adapters use responsive
+        // geometry on previously unreviewed screens. Preserve reviewed profiles
+        // and all non-galaxy HUD behavior exactly.
+        if (useGalaxyReferenceTypography &&
+            GalaxySectorVisualFitter2A.GetEffectivePanoramaProfile(effectiveSafeArea, screenWidth, screenHeight)
+                == GalaxySectorVisualFitter2A.AdaptivePanoramaProfile)
+            legacyFullScreen = false;
         if (legacyFullScreen)
         {
             normalizedMinX = normalizedMinY = 0f;
@@ -449,7 +456,7 @@ public sealed class SystemHudSafeAreaAdapter2A :
     // Only the two explicitly opted-in GalaxyScene adapters use this rule.
     private void ApplyGalaxyReferenceTypography(Rect area, int width, int height)
     {
-        int profile = GalaxySectorVisualFitter2A.GetPanoramaProfile(area, width, height);
+        int profile = GalaxySectorVisualFitter2A.GetEffectivePanoramaProfile(area, width, height);
         float factor = profile == 0 || profile == 7 ? 1f :
             Mathf.Min(1f, Mathf.Sqrt((float)width / height / (1440f / 3120f)));
         var hud = transform.Find("PF_HudTopRoot") ?? transform.Find("PF_GalaxyHudBottomRoot");
