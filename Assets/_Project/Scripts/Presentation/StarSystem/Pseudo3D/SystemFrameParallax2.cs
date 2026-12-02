@@ -28,6 +28,9 @@ public sealed class SystemFrameParallax2 : MonoBehaviour
         [HideInInspector]
         public Vector3 baseLocalPosition;
         [NonSerialized] public Vector3 baseLocalScale;
+        [NonSerialized] public SpriteRenderer spriteRenderer;
+        [NonSerialized] public Color baseColor;
+        [NonSerialized] public bool isNebula;
     }
 
     [Header("Target")]
@@ -54,6 +57,8 @@ public sealed class SystemFrameParallax2 : MonoBehaviour
     private bool _initialized;
     private SystemCameraController2A _combatCamera;
     private const float CombatBackgroundReferenceZoom = 650f;
+    private const float CombatNebulaBrightness = .75f;
+    private float _nebulaBrightness = 1f;
 
     private void Start()
     {
@@ -133,6 +138,9 @@ public sealed class SystemFrameParallax2 : MonoBehaviour
 
             layer.baseLocalPosition = layer.layer.localPosition;
             layer.baseLocalScale = layer.layer.localScale;
+            layer.spriteRenderer = layer.layer.GetComponent<SpriteRenderer>();
+            if (layer.spriteRenderer != null) layer.baseColor = layer.spriteRenderer.color;
+            layer.isNebula = string.Equals(layer.debugName, "Nebula", StringComparison.OrdinalIgnoreCase);
         }
     }
 
@@ -149,6 +157,8 @@ public sealed class SystemFrameParallax2 : MonoBehaviour
         if (_combatCamera == null) _combatCamera = FindFirstObjectByType<SystemCameraController2A>();
         bool combat = _combatCamera != null && _combatCamera.IsCombatMode && targetCamera != null;
         float combatScale = combat ? Mathf.Min(1f, cameraSize / CombatBackgroundReferenceZoom) : 1f;
+        _nebulaBrightness = Mathf.MoveTowards(_nebulaBrightness, combat ? CombatNebulaBrightness : 1f,
+            Time.unscaledDeltaTime * 2f);
 
         float maxOffset = Mathf.Max(
             1f,
@@ -213,6 +223,12 @@ public sealed class SystemFrameParallax2 : MonoBehaviour
             }
             layer.layer.localScale = scale;
             layer.layer.localPosition = position;
+            if (layer.isNebula && layer.spriteRenderer != null)
+            {
+                Color color = layer.baseColor;
+                color.r *= _nebulaBrightness; color.g *= _nebulaBrightness; color.b *= _nebulaBrightness;
+                layer.spriteRenderer.color = color;
+            }
 
             if (debugLogs)
             {
@@ -227,6 +243,15 @@ public sealed class SystemFrameParallax2 : MonoBehaviour
                     " | useMaxOffset = " + useMaxOffset);
             }
         }
+    }
+
+    private void OnDisable()
+    {
+        _nebulaBrightness = 1f;
+        if (!_initialized || layers == null) return;
+        foreach (var layer in layers)
+            if (layer != null && layer.isNebula && layer.spriteRenderer != null)
+                layer.spriteRenderer.color = layer.baseColor;
     }
 
     private float GetCameraSize()
