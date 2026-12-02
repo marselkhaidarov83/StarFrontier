@@ -1,5 +1,8 @@
 using UnityEngine;
 using System.Collections.Generic;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+using UnityEngine.UI;
+#endif
 
 public enum SystemCameraMode2A
 {
@@ -307,6 +310,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     {
         #if UNITY_EDITOR || DEVELOPMENT_BUILD
         StopCombatCapture();
+        if (_captureCanvas != null) Destroy(_captureCanvas.gameObject);
         #endif
         ExitCombatMode();
         UnsubscribeFromEvents();
@@ -361,6 +365,9 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         }
         finally
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            RefreshCaptureUI();
+#endif
             VisualUpdatePerfLog.LogIfSlow(
                 "SystemCameraController2A.LateUpdate",
                 startedAt,
@@ -2243,13 +2250,103 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     private void CapturePlayerDamage(PlayerDamagedByNpcEvent evt) => WriteCaptureEvent(new CaptureEvent
     { kind = "player_damage", target = "player", damage = evt.Damage, hull = evt.CurrentHull, shield = evt.CurrentShield });
 
-    private RectTransform _captureTopHud;
-    private GUIStyle _captureButtonStyle, _captureLabelStyle;
+    private RectTransform _captureTopHud, _captureToggleRect, _capturePanel;
+    private Canvas _captureCanvas;
+    private Button _captureToggle, _captureStartButton, _captureShowZip, _captureHide;
+    private Text _captureToggleText, _captureTitle, _captureStatusText;
+    private Font _captureFont;
 
-    private void OnGUI()
+    private void EnsureCaptureUI()
     {
-        if (!Application.isPlaying || !_isInitialized || !_isSystemCameraActive) return;
-        // Scale with actual screen width (including high-DPI Android screens).
+        if (_captureCanvas != null) return;
+        // A genuine uGUI raycaster consumes pointer down/up/click before the
+        // world Physics2DRaycaster can dispatch them to SystemMapClickArea2.
+        // Keep the full-screen canvas itself transparent to raycasts.
+        var root = new GameObject("CombatVisualAnalyzerCanvas", typeof(RectTransform),
+            typeof(Canvas), typeof(GraphicRaycaster));
+        UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root, gameObject.scene);
+        _captureCanvas = root.GetComponent<Canvas>();
+        _captureCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        _captureCanvas.sortingOrder = 32760;
+        _captureFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        _captureToggle = MakeCaptureButton(root.transform, "SF_REC", "SF REC", out _captureToggleText);
+        _captureToggleRect = (RectTransform)_captureToggle.transform;
+        _captureToggle.onClick.AddListener(() =>
+        {
+            if (_captureActive) StopCombatCapture();
+            else _captureShown = true;
+            RefreshCaptureUI();
+        });
+        var panel = new GameObject("RecorderPanel", typeof(RectTransform), typeof(Image));
+        _capturePanel = panel.GetComponent<RectTransform>();
+        _capturePanel.SetParent(root.transform, false);
+        var backdrop = panel.GetComponent<Image>();
+        backdrop.color = new Color(.035f, .07f, .11f, .96f);
+        backdrop.raycastTarget = true; // also consume clicks in the panel gaps
+        _captureTitle = MakeCaptureText(_capturePanel, "Title", "Combat Visual Analyzer");
+        _captureStatusText = MakeCaptureText(_capturePanel, "Status", "");
+        _captureStartButton = MakeCaptureButton(_capturePanel, "Start", "Start (10 fps, max 120s)", out _);
+        _captureStartButton.onClick.AddListener(() => { StartCombatCapture(); RefreshCaptureUI(); });
+#if UNITY_EDITOR
+        _captureShowZip = MakeCaptureButton(_capturePanel, "ShowZIP", "Show ZIP", out _);
+        _captureShowZip.onClick.AddListener(() =>
+        {
+            if (!string.IsNullOrEmpty(_captureArchive))
+                UnityEditor.EditorUtility.RevealInFinder(_captureArchive);
+        });
+#endif
+        _captureHide = MakeCaptureButton(_capturePanel, "Hide", "Hide", out _);
+        _captureHide.onClick.AddListener(() => { _captureShown = false; RefreshCaptureUI(); });
+    }
+
+    private Button MakeCaptureButton(Transform parent, string name, string label, out Text text)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
+        go.transform.SetParent(parent, false);
+        var image = go.GetComponent<Image>();
+        image.color = new Color(.09f, .33f, .49f, 1f);
+        image.raycastTarget = true;
+        var button = go.GetComponent<Button>();
+        button.targetGraphic = image;
+        button.transition = Selectable.Transition.ColorTint;
+        text = MakeCaptureText(go.transform, "Label", label);
+        var rect = text.rectTransform;
+        rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
+        rect.offsetMin = Vector2.zero; rect.offsetMax = Vector2.zero;
+        return button;
+    }
+
+    private Text MakeCaptureText(Transform parent, string name, string label)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(Text));
+        go.transform.SetParent(parent, false);
+        var text = go.GetComponent<Text>();
+        text.font = _captureFont;
+        text.fontStyle = FontStyle.Bold;
+        text.color = Color.white;
+        text.alignment = TextAnchor.MiddleCenter;
+        text.raycastTarget = false;
+        text.text = label;
+        return text;
+    }
+
+    private static void SetCaptureRect(RectTransform rect, float x, float y, float width, float height)
+    {
+        rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
+        rect.pivot = new Vector2(0f, 1f);
+        rect.anchoredPosition = new Vector2(x, -y);
+        rect.sizeDelta = new Vector2(width, height);
+    }
+
+    private void RefreshCaptureUI()
+    {
+        if (!Application.isPlaying || !_isInitialized || !_isSystemCameraActive || targetCamera == null)
+        {
+            if (_captureCanvas != null) _captureCanvas.gameObject.SetActive(false);
+            return;
+        }
+        EnsureCaptureUI();
+        if (!_captureCanvas.gameObject.activeSelf) _captureCanvas.gameObject.SetActive(true);
         Rect safe = Screen.safeArea;
         float scale = Mathf.Max(.65f, safe.width / 400f);
         float x = safe.xMin + 8f * scale;
@@ -2257,46 +2354,54 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         if (_captureTopHud == null)
             _captureTopHud = GameObject.Find("SafeAreaRoot_TopHud")?.transform.Find("PF_HudTopRoot") as RectTransform;
         float y = top + safe.height * .12f;
-        if (_captureTopHud != null && targetCamera != null)
+        if (_captureTopHud != null)
         {
             float edge = CombatHudEdge(_captureTopHud, true, .88f);
             y = Screen.height - (targetCamera.pixelRect.yMin + edge * targetCamera.pixelRect.height);
         }
         y = Mathf.Clamp(y, top, top + safe.height * .28f) + 8f * scale;
-        float buttonHeight = 48f * scale;
-        float buttonWidth = Mathf.Min(148f * scale, safe.xMax - x - 8f * scale);
-        _captureButtonStyle ??= new GUIStyle(GUI.skin.button);
-        _captureLabelStyle ??= new GUIStyle(GUI.skin.label);
-        _captureButtonStyle.fontSize = Mathf.RoundToInt(21f * scale);
-        _captureButtonStyle.fontStyle = FontStyle.Bold;
-        _captureLabelStyle.fontSize = Mathf.RoundToInt(17f * scale);
-        if (_captureActive || !_captureShown)
-        {
-            Color prior = GUI.backgroundColor;
-            GUI.backgroundColor = _captureActive ? new Color(1f, .45f, .38f) : new Color(.6f, .9f, 1f);
-            bool pressed = GUI.Button(new Rect(x, y, buttonWidth, buttonHeight),
-                _captureActive ? "STOP REC" : "SF REC", _captureButtonStyle);
-            GUI.backgroundColor = prior;
-            if (pressed)
-            {
-                if (_captureActive) StopCombatCapture();
-                else _captureShown = true;
-            }
-            return;
-        }
+        float height = 48f * scale;
+        float width = Mathf.Min(148f * scale, safe.xMax - x - 8f * scale);
+        bool showPanel = !_captureActive && _captureShown;
+        _captureToggle.gameObject.SetActive(!showPanel);
+        _capturePanel.gameObject.SetActive(showPanel);
+        SetCaptureRect(_captureToggleRect, x, y, width, height);
+        _captureToggleText.text = _captureActive ? "STOP REC" : "SF REC";
+        _captureToggleText.fontSize = Mathf.RoundToInt(21f * scale);
+        _captureToggle.image.color = _captureActive ? new Color(.7f, .13f, .12f) : new Color(.09f, .33f, .49f);
+        if (!showPanel) return;
         float panelWidth = Mathf.Min(360f * scale, safe.xMax - x - 8f * scale);
-        GUILayout.BeginArea(new Rect(x, y, panelWidth, 275f * scale), GUI.skin.box);
-        GUILayout.Label("Combat Visual Analyzer", _captureLabelStyle);
-        GUILayout.Label(_captureStatus, _captureLabelStyle);
-        if (GUILayout.Button("Start (10 fps, max 120s)", _captureButtonStyle, GUILayout.Height(buttonHeight)))
-            StartCombatCapture();
-        #if UNITY_EDITOR
-        if (!string.IsNullOrEmpty(_captureArchive) &&
-            GUILayout.Button("Show ZIP", _captureButtonStyle, GUILayout.Height(buttonHeight)))
-            UnityEditor.EditorUtility.RevealInFinder(_captureArchive);
-        #endif
-        if (GUILayout.Button("Hide", _captureButtonStyle, GUILayout.Height(buttonHeight))) _captureShown = false;
-        GUILayout.EndArea();
+        float inset = 8f * scale;
+        float inner = panelWidth - 2f * inset;
+        float row = inset;
+        SetCaptureRect(_captureTitle.rectTransform, inset, row, inner, 28f * scale);
+        _captureTitle.fontSize = Mathf.RoundToInt(19f * scale);
+        row += 28f * scale;
+        SetCaptureRect(_captureStatusText.rectTransform, inset, row, inner, 30f * scale);
+        _captureStatusText.fontSize = Mathf.RoundToInt(16f * scale);
+        _captureStatusText.text = _captureStatus;
+        row += 34f * scale;
+        LayoutCaptureButton(_captureStartButton, inset, row, inner, height, scale);
+        row += height + inset;
+        if (_captureShowZip != null)
+        {
+            bool available = !string.IsNullOrEmpty(_captureArchive);
+            _captureShowZip.gameObject.SetActive(available);
+            if (available)
+            {
+                LayoutCaptureButton(_captureShowZip, inset, row, inner, height, scale);
+                row += height + inset;
+            }
+        }
+        LayoutCaptureButton(_captureHide, inset, row, inner, height, scale);
+        row += height + inset;
+        SetCaptureRect(_capturePanel, x, y, panelWidth, row);
+    }
+
+    private static void LayoutCaptureButton(Button button, float x, float y, float width, float height, float scale)
+    {
+        SetCaptureRect((RectTransform)button.transform, x, y, width, height);
+        button.GetComponentInChildren<Text>().fontSize = Mathf.RoundToInt(21f * scale);
     }
 #endif
 
