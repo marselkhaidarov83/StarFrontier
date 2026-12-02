@@ -5,8 +5,12 @@
 ## Current implementation
 
 - `Assets/_Project/Scenes/SystemScene.unity` / Canvas/SafeAreaRoot_BottomHud/SystemMapRightBottomHUD/ActionButtonsBlock/CombatModeButton. Scene object fileID 2126020100, RectTransform 2126020101, Button 2126020103, Image 2126020104. Cloned existing ReturnToShipButton layout (90x90), inserted immediately above it; existing center button and editor zoom remain unchanged. No click handler intentionally: UI-only step.
-- `Assets/Art/Icons/ui_button_combat_mode_icon_01.png`: approved-for-insertion generated circular PNG, 96x96 with transparent outside, sprite import GUID 5a981def9ed3400faf4d17e2f35a1a78.
+- `Assets/Art/Icons/ui_button_combat_mode_icon_01.png`: generated circular PNG, 128x128 with transparent outside, sprite import GUID 5a981def9ed3400faf4d17e2f35a1a78.
 - No production completion or user acceptance claim. Compile, Unity PlayMode and Android pending; main untouched.
+
+## Icon revision (2026-12-02)
+
+- Replaced the combat-mode sprite with the generated crossed-cannons icon, based on the actual scene-bound `ui_button_return_to_ship_icon_01.png` and `ui_button_center_to_target_icon_01.png`. Optimized to 128x128 indexed PNG with transparency. Original combat button GUID, layout and scene binding remain unchanged; no click functionality added. Existing two centering icons untouched. Visual acceptance pending.
 
 ## Historical notes (not current implementation)
 
