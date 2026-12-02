@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEngine;
 
 /// <summary>SF07 reference vertical projection for all supported profiles. The original assets remain the source
-/// of ordering and fallback coordinates. Only SF11/SF12 expand the X span.
+/// of ordering and fallback coordinates. SF11/SF12 and the responsive fallback normalize the X span.
 /// No sprite, text or route styling.</summary>
 internal static class GalaxySectorSystemYLayout2A
 {
@@ -47,7 +47,7 @@ internal static class GalaxySectorSystemYLayout2A
         }
         // Wide displays alone use the same relative horizontal layout, with
         // outer system centers at 12% and 88% of the usable map width.
-        if ((profile == 11 || profile == 12) && right > left)
+        if ((profile == 11 || profile == 12 || profile == GalaxySectorVisualFitter2A.AdaptivePanoramaProfile) && right > left)
         {
             float sourceMin = result.Values.Min(p => p.x);
             float sourceMax = result.Values.Max(p => p.x);
