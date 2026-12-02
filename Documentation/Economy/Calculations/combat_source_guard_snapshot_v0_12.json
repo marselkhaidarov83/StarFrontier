@@ -1,0 +1,1970 @@
+{
+  "version": "combat-source-guard-v0.12",
+  "sourceHead": "a628be05c356863b6242c62a0afe2b065f5b4ebc",
+  "previousInputHead": "ff67ec4ac6337368ed9576f4f652657076d7b427",
+  "checked": [
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L10_01.asset",
+      "expected": "fcedecf1dd84f8e115daca43e4271a284a7c4d293c417903668f6b1fb67467c4",
+      "actual": "fcedecf1dd84f8e115daca43e4271a284a7c4d293c417903668f6b1fb67467c4"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L03_01.asset",
+      "expected": "de036542307fac770717ed40d31f733563fc5284da116f1569d1b7dd60079e83",
+      "actual": "de036542307fac770717ed40d31f733563fc5284da116f1569d1b7dd60079e83"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L02_01.asset",
+      "expected": "53366cbdedb17c91c79aeb2cac11a6d6bf41af22f8d3aeb1f73d80c5765fee29",
+      "actual": "53366cbdedb17c91c79aeb2cac11a6d6bf41af22f8d3aeb1f73d80c5765fee29"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L05_01.asset",
+      "expected": "473f834c8146e55d5c026934858625d2df2570748c6a9ffff2ea79362a598089",
+      "actual": "473f834c8146e55d5c026934858625d2df2570748c6a9ffff2ea79362a598089"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L04_01.asset",
+      "expected": "95875be8c3cedfe4c116abc6df65fc1acf003773c4a6e5694d96f2e2171bc024",
+      "actual": "95875be8c3cedfe4c116abc6df65fc1acf003773c4a6e5694d96f2e2171bc024"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L09_01.asset",
+      "expected": "606e045127a870b08f5ebc02bde869112e1310764a1ee84229258ee418d35c6b",
+      "actual": "606e045127a870b08f5ebc02bde869112e1310764a1ee84229258ee418d35c6b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L08_01.asset",
+      "expected": "98683280a5135ab08ecf79cd77095cf1e58ed88fd17a9b6abe4b5d343d75341b",
+      "actual": "98683280a5135ab08ecf79cd77095cf1e58ed88fd17a9b6abe4b5d343d75341b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L08_01.asset",
+      "expected": "6e8230941ebb40709812f9cee7b9837ae7402de39993b71d9696f403107e63f5",
+      "actual": "6e8230941ebb40709812f9cee7b9837ae7402de39993b71d9696f403107e63f5"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L09_01.asset",
+      "expected": "7b264eb3ae1b1dbe3fef74c314ad9ea56410bd944db856e0b530277a5f4023f4",
+      "actual": "7b264eb3ae1b1dbe3fef74c314ad9ea56410bd944db856e0b530277a5f4023f4"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L06_01.asset",
+      "expected": "5fbda04b7122d5b399698b33cc602050dd0d0fe1ed58982b53e556d431c611aa",
+      "actual": "5fbda04b7122d5b399698b33cc602050dd0d0fe1ed58982b53e556d431c611aa"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L07_01.asset",
+      "expected": "0691f876422c9e783d27e4f2c21d50f2378e0ff5b15bcaf77b79c55928bf27a7",
+      "actual": "0691f876422c9e783d27e4f2c21d50f2378e0ff5b15bcaf77b79c55928bf27a7"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L04_01.asset",
+      "expected": "95add196ba96b973fb78d08758e992ca1e3930a157cacfc7951a6e384cdad158",
+      "actual": "95add196ba96b973fb78d08758e992ca1e3930a157cacfc7951a6e384cdad158"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L05_01.asset",
+      "expected": "e13739832841538724f4211008a3a0698600fbaf4a76b94cd199b32288547a99",
+      "actual": "e13739832841538724f4211008a3a0698600fbaf4a76b94cd199b32288547a99"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L02_01.asset",
+      "expected": "5dd76dc30322c99f72bcffe266ed133846aa4ecde4b7d6cefbf3789858a5826e",
+      "actual": "5dd76dc30322c99f72bcffe266ed133846aa4ecde4b7d6cefbf3789858a5826e"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L03_01.asset",
+      "expected": "87da2f73495e3079760608b95189f6ccf06a0429c2c6742a012c3e2127e30020",
+      "actual": "87da2f73495e3079760608b95189f6ccf06a0429c2c6742a012c3e2127e30020"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L01_01.asset",
+      "expected": "f469a2d5031cbfb83c93226bd4ba2a4996e1a47a3c698420d2a4ec5352f9c44a",
+      "actual": "f469a2d5031cbfb83c93226bd4ba2a4996e1a47a3c698420d2a4ec5352f9c44a"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L03_01.asset",
+      "expected": "fe016dc66fe9b42f396bffbc7bd84e33f5bd71b279d4259d9ef56f5c0519ac90",
+      "actual": "fe016dc66fe9b42f396bffbc7bd84e33f5bd71b279d4259d9ef56f5c0519ac90"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L02_01.asset",
+      "expected": "1a99d4e2f1eb6f89b0f19e8311eb4d95e5da0eb2f45571710acfa0ee18498302",
+      "actual": "1a99d4e2f1eb6f89b0f19e8311eb4d95e5da0eb2f45571710acfa0ee18498302"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L05_01.asset",
+      "expected": "925a964447fed000f60541b6d41ec21ac3671bfc0ee360336fdcd598537fbc01",
+      "actual": "925a964447fed000f60541b6d41ec21ac3671bfc0ee360336fdcd598537fbc01"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L04_01.asset",
+      "expected": "61604c25dc8f999bc4b6b6579c721fb9a65fd0f21ad2d411b8248d04f073812b",
+      "actual": "61604c25dc8f999bc4b6b6579c721fb9a65fd0f21ad2d411b8248d04f073812b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L09_01.asset",
+      "expected": "00baf0db0cbbe8453cc46dc6b0bf85248fff28cf98677c2df094258c33306324",
+      "actual": "00baf0db0cbbe8453cc46dc6b0bf85248fff28cf98677c2df094258c33306324"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L08_01.asset",
+      "expected": "8e854d751728afd9afd1f056b4e043269b35993e67f7ebba49d5b3dfcd5910a2",
+      "actual": "8e854d751728afd9afd1f056b4e043269b35993e67f7ebba49d5b3dfcd5910a2"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L04_01.asset",
+      "expected": "1a7f92e719a5300406204c78e2633a390a775d1501f6391cd4ccf458064137df",
+      "actual": "1a7f92e719a5300406204c78e2633a390a775d1501f6391cd4ccf458064137df"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L05_01.asset",
+      "expected": "6e89900e4556deeb467d3e4bfa0c84c1093e30d79a23e15f7ff62181bace81bb",
+      "actual": "6e89900e4556deeb467d3e4bfa0c84c1093e30d79a23e15f7ff62181bace81bb"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L02_01.asset",
+      "expected": "92931b75b57744e16110992fb76e1ed650137bff495dc7cb3d022889b9dab194",
+      "actual": "92931b75b57744e16110992fb76e1ed650137bff495dc7cb3d022889b9dab194"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L03_01.asset",
+      "expected": "d817b7e42d31531e35aa8029b9217a03326d18e197183ebdbf7b992ec0180513",
+      "actual": "d817b7e42d31531e35aa8029b9217a03326d18e197183ebdbf7b992ec0180513"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L08_01.asset",
+      "expected": "679ecee8af0eb509002abff700c1e591376c7fe9504afca68f1467098a9d231a",
+      "actual": "679ecee8af0eb509002abff700c1e591376c7fe9504afca68f1467098a9d231a"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L09_01.asset",
+      "expected": "e81bb5190d75d013de044303a5def919db3bfdc6ad553e837d595a0894608fd6",
+      "actual": "e81bb5190d75d013de044303a5def919db3bfdc6ad553e837d595a0894608fd6"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L01_01.asset",
+      "expected": "e63716097259022b8fbbcaaa9f0c98e40b4ab638259ddf4e6c4337676f988a66",
+      "actual": "e63716097259022b8fbbcaaa9f0c98e40b4ab638259ddf4e6c4337676f988a66"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L05_01.asset",
+      "expected": "ec5fba0c793520e461ba6c6b102b90842e45951dd1a228f0de1f101e7caf7ccf",
+      "actual": "ec5fba0c793520e461ba6c6b102b90842e45951dd1a228f0de1f101e7caf7ccf"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L04_01.asset",
+      "expected": "5bc401e973dfc4ee834323021784d3d59dbefaad272a4cfe584ac7afbcba5431",
+      "actual": "5bc401e973dfc4ee834323021784d3d59dbefaad272a4cfe584ac7afbcba5431"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L07_01.asset",
+      "expected": "f1c773f64006eb2ecccb3654c06f4122bb6879716f5c324dec14674614141a4d",
+      "actual": "f1c773f64006eb2ecccb3654c06f4122bb6879716f5c324dec14674614141a4d"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L10_01.asset",
+      "expected": "9904ada67fddf790b98cfa595a8c66d5064cc121c7eeadb31ecff416907d0d30",
+      "actual": "9904ada67fddf790b98cfa595a8c66d5064cc121c7eeadb31ecff416907d0d30"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L06_01.asset",
+      "expected": "91fc8e5f12c5d06c9f7db3737b39ecc4b66885d24c37f703c7b97f3c31bca8f2",
+      "actual": "91fc8e5f12c5d06c9f7db3737b39ecc4b66885d24c37f703c7b97f3c31bca8f2"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L01_01.asset",
+      "expected": "21600fdb5527326f1dcee215038143090963eaf0ced36254feb915d4566334c4",
+      "actual": "21600fdb5527326f1dcee215038143090963eaf0ced36254feb915d4566334c4"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L06_01.asset",
+      "expected": "047deb611fc737692cc8cda65ab972124612fa336cc01cc47d35e0d10cabc191",
+      "actual": "047deb611fc737692cc8cda65ab972124612fa336cc01cc47d35e0d10cabc191"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L10_01.asset",
+      "expected": "4ed8c57e15f38961c97c5e28b8d461932fe8ab592cc0d136c179fa73a3dd84a6",
+      "actual": "4ed8c57e15f38961c97c5e28b8d461932fe8ab592cc0d136c179fa73a3dd84a6"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L07_01.asset",
+      "expected": "c3bda13f8599fa3625815724d1f813f3c3b07816bda75f2cada069328056747a",
+      "actual": "c3bda13f8599fa3625815724d1f813f3c3b07816bda75f2cada069328056747a"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L10_01.asset",
+      "expected": "354fdd6b6161cc4314733e6283437c6bed0591aa24bac55480c5919a10cd5666",
+      "actual": "354fdd6b6161cc4314733e6283437c6bed0591aa24bac55480c5919a10cd5666"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L07_01.asset",
+      "expected": "5c5c34eb1021200f4387ab6293252c948b4c45934e89ac7f95910c90c8607c6b",
+      "actual": "5c5c34eb1021200f4387ab6293252c948b4c45934e89ac7f95910c90c8607c6b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L06_01.asset",
+      "expected": "4cda8fd9b7370a4ae2a7f59be687e5bc3147a820b2872975b8b81b8860b05797",
+      "actual": "4cda8fd9b7370a4ae2a7f59be687e5bc3147a820b2872975b8b81b8860b05797"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L01_01.asset",
+      "expected": "a6c8851d167ead538964be759daa80231c2aa0d5fb576ff217ee035be4cdc87b",
+      "actual": "a6c8851d167ead538964be759daa80231c2aa0d5fb576ff217ee035be4cdc87b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L06_01.asset",
+      "expected": "8c6749dc94b86b0502c313cfd257bb239adebcf904dcb0daa1d601b7925544cc",
+      "actual": "8c6749dc94b86b0502c313cfd257bb239adebcf904dcb0daa1d601b7925544cc"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L07_01.asset",
+      "expected": "124b33b4a7c5c039b583cb892f8ab25d785f825b5fa841fecfacf7f7fea0119c",
+      "actual": "124b33b4a7c5c039b583cb892f8ab25d785f825b5fa841fecfacf7f7fea0119c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L08_01.asset",
+      "expected": "081c4969f1aa7c8702ffe83e6f9dc41a507f1b87d1ff2d84a23bd1463e69b7ba",
+      "actual": "081c4969f1aa7c8702ffe83e6f9dc41a507f1b87d1ff2d84a23bd1463e69b7ba"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L09_01.asset",
+      "expected": "a44c477273574aeaaf01c3455dc2d86a3e1dc19283d017ef01e35a3e155e634a",
+      "actual": "a44c477273574aeaaf01c3455dc2d86a3e1dc19283d017ef01e35a3e155e634a"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L10_01.asset",
+      "expected": "0051da813ead5bba024c5dcaab3cd29befb4c677fab4aaa2195325854452966b",
+      "actual": "0051da813ead5bba024c5dcaab3cd29befb4c677fab4aaa2195325854452966b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L02_01.asset",
+      "expected": "fc309ff306b5cc572cc9413da2a8b850b7d1b6f0a1f0a53c74a75cf0c78fce36",
+      "actual": "fc309ff306b5cc572cc9413da2a8b850b7d1b6f0a1f0a53c74a75cf0c78fce36"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L03_01.asset",
+      "expected": "fc5814bbd2038a3abfead4b555697ed40f8a04713957007866dcd4fb11d9df7f",
+      "actual": "fc5814bbd2038a3abfead4b555697ed40f8a04713957007866dcd4fb11d9df7f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L01_01.asset",
+      "expected": "afa3dcacea0bfde5231364fa6e002f54987d8869f0b9373471641f8c3bf6a1b8",
+      "actual": "afa3dcacea0bfde5231364fa6e002f54987d8869f0b9373471641f8c3bf6a1b8"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L10_01.asset",
+      "expected": "094d294a7747d13f3a6a0d152b684fc84658dd458564c2bb7c9c7493072731a1",
+      "actual": "094d294a7747d13f3a6a0d152b684fc84658dd458564c2bb7c9c7493072731a1"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L01_01.asset",
+      "expected": "1da3d5e4b94eb1780567416bbccde76e396d14cf044480235c7464c3dd3260b9",
+      "actual": "1da3d5e4b94eb1780567416bbccde76e396d14cf044480235c7464c3dd3260b9"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L01_01.asset",
+      "expected": "51def4c88dd7b1ac4ae0f8a9e64464708af8e8e95393366018d597e6b82517ea",
+      "actual": "51def4c88dd7b1ac4ae0f8a9e64464708af8e8e95393366018d597e6b82517ea"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L10_01.asset",
+      "expected": "d91baf409d744aea98ffb9f19bc2294c8b7e419d2a411b55edb9e7f30eda2e0a",
+      "actual": "d91baf409d744aea98ffb9f19bc2294c8b7e419d2a411b55edb9e7f30eda2e0a"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L01_01.asset",
+      "expected": "dd866673711b2c363a07b558fa31be3b623bdea759ca5e718a99c9883529d93f",
+      "actual": "dd866673711b2c363a07b558fa31be3b623bdea759ca5e718a99c9883529d93f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L06_01.asset",
+      "expected": "daa8a3ca059244d9b27c415ab7df1d854e756afd84344f027338a39dcb278849",
+      "actual": "daa8a3ca059244d9b27c415ab7df1d854e756afd84344f027338a39dcb278849"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L07_01.asset",
+      "expected": "2f56fb1f9b516c13a51150520691eed9e81bb0862613bfcc540f468121eb8c70",
+      "actual": "2f56fb1f9b516c13a51150520691eed9e81bb0862613bfcc540f468121eb8c70"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L06_01.asset",
+      "expected": "c4a0669afa75ead0bb9e22f764e1bb52ff95427b8017b57a9a23f911ca4ff362",
+      "actual": "c4a0669afa75ead0bb9e22f764e1bb52ff95427b8017b57a9a23f911ca4ff362"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L07_01.asset",
+      "expected": "8840ddf88034d849033d442c8b48a2594d8464204d0273a19eb3e53e4ab7237a",
+      "actual": "8840ddf88034d849033d442c8b48a2594d8464204d0273a19eb3e53e4ab7237a"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L06_01.asset",
+      "expected": "f2aca6852267f25389a2bdf9d4bd53210dea72cea61097ccf5c38d30f7b8e974",
+      "actual": "f2aca6852267f25389a2bdf9d4bd53210dea72cea61097ccf5c38d30f7b8e974"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L07_01.asset",
+      "expected": "d8c0b4ba3dae0cc9f99bafff975773eb98c127c7d6d26b2b6debe47120e27ec1",
+      "actual": "d8c0b4ba3dae0cc9f99bafff975773eb98c127c7d6d26b2b6debe47120e27ec1"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L10_01.asset",
+      "expected": "60bd43c7f4e291d0381acacfada18c88fb1b8044646a8b4ba2e46b4d9f0ed650",
+      "actual": "60bd43c7f4e291d0381acacfada18c88fb1b8044646a8b4ba2e46b4d9f0ed650"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L01_01.asset",
+      "expected": "4adbdb1d5fca3a80921f1ea311d45597a685ade11f969f0591d02a2397d67f47",
+      "actual": "4adbdb1d5fca3a80921f1ea311d45597a685ade11f969f0591d02a2397d67f47"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L01_01.asset",
+      "expected": "8d9c1d942e6f97e216ae73e36989e6d7595bfd40055f57922fc55a7ecdaeca21",
+      "actual": "8d9c1d942e6f97e216ae73e36989e6d7595bfd40055f57922fc55a7ecdaeca21"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L10_01.asset",
+      "expected": "84499f8c47ce6beed5cd4f497bf52f790859a84bfe85590fcd5d4c50016dea29",
+      "actual": "84499f8c47ce6beed5cd4f497bf52f790859a84bfe85590fcd5d4c50016dea29"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L10_01.asset",
+      "expected": "4fa32941d21f5d3b6278c9099113c6cd423f69e50a74e456eb1869f9643c6fbe",
+      "actual": "4fa32941d21f5d3b6278c9099113c6cd423f69e50a74e456eb1869f9643c6fbe"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L07_01.asset",
+      "expected": "e7c256c63ec85aaf6d2a919e5a4c8728748f947f8537f61bc3350ccd9cfabc46",
+      "actual": "e7c256c63ec85aaf6d2a919e5a4c8728748f947f8537f61bc3350ccd9cfabc46"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L06_01.asset",
+      "expected": "8f9016de6ca7397107f5311517c13df29a07b049114335f2e94c8d077d011568",
+      "actual": "8f9016de6ca7397107f5311517c13df29a07b049114335f2e94c8d077d011568"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L06_01.asset",
+      "expected": "5ae9921545b7afef78e98792cce4fbbd81554fa53b574f5912f5585633c1ee14",
+      "actual": "5ae9921545b7afef78e98792cce4fbbd81554fa53b574f5912f5585633c1ee14"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L07_01.asset",
+      "expected": "56f9aa1614be84de6565de1c83344e2e4d2edb40cb1a4e44e74703312386daf4",
+      "actual": "56f9aa1614be84de6565de1c83344e2e4d2edb40cb1a4e44e74703312386daf4"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L08_01.asset",
+      "expected": "bbbdce6bde6dda26c6ead943edaeda49bd6c43c352203dd7d4384cb856e9f0ee",
+      "actual": "bbbdce6bde6dda26c6ead943edaeda49bd6c43c352203dd7d4384cb856e9f0ee"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L09_01.asset",
+      "expected": "7f48ed6b5a0cfffffc9f3e5ff1e0896a4919c4d727e423408eeb643c0e6163c0",
+      "actual": "7f48ed6b5a0cfffffc9f3e5ff1e0896a4919c4d727e423408eeb643c0e6163c0"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L05_01.asset",
+      "expected": "6b501f4785e8ddac7718c55956a7b7e639178048f5e45edbc3385f55617322d0",
+      "actual": "6b501f4785e8ddac7718c55956a7b7e639178048f5e45edbc3385f55617322d0"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L04_01.asset",
+      "expected": "91cd47e1df3e7bbc030b8d33c20f0eb02359256d506c6b505edfaece44c41ec2",
+      "actual": "91cd47e1df3e7bbc030b8d33c20f0eb02359256d506c6b505edfaece44c41ec2"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L02_01.asset",
+      "expected": "5d1fbba534d61fa5615acd82f6c37e84f9052bc4d3d8fa53e200051470cf7d08",
+      "actual": "5d1fbba534d61fa5615acd82f6c37e84f9052bc4d3d8fa53e200051470cf7d08"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L03_01.asset",
+      "expected": "03798ce5fd12acbc58108e26bb0b662e62ca1fb5e4aee9c6848833e088593db7",
+      "actual": "03798ce5fd12acbc58108e26bb0b662e62ca1fb5e4aee9c6848833e088593db7"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L05_01.asset",
+      "expected": "dd452eb96538edacb03cf9a67cde00c4a6612186c5b5b9c817ce9b9d25f8eed7",
+      "actual": "dd452eb96538edacb03cf9a67cde00c4a6612186c5b5b9c817ce9b9d25f8eed7"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L04_01.asset",
+      "expected": "312eec96fde35813c08d064fd76be3b1c572ef667648514b906dac38a050b9f2",
+      "actual": "312eec96fde35813c08d064fd76be3b1c572ef667648514b906dac38a050b9f2"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L02_01.asset",
+      "expected": "f5617a9dd78891e8a66921b95adabe484f7d22234ecde4463cf1632268f2c45f",
+      "actual": "f5617a9dd78891e8a66921b95adabe484f7d22234ecde4463cf1632268f2c45f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L03_01.asset",
+      "expected": "e8642e8b84e6d169353ce99cc4175cb6a6d80e08182bd03496a8bab3046e68ac",
+      "actual": "e8642e8b84e6d169353ce99cc4175cb6a6d80e08182bd03496a8bab3046e68ac"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L09_01.asset",
+      "expected": "5ada198900bc58c57b24db46646e8f8f27b26f5fe58214bffb6700281878364c",
+      "actual": "5ada198900bc58c57b24db46646e8f8f27b26f5fe58214bffb6700281878364c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L08_01.asset",
+      "expected": "f3fd524ee87085badca05c441520a8f68b7664161383b546252b6c1828c802db",
+      "actual": "f3fd524ee87085badca05c441520a8f68b7664161383b546252b6c1828c802db"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L08_01.asset",
+      "expected": "79dca2e216418df44c5e45c2473740117e0399771c65b49858f61da758404b13",
+      "actual": "79dca2e216418df44c5e45c2473740117e0399771c65b49858f61da758404b13"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L09_01.asset",
+      "expected": "645e8ee3227afd388a277a35cc6952ae2197f96882b30dc2ccd3dfdb0183eaff",
+      "actual": "645e8ee3227afd388a277a35cc6952ae2197f96882b30dc2ccd3dfdb0183eaff"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L03_01.asset",
+      "expected": "500202e059c50be3121b86ea52d3a51af02d94d1a3b62ceebb1f815282f05a0f",
+      "actual": "500202e059c50be3121b86ea52d3a51af02d94d1a3b62ceebb1f815282f05a0f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L02_01.asset",
+      "expected": "10c95237677fec5913fdf411da0604bea59a4922e5114848a8810c375d94e33e",
+      "actual": "10c95237677fec5913fdf411da0604bea59a4922e5114848a8810c375d94e33e"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L05_01.asset",
+      "expected": "af562e48a70a314341f4d4dfa30704be50b087d2841f333c612ed0a74a3367f0",
+      "actual": "af562e48a70a314341f4d4dfa30704be50b087d2841f333c612ed0a74a3367f0"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L04_01.asset",
+      "expected": "1f42ea7452fd0341b4b358c866150fe418c83dc2b10c44f3f02650986bf14edc",
+      "actual": "1f42ea7452fd0341b4b358c866150fe418c83dc2b10c44f3f02650986bf14edc"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L04_01.asset",
+      "expected": "8b73bc6d29366f5090079a7e466bda10dc2b297f4688ef3192435235cf918f98",
+      "actual": "8b73bc6d29366f5090079a7e466bda10dc2b297f4688ef3192435235cf918f98"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L05_01.asset",
+      "expected": "467ff3b5a229a3c765a189b5e63861b9883d2048cbeee48472e16ccce5ec7311",
+      "actual": "467ff3b5a229a3c765a189b5e63861b9883d2048cbeee48472e16ccce5ec7311"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L02_01.asset",
+      "expected": "310462d09cca756da20d04658a89aea21b84632565cabf5b0b227b4eeab2ee3d",
+      "actual": "310462d09cca756da20d04658a89aea21b84632565cabf5b0b227b4eeab2ee3d"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L03_01.asset",
+      "expected": "97b4ab068268aa6bc52836d2e208aecec830dd6797758123ff66df09bfb23297",
+      "actual": "97b4ab068268aa6bc52836d2e208aecec830dd6797758123ff66df09bfb23297"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L08_01.asset",
+      "expected": "f6b56c341623059f56a6c99163b49e011be013626e3e7f8cd679742581ba776e",
+      "actual": "f6b56c341623059f56a6c99163b49e011be013626e3e7f8cd679742581ba776e"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L09_01.asset",
+      "expected": "d4a58e2e2caa9db4e46109d5eddf76b0a6c0ddda242e5a1201f832795d56953c",
+      "actual": "d4a58e2e2caa9db4e46109d5eddf76b0a6c0ddda242e5a1201f832795d56953c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L05_01.asset",
+      "expected": "58bd3940b8af38dd3d56fb609a25136459dbd3adccc7cd79851d1ac1ffb51067",
+      "actual": "58bd3940b8af38dd3d56fb609a25136459dbd3adccc7cd79851d1ac1ffb51067"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L04_01.asset",
+      "expected": "4da3538668944c35a3ab519f6879613aeaf1cc600e747ae86a7f6fc5f5bbc870",
+      "actual": "4da3538668944c35a3ab519f6879613aeaf1cc600e747ae86a7f6fc5f5bbc870"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L08_01.asset",
+      "expected": "5838154fdae2891254fa681c6c30d21d74c9eb723c2745c56be04338c172f775",
+      "actual": "5838154fdae2891254fa681c6c30d21d74c9eb723c2745c56be04338c172f775"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L09_01.asset",
+      "expected": "e85d1f75489a0336baf1629c56ceca8001f22ea11c46a499e5138dc3a3ffac33",
+      "actual": "e85d1f75489a0336baf1629c56ceca8001f22ea11c46a499e5138dc3a3ffac33"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L02_01.asset",
+      "expected": "fb7f5b9f55389f080f85b993a1951d43ff30743f469dcbd6b3577c9417f5bff3",
+      "actual": "fb7f5b9f55389f080f85b993a1951d43ff30743f469dcbd6b3577c9417f5bff3"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L03_01.asset",
+      "expected": "742d6e9187d21f5ba745d716365c4cf3ecb2b1f24c5b4c750a7d8507adb9cc15",
+      "actual": "742d6e9187d21f5ba745d716365c4cf3ecb2b1f24c5b4c750a7d8507adb9cc15"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L10_01.asset",
+      "expected": "47569226c6b39cbdb2be00b874d3c867a6ffc33248e1fbe135a3fd923472226b",
+      "actual": "47569226c6b39cbdb2be00b874d3c867a6ffc33248e1fbe135a3fd923472226b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L07_01.asset",
+      "expected": "17dac260412828a79ca0a70ce6bc4ae77194e69b75c3231aad087d5e0f345f32",
+      "actual": "17dac260412828a79ca0a70ce6bc4ae77194e69b75c3231aad087d5e0f345f32"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L06_01.asset",
+      "expected": "3d1b20821bed15368e6183c5faf42392323596f967d93dc3432a9f0ef28f311b",
+      "actual": "3d1b20821bed15368e6183c5faf42392323596f967d93dc3432a9f0ef28f311b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L01_01.asset",
+      "expected": "1b99b6d5c290f648830f3e7c75cbacf6eb2cf0817ab94b97f53ef006a7801985",
+      "actual": "1b99b6d5c290f648830f3e7c75cbacf6eb2cf0817ab94b97f53ef006a7801985"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L02_01.asset",
+      "expected": "df6162541c30218680c784988fd4f1bfd48921004bc1444c5b0f68b86bbbfb2e",
+      "actual": "df6162541c30218680c784988fd4f1bfd48921004bc1444c5b0f68b86bbbfb2e"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L03_01.asset",
+      "expected": "d41cb3331e7327638617655797a561387a2179bed4e11e5b7fe959fbbfe9e1cc",
+      "actual": "d41cb3331e7327638617655797a561387a2179bed4e11e5b7fe959fbbfe9e1cc"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L10_01.asset",
+      "expected": "b241ce8c86ca9721b1e4aab067d1b6a3fe55441f83dea6aaba07e402291cdcc6",
+      "actual": "b241ce8c86ca9721b1e4aab067d1b6a3fe55441f83dea6aaba07e402291cdcc6"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L03_01.asset",
+      "expected": "2fbd2153a9c7477574d4678f6a29b97a57103a50bbe2332bc2b6f21490d5354c",
+      "actual": "2fbd2153a9c7477574d4678f6a29b97a57103a50bbe2332bc2b6f21490d5354c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L02_01.asset",
+      "expected": "879a412c07372ab8ad81a7166fe6b61a179ba11af9e22662a9869c70dd00835c",
+      "actual": "879a412c07372ab8ad81a7166fe6b61a179ba11af9e22662a9869c70dd00835c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L07_01.asset",
+      "expected": "412acd7faec4f4c5a6bdc95cb28c4323f34fedc079df30795c566fa8e36ed98d",
+      "actual": "412acd7faec4f4c5a6bdc95cb28c4323f34fedc079df30795c566fa8e36ed98d"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L06_01.asset",
+      "expected": "02eca692db33c6b0bcde27c8ebdb7a714fdce7e31fee7562b382b8f002d22171",
+      "actual": "02eca692db33c6b0bcde27c8ebdb7a714fdce7e31fee7562b382b8f002d22171"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L02_01.asset",
+      "expected": "2738da6d8ca2df24eb7a93acbf96fffbda279b80f04555bb4b4418f1de1cff09",
+      "actual": "2738da6d8ca2df24eb7a93acbf96fffbda279b80f04555bb4b4418f1de1cff09"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L03_01.asset",
+      "expected": "ac738211360861c5e66af0b4d59edb260ed2c96cd7011b09c880600b2f0475fc",
+      "actual": "ac738211360861c5e66af0b4d59edb260ed2c96cd7011b09c880600b2f0475fc"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L08_01.asset",
+      "expected": "9a926eb0bb6d85d9dbe74290619e0b2f44acf40ed7987e448ff04a5b82012ba5",
+      "actual": "9a926eb0bb6d85d9dbe74290619e0b2f44acf40ed7987e448ff04a5b82012ba5"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L09_01.asset",
+      "expected": "e60a63c202f8d95a5c33cf6bcb7607d844c8859209caff14b784ce1f5028a45b",
+      "actual": "e60a63c202f8d95a5c33cf6bcb7607d844c8859209caff14b784ce1f5028a45b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L06_01.asset",
+      "expected": "8f7f884d6cad3b28b5836bde3e8a8945558b08eca70b5930eca12d2d8f38a2d3",
+      "actual": "8f7f884d6cad3b28b5836bde3e8a8945558b08eca70b5930eca12d2d8f38a2d3"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L07_01.asset",
+      "expected": "f179bc333695e0ce2c072ba48b8229d62e563c8d67652e44eeab4db39092b230",
+      "actual": "f179bc333695e0ce2c072ba48b8229d62e563c8d67652e44eeab4db39092b230"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L04_01.asset",
+      "expected": "f81dfe38304940644c4d4c65327fce87115afaa1706f8941ce1bf07e23be496d",
+      "actual": "f81dfe38304940644c4d4c65327fce87115afaa1706f8941ce1bf07e23be496d"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L05_01.asset",
+      "expected": "3648e0846b1ec87a2ee606294186a8f08448796995b60b4881c8739d22f1a616",
+      "actual": "3648e0846b1ec87a2ee606294186a8f08448796995b60b4881c8739d22f1a616"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L08_01.asset",
+      "expected": "e8829430701dd3a154c36fd8c2518b004a671571b51bb9017f83b0b67e7d40b7",
+      "actual": "e8829430701dd3a154c36fd8c2518b004a671571b51bb9017f83b0b67e7d40b7"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L09_01.asset",
+      "expected": "49e9fb3dfafeb5a5dc1e92170574b7e607df31b98ccdf643716a2e80368eace4",
+      "actual": "49e9fb3dfafeb5a5dc1e92170574b7e607df31b98ccdf643716a2e80368eace4"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L05_01.asset",
+      "expected": "65dda9eff9c7d66de9f6fbf12c5dadc97165fcc3af5795a44d03db2f6a6becbe",
+      "actual": "65dda9eff9c7d66de9f6fbf12c5dadc97165fcc3af5795a44d03db2f6a6becbe"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L04_01.asset",
+      "expected": "2786584c9fe9bd1247967456e2d80bad0dfebd9c9e7ee752f675f932b1e7e7d6",
+      "actual": "2786584c9fe9bd1247967456e2d80bad0dfebd9c9e7ee752f675f932b1e7e7d6"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L09_01.asset",
+      "expected": "ff8759ae0620a060f5c0816ba1921a485203efb1d34319b0837c15807fcd4258",
+      "actual": "ff8759ae0620a060f5c0816ba1921a485203efb1d34319b0837c15807fcd4258"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L08_01.asset",
+      "expected": "fdc6350c0a3f4c1f31233f54f4103cf2d95218efdba30abf52a8de4218ae1e7e",
+      "actual": "fdc6350c0a3f4c1f31233f54f4103cf2d95218efdba30abf52a8de4218ae1e7e"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L07_01.asset",
+      "expected": "5ff0bcdc50cdf4feb530b60e9dc920c0e59e6da4d15c2e472fe1082e4c1ca277",
+      "actual": "5ff0bcdc50cdf4feb530b60e9dc920c0e59e6da4d15c2e472fe1082e4c1ca277"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L06_01.asset",
+      "expected": "3cbbc7d37d0b6d5cd513b84054a0d1246951f4cec363570cae0583e984d8f80f",
+      "actual": "3cbbc7d37d0b6d5cd513b84054a0d1246951f4cec363570cae0583e984d8f80f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L06_01.asset",
+      "expected": "41220956153c31e48411978c4428d2a44e97bef1976769bd28ed541d047c5ff0",
+      "actual": "41220956153c31e48411978c4428d2a44e97bef1976769bd28ed541d047c5ff0"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L07_01.asset",
+      "expected": "48ed0fad183afc9ec2af05d1a0f4b3e8f02d518454655fe7604c3bca686df79e",
+      "actual": "48ed0fad183afc9ec2af05d1a0f4b3e8f02d518454655fe7604c3bca686df79e"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L10_01.asset",
+      "expected": "2f4b12c75c7b0a67885280f974fd05617c7fa80132d183b817583801cf8d2b43",
+      "actual": "2f4b12c75c7b0a67885280f974fd05617c7fa80132d183b817583801cf8d2b43"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L08_01.asset",
+      "expected": "708a806fc23b0cf8f54967f9bf2f7314467e113f8f07b2cf0db762343525c900",
+      "actual": "708a806fc23b0cf8f54967f9bf2f7314467e113f8f07b2cf0db762343525c900"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L09_01.asset",
+      "expected": "9ccf75b35b84ebb9aa47cb6cd8a22d338d6d90221573189d618543523599d0bb",
+      "actual": "9ccf75b35b84ebb9aa47cb6cd8a22d338d6d90221573189d618543523599d0bb"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L04_01.asset",
+      "expected": "3728c4e01a79ee39841a280fc8012547f3cddba8e6bd83bb60c62f1e0f6a4202",
+      "actual": "3728c4e01a79ee39841a280fc8012547f3cddba8e6bd83bb60c62f1e0f6a4202"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L05_01.asset",
+      "expected": "59ddd7432a3338ac5b94b69898432716bc81529f8b9dbf204077582dcb6ec089",
+      "actual": "59ddd7432a3338ac5b94b69898432716bc81529f8b9dbf204077582dcb6ec089"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L10_01.asset",
+      "expected": "3402061feb9d9d383b27071c188291a8f7c49391d63c2096cd844c0614531fee",
+      "actual": "3402061feb9d9d383b27071c188291a8f7c49391d63c2096cd844c0614531fee"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L01_01.asset",
+      "expected": "742ddcfe992354fd9765ef8cc2b70dc6e66217554aaee6d08eae5ca04dd1307d",
+      "actual": "742ddcfe992354fd9765ef8cc2b70dc6e66217554aaee6d08eae5ca04dd1307d"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L10_01.asset",
+      "expected": "bcc6fd417a51ddcbbe02ee452a748f55ee0e504d4a26835113164e39b0e8a386",
+      "actual": "bcc6fd417a51ddcbbe02ee452a748f55ee0e504d4a26835113164e39b0e8a386"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L01_01.asset",
+      "expected": "ef978151a5378a40265a2cca6153242757752a07192071f7b1a49c4c68c3b25d",
+      "actual": "ef978151a5378a40265a2cca6153242757752a07192071f7b1a49c4c68c3b25d"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L02_01.asset",
+      "expected": "f777e94dea1866c15d0b5e2176d18227a52b39a8d2fe3181f92d4eec1a2fc331",
+      "actual": "f777e94dea1866c15d0b5e2176d18227a52b39a8d2fe3181f92d4eec1a2fc331"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L03_01.asset",
+      "expected": "81f6efe07bce7a039552fd63ca21d58e30bd843b8eab9d294369c54598b6ea30",
+      "actual": "81f6efe07bce7a039552fd63ca21d58e30bd843b8eab9d294369c54598b6ea30"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L01_01.asset",
+      "expected": "7952d0426f7bca8462143e703fe7acdc6c55034cc399aca151c9e68a82d00ec7",
+      "actual": "7952d0426f7bca8462143e703fe7acdc6c55034cc399aca151c9e68a82d00ec7"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L01_01.asset",
+      "expected": "ad36dfcd3f6b6813aef3ff75a5219b29891abdc3cc7d1384e1beb4e647901232",
+      "actual": "ad36dfcd3f6b6813aef3ff75a5219b29891abdc3cc7d1384e1beb4e647901232"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L10_01.asset",
+      "expected": "418c70baf4bafbaa2f074e1631b63d003c16ac8bf62c58415df97007c939cf71",
+      "actual": "418c70baf4bafbaa2f074e1631b63d003c16ac8bf62c58415df97007c939cf71"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L03_01.asset",
+      "expected": "df428fd6a28b9718445f9303cec2714f3afe477413d8d68e734f6c304ca82209",
+      "actual": "df428fd6a28b9718445f9303cec2714f3afe477413d8d68e734f6c304ca82209"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L02_01.asset",
+      "expected": "57a609bd3029a9478ccfe9259ce971170f0dad7d341b7422100cf610fc8f8167",
+      "actual": "57a609bd3029a9478ccfe9259ce971170f0dad7d341b7422100cf610fc8f8167"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L06_01.asset",
+      "expected": "60ce3adabf43d0f47becdf46e0470ab1a91c3020acfb9dd6ab7d4086a2916eaf",
+      "actual": "60ce3adabf43d0f47becdf46e0470ab1a91c3020acfb9dd6ab7d4086a2916eaf"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L07_01.asset",
+      "expected": "daf4c0ab735ef56e3ae51f4e49cf8523b978c3993d99569b5a7365c3c080a24b",
+      "actual": "daf4c0ab735ef56e3ae51f4e49cf8523b978c3993d99569b5a7365c3c080a24b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L07_01.asset",
+      "expected": "8cd439cbf0df1a2fe10b0957f2ee7767988e534631037fd2f78c5e6833d6d296",
+      "actual": "8cd439cbf0df1a2fe10b0957f2ee7767988e534631037fd2f78c5e6833d6d296"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L06_01.asset",
+      "expected": "d1475f5741a708ba7e6b1fa342a4b0159d3d360dabe149d1b9e9474ad29a4df0",
+      "actual": "d1475f5741a708ba7e6b1fa342a4b0159d3d360dabe149d1b9e9474ad29a4df0"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L05_01.asset",
+      "expected": "1a4f6863463ebe59fed5f3e54dce0ab957bfd8b8dc1bddf8db33e6f8a06ac70c",
+      "actual": "1a4f6863463ebe59fed5f3e54dce0ab957bfd8b8dc1bddf8db33e6f8a06ac70c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L04_01.asset",
+      "expected": "84c42467f365d5f6d6db57d69755c784b18792dae7fc28dc59fe5741ad9881b2",
+      "actual": "84c42467f365d5f6d6db57d69755c784b18792dae7fc28dc59fe5741ad9881b2"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L09_01.asset",
+      "expected": "087494152bca0a1d568690e45ced6c981b52593f4aa44f8d9b943e4bd3086f3a",
+      "actual": "087494152bca0a1d568690e45ced6c981b52593f4aa44f8d9b943e4bd3086f3a"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L08_01.asset",
+      "expected": "3b632fd49d3ee9de5c619a4f8694d376c6b14125170e6ec8fe26d0e9a21f2688",
+      "actual": "3b632fd49d3ee9de5c619a4f8694d376c6b14125170e6ec8fe26d0e9a21f2688"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L07_01.asset",
+      "expected": "eef2e2848830ae2d7b477d725dcce7e02496fa95bb880ba6061e92713c7ae8cf",
+      "actual": "eef2e2848830ae2d7b477d725dcce7e02496fa95bb880ba6061e92713c7ae8cf"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L06_01.asset",
+      "expected": "61471a2f5b17606040b64d2715b3ae3313e8525d9a9631c18681ea3f94d8f6b4",
+      "actual": "61471a2f5b17606040b64d2715b3ae3313e8525d9a9631c18681ea3f94d8f6b4"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L01_01.asset",
+      "expected": "b384f0f41bf305516e745531c3a9e1113f2367cff06d3c6014e3d54de36d8b83",
+      "actual": "b384f0f41bf305516e745531c3a9e1113f2367cff06d3c6014e3d54de36d8b83"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L05_01.asset",
+      "expected": "d9a7c03201d121ac55f84d41f92ac9766f1adce5c3e85081abcf7213a9333bff",
+      "actual": "d9a7c03201d121ac55f84d41f92ac9766f1adce5c3e85081abcf7213a9333bff"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L04_01.asset",
+      "expected": "63c4e1b830b46695ba1d02cba51e98de01d1dcd34a79df8bff4bb40b5c661841",
+      "actual": "63c4e1b830b46695ba1d02cba51e98de01d1dcd34a79df8bff4bb40b5c661841"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L04_01.asset",
+      "expected": "f7f052af329205d51b9ef86f2adcc2ab0df688ff3e44298d67ef75c04c2ff0bb",
+      "actual": "f7f052af329205d51b9ef86f2adcc2ab0df688ff3e44298d67ef75c04c2ff0bb"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L05_01.asset",
+      "expected": "5bc5287691874c06125bf6e8af70d41b4889394546a1d7e3c0d2e231b83a6a39",
+      "actual": "5bc5287691874c06125bf6e8af70d41b4889394546a1d7e3c0d2e231b83a6a39"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L08_01.asset",
+      "expected": "e53d435ce4495ed8020de5f528edc4fac0bba2e958c6054622a933c0e1d4522c",
+      "actual": "e53d435ce4495ed8020de5f528edc4fac0bba2e958c6054622a933c0e1d4522c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L09_01.asset",
+      "expected": "018d9699a96c5b9c6534b15a06e0702c06f21bc28a01f380118843e6b11cb9a4",
+      "actual": "018d9699a96c5b9c6534b15a06e0702c06f21bc28a01f380118843e6b11cb9a4"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L09_01.asset",
+      "expected": "8c65ffa0c97cd76f3e03ff541103ae8118bdcf8d881dd47c40d3f515d0ca7366",
+      "actual": "8c65ffa0c97cd76f3e03ff541103ae8118bdcf8d881dd47c40d3f515d0ca7366"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L08_01.asset",
+      "expected": "9cb5d5b2a73b524175c6b15ca8af158583b9059e991076a3e31f5ec210ffedc6",
+      "actual": "9cb5d5b2a73b524175c6b15ca8af158583b9059e991076a3e31f5ec210ffedc6"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L01_01.asset",
+      "expected": "913aa6a07897de22aecf08c25816e50eeb8970328bd4e5e73668d240fbc3969e",
+      "actual": "913aa6a07897de22aecf08c25816e50eeb8970328bd4e5e73668d240fbc3969e"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L10_01.asset",
+      "expected": "e7d6ce26adf7f82d4b9cd7078a75ab52807bafc067e8da215b07e0de665150f5",
+      "actual": "e7d6ce26adf7f82d4b9cd7078a75ab52807bafc067e8da215b07e0de665150f5"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L05_01.asset",
+      "expected": "f0e82748953c788e890662c72141e5533b1e749601511d4e5368a85d44ac1b8c",
+      "actual": "f0e82748953c788e890662c72141e5533b1e749601511d4e5368a85d44ac1b8c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L04_01.asset",
+      "expected": "5ef684b3a0d4df4e8cdc7fd8d728844d6a90c9e6df04a73efbde28afceaf0c01",
+      "actual": "5ef684b3a0d4df4e8cdc7fd8d728844d6a90c9e6df04a73efbde28afceaf0c01"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L01_01.asset",
+      "expected": "5cb60ad74afb7b3ad72509744842800c250b7ba0d224b37f9970ae2f73f9e194",
+      "actual": "5cb60ad74afb7b3ad72509744842800c250b7ba0d224b37f9970ae2f73f9e194"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L10_01.asset",
+      "expected": "5a43c22a048e3eca0ca770fb4a367c48f857c48032649baece9e99188e8e897b",
+      "actual": "5a43c22a048e3eca0ca770fb4a367c48f857c48032649baece9e99188e8e897b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L03_01.asset",
+      "expected": "a923bb8a085f677cb2504e2bc0ef0fa83ca2cdc2debeceb42d094f1adbe83faa",
+      "actual": "a923bb8a085f677cb2504e2bc0ef0fa83ca2cdc2debeceb42d094f1adbe83faa"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L02_01.asset",
+      "expected": "3228ad7db44c2cbdf8b51760b44d44e8b45de7028ab8e467fb64b79a33dfd649",
+      "actual": "3228ad7db44c2cbdf8b51760b44d44e8b45de7028ab8e467fb64b79a33dfd649"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L02_01.asset",
+      "expected": "e76c09c8c73184ddfbb67a73d68e0dd8cf5d29b6f7683eff5b889abb11765a40",
+      "actual": "e76c09c8c73184ddfbb67a73d68e0dd8cf5d29b6f7683eff5b889abb11765a40"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L03_01.asset",
+      "expected": "dadd541cb3de77e93ce946ca307b6e7cba8c8b850b5592fde482b5b3de8438e1",
+      "actual": "dadd541cb3de77e93ce946ca307b6e7cba8c8b850b5592fde482b5b3de8438e1"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L03_01.asset",
+      "expected": "606c617e6652326184393d76b4588d014a208da92659460ff66ffacdf7c3e826",
+      "actual": "606c617e6652326184393d76b4588d014a208da92659460ff66ffacdf7c3e826"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L02_01.asset",
+      "expected": "7e1165339b84cf718e3d12145d8f398f717a9ae520399addc2679f6eb32f6368",
+      "actual": "7e1165339b84cf718e3d12145d8f398f717a9ae520399addc2679f6eb32f6368"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L10_01.asset",
+      "expected": "ee22d876842492a55c8f55be915377f4e15592c6a9fb59085aeef1f59757bfda",
+      "actual": "ee22d876842492a55c8f55be915377f4e15592c6a9fb59085aeef1f59757bfda"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L08_01.asset",
+      "expected": "000b79be8060bd51a18e329b04465f41be06401420a9899d6917bfbf1bc33596",
+      "actual": "000b79be8060bd51a18e329b04465f41be06401420a9899d6917bfbf1bc33596"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L09_01.asset",
+      "expected": "c4d2e6548490023a05e5fdc0a2510c3412027fb76bd895d72051a37e2c2f0a38",
+      "actual": "c4d2e6548490023a05e5fdc0a2510c3412027fb76bd895d72051a37e2c2f0a38"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L01_01.asset",
+      "expected": "baa5677d7ee70a7746251185fdb4a9997fcc534056385d756b45d17fd2f14c62",
+      "actual": "baa5677d7ee70a7746251185fdb4a9997fcc534056385d756b45d17fd2f14c62"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L10_01.asset",
+      "expected": "7c48295835c0b51a2308e0deb15c12595922ac5507a4918718f20dc109353e9f",
+      "actual": "7c48295835c0b51a2308e0deb15c12595922ac5507a4918718f20dc109353e9f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L04_01.asset",
+      "expected": "1c4c3360d118b0cf2d5fb9023694f2d38b10f6c932409cc7d671c8151e3fa313",
+      "actual": "1c4c3360d118b0cf2d5fb9023694f2d38b10f6c932409cc7d671c8151e3fa313"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L05_01.asset",
+      "expected": "ffac18cd2d0830e609bae5c10a0608160122fe1c770ca5fe9ecbbe71317c5b42",
+      "actual": "ffac18cd2d0830e609bae5c10a0608160122fe1c770ca5fe9ecbbe71317c5b42"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L05_01.asset",
+      "expected": "af99c0b270926508141aeebb1cf456098728e74b4d5cca061579e958af846bf8",
+      "actual": "af99c0b270926508141aeebb1cf456098728e74b4d5cca061579e958af846bf8"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L04_01.asset",
+      "expected": "c5622d03d1f49b5d9e22f10711d5e873bb9a036eaae105db2d357ca5f7aac3d4",
+      "actual": "c5622d03d1f49b5d9e22f10711d5e873bb9a036eaae105db2d357ca5f7aac3d4"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L09_01.asset",
+      "expected": "53a83b651fd30fd893eb7b029a8679d47608c6cac07be3b8c26c7a6e4aaa0b0b",
+      "actual": "53a83b651fd30fd893eb7b029a8679d47608c6cac07be3b8c26c7a6e4aaa0b0b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L08_01.asset",
+      "expected": "c78ace7941482d4f6a0c9e4b20cf5b5aa32126c8ab35204bf12def28c776b2c0",
+      "actual": "c78ace7941482d4f6a0c9e4b20cf5b5aa32126c8ab35204bf12def28c776b2c0"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L02_01.asset",
+      "expected": "0d647aa5031a24bf7bbc689441df77e9d29369ecfff585b9fbe830ffe83773ee",
+      "actual": "0d647aa5031a24bf7bbc689441df77e9d29369ecfff585b9fbe830ffe83773ee"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L03_01.asset",
+      "expected": "d10cca7f9e991b6a37c597f18478aaa78bf1bdb8dc8f08b257d5e85b3dcce658",
+      "actual": "d10cca7f9e991b6a37c597f18478aaa78bf1bdb8dc8f08b257d5e85b3dcce658"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L07_01.asset",
+      "expected": "eeeed711e0b0a8a4913197431ba531a67ad8e011aa03bb75046b7b9a4a34c8e0",
+      "actual": "eeeed711e0b0a8a4913197431ba531a67ad8e011aa03bb75046b7b9a4a34c8e0"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L06_01.asset",
+      "expected": "359c442e0895238c4e9cf916fa4d03c50db2b002eec037f33056a5e45a0ecd8a",
+      "actual": "359c442e0895238c4e9cf916fa4d03c50db2b002eec037f33056a5e45a0ecd8a"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L09_01.asset",
+      "expected": "9c0440a23e20bcf913e1f942e82a75a9b8f7cf4caaae06476f6136f25cfbfc37",
+      "actual": "9c0440a23e20bcf913e1f942e82a75a9b8f7cf4caaae06476f6136f25cfbfc37"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L08_01.asset",
+      "expected": "1997545c273f6ae1530074727e156a2f46d23d86f314d78fae7d02ca5ee9cb8b",
+      "actual": "1997545c273f6ae1530074727e156a2f46d23d86f314d78fae7d02ca5ee9cb8b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L05_01.asset",
+      "expected": "5f906fcf68d06097754b0efdca8b2bacf9d7ebed0c1a19b343bfb134225b1bae",
+      "actual": "5f906fcf68d06097754b0efdca8b2bacf9d7ebed0c1a19b343bfb134225b1bae"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L04_01.asset",
+      "expected": "cbd4937280807997c67bc8380caa77d22d73c7bf19bd1b4f6108cf299cc18002",
+      "actual": "cbd4937280807997c67bc8380caa77d22d73c7bf19bd1b4f6108cf299cc18002"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L07_01.asset",
+      "expected": "9d6e96b9d46ddbff5891247dbd2990bdc09a827bc76e8b895414cf9c5e07464d",
+      "actual": "9d6e96b9d46ddbff5891247dbd2990bdc09a827bc76e8b895414cf9c5e07464d"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L06_01.asset",
+      "expected": "9b12a67ee5c19a78ef176a1e6c66a6cca34c3f94c46d41bc746696b3338cb918",
+      "actual": "9b12a67ee5c19a78ef176a1e6c66a6cca34c3f94c46d41bc746696b3338cb918"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L06_01.asset",
+      "expected": "15757db14559c38fe484fe7302f3327c1fa18d3d9f6286623494cf0e2f6f46fb",
+      "actual": "15757db14559c38fe484fe7302f3327c1fa18d3d9f6286623494cf0e2f6f46fb"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L07_01.asset",
+      "expected": "c52ca463b615111948f76d40a1c9550f20d3e2d644134388d879b746a097ef35",
+      "actual": "c52ca463b615111948f76d40a1c9550f20d3e2d644134388d879b746a097ef35"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L03_01.asset",
+      "expected": "2f32e8fd313dce6887575230727ee548035915bc681c8c609f43e3ce57e166b1",
+      "actual": "2f32e8fd313dce6887575230727ee548035915bc681c8c609f43e3ce57e166b1"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L04_01.asset",
+      "expected": "1e0772a73dccbc91afba050a98c726f249cc6834f536683dc8d3cadec08989f5",
+      "actual": "1e0772a73dccbc91afba050a98c726f249cc6834f536683dc8d3cadec08989f5"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L05_01.asset",
+      "expected": "c33c317781b72aae328475f1bd7361f49fbabaf93a40e2a296cfd3e6e5c5ea4d",
+      "actual": "c33c317781b72aae328475f1bd7361f49fbabaf93a40e2a296cfd3e6e5c5ea4d"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L02_01.asset",
+      "expected": "e0e3087428aa19ebb1eb0b586a5f4fb9b6e7214c1daf9e18201116aba36d9527",
+      "actual": "e0e3087428aa19ebb1eb0b586a5f4fb9b6e7214c1daf9e18201116aba36d9527"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L01_01.asset",
+      "expected": "5b791fc7a1fdb4f79177cafa07035e39936795b9cc333830331728178daac3b2",
+      "actual": "5b791fc7a1fdb4f79177cafa07035e39936795b9cc333830331728178daac3b2"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L01_01.asset",
+      "expected": "bcb3964d1dd7f25a044a17ddfb2fa053f113f65115058d9625a4d03f41b3f223",
+      "actual": "bcb3964d1dd7f25a044a17ddfb2fa053f113f65115058d9625a4d03f41b3f223"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L01_01.asset",
+      "expected": "526ccc528e292c3766d6ab6e43d287945efc724c0b5db3e0f8feee90f5d47476",
+      "actual": "526ccc528e292c3766d6ab6e43d287945efc724c0b5db3e0f8feee90f5d47476"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L04_01.asset",
+      "expected": "e6bfca1d72eb8d8cf394f229d694dcd7e89a4656a8cc36ce546b1660d281e13a",
+      "actual": "e6bfca1d72eb8d8cf394f229d694dcd7e89a4656a8cc36ce546b1660d281e13a"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L05_01.asset",
+      "expected": "b6f18ac78eaab304d634b98d986f887ceb11d8e20f3d67dad56c151424b6d7ae",
+      "actual": "b6f18ac78eaab304d634b98d986f887ceb11d8e20f3d67dad56c151424b6d7ae"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L10_01.asset",
+      "expected": "7f41202bebafcba445145e62330d787f204ceabfbd9088a15d5700d3cd53c632",
+      "actual": "7f41202bebafcba445145e62330d787f204ceabfbd9088a15d5700d3cd53c632"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L02_01.asset",
+      "expected": "7e8268e4909d1fd7faf61abc4def40a226eb4aaad6880db7281c6e5f33b65525",
+      "actual": "7e8268e4909d1fd7faf61abc4def40a226eb4aaad6880db7281c6e5f33b65525"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L03_01.asset",
+      "expected": "060f660c1269889f3e3b39846ef21513eb826ad0832712f724a29cf0d9620ef9",
+      "actual": "060f660c1269889f3e3b39846ef21513eb826ad0832712f724a29cf0d9620ef9"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L09_01.asset",
+      "expected": "5420097c5dab164fd68a6aacdce550d4708fd46e63fb39f08cee9fdac3294cee",
+      "actual": "5420097c5dab164fd68a6aacdce550d4708fd46e63fb39f08cee9fdac3294cee"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L08_01.asset",
+      "expected": "620a9d6fcf3ce58e569cbbe6cb3245eefc1e56995b26180ff13046478a915ab5",
+      "actual": "620a9d6fcf3ce58e569cbbe6cb3245eefc1e56995b26180ff13046478a915ab5"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L09_01.asset",
+      "expected": "416de77ca746d7c26c8fafc1bc06cdc4b1eae673373171828aa18d2f09dbfabb",
+      "actual": "416de77ca746d7c26c8fafc1bc06cdc4b1eae673373171828aa18d2f09dbfabb"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L08_01.asset",
+      "expected": "d17e4a8127dfd659cc8463b38007cb7283376ddad3e94452851a9274c373c312",
+      "actual": "d17e4a8127dfd659cc8463b38007cb7283376ddad3e94452851a9274c373c312"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L10_01.asset",
+      "expected": "3b000b7775302f75607337bc5b495cee1b37f0997ab8f06ce99a09025dee4462",
+      "actual": "3b000b7775302f75607337bc5b495cee1b37f0997ab8f06ce99a09025dee4462"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L01_01.asset",
+      "expected": "51c61d1dc5e6c68bd8e28b13f92e3803757b1fd31e8592e9eeddea9ff327b252",
+      "actual": "51c61d1dc5e6c68bd8e28b13f92e3803757b1fd31e8592e9eeddea9ff327b252"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L01_01.asset",
+      "expected": "5e060ecae5d37618358eb5ddb491d2570dbcab314466cd83fa47c6a9dd668569",
+      "actual": "5e060ecae5d37618358eb5ddb491d2570dbcab314466cd83fa47c6a9dd668569"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L03_01.asset",
+      "expected": "53a5a8383d8e329a5b5cf7624a8a47c3b1937da6f87d1be83f5d17b90937a578",
+      "actual": "53a5a8383d8e329a5b5cf7624a8a47c3b1937da6f87d1be83f5d17b90937a578"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L04_01.asset",
+      "expected": "ddabb6d2721e355ae782db3a6c85f52ac2284e678febf46813a064529c1f7c99",
+      "actual": "ddabb6d2721e355ae782db3a6c85f52ac2284e678febf46813a064529c1f7c99"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L05_01.asset",
+      "expected": "85147690e9b5bb9eeb4aa9ee2885643d4c9307e84e04815e6a3073d53bfeb268",
+      "actual": "85147690e9b5bb9eeb4aa9ee2885643d4c9307e84e04815e6a3073d53bfeb268"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L02_01.asset",
+      "expected": "50d6780fa2f48509717b1a0e766d6dfe8dc6eb0b658fd07f5c16db53bf952646",
+      "actual": "50d6780fa2f48509717b1a0e766d6dfe8dc6eb0b658fd07f5c16db53bf952646"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L08_01.asset",
+      "expected": "5faa435cbda103ee82e9e7e6dc94cc85f488b1fafeb189492a317c7525c79c90",
+      "actual": "5faa435cbda103ee82e9e7e6dc94cc85f488b1fafeb189492a317c7525c79c90"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L09_01.asset",
+      "expected": "78682046a494b006906f6a49a62865623ab1307ef4c07d16d46f59bfee23c42b",
+      "actual": "78682046a494b006906f6a49a62865623ab1307ef4c07d16d46f59bfee23c42b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L06_01.asset",
+      "expected": "b693c6fc56d36c26f462a40c9931992ef8965b3ba0c20cb7335601b397f01b09",
+      "actual": "b693c6fc56d36c26f462a40c9931992ef8965b3ba0c20cb7335601b397f01b09"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L07_01.asset",
+      "expected": "d55aae34050bead054b970ff5eea0270bf8727d99662acc038f108454aee3fcf",
+      "actual": "d55aae34050bead054b970ff5eea0270bf8727d99662acc038f108454aee3fcf"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L07_01.asset",
+      "expected": "b460ef1e52d43111521257228c2be7a665ef15fd2c46d1a0128f13b5715ac6e3",
+      "actual": "b460ef1e52d43111521257228c2be7a665ef15fd2c46d1a0128f13b5715ac6e3"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L06_01.asset",
+      "expected": "f60f3a53b00ebdc5c4337f5a5873190bf02b2aed23c62520ff2d2d9b371acf38",
+      "actual": "f60f3a53b00ebdc5c4337f5a5873190bf02b2aed23c62520ff2d2d9b371acf38"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L06_01.asset",
+      "expected": "f3bbf9819da57e656705feb4f7cd6434022f3f371c71149d0ebae2661e9f20aa",
+      "actual": "f3bbf9819da57e656705feb4f7cd6434022f3f371c71149d0ebae2661e9f20aa"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L07_01.asset",
+      "expected": "7da594bdb7014694f055bd005a161bf8b7f3d9af08081b28ac9ecd32c02756cc",
+      "actual": "7da594bdb7014694f055bd005a161bf8b7f3d9af08081b28ac9ecd32c02756cc"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L03_01.asset",
+      "expected": "738016f54375c0d89a2851f80238bf95fe29c3c4649ba668f1526bf3ef162b38",
+      "actual": "738016f54375c0d89a2851f80238bf95fe29c3c4649ba668f1526bf3ef162b38"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L02_01.asset",
+      "expected": "ceca5ddec8d192c33ecc7396b5305ea6aeb6993203a55f64cc47b47e4304f72e",
+      "actual": "ceca5ddec8d192c33ecc7396b5305ea6aeb6993203a55f64cc47b47e4304f72e"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L08_01.asset",
+      "expected": "1ad084c310ecad5fea0d149b6a8d0e9ce3c05bcf610fdb3ff15270efdd07276a",
+      "actual": "1ad084c310ecad5fea0d149b6a8d0e9ce3c05bcf610fdb3ff15270efdd07276a"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L09_01.asset",
+      "expected": "0c99af215185a4f76be5a71e5467142b4fe237ad3b100544c3ee15dd5c132f04",
+      "actual": "0c99af215185a4f76be5a71e5467142b4fe237ad3b100544c3ee15dd5c132f04"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L04_01.asset",
+      "expected": "e82aa17445c799705a8476f58ca0efd79f7f6647d0d2dc98d8d85ba7c7dea4ec",
+      "actual": "e82aa17445c799705a8476f58ca0efd79f7f6647d0d2dc98d8d85ba7c7dea4ec"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L05_01.asset",
+      "expected": "6ec2ccda11fd9dc82a2f1f9686d125c4c1222fa73bfbb1e02c7c6c2cd76e6670",
+      "actual": "6ec2ccda11fd9dc82a2f1f9686d125c4c1222fa73bfbb1e02c7c6c2cd76e6670"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L09_01.asset",
+      "expected": "b4043cb18ea139ec4f09ba99ebb08903c6a78dba95a8a3a00354ee7453fb4222",
+      "actual": "b4043cb18ea139ec4f09ba99ebb08903c6a78dba95a8a3a00354ee7453fb4222"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L08_01.asset",
+      "expected": "2521878428b21ed4d10c484f86242002ff2395edfe2f2abe64eaf8ad94c1038c",
+      "actual": "2521878428b21ed4d10c484f86242002ff2395edfe2f2abe64eaf8ad94c1038c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L06_01.asset",
+      "expected": "3e3d924dc95cb46e54f6fdcd5351a086127b62e9447bb7bdb401946c992bf3fc",
+      "actual": "3e3d924dc95cb46e54f6fdcd5351a086127b62e9447bb7bdb401946c992bf3fc"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L07_01.asset",
+      "expected": "c9da542a4d57574d8bbd21273450cbf9aa0749574aebc7b24569590badec76b5",
+      "actual": "c9da542a4d57574d8bbd21273450cbf9aa0749574aebc7b24569590badec76b5"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L10_01.asset",
+      "expected": "07edb2b8b82d903ea3e9dfa9f96d413aa74ec120dc6bcf8310e27055d899f076",
+      "actual": "07edb2b8b82d903ea3e9dfa9f96d413aa74ec120dc6bcf8310e27055d899f076"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L03_01.asset",
+      "expected": "f4155f647273a2e990be1258bb0e056c0bcc345ee537ec9a856f68073bc0714a",
+      "actual": "f4155f647273a2e990be1258bb0e056c0bcc345ee537ec9a856f68073bc0714a"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L02_01.asset",
+      "expected": "0542903979f33caf3148011f6466f236549eee2ae1b5900c3e4c723bc40cb61e",
+      "actual": "0542903979f33caf3148011f6466f236549eee2ae1b5900c3e4c723bc40cb61e"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L02_01.asset",
+      "expected": "9bf3dd45e7558e69b2246af41ed5022d9cd79bb1fc3fa3e334a61bc16c3b72cc",
+      "actual": "9bf3dd45e7558e69b2246af41ed5022d9cd79bb1fc3fa3e334a61bc16c3b72cc"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L03_01.asset",
+      "expected": "e228aa03be9bfed04f6f1e53c2b4902123be25a7002b6e72ba6565ea1315065f",
+      "actual": "e228aa03be9bfed04f6f1e53c2b4902123be25a7002b6e72ba6565ea1315065f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L10_01.asset",
+      "expected": "23154e1f462be9f79bf44c713bc53672526531947a058ef59adac194c69ddd88",
+      "actual": "23154e1f462be9f79bf44c713bc53672526531947a058ef59adac194c69ddd88"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L05_01.asset",
+      "expected": "c9c69a12a0c826db508cf1a3a7040a00125c658e4f6131106f4da449eb7cd302",
+      "actual": "c9c69a12a0c826db508cf1a3a7040a00125c658e4f6131106f4da449eb7cd302"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L04_01.asset",
+      "expected": "52deb29359b55da39cd09b56209bbebf9ca0321342673842729495a919a9a4d7",
+      "actual": "52deb29359b55da39cd09b56209bbebf9ca0321342673842729495a919a9a4d7"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L01_01.asset",
+      "expected": "80712bc67f6cd82cfed097b74ba6442fe854b02b074242212d92a2c607f6dc87",
+      "actual": "80712bc67f6cd82cfed097b74ba6442fe854b02b074242212d92a2c607f6dc87"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L10_01.asset",
+      "expected": "36af05ca2a205ebe27e1369de00075a30a3e6bd140dadf7d3cf4584e754c970b",
+      "actual": "36af05ca2a205ebe27e1369de00075a30a3e6bd140dadf7d3cf4584e754c970b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L01_01.asset",
+      "expected": "431aaaaff32fadcc172e05b72c476e643afd9ca791f3d1e5b467258e0811dc1a",
+      "actual": "431aaaaff32fadcc172e05b72c476e643afd9ca791f3d1e5b467258e0811dc1a"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L04_01.asset",
+      "expected": "80cd7ebd76e1f7d0c3e2a0c14665756b80a5fa38a5f623aa50163d7cde23bed0",
+      "actual": "80cd7ebd76e1f7d0c3e2a0c14665756b80a5fa38a5f623aa50163d7cde23bed0"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L05_01.asset",
+      "expected": "440fc67c6851cc84f4d92fffe17c160ece8d4a5d82ada24da3da3f4b13a16e0f",
+      "actual": "440fc67c6851cc84f4d92fffe17c160ece8d4a5d82ada24da3da3f4b13a16e0f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L01_01.asset",
+      "expected": "5907c29fc9070ab2d4bc73f32a008893421cb4bceed476565c534daf1c4867ad",
+      "actual": "5907c29fc9070ab2d4bc73f32a008893421cb4bceed476565c534daf1c4867ad"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L02_01.asset",
+      "expected": "b246c6a79a4d6bfda3053fe23c3733a9b54b6e42720aaa611b3afd945d94a6c0",
+      "actual": "b246c6a79a4d6bfda3053fe23c3733a9b54b6e42720aaa611b3afd945d94a6c0"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L03_01.asset",
+      "expected": "029cb7c4bb75c41529de73bfb90d347ecca1dedad77699eff7896405b1e8fb89",
+      "actual": "029cb7c4bb75c41529de73bfb90d347ecca1dedad77699eff7896405b1e8fb89"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L01_01.asset",
+      "expected": "6ad7a3dd5f597fbdd7f7414d621e4aab93c14fddf946ead04e583eb1acf31e00",
+      "actual": "6ad7a3dd5f597fbdd7f7414d621e4aab93c14fddf946ead04e583eb1acf31e00"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L08_01.asset",
+      "expected": "a48e784d0217456f5f5714a6f8f6347afbd16688f0daee4002ed27022784e40d",
+      "actual": "a48e784d0217456f5f5714a6f8f6347afbd16688f0daee4002ed27022784e40d"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L09_01.asset",
+      "expected": "13a14650e6d28299896ac164951bea7e8127dd915d4bb08229ce08276895990f",
+      "actual": "13a14650e6d28299896ac164951bea7e8127dd915d4bb08229ce08276895990f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L10_01.asset",
+      "expected": "3ffe8e9fcaf145fc4b9981086f5c0a776e0bfc605b2ac403c3694a56626ea368",
+      "actual": "3ffe8e9fcaf145fc4b9981086f5c0a776e0bfc605b2ac403c3694a56626ea368"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L07_01.asset",
+      "expected": "7409685571440ec1e7ca96d1da5d94776983d813cdfc9ae2e1615ae67b9d2c9c",
+      "actual": "7409685571440ec1e7ca96d1da5d94776983d813cdfc9ae2e1615ae67b9d2c9c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L06_01.asset",
+      "expected": "65a99b2894f32746b1451a40b426d9058c985d8324dad26d08009bb7a5bf1d89",
+      "actual": "65a99b2894f32746b1451a40b426d9058c985d8324dad26d08009bb7a5bf1d89"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L05_01.asset",
+      "expected": "e5450cb541171f0fb71c80cc55deaa3e7622cc41e51308df85c02a93248412da",
+      "actual": "e5450cb541171f0fb71c80cc55deaa3e7622cc41e51308df85c02a93248412da"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L04_01.asset",
+      "expected": "0893ec762efb9bffc3bf61cf4617f2fd1a0b10eca5cd57cd2cc0a60d7a5c769c",
+      "actual": "0893ec762efb9bffc3bf61cf4617f2fd1a0b10eca5cd57cd2cc0a60d7a5c769c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L07_01.asset",
+      "expected": "357880301e4a86fd4f92dc83852c7a785816abf99f4db7d5ea4e71d91770f740",
+      "actual": "357880301e4a86fd4f92dc83852c7a785816abf99f4db7d5ea4e71d91770f740"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L06_01.asset",
+      "expected": "5e72471fc5edba033759a4078a87b9d993114f448d9d59e79c25fe81482a89b6",
+      "actual": "5e72471fc5edba033759a4078a87b9d993114f448d9d59e79c25fe81482a89b6"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L10_01.asset",
+      "expected": "45f93ce15969c3013ba99b8323be4013be8e656da00dccd2c70e58929d94e692",
+      "actual": "45f93ce15969c3013ba99b8323be4013be8e656da00dccd2c70e58929d94e692"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L07_01.asset",
+      "expected": "b2d0dd6116110e1a3d5b4b057525484798c3124a2868545601184cf43d953062",
+      "actual": "b2d0dd6116110e1a3d5b4b057525484798c3124a2868545601184cf43d953062"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L06_01.asset",
+      "expected": "26521682b13a330680d9ef0796fec31e41d4a1d92cd6eb16f825948e8dc40907",
+      "actual": "26521682b13a330680d9ef0796fec31e41d4a1d92cd6eb16f825948e8dc40907"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L10_01.asset",
+      "expected": "647cb17e6ba7a25eb992fe6da007d776b3d68a93914fb58bd5c0c19868c1be29",
+      "actual": "647cb17e6ba7a25eb992fe6da007d776b3d68a93914fb58bd5c0c19868c1be29"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L03_01.asset",
+      "expected": "d780b4b5100f4b5b03384f6aace56cfda9081717ad718d8adb6f58a405ded505",
+      "actual": "d780b4b5100f4b5b03384f6aace56cfda9081717ad718d8adb6f58a405ded505"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L02_01.asset",
+      "expected": "034a977fb8ab63ec13327d5c4f5c56c0e861e9a044b3d55664891454d41dc48f",
+      "actual": "034a977fb8ab63ec13327d5c4f5c56c0e861e9a044b3d55664891454d41dc48f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L09_01.asset",
+      "expected": "179ff10612296d246461fcc4ee35bd940d59f07e0e9cc292d9abd7882f551de2",
+      "actual": "179ff10612296d246461fcc4ee35bd940d59f07e0e9cc292d9abd7882f551de2"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L08_01.asset",
+      "expected": "b8dcef0bb712648bee6b0e9d516f838f75bd8d12acea67b7dd046e95be1b1d51",
+      "actual": "b8dcef0bb712648bee6b0e9d516f838f75bd8d12acea67b7dd046e95be1b1d51"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L09_01.asset",
+      "expected": "563fbbaedc460425981b0499ac31b6b332a4438419e1d54f9e3c20099de25213",
+      "actual": "563fbbaedc460425981b0499ac31b6b332a4438419e1d54f9e3c20099de25213"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L08_01.asset",
+      "expected": "026571cc2a94bb489462a3abf927dbf5199f59641dae9b0d7ddbd68684d1c360",
+      "actual": "026571cc2a94bb489462a3abf927dbf5199f59641dae9b0d7ddbd68684d1c360"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L09_01.asset",
+      "expected": "5a8663be24917d1e5b8dcd7fd3998e2e8ebc92b1b339ad79f02cd1d48f353d7e",
+      "actual": "5a8663be24917d1e5b8dcd7fd3998e2e8ebc92b1b339ad79f02cd1d48f353d7e"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L08_01.asset",
+      "expected": "75235064f36d0bc44c3707b84e2d4648b43212ed707178448e7486224a873f0d",
+      "actual": "75235064f36d0bc44c3707b84e2d4648b43212ed707178448e7486224a873f0d"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L03_01.asset",
+      "expected": "cb1557fdf981e0e9fc58dc88092aea6b4f889d7924214cf022c38c6fae40eeca",
+      "actual": "cb1557fdf981e0e9fc58dc88092aea6b4f889d7924214cf022c38c6fae40eeca"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L02_01.asset",
+      "expected": "03eeaf1bbf3a3f4dc76d6240f319f64ad65068da828d42775ba51f8cef52406c",
+      "actual": "03eeaf1bbf3a3f4dc76d6240f319f64ad65068da828d42775ba51f8cef52406c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L01_01.asset",
+      "expected": "9f437d0dcf15f065808db42bfa76a49181593f2f6f6ea95b54fb85e4c80d76b4",
+      "actual": "9f437d0dcf15f065808db42bfa76a49181593f2f6f6ea95b54fb85e4c80d76b4"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L03_01.asset",
+      "expected": "e2399f59e853d4ff5effdeb7d274e20990c15249782b0cdc15fef057c5b2abdc",
+      "actual": "e2399f59e853d4ff5effdeb7d274e20990c15249782b0cdc15fef057c5b2abdc"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L02_01.asset",
+      "expected": "7d5631cb3b45b8961962d5cb38c462b26b3966e6bdd3da8edc78f7fde70476a3",
+      "actual": "7d5631cb3b45b8961962d5cb38c462b26b3966e6bdd3da8edc78f7fde70476a3"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L10_01.asset",
+      "expected": "14db02c8da39729b52390d1f19b19de0c82a70b23392be4221c879eff2931c59",
+      "actual": "14db02c8da39729b52390d1f19b19de0c82a70b23392be4221c879eff2931c59"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L09_01.asset",
+      "expected": "dbb4a8efa4a6e41a82de9f7eba0e40bdbfdfd9cca5f932765df729dfa183c38c",
+      "actual": "dbb4a8efa4a6e41a82de9f7eba0e40bdbfdfd9cca5f932765df729dfa183c38c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L08_01.asset",
+      "expected": "f3c983d92a69949b58e5a9fedd0dbf35dc244df7ea6c789ab73b815824ddcf70",
+      "actual": "f3c983d92a69949b58e5a9fedd0dbf35dc244df7ea6c789ab73b815824ddcf70"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L03_01.asset",
+      "expected": "9ac7bd653015f532a6ed096a01f033d94b34ed0607f42009cab1f026a3121069",
+      "actual": "9ac7bd653015f532a6ed096a01f033d94b34ed0607f42009cab1f026a3121069"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L02_01.asset",
+      "expected": "0fee91e939d48cc5ea5e50b24d4e5ee2533a5f8347ffde57ec52c3f97acd85a9",
+      "actual": "0fee91e939d48cc5ea5e50b24d4e5ee2533a5f8347ffde57ec52c3f97acd85a9"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L07_01.asset",
+      "expected": "2df4eb7b2cec4077496751184d6e7436139d9bbde8c9f672f1ac71f1b0b45e3d",
+      "actual": "2df4eb7b2cec4077496751184d6e7436139d9bbde8c9f672f1ac71f1b0b45e3d"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L06_01.asset",
+      "expected": "0aada520add25c768dedcebf335627573de1e2d25fa3f838525709dea31d78cb",
+      "actual": "0aada520add25c768dedcebf335627573de1e2d25fa3f838525709dea31d78cb"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L04_01.asset",
+      "expected": "c23de498ae60a086b4216474daf787b2013f2de95a7f989d7ca8e2f916982598",
+      "actual": "c23de498ae60a086b4216474daf787b2013f2de95a7f989d7ca8e2f916982598"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L05_01.asset",
+      "expected": "7aee87ae4e360496c9ad3b6052066f8ffa2ce0b8590799553d15f7a4aa84c42d",
+      "actual": "7aee87ae4e360496c9ad3b6052066f8ffa2ce0b8590799553d15f7a4aa84c42d"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L01_01.asset",
+      "expected": "9a171e65d86d9277c2ce294efc1b38c2c5a1696190d1e00445dabd3cf70d7c48",
+      "actual": "9a171e65d86d9277c2ce294efc1b38c2c5a1696190d1e00445dabd3cf70d7c48"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L10_01.asset",
+      "expected": "e1d59502c24a3a9efa03cfc9302419b4dc2d622f601114b69157271199728232",
+      "actual": "e1d59502c24a3a9efa03cfc9302419b4dc2d622f601114b69157271199728232"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L04_01.asset",
+      "expected": "e84f16bebdbc6746b71bb1e2225e3e28a3104dc0654d3f7b41fba7d9e2c8dc74",
+      "actual": "e84f16bebdbc6746b71bb1e2225e3e28a3104dc0654d3f7b41fba7d9e2c8dc74"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L05_01.asset",
+      "expected": "d957be496306176aa46469f9ee7011c5429708e3457e5fe248038c807ab068fa",
+      "actual": "d957be496306176aa46469f9ee7011c5429708e3457e5fe248038c807ab068fa"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L06_01.asset",
+      "expected": "842bc6638e71f40b07be75260cd5be5653db27172cc49e682e526b7e9de70268",
+      "actual": "842bc6638e71f40b07be75260cd5be5653db27172cc49e682e526b7e9de70268"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L07_01.asset",
+      "expected": "15ae7a0dee0fa2fdc9c2c40285ca728b7cf84a58952128f75ab182582a6737fd",
+      "actual": "15ae7a0dee0fa2fdc9c2c40285ca728b7cf84a58952128f75ab182582a6737fd"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L04_01.asset",
+      "expected": "914f7c2a677afad1fe990262ef73a081b54671f679afdc11c354a210fba95afc",
+      "actual": "914f7c2a677afad1fe990262ef73a081b54671f679afdc11c354a210fba95afc"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L05_01.asset",
+      "expected": "4d956e2cc9a0d9a95b2343fe441dafbf6460655de344dc697342aaed46866143",
+      "actual": "4d956e2cc9a0d9a95b2343fe441dafbf6460655de344dc697342aaed46866143"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Core/Services/Npc/SystemNpcCombatService.cs",
+      "expected": "708f839e6bd1dd03521b484a65937ffbe0496431afefb5f131b3a6b203cbd23c",
+      "actual": "708f839e6bd1dd03521b484a65937ffbe0496431afefb5f131b3a6b203cbd23c"
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_heavy_infected_projectile.prefab",
+      "expected": "4397d3a3fe6e3e7765d380dc89f5a9ac861572548698daa388234cf3330e9c9c",
+      "actual": "4397d3a3fe6e3e7765d380dc89f5a9ac861572548698daa388234cf3330e9c9c"
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_wave_infected_projectile.prefab",
+      "expected": "a25acb3f5f0d4554e7a7d6423b87fa67ca3bf1d9bcd98796941577010213d6f0",
+      "actual": "a25acb3f5f0d4554e7a7d6423b87fa67ca3bf1d9bcd98796941577010213d6f0"
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_pulse_infected_projectile.prefab",
+      "expected": "7ae0c473969e7feb4f49afb99244f75de6dba49725bc21a09855d8be4751a6d6",
+      "actual": "7ae0c473969e7feb4f49afb99244f75de6dba49725bc21a09855d8be4751a6d6"
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_missile_infected_projectile.prefab",
+      "expected": "6c6f743f2ac4484e606172f68f577c389cb920a774bbd3d85186798f5974cf2d",
+      "actual": "6c6f743f2ac4484e606172f68f577c389cb920a774bbd3d85186798f5974cf2d"
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_missile_ancients_projectile.prefab",
+      "expected": "f123331afff2fc7bf6240a85943a7c30edc999684cbe1ad13a7921390effd479",
+      "actual": "f123331afff2fc7bf6240a85943a7c30edc999684cbe1ad13a7921390effd479"
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_heavy_ancients_projectile.prefab",
+      "expected": "522d3da2a09819e9c19e0e843f08c0bf9b283f15489171fecccdc7fe89029f0f",
+      "actual": "522d3da2a09819e9c19e0e843f08c0bf9b283f15489171fecccdc7fe89029f0f"
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_wave_ancients_projectile.prefab",
+      "expected": "6d05b4ebadfef0da92177ddf8dbb3cb2325079c5e61f7c4137e3d964bdc34705",
+      "actual": "6d05b4ebadfef0da92177ddf8dbb3cb2325079c5e61f7c4137e3d964bdc34705"
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_pulse_ancients_projectile.prefab",
+      "expected": "8bbce85fe151f8e0680e7259cd0566fe0ad4d39e908ea498b25f0257c8654585",
+      "actual": "8bbce85fe151f8e0680e7259cd0566fe0ad4d39e908ea498b25f0257c8654585"
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_missile_common_projectile.prefab",
+      "expected": "37c77ad264ea500f7a61b5513ef5a53988d2a351d9fee501b19ec1696fbbbc0f",
+      "actual": "37c77ad264ea500f7a61b5513ef5a53988d2a351d9fee501b19ec1696fbbbc0f"
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_wave_common_projectile.prefab",
+      "expected": "c463800c9d7507a527fe01d91cf4bd31afc7b818700e290cc7a9b528f4c14704",
+      "actual": "c463800c9d7507a527fe01d91cf4bd31afc7b818700e290cc7a9b528f4c14704"
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_pulse_common_projectile.prefab",
+      "expected": "1c33db2b966a7bce3769ccf010f4a675568ce908cef6c2e9eef9e5356a95d59f",
+      "actual": "1c33db2b966a7bce3769ccf010f4a675568ce908cef6c2e9eef9e5356a95d59f"
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_heavy_common_projectile.prefab",
+      "expected": "7b4dad09230413c2d178fc5886279a9bef527464583d1058d290844ada84e5bc",
+      "actual": "7b4dad09230413c2d178fc5886279a9bef527464583d1058d290844ada84e5bc"
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_heavy_ai_projectile.prefab",
+      "expected": "542fdde9023535695aa9dda04c9ffac60c2eb4cb40c12e0ab507e616f2c25d1b",
+      "actual": "542fdde9023535695aa9dda04c9ffac60c2eb4cb40c12e0ab507e616f2c25d1b"
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_wave_ai_projectile.prefab",
+      "expected": "55e9898f66103015bbf954f262d04814f711afe2f8c4c131ee164940e9ce1f2b",
+      "actual": "55e9898f66103015bbf954f262d04814f711afe2f8c4c131ee164940e9ce1f2b"
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_pulse_ai_projectile.prefab",
+      "expected": "79521c6936275394eac5c4d874f89900dc8f590c86f56eca3a6302394d688941",
+      "actual": "79521c6936275394eac5c4d874f89900dc8f590c86f56eca3a6302394d688941"
+    },
+    {
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_missile_ai_projectile.prefab",
+      "expected": "aa3d76b0841d70d9357155134be6ad72c35b36b7c66088e01a01ef42aba43853",
+      "actual": "aa3d76b0841d70d9357155134be6ad72c35b36b7c66088e01a01ef42aba43853"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L01_01.asset",
+      "expected": "43961729ebb9d0d08ceb6113441ca43f62f24e0959bd72506ca9b6efa9dc7027",
+      "actual": "43961729ebb9d0d08ceb6113441ca43f62f24e0959bd72506ca9b6efa9dc7027"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L02_01.asset",
+      "expected": "8fc9b7cc6fb83c8f6df0a2e067105bc118819c818489a61d3c1922841486366e",
+      "actual": "8fc9b7cc6fb83c8f6df0a2e067105bc118819c818489a61d3c1922841486366e"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L03_01.asset",
+      "expected": "ac61d89cd518c1be9f8e518f06dd95abad937337680b56a2061e76e1a495aa4f",
+      "actual": "ac61d89cd518c1be9f8e518f06dd95abad937337680b56a2061e76e1a495aa4f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L04_01.asset",
+      "expected": "97414913a623310af1286e1b428215112215ff2c92550d7793f659975855213e",
+      "actual": "97414913a623310af1286e1b428215112215ff2c92550d7793f659975855213e"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L05_01.asset",
+      "expected": "d84f2efb3340281ed546a93360593d811ba65c402bdc5b39863a28e2e25cd9a8",
+      "actual": "d84f2efb3340281ed546a93360593d811ba65c402bdc5b39863a28e2e25cd9a8"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L06_01.asset",
+      "expected": "7506a41eae2c55c9440c2a21a39f823bcfdbdc080ced45b61338a321cd8d2f2c",
+      "actual": "7506a41eae2c55c9440c2a21a39f823bcfdbdc080ced45b61338a321cd8d2f2c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L07_01.asset",
+      "expected": "b41f00698685f29c2f6a6cb753042b9c9f58e08d7fd243fe778754e28baa1885",
+      "actual": "b41f00698685f29c2f6a6cb753042b9c9f58e08d7fd243fe778754e28baa1885"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L08_01.asset",
+      "expected": "6c9a635d85fb0dfcbcccf374b7fd84a0d8a635e2f614cbfe1932755a2bd41fc0",
+      "actual": "6c9a635d85fb0dfcbcccf374b7fd84a0d8a635e2f614cbfe1932755a2bd41fc0"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L09_01.asset",
+      "expected": "10828f16c309e6e266bd6cf007acd214543a4f0e03ea22a337a646839d4ceb7c",
+      "actual": "10828f16c309e6e266bd6cf007acd214543a4f0e03ea22a337a646839d4ceb7c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L10_01.asset",
+      "expected": "b8b0d5b73048d6dbcb23505c3561835e793ac4438ea1b7baa7d21c15cc1fc0ad",
+      "actual": "b8b0d5b73048d6dbcb23505c3561835e793ac4438ea1b7baa7d21c15cc1fc0ad"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L01_01.asset",
+      "expected": "207e36a4d1eead462b0300978dbadb96d4da38cb0d187d2d7799834b961b230b",
+      "actual": "207e36a4d1eead462b0300978dbadb96d4da38cb0d187d2d7799834b961b230b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L02_01.asset",
+      "expected": "41107452c04f2c710a1f4ec3b0c1346856dc7f29050fdb16ceb1564368096ff9",
+      "actual": "41107452c04f2c710a1f4ec3b0c1346856dc7f29050fdb16ceb1564368096ff9"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L03_01.asset",
+      "expected": "cf28820c402b296ff975436ff4874953fd4a27cc4d0693f7eab24e88406934e7",
+      "actual": "cf28820c402b296ff975436ff4874953fd4a27cc4d0693f7eab24e88406934e7"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L04_01.asset",
+      "expected": "ab0e513ecc29a0aacb6b928c78cfc18ad86d00ff9e727324898bf6bcf024fa7d",
+      "actual": "ab0e513ecc29a0aacb6b928c78cfc18ad86d00ff9e727324898bf6bcf024fa7d"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L05_01.asset",
+      "expected": "2afa886c64d9547507a549083bfae00887966b16774960f6a2a1742507d66fbd",
+      "actual": "2afa886c64d9547507a549083bfae00887966b16774960f6a2a1742507d66fbd"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L06_01.asset",
+      "expected": "50627f62e22964c23c805d701ebd0df53235956080301e2db7d6453383fee4ae",
+      "actual": "50627f62e22964c23c805d701ebd0df53235956080301e2db7d6453383fee4ae"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L07_01.asset",
+      "expected": "9a61c7be03dda827585c5ae930bf0bf7d709564e4017455a4dce613552484d3f",
+      "actual": "9a61c7be03dda827585c5ae930bf0bf7d709564e4017455a4dce613552484d3f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L08_01.asset",
+      "expected": "44cbfe7660148ff56061265a299e7e799f16e656059ab88999828b21d4f9f35f",
+      "actual": "44cbfe7660148ff56061265a299e7e799f16e656059ab88999828b21d4f9f35f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L09_01.asset",
+      "expected": "bf355d30e694beb4ead90a021ee878c166a214b1c48913d131f80216a4881851",
+      "actual": "bf355d30e694beb4ead90a021ee878c166a214b1c48913d131f80216a4881851"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L10_01.asset",
+      "expected": "693791103591b6e9615f5560db49dddbdae7416d5c3742192b362a85a59053ca",
+      "actual": "693791103591b6e9615f5560db49dddbdae7416d5c3742192b362a85a59053ca"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L01_01.asset",
+      "expected": "c19d60bdc0950b579dbce9e43bab663f2cd1aec7935113133e956f5a2206bab6",
+      "actual": "c19d60bdc0950b579dbce9e43bab663f2cd1aec7935113133e956f5a2206bab6"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L02_01.asset",
+      "expected": "d228ef37677538e5d133891d2e9eb371870984ca78b218d4717f3dd1ef89d796",
+      "actual": "d228ef37677538e5d133891d2e9eb371870984ca78b218d4717f3dd1ef89d796"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L03_01.asset",
+      "expected": "f08fdd4b6a76a69b196de4ed78415fd4c78d266bb4028a7495572fa1c02ec950",
+      "actual": "f08fdd4b6a76a69b196de4ed78415fd4c78d266bb4028a7495572fa1c02ec950"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L04_01.asset",
+      "expected": "56f8a606c28c7734c5baf8043b1e573b630cca036a4a3b53e23e068e6e70a307",
+      "actual": "56f8a606c28c7734c5baf8043b1e573b630cca036a4a3b53e23e068e6e70a307"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L05_01.asset",
+      "expected": "c9708d96aa4b4a5840cd8c6a55d72b2890c46d522aa83203c7a45cb3cf0e38f0",
+      "actual": "c9708d96aa4b4a5840cd8c6a55d72b2890c46d522aa83203c7a45cb3cf0e38f0"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L06_01.asset",
+      "expected": "08f2b13756caff055a13263287bb97d8f2100ac96a24c1d769d050780cd91944",
+      "actual": "08f2b13756caff055a13263287bb97d8f2100ac96a24c1d769d050780cd91944"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L07_01.asset",
+      "expected": "53f65cc4cbba318f631edbafb8d94eaa58d1bb448c61f29181d70578e0da70eb",
+      "actual": "53f65cc4cbba318f631edbafb8d94eaa58d1bb448c61f29181d70578e0da70eb"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L08_01.asset",
+      "expected": "2b582aebc190271c8254709d04f4f86b414a228216786b4be2996c9c2ffc3dc3",
+      "actual": "2b582aebc190271c8254709d04f4f86b414a228216786b4be2996c9c2ffc3dc3"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L09_01.asset",
+      "expected": "6f3f7272ff049dd3c4b1d6220741f9fad48f794a3f4ae0f0936b148625c38b62",
+      "actual": "6f3f7272ff049dd3c4b1d6220741f9fad48f794a3f4ae0f0936b148625c38b62"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L10_01.asset",
+      "expected": "651a5e1bf17977acb25c35c6d5fa4a4fb3f0a47f3d49c3c948b6188ca620a553",
+      "actual": "651a5e1bf17977acb25c35c6d5fa4a4fb3f0a47f3d49c3c948b6188ca620a553"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_advanced_L01_01.asset",
+      "expected": "aa5b2cbbb43c94bdcde9476355b0f010ef6a44e8471c048d03a2d39d8f7d80dd",
+      "actual": "aa5b2cbbb43c94bdcde9476355b0f010ef6a44e8471c048d03a2d39d8f7d80dd"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_advanced_L02_01.asset",
+      "expected": "076e49ef7c23be4f45fbed4f960ace1981b180b2c4d12febd0dbf2e101b65ecc",
+      "actual": "076e49ef7c23be4f45fbed4f960ace1981b180b2c4d12febd0dbf2e101b65ecc"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_advanced_L03_01.asset",
+      "expected": "3709a14c45383fa7735a576f1d626c7aed52d8d15aff0b1d42b4bd52ea93bd53",
+      "actual": "3709a14c45383fa7735a576f1d626c7aed52d8d15aff0b1d42b4bd52ea93bd53"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_advanced_L04_01.asset",
+      "expected": "7538811ca33ed11e5e88f8b656aa29ab7d5bb3959369504832326132ec08c81c",
+      "actual": "7538811ca33ed11e5e88f8b656aa29ab7d5bb3959369504832326132ec08c81c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_advanced_L05_01.asset",
+      "expected": "535ac7a13d8c02bd76c084905d382100fc6b8aa78c9fd17976d3182e7b8f1a68",
+      "actual": "535ac7a13d8c02bd76c084905d382100fc6b8aa78c9fd17976d3182e7b8f1a68"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_advanced_L06_01.asset",
+      "expected": "e25653c6dd47daed82cf30b9e19d4f8e242f26b4cef372d1d1232140b1e1e1b6",
+      "actual": "e25653c6dd47daed82cf30b9e19d4f8e242f26b4cef372d1d1232140b1e1e1b6"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_advanced_L07_01.asset",
+      "expected": "888e8c522c9834c6bbbb188b86e191b08cbe54ca4681dec5d987f91bf19b7c3b",
+      "actual": "888e8c522c9834c6bbbb188b86e191b08cbe54ca4681dec5d987f91bf19b7c3b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_advanced_L08_01.asset",
+      "expected": "e6b228288e2ece2837ae12090d0f7fc9a0c33354de77e59c7d358d57e0341572",
+      "actual": "e6b228288e2ece2837ae12090d0f7fc9a0c33354de77e59c7d358d57e0341572"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_advanced_L09_01.asset",
+      "expected": "6b956c041566558de4fb7beae2d0784252ffa55221c634cc68b33e886b0a3764",
+      "actual": "6b956c041566558de4fb7beae2d0784252ffa55221c634cc68b33e886b0a3764"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_advanced_L10_01.asset",
+      "expected": "988db800ea2809fbfc4efcabbc9933adb131b6d5405766bc09a2c5dafd13a526",
+      "actual": "988db800ea2809fbfc4efcabbc9933adb131b6d5405766bc09a2c5dafd13a526"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_expedition_L01_01.asset",
+      "expected": "8cbdee1cd9fb84312e74b69d77cd00dca2f6634d2e14a0b110016d54909e4d11",
+      "actual": "8cbdee1cd9fb84312e74b69d77cd00dca2f6634d2e14a0b110016d54909e4d11"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_expedition_L02_01.asset",
+      "expected": "56c44768dda45e2e1e839d55ec0b32798836334d4b73ac9ddf1c2391ce418179",
+      "actual": "56c44768dda45e2e1e839d55ec0b32798836334d4b73ac9ddf1c2391ce418179"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_expedition_L03_01.asset",
+      "expected": "9612ffaac7044508d4ffef684bb2ec97bc437ee0de6942b28af9d649e7fa9151",
+      "actual": "9612ffaac7044508d4ffef684bb2ec97bc437ee0de6942b28af9d649e7fa9151"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_expedition_L04_01.asset",
+      "expected": "588121960b2cce0a530027df829ddddd5ddde86ce8fd5ee6339b43c3084785ee",
+      "actual": "588121960b2cce0a530027df829ddddd5ddde86ce8fd5ee6339b43c3084785ee"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_expedition_L05_01.asset",
+      "expected": "40c5edbcf5928ec36ec5bd32db3643e464e48ad5c6595ed59aea3b3f720323d5",
+      "actual": "40c5edbcf5928ec36ec5bd32db3643e464e48ad5c6595ed59aea3b3f720323d5"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_expedition_L06_01.asset",
+      "expected": "8e831118fdc99f86da0ee67ef14208d8dad218f13da80f7055ac7ea5e98122e8",
+      "actual": "8e831118fdc99f86da0ee67ef14208d8dad218f13da80f7055ac7ea5e98122e8"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_expedition_L07_01.asset",
+      "expected": "482c5c7eab1d2b8e015b988365e67f0cf243e51e586ef4a77bd3f769bea5822d",
+      "actual": "482c5c7eab1d2b8e015b988365e67f0cf243e51e586ef4a77bd3f769bea5822d"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_expedition_L08_01.asset",
+      "expected": "8d1f624625f8224d10a0a6f99d4e9cace95bba132899549921bf6b5ebfe72bfc",
+      "actual": "8d1f624625f8224d10a0a6f99d4e9cace95bba132899549921bf6b5ebfe72bfc"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_expedition_L09_01.asset",
+      "expected": "96b1975117a96b143afd6b2066be329789b1d10d3dde94e192d99ecfdff11d64",
+      "actual": "96b1975117a96b143afd6b2066be329789b1d10d3dde94e192d99ecfdff11d64"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_expedition_L10_01.asset",
+      "expected": "c1c44996bb2c9f53f127ec18a0fbd7b70428319713dc46b3364c97c86c3fa9ce",
+      "actual": "c1c44996bb2c9f53f127ec18a0fbd7b70428319713dc46b3364c97c86c3fa9ce"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_industrial_L01_01.asset",
+      "expected": "6167e87acf4241da9399419d7b6e37824e8eaef6210d0b587f16131983e37a31",
+      "actual": "6167e87acf4241da9399419d7b6e37824e8eaef6210d0b587f16131983e37a31"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_industrial_L02_01.asset",
+      "expected": "a615a712348466d79b47980bcca42d60f385901cd8ae29d4a32f6f28814024cf",
+      "actual": "a615a712348466d79b47980bcca42d60f385901cd8ae29d4a32f6f28814024cf"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_industrial_L03_01.asset",
+      "expected": "7540647ac3baab0e31a73fd50ab1de37b958e62e4d9c1b617c7736d4e7028c33",
+      "actual": "7540647ac3baab0e31a73fd50ab1de37b958e62e4d9c1b617c7736d4e7028c33"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_industrial_L04_01.asset",
+      "expected": "c2c07bf2b23ded74359e74a0b981e840af6f33e1cebf8f3869e5b0cd101ed999",
+      "actual": "c2c07bf2b23ded74359e74a0b981e840af6f33e1cebf8f3869e5b0cd101ed999"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_industrial_L05_01.asset",
+      "expected": "08ce6445c23a651bfd4570131a9449eca013a61129050854fe0b9b8b94f8b8d7",
+      "actual": "08ce6445c23a651bfd4570131a9449eca013a61129050854fe0b9b8b94f8b8d7"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_industrial_L06_01.asset",
+      "expected": "01bd87bfc969909726d50d85092dce9d9b8eecf9a774b18a3976f6a48396f194",
+      "actual": "01bd87bfc969909726d50d85092dce9d9b8eecf9a774b18a3976f6a48396f194"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_industrial_L07_01.asset",
+      "expected": "d4527ad21d537f4ab55998cc9bd0aa5c4782ff0dae159a21f003c4feeef83e62",
+      "actual": "d4527ad21d537f4ab55998cc9bd0aa5c4782ff0dae159a21f003c4feeef83e62"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_industrial_L08_01.asset",
+      "expected": "ef8b8d65c3e195e7b6f4e6a38304c14494a099f701b0f83dc1fdbe8c10ba60ad",
+      "actual": "ef8b8d65c3e195e7b6f4e6a38304c14494a099f701b0f83dc1fdbe8c10ba60ad"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_industrial_L09_01.asset",
+      "expected": "110752e584e1a66962a28eaf9c532bd74e7049692c0ba0ecd0f9065c23e75d59",
+      "actual": "110752e584e1a66962a28eaf9c532bd74e7049692c0ba0ecd0f9065c23e75d59"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_industrial_L10_01.asset",
+      "expected": "3ae00a86c2e921701705f7e4e87dc0e2a4c6f26c30906d7adda528bbedc15e65",
+      "actual": "3ae00a86c2e921701705f7e4e87dc0e2a4c6f26c30906d7adda528bbedc15e65"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Ship/EquipmentGroups/equipment_group_ally_L01_01.asset",
+      "expected": "e8adb907d520c743ae536ea9dc9036408f691aced387734616afc4dd69b69b85",
+      "actual": "e8adb907d520c743ae536ea9dc9036408f691aced387734616afc4dd69b69b85"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Ship/EquipmentGroups/equipment_group_ally_L02_01.asset",
+      "expected": "c987742e140ecd2538b19296b77b896879857b0e30ce69814a78412ca4226a50",
+      "actual": "c987742e140ecd2538b19296b77b896879857b0e30ce69814a78412ca4226a50"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Ship/EquipmentGroups/equipment_group_ally_L03_01.asset",
+      "expected": "51d68ab092d4593f3f78f6e4f9373f9d4b4680b970538fae488a46ad75470d68",
+      "actual": "51d68ab092d4593f3f78f6e4f9373f9d4b4680b970538fae488a46ad75470d68"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Ship/EquipmentGroups/equipment_group_ally_L04_01.asset",
+      "expected": "1986bc36229d76900893bacc2a5d07abc8526de602c6a3398e36bfb03b1b5a96",
+      "actual": "1986bc36229d76900893bacc2a5d07abc8526de602c6a3398e36bfb03b1b5a96"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Ship/EquipmentGroups/equipment_group_ally_L05_01.asset",
+      "expected": "f9639f6929108c02e215abaa512959c3a759f86e6b3c290c6761a5b85df9f8d0",
+      "actual": "f9639f6929108c02e215abaa512959c3a759f86e6b3c290c6761a5b85df9f8d0"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Ship/EquipmentGroups/equipment_group_ally_L06_01.asset",
+      "expected": "a159ba30db28cba40ff682ccead0c23fc350a7d4965eda0ab69890d670d66141",
+      "actual": "a159ba30db28cba40ff682ccead0c23fc350a7d4965eda0ab69890d670d66141"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Ship/EquipmentGroups/equipment_group_ally_L07_01.asset",
+      "expected": "d6a41726451218911952353604b2ea9b4357b7a1d00335af75d2c614cfb39d2b",
+      "actual": "d6a41726451218911952353604b2ea9b4357b7a1d00335af75d2c614cfb39d2b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Ship/EquipmentGroups/equipment_group_ally_L08_01.asset",
+      "expected": "cd4c8e7c8884869a80177646d5d43a74e5a80fba851b716fdd360b17a46f10b5",
+      "actual": "cd4c8e7c8884869a80177646d5d43a74e5a80fba851b716fdd360b17a46f10b5"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Ship/EquipmentGroups/equipment_group_ally_L09_01.asset",
+      "expected": "66f44b1eb1c5f91b348349055989671a1e6bed87e10472b024443b9b41744808",
+      "actual": "66f44b1eb1c5f91b348349055989671a1e6bed87e10472b024443b9b41744808"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Ship/EquipmentGroups/equipment_group_ally_L10_01.asset",
+      "expected": "0dd2cdf89f98f05abc5cd1f796ae35079284c2e303923a099c0a622278a7f951",
+      "actual": "0dd2cdf89f98f05abc5cd1f796ae35079284c2e303923a099c0a622278a7f951"
+    }
+  ],
+  "changed": [],
+  "additionalSources": [
+    {
+      "path": "Assets/_Project/Scripts/Core/Services/Combat/PlayerAttackService.cs",
+      "sha256": "eaf8e5bd16a3e07827824a473ab49c2d4ea0e2f35d5c8d1aabdb6a6cc8473340"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Core/Services/Npc/SystemNpcRuntimeService.cs",
+      "sha256": "60d62c8190d17d8825fafc2c06be7ed0d3beb1931511a083c0fea209adeffe2d"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Core/Services/Npc/SystemNpcBehaviorService.cs",
+      "sha256": "df398588f1a40462ef9a17a89e65a8c70781ee7f3057e2d0d0be14caf9a54a5f"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Data/Configs/Weapon/WeaponConfig.cs",
+      "sha256": "bc357ecca57d70a64cb8e42a85e3fc978d5a6310bdb4283f5bb74e2831731ead"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Data/Runtime/Galaxy/StationInfrastructureRules.cs",
+      "sha256": "3ffcc8ad4e7bedad980481eed8339dd020b2bda9fd490d7ce978c4fcc8141487"
+    },
+    {
+      "path": "Assets/_Project/Scripts/Core/Services/Station/StationInfrastructureService.cs",
+      "sha256": "b08b6a224534ba1a8bd80ba5357dff73601a8e305bca796f12d176a558a53ebe"
+    }
+  ],
+  "status": "STATIC_FILE_VERIFICATION_ONLY"
+}

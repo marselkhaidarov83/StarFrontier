@@ -27,12 +27,13 @@ function visualSettings(text){
     }
     return settings;
 }
-const weapons=new Map([...lookup].map(([id,w])=>{
-    const text=fs.readFileSync(w.path,'utf8');return [id,{...w,
+function runtimeWeapon(w){
+    const text=fs.readFileSync(w.path,'utf8');return {...w,
         rangeMin:scalar(text,'rangeMin'),rangeMax:scalar(text,'rangeMax'),
         lifeMin:scalar(text,'projectileLifetimeMin'),lifeMax:scalar(text,'projectileLifetimeMax'),
-        visual:visualSettings(text)}];
-}));
+        visual:visualSettings(text)};
+}
+const weapons=new Map([...lookup].map(([id,w])=>[id,runtimeWeapon(w)]));
 const missileCache=new Map();
 function missileTime(distance,life,visual,side=1){
     const key=[distance,life,JSON.stringify(visual),side].join('/');if(missileCache.has(key))return missileCache.get(key);
@@ -118,7 +119,7 @@ function calculate(){
             'Some pending heavy/missile hits from destroyed shooters may remain in full combat; not present in this outgoing-only duel',
             'Damage-before-heal is a tie-order assumption matching the earlier calculation convention']};
 }
-module.exports={calculate,killTime,offsets};
+module.exports={calculate,killTime,offsets,runtimeWeapon};
 if(require.main===module){const result=calculate();fs.writeFileSync(path.join(__dirname,
     'weapon_timeline_snapshot_v0_9.json'),JSON.stringify(result,null,2)+'\n');
     process.stdout.write(JSON.stringify(result.rows.map(({values,...r})=>r))+'\n');}

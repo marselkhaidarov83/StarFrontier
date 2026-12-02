@@ -1,0 +1,418 @@
+{
+  "version": "sequential-endurance-v0.12",
+  "numericalStatus": "ASSUMPTION",
+  "healthScales": {
+    "1": 1.1,
+    "2": 1.02,
+    "3": 0.92
+  },
+  "runs": 100,
+  "rows": [
+    {
+      "level": 1,
+      "faction": "ai",
+      "runs": 100,
+      "minimum": 3,
+      "median": 3,
+      "maximum": 3,
+      "mean": 3,
+      "distribution": {
+        "3": 100
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 1,
+      "faction": "ancient",
+      "runs": 100,
+      "minimum": 3,
+      "median": 3,
+      "maximum": 3,
+      "mean": 3,
+      "distribution": {
+        "3": 100
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 1,
+      "faction": "infected",
+      "runs": 100,
+      "minimum": 3,
+      "median": 3,
+      "maximum": 3,
+      "mean": 3,
+      "distribution": {
+        "3": 100
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 2,
+      "faction": "ai",
+      "runs": 100,
+      "minimum": 2,
+      "median": 3,
+      "maximum": 3,
+      "mean": 2.52,
+      "distribution": {
+        "2": 48,
+        "3": 52
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 2,
+      "faction": "ancient",
+      "runs": 100,
+      "minimum": 2,
+      "median": 3,
+      "maximum": 3,
+      "mean": 2.52,
+      "distribution": {
+        "2": 48,
+        "3": 52
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 2,
+      "faction": "infected",
+      "runs": 100,
+      "minimum": 2,
+      "median": 3,
+      "maximum": 3,
+      "mean": 2.52,
+      "distribution": {
+        "2": 48,
+        "3": 52
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 3,
+      "faction": "ai",
+      "runs": 100,
+      "minimum": 2,
+      "median": 2,
+      "maximum": 2,
+      "mean": 2,
+      "distribution": {
+        "2": 100
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 3,
+      "faction": "ancient",
+      "runs": 100,
+      "minimum": 2,
+      "median": 2,
+      "maximum": 2,
+      "mean": 2,
+      "distribution": {
+        "2": 100
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 3,
+      "faction": "infected",
+      "runs": 100,
+      "minimum": 2,
+      "median": 2,
+      "maximum": 2,
+      "mean": 2,
+      "distribution": {
+        "2": 100
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 4,
+      "faction": "ai",
+      "runs": 100,
+      "minimum": 2,
+      "median": 2,
+      "maximum": 2,
+      "mean": 2,
+      "distribution": {
+        "2": 100
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 4,
+      "faction": "ancient",
+      "runs": 100,
+      "minimum": 2,
+      "median": 2,
+      "maximum": 2,
+      "mean": 2,
+      "distribution": {
+        "2": 100
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 4,
+      "faction": "infected",
+      "runs": 100,
+      "minimum": 2,
+      "median": 2,
+      "maximum": 2,
+      "mean": 2,
+      "distribution": {
+        "2": 100
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 5,
+      "faction": "ai",
+      "runs": 100,
+      "minimum": 2,
+      "median": 3,
+      "maximum": 3,
+      "mean": 2.75,
+      "distribution": {
+        "2": 25,
+        "3": 75
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 5,
+      "faction": "ancient",
+      "runs": 100,
+      "minimum": 2,
+      "median": 3,
+      "maximum": 3,
+      "mean": 2.76,
+      "distribution": {
+        "2": 24,
+        "3": 76
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 5,
+      "faction": "infected",
+      "runs": 100,
+      "minimum": 2,
+      "median": 3,
+      "maximum": 3,
+      "mean": 2.75,
+      "distribution": {
+        "2": 25,
+        "3": 75
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 6,
+      "faction": "ai",
+      "runs": 100,
+      "minimum": 2,
+      "median": 3,
+      "maximum": 3,
+      "mean": 2.89,
+      "distribution": {
+        "2": 11,
+        "3": 89
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 6,
+      "faction": "ancient",
+      "runs": 100,
+      "minimum": 2,
+      "median": 3,
+      "maximum": 3,
+      "mean": 2.86,
+      "distribution": {
+        "2": 14,
+        "3": 86
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 6,
+      "faction": "infected",
+      "runs": 100,
+      "minimum": 2,
+      "median": 3,
+      "maximum": 3,
+      "mean": 2.79,
+      "distribution": {
+        "2": 21,
+        "3": 79
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 7,
+      "faction": "ai",
+      "runs": 100,
+      "minimum": 2,
+      "median": 2,
+      "maximum": 2,
+      "mean": 2,
+      "distribution": {
+        "2": 100
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 7,
+      "faction": "ancient",
+      "runs": 100,
+      "minimum": 2,
+      "median": 2,
+      "maximum": 2,
+      "mean": 2,
+      "distribution": {
+        "2": 100
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 7,
+      "faction": "infected",
+      "runs": 100,
+      "minimum": 2,
+      "median": 2,
+      "maximum": 2,
+      "mean": 2,
+      "distribution": {
+        "2": 100
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 8,
+      "faction": "ai",
+      "runs": 100,
+      "minimum": 2,
+      "median": 2,
+      "maximum": 2,
+      "mean": 2,
+      "distribution": {
+        "2": 100
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 8,
+      "faction": "ancient",
+      "runs": 100,
+      "minimum": 2,
+      "median": 2,
+      "maximum": 2,
+      "mean": 2,
+      "distribution": {
+        "2": 100
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 8,
+      "faction": "infected",
+      "runs": 100,
+      "minimum": 2,
+      "median": 2,
+      "maximum": 2,
+      "mean": 2,
+      "distribution": {
+        "2": 100
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 9,
+      "faction": "ai",
+      "runs": 100,
+      "minimum": 2,
+      "median": 2,
+      "maximum": 2,
+      "mean": 2,
+      "distribution": {
+        "2": 100
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 9,
+      "faction": "ancient",
+      "runs": 100,
+      "minimum": 2,
+      "median": 2,
+      "maximum": 2,
+      "mean": 2,
+      "distribution": {
+        "2": 100
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 9,
+      "faction": "infected",
+      "runs": 100,
+      "minimum": 2,
+      "median": 2,
+      "maximum": 2,
+      "mean": 2,
+      "distribution": {
+        "2": 100
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 10,
+      "faction": "ai",
+      "runs": 100,
+      "minimum": 2,
+      "median": 2,
+      "maximum": 2,
+      "mean": 2,
+      "distribution": {
+        "2": 100
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 10,
+      "faction": "ancient",
+      "runs": 100,
+      "minimum": 2,
+      "median": 2,
+      "maximum": 2,
+      "mean": 2,
+      "distribution": {
+        "2": 100
+      },
+      "censoredAtSix": 0
+    },
+    {
+      "level": 10,
+      "faction": "infected",
+      "runs": 100,
+      "minimum": 2,
+      "median": 2,
+      "maximum": 2,
+      "mean": 2,
+      "distribution": {
+        "2": 100
+      },
+      "censoredAtSix": 0
+    }
+  ],
+  "limitations": [
+    "Sequential isolated enemies, no maneuver simulation; fixed representative Silver player",
+    "No resets between targets; all surviving persistent incoming shots must drain",
+    "Safe count is first-failure stopping policy, not an optimal target/order or retreat policy",
+    "Independent uniform NPC per-attack rolls approximate source distributions, not exact Unity seeds",
+    "A value of six is right-censored; no claim that six is the true maximum"
+  ]
+}

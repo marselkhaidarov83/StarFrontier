@@ -1,0 +1,357 @@
+{
+  "healthScales": {
+    "1": 1.1,
+    "2": 1.02,
+    "3": 0.92
+  },
+  "runs": 30,
+  "rows": [
+    {
+      "level": 1,
+      "faction": "ai",
+      "min": 3,
+      "median": 3,
+      "max": 3,
+      "mean": 3,
+      "counts": {
+        "3": 30
+      }
+    },
+    {
+      "level": 1,
+      "faction": "ancient",
+      "min": 3,
+      "median": 3,
+      "max": 4,
+      "mean": 3.1,
+      "counts": {
+        "3": 27,
+        "4": 3
+      }
+    },
+    {
+      "level": 1,
+      "faction": "infected",
+      "min": 3,
+      "median": 3,
+      "max": 4,
+      "mean": 3.1,
+      "counts": {
+        "3": 27,
+        "4": 3
+      }
+    },
+    {
+      "level": 2,
+      "faction": "ai",
+      "min": 2,
+      "median": 3,
+      "max": 3,
+      "mean": 2.566666666666667,
+      "counts": {
+        "2": 13,
+        "3": 17
+      }
+    },
+    {
+      "level": 2,
+      "faction": "ancient",
+      "min": 2,
+      "median": 3,
+      "max": 4,
+      "mean": 2.7666666666666666,
+      "counts": {
+        "2": 8,
+        "3": 21,
+        "4": 1
+      }
+    },
+    {
+      "level": 2,
+      "faction": "infected",
+      "min": 2,
+      "median": 3,
+      "max": 3,
+      "mean": 2.533333333333333,
+      "counts": {
+        "2": 14,
+        "3": 16
+      }
+    },
+    {
+      "level": 3,
+      "faction": "ai",
+      "min": 2,
+      "median": 2,
+      "max": 2,
+      "mean": 2,
+      "counts": {
+        "2": 30
+      }
+    },
+    {
+      "level": 3,
+      "faction": "ancient",
+      "min": 2,
+      "median": 2,
+      "max": 3,
+      "mean": 2.2,
+      "counts": {
+        "2": 24,
+        "3": 6
+      }
+    },
+    {
+      "level": 3,
+      "faction": "infected",
+      "min": 2,
+      "median": 2,
+      "max": 2,
+      "mean": 2,
+      "counts": {
+        "2": 30
+      }
+    },
+    {
+      "level": 4,
+      "faction": "ai",
+      "min": 2,
+      "median": 2,
+      "max": 2,
+      "mean": 2,
+      "counts": {
+        "2": 30
+      }
+    },
+    {
+      "level": 4,
+      "faction": "ancient",
+      "min": 2,
+      "median": 2,
+      "max": 3,
+      "mean": 2.1666666666666665,
+      "counts": {
+        "2": 25,
+        "3": 5
+      }
+    },
+    {
+      "level": 4,
+      "faction": "infected",
+      "min": 2,
+      "median": 2,
+      "max": 3,
+      "mean": 2.1666666666666665,
+      "counts": {
+        "2": 25,
+        "3": 5
+      }
+    },
+    {
+      "level": 5,
+      "faction": "ai",
+      "min": 2,
+      "median": 3,
+      "max": 3,
+      "mean": 2.8666666666666667,
+      "counts": {
+        "2": 4,
+        "3": 26
+      }
+    },
+    {
+      "level": 5,
+      "faction": "ancient",
+      "min": 2,
+      "median": 3,
+      "max": 3,
+      "mean": 2.8,
+      "counts": {
+        "2": 6,
+        "3": 24
+      }
+    },
+    {
+      "level": 5,
+      "faction": "infected",
+      "min": 2,
+      "median": 3,
+      "max": 3,
+      "mean": 2.8666666666666667,
+      "counts": {
+        "2": 4,
+        "3": 26
+      }
+    },
+    {
+      "level": 6,
+      "faction": "ai",
+      "min": 2,
+      "median": 3,
+      "max": 3,
+      "mean": 2.8,
+      "counts": {
+        "2": 6,
+        "3": 24
+      }
+    },
+    {
+      "level": 6,
+      "faction": "ancient",
+      "min": 2,
+      "median": 3,
+      "max": 3,
+      "mean": 2.9,
+      "counts": {
+        "2": 3,
+        "3": 27
+      }
+    },
+    {
+      "level": 6,
+      "faction": "infected",
+      "min": 2,
+      "median": 3,
+      "max": 3,
+      "mean": 2.7333333333333334,
+      "counts": {
+        "2": 8,
+        "3": 22
+      }
+    },
+    {
+      "level": 7,
+      "faction": "ai",
+      "min": 2,
+      "median": 2,
+      "max": 2,
+      "mean": 2,
+      "counts": {
+        "2": 30
+      }
+    },
+    {
+      "level": 7,
+      "faction": "ancient",
+      "min": 2,
+      "median": 2,
+      "max": 3,
+      "mean": 2.033333333333333,
+      "counts": {
+        "2": 29,
+        "3": 1
+      }
+    },
+    {
+      "level": 7,
+      "faction": "infected",
+      "min": 2,
+      "median": 2,
+      "max": 2,
+      "mean": 2,
+      "counts": {
+        "2": 30
+      }
+    },
+    {
+      "level": 8,
+      "faction": "ai",
+      "min": 2,
+      "median": 2,
+      "max": 2,
+      "mean": 2,
+      "counts": {
+        "2": 30
+      }
+    },
+    {
+      "level": 8,
+      "faction": "ancient",
+      "min": 2,
+      "median": 2,
+      "max": 3,
+      "mean": 2.033333333333333,
+      "counts": {
+        "2": 29,
+        "3": 1
+      }
+    },
+    {
+      "level": 8,
+      "faction": "infected",
+      "min": 2,
+      "median": 2,
+      "max": 2,
+      "mean": 2,
+      "counts": {
+        "2": 30
+      }
+    },
+    {
+      "level": 9,
+      "faction": "ai",
+      "min": 2,
+      "median": 2,
+      "max": 2,
+      "mean": 2,
+      "counts": {
+        "2": 30
+      }
+    },
+    {
+      "level": 9,
+      "faction": "ancient",
+      "min": 2,
+      "median": 2,
+      "max": 2,
+      "mean": 2,
+      "counts": {
+        "2": 30
+      }
+    },
+    {
+      "level": 9,
+      "faction": "infected",
+      "min": 2,
+      "median": 2,
+      "max": 2,
+      "mean": 2,
+      "counts": {
+        "2": 30
+      }
+    },
+    {
+      "level": 10,
+      "faction": "ai",
+      "min": 2,
+      "median": 2,
+      "max": 2,
+      "mean": 2,
+      "counts": {
+        "2": 30
+      }
+    },
+    {
+      "level": 10,
+      "faction": "ancient",
+      "min": 2,
+      "median": 2,
+      "max": 2,
+      "mean": 2,
+      "counts": {
+        "2": 30
+      }
+    },
+    {
+      "level": 10,
+      "faction": "infected",
+      "min": 2,
+      "median": 2,
+      "max": 2,
+      "mean": 2,
+      "counts": {
+        "2": 30
+      }
+    }
+  ]
+}

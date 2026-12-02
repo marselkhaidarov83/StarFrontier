@@ -1,0 +1,1851 @@
+{
+  "version": "engine-speed-v0.10",
+  "numericalStatus": "ASSUMPTION",
+  "requirements": [
+    "ECO-068",
+    "ECO-090"
+  ],
+  "rows": [
+    {
+      "assetId": "enemy_equipment_ai_engine_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L01_01.asset",
+      "guid": "adb053bf9f394d76bc719a9d5ac82ce1",
+      "level": 1,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "43961729ebb9d0d08ceb6113441ca43f62f24e0959bd72506ca9b6efa9dc7027",
+      "original": {
+        "SpeedMin": 100,
+        "SpeedMax": 120,
+        "MaximumDurability": 100
+      },
+      "values": {
+        "SpeedMin": 119,
+        "SpeedMax": 121,
+        "MaximumDurability": 140
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_ai_engine_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L02_01.asset",
+      "guid": "71c5610e3b4e4aeeb2a253f089fef632",
+      "level": 2,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "8fc9b7cc6fb83c8f6df0a2e067105bc118819c818489a61d3c1922841486366e",
+      "original": {
+        "SpeedMin": 140,
+        "SpeedMax": 160,
+        "MaximumDurability": 125
+      },
+      "values": {
+        "SpeedMin": 113,
+        "SpeedMax": 115,
+        "MaximumDurability": 175
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_ai_engine_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L03_01.asset",
+      "guid": "f993fee991d64007a58fae92a1664136",
+      "level": 3,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "ac61d89cd518c1be9f8e518f06dd95abad937337680b56a2061e76e1a495aa4f",
+      "original": {
+        "SpeedMin": 180,
+        "SpeedMax": 200,
+        "MaximumDurability": 150
+      },
+      "values": {
+        "SpeedMin": 107,
+        "SpeedMax": 109,
+        "MaximumDurability": 210
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_ai_engine_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L04_01.asset",
+      "guid": "ddacf7e7fae84edda8acee8a8f54eecd",
+      "level": 4,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "97414913a623310af1286e1b428215112215ff2c92550d7793f659975855213e",
+      "original": {
+        "SpeedMin": 220,
+        "SpeedMax": 240,
+        "MaximumDurability": 175
+      },
+      "values": {
+        "SpeedMin": 101,
+        "SpeedMax": 103,
+        "MaximumDurability": 245
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_ai_engine_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L05_01.asset",
+      "guid": "9e008c6acd054132bfe5cce897b7385a",
+      "level": 5,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "d84f2efb3340281ed546a93360593d811ba65c402bdc5b39863a28e2e25cd9a8",
+      "original": {
+        "SpeedMin": 260,
+        "SpeedMax": 280,
+        "MaximumDurability": 200
+      },
+      "values": {
+        "SpeedMin": 95,
+        "SpeedMax": 97,
+        "MaximumDurability": 280
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_ai_engine_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L06_01.asset",
+      "guid": "b92851ab784f45c088ac5b6616ab6896",
+      "level": 6,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "7506a41eae2c55c9440c2a21a39f823bcfdbdc080ced45b61338a321cd8d2f2c",
+      "original": {
+        "SpeedMin": 300,
+        "SpeedMax": 320,
+        "MaximumDurability": 225
+      },
+      "values": {
+        "SpeedMin": 89,
+        "SpeedMax": 91,
+        "MaximumDurability": 315
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_ai_engine_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L07_01.asset",
+      "guid": "d4769da949ff4c88bbfc0ca3133bd9fb",
+      "level": 7,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "b41f00698685f29c2f6a6cb753042b9c9f58e08d7fd243fe778754e28baa1885",
+      "original": {
+        "SpeedMin": 340,
+        "SpeedMax": 360,
+        "MaximumDurability": 250
+      },
+      "values": {
+        "SpeedMin": 83,
+        "SpeedMax": 85,
+        "MaximumDurability": 350
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_ai_engine_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L08_01.asset",
+      "guid": "584b64c933cf43fd98dd7d68e4577f48",
+      "level": 8,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "6c9a635d85fb0dfcbcccf374b7fd84a0d8a635e2f614cbfe1932755a2bd41fc0",
+      "original": {
+        "SpeedMin": 380,
+        "SpeedMax": 400,
+        "MaximumDurability": 275
+      },
+      "values": {
+        "SpeedMin": 77,
+        "SpeedMax": 79,
+        "MaximumDurability": 385
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_ai_engine_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L09_01.asset",
+      "guid": "978de6b83b764b3dbaf25a1b44713fbf",
+      "level": 9,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "10828f16c309e6e266bd6cf007acd214543a4f0e03ea22a337a646839d4ceb7c",
+      "original": {
+        "SpeedMin": 420,
+        "SpeedMax": 440,
+        "MaximumDurability": 300
+      },
+      "values": {
+        "SpeedMin": 71,
+        "SpeedMax": 73,
+        "MaximumDurability": 420
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_ai_engine_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L10_01.asset",
+      "guid": "8651fa6d53014c4da5e7e590dd4124fd",
+      "level": 10,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "b8b0d5b73048d6dbcb23505c3561835e793ac4438ea1b7baa7d21c15cc1fc0ad",
+      "original": {
+        "SpeedMin": 460,
+        "SpeedMax": 480,
+        "MaximumDurability": 325
+      },
+      "values": {
+        "SpeedMin": 65,
+        "SpeedMax": 67,
+        "MaximumDurability": 455
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_ancients_engine_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L01_01.asset",
+      "guid": "f84cc43e7fa9483f92452d5d149b3495",
+      "level": 1,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "207e36a4d1eead462b0300978dbadb96d4da38cb0d187d2d7799834b961b230b",
+      "original": {
+        "SpeedMin": 100,
+        "SpeedMax": 120,
+        "MaximumDurability": 100
+      },
+      "values": {
+        "SpeedMin": 119,
+        "SpeedMax": 121,
+        "MaximumDurability": 140
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_ancients_engine_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L02_01.asset",
+      "guid": "ff925decd143413094fda88d16200834",
+      "level": 2,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "41107452c04f2c710a1f4ec3b0c1346856dc7f29050fdb16ceb1564368096ff9",
+      "original": {
+        "SpeedMin": 140,
+        "SpeedMax": 160,
+        "MaximumDurability": 125
+      },
+      "values": {
+        "SpeedMin": 113,
+        "SpeedMax": 115,
+        "MaximumDurability": 175
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_ancients_engine_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L03_01.asset",
+      "guid": "c5b6a29152b846d28533b1c1299dcfcc",
+      "level": 3,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "cf28820c402b296ff975436ff4874953fd4a27cc4d0693f7eab24e88406934e7",
+      "original": {
+        "SpeedMin": 180,
+        "SpeedMax": 200,
+        "MaximumDurability": 150
+      },
+      "values": {
+        "SpeedMin": 107,
+        "SpeedMax": 109,
+        "MaximumDurability": 210
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_ancients_engine_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L04_01.asset",
+      "guid": "70710a137bd0490c92f049f212a5aa59",
+      "level": 4,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "ab0e513ecc29a0aacb6b928c78cfc18ad86d00ff9e727324898bf6bcf024fa7d",
+      "original": {
+        "SpeedMin": 220,
+        "SpeedMax": 240,
+        "MaximumDurability": 175
+      },
+      "values": {
+        "SpeedMin": 101,
+        "SpeedMax": 103,
+        "MaximumDurability": 245
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_ancients_engine_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L05_01.asset",
+      "guid": "2a392bb4599844ee8c76d64dd73d458d",
+      "level": 5,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "2afa886c64d9547507a549083bfae00887966b16774960f6a2a1742507d66fbd",
+      "original": {
+        "SpeedMin": 260,
+        "SpeedMax": 280,
+        "MaximumDurability": 200
+      },
+      "values": {
+        "SpeedMin": 95,
+        "SpeedMax": 97,
+        "MaximumDurability": 280
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_ancients_engine_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L06_01.asset",
+      "guid": "399f9c8b89994ba58bbf16dd75f7b135",
+      "level": 6,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "50627f62e22964c23c805d701ebd0df53235956080301e2db7d6453383fee4ae",
+      "original": {
+        "SpeedMin": 300,
+        "SpeedMax": 320,
+        "MaximumDurability": 225
+      },
+      "values": {
+        "SpeedMin": 89,
+        "SpeedMax": 91,
+        "MaximumDurability": 315
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_ancients_engine_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L07_01.asset",
+      "guid": "181755283e744243824634ab4fb1aa06",
+      "level": 7,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "9a61c7be03dda827585c5ae930bf0bf7d709564e4017455a4dce613552484d3f",
+      "original": {
+        "SpeedMin": 340,
+        "SpeedMax": 360,
+        "MaximumDurability": 250
+      },
+      "values": {
+        "SpeedMin": 83,
+        "SpeedMax": 85,
+        "MaximumDurability": 350
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_ancients_engine_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L08_01.asset",
+      "guid": "c3aeab3f9b6b4889ba8e8245a33a121d",
+      "level": 8,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "44cbfe7660148ff56061265a299e7e799f16e656059ab88999828b21d4f9f35f",
+      "original": {
+        "SpeedMin": 380,
+        "SpeedMax": 400,
+        "MaximumDurability": 275
+      },
+      "values": {
+        "SpeedMin": 77,
+        "SpeedMax": 79,
+        "MaximumDurability": 385
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_ancients_engine_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L09_01.asset",
+      "guid": "2b5b4e49a17b475f90ab626850a70192",
+      "level": 9,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "bf355d30e694beb4ead90a021ee878c166a214b1c48913d131f80216a4881851",
+      "original": {
+        "SpeedMin": 420,
+        "SpeedMax": 440,
+        "MaximumDurability": 300
+      },
+      "values": {
+        "SpeedMin": 71,
+        "SpeedMax": 73,
+        "MaximumDurability": 420
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_ancients_engine_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L10_01.asset",
+      "guid": "fe93ffb168314a3898cceecf60501860",
+      "level": 10,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "693791103591b6e9615f5560db49dddbdae7416d5c3742192b362a85a59053ca",
+      "original": {
+        "SpeedMin": 460,
+        "SpeedMax": 480,
+        "MaximumDurability": 325
+      },
+      "values": {
+        "SpeedMin": 65,
+        "SpeedMax": 67,
+        "MaximumDurability": 455
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_infected_engine_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L01_01.asset",
+      "guid": "9ac642f506fc49429b3684962fb15cc2",
+      "level": 1,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "c19d60bdc0950b579dbce9e43bab663f2cd1aec7935113133e956f5a2206bab6",
+      "original": {
+        "SpeedMin": 100,
+        "SpeedMax": 120,
+        "MaximumDurability": 100
+      },
+      "values": {
+        "SpeedMin": 119,
+        "SpeedMax": 121,
+        "MaximumDurability": 140
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_infected_engine_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L02_01.asset",
+      "guid": "f6f41427706645678bece76fabccdd22",
+      "level": 2,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "d228ef37677538e5d133891d2e9eb371870984ca78b218d4717f3dd1ef89d796",
+      "original": {
+        "SpeedMin": 140,
+        "SpeedMax": 160,
+        "MaximumDurability": 125
+      },
+      "values": {
+        "SpeedMin": 113,
+        "SpeedMax": 115,
+        "MaximumDurability": 175
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_infected_engine_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L03_01.asset",
+      "guid": "f7f3ec9eddc248cab9696b9b37aa8664",
+      "level": 3,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "f08fdd4b6a76a69b196de4ed78415fd4c78d266bb4028a7495572fa1c02ec950",
+      "original": {
+        "SpeedMin": 180,
+        "SpeedMax": 200,
+        "MaximumDurability": 150
+      },
+      "values": {
+        "SpeedMin": 107,
+        "SpeedMax": 109,
+        "MaximumDurability": 210
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_infected_engine_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L04_01.asset",
+      "guid": "a068b33be331465aad96e7b68e87b8d3",
+      "level": 4,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "56f8a606c28c7734c5baf8043b1e573b630cca036a4a3b53e23e068e6e70a307",
+      "original": {
+        "SpeedMin": 220,
+        "SpeedMax": 240,
+        "MaximumDurability": 175
+      },
+      "values": {
+        "SpeedMin": 101,
+        "SpeedMax": 103,
+        "MaximumDurability": 245
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_infected_engine_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L05_01.asset",
+      "guid": "dbabcb547f8040d8874b5a573ad79202",
+      "level": 5,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "c9708d96aa4b4a5840cd8c6a55d72b2890c46d522aa83203c7a45cb3cf0e38f0",
+      "original": {
+        "SpeedMin": 260,
+        "SpeedMax": 280,
+        "MaximumDurability": 200
+      },
+      "values": {
+        "SpeedMin": 95,
+        "SpeedMax": 97,
+        "MaximumDurability": 280
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_infected_engine_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L06_01.asset",
+      "guid": "26442c8701214a868beb9de98371cb2c",
+      "level": 6,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "08f2b13756caff055a13263287bb97d8f2100ac96a24c1d769d050780cd91944",
+      "original": {
+        "SpeedMin": 300,
+        "SpeedMax": 320,
+        "MaximumDurability": 225
+      },
+      "values": {
+        "SpeedMin": 89,
+        "SpeedMax": 91,
+        "MaximumDurability": 315
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_infected_engine_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L07_01.asset",
+      "guid": "ea076bc2d2da468bb6c5bb8ebf58d774",
+      "level": 7,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "53f65cc4cbba318f631edbafb8d94eaa58d1bb448c61f29181d70578e0da70eb",
+      "original": {
+        "SpeedMin": 340,
+        "SpeedMax": 360,
+        "MaximumDurability": 250
+      },
+      "values": {
+        "SpeedMin": 83,
+        "SpeedMax": 85,
+        "MaximumDurability": 350
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_infected_engine_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L08_01.asset",
+      "guid": "8fac4b5949b74244bb836960a146ebab",
+      "level": 8,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "2b582aebc190271c8254709d04f4f86b414a228216786b4be2996c9c2ffc3dc3",
+      "original": {
+        "SpeedMin": 380,
+        "SpeedMax": 400,
+        "MaximumDurability": 275
+      },
+      "values": {
+        "SpeedMin": 77,
+        "SpeedMax": 79,
+        "MaximumDurability": 385
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_infected_engine_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L09_01.asset",
+      "guid": "45cc23663f6648f9b1c467d5dd259db2",
+      "level": 9,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "6f3f7272ff049dd3c4b1d6220741f9fad48f794a3f4ae0f0936b148625c38b62",
+      "original": {
+        "SpeedMin": 420,
+        "SpeedMax": 440,
+        "MaximumDurability": 300
+      },
+      "values": {
+        "SpeedMin": 71,
+        "SpeedMax": 73,
+        "MaximumDurability": 420
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "enemy_equipment_infected_engine_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L10_01.asset",
+      "guid": "4cc24bb5db804b0191e4083220966f09",
+      "level": 10,
+      "variant": "industrial",
+      "enemyOnly": true,
+      "sourceSha256": "651a5e1bf17977acb25c35c6d5fa4a4fb3f0a47f3d49c3c948b6188ca620a553",
+      "original": {
+        "SpeedMin": 460,
+        "SpeedMax": 480,
+        "MaximumDurability": 325
+      },
+      "values": {
+        "SpeedMin": 65,
+        "SpeedMax": 67,
+        "MaximumDurability": 455
+      },
+      "basis": "Same NPC speed/durability curve across three factions"
+    },
+    {
+      "assetId": "ship_engine_advanced_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_advanced_L01_01.asset",
+      "guid": "5a22430dca694c008aebf359696dc0cc",
+      "level": 1,
+      "variant": "advanced",
+      "enemyOnly": false,
+      "sourceSha256": "aa5b2cbbb43c94bdcde9476355b0f010ef6a44e8471c048d03a2d39d8f7d80dd",
+      "original": {
+        "SpeedMin": 100,
+        "SpeedMax": 120,
+        "MaximumDurability": 100
+      },
+      "values": {
+        "SpeedMin": 159,
+        "SpeedMax": 161,
+        "MaximumDurability": 85
+      },
+      "basis": "Player-market speed and durability both grow across levels"
+    },
+    {
+      "assetId": "ship_engine_advanced_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_advanced_L02_01.asset",
+      "guid": "be8a275b4e524613ae94733ac09c0c17",
+      "level": 2,
+      "variant": "advanced",
+      "enemyOnly": false,
+      "sourceSha256": "076e49ef7c23be4f45fbed4f960ace1981b180b2c4d12febd0dbf2e101b65ecc",
+      "original": {
+        "SpeedMin": 140,
+        "SpeedMax": 160,
+        "MaximumDurability": 125
+      },
+      "values": {
+        "SpeedMin": 165,
+        "SpeedMax": 167,
+        "MaximumDurability": 106
+      },
+      "basis": "Player-market speed and durability both grow across levels"
+    },
+    {
+      "assetId": "ship_engine_advanced_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_advanced_L03_01.asset",
+      "guid": "fdbd1a4e696348d48e68fbda271c321c",
+      "level": 3,
+      "variant": "advanced",
+      "enemyOnly": false,
+      "sourceSha256": "3709a14c45383fa7735a576f1d626c7aed52d8d15aff0b1d42b4bd52ea93bd53",
+      "original": {
+        "SpeedMin": 180,
+        "SpeedMax": 200,
+        "MaximumDurability": 150
+      },
+      "values": {
+        "SpeedMin": 171,
+        "SpeedMax": 173,
+        "MaximumDurability": 128
+      },
+      "basis": "Player-market speed and durability both grow across levels"
+    },
+    {
+      "assetId": "ship_engine_advanced_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_advanced_L04_01.asset",
+      "guid": "2093ccfcff3249c794f2a7d5cd8b5278",
+      "level": 4,
+      "variant": "advanced",
+      "enemyOnly": false,
+      "sourceSha256": "7538811ca33ed11e5e88f8b656aa29ab7d5bb3959369504832326132ec08c81c",
+      "original": {
+        "SpeedMin": 220,
+        "SpeedMax": 240,
+        "MaximumDurability": 175
+      },
+      "values": {
+        "SpeedMin": 177,
+        "SpeedMax": 179,
+        "MaximumDurability": 149
+      },
+      "basis": "Player-market speed and durability both grow across levels"
+    },
+    {
+      "assetId": "ship_engine_advanced_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_advanced_L05_01.asset",
+      "guid": "f2858835cba24fd0ad1f7dc21e270028",
+      "level": 5,
+      "variant": "advanced",
+      "enemyOnly": false,
+      "sourceSha256": "535ac7a13d8c02bd76c084905d382100fc6b8aa78c9fd17976d3182e7b8f1a68",
+      "original": {
+        "SpeedMin": 260,
+        "SpeedMax": 280,
+        "MaximumDurability": 200
+      },
+      "values": {
+        "SpeedMin": 183,
+        "SpeedMax": 185,
+        "MaximumDurability": 170
+      },
+      "basis": "Player-market speed and durability both grow across levels"
+    },
+    {
+      "assetId": "ship_engine_advanced_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_advanced_L06_01.asset",
+      "guid": "b9fb326004ec4650b0911ec63fc417d5",
+      "level": 6,
+      "variant": "advanced",
+      "enemyOnly": false,
+      "sourceSha256": "e25653c6dd47daed82cf30b9e19d4f8e242f26b4cef372d1d1232140b1e1e1b6",
+      "original": {
+        "SpeedMin": 300,
+        "SpeedMax": 320,
+        "MaximumDurability": 225
+      },
+      "values": {
+        "SpeedMin": 189,
+        "SpeedMax": 191,
+        "MaximumDurability": 191
+      },
+      "basis": "Player-market speed and durability both grow across levels"
+    },
+    {
+      "assetId": "ship_engine_advanced_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_advanced_L07_01.asset",
+      "guid": "dc10746f6298452bb522c053d8ebc471",
+      "level": 7,
+      "variant": "advanced",
+      "enemyOnly": false,
+      "sourceSha256": "888e8c522c9834c6bbbb188b86e191b08cbe54ca4681dec5d987f91bf19b7c3b",
+      "original": {
+        "SpeedMin": 340,
+        "SpeedMax": 360,
+        "MaximumDurability": 250
+      },
+      "values": {
+        "SpeedMin": 195,
+        "SpeedMax": 197,
+        "MaximumDurability": 213
+      },
+      "basis": "Player-market speed and durability both grow across levels"
+    },
+    {
+      "assetId": "ship_engine_advanced_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_advanced_L08_01.asset",
+      "guid": "135046bf531c44ec8e6860504abda75c",
+      "level": 8,
+      "variant": "advanced",
+      "enemyOnly": false,
+      "sourceSha256": "e6b228288e2ece2837ae12090d0f7fc9a0c33354de77e59c7d358d57e0341572",
+      "original": {
+        "SpeedMin": 380,
+        "SpeedMax": 400,
+        "MaximumDurability": 275
+      },
+      "values": {
+        "SpeedMin": 201,
+        "SpeedMax": 203,
+        "MaximumDurability": 234
+      },
+      "basis": "Player-market speed and durability both grow across levels"
+    },
+    {
+      "assetId": "ship_engine_advanced_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_advanced_L09_01.asset",
+      "guid": "d532fb844cd4474c84e6cc717e1301c5",
+      "level": 9,
+      "variant": "advanced",
+      "enemyOnly": false,
+      "sourceSha256": "6b956c041566558de4fb7beae2d0784252ffa55221c634cc68b33e886b0a3764",
+      "original": {
+        "SpeedMin": 420,
+        "SpeedMax": 440,
+        "MaximumDurability": 300
+      },
+      "values": {
+        "SpeedMin": 207,
+        "SpeedMax": 209,
+        "MaximumDurability": 255
+      },
+      "basis": "Player-market speed and durability both grow across levels"
+    },
+    {
+      "assetId": "ship_engine_advanced_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_advanced_L10_01.asset",
+      "guid": "b1ee7cc54dcf45e09986861725cd73b9",
+      "level": 10,
+      "variant": "advanced",
+      "enemyOnly": false,
+      "sourceSha256": "988db800ea2809fbfc4efcabbc9933adb131b6d5405766bc09a2c5dafd13a526",
+      "original": {
+        "SpeedMin": 460,
+        "SpeedMax": 480,
+        "MaximumDurability": 325
+      },
+      "values": {
+        "SpeedMin": 213,
+        "SpeedMax": 215,
+        "MaximumDurability": 276
+      },
+      "basis": "Player-market speed and durability both grow across levels"
+    },
+    {
+      "assetId": "ship_engine_expedition_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_expedition_L01_01.asset",
+      "guid": "b70dc513c469464699c05a4ee43a19ac",
+      "level": 1,
+      "variant": "expedition",
+      "enemyOnly": false,
+      "sourceSha256": "8cbdee1cd9fb84312e74b69d77cd00dca2f6634d2e14a0b110016d54909e4d11",
+      "original": {
+        "SpeedMin": 100,
+        "SpeedMax": 120,
+        "MaximumDurability": 100
+      },
+      "values": {
+        "SpeedMin": 139,
+        "SpeedMax": 141,
+        "MaximumDurability": 100
+      },
+      "basis": "Player-market speed and durability both grow across levels"
+    },
+    {
+      "assetId": "ship_engine_expedition_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_expedition_L02_01.asset",
+      "guid": "9b9b2f984e814513a472ace838a4e6e2",
+      "level": 2,
+      "variant": "expedition",
+      "enemyOnly": false,
+      "sourceSha256": "56c44768dda45e2e1e839d55ec0b32798836334d4b73ac9ddf1c2391ce418179",
+      "original": {
+        "SpeedMin": 140,
+        "SpeedMax": 160,
+        "MaximumDurability": 125
+      },
+      "values": {
+        "SpeedMin": 144,
+        "SpeedMax": 146,
+        "MaximumDurability": 125
+      },
+      "basis": "Player-market speed and durability both grow across levels"
+    },
+    {
+      "assetId": "ship_engine_expedition_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_expedition_L03_01.asset",
+      "guid": "653ec44603bf4c14bcb5c3720bb94ab1",
+      "level": 3,
+      "variant": "expedition",
+      "enemyOnly": false,
+      "sourceSha256": "9612ffaac7044508d4ffef684bb2ec97bc437ee0de6942b28af9d649e7fa9151",
+      "original": {
+        "SpeedMin": 180,
+        "SpeedMax": 200,
+        "MaximumDurability": 150
+      },
+      "values": {
+        "SpeedMin": 149,
+        "SpeedMax": 151,
+        "MaximumDurability": 150
+      },
+      "basis": "Player-market speed and durability both grow across levels"
+    },
+    {
+      "assetId": "ship_engine_expedition_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_expedition_L04_01.asset",
+      "guid": "c107e99391c84c7f9ce44bd652fb11e4",
+      "level": 4,
+      "variant": "expedition",
+      "enemyOnly": false,
+      "sourceSha256": "588121960b2cce0a530027df829ddddd5ddde86ce8fd5ee6339b43c3084785ee",
+      "original": {
+        "SpeedMin": 220,
+        "SpeedMax": 240,
+        "MaximumDurability": 175
+      },
+      "values": {
+        "SpeedMin": 154,
+        "SpeedMax": 156,
+        "MaximumDurability": 175
+      },
+      "basis": "Player-market speed and durability both grow across levels"
+    },
+    {
+      "assetId": "ship_engine_expedition_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_expedition_L05_01.asset",
+      "guid": "d7111e5d25e84bdd8e54011d0de365e6",
+      "level": 5,
+      "variant": "expedition",
+      "enemyOnly": false,
+      "sourceSha256": "40c5edbcf5928ec36ec5bd32db3643e464e48ad5c6595ed59aea3b3f720323d5",
+      "original": {
+        "SpeedMin": 260,
+        "SpeedMax": 280,
+        "MaximumDurability": 200
+      },
+      "values": {
+        "SpeedMin": 159,
+        "SpeedMax": 161,
+        "MaximumDurability": 200
+      },
+      "basis": "Player-market speed and durability both grow across levels"
+    },
+    {
+      "assetId": "ship_engine_expedition_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_expedition_L06_01.asset",
+      "guid": "d8db9e04f4b24a5db523f19d8f6832ce",
+      "level": 6,
+      "variant": "expedition",
+      "enemyOnly": false,
+      "sourceSha256": "8e831118fdc99f86da0ee67ef14208d8dad218f13da80f7055ac7ea5e98122e8",
+      "original": {
+        "SpeedMin": 300,
+        "SpeedMax": 320,
+        "MaximumDurability": 225
+      },
+      "values": {
+        "SpeedMin": 164,
+        "SpeedMax": 166,
+        "MaximumDurability": 225
+      },
+      "basis": "Player-market speed and durability both grow across levels"
+    },
+    {
+      "assetId": "ship_engine_expedition_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_expedition_L07_01.asset",
+      "guid": "578c5aca006f4facbefecfb2778656bf",
+      "level": 7,
+      "variant": "expedition",
+      "enemyOnly": false,
+      "sourceSha256": "482c5c7eab1d2b8e015b988365e67f0cf243e51e586ef4a77bd3f769bea5822d",
+      "original": {
+        "SpeedMin": 340,
+        "SpeedMax": 360,
+        "MaximumDurability": 250
+      },
+      "values": {
+        "SpeedMin": 169,
+        "SpeedMax": 171,
+        "MaximumDurability": 250
+      },
+      "basis": "Player-market speed and durability both grow across levels"
+    },
+    {
+      "assetId": "ship_engine_expedition_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_expedition_L08_01.asset",
+      "guid": "476f1d8fcfb34f4280ebeb5458a107da",
+      "level": 8,
+      "variant": "expedition",
+      "enemyOnly": false,
+      "sourceSha256": "8d1f624625f8224d10a0a6f99d4e9cace95bba132899549921bf6b5ebfe72bfc",
+      "original": {
+        "SpeedMin": 380,
+        "SpeedMax": 400,
+        "MaximumDurability": 275
+      },
+      "values": {
+        "SpeedMin": 174,
+        "SpeedMax": 176,
+        "MaximumDurability": 275
+      },
+      "basis": "Player-market speed and durability both grow across levels"
+    },
+    {
+      "assetId": "ship_engine_expedition_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_expedition_L09_01.asset",
+      "guid": "c0f5e1a5ac52443087a004134d875c01",
+      "level": 9,
+      "variant": "expedition",
+      "enemyOnly": false,
+      "sourceSha256": "96b1975117a96b143afd6b2066be329789b1d10d3dde94e192d99ecfdff11d64",
+      "original": {
+        "SpeedMin": 420,
+        "SpeedMax": 440,
+        "MaximumDurability": 300
+      },
+      "values": {
+        "SpeedMin": 179,
+        "SpeedMax": 181,
+        "MaximumDurability": 300
+      },
+      "basis": "Player-market speed and durability both grow across levels"
+    },
+    {
+      "assetId": "ship_engine_expedition_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_expedition_L10_01.asset",
+      "guid": "9421461ab96445489b76a01bd7484f06",
+      "level": 10,
+      "variant": "expedition",
+      "enemyOnly": false,
+      "sourceSha256": "c1c44996bb2c9f53f127ec18a0fbd7b70428319713dc46b3364c97c86c3fa9ce",
+      "original": {
+        "SpeedMin": 460,
+        "SpeedMax": 480,
+        "MaximumDurability": 325
+      },
+      "values": {
+        "SpeedMin": 184,
+        "SpeedMax": 186,
+        "MaximumDurability": 325
+      },
+      "basis": "Player-market speed and durability both grow across levels"
+    },
+    {
+      "assetId": "ship_engine_industrial_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_industrial_L01_01.asset",
+      "guid": "f4305e99bb9f4437a932ce3f615ace54",
+      "level": 1,
+      "variant": "industrial",
+      "enemyOnly": false,
+      "sourceSha256": "6167e87acf4241da9399419d7b6e37824e8eaef6210d0b587f16131983e37a31",
+      "original": {
+        "SpeedMin": 100,
+        "SpeedMax": 120,
+        "MaximumDurability": 100
+      },
+      "values": {
+        "SpeedMin": 119,
+        "SpeedMax": 121,
+        "MaximumDurability": 140
+      },
+      "basis": "Slower durable NPC/workhorse variant; existing equipment damage must matter"
+    },
+    {
+      "assetId": "ship_engine_industrial_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_industrial_L02_01.asset",
+      "guid": "7a7d548450c95295a605456e79ddce2e",
+      "level": 2,
+      "variant": "industrial",
+      "enemyOnly": false,
+      "sourceSha256": "a615a712348466d79b47980bcca42d60f385901cd8ae29d4a32f6f28814024cf",
+      "original": {
+        "SpeedMin": 140,
+        "SpeedMax": 160,
+        "MaximumDurability": 125
+      },
+      "values": {
+        "SpeedMin": 113,
+        "SpeedMax": 115,
+        "MaximumDurability": 175
+      },
+      "basis": "Slower durable NPC/workhorse variant; existing equipment damage must matter"
+    },
+    {
+      "assetId": "ship_engine_industrial_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_industrial_L03_01.asset",
+      "guid": "8dd363ce17f75e06bf96f4abbdd218e2",
+      "level": 3,
+      "variant": "industrial",
+      "enemyOnly": false,
+      "sourceSha256": "7540647ac3baab0e31a73fd50ab1de37b958e62e4d9c1b617c7736d4e7028c33",
+      "original": {
+        "SpeedMin": 180,
+        "SpeedMax": 200,
+        "MaximumDurability": 150
+      },
+      "values": {
+        "SpeedMin": 107,
+        "SpeedMax": 109,
+        "MaximumDurability": 210
+      },
+      "basis": "Slower durable NPC/workhorse variant; existing equipment damage must matter"
+    },
+    {
+      "assetId": "ship_engine_industrial_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_industrial_L04_01.asset",
+      "guid": "452aaaac03995b67afa6ca4d13643050",
+      "level": 4,
+      "variant": "industrial",
+      "enemyOnly": false,
+      "sourceSha256": "c2c07bf2b23ded74359e74a0b981e840af6f33e1cebf8f3869e5b0cd101ed999",
+      "original": {
+        "SpeedMin": 220,
+        "SpeedMax": 240,
+        "MaximumDurability": 175
+      },
+      "values": {
+        "SpeedMin": 101,
+        "SpeedMax": 103,
+        "MaximumDurability": 245
+      },
+      "basis": "Slower durable NPC/workhorse variant; existing equipment damage must matter"
+    },
+    {
+      "assetId": "ship_engine_industrial_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_industrial_L05_01.asset",
+      "guid": "0736a8316a4b5b678710da5be4b420c9",
+      "level": 5,
+      "variant": "industrial",
+      "enemyOnly": false,
+      "sourceSha256": "08ce6445c23a651bfd4570131a9449eca013a61129050854fe0b9b8b94f8b8d7",
+      "original": {
+        "SpeedMin": 260,
+        "SpeedMax": 280,
+        "MaximumDurability": 200
+      },
+      "values": {
+        "SpeedMin": 95,
+        "SpeedMax": 97,
+        "MaximumDurability": 280
+      },
+      "basis": "Slower durable NPC/workhorse variant; existing equipment damage must matter"
+    },
+    {
+      "assetId": "ship_engine_industrial_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_industrial_L06_01.asset",
+      "guid": "da3feaff21c8592a894d573b4134bb2c",
+      "level": 6,
+      "variant": "industrial",
+      "enemyOnly": false,
+      "sourceSha256": "01bd87bfc969909726d50d85092dce9d9b8eecf9a774b18a3976f6a48396f194",
+      "original": {
+        "SpeedMin": 300,
+        "SpeedMax": 320,
+        "MaximumDurability": 225
+      },
+      "values": {
+        "SpeedMin": 89,
+        "SpeedMax": 91,
+        "MaximumDurability": 315
+      },
+      "basis": "Slower durable NPC/workhorse variant; existing equipment damage must matter"
+    },
+    {
+      "assetId": "ship_engine_industrial_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_industrial_L07_01.asset",
+      "guid": "048bc1397a0d5b9abe7294f0eb08e2a3",
+      "level": 7,
+      "variant": "industrial",
+      "enemyOnly": false,
+      "sourceSha256": "d4527ad21d537f4ab55998cc9bd0aa5c4782ff0dae159a21f003c4feeef83e62",
+      "original": {
+        "SpeedMin": 340,
+        "SpeedMax": 360,
+        "MaximumDurability": 250
+      },
+      "values": {
+        "SpeedMin": 83,
+        "SpeedMax": 85,
+        "MaximumDurability": 350
+      },
+      "basis": "Slower durable NPC/workhorse variant; existing equipment damage must matter"
+    },
+    {
+      "assetId": "ship_engine_industrial_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_industrial_L08_01.asset",
+      "guid": "47897521767656c68d8f33ae35917e40",
+      "level": 8,
+      "variant": "industrial",
+      "enemyOnly": false,
+      "sourceSha256": "ef8b8d65c3e195e7b6f4e6a38304c14494a099f701b0f83dc1fdbe8c10ba60ad",
+      "original": {
+        "SpeedMin": 380,
+        "SpeedMax": 400,
+        "MaximumDurability": 275
+      },
+      "values": {
+        "SpeedMin": 77,
+        "SpeedMax": 79,
+        "MaximumDurability": 385
+      },
+      "basis": "Slower durable NPC/workhorse variant; existing equipment damage must matter"
+    },
+    {
+      "assetId": "ship_engine_industrial_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_industrial_L09_01.asset",
+      "guid": "57d76cde70ae5ce681fcf8027605a4e5",
+      "level": 9,
+      "variant": "industrial",
+      "enemyOnly": false,
+      "sourceSha256": "110752e584e1a66962a28eaf9c532bd74e7049692c0ba0ecd0f9065c23e75d59",
+      "original": {
+        "SpeedMin": 420,
+        "SpeedMax": 440,
+        "MaximumDurability": 300
+      },
+      "values": {
+        "SpeedMin": 71,
+        "SpeedMax": 73,
+        "MaximumDurability": 420
+      },
+      "basis": "Slower durable NPC/workhorse variant; existing equipment damage must matter"
+    },
+    {
+      "assetId": "ship_engine_industrial_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_engine_industrial_L10_01.asset",
+      "guid": "4622cd906f05520486eda129ce700669",
+      "level": 10,
+      "variant": "industrial",
+      "enemyOnly": false,
+      "sourceSha256": "3ae00a86c2e921701705f7e4e87dc0e2a4c6f26c30906d7adda528bbedc15e65",
+      "original": {
+        "SpeedMin": 460,
+        "SpeedMax": 480,
+        "MaximumDurability": 325
+      },
+      "values": {
+        "SpeedMin": 65,
+        "SpeedMax": 67,
+        "MaximumDurability": 455
+      },
+      "basis": "Slower durable NPC/workhorse variant; existing equipment damage must matter"
+    }
+  ],
+  "groupRows": [
+    {
+      "assetId": "equipment_group_ally_L01_01",
+      "path": "Assets/_Project/Content/Configs/Ship/EquipmentGroups/equipment_group_ally_L01_01.asset",
+      "sourceSha256": "e8adb907d520c743ae536ea9dc9036408f691aced387734616afc4dd69b69b85",
+      "level": 1,
+      "field": "slotGroups",
+      "index": 0,
+      "subfield": "Equipment",
+      "previousGuids": [
+        "f4305e99bb9f4437a932ce3f615ace54",
+        "b70dc513c469464699c05a4ee43a19ac",
+        "5a22430dca694c008aebf359696dc0cc"
+      ],
+      "values": [
+        {
+          "fileID": 11400000,
+          "guid": "f4305e99bb9f4437a932ce3f615ace54",
+          "type": 2
+        }
+      ],
+      "affectedActorIds": [
+        "ally_medic_L01_01",
+        "ally_military_L01_01",
+        "ally_ranger_L01_01",
+        "ally_science_L01_01",
+        "ally_trader_L01_01"
+      ]
+    },
+    {
+      "assetId": "equipment_group_ally_L02_01",
+      "path": "Assets/_Project/Content/Configs/Ship/EquipmentGroups/equipment_group_ally_L02_01.asset",
+      "sourceSha256": "c987742e140ecd2538b19296b77b896879857b0e30ce69814a78412ca4226a50",
+      "level": 2,
+      "field": "slotGroups",
+      "index": 0,
+      "subfield": "Equipment",
+      "previousGuids": [
+        "7a7d548450c95295a605456e79ddce2e",
+        "9b9b2f984e814513a472ace838a4e6e2",
+        "be8a275b4e524613ae94733ac09c0c17"
+      ],
+      "values": [
+        {
+          "fileID": 11400000,
+          "guid": "7a7d548450c95295a605456e79ddce2e",
+          "type": 2
+        }
+      ],
+      "affectedActorIds": [
+        "ally_medic_L02_01",
+        "ally_military_L02_01",
+        "ally_ranger_L02_01",
+        "ally_science_L02_01",
+        "ally_trader_L02_01"
+      ]
+    },
+    {
+      "assetId": "equipment_group_ally_L03_01",
+      "path": "Assets/_Project/Content/Configs/Ship/EquipmentGroups/equipment_group_ally_L03_01.asset",
+      "sourceSha256": "51d68ab092d4593f3f78f6e4f9373f9d4b4680b970538fae488a46ad75470d68",
+      "level": 3,
+      "field": "slotGroups",
+      "index": 0,
+      "subfield": "Equipment",
+      "previousGuids": [
+        "8dd363ce17f75e06bf96f4abbdd218e2",
+        "653ec44603bf4c14bcb5c3720bb94ab1",
+        "fdbd1a4e696348d48e68fbda271c321c"
+      ],
+      "values": [
+        {
+          "fileID": 11400000,
+          "guid": "8dd363ce17f75e06bf96f4abbdd218e2",
+          "type": 2
+        }
+      ],
+      "affectedActorIds": [
+        "ally_medic_L03_01",
+        "ally_military_L03_01",
+        "ally_ranger_L03_01",
+        "ally_science_L03_01",
+        "ally_trader_L03_01"
+      ]
+    },
+    {
+      "assetId": "equipment_group_ally_L04_01",
+      "path": "Assets/_Project/Content/Configs/Ship/EquipmentGroups/equipment_group_ally_L04_01.asset",
+      "sourceSha256": "1986bc36229d76900893bacc2a5d07abc8526de602c6a3398e36bfb03b1b5a96",
+      "level": 4,
+      "field": "slotGroups",
+      "index": 0,
+      "subfield": "Equipment",
+      "previousGuids": [
+        "452aaaac03995b67afa6ca4d13643050",
+        "c107e99391c84c7f9ce44bd652fb11e4",
+        "2093ccfcff3249c794f2a7d5cd8b5278"
+      ],
+      "values": [
+        {
+          "fileID": 11400000,
+          "guid": "452aaaac03995b67afa6ca4d13643050",
+          "type": 2
+        }
+      ],
+      "affectedActorIds": [
+        "ally_medic_L04_01",
+        "ally_military_L04_01",
+        "ally_ranger_L04_01",
+        "ally_science_L04_01",
+        "ally_trader_L04_01"
+      ]
+    },
+    {
+      "assetId": "equipment_group_ally_L05_01",
+      "path": "Assets/_Project/Content/Configs/Ship/EquipmentGroups/equipment_group_ally_L05_01.asset",
+      "sourceSha256": "f9639f6929108c02e215abaa512959c3a759f86e6b3c290c6761a5b85df9f8d0",
+      "level": 5,
+      "field": "slotGroups",
+      "index": 0,
+      "subfield": "Equipment",
+      "previousGuids": [
+        "0736a8316a4b5b678710da5be4b420c9",
+        "d7111e5d25e84bdd8e54011d0de365e6",
+        "f2858835cba24fd0ad1f7dc21e270028"
+      ],
+      "values": [
+        {
+          "fileID": 11400000,
+          "guid": "0736a8316a4b5b678710da5be4b420c9",
+          "type": 2
+        }
+      ],
+      "affectedActorIds": [
+        "ally_medic_L05_01",
+        "ally_military_L05_01",
+        "ally_ranger_L05_01",
+        "ally_science_L05_01",
+        "ally_trader_L05_01"
+      ]
+    },
+    {
+      "assetId": "equipment_group_ally_L06_01",
+      "path": "Assets/_Project/Content/Configs/Ship/EquipmentGroups/equipment_group_ally_L06_01.asset",
+      "sourceSha256": "a159ba30db28cba40ff682ccead0c23fc350a7d4965eda0ab69890d670d66141",
+      "level": 6,
+      "field": "slotGroups",
+      "index": 0,
+      "subfield": "Equipment",
+      "previousGuids": [
+        "da3feaff21c8592a894d573b4134bb2c",
+        "d8db9e04f4b24a5db523f19d8f6832ce",
+        "b9fb326004ec4650b0911ec63fc417d5"
+      ],
+      "values": [
+        {
+          "fileID": 11400000,
+          "guid": "da3feaff21c8592a894d573b4134bb2c",
+          "type": 2
+        }
+      ],
+      "affectedActorIds": [
+        "ally_medic_L06_01",
+        "ally_military_L06_01",
+        "ally_ranger_L06_01",
+        "ally_science_L06_01",
+        "ally_trader_L06_01"
+      ]
+    },
+    {
+      "assetId": "equipment_group_ally_L07_01",
+      "path": "Assets/_Project/Content/Configs/Ship/EquipmentGroups/equipment_group_ally_L07_01.asset",
+      "sourceSha256": "d6a41726451218911952353604b2ea9b4357b7a1d00335af75d2c614cfb39d2b",
+      "level": 7,
+      "field": "slotGroups",
+      "index": 0,
+      "subfield": "Equipment",
+      "previousGuids": [
+        "048bc1397a0d5b9abe7294f0eb08e2a3",
+        "578c5aca006f4facbefecfb2778656bf",
+        "dc10746f6298452bb522c053d8ebc471"
+      ],
+      "values": [
+        {
+          "fileID": 11400000,
+          "guid": "048bc1397a0d5b9abe7294f0eb08e2a3",
+          "type": 2
+        }
+      ],
+      "affectedActorIds": [
+        "ally_medic_L07_01",
+        "ally_military_L07_01",
+        "ally_ranger_L07_01",
+        "ally_science_L07_01",
+        "ally_trader_L07_01"
+      ]
+    },
+    {
+      "assetId": "equipment_group_ally_L08_01",
+      "path": "Assets/_Project/Content/Configs/Ship/EquipmentGroups/equipment_group_ally_L08_01.asset",
+      "sourceSha256": "cd4c8e7c8884869a80177646d5d43a74e5a80fba851b716fdd360b17a46f10b5",
+      "level": 8,
+      "field": "slotGroups",
+      "index": 0,
+      "subfield": "Equipment",
+      "previousGuids": [
+        "47897521767656c68d8f33ae35917e40",
+        "476f1d8fcfb34f4280ebeb5458a107da",
+        "135046bf531c44ec8e6860504abda75c"
+      ],
+      "values": [
+        {
+          "fileID": 11400000,
+          "guid": "47897521767656c68d8f33ae35917e40",
+          "type": 2
+        }
+      ],
+      "affectedActorIds": [
+        "ally_medic_L08_01",
+        "ally_military_L08_01",
+        "ally_ranger_L08_01",
+        "ally_science_L08_01",
+        "ally_trader_L08_01"
+      ]
+    },
+    {
+      "assetId": "equipment_group_ally_L09_01",
+      "path": "Assets/_Project/Content/Configs/Ship/EquipmentGroups/equipment_group_ally_L09_01.asset",
+      "sourceSha256": "66f44b1eb1c5f91b348349055989671a1e6bed87e10472b024443b9b41744808",
+      "level": 9,
+      "field": "slotGroups",
+      "index": 0,
+      "subfield": "Equipment",
+      "previousGuids": [
+        "57d76cde70ae5ce681fcf8027605a4e5",
+        "c0f5e1a5ac52443087a004134d875c01",
+        "d532fb844cd4474c84e6cc717e1301c5"
+      ],
+      "values": [
+        {
+          "fileID": 11400000,
+          "guid": "57d76cde70ae5ce681fcf8027605a4e5",
+          "type": 2
+        }
+      ],
+      "affectedActorIds": [
+        "ally_medic_L09_01",
+        "ally_military_L09_01",
+        "ally_ranger_L09_01",
+        "ally_science_L09_01",
+        "ally_trader_L09_01"
+      ]
+    },
+    {
+      "assetId": "equipment_group_ally_L10_01",
+      "path": "Assets/_Project/Content/Configs/Ship/EquipmentGroups/equipment_group_ally_L10_01.asset",
+      "sourceSha256": "0dd2cdf89f98f05abc5cd1f796ae35079284c2e303923a099c0a622278a7f951",
+      "level": 10,
+      "field": "slotGroups",
+      "index": 0,
+      "subfield": "Equipment",
+      "previousGuids": [
+        "4622cd906f05520486eda129ce700669",
+        "9421461ab96445489b76a01bd7484f06",
+        "b1ee7cc54dcf45e09986861725cd73b9"
+      ],
+      "values": [
+        {
+          "fileID": 11400000,
+          "guid": "4622cd906f05520486eda129ce700669",
+          "type": 2
+        }
+      ],
+      "affectedActorIds": [
+        "ally_medic_L10_01",
+        "ally_military_L10_01",
+        "ally_ranger_L10_01",
+        "ally_science_L10_01",
+        "ally_trader_L10_01"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "weakerLevel": 1,
+      "strongerLevel": 2,
+      "weakerMinimum": 119,
+      "strongerMaximum": 115,
+      "guaranteedSpeedGap": 4
+    },
+    {
+      "weakerLevel": 2,
+      "strongerLevel": 3,
+      "weakerMinimum": 113,
+      "strongerMaximum": 109,
+      "guaranteedSpeedGap": 4
+    },
+    {
+      "weakerLevel": 3,
+      "strongerLevel": 4,
+      "weakerMinimum": 107,
+      "strongerMaximum": 103,
+      "guaranteedSpeedGap": 4
+    },
+    {
+      "weakerLevel": 4,
+      "strongerLevel": 5,
+      "weakerMinimum": 101,
+      "strongerMaximum": 97,
+      "guaranteedSpeedGap": 4
+    },
+    {
+      "weakerLevel": 5,
+      "strongerLevel": 6,
+      "weakerMinimum": 95,
+      "strongerMaximum": 91,
+      "guaranteedSpeedGap": 4
+    },
+    {
+      "weakerLevel": 6,
+      "strongerLevel": 7,
+      "weakerMinimum": 89,
+      "strongerMaximum": 85,
+      "guaranteedSpeedGap": 4
+    },
+    {
+      "weakerLevel": 7,
+      "strongerLevel": 8,
+      "weakerMinimum": 83,
+      "strongerMaximum": 79,
+      "guaranteedSpeedGap": 4
+    },
+    {
+      "weakerLevel": 8,
+      "strongerLevel": 9,
+      "weakerMinimum": 77,
+      "strongerMaximum": 73,
+      "guaranteedSpeedGap": 4
+    },
+    {
+      "weakerLevel": 9,
+      "strongerLevel": 10,
+      "weakerMinimum": 71,
+      "strongerMaximum": 67,
+      "guaranteedSpeedGap": 4
+    }
+  ],
+  "motion": [
+    {
+      "level": 1,
+      "npcSpeed": 120,
+      "playerExpeditionSpeed": 140,
+      "playerAdvancedSpeed": 160,
+      "thousandUnitStraightRouteSeconds": {
+        "npc": 8.333333333333334,
+        "expedition": 7.142857142857143,
+        "advanced": 6.25
+      },
+      "currentHullAcceleration": [
+        6,
+        6.5
+      ],
+      "hullTurnRadius": 300
+    },
+    {
+      "level": 2,
+      "npcSpeed": 114,
+      "playerExpeditionSpeed": 145,
+      "playerAdvancedSpeed": 166,
+      "thousandUnitStraightRouteSeconds": {
+        "npc": 8.771929824561404,
+        "expedition": 6.896551724137931,
+        "advanced": 6.024096385542169
+      },
+      "currentHullAcceleration": [
+        6.15,
+        6.65
+      ],
+      "hullTurnRadius": 300
+    },
+    {
+      "level": 3,
+      "npcSpeed": 108,
+      "playerExpeditionSpeed": 150,
+      "playerAdvancedSpeed": 172,
+      "thousandUnitStraightRouteSeconds": {
+        "npc": 9.25925925925926,
+        "expedition": 6.666666666666667,
+        "advanced": 5.813953488372093
+      },
+      "currentHullAcceleration": [
+        6.3,
+        6.8
+      ],
+      "hullTurnRadius": 300
+    },
+    {
+      "level": 4,
+      "npcSpeed": 102,
+      "playerExpeditionSpeed": 155,
+      "playerAdvancedSpeed": 178,
+      "thousandUnitStraightRouteSeconds": {
+        "npc": 9.803921568627452,
+        "expedition": 6.451612903225806,
+        "advanced": 5.617977528089888
+      },
+      "currentHullAcceleration": [
+        6.45,
+        6.95
+      ],
+      "hullTurnRadius": 300
+    },
+    {
+      "level": 5,
+      "npcSpeed": 96,
+      "playerExpeditionSpeed": 160,
+      "playerAdvancedSpeed": 184,
+      "thousandUnitStraightRouteSeconds": {
+        "npc": 10.416666666666666,
+        "expedition": 6.25,
+        "advanced": 5.434782608695652
+      },
+      "currentHullAcceleration": [
+        6.6,
+        7.1
+      ],
+      "hullTurnRadius": 300
+    },
+    {
+      "level": 6,
+      "npcSpeed": 90,
+      "playerExpeditionSpeed": 165,
+      "playerAdvancedSpeed": 190,
+      "thousandUnitStraightRouteSeconds": {
+        "npc": 11.11111111111111,
+        "expedition": 6.0606060606060606,
+        "advanced": 5.2631578947368425
+      },
+      "currentHullAcceleration": [
+        6.75,
+        7.25
+      ],
+      "hullTurnRadius": 300
+    },
+    {
+      "level": 7,
+      "npcSpeed": 84,
+      "playerExpeditionSpeed": 170,
+      "playerAdvancedSpeed": 196,
+      "thousandUnitStraightRouteSeconds": {
+        "npc": 11.904761904761905,
+        "expedition": 5.882352941176471,
+        "advanced": 5.1020408163265305
+      },
+      "currentHullAcceleration": [
+        6.9,
+        7.4
+      ],
+      "hullTurnRadius": 300
+    },
+    {
+      "level": 8,
+      "npcSpeed": 78,
+      "playerExpeditionSpeed": 175,
+      "playerAdvancedSpeed": 202,
+      "thousandUnitStraightRouteSeconds": {
+        "npc": 12.820512820512821,
+        "expedition": 5.714285714285714,
+        "advanced": 4.9504950495049505
+      },
+      "currentHullAcceleration": [
+        7.05,
+        7.55
+      ],
+      "hullTurnRadius": 300
+    },
+    {
+      "level": 9,
+      "npcSpeed": 72,
+      "playerExpeditionSpeed": 180,
+      "playerAdvancedSpeed": 208,
+      "thousandUnitStraightRouteSeconds": {
+        "npc": 13.88888888888889,
+        "expedition": 5.555555555555555,
+        "advanced": 4.8076923076923075
+      },
+      "currentHullAcceleration": [
+        7.2,
+        7.7
+      ],
+      "hullTurnRadius": 300
+    },
+    {
+      "level": 10,
+      "npcSpeed": 66,
+      "playerExpeditionSpeed": 185,
+      "playerAdvancedSpeed": 214,
+      "thousandUnitStraightRouteSeconds": {
+        "npc": 15.151515151515152,
+        "expedition": 5.405405405405405,
+        "advanced": 4.672897196261682
+      },
+      "currentHullAcceleration": [
+        7.35,
+        7.85
+      ],
+      "hullTurnRadius": 300
+    }
+  ],
+  "separation": [
+    {
+      "level": 3,
+      "weakLevel": 1,
+      "weakSpeed": 119,
+      "strongSpeed": 109,
+      "playerSpeed": 150,
+      "initialDistance": 357,
+      "firingDistance": 50,
+      "strongRange": 307,
+      "requiredGap": 267,
+      "idealRunawaySeconds": 22.917666666666666,
+      "idealReturnSeconds": 3.7823333333333324,
+      "idealSecondsUntilSeparatedEngagement": 26.7,
+      "note": "Straight-line ideal reversal; no turn route, firing, acceleration, obstacles or target AI. Not a verified combat maneuver."
+    },
+    {
+      "level": 4,
+      "weakLevel": 2,
+      "weakSpeed": 113,
+      "strongSpeed": 103,
+      "playerSpeed": 155,
+      "initialDistance": 376,
+      "firingDistance": 54,
+      "strongRange": 326,
+      "requiredGap": 282,
+      "idealRunawaySeconds": 23.340645161290325,
+      "idealReturnSeconds": 4.859354838709678,
+      "idealSecondsUntilSeparatedEngagement": 28.200000000000003,
+      "note": "Straight-line ideal reversal; no turn route, firing, acceleration, obstacles or target AI. Not a verified combat maneuver."
+    },
+    {
+      "level": 5,
+      "weakLevel": 3,
+      "weakSpeed": 107,
+      "strongSpeed": 97,
+      "playerSpeed": 160,
+      "initialDistance": 395,
+      "firingDistance": 58,
+      "strongRange": 345,
+      "requiredGap": 297,
+      "idealRunawaySeconds": 23.7278125,
+      "idealReturnSeconds": 5.9721874999999995,
+      "idealSecondsUntilSeparatedEngagement": 29.7,
+      "note": "Straight-line ideal reversal; no turn route, firing, acceleration, obstacles or target AI. Not a verified combat maneuver."
+    },
+    {
+      "level": 6,
+      "weakLevel": 4,
+      "weakSpeed": 101,
+      "strongSpeed": 91,
+      "playerSpeed": 165,
+      "initialDistance": 414,
+      "firingDistance": 62,
+      "strongRange": 364,
+      "requiredGap": 312,
+      "idealRunawaySeconds": 24.082424242424246,
+      "idealReturnSeconds": 7.117575757575758,
+      "idealSecondsUntilSeparatedEngagement": 31.200000000000003,
+      "note": "Straight-line ideal reversal; no turn route, firing, acceleration, obstacles or target AI. Not a verified combat maneuver."
+    },
+    {
+      "level": 7,
+      "weakLevel": 5,
+      "weakSpeed": 95,
+      "strongSpeed": 85,
+      "playerSpeed": 170,
+      "initialDistance": 433,
+      "firingDistance": 66,
+      "strongRange": 383,
+      "requiredGap": 327,
+      "idealRunawaySeconds": 24.40735294117647,
+      "idealReturnSeconds": 8.292647058823528,
+      "idealSecondsUntilSeparatedEngagement": 32.699999999999996,
+      "note": "Straight-line ideal reversal; no turn route, firing, acceleration, obstacles or target AI. Not a verified combat maneuver."
+    },
+    {
+      "level": 8,
+      "weakLevel": 6,
+      "weakSpeed": 89,
+      "strongSpeed": 79,
+      "playerSpeed": 175,
+      "initialDistance": 452,
+      "firingDistance": 70,
+      "strongRange": 402,
+      "requiredGap": 342,
+      "idealRunawaySeconds": 24.705142857142857,
+      "idealReturnSeconds": 9.494857142857143,
+      "idealSecondsUntilSeparatedEngagement": 34.2,
+      "note": "Straight-line ideal reversal; no turn route, firing, acceleration, obstacles or target AI. Not a verified combat maneuver."
+    },
+    {
+      "level": 9,
+      "weakLevel": 7,
+      "weakSpeed": 83,
+      "strongSpeed": 73,
+      "playerSpeed": 180,
+      "initialDistance": 471,
+      "firingDistance": 74,
+      "strongRange": 421,
+      "requiredGap": 357,
+      "idealRunawaySeconds": 24.978055555555557,
+      "idealReturnSeconds": 10.721944444444444,
+      "idealSecondsUntilSeparatedEngagement": 35.7,
+      "note": "Straight-line ideal reversal; no turn route, firing, acceleration, obstacles or target AI. Not a verified combat maneuver."
+    },
+    {
+      "level": 10,
+      "weakLevel": 8,
+      "weakSpeed": 77,
+      "strongSpeed": 67,
+      "playerSpeed": 185,
+      "initialDistance": 490,
+      "firingDistance": 78,
+      "strongRange": 440,
+      "requiredGap": 372,
+      "idealRunawaySeconds": 25.228108108108106,
+      "idealReturnSeconds": 11.971891891891891,
+      "idealSecondsUntilSeparatedEngagement": 37.199999999999996,
+      "note": "Straight-line ideal reversal; no turn route, firing, acceleration, obstacles or target AI. Not a verified combat maneuver."
+    }
+  ],
+  "limitations": [
+    "Only existing engine fields and EquipmentGroup references; no hull speed factor or new engine asset",
+    "Industrial engines become slower but more durable; Expedition/Advanced improve in both speed and durability",
+    "Current code does not establish combat wear of engines; durability benefit requires the documented equipment-damage mechanic",
+    "Higher-tier Industrial speed is not an upgrade; it is a durable NPC/workhorse choice",
+    "Price, effective durability loss, range and movement-time budgets require joint repricing",
+    "Straight-route times omit curved routes, takeoff/landing and obstacles; old 35 seconds is not validated by this table",
+    "Level-1 duplicates cannot be separated by a level speed difference; initial positions/AI/weapon ranges matter",
+    "Shared level-1 engine changes can affect tutorial equipment; new-game travel must be checked after asset application"
+  ]
+}

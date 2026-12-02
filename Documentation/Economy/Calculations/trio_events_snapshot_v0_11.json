@@ -1,0 +1,652 @@
+{
+  "version": "trio-events-v0.11",
+  "numericalStatus": "ASSUMPTION",
+  "runsPerLevelFaction": 100,
+  "rows": [
+    {
+      "level": 1,
+      "faction": "ai",
+      "runs": 100,
+      "isolated": {
+        "wins": 86,
+        "winRate": 0.86,
+        "tailDeaths": 12,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 20.733333333333334,
+        "maximumSeconds": 24.283333333333335
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 7.366666666666666,
+        "maximumSeconds": 9.2
+      }
+    },
+    {
+      "level": 1,
+      "faction": "ancient",
+      "runs": 100,
+      "isolated": {
+        "wins": 85,
+        "winRate": 0.85,
+        "tailDeaths": 12,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 20.733333333333334,
+        "maximumSeconds": 28
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 7.366666666666666,
+        "maximumSeconds": 12
+      }
+    },
+    {
+      "level": 1,
+      "faction": "infected",
+      "runs": 100,
+      "isolated": {
+        "wins": 85,
+        "winRate": 0.85,
+        "tailDeaths": 10,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 20.733333333333334,
+        "maximumSeconds": 26
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 7.366666666666666,
+        "maximumSeconds": 10
+      }
+    },
+    {
+      "level": 2,
+      "faction": "ai",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.009562841530054645,
+        "minimumSeconds": 21.6,
+        "maximumSeconds": 28
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 8.4,
+        "maximumSeconds": 11.4
+      }
+    },
+    {
+      "level": 2,
+      "faction": "ancient",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.009562841530054645,
+        "minimumSeconds": 21.6,
+        "maximumSeconds": 32
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 8.783333333333333,
+        "maximumSeconds": 16
+      }
+    },
+    {
+      "level": 2,
+      "faction": "infected",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.009562841530054645,
+        "minimumSeconds": 21.6,
+        "maximumSeconds": 30
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 8.416666666666666,
+        "maximumSeconds": 13
+      }
+    },
+    {
+      "level": 3,
+      "faction": "ai",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.2606060606060606,
+        "minimumSeconds": 15.516666666666667,
+        "maximumSeconds": 22
+      },
+      "combined": {
+        "wins": 11,
+        "winRate": 0.11,
+        "tailDeaths": 9,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 13.25,
+        "maximumSeconds": 19
+      }
+    },
+    {
+      "level": 3,
+      "faction": "ancient",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.2727272727272727,
+        "minimumSeconds": 15.516666666666667,
+        "maximumSeconds": 26
+      },
+      "combined": {
+        "wins": 12,
+        "winRate": 0.12,
+        "tailDeaths": 20,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 12.383333333333333,
+        "maximumSeconds": 23
+      }
+    },
+    {
+      "level": 3,
+      "faction": "infected",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.2606060606060606,
+        "minimumSeconds": 15.516666666666667,
+        "maximumSeconds": 24
+      },
+      "combined": {
+        "wins": 10,
+        "winRate": 0.1,
+        "tailDeaths": 11,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 13.366666666666667,
+        "maximumSeconds": 21
+      }
+    },
+    {
+      "level": 4,
+      "faction": "ai",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.3728090952155377,
+        "minimumSeconds": 22.783333333333335,
+        "maximumSeconds": 28
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 4,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 19.383333333333333,
+        "maximumSeconds": 23
+      }
+    },
+    {
+      "level": 4,
+      "faction": "ancient",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.3728090952155377,
+        "minimumSeconds": 22.783333333333335,
+        "maximumSeconds": 32
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 36,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 19.583333333333332,
+        "maximumSeconds": 27
+      }
+    },
+    {
+      "level": 4,
+      "faction": "infected",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.3728090952155377,
+        "minimumSeconds": 22.783333333333335,
+        "maximumSeconds": 30
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 16,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 19.4,
+        "maximumSeconds": 24
+      }
+    },
+    {
+      "level": 5,
+      "faction": "ai",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.3641954219337205,
+        "minimumSeconds": 23.783333333333335,
+        "maximumSeconds": 30
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 17.4,
+        "maximumSeconds": 23
+      }
+    },
+    {
+      "level": 5,
+      "faction": "ancient",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.3484796720191322,
+        "minimumSeconds": 23.783333333333335,
+        "maximumSeconds": 35
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 15,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 17.933333333333334,
+        "maximumSeconds": 26
+      }
+    },
+    {
+      "level": 5,
+      "faction": "infected",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.34062179706183804,
+        "minimumSeconds": 23.4,
+        "maximumSeconds": 32
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 18.45,
+        "maximumSeconds": 23.7
+      }
+    },
+    {
+      "level": 6,
+      "faction": "ai",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.3456953642384106,
+        "minimumSeconds": 27.783333333333335,
+        "maximumSeconds": 36
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 20.783333333333335,
+        "maximumSeconds": 25.55
+      }
+    },
+    {
+      "level": 6,
+      "faction": "ancient",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.3422894985808893,
+        "minimumSeconds": 28.516666666666666,
+        "maximumSeconds": 40
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 20.75,
+        "maximumSeconds": 27.383333333333333
+      }
+    },
+    {
+      "level": 6,
+      "faction": "infected",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.33736991485335854,
+        "minimumSeconds": 28.516666666666666,
+        "maximumSeconds": 39
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 20.383333333333333,
+        "maximumSeconds": 26.4
+      }
+    },
+    {
+      "level": 7,
+      "faction": "ai",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.1440894568690096,
+        "minimumSeconds": 33.55,
+        "maximumSeconds": 45
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 16.583333333333332,
+        "maximumSeconds": 20
+      }
+    },
+    {
+      "level": 7,
+      "faction": "ancient",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.152555910543131,
+        "minimumSeconds": 33.55,
+        "maximumSeconds": 49
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 17.183333333333334,
+        "maximumSeconds": 22
+      }
+    },
+    {
+      "level": 7,
+      "faction": "infected",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.15351437699680512,
+        "minimumSeconds": 34.55,
+        "maximumSeconds": 47
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 17.016666666666666,
+        "maximumSeconds": 20.566666666666666
+      }
+    },
+    {
+      "level": 8,
+      "faction": "ai",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.1481139811398114,
+        "minimumSeconds": 39.6,
+        "maximumSeconds": 52
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 20.733333333333334,
+        "maximumSeconds": 23.75
+      }
+    },
+    {
+      "level": 8,
+      "faction": "ancient",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.15826158261582615,
+        "minimumSeconds": 39.583333333333336,
+        "maximumSeconds": 55
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 19.866666666666667,
+        "maximumSeconds": 24.383333333333333
+      }
+    },
+    {
+      "level": 8,
+      "faction": "infected",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.16687166871668715,
+        "minimumSeconds": 39.6,
+        "maximumSeconds": 53
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 21,
+        "maximumSeconds": 24
+      }
+    },
+    {
+      "level": 9,
+      "faction": "ai",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.11956714564484655,
+        "minimumSeconds": 41.68333333333333,
+        "maximumSeconds": 54
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 18.75,
+        "maximumSeconds": 21.633333333333333
+      }
+    },
+    {
+      "level": 9,
+      "faction": "ancient",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.1202767429483768,
+        "minimumSeconds": 41.61666666666667,
+        "maximumSeconds": 58
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 18.766666666666666,
+        "maximumSeconds": 23
+      }
+    },
+    {
+      "level": 9,
+      "faction": "infected",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.12045414227425935,
+        "minimumSeconds": 41.61666666666667,
+        "maximumSeconds": 56
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 19.183333333333334,
+        "maximumSeconds": 22.083333333333332
+      }
+    },
+    {
+      "level": 10,
+      "faction": "ai",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.12906226742743737,
+        "minimumSeconds": 54,
+        "maximumSeconds": 60
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 22.516666666666666,
+        "maximumSeconds": 24.55
+      }
+    },
+    {
+      "level": 10,
+      "faction": "ancient",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.12918630612751178,
+        "minimumSeconds": 58,
+        "maximumSeconds": 65
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 23.383333333333333,
+        "maximumSeconds": 25.833333333333332
+      }
+    },
+    {
+      "level": 10,
+      "faction": "infected",
+      "runs": 100,
+      "isolated": {
+        "wins": 100,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.13309352517985612,
+        "minimumSeconds": 56,
+        "maximumSeconds": 62
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 23,
+        "maximumSeconds": 25.133333333333333
+      }
+    }
+  ],
+  "inputs": {
+    "player": "Silver typical calculation loadout; midpoint hull/shield; random fixed weapon rolls",
+    "hitFactor": 1,
+    "distanceFraction": 0.5,
+    "tickSeconds": 1,
+    "frameRate": 60
+  },
+  "limitations": [
+    "Isolation is assumed, not obtained by engine speed or AI simulation",
+    "No allied combat, flight, repairs or cargo; cannot infer campaign earnings from this alone",
+    "Point targets, stationary positions and all weapons in range",
+    "Enemy hits win equal-time ordering; damage before healing, then firing",
+    "Projectile timing port and GameDayChanged cutoff require Unity verification after implementation",
+    "No collision radius, movement-induced missile timeout or wave avoidance is modeled"
+  ]
+}

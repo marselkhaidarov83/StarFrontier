@@ -102,7 +102,7 @@ function createFullLootModel({
     }
 
     function resolve({state, killedByRank, collectionChance = 0.5, cargo = cargoCapacity,
-        actorIds = null, traceItems = false}) {
+        actorIds = null, defeatedLoadouts = null, traceItems = false}) {
         const effectiveCargo = cargo === Infinity ? Infinity : Math.min(cargo, cargoCapacity);
         const quota = effectiveCargo === Infinity ? Infinity : Math.min(gearQuota,
             Math.max(0, effectiveCargo - state.carried.reduce((a, b) => a + b, 0)));
@@ -119,14 +119,17 @@ function createFullLootModel({
             Array.from({length: count}, () => choose(state, enemies[enemyLevelMap[index] - 1])));
         if (killed.some(actor => !actor)) throw new Error('Unknown loot actor');
 
-        for (const actor of killed) {
+        if (defeatedLoadouts && defeatedLoadouts.length !== killed.length) throw new Error('Loot/loadout count mismatch');
+        for (const [actorIndex, actor] of killed.entries()) {
+            const loadout = defeatedLoadouts?.[actorIndex];
             const table = effectiveTables.get(actor.id);
             const hull = choose(state, actor.hulls);
             const groupId = choose(state, actor.weaponGroups);
             const proposed = groups.get(groupId);
             const current = source.weaponGroups[groupId];
-            const weaponIds = (proposed ? proposed.weapons : current.weapons).slice(0, hull.weaponSlots);
+            const weaponIds = (loadout?.weapons || (proposed ? proposed.weapons : current.weapons)).slice(0, hull.weaponSlots);
             const installed = new Map(hull.slots.map(slot => [slot.slot, choose(state, slot.equipment)]));
+            if (loadout?.engine) installed.set(0, loadout.engine);
             const faction = actor.id.includes('_ancients_') ? 1 : actor.id.includes('_infected_') ? 2 : 0;
             const seenBatches = new Set();
             for (const rule of table.rules) {

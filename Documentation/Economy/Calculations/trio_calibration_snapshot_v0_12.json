@@ -1,0 +1,1789 @@
+{
+  "version": "trio-calibration-v0.12",
+  "numericalStatus": "ASSUMPTION",
+  "runsPerLevelFaction": 1000,
+  "rows": [
+    {
+      "level": 1,
+      "faction": "ai",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.01507537688442211,
+        "minimumSeconds": 20.733333333333334,
+        "maximumSeconds": 25.15,
+        "seconds": {
+          "mean": 21.862100000000016,
+          "p10": 20.733333333333334,
+          "median": 21.783333333333335,
+          "p90": 23.1
+        },
+        "remainingFraction": {
+          "mean": 0.11494639865996663,
+          "p10": 0.06532663316582915,
+          "median": 0.11222780569514237,
+          "p90": 0.1507537688442211
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 7.783333333333333,
+        "maximumSeconds": 10.25,
+        "seconds": {
+          "mean": 8.93618333333333,
+          "p10": 8.4,
+          "median": 8.783333333333333,
+          "p90": 9.783333333333333
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 1,
+      "faction": "ancient",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.01507537688442211,
+        "minimumSeconds": 20.733333333333334,
+        "maximumSeconds": 29,
+        "seconds": {
+          "mean": 22.578433333333386,
+          "p10": 20.733333333333334,
+          "median": 21.9,
+          "p90": 26
+        },
+        "remainingFraction": {
+          "mean": 0.11532830820770532,
+          "p10": 0.06532663316582915,
+          "median": 0.11390284757118928,
+          "p90": 0.1507537688442211
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 7.4,
+        "maximumSeconds": 14,
+        "seconds": {
+          "mean": 9.777166666666627,
+          "p10": 8.4,
+          "median": 9.4,
+          "p90": 11.55
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 1,
+      "faction": "infected",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.01507537688442211,
+        "minimumSeconds": 20.733333333333334,
+        "maximumSeconds": 27,
+        "seconds": {
+          "mean": 22.159366666666696,
+          "p10": 20.733333333333334,
+          "median": 21.783333333333335,
+          "p90": 24
+        },
+        "remainingFraction": {
+          "mean": 0.11553098827470697,
+          "p10": 0.06700167504187604,
+          "median": 0.11222780569514237,
+          "p90": 0.1507537688442211
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 7.4,
+        "maximumSeconds": 12,
+        "seconds": {
+          "mean": 9.238649999999978,
+          "p10": 8.4,
+          "median": 9,
+          "p90": 10
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 2,
+      "faction": "ai",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.030831099195710455,
+        "minimumSeconds": 21.6,
+        "maximumSeconds": 28,
+        "seconds": {
+          "mean": 24.243949999999995,
+          "p10": 21.9,
+          "median": 24.6,
+          "p90": 26.416666666666668
+        },
+        "remainingFraction": {
+          "mean": 0.14278150134048287,
+          "p10": 0.03351206434316354,
+          "median": 0.14611260053619302,
+          "p90": 0.23324396782841822
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 9.15,
+        "maximumSeconds": 13.25,
+        "seconds": {
+          "mean": 10.50913333333329,
+          "p10": 9.4,
+          "median": 10.4,
+          "p90": 11.683333333333334
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 2,
+      "faction": "ancient",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.00804289544235925,
+        "minimumSeconds": 21.6,
+        "maximumSeconds": 32,
+        "seconds": {
+          "mean": 25.02435000000002,
+          "p10": 21.9,
+          "median": 24.9,
+          "p90": 29
+        },
+        "remainingFraction": {
+          "mean": 0.14273324396782858,
+          "p10": 0.032171581769437,
+          "median": 0.14611260053619302,
+          "p90": 0.23458445040214476
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 9.15,
+        "maximumSeconds": 16,
+        "seconds": {
+          "mean": 11.334033333333283,
+          "p10": 9.75,
+          "median": 10.9,
+          "p90": 13.366666666666667
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 2,
+      "faction": "infected",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.00804289544235925,
+        "minimumSeconds": 21.6,
+        "maximumSeconds": 30,
+        "seconds": {
+          "mean": 24.615150000000003,
+          "p10": 21.9,
+          "median": 24.9,
+          "p90": 27
+        },
+        "remainingFraction": {
+          "mean": 0.1424477211796247,
+          "p10": 0.03351206434316354,
+          "median": 0.1447721179624665,
+          "p90": 0.2359249329758713
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 9.3,
+        "maximumSeconds": 15,
+        "seconds": {
+          "mean": 10.859749999999952,
+          "p10": 9.4,
+          "median": 10.75,
+          "p90": 12.366666666666667
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 3,
+      "faction": "ai",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.20948616600790515,
+        "minimumSeconds": 15.516666666666667,
+        "maximumSeconds": 22,
+        "seconds": {
+          "mean": 17.88436666666658,
+          "p10": 15.783333333333333,
+          "median": 17.783333333333335,
+          "p90": 20
+        },
+        "remainingFraction": {
+          "mean": 0.2925177865612647,
+          "p10": 0.2318840579710145,
+          "median": 0.2977602108036891,
+          "p90": 0.34782608695652173
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 66,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 11.133333333333333,
+        "maximumSeconds": 18,
+        "seconds": {
+          "mean": 13.375199999999923,
+          "p10": 11.516666666666667,
+          "median": 13.116666666666667,
+          "p90": 15.483333333333333
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 3,
+      "faction": "ancient",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.20948616600790515,
+        "minimumSeconds": 15.516666666666667,
+        "maximumSeconds": 26,
+        "seconds": {
+          "mean": 18.678749999999923,
+          "p10": 15.783333333333333,
+          "median": 18.133333333333333,
+          "p90": 23
+        },
+        "remainingFraction": {
+          "mean": 0.29395652173913006,
+          "p10": 0.23583662714097497,
+          "median": 0.2977602108036891,
+          "p90": 0.34782608695652173
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 177,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 11.133333333333333,
+        "maximumSeconds": 22,
+        "seconds": {
+          "mean": 14.296616666666594,
+          "p10": 11.783333333333333,
+          "median": 13.4,
+          "p90": 19
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 3,
+      "faction": "infected",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.20948616600790515,
+        "minimumSeconds": 15.516666666666667,
+        "maximumSeconds": 24,
+        "seconds": {
+          "mean": 18.243099999999906,
+          "p10": 15.783333333333333,
+          "median": 17.933333333333334,
+          "p90": 21
+        },
+        "remainingFraction": {
+          "mean": 0.2938234519104082,
+          "p10": 0.233201581027668,
+          "median": 0.2977602108036891,
+          "p90": 0.34782608695652173
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 93,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 11.133333333333333,
+        "maximumSeconds": 20,
+        "seconds": {
+          "mean": 13.779099999999927,
+          "p10": 11.783333333333333,
+          "median": 13.25,
+          "p90": 17
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 4,
+      "faction": "ai",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.37707247749881573,
+        "minimumSeconds": 22.783333333333335,
+        "maximumSeconds": 28,
+        "seconds": {
+          "mean": 24.823083333333237,
+          "p10": 22.783333333333335,
+          "median": 24.333333333333332,
+          "p90": 27
+        },
+        "remainingFraction": {
+          "mean": 0.40916248223590884,
+          "p10": 0.379441023211748,
+          "median": 0.41496920890573186,
+          "p90": 0.43486499289436287
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 31,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 19.383333333333333,
+        "maximumSeconds": 23.316666666666666,
+        "seconds": {
+          "mean": 20.755883333333326,
+          "p10": 19.583333333333332,
+          "median": 20.5,
+          "p90": 22.033333333333335
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 4,
+      "faction": "ancient",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.37707247749881573,
+        "minimumSeconds": 22.783333333333335,
+        "maximumSeconds": 32,
+        "seconds": {
+          "mean": 26.55933333333332,
+          "p10": 23.45,
+          "median": 24.5,
+          "p90": 31
+        },
+        "remainingFraction": {
+          "mean": 0.41038986262434984,
+          "p10": 0.38180956892468026,
+          "median": 0.41496920890573186,
+          "p90": 0.4358124111795358
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 346,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 19.45,
+        "maximumSeconds": 26,
+        "seconds": {
+          "mean": 21.68086666666667,
+          "p10": 19.783333333333335,
+          "median": 20.466666666666665,
+          "p90": 25
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 4,
+      "faction": "infected",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.37707247749881573,
+        "minimumSeconds": 22.783333333333335,
+        "maximumSeconds": 30,
+        "seconds": {
+          "mean": 25.684966666666682,
+          "p10": 22.783333333333335,
+          "median": 24.5,
+          "p90": 29
+        },
+        "remainingFraction": {
+          "mean": 0.41017432496447315,
+          "p10": 0.37991473235433443,
+          "median": 0.41496920890573186,
+          "p90": 0.4362861203221222
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 110,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 19.366666666666667,
+        "maximumSeconds": 25,
+        "seconds": {
+          "mean": 21.144116666666722,
+          "p10": 19.683333333333334,
+          "median": 20.4,
+          "p90": 23
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 5,
+      "faction": "ai",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.32832251451998634,
+        "minimumSeconds": 23.783333333333335,
+        "maximumSeconds": 32,
+        "seconds": {
+          "mean": 26.08119999999991,
+          "p10": 23.783333333333335,
+          "median": 25.45,
+          "p90": 29
+        },
+        "remainingFraction": {
+          "mean": 0.40383259309873626,
+          "p10": 0.37478647078920396,
+          "median": 0.4055346771438333,
+          "p90": 0.42500854116843184
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 17.15,
+        "maximumSeconds": 23.6,
+        "seconds": {
+          "mean": 20.45684999999999,
+          "p10": 19.3,
+          "median": 19.933333333333334,
+          "p90": 22.4
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 5,
+      "faction": "ancient",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.34916296549367953,
+        "minimumSeconds": 23.783333333333335,
+        "maximumSeconds": 36,
+        "seconds": {
+          "mean": 27.729299999999938,
+          "p10": 23.8,
+          "median": 25.466666666666665,
+          "p90": 33
+        },
+        "remainingFraction": {
+          "mean": 0.4062958660744794,
+          "p10": 0.38332763922104546,
+          "median": 0.4072429108302016,
+          "p90": 0.4246668944311582
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 200,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 17.466666666666665,
+        "maximumSeconds": 26,
+        "seconds": {
+          "mean": 21.337033333333352,
+          "p10": 19.3,
+          "median": 20.116666666666667,
+          "p90": 24
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 5,
+      "faction": "infected",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.34062179706183804,
+        "minimumSeconds": 23.383333333333333,
+        "maximumSeconds": 33,
+        "seconds": {
+          "mean": 26.854933333333374,
+          "p10": 23.633333333333333,
+          "median": 25.15,
+          "p90": 31
+        },
+        "remainingFraction": {
+          "mean": 0.40619713016740755,
+          "p10": 0.3829859924837718,
+          "median": 0.4072429108302016,
+          "p90": 0.4260334813802528
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 30,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 18.466666666666665,
+        "maximumSeconds": 25,
+        "seconds": {
+          "mean": 20.89875000000008,
+          "p10": 19.4,
+          "median": 19.983333333333334,
+          "p90": 23
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 6,
+      "faction": "ai",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.34418164616840113,
+        "minimumSeconds": 27.783333333333335,
+        "maximumSeconds": 37,
+        "seconds": {
+          "mean": 32.57679999999988,
+          "p10": 28.783333333333335,
+          "median": 33,
+          "p90": 36
+        },
+        "remainingFraction": {
+          "mean": 0.3854809839167455,
+          "p10": 0.3663197729422895,
+          "median": 0.38467360454115423,
+          "p90": 0.4052980132450331
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 21,
+        "maximumSeconds": 25.883333333333333,
+        "seconds": {
+          "mean": 23.053466666666694,
+          "p10": 21.383333333333333,
+          "median": 23,
+          "p90": 24.633333333333333
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 6,
+      "faction": "ancient",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.3381267738883633,
+        "minimumSeconds": 28.516666666666666,
+        "maximumSeconds": 41,
+        "seconds": {
+          "mean": 35.16111666666664,
+          "p10": 29.533333333333335,
+          "median": 37,
+          "p90": 40
+        },
+        "remainingFraction": {
+          "mean": 0.387555723746451,
+          "p10": 0.36859035004730367,
+          "median": 0.3861873226111637,
+          "p90": 0.4090823084200568
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 21.033333333333335,
+        "maximumSeconds": 27.25,
+        "seconds": {
+          "mean": 23.977050000000034,
+          "p10": 21.583333333333332,
+          "median": 24.4,
+          "p90": 26
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 6,
+      "faction": "infected",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.34323557237464525,
+        "minimumSeconds": 28.516666666666666,
+        "maximumSeconds": 39,
+        "seconds": {
+          "mean": 33.94531666666656,
+          "p10": 29.516666666666666,
+          "median": 36,
+          "p90": 38
+        },
+        "remainingFraction": {
+          "mean": 0.38712298959318775,
+          "p10": 0.3672658467360454,
+          "median": 0.3856196783349101,
+          "p90": 0.4075685903500473
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 20.85,
+        "maximumSeconds": 26.4,
+        "seconds": {
+          "mean": 23.527250000000024,
+          "p10": 21.633333333333333,
+          "median": 23.783333333333335,
+          "p90": 25.183333333333334
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 7,
+      "faction": "ai",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.14696485623003194,
+        "minimumSeconds": 32.78333333333333,
+        "maximumSeconds": 46,
+        "seconds": {
+          "mean": 39.63936666666663,
+          "p10": 35.78333333333333,
+          "median": 41,
+          "p90": 43
+        },
+        "remainingFraction": {
+          "mean": 0.21825095846645376,
+          "p10": 0.18434504792332268,
+          "median": 0.21645367412140576,
+          "p90": 0.2528753993610224
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 16.783333333333335,
+        "maximumSeconds": 20,
+        "seconds": {
+          "mean": 18.50266666666663,
+          "p10": 17.333333333333332,
+          "median": 18.4,
+          "p90": 19.4
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 7,
+      "faction": "ancient",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.14520766773162938,
+        "minimumSeconds": 33.55,
+        "maximumSeconds": 50,
+        "seconds": {
+          "mean": 42.23125000000007,
+          "p10": 36.55,
+          "median": 45,
+          "p90": 47
+        },
+        "remainingFraction": {
+          "mean": 0.22044201277955258,
+          "p10": 0.1876996805111821,
+          "median": 0.2207667731629393,
+          "p90": 0.25335463258785945
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 16.716666666666665,
+        "maximumSeconds": 22.4,
+        "seconds": {
+          "mean": 19.331300000000027,
+          "p10": 17.4,
+          "median": 19.1,
+          "p90": 20.9
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 7,
+      "faction": "infected",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.13706070287539937,
+        "minimumSeconds": 33.55,
+        "maximumSeconds": 48,
+        "seconds": {
+          "mean": 40.95703333333334,
+          "p10": 36.55,
+          "median": 43,
+          "p90": 45
+        },
+        "remainingFraction": {
+          "mean": 0.21964904153354625,
+          "p10": 0.19105431309904153,
+          "median": 0.21996805111821086,
+          "p90": 0.2515974440894569
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 17.016666666666666,
+        "maximumSeconds": 21,
+        "seconds": {
+          "mean": 18.897950000000026,
+          "p10": 17.4,
+          "median": 18.716666666666665,
+          "p90": 20
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 8,
+      "faction": "ai",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.16328413284132842,
+        "minimumSeconds": 39.583333333333336,
+        "maximumSeconds": 52,
+        "seconds": {
+          "mean": 47.15839999999992,
+          "p10": 42.583333333333336,
+          "median": 48,
+          "p90": 50
+        },
+        "remainingFraction": {
+          "mean": 0.2187735752357525,
+          "p10": 0.18911439114391143,
+          "median": 0.21484214842148422,
+          "p90": 0.2555350553505535
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 20.15,
+        "maximumSeconds": 23.6,
+        "seconds": {
+          "mean": 21.958466666666737,
+          "p10": 21.166666666666668,
+          "median": 22,
+          "p90": 23
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 8,
+      "faction": "ancient",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.16594915949159492,
+        "minimumSeconds": 39.583333333333336,
+        "maximumSeconds": 57,
+        "seconds": {
+          "mean": 50.39388333333338,
+          "p10": 42.583333333333336,
+          "median": 52,
+          "p90": 54
+        },
+        "remainingFraction": {
+          "mean": 0.22223349733497333,
+          "p10": 0.19054940549405494,
+          "median": 0.21719967199671997,
+          "p90": 0.25932759327593274
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 20.25,
+        "maximumSeconds": 25,
+        "seconds": {
+          "mean": 22.760366666666723,
+          "p10": 21.483333333333334,
+          "median": 22.75,
+          "p90": 24
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 8,
+      "faction": "infected",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.1579540795407954,
+        "minimumSeconds": 39.583333333333336,
+        "maximumSeconds": 55,
+        "seconds": {
+          "mean": 48.77195000000003,
+          "p10": 42.583333333333336,
+          "median": 50,
+          "p90": 52
+        },
+        "remainingFraction": {
+          "mean": 0.22036818368183705,
+          "p10": 0.18952439524395243,
+          "median": 0.21617466174661745,
+          "p90": 0.25563755637556373
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 20.216666666666665,
+        "maximumSeconds": 24,
+        "seconds": {
+          "mean": 22.352916666666708,
+          "p10": 21.383333333333333,
+          "median": 22.4,
+          "p90": 23.333333333333332
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 9,
+      "faction": "ai",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.09668263260599609,
+        "minimumSeconds": 40.61666666666667,
+        "maximumSeconds": 54,
+        "seconds": {
+          "mean": 49.358766666666675,
+          "p10": 42.666666666666664,
+          "median": 50,
+          "p90": 53
+        },
+        "remainingFraction": {
+          "mean": 0.17234654958311146,
+          "p10": 0.13216249778250844,
+          "median": 0.18006031577080006,
+          "p90": 0.20196913251729642
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 18.616666666666667,
+        "maximumSeconds": 22,
+        "seconds": {
+          "mean": 20.644183333333316,
+          "p10": 19.85,
+          "median": 20.833333333333332,
+          "p90": 21.383333333333333
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 9,
+      "faction": "ancient",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.09916622316835196,
+        "minimumSeconds": 40.61666666666667,
+        "maximumSeconds": 58,
+        "seconds": {
+          "mean": 52.51605000000007,
+          "p10": 42.65,
+          "median": 54,
+          "p90": 57
+        },
+        "remainingFraction": {
+          "mean": 0.17543826503459287,
+          "p10": 0.1350008869966294,
+          "median": 0.18139081071491928,
+          "p90": 0.20693631364200815
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 18.483333333333334,
+        "maximumSeconds": 23,
+        "seconds": {
+          "mean": 21.51178333333337,
+          "p10": 20.4,
+          "median": 22,
+          "p90": 22.35
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 9,
+      "faction": "infected",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.1008515167642363,
+        "minimumSeconds": 40.61666666666667,
+        "maximumSeconds": 56,
+        "seconds": {
+          "mean": 50.96216666666671,
+          "p10": 42.666666666666664,
+          "median": 52,
+          "p90": 55
+        },
+        "remainingFraction": {
+          "mean": 0.1739270888770623,
+          "p10": 0.13331559340074509,
+          "median": 0.18076991307433032,
+          "p90": 0.20649281532730177
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 18.45,
+        "maximumSeconds": 22.383333333333333,
+        "seconds": {
+          "mean": 21.05131666666671,
+          "p10": 20.083333333333332,
+          "median": 21.383333333333333,
+          "p90": 21.833333333333332
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 10,
+      "faction": "ai",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.11628628131977177,
+        "minimumSeconds": 53,
+        "maximumSeconds": 61,
+        "seconds": {
+          "mean": 57.117,
+          "p10": 55,
+          "median": 57,
+          "p90": 59
+        },
+        "remainingFraction": {
+          "mean": 0.1737226494666334,
+          "p10": 0.14617960803770777,
+          "median": 0.17408831555445298,
+          "p90": 0.20081865542049118
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 22.4,
+        "maximumSeconds": 24.9,
+        "seconds": {
+          "mean": 23.787583333333423,
+          "p10": 23.066666666666666,
+          "median": 23.966666666666665,
+          "p90": 24.333333333333332
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 10,
+      "faction": "ancient",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.11920119077152072,
+        "minimumSeconds": 57,
+        "maximumSeconds": 65,
+        "seconds": {
+          "mean": 61.144,
+          "p10": 59,
+          "median": 61,
+          "p90": 63
+        },
+        "remainingFraction": {
+          "mean": 0.1775458943190277,
+          "p10": 0.14890845943934508,
+          "median": 0.1799801538079881,
+          "p90": 0.20286529397171918
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 23,
+        "maximumSeconds": 25.783333333333335,
+        "seconds": {
+          "mean": 24.610533333333418,
+          "p10": 23.566666666666666,
+          "median": 24.783333333333335,
+          "p90": 25.166666666666668
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    },
+    {
+      "level": 10,
+      "faction": "infected",
+      "runs": 1000,
+      "isolated": {
+        "wins": 1000,
+        "winRate": 1,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0.11920119077152072,
+        "minimumSeconds": 55,
+        "maximumSeconds": 63,
+        "seconds": {
+          "mean": 59.127,
+          "p10": 57,
+          "median": 59,
+          "p90": 61
+        },
+        "remainingFraction": {
+          "mean": 0.17550589183825338,
+          "p10": 0.14773009178863805,
+          "median": 0.17644505085586704,
+          "p90": 0.20274125527164474
+        }
+      },
+      "combined": {
+        "wins": 0,
+        "winRate": 0,
+        "tailDeaths": 0,
+        "minimumRemainingFraction": 0,
+        "minimumSeconds": 22.783333333333335,
+        "maximumSeconds": 25.3,
+        "seconds": {
+          "mean": 24.185933333333466,
+          "p10": 23.383333333333333,
+          "median": 24.383333333333333,
+          "p90": 24.716666666666665
+        },
+        "remainingFraction": {
+          "mean": 0,
+          "p10": 0,
+          "median": 0,
+          "p90": 0
+        }
+      }
+    }
+  ],
+  "inputs": {
+    "player": "Silver typical calculation loadout; midpoint hull/shield; random fixed weapon rolls",
+    "hitFactor": 1,
+    "distanceFraction": 0.5,
+    "tickSeconds": 1,
+    "frameRate": 60,
+    "healthScales": {
+      "1": 1.1,
+      "2": 1.02,
+      "3": 0.92
+    },
+    "runOffset": 1000,
+    "npcRollMode": "perAttack",
+    "randomGenerator": "LCG uniform ranges, not a byte-for-byte reproduction of System.Random/string seeds"
+  },
+  "limitations": [
+    "Isolation is assumed, not obtained by engine speed or AI simulation",
+    "No allied combat, flight, repairs or cargo; cannot infer campaign earnings from this alone",
+    "Point targets, stationary positions and all weapons in range",
+    "Enemy hits win equal-time ordering; damage before healing, then firing",
+    "Projectile timing port and GameDayChanged cutoff require Unity verification after implementation",
+    "No collision radius, movement-induced missile timeout or wave avoidance is modeled"
+  ],
+  "healthRows": [
+    {
+      "level": 1,
+      "hullMin": 285,
+      "hullMax": 323,
+      "shieldMin": 260,
+      "shieldMax": 325
+    },
+    {
+      "level": 2,
+      "hullMin": 357,
+      "hullMax": 405,
+      "shieldMin": 324,
+      "shieldMax": 406
+    },
+    {
+      "level": 3,
+      "hullMin": 363,
+      "hullMax": 413,
+      "shieldMin": 329,
+      "shieldMax": 412
+    },
+    {
+      "level": 4,
+      "hullMin": 1009,
+      "hullMax": 1147,
+      "shieldMin": 918,
+      "shieldMax": 1147
+    },
+    {
+      "level": 5,
+      "hullMin": 1400,
+      "hullMax": 1591,
+      "shieldMin": 1272,
+      "shieldMax": 1590
+    },
+    {
+      "level": 6,
+      "hullMin": 2527,
+      "hullMax": 2872,
+      "shieldMin": 2298,
+      "shieldMax": 2872
+    },
+    {
+      "level": 7,
+      "hullMin": 2994,
+      "hullMax": 3402,
+      "shieldMin": 2722,
+      "shieldMax": 3402
+    },
+    {
+      "level": 8,
+      "hullMin": 4666,
+      "hullMax": 5301,
+      "shieldMin": 4242,
+      "shieldMax": 5302
+    },
+    {
+      "level": 9,
+      "hullMin": 5391,
+      "hullMax": 6126,
+      "shieldMin": 4902,
+      "shieldMax": 6127
+    },
+    {
+      "level": 10,
+      "hullMin": 7711,
+      "hullMax": 8763,
+      "shieldMin": 7010,
+      "shieldMax": 8763
+    }
+  ],
+  "proposedHealthAssets": [
+    {
+      "assetId": "hull_ally_ranger_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L01_01.asset",
+      "values": {
+        "MaximumHullMin": 285,
+        "MaximumHullMax": 323
+      }
+    },
+    {
+      "assetId": "ship_shield_advanced_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_advanced_L01_01.asset",
+      "values": {
+        "ShieldMin": 260,
+        "ShieldMax": 325
+      }
+    },
+    {
+      "assetId": "ship_shield_expedition_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_expedition_L01_01.asset",
+      "values": {
+        "ShieldMin": 260,
+        "ShieldMax": 325
+      }
+    },
+    {
+      "assetId": "ship_shield_industrial_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_industrial_L01_01.asset",
+      "values": {
+        "ShieldMin": 260,
+        "ShieldMax": 325
+      }
+    },
+    {
+      "assetId": "hull_ally_ranger_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L02_01.asset",
+      "values": {
+        "MaximumHullMin": 357,
+        "MaximumHullMax": 405
+      }
+    },
+    {
+      "assetId": "ship_shield_advanced_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_advanced_L02_01.asset",
+      "values": {
+        "ShieldMin": 324,
+        "ShieldMax": 406
+      }
+    },
+    {
+      "assetId": "ship_shield_expedition_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_expedition_L02_01.asset",
+      "values": {
+        "ShieldMin": 324,
+        "ShieldMax": 406
+      }
+    },
+    {
+      "assetId": "ship_shield_industrial_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_industrial_L02_01.asset",
+      "values": {
+        "ShieldMin": 324,
+        "ShieldMax": 406
+      }
+    },
+    {
+      "assetId": "hull_ally_ranger_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L03_01.asset",
+      "values": {
+        "MaximumHullMin": 363,
+        "MaximumHullMax": 413
+      }
+    },
+    {
+      "assetId": "ship_shield_advanced_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_advanced_L03_01.asset",
+      "values": {
+        "ShieldMin": 329,
+        "ShieldMax": 412
+      }
+    },
+    {
+      "assetId": "ship_shield_expedition_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_expedition_L03_01.asset",
+      "values": {
+        "ShieldMin": 329,
+        "ShieldMax": 412
+      }
+    },
+    {
+      "assetId": "ship_shield_industrial_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_industrial_L03_01.asset",
+      "values": {
+        "ShieldMin": 329,
+        "ShieldMax": 412
+      }
+    },
+    {
+      "assetId": "hull_ally_ranger_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L04_01.asset",
+      "values": {
+        "MaximumHullMin": 1009,
+        "MaximumHullMax": 1147
+      }
+    },
+    {
+      "assetId": "ship_shield_advanced_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_advanced_L04_01.asset",
+      "values": {
+        "ShieldMin": 918,
+        "ShieldMax": 1147
+      }
+    },
+    {
+      "assetId": "ship_shield_expedition_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_expedition_L04_01.asset",
+      "values": {
+        "ShieldMin": 918,
+        "ShieldMax": 1147
+      }
+    },
+    {
+      "assetId": "ship_shield_industrial_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_industrial_L04_01.asset",
+      "values": {
+        "ShieldMin": 918,
+        "ShieldMax": 1147
+      }
+    },
+    {
+      "assetId": "hull_ally_ranger_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L05_01.asset",
+      "values": {
+        "MaximumHullMin": 1400,
+        "MaximumHullMax": 1591
+      }
+    },
+    {
+      "assetId": "ship_shield_advanced_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_advanced_L05_01.asset",
+      "values": {
+        "ShieldMin": 1272,
+        "ShieldMax": 1590
+      }
+    },
+    {
+      "assetId": "ship_shield_expedition_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_expedition_L05_01.asset",
+      "values": {
+        "ShieldMin": 1272,
+        "ShieldMax": 1590
+      }
+    },
+    {
+      "assetId": "ship_shield_industrial_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_industrial_L05_01.asset",
+      "values": {
+        "ShieldMin": 1272,
+        "ShieldMax": 1590
+      }
+    },
+    {
+      "assetId": "hull_ally_ranger_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L06_01.asset",
+      "values": {
+        "MaximumHullMin": 2527,
+        "MaximumHullMax": 2872
+      }
+    },
+    {
+      "assetId": "ship_shield_advanced_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_advanced_L06_01.asset",
+      "values": {
+        "ShieldMin": 2298,
+        "ShieldMax": 2872
+      }
+    },
+    {
+      "assetId": "ship_shield_expedition_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_expedition_L06_01.asset",
+      "values": {
+        "ShieldMin": 2298,
+        "ShieldMax": 2872
+      }
+    },
+    {
+      "assetId": "ship_shield_industrial_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_industrial_L06_01.asset",
+      "values": {
+        "ShieldMin": 2298,
+        "ShieldMax": 2872
+      }
+    },
+    {
+      "assetId": "hull_ally_ranger_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L07_01.asset",
+      "values": {
+        "MaximumHullMin": 2994,
+        "MaximumHullMax": 3402
+      }
+    },
+    {
+      "assetId": "ship_shield_advanced_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_advanced_L07_01.asset",
+      "values": {
+        "ShieldMin": 2722,
+        "ShieldMax": 3402
+      }
+    },
+    {
+      "assetId": "ship_shield_expedition_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_expedition_L07_01.asset",
+      "values": {
+        "ShieldMin": 2722,
+        "ShieldMax": 3402
+      }
+    },
+    {
+      "assetId": "ship_shield_industrial_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_industrial_L07_01.asset",
+      "values": {
+        "ShieldMin": 2722,
+        "ShieldMax": 3402
+      }
+    },
+    {
+      "assetId": "hull_ally_ranger_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L08_01.asset",
+      "values": {
+        "MaximumHullMin": 4666,
+        "MaximumHullMax": 5301
+      }
+    },
+    {
+      "assetId": "ship_shield_advanced_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_advanced_L08_01.asset",
+      "values": {
+        "ShieldMin": 4242,
+        "ShieldMax": 5302
+      }
+    },
+    {
+      "assetId": "ship_shield_expedition_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_expedition_L08_01.asset",
+      "values": {
+        "ShieldMin": 4242,
+        "ShieldMax": 5302
+      }
+    },
+    {
+      "assetId": "ship_shield_industrial_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_industrial_L08_01.asset",
+      "values": {
+        "ShieldMin": 4242,
+        "ShieldMax": 5302
+      }
+    },
+    {
+      "assetId": "hull_ally_ranger_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L09_01.asset",
+      "values": {
+        "MaximumHullMin": 5391,
+        "MaximumHullMax": 6126
+      }
+    },
+    {
+      "assetId": "ship_shield_advanced_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_advanced_L09_01.asset",
+      "values": {
+        "ShieldMin": 4902,
+        "ShieldMax": 6127
+      }
+    },
+    {
+      "assetId": "ship_shield_expedition_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_expedition_L09_01.asset",
+      "values": {
+        "ShieldMin": 4902,
+        "ShieldMax": 6127
+      }
+    },
+    {
+      "assetId": "ship_shield_industrial_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_industrial_L09_01.asset",
+      "values": {
+        "ShieldMin": 4902,
+        "ShieldMax": 6127
+      }
+    },
+    {
+      "assetId": "hull_ally_ranger_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L10_01.asset",
+      "values": {
+        "MaximumHullMin": 7711,
+        "MaximumHullMax": 8763
+      }
+    },
+    {
+      "assetId": "ship_shield_advanced_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_advanced_L10_01.asset",
+      "values": {
+        "ShieldMin": 7010,
+        "ShieldMax": 8763
+      }
+    },
+    {
+      "assetId": "ship_shield_expedition_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_expedition_L10_01.asset",
+      "values": {
+        "ShieldMin": 7010,
+        "ShieldMax": 8763
+      }
+    },
+    {
+      "assetId": "ship_shield_industrial_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_shield_industrial_L10_01.asset",
+      "values": {
+        "ShieldMin": 7010,
+        "ShieldMax": 8763
+      }
+    }
+  ],
+  "calibrationHistory": {
+    "initialScales": {
+      "1": 1.1,
+      "3": 0.9
+    },
+    "initialIsolatedWins": 29994,
+    "initialTotal": 30000,
+    "boundaryExtraHealth": 9,
+    "chosenScales": {
+      "1": 1.1,
+      "2": 1.02,
+      "3": 0.92
+    },
+    "note": "Trial scales and cohort, fixed-roll holdout, then NPC-per-attack-roll holdout retained separately"
+  }
+}

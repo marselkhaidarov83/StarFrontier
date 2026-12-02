@@ -1,0 +1,4323 @@
+{
+  "version": "0.14",
+  "routeCount": 111,
+  "order": [
+    {
+      "from": "s01_system_solaria_02",
+      "to": "s02_system_dust_harbor_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_dust_harbor_solaria_02.asset",
+      "sourceFuel": 9
+    },
+    {
+      "from": "s02_system_dust_harbor_02",
+      "to": "s02_system_ashen_crossing_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_dust_harbor_ashen_crossing_02.asset",
+      "sourceFuel": 7
+    },
+    {
+      "from": "s02_system_dust_harbor_02",
+      "to": "s02_system_broken_shield_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_dust_harbor_broken_shield_02.asset",
+      "sourceFuel": 8
+    },
+    {
+      "from": "s02_system_dust_harbor_02",
+      "to": "s02_system_ember_watch_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_dust_harbor_ember_watch_02.asset",
+      "sourceFuel": 8
+    },
+    {
+      "from": "s02_system_ember_watch_02",
+      "to": "s02_system_iron_vale_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_ember_watch_iron_vale_02.asset",
+      "sourceFuel": 6
+    },
+    {
+      "from": "s02_system_broken_shield_02",
+      "to": "s03_system_cargo_prime_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_cargo_prime_broken_shield_02.asset",
+      "sourceFuel": 13
+    },
+    {
+      "from": "s03_system_cargo_prime_02",
+      "to": "s03_system_meridian_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_cargo_prime_meridian_02.asset",
+      "sourceFuel": 12
+    },
+    {
+      "from": "s03_system_meridian_02",
+      "to": "s03_system_port_helios_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_port_helios_meridian_02.asset",
+      "sourceFuel": 11
+    },
+    {
+      "from": "s03_system_cargo_prime_02",
+      "to": "s03_system_orion_trade_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_cargo_prime_orion_trade_02.asset",
+      "sourceFuel": 12
+    },
+    {
+      "from": "s03_system_port_helios_02",
+      "to": "s03_system_silver_route_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_silver_route_port_helios_02.asset",
+      "sourceFuel": 15
+    },
+    {
+      "from": "s03_system_orion_trade_02",
+      "to": "s04_system_reactor_spine_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_reactor_spine_orion_trade_02.asset",
+      "sourceFuel": 17
+    },
+    {
+      "from": "s04_system_reactor_spine_02",
+      "to": "s04_system_deep_foundry_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_deep_foundry_reactor_spine_02.asset",
+      "sourceFuel": 16
+    },
+    {
+      "from": "s04_system_deep_foundry_02",
+      "to": "s04_system_forge_axis_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_deep_foundry_forge_axis_02.asset",
+      "sourceFuel": 16
+    },
+    {
+      "from": "s04_system_reactor_spine_02",
+      "to": "s04_system_iron_forge_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_reactor_spine_iron_forge_02.asset",
+      "sourceFuel": 20
+    },
+    {
+      "from": "s04_system_iron_forge_02",
+      "to": "s04_system_titan_works_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_titan_works_iron_forge_02.asset",
+      "sourceFuel": 19
+    },
+    {
+      "from": "s04_system_forge_axis_02",
+      "to": "s05_system_grave_line_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_grave_line_forge_axis_02.asset",
+      "sourceFuel": 22
+    },
+    {
+      "from": "s05_system_grave_line_02",
+      "to": "s05_system_black_dust_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_black_dust_grave_line_02.asset",
+      "sourceFuel": 21
+    },
+    {
+      "from": "s05_system_grave_line_02",
+      "to": "s05_system_hollow_reach_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_grave_line_hollow_reach_02.asset",
+      "sourceFuel": 23
+    },
+    {
+      "from": "s05_system_hollow_reach_02",
+      "to": "s05_system_lost_echo_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_lost_echo_hollow_reach_02.asset",
+      "sourceFuel": 25
+    },
+    {
+      "from": "s05_system_lost_echo_02",
+      "to": "s05_system_silent_wake_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_lost_echo_silent_wake_02.asset",
+      "sourceFuel": 23
+    },
+    {
+      "from": "s05_system_lost_echo_02",
+      "to": "s06_system_vanguard_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_lost_echo_vanguard_02.asset",
+      "sourceFuel": 27
+    },
+    {
+      "from": "s06_system_vanguard_02",
+      "to": "s06_system_siege_point_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_siege_point_vanguard_02.asset",
+      "sourceFuel": 27
+    },
+    {
+      "from": "s06_system_siege_point_02",
+      "to": "s06_system_crimson_line_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_siege_point_crimson_line_02.asset",
+      "sourceFuel": 26
+    },
+    {
+      "from": "s06_system_crimson_line_02",
+      "to": "s06_system_bastion_front_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_bastion_front_crimson_line_02.asset",
+      "sourceFuel": 29
+    },
+    {
+      "from": "s06_system_vanguard_02",
+      "to": "s06_system_last_march_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_last_march_vanguard_02.asset",
+      "sourceFuel": 30
+    },
+    {
+      "from": "s06_system_bastion_front_02",
+      "to": "s07_system_eventide_lab_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_bastion_front_eventide_lab_02.asset",
+      "sourceFuel": 35
+    },
+    {
+      "from": "s07_system_eventide_lab_02",
+      "to": "s07_system_helix_core_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_helix_core_eventide_lab_02.asset",
+      "sourceFuel": 31
+    },
+    {
+      "from": "s07_system_eventide_lab_02",
+      "to": "s07_system_nova_institute_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_nova_institute_eventide_lab_02.asset",
+      "sourceFuel": 33
+    },
+    {
+      "from": "s07_system_nova_institute_02",
+      "to": "s07_system_quantum_reach_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_nova_institute_quantum_reach_02.asset",
+      "sourceFuel": 31
+    },
+    {
+      "from": "s07_system_quantum_reach_02",
+      "to": "s07_system_zenith_array_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_zenith_array_quantum_reach_02.asset",
+      "sourceFuel": 35
+    },
+    {
+      "from": "s07_system_nova_institute_02",
+      "to": "s08_system_ruin_spiral_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_nova_institute_ruin_spiral_02.asset",
+      "sourceFuel": 37
+    },
+    {
+      "from": "s08_system_ruin_spiral_02",
+      "to": "s08_system_fallen_crown_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_fallen_crown_ruin_spiral_02.asset",
+      "sourceFuel": 40
+    },
+    {
+      "from": "s08_system_fallen_crown_02",
+      "to": "s08_system_dread_horizon_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_dread_horizon_fallen_crown_02.asset",
+      "sourceFuel": 37
+    },
+    {
+      "from": "s08_system_dread_horizon_02",
+      "to": "s08_system_collapse_gate_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_dread_horizon_collapse_gate_02.asset",
+      "sourceFuel": 36
+    },
+    {
+      "from": "s08_system_ruin_spiral_02",
+      "to": "s08_system_void_harbor_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_void_harbor_ruin_spiral_02.asset",
+      "sourceFuel": 40
+    },
+    {
+      "from": "s08_system_void_harbor_02",
+      "to": "s09_system_guardian_wall_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_void_harbor_guardian_wall_02.asset",
+      "sourceFuel": 43
+    },
+    {
+      "from": "s09_system_guardian_wall_02",
+      "to": "s09_system_fortress_nova_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_guardian_wall_fortress_nova_02.asset",
+      "sourceFuel": 41
+    },
+    {
+      "from": "s09_system_fortress_nova_02",
+      "to": "s09_system_final_stand_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_final_stand_fortress_nova_02.asset",
+      "sourceFuel": 45
+    },
+    {
+      "from": "s09_system_final_stand_02",
+      "to": "s09_system_citadel_prime_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_citadel_prime_final_stand_02.asset",
+      "sourceFuel": 44
+    },
+    {
+      "from": "s09_system_citadel_prime_02",
+      "to": "s09_system_elysium_reach_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_citadel_prime_elysium_reach_02.asset",
+      "sourceFuel": 43
+    },
+    {
+      "from": "s09_system_guardian_wall_02",
+      "to": "s10_system_black_star_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_guardian_wall_black_star_02.asset",
+      "sourceFuel": 47
+    },
+    {
+      "from": "s10_system_black_star_02",
+      "to": "s10_system_abyss_gate_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_abyss_gate_black_star_02.asset",
+      "sourceFuel": 50
+    },
+    {
+      "from": "s10_system_black_star_02",
+      "to": "s10_system_dark_pulse_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_dark_pulse_black_star_02.asset",
+      "sourceFuel": 50
+    },
+    {
+      "from": "s10_system_dark_pulse_02",
+      "to": "s10_system_eternal_maw_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_eternal_maw_dark_pulse_02.asset",
+      "sourceFuel": 50
+    },
+    {
+      "from": "s10_system_eternal_maw_02",
+      "to": "s10_system_null_field_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_eternal_maw_null_field_02.asset",
+      "sourceFuel": 50
+    },
+    {
+      "from": "s10_system_null_field_02",
+      "to": "s10_system_void_heart_02",
+      "route": "Assets/_Project/Content/Configs/Galaxy/Routes/route_null_field_void_heart_02.asset",
+      "sourceFuel": 50
+    }
+  ],
+  "rows": [
+    {
+      "policy": "solo",
+      "level": 2,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 124,
+      "personal": 150,
+      "enemyKills": 150,
+      "initial": 120,
+      "respawns": 30,
+      "paid": 65,
+      "rawCost": 84729,
+      "loss": 0,
+      "loot": 73018,
+      "enemyGear": 66938,
+      "seconds": 8109,
+      "deaths": 0,
+      "retreats": 94,
+      "alliedDeaths": 0,
+      "mapCredits": 0,
+      "minRewardForOperating": 1304,
+      "astralites": [
+        183,
+        234,
+        199
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 2,
+        "wonWithPersonal": 1,
+        "personal": 4,
+        "enemyKills": 4,
+        "paid": 2,
+        "enemyGear": 3011,
+        "loot": 3011,
+        "fuel": 228,
+        "repair": 1070,
+        "loss": 0,
+        "seconds": 146,
+        "retreats": 1,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 0,
+        "resources": [
+          4,
+          0,
+          0
+        ],
+        "initial": 4,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 1865,
+            "enemyGear": 1865,
+            "cost": 114,
+            "repair": 636,
+            "loss": 0,
+            "seconds": 73
+          },
+          {
+            "paid": 2,
+            "loot": 1146,
+            "enemyGear": 1146,
+            "cost": 114,
+            "repair": 434,
+            "loss": 0,
+            "seconds": 73
+          }
+        ]
+      }
+    },
+    {
+      "policy": "solo",
+      "level": 3,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 126,
+      "personal": 186,
+      "enemyKills": 186,
+      "initial": 150,
+      "respawns": 36,
+      "paid": 63,
+      "rawCost": 86292,
+      "loss": 2418,
+      "loot": 119908,
+      "enemyGear": 111028,
+      "seconds": 8177,
+      "deaths": 2,
+      "retreats": 93,
+      "alliedDeaths": 0,
+      "mapCredits": 2600,
+      "minRewardForOperating": 1370,
+      "astralites": [
+        305,
+        361,
+        328
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 5,
+        "wonWithPersonal": 1,
+        "personal": 6,
+        "enemyKills": 6,
+        "paid": 2,
+        "enemyGear": 4761,
+        "loot": 4761,
+        "fuel": 780,
+        "repair": 3227,
+        "loss": 0,
+        "seconds": 328,
+        "retreats": 4,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 1,
+        "resources": [
+          0,
+          0,
+          66
+        ],
+        "initial": 5,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 156,
+            "repair": 623,
+            "loss": 0,
+            "seconds": 58
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 156,
+            "repair": 691,
+            "loss": 0,
+            "seconds": 62
+          },
+          {
+            "paid": 0,
+            "loot": 3438,
+            "enemyGear": 3438,
+            "cost": 156,
+            "repair": 620,
+            "loss": 0,
+            "seconds": 73
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 156,
+            "repair": 622,
+            "loss": 0,
+            "seconds": 62
+          },
+          {
+            "paid": 2,
+            "loot": 1323,
+            "enemyGear": 1323,
+            "cost": 156,
+            "repair": 671,
+            "loss": 0,
+            "seconds": 73
+          }
+        ]
+      }
+    },
+    {
+      "policy": "solo",
+      "level": 4,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 156,
+      "personal": 242,
+      "enemyKills": 242,
+      "initial": 180,
+      "respawns": 62,
+      "paid": 70,
+      "rawCost": 276512,
+      "loss": 0,
+      "loot": 244972,
+      "enemyGear": 234572,
+      "seconds": 10943,
+      "deaths": 0,
+      "retreats": 126,
+      "alliedDeaths": 0,
+      "mapCredits": 2900,
+      "minRewardForOperating": 3951,
+      "astralites": [
+        715,
+        516,
+        517
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 4,
+        "wonWithPersonal": 1,
+        "personal": 7,
+        "enemyKills": 7,
+        "paid": 3,
+        "enemyGear": 11604,
+        "loot": 12124,
+        "fuel": 792,
+        "repair": 6305,
+        "loss": 0,
+        "seconds": 286,
+        "retreats": 3,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 1,
+        "resources": [
+          0,
+          48,
+          0
+        ],
+        "initial": 6,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 198,
+            "repair": 1725,
+            "loss": 0,
+            "seconds": 60
+          },
+          {
+            "paid": 0,
+            "loot": 3236,
+            "enemyGear": 2996,
+            "cost": 198,
+            "repair": 1750,
+            "loss": 0,
+            "seconds": 75
+          },
+          {
+            "paid": 0,
+            "loot": 3705,
+            "enemyGear": 3705,
+            "cost": 198,
+            "repair": 1722,
+            "loss": 0,
+            "seconds": 70
+          },
+          {
+            "paid": 3,
+            "loot": 5183,
+            "enemyGear": 4903,
+            "cost": 198,
+            "repair": 1108,
+            "loss": 0,
+            "seconds": 81
+          }
+        ]
+      }
+    },
+    {
+      "policy": "solo",
+      "level": 5,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 229,
+      "personal": 312,
+      "enemyKills": 312,
+      "initial": 210,
+      "respawns": 102,
+      "paid": 73,
+      "rawCost": 583480,
+      "loss": 3164,
+      "loot": 527195,
+      "enemyGear": 509555,
+      "seconds": 16068,
+      "deaths": 1,
+      "retreats": 198,
+      "alliedDeaths": 0,
+      "mapCredits": 3300,
+      "minRewardForOperating": 7993,
+      "astralites": [
+        1009,
+        916,
+        927
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 12,
+        "wonWithPersonal": 1,
+        "personal": 12,
+        "enemyKills": 12,
+        "paid": 4,
+        "enemyGear": 23656,
+        "loot": 23936,
+        "fuel": 2880,
+        "repair": 29051,
+        "loss": 0,
+        "seconds": 799,
+        "retreats": 11,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 5,
+        "resources": [
+          63,
+          0,
+          0
+        ],
+        "initial": 7,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 240,
+            "repair": 2437,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 2275,
+            "enemyGear": 2275,
+            "cost": 240,
+            "repair": 2430,
+            "loss": 0,
+            "seconds": 70
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 240,
+            "repair": 2443,
+            "loss": 0,
+            "seconds": 57
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 240,
+            "repair": 2435,
+            "loss": 0,
+            "seconds": 58
+          },
+          {
+            "paid": 0,
+            "loot": 2925,
+            "enemyGear": 2645,
+            "cost": 240,
+            "repair": 2429,
+            "loss": 0,
+            "seconds": 69
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 240,
+            "repair": 2432,
+            "loss": 0,
+            "seconds": 60
+          },
+          {
+            "paid": 0,
+            "loot": 2134,
+            "enemyGear": 2134,
+            "cost": 240,
+            "repair": 2453,
+            "loss": 0,
+            "seconds": 65
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 240,
+            "repair": 2428,
+            "loss": 0,
+            "seconds": 62
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 240,
+            "repair": 2430,
+            "loss": 0,
+            "seconds": 57
+          },
+          {
+            "paid": 0,
+            "loot": 284,
+            "enemyGear": 284,
+            "cost": 240,
+            "repair": 2459,
+            "loss": 0,
+            "seconds": 66
+          },
+          {
+            "paid": 0,
+            "loot": 4581,
+            "enemyGear": 4581,
+            "cost": 240,
+            "repair": 2468,
+            "loss": 0,
+            "seconds": 79
+          },
+          {
+            "paid": 4,
+            "loot": 11737,
+            "enemyGear": 11737,
+            "cost": 240,
+            "repair": 2207,
+            "loss": 0,
+            "seconds": 97
+          }
+        ]
+      }
+    },
+    {
+      "policy": "solo",
+      "level": 6,
+      "systems": 30,
+      "cleared": 13,
+      "paidSystems": 13,
+      "trips": 445,
+      "personal": 361,
+      "enemyKills": 361,
+      "initial": 240,
+      "respawns": 229,
+      "paid": 34,
+      "rawCost": 2061298,
+      "loss": 0,
+      "loot": 710970,
+      "enemyGear": 694010,
+      "seconds": 30095,
+      "deaths": 0,
+      "retreats": 432,
+      "alliedDeaths": 0,
+      "mapCredits": 3800,
+      "minRewardForOperating": 60627,
+      "astralites": [
+        1387,
+        1530,
+        1622
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 9,
+        "wonWithPersonal": 1,
+        "personal": 14,
+        "enemyKills": 14,
+        "paid": 3,
+        "enemyGear": 29331,
+        "loot": 29691,
+        "fuel": 2538,
+        "repair": 37875,
+        "loss": 0,
+        "seconds": 671,
+        "retreats": 8,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 6,
+        "resources": [
+          0,
+          0,
+          165
+        ],
+        "initial": 8,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 5852,
+            "enemyGear": 5852,
+            "cost": 282,
+            "repair": 4291,
+            "loss": 0,
+            "seconds": 79
+          },
+          {
+            "paid": 0,
+            "loot": 2580,
+            "enemyGear": 2580,
+            "cost": 282,
+            "repair": 4372,
+            "loss": 0,
+            "seconds": 75
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 282,
+            "repair": 4376,
+            "loss": 0,
+            "seconds": 60
+          },
+          {
+            "paid": 0,
+            "loot": 1770,
+            "enemyGear": 1410,
+            "cost": 282,
+            "repair": 4373,
+            "loss": 0,
+            "seconds": 70
+          },
+          {
+            "paid": 0,
+            "loot": 1335,
+            "enemyGear": 1335,
+            "cost": 282,
+            "repair": 4374,
+            "loss": 0,
+            "seconds": 67
+          },
+          {
+            "paid": 0,
+            "loot": 1744,
+            "enemyGear": 1744,
+            "cost": 282,
+            "repair": 4383,
+            "loss": 0,
+            "seconds": 69
+          },
+          {
+            "paid": 0,
+            "loot": 10178,
+            "enemyGear": 10178,
+            "cost": 282,
+            "repair": 4368,
+            "loss": 0,
+            "seconds": 81
+          },
+          {
+            "paid": 0,
+            "loot": 284,
+            "enemyGear": 284,
+            "cost": 282,
+            "repair": 4456,
+            "loss": 0,
+            "seconds": 75
+          },
+          {
+            "paid": 3,
+            "loot": 5948,
+            "enemyGear": 5948,
+            "cost": 282,
+            "repair": 2882,
+            "loss": 0,
+            "seconds": 95
+          }
+        ]
+      }
+    },
+    {
+      "policy": "solo",
+      "level": 7,
+      "systems": 30,
+      "cleared": 0,
+      "paidSystems": 0,
+      "trips": 540,
+      "personal": 237,
+      "enemyKills": 237,
+      "initial": 270,
+      "respawns": 219,
+      "paid": 0,
+      "rawCost": 2994847,
+      "loss": 0,
+      "loot": 590539,
+      "enemyGear": 576619,
+      "seconds": 34392,
+      "deaths": 0,
+      "retreats": 540,
+      "alliedDeaths": 0,
+      "mapCredits": 4200,
+      "minRewardForOperating": null,
+      "astralites": [
+        844,
+        968,
+        1708
+      ],
+      "example": {
+        "cleared": false,
+        "trips": 18,
+        "wonWithPersonal": 0,
+        "personal": 5,
+        "enemyKills": 5,
+        "paid": 0,
+        "enemyGear": 13653,
+        "loot": 14013,
+        "fuel": 5832,
+        "repair": 93383,
+        "loss": 0,
+        "seconds": 1117,
+        "retreats": 18,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 5,
+        "resources": [
+          0,
+          54,
+          0
+        ],
+        "initial": 9,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 5491,
+            "enemyGear": 5491,
+            "cost": 324,
+            "repair": 5252,
+            "loss": 0,
+            "seconds": 74
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 324,
+            "repair": 5179,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 324,
+            "repair": 5157,
+            "loss": 0,
+            "seconds": 58
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 324,
+            "repair": 5164,
+            "loss": 0,
+            "seconds": 61
+          },
+          {
+            "paid": 0,
+            "loot": 334,
+            "enemyGear": 334,
+            "cost": 324,
+            "repair": 5179,
+            "loss": 0,
+            "seconds": 66
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 324,
+            "repair": 5162,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 324,
+            "repair": 5181,
+            "loss": 0,
+            "seconds": 61
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 324,
+            "repair": 5157,
+            "loss": 0,
+            "seconds": 60
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 324,
+            "repair": 5168,
+            "loss": 0,
+            "seconds": 64
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 324,
+            "repair": 5158,
+            "loss": 0,
+            "seconds": 63
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 324,
+            "repair": 5171,
+            "loss": 0,
+            "seconds": 58
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 324,
+            "repair": 5278,
+            "loss": 0,
+            "seconds": 62
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 324,
+            "repair": 5165,
+            "loss": 0,
+            "seconds": 60
+          },
+          {
+            "paid": 0,
+            "loot": 4081,
+            "enemyGear": 4081,
+            "cost": 324,
+            "repair": 5340,
+            "loss": 0,
+            "seconds": 66
+          },
+          {
+            "paid": 0,
+            "loot": 4107,
+            "enemyGear": 3747,
+            "cost": 324,
+            "repair": 5167,
+            "loss": 0,
+            "seconds": 66
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 324,
+            "repair": 5185,
+            "loss": 0,
+            "seconds": 61
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 324,
+            "repair": 5158,
+            "loss": 0,
+            "seconds": 60
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 324,
+            "repair": 5162,
+            "loss": 0,
+            "seconds": 59
+          }
+        ]
+      }
+    },
+    {
+      "policy": "solo",
+      "level": 8,
+      "systems": 30,
+      "cleared": 0,
+      "paidSystems": 0,
+      "trips": 540,
+      "personal": 142,
+      "enemyKills": 142,
+      "initial": 300,
+      "respawns": 137,
+      "paid": 0,
+      "rawCost": 4597032,
+      "loss": 0,
+      "loot": 482924,
+      "enemyGear": 475964,
+      "seconds": 34002,
+      "deaths": 0,
+      "retreats": 540,
+      "alliedDeaths": 0,
+      "mapCredits": 4700,
+      "minRewardForOperating": null,
+      "astralites": [
+        615,
+        498,
+        1388
+      ],
+      "example": {
+        "cleared": false,
+        "trips": 18,
+        "wonWithPersonal": 0,
+        "personal": 4,
+        "enemyKills": 4,
+        "paid": 0,
+        "enemyGear": 10045,
+        "loot": 10045,
+        "fuel": 6588,
+        "repair": 147630,
+        "loss": 0,
+        "seconds": 1112,
+        "retreats": 18,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 4,
+        "resources": [
+          126,
+          0,
+          0
+        ],
+        "initial": 10,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 433,
+            "enemyGear": 433,
+            "cost": 366,
+            "repair": 8118,
+            "loss": 0,
+            "seconds": 70
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 366,
+            "repair": 8109,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 366,
+            "repair": 8120,
+            "loss": 0,
+            "seconds": 61
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 366,
+            "repair": 8115,
+            "loss": 0,
+            "seconds": 61
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 366,
+            "repair": 8146,
+            "loss": 0,
+            "seconds": 61
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 366,
+            "repair": 8110,
+            "loss": 0,
+            "seconds": 68
+          },
+          {
+            "paid": 0,
+            "loot": 6092,
+            "enemyGear": 6092,
+            "cost": 366,
+            "repair": 8190,
+            "loss": 0,
+            "seconds": 73
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 366,
+            "repair": 8134,
+            "loss": 0,
+            "seconds": 61
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 366,
+            "repair": 8251,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 366,
+            "repair": 8653,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 366,
+            "repair": 8248,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 366,
+            "repair": 8391,
+            "loss": 0,
+            "seconds": 60
+          },
+          {
+            "paid": 0,
+            "loot": 3520,
+            "enemyGear": 3520,
+            "cost": 366,
+            "repair": 8160,
+            "loss": 0,
+            "seconds": 68
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 366,
+            "repair": 8323,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 366,
+            "repair": 8195,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 366,
+            "repair": 8115,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 366,
+            "repair": 8141,
+            "loss": 0,
+            "seconds": 57
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 366,
+            "repair": 8111,
+            "loss": 0,
+            "seconds": 59
+          }
+        ]
+      }
+    },
+    {
+      "policy": "solo",
+      "level": 9,
+      "systems": 30,
+      "cleared": 0,
+      "paidSystems": 0,
+      "trips": 540,
+      "personal": 23,
+      "enemyKills": 23,
+      "initial": 330,
+      "respawns": 22,
+      "paid": 0,
+      "rawCost": 5333931,
+      "loss": 0,
+      "loot": 90952,
+      "enemyGear": 89632,
+      "seconds": 31216,
+      "deaths": 0,
+      "retreats": 540,
+      "alliedDeaths": 0,
+      "mapCredits": 5000,
+      "minRewardForOperating": null,
+      "astralites": [
+        91,
+        28,
+        171
+      ],
+      "example": {
+        "cleared": false,
+        "trips": 18,
+        "wonWithPersonal": 0,
+        "personal": 1,
+        "enemyKills": 1,
+        "paid": 0,
+        "enemyGear": 456,
+        "loot": 456,
+        "fuel": 7344,
+        "repair": 170243,
+        "loss": 0,
+        "seconds": 1057,
+        "retreats": 18,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 1,
+        "resources": [
+          0,
+          0,
+          0
+        ],
+        "initial": 11,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9359,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9374,
+            "loss": 0,
+            "seconds": 58
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9377,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9348,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9354,
+            "loss": 0,
+            "seconds": 57
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9480,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9347,
+            "loss": 0,
+            "seconds": 58
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9492,
+            "loss": 0,
+            "seconds": 60
+          },
+          {
+            "paid": 0,
+            "loot": 456,
+            "enemyGear": 456,
+            "cost": 408,
+            "repair": 9373,
+            "loss": 0,
+            "seconds": 62
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9504,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9528,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9552,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9673,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9457,
+            "loss": 0,
+            "seconds": 57
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9391,
+            "loss": 0,
+            "seconds": 58
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9356,
+            "loss": 0,
+            "seconds": 58
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9615,
+            "loss": 0,
+            "seconds": 58
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9663,
+            "loss": 0,
+            "seconds": 59
+          }
+        ]
+      }
+    },
+    {
+      "policy": "solo",
+      "level": 10,
+      "systems": 36,
+      "cleared": 0,
+      "paidSystems": 0,
+      "trips": 648,
+      "personal": 32,
+      "enemyKills": 32,
+      "initial": 432,
+      "respawns": 31,
+      "paid": 0,
+      "rawCost": 9066237,
+      "loss": 0,
+      "loot": 193748,
+      "enemyGear": 190868,
+      "seconds": 37986,
+      "deaths": 0,
+      "retreats": 648,
+      "alliedDeaths": 0,
+      "mapCredits": 5500,
+      "minRewardForOperating": null,
+      "astralites": [
+        237,
+        224,
+        570
+      ],
+      "example": {
+        "cleared": false,
+        "trips": 18,
+        "wonWithPersonal": 0,
+        "personal": 0,
+        "enemyKills": 0,
+        "paid": 0,
+        "enemyGear": 0,
+        "loot": 0,
+        "fuel": 8100,
+        "repair": 244382,
+        "loss": 0,
+        "seconds": 1042,
+        "retreats": 18,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 0,
+        "resources": [
+          0,
+          0,
+          0
+        ],
+        "initial": 12,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13694,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13483,
+            "loss": 0,
+            "seconds": 57
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13483,
+            "loss": 0,
+            "seconds": 58
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13496,
+            "loss": 0,
+            "seconds": 57
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13492,
+            "loss": 0,
+            "seconds": 57
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13517,
+            "loss": 0,
+            "seconds": 58
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13515,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13468,
+            "loss": 0,
+            "seconds": 57
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13921,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13475,
+            "loss": 0,
+            "seconds": 56
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13826,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13694,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13643,
+            "loss": 0,
+            "seconds": 61
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13601,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13468,
+            "loss": 0,
+            "seconds": 56
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13514,
+            "loss": 0,
+            "seconds": 57
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13624,
+            "loss": 0,
+            "seconds": 57
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13468,
+            "loss": 0,
+            "seconds": 57
+          }
+        ]
+      }
+    },
+    {
+      "policy": "solo-range",
+      "level": 2,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 58,
+      "personal": 134,
+      "enemyKills": 134,
+      "initial": 120,
+      "respawns": 14,
+      "paid": 81,
+      "rawCost": 31735,
+      "loss": 0,
+      "loot": 53517,
+      "enemyGear": 48757,
+      "seconds": 4647,
+      "deaths": 0,
+      "retreats": 28,
+      "alliedDeaths": 0,
+      "mapCredits": 0,
+      "minRewardForOperating": 392,
+      "astralites": [
+        171,
+        215,
+        101
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 1,
+        "wonWithPersonal": 1,
+        "personal": 4,
+        "enemyKills": 4,
+        "paid": 4,
+        "enemyGear": 3764,
+        "loot": 3764,
+        "fuel": 114,
+        "repair": 646,
+        "loss": 0,
+        "seconds": 92,
+        "retreats": 0,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 0,
+        "resources": [
+          0,
+          0,
+          0
+        ],
+        "initial": 4,
+        "events": [
+          {
+            "paid": 4,
+            "loot": 3764,
+            "enemyGear": 3764,
+            "cost": 114,
+            "repair": 646,
+            "loss": 0,
+            "seconds": 92
+          }
+        ]
+      }
+    },
+    {
+      "policy": "solo-range",
+      "level": 3,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 63,
+      "personal": 169,
+      "enemyKills": 169,
+      "initial": 150,
+      "respawns": 19,
+      "paid": 98,
+      "rawCost": 38567,
+      "loss": 0,
+      "loot": 129635,
+      "enemyGear": 122475,
+      "seconds": 5124,
+      "deaths": 0,
+      "retreats": 33,
+      "alliedDeaths": 0,
+      "mapCredits": 2600,
+      "minRewardForOperating": 394,
+      "astralites": [
+        288,
+        330,
+        195
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 2,
+        "wonWithPersonal": 1,
+        "personal": 6,
+        "enemyKills": 6,
+        "paid": 2,
+        "enemyGear": 2964,
+        "loot": 2964,
+        "fuel": 312,
+        "repair": 620,
+        "loss": 0,
+        "seconds": 168,
+        "retreats": 1,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 1,
+        "resources": [
+          0,
+          0,
+          48
+        ],
+        "initial": 5,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 2964,
+            "enemyGear": 2964,
+            "cost": 156,
+            "repair": 620,
+            "loss": 0,
+            "seconds": 96
+          },
+          {
+            "paid": 2,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 156,
+            "repair": 0,
+            "loss": 0,
+            "seconds": 72
+          }
+        ]
+      }
+    },
+    {
+      "policy": "solo-range",
+      "level": 4,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 59,
+      "personal": 207,
+      "enemyKills": 207,
+      "initial": 180,
+      "respawns": 27,
+      "paid": 129,
+      "rawCost": 91198,
+      "loss": 0,
+      "loot": 235289,
+      "enemyGear": 227929,
+      "seconds": 5862,
+      "deaths": 0,
+      "retreats": 29,
+      "alliedDeaths": 0,
+      "mapCredits": 2900,
+      "minRewardForOperating": 707,
+      "astralites": [
+        536,
+        441,
+        292
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 2,
+        "wonWithPersonal": 1,
+        "personal": 7,
+        "enemyKills": 7,
+        "paid": 4,
+        "enemyGear": 7349,
+        "loot": 7949,
+        "fuel": 396,
+        "repair": 2871,
+        "loss": 0,
+        "seconds": 188,
+        "retreats": 1,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 1,
+        "resources": [
+          0,
+          41,
+          0
+        ],
+        "initial": 6,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 4353,
+            "enemyGear": 4353,
+            "cost": 198,
+            "repair": 1735,
+            "loss": 0,
+            "seconds": 87
+          },
+          {
+            "paid": 4,
+            "loot": 3596,
+            "enemyGear": 2996,
+            "cost": 198,
+            "repair": 1136,
+            "loss": 0,
+            "seconds": 101
+          }
+        ]
+      }
+    },
+    {
+      "policy": "solo-range",
+      "level": 5,
+      "systems": 30,
+      "cleared": 28,
+      "paidSystems": 28,
+      "trips": 65,
+      "personal": 259,
+      "enemyKills": 259,
+      "initial": 210,
+      "respawns": 53,
+      "paid": 133,
+      "rawCost": 133708,
+      "loss": 0,
+      "loot": 363574,
+      "enemyGear": 352134,
+      "seconds": 8617,
+      "deaths": 0,
+      "retreats": 35,
+      "alliedDeaths": 0,
+      "mapCredits": 3300,
+      "minRewardForOperating": 1006,
+      "astralites": [
+        686,
+        676,
+        287
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 3,
+        "wonWithPersonal": 1,
+        "personal": 10,
+        "enemyKills": 10,
+        "paid": 3,
+        "enemyGear": 18427,
+        "loot": 18787,
+        "fuel": 720,
+        "repair": 6738,
+        "loss": 0,
+        "seconds": 354,
+        "retreats": 2,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 3,
+        "resources": [
+          73,
+          0,
+          0
+        ],
+        "initial": 7,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 3050,
+            "enemyGear": 3050,
+            "cost": 240,
+            "repair": 2431,
+            "loss": 0,
+            "seconds": 104
+          },
+          {
+            "paid": 0,
+            "loot": 10036,
+            "enemyGear": 10036,
+            "cost": 240,
+            "repair": 2429,
+            "loss": 0,
+            "seconds": 132
+          },
+          {
+            "paid": 3,
+            "loot": 5701,
+            "enemyGear": 5341,
+            "cost": 240,
+            "repair": 1878,
+            "loss": 0,
+            "seconds": 118
+          }
+        ]
+      }
+    },
+    {
+      "policy": "solo-range",
+      "level": 6,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 103,
+      "personal": 345,
+      "enemyKills": 345,
+      "initial": 240,
+      "respawns": 105,
+      "paid": 148,
+      "rawCost": 408681,
+      "loss": 0,
+      "loot": 791832,
+      "enemyGear": 773912,
+      "seconds": 14097,
+      "deaths": 0,
+      "retreats": 73,
+      "alliedDeaths": 0,
+      "mapCredits": 3800,
+      "minRewardForOperating": 2762,
+      "astralites": [
+        1266,
+        1138,
+        434
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 1,
+        "wonWithPersonal": 1,
+        "personal": 10,
+        "enemyKills": 10,
+        "paid": 10,
+        "enemyGear": 24428,
+        "loot": 25188,
+        "fuel": 282,
+        "repair": 0,
+        "loss": 0,
+        "seconds": 311,
+        "retreats": 0,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 2,
+        "resources": [
+          0,
+          0,
+          44
+        ],
+        "initial": 8,
+        "events": [
+          {
+            "paid": 10,
+            "loot": 25188,
+            "enemyGear": 24428,
+            "cost": 282,
+            "repair": 0,
+            "loss": 0,
+            "seconds": 311
+          }
+        ]
+      }
+    },
+    {
+      "policy": "solo-range",
+      "level": 7,
+      "systems": 30,
+      "cleared": 19,
+      "paidSystems": 19,
+      "trips": 170,
+      "personal": 483,
+      "enemyKills": 483,
+      "initial": 270,
+      "respawns": 239,
+      "paid": 60,
+      "rawCost": 860490,
+      "loss": 0,
+      "loot": 1129539,
+      "enemyGear": 1109179,
+      "seconds": 23808,
+      "deaths": 0,
+      "retreats": 141,
+      "alliedDeaths": 0,
+      "mapCredits": 4200,
+      "minRewardForOperating": 14342,
+      "astralites": [
+        2186,
+        2474,
+        0
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 5,
+        "wonWithPersonal": 1,
+        "personal": 16,
+        "enemyKills": 16,
+        "paid": 3,
+        "enemyGear": 48325,
+        "loot": 49845,
+        "fuel": 1620,
+        "repair": 25596,
+        "loss": 0,
+        "seconds": 726,
+        "retreats": 4,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 7,
+        "resources": [
+          0,
+          204,
+          0
+        ],
+        "initial": 9,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 17297,
+            "enemyGear": 16937,
+            "cost": 324,
+            "repair": 5056,
+            "loss": 0,
+            "seconds": 215
+          },
+          {
+            "paid": 0,
+            "loot": 14475,
+            "enemyGear": 13715,
+            "cost": 324,
+            "repair": 5059,
+            "loss": 0,
+            "seconds": 133
+          },
+          {
+            "paid": 0,
+            "loot": 5098,
+            "enemyGear": 4698,
+            "cost": 324,
+            "repair": 5161,
+            "loss": 0,
+            "seconds": 129
+          },
+          {
+            "paid": 0,
+            "loot": 2562,
+            "enemyGear": 2562,
+            "cost": 324,
+            "repair": 5207,
+            "loss": 0,
+            "seconds": 117
+          },
+          {
+            "paid": 3,
+            "loot": 10413,
+            "enemyGear": 10413,
+            "cost": 324,
+            "repair": 5113,
+            "loss": 0,
+            "seconds": 132
+          }
+        ]
+      }
+    },
+    {
+      "policy": "solo-range",
+      "level": 8,
+      "systems": 30,
+      "cleared": 11,
+      "paidSystems": 11,
+      "trips": 299,
+      "personal": 743,
+      "enemyKills": 743,
+      "initial": 300,
+      "respawns": 543,
+      "paid": 37,
+      "rawCost": 2418740,
+      "loss": 0,
+      "loot": 2487498,
+      "enemyGear": 2451498,
+      "seconds": 43577,
+      "deaths": 0,
+      "retreats": 278,
+      "alliedDeaths": 0,
+      "mapCredits": 4700,
+      "minRewardForOperating": 65372,
+      "astralites": [
+        5198,
+        4349,
+        0
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 11,
+        "wonWithPersonal": 1,
+        "personal": 30,
+        "enemyKills": 30,
+        "paid": 7,
+        "enemyGear": 127787,
+        "loot": 129547,
+        "fuel": 4026,
+        "repair": 88314,
+        "loss": 0,
+        "seconds": 1623,
+        "retreats": 10,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 20,
+        "resources": [
+          518,
+          0,
+          0
+        ],
+        "initial": 10,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 7558,
+            "enemyGear": 7558,
+            "cost": 366,
+            "repair": 7987,
+            "loss": 0,
+            "seconds": 123
+          },
+          {
+            "paid": 0,
+            "loot": 12313,
+            "enemyGear": 12313,
+            "cost": 366,
+            "repair": 8075,
+            "loss": 0,
+            "seconds": 169
+          },
+          {
+            "paid": 0,
+            "loot": 16094,
+            "enemyGear": 16094,
+            "cost": 366,
+            "repair": 8095,
+            "loss": 0,
+            "seconds": 139
+          },
+          {
+            "paid": 0,
+            "loot": 7562,
+            "enemyGear": 7562,
+            "cost": 366,
+            "repair": 8110,
+            "loss": 0,
+            "seconds": 128
+          },
+          {
+            "paid": 0,
+            "loot": 10916,
+            "enemyGear": 10436,
+            "cost": 366,
+            "repair": 7985,
+            "loss": 0,
+            "seconds": 130
+          },
+          {
+            "paid": 0,
+            "loot": 11113,
+            "enemyGear": 11113,
+            "cost": 366,
+            "repair": 8066,
+            "loss": 0,
+            "seconds": 133
+          },
+          {
+            "paid": 0,
+            "loot": 5280,
+            "enemyGear": 5280,
+            "cost": 366,
+            "repair": 8143,
+            "loss": 0,
+            "seconds": 111
+          },
+          {
+            "paid": 0,
+            "loot": 10462,
+            "enemyGear": 9622,
+            "cost": 366,
+            "repair": 7990,
+            "loss": 0,
+            "seconds": 151
+          },
+          {
+            "paid": 0,
+            "loot": 9347,
+            "enemyGear": 9347,
+            "cost": 366,
+            "repair": 8114,
+            "loss": 0,
+            "seconds": 124
+          },
+          {
+            "paid": 0,
+            "loot": 8827,
+            "enemyGear": 8827,
+            "cost": 366,
+            "repair": 8109,
+            "loss": 0,
+            "seconds": 137
+          },
+          {
+            "paid": 7,
+            "loot": 30075,
+            "enemyGear": 29635,
+            "cost": 366,
+            "repair": 7640,
+            "loss": 0,
+            "seconds": 278
+          }
+        ]
+      }
+    },
+    {
+      "policy": "solo-range",
+      "level": 9,
+      "systems": 30,
+      "cleared": 0,
+      "paidSystems": 0,
+      "trips": 362,
+      "personal": 711,
+      "enemyKills": 711,
+      "initial": 330,
+      "respawns": 651,
+      "paid": 0,
+      "rawCost": 3430508,
+      "loss": 0,
+      "loot": 2957772,
+      "enemyGear": 2911532,
+      "seconds": 51953,
+      "deaths": 0,
+      "retreats": 351,
+      "alliedDeaths": 0,
+      "mapCredits": 5000,
+      "minRewardForOperating": null,
+      "astralites": [
+        5672,
+        5569,
+        0
+      ],
+      "example": {
+        "cleared": false,
+        "trips": 1,
+        "wonWithPersonal": 0,
+        "personal": 8,
+        "enemyKills": 8,
+        "paid": 0,
+        "enemyGear": 0,
+        "loot": 0,
+        "fuel": 408,
+        "repair": 0,
+        "loss": 0,
+        "seconds": 285,
+        "retreats": 0,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 4,
+        "resources": [
+          0,
+          0,
+          0
+        ],
+        "initial": 11,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 0,
+            "loss": 0,
+            "seconds": 285
+          }
+        ]
+      }
+    },
+    {
+      "policy": "solo-range",
+      "level": 10,
+      "systems": 36,
+      "cleared": 0,
+      "paidSystems": 0,
+      "trips": 444,
+      "personal": 922,
+      "enemyKills": 922,
+      "initial": 432,
+      "respawns": 866,
+      "paid": 0,
+      "rawCost": 5967545,
+      "loss": 0,
+      "loot": 4899749,
+      "enemyGear": 4825389,
+      "seconds": 72013,
+      "deaths": 0,
+      "retreats": 432,
+      "alliedDeaths": 0,
+      "mapCredits": 5500,
+      "minRewardForOperating": null,
+      "astralites": [
+        7780,
+        8821,
+        0
+      ],
+      "example": {
+        "cleared": false,
+        "trips": 18,
+        "wonWithPersonal": 0,
+        "personal": 36,
+        "enemyKills": 36,
+        "paid": 0,
+        "enemyGear": 218137,
+        "loot": 220697,
+        "fuel": 8100,
+        "repair": 241595,
+        "loss": 0,
+        "seconds": 2881,
+        "retreats": 18,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 33,
+        "resources": [
+          0,
+          767,
+          0
+        ],
+        "initial": 12,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13468,
+            "loss": 0,
+            "seconds": 128
+          },
+          {
+            "paid": 0,
+            "loot": 13153,
+            "enemyGear": 13153,
+            "cost": 450,
+            "repair": 13466,
+            "loss": 0,
+            "seconds": 195
+          },
+          {
+            "paid": 0,
+            "loot": 23701,
+            "enemyGear": 23701,
+            "cost": 450,
+            "repair": 13288,
+            "loss": 0,
+            "seconds": 283
+          },
+          {
+            "paid": 0,
+            "loot": 5798,
+            "enemyGear": 5798,
+            "cost": 450,
+            "repair": 13473,
+            "loss": 0,
+            "seconds": 146
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13470,
+            "loss": 0,
+            "seconds": 96
+          },
+          {
+            "paid": 0,
+            "loot": 5321,
+            "enemyGear": 4841,
+            "cost": 450,
+            "repair": 13467,
+            "loss": 0,
+            "seconds": 205
+          },
+          {
+            "paid": 0,
+            "loot": 38705,
+            "enemyGear": 38705,
+            "cost": 450,
+            "repair": 13289,
+            "loss": 0,
+            "seconds": 204
+          },
+          {
+            "paid": 0,
+            "loot": 5746,
+            "enemyGear": 5746,
+            "cost": 450,
+            "repair": 13473,
+            "loss": 0,
+            "seconds": 113
+          },
+          {
+            "paid": 0,
+            "loot": 1707,
+            "enemyGear": 1707,
+            "cost": 450,
+            "repair": 13464,
+            "loss": 0,
+            "seconds": 146
+          },
+          {
+            "paid": 0,
+            "loot": 8392,
+            "enemyGear": 7912,
+            "cost": 450,
+            "repair": 13475,
+            "loss": 0,
+            "seconds": 148
+          },
+          {
+            "paid": 0,
+            "loot": 19485,
+            "enemyGear": 18965,
+            "cost": 450,
+            "repair": 13288,
+            "loss": 0,
+            "seconds": 182
+          },
+          {
+            "paid": 0,
+            "loot": 13550,
+            "enemyGear": 12990,
+            "cost": 450,
+            "repair": 13533,
+            "loss": 0,
+            "seconds": 104
+          },
+          {
+            "paid": 0,
+            "loot": 4841,
+            "enemyGear": 4841,
+            "cost": 450,
+            "repair": 13468,
+            "loss": 0,
+            "seconds": 119
+          },
+          {
+            "paid": 0,
+            "loot": 2898,
+            "enemyGear": 2898,
+            "cost": 450,
+            "repair": 13468,
+            "loss": 0,
+            "seconds": 126
+          },
+          {
+            "paid": 0,
+            "loot": 24607,
+            "enemyGear": 24607,
+            "cost": 450,
+            "repair": 13287,
+            "loss": 0,
+            "seconds": 198
+          },
+          {
+            "paid": 0,
+            "loot": 13169,
+            "enemyGear": 13169,
+            "cost": 450,
+            "repair": 13465,
+            "loss": 0,
+            "seconds": 130
+          },
+          {
+            "paid": 0,
+            "loot": 7733,
+            "enemyGear": 7733,
+            "cost": 450,
+            "repair": 13466,
+            "loss": 0,
+            "seconds": 146
+          },
+          {
+            "paid": 0,
+            "loot": 31891,
+            "enemyGear": 31371,
+            "cost": 450,
+            "repair": 13287,
+            "loss": 0,
+            "seconds": 212
+          }
+        ]
+      }
+    },
+    {
+      "policy": "three-now",
+      "level": 2,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 36,
+      "personal": 56,
+      "enemyKills": 128,
+      "initial": 120,
+      "respawns": 8,
+      "paid": 56,
+      "rawCost": 5189,
+      "loss": 0,
+      "loot": 67040,
+      "enemyGear": 56958,
+      "seconds": 3126,
+      "deaths": 0,
+      "retreats": 0,
+      "alliedDeaths": 4,
+      "mapCredits": 0,
+      "minRewardForOperating": 93,
+      "astralites": [
+        123,
+        122,
+        160
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 3,
+        "wonWithPersonal": 1,
+        "personal": 1,
+        "enemyKills": 6,
+        "paid": 1,
+        "enemyGear": 3399,
+        "loot": 3399,
+        "fuel": 342,
+        "repair": 25,
+        "loss": 0,
+        "seconds": 389,
+        "retreats": 0,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 2,
+        "resources": [
+          4,
+          0,
+          0
+        ],
+        "initial": 4,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 2800,
+            "enemyGear": 2800,
+            "cost": 114,
+            "repair": 25,
+            "loss": 0,
+            "seconds": 72
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 114,
+            "repair": 0,
+            "loss": 0,
+            "seconds": 57
+          },
+          {
+            "paid": 1,
+            "loot": 599,
+            "enemyGear": 599,
+            "cost": 114,
+            "repair": 0,
+            "loss": 0,
+            "seconds": 59
+          }
+        ]
+      }
+    },
+    {
+      "policy": "three-now",
+      "level": 3,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 44,
+      "personal": 64,
+      "enemyKills": 166,
+      "initial": 150,
+      "respawns": 16,
+      "paid": 61,
+      "rawCost": 9441,
+      "loss": 0,
+      "loot": 122355,
+      "enemyGear": 107695,
+      "seconds": 4171,
+      "deaths": 0,
+      "retreats": 2,
+      "alliedDeaths": 5,
+      "mapCredits": 2600,
+      "minRewardForOperating": 155,
+      "astralites": [
+        200,
+        190,
+        246
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 1,
+        "wonWithPersonal": 1,
+        "personal": 3,
+        "enemyKills": 5,
+        "paid": 3,
+        "enemyGear": 5820,
+        "loot": 5820,
+        "fuel": 156,
+        "repair": 0,
+        "loss": 0,
+        "seconds": 75,
+        "retreats": 0,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 0,
+        "resources": [
+          0,
+          0,
+          24
+        ],
+        "initial": 5,
+        "events": [
+          {
+            "paid": 3,
+            "loot": 5820,
+            "enemyGear": 5820,
+            "cost": 156,
+            "repair": 0,
+            "loss": 0,
+            "seconds": 75
+          }
+        ]
+      }
+    },
+    {
+      "policy": "three-now",
+      "level": 4,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 47,
+      "personal": 76,
+      "enemyKills": 198,
+      "initial": 180,
+      "respawns": 18,
+      "paid": 73,
+      "rawCost": 13324,
+      "loss": 0,
+      "loot": 224280,
+      "enemyGear": 198410,
+      "seconds": 4627,
+      "deaths": 0,
+      "retreats": 2,
+      "alliedDeaths": 2,
+      "mapCredits": 2900,
+      "minRewardForOperating": 183,
+      "astralites": [
+        303,
+        327,
+        359
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 1,
+        "wonWithPersonal": 1,
+        "personal": 5,
+        "enemyKills": 6,
+        "paid": 5,
+        "enemyGear": 4905,
+        "loot": 5185,
+        "fuel": 198,
+        "repair": 0,
+        "loss": 0,
+        "seconds": 82,
+        "retreats": 0,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 0,
+        "resources": [
+          0,
+          24,
+          0
+        ],
+        "initial": 6,
+        "events": [
+          {
+            "paid": 5,
+            "loot": 5185,
+            "enemyGear": 4905,
+            "cost": 198,
+            "repair": 0,
+            "loss": 0,
+            "seconds": 82
+          }
+        ]
+      }
+    },
+    {
+      "policy": "three-now",
+      "level": 5,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 42,
+      "personal": 76,
+      "enemyKills": 223,
+      "initial": 210,
+      "respawns": 13,
+      "paid": 64,
+      "rawCost": 25107,
+      "loss": 0,
+      "loot": 537343,
+      "enemyGear": 380641,
+      "seconds": 4019,
+      "deaths": 0,
+      "retreats": 5,
+      "alliedDeaths": 23,
+      "mapCredits": 3300,
+      "minRewardForOperating": 393,
+      "astralites": [
+        468,
+        412,
+        327
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 1,
+        "wonWithPersonal": 1,
+        "personal": 2,
+        "enemyKills": 8,
+        "paid": 2,
+        "enemyGear": 3958,
+        "loot": 4558,
+        "fuel": 240,
+        "repair": 90,
+        "loss": 0,
+        "seconds": 90,
+        "retreats": 0,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 1,
+        "resources": [
+          40,
+          0,
+          0
+        ],
+        "initial": 7,
+        "events": [
+          {
+            "paid": 2,
+            "loot": 4558,
+            "enemyGear": 3958,
+            "cost": 240,
+            "repair": 90,
+            "loss": 0,
+            "seconds": 90
+          }
+        ]
+      }
+    },
+    {
+      "policy": "three-now",
+      "level": 6,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 45,
+      "personal": 87,
+      "enemyKills": 258,
+      "initial": 240,
+      "respawns": 18,
+      "paid": 69,
+      "rawCost": 69588,
+      "loss": 0,
+      "loot": 901317,
+      "enemyGear": 598121,
+      "seconds": 4595,
+      "deaths": 0,
+      "retreats": 8,
+      "alliedDeaths": 31,
+      "mapCredits": 3800,
+      "minRewardForOperating": 1009,
+      "astralites": [
+        484,
+        603,
+        460
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 1,
+        "wonWithPersonal": 1,
+        "personal": 1,
+        "enemyKills": 8,
+        "paid": 1,
+        "enemyGear": 23617,
+        "loot": 24247,
+        "fuel": 282,
+        "repair": 1270,
+        "loss": 0,
+        "seconds": 104,
+        "retreats": 0,
+        "deaths": 0,
+        "alliedDeaths": 1,
+        "respawn": 0,
+        "resources": [
+          0,
+          0,
+          36
+        ],
+        "initial": 8,
+        "events": [
+          {
+            "paid": 1,
+            "loot": 24247,
+            "enemyGear": 23617,
+            "cost": 282,
+            "repair": 1270,
+            "loss": 0,
+            "seconds": 104
+          }
+        ]
+      }
+    },
+    {
+      "policy": "three-now",
+      "level": 7,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 62,
+      "personal": 109,
+      "enemyKills": 310,
+      "initial": 270,
+      "respawns": 40,
+      "paid": 67,
+      "rawCost": 118974,
+      "loss": 0,
+      "loot": 1712906,
+      "enemyGear": 859112,
+      "seconds": 6382,
+      "deaths": 0,
+      "retreats": 17,
+      "alliedDeaths": 63,
+      "mapCredits": 4200,
+      "minRewardForOperating": 1776,
+      "astralites": [
+        600,
+        683,
+        846
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 1,
+        "wonWithPersonal": 1,
+        "personal": 3,
+        "enemyKills": 9,
+        "paid": 3,
+        "enemyGear": 19903,
+        "loot": 60419,
+        "fuel": 324,
+        "repair": 1460,
+        "loss": 0,
+        "seconds": 116,
+        "retreats": 0,
+        "deaths": 0,
+        "alliedDeaths": 2,
+        "respawn": 0,
+        "resources": [
+          0,
+          47,
+          0
+        ],
+        "initial": 9,
+        "events": [
+          {
+            "paid": 3,
+            "loot": 60419,
+            "enemyGear": 19903,
+            "cost": 324,
+            "repair": 1460,
+            "loss": 0,
+            "seconds": 116
+          }
+        ]
+      }
+    },
+    {
+      "policy": "three-now",
+      "level": 8,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 74,
+      "personal": 149,
+      "enemyKills": 363,
+      "initial": 300,
+      "respawns": 63,
+      "paid": 77,
+      "rawCost": 315791,
+      "loss": 0,
+      "loot": 3220224,
+      "enemyGear": 1300632,
+      "seconds": 8027,
+      "deaths": 0,
+      "retreats": 30,
+      "alliedDeaths": 95,
+      "mapCredits": 4700,
+      "minRewardForOperating": 4102,
+      "astralites": [
+        1176,
+        978,
+        961
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 2,
+        "wonWithPersonal": 1,
+        "personal": 4,
+        "enemyKills": 12,
+        "paid": 2,
+        "enemyGear": 54884,
+        "loot": 83890,
+        "fuel": 732,
+        "repair": 7864,
+        "loss": 0,
+        "seconds": 231,
+        "retreats": 1,
+        "deaths": 0,
+        "alliedDeaths": 3,
+        "respawn": 2,
+        "resources": [
+          99,
+          0,
+          0
+        ],
+        "initial": 10,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 68697,
+            "enemyGear": 39691,
+            "cost": 366,
+            "repair": 7864,
+            "loss": 0,
+            "seconds": 135
+          },
+          {
+            "paid": 2,
+            "loot": 15193,
+            "enemyGear": 15193,
+            "cost": 366,
+            "repair": 0,
+            "loss": 0,
+            "seconds": 96
+          }
+        ]
+      }
+    },
+    {
+      "policy": "three-now",
+      "level": 9,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 98,
+      "personal": 167,
+      "enemyKills": 427,
+      "initial": 330,
+      "respawns": 97,
+      "paid": 71,
+      "rawCost": 626854,
+      "loss": 0,
+      "loot": 6708671,
+      "enemyGear": 2063753,
+      "seconds": 11177,
+      "deaths": 0,
+      "retreats": 55,
+      "alliedDeaths": 152,
+      "mapCredits": 5000,
+      "minRewardForOperating": 8829,
+      "astralites": [
+        1585,
+        1876,
+        1232
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 3,
+        "wonWithPersonal": 1,
+        "personal": 5,
+        "enemyKills": 14,
+        "paid": 2,
+        "enemyGear": 71519,
+        "loot": 215699,
+        "fuel": 1224,
+        "repair": 19863,
+        "loss": 0,
+        "seconds": 330,
+        "retreats": 2,
+        "deaths": 0,
+        "alliedDeaths": 4,
+        "respawn": 3,
+        "resources": [
+          0,
+          0,
+          131
+        ],
+        "initial": 11,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 151405,
+            "enemyGear": 24453,
+            "cost": 408,
+            "repair": 9055,
+            "loss": 0,
+            "seconds": 126
+          },
+          {
+            "paid": 0,
+            "loot": 19608,
+            "enemyGear": 3300,
+            "cost": 408,
+            "repair": 9348,
+            "loss": 0,
+            "seconds": 82
+          },
+          {
+            "paid": 2,
+            "loot": 44686,
+            "enemyGear": 43766,
+            "cost": 408,
+            "repair": 1460,
+            "loss": 0,
+            "seconds": 122
+          }
+        ]
+      }
+    },
+    {
+      "policy": "three-now",
+      "level": 10,
+      "systems": 36,
+      "cleared": 36,
+      "paidSystems": 36,
+      "trips": 121,
+      "personal": 197,
+      "enemyKills": 569,
+      "initial": 432,
+      "respawns": 137,
+      "paid": 78,
+      "rawCost": 1186459,
+      "loss": 0,
+      "loot": 12092149,
+      "enemyGear": 3512281,
+      "seconds": 14594,
+      "deaths": 0,
+      "retreats": 76,
+      "alliedDeaths": 212,
+      "mapCredits": 5500,
+      "minRewardForOperating": 15212,
+      "astralites": [
+        2267,
+        2427,
+        2222
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 2,
+        "wonWithPersonal": 1,
+        "personal": 4,
+        "enemyKills": 14,
+        "paid": 4,
+        "enemyGear": 66103,
+        "loot": 176232,
+        "fuel": 900,
+        "repair": 16315,
+        "loss": 0,
+        "seconds": 254,
+        "retreats": 1,
+        "deaths": 0,
+        "alliedDeaths": 4,
+        "respawn": 2,
+        "resources": [
+          0,
+          142,
+          0
+        ],
+        "initial": 12,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 90931,
+            "enemyGear": 23237,
+            "cost": 450,
+            "repair": 12955,
+            "loss": 0,
+            "seconds": 123
+          },
+          {
+            "paid": 4,
+            "loot": 85301,
+            "enemyGear": 42866,
+            "cost": 450,
+            "repair": 3360,
+            "loss": 0,
+            "seconds": 131
+          }
+        ]
+      }
+    },
+    {
+      "policy": "three-late",
+      "level": 2,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 55,
+      "personal": 71,
+      "enemyKills": 123,
+      "initial": 120,
+      "respawns": 3,
+      "paid": 56,
+      "rawCost": 32785,
+      "loss": 0,
+      "loot": 52373,
+      "enemyGear": 48333,
+      "seconds": 3769,
+      "deaths": 0,
+      "retreats": 25,
+      "alliedDeaths": 0,
+      "mapCredits": 0,
+      "minRewardForOperating": 586,
+      "astralites": [
+        154,
+        134,
+        139
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 1,
+        "wonWithPersonal": 1,
+        "personal": 2,
+        "enemyKills": 4,
+        "paid": 2,
+        "enemyGear": 2800,
+        "loot": 2800,
+        "fuel": 114,
+        "repair": 320,
+        "loss": 0,
+        "seconds": 79,
+        "retreats": 0,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 0,
+        "resources": [
+          0,
+          0,
+          0
+        ],
+        "initial": 4,
+        "events": [
+          {
+            "paid": 2,
+            "loot": 2800,
+            "enemyGear": 2800,
+            "cost": 114,
+            "repair": 320,
+            "loss": 0,
+            "seconds": 79
+          }
+        ]
+      }
+    },
+    {
+      "policy": "three-late",
+      "level": 3,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 69,
+      "personal": 119,
+      "enemyKills": 166,
+      "initial": 150,
+      "respawns": 16,
+      "paid": 85,
+      "rawCost": 46370,
+      "loss": 1209,
+      "loot": 135843,
+      "enemyGear": 118624,
+      "seconds": 4687,
+      "deaths": 1,
+      "retreats": 38,
+      "alliedDeaths": 3,
+      "mapCredits": 2600,
+      "minRewardForOperating": 546,
+      "astralites": [
+        207,
+        290,
+        237
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 3,
+        "wonWithPersonal": 1,
+        "personal": 3,
+        "enemyKills": 5,
+        "paid": 2,
+        "enemyGear": 3438,
+        "loot": 3438,
+        "fuel": 468,
+        "repair": 1851,
+        "loss": 0,
+        "seconds": 200,
+        "retreats": 2,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 0,
+        "resources": [
+          0,
+          0,
+          47
+        ],
+        "initial": 5,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 156,
+            "repair": 623,
+            "loss": 0,
+            "seconds": 58
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 156,
+            "repair": 691,
+            "loss": 0,
+            "seconds": 62
+          },
+          {
+            "paid": 2,
+            "loot": 3438,
+            "enemyGear": 3438,
+            "cost": 156,
+            "repair": 537,
+            "loss": 0,
+            "seconds": 80
+          }
+        ]
+      }
+    },
+    {
+      "policy": "three-late",
+      "level": 4,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 37,
+      "personal": 78,
+      "enemyKills": 185,
+      "initial": 180,
+      "respawns": 5,
+      "paid": 71,
+      "rawCost": 53943,
+      "loss": 0,
+      "loot": 200281,
+      "enemyGear": 182405,
+      "seconds": 3045,
+      "deaths": 0,
+      "retreats": 7,
+      "alliedDeaths": 3,
+      "mapCredits": 2900,
+      "minRewardForOperating": 760,
+      "astralites": [
+        302,
+        245,
+        321
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 1,
+        "wonWithPersonal": 1,
+        "personal": 3,
+        "enemyKills": 6,
+        "paid": 3,
+        "enemyGear": 4907,
+        "loot": 5187,
+        "fuel": 198,
+        "repair": 1240,
+        "loss": 0,
+        "seconds": 86,
+        "retreats": 0,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 0,
+        "resources": [
+          0,
+          26,
+          0
+        ],
+        "initial": 6,
+        "events": [
+          {
+            "paid": 3,
+            "loot": 5187,
+            "enemyGear": 4907,
+            "cost": 198,
+            "repair": 1240,
+            "loss": 0,
+            "seconds": 86
+          }
+        ]
+      }
+    },
+    {
+      "policy": "three-late",
+      "level": 5,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 48,
+      "personal": 94,
+      "enemyKills": 219,
+      "initial": 210,
+      "respawns": 9,
+      "paid": 74,
+      "rawCost": 101302,
+      "loss": 0,
+      "loot": 457761,
+      "enemyGear": 385316,
+      "seconds": 4111,
+      "deaths": 0,
+      "retreats": 18,
+      "alliedDeaths": 11,
+      "mapCredits": 3300,
+      "minRewardForOperating": 1369,
+      "astralites": [
+        413,
+        377,
+        324
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 1,
+        "wonWithPersonal": 1,
+        "personal": 3,
+        "enemyKills": 8,
+        "paid": 3,
+        "enemyGear": 11573,
+        "loot": 17056,
+        "fuel": 240,
+        "repair": 2206,
+        "loss": 0,
+        "seconds": 99,
+        "retreats": 0,
+        "deaths": 0,
+        "alliedDeaths": 1,
+        "respawn": 1,
+        "resources": [
+          34,
+          0,
+          0
+        ],
+        "initial": 7,
+        "events": [
+          {
+            "paid": 3,
+            "loot": 17056,
+            "enemyGear": 11573,
+            "cost": 240,
+            "repair": 2206,
+            "loss": 0,
+            "seconds": 99
+          }
+        ]
+      }
+    },
+    {
+      "policy": "three-late",
+      "level": 6,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 46,
+      "personal": 95,
+      "enemyKills": 253,
+      "initial": 240,
+      "respawns": 13,
+      "paid": 77,
+      "rawCost": 172212,
+      "loss": 0,
+      "loot": 912578,
+      "enemyGear": 608490,
+      "seconds": 4445,
+      "deaths": 0,
+      "retreats": 16,
+      "alliedDeaths": 29,
+      "mapCredits": 3800,
+      "minRewardForOperating": 2237,
+      "astralites": [
+        402,
+        487,
+        511
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 1,
+        "wonWithPersonal": 1,
+        "personal": 3,
+        "enemyKills": 8,
+        "paid": 3,
+        "enemyGear": 28468,
+        "loot": 28868,
+        "fuel": 282,
+        "repair": 1535,
+        "loss": 0,
+        "seconds": 112,
+        "retreats": 0,
+        "deaths": 0,
+        "alliedDeaths": 0,
+        "respawn": 0,
+        "resources": [
+          0,
+          0,
+          43
+        ],
+        "initial": 8,
+        "events": [
+          {
+            "paid": 3,
+            "loot": 28868,
+            "enemyGear": 28468,
+            "cost": 282,
+            "repair": 1535,
+            "loss": 0,
+            "seconds": 112
+          }
+        ]
+      }
+    },
+    {
+      "policy": "three-late",
+      "level": 7,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 74,
+      "personal": 104,
+      "enemyKills": 303,
+      "initial": 270,
+      "respawns": 33,
+      "paid": 71,
+      "rawCost": 334625,
+      "loss": 0,
+      "loot": 1624861,
+      "enemyGear": 837519,
+      "seconds": 6950,
+      "deaths": 0,
+      "retreats": 39,
+      "alliedDeaths": 53,
+      "mapCredits": 4200,
+      "minRewardForOperating": 4714,
+      "astralites": [
+        696,
+        817,
+        616
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 1,
+        "wonWithPersonal": 1,
+        "personal": 3,
+        "enemyKills": 9,
+        "paid": 3,
+        "enemyGear": 30476,
+        "loot": 54173,
+        "fuel": 324,
+        "repair": 3465,
+        "loss": 0,
+        "seconds": 126,
+        "retreats": 0,
+        "deaths": 0,
+        "alliedDeaths": 1,
+        "respawn": 0,
+        "resources": [
+          0,
+          56,
+          0
+        ],
+        "initial": 9,
+        "events": [
+          {
+            "paid": 3,
+            "loot": 54173,
+            "enemyGear": 30476,
+            "cost": 324,
+            "repair": 3465,
+            "loss": 0,
+            "seconds": 126
+          }
+        ]
+      }
+    },
+    {
+      "policy": "three-late",
+      "level": 8,
+      "systems": 30,
+      "cleared": 30,
+      "paidSystems": 30,
+      "trips": 92,
+      "personal": 119,
+      "enemyKills": 358,
+      "initial": 300,
+      "respawns": 58,
+      "paid": 57,
+      "rawCost": 652327,
+      "loss": 0,
+      "loot": 3337053,
+      "enemyGear": 1369836,
+      "seconds": 9215,
+      "deaths": 0,
+      "retreats": 58,
+      "alliedDeaths": 101,
+      "mapCredits": 4700,
+      "minRewardForOperating": 11445,
+      "astralites": [
+        1104,
+        1009,
+        1106
+      ],
+      "example": {
+        "cleared": true,
+        "trips": 2,
+        "wonWithPersonal": 1,
+        "personal": 3,
+        "enemyKills": 12,
+        "paid": 2,
+        "enemyGear": 54477,
+        "loot": 109756,
+        "fuel": 732,
+        "repair": 11584,
+        "loss": 0,
+        "seconds": 246,
+        "retreats": 1,
+        "deaths": 0,
+        "alliedDeaths": 3,
+        "respawn": 2,
+        "resources": [
+          100,
+          0,
+          0
+        ],
+        "initial": 10,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 80061,
+            "enemyGear": 25222,
+            "cost": 366,
+            "repair": 7886,
+            "loss": 0,
+            "seconds": 131
+          },
+          {
+            "paid": 2,
+            "loot": 29695,
+            "enemyGear": 29255,
+            "cost": 366,
+            "repair": 3698,
+            "loss": 0,
+            "seconds": 115
+          }
+        ]
+      }
+    },
+    {
+      "policy": "three-late",
+      "level": 9,
+      "systems": 30,
+      "cleared": 8,
+      "paidSystems": 8,
+      "trips": 479,
+      "personal": 103,
+      "enemyKills": 214,
+      "initial": 330,
+      "respawns": 122,
+      "paid": 16,
+      "rawCost": 4696361,
+      "loss": 0,
+      "loot": 2966511,
+      "enemyGear": 965135,
+      "seconds": 30483,
+      "deaths": 0,
+      "retreats": 471,
+      "alliedDeaths": 72,
+      "mapCredits": 5000,
+      "minRewardForOperating": 293523,
+      "astralites": [
+        708,
+        834,
+        1912
+      ],
+      "example": {
+        "cleared": false,
+        "trips": 18,
+        "wonWithPersonal": 0,
+        "personal": 3,
+        "enemyKills": 7,
+        "paid": 0,
+        "enemyGear": 23713,
+        "loot": 28345,
+        "fuel": 7344,
+        "repair": 170122,
+        "loss": 0,
+        "seconds": 1169,
+        "retreats": 18,
+        "deaths": 0,
+        "alliedDeaths": 1,
+        "respawn": 7,
+        "resources": [
+          0,
+          0,
+          191
+        ],
+        "initial": 11,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9555,
+            "loss": 0,
+            "seconds": 63
+          },
+          {
+            "paid": 0,
+            "loot": 4192,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9384,
+            "loss": 0,
+            "seconds": 72
+          },
+          {
+            "paid": 0,
+            "loot": 9637,
+            "enemyGear": 9637,
+            "cost": 408,
+            "repair": 9785,
+            "loss": 0,
+            "seconds": 75
+          },
+          {
+            "paid": 0,
+            "loot": 6669,
+            "enemyGear": 6669,
+            "cost": 408,
+            "repair": 9580,
+            "loss": 0,
+            "seconds": 73
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9357,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 4091,
+            "enemyGear": 3651,
+            "cost": 408,
+            "repair": 9454,
+            "loss": 0,
+            "seconds": 69
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9378,
+            "loss": 0,
+            "seconds": 57
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9544,
+            "loss": 0,
+            "seconds": 60
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9464,
+            "loss": 0,
+            "seconds": 63
+          },
+          {
+            "paid": 0,
+            "loot": 1650,
+            "enemyGear": 1650,
+            "cost": 408,
+            "repair": 9387,
+            "loss": 0,
+            "seconds": 68
+          },
+          {
+            "paid": 0,
+            "loot": 456,
+            "enemyGear": 456,
+            "cost": 408,
+            "repair": 9348,
+            "loss": 0,
+            "seconds": 72
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9373,
+            "loss": 0,
+            "seconds": 69
+          },
+          {
+            "paid": 0,
+            "loot": 1650,
+            "enemyGear": 1650,
+            "cost": 408,
+            "repair": 9388,
+            "loss": 0,
+            "seconds": 71
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9361,
+            "loss": 0,
+            "seconds": 58
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9573,
+            "loss": 0,
+            "seconds": 60
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9347,
+            "loss": 0,
+            "seconds": 57
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9391,
+            "loss": 0,
+            "seconds": 61
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 408,
+            "repair": 9453,
+            "loss": 0,
+            "seconds": 62
+          }
+        ]
+      }
+    },
+    {
+      "policy": "three-late",
+      "level": 10,
+      "systems": 36,
+      "cleared": 8,
+      "paidSystems": 8,
+      "trips": 594,
+      "personal": 135,
+      "enemyKills": 316,
+      "initial": 432,
+      "respawns": 212,
+      "paid": 13,
+      "rawCost": 8200758,
+      "loss": 0,
+      "loot": 8113150,
+      "enemyGear": 1897112,
+      "seconds": 40414,
+      "deaths": 0,
+      "retreats": 580,
+      "alliedDeaths": 148,
+      "mapCredits": 5500,
+      "minRewardForOperating": 630828,
+      "astralites": [
+        1408,
+        1517,
+        3093
+      ],
+      "example": {
+        "cleared": false,
+        "trips": 18,
+        "wonWithPersonal": 0,
+        "personal": 3,
+        "enemyKills": 5,
+        "paid": 0,
+        "enemyGear": 15580,
+        "loot": 213450,
+        "fuel": 8100,
+        "repair": 243362,
+        "loss": 0,
+        "seconds": 1166,
+        "retreats": 18,
+        "deaths": 0,
+        "alliedDeaths": 5,
+        "respawn": 5,
+        "resources": [
+          0,
+          152,
+          0
+        ],
+        "initial": 12,
+        "events": [
+          {
+            "paid": 0,
+            "loot": 2847,
+            "enemyGear": 2847,
+            "cost": 450,
+            "repair": 13482,
+            "loss": 0,
+            "seconds": 74
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13471,
+            "loss": 0,
+            "seconds": 57
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13636,
+            "loss": 0,
+            "seconds": 64
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13483,
+            "loss": 0,
+            "seconds": 57
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13482,
+            "loss": 0,
+            "seconds": 58
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13559,
+            "loss": 0,
+            "seconds": 57
+          },
+          {
+            "paid": 0,
+            "loot": 102623,
+            "enemyGear": 9835,
+            "cost": 450,
+            "repair": 13112,
+            "loss": 0,
+            "seconds": 112
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13477,
+            "loss": 0,
+            "seconds": 57
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13510,
+            "loss": 0,
+            "seconds": 59
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 14005,
+            "loss": 0,
+            "seconds": 56
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13465,
+            "loss": 0,
+            "seconds": 61
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13523,
+            "loss": 0,
+            "seconds": 66
+          },
+          {
+            "paid": 0,
+            "loot": 105082,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13498,
+            "loss": 0,
+            "seconds": 86
+          },
+          {
+            "paid": 0,
+            "loot": 2898,
+            "enemyGear": 2898,
+            "cost": 450,
+            "repair": 13527,
+            "loss": 0,
+            "seconds": 75
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13465,
+            "loss": 0,
+            "seconds": 57
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13519,
+            "loss": 0,
+            "seconds": 56
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13681,
+            "loss": 0,
+            "seconds": 57
+          },
+          {
+            "paid": 0,
+            "loot": 0,
+            "enemyGear": 0,
+            "cost": 450,
+            "repair": 13467,
+            "loss": 0,
+            "seconds": 57
+          }
+        ]
+      }
+    }
+  ],
+  "summaries": [
+    {
+      "policy": "solo",
+      "runs": [
+        {
+          "firstUncleared": "s06_system_siege_point_02",
+          "systemsCleared": 21,
+          "seconds": 9384,
+          "loot": 270096,
+          "paid": 58,
+          "operating": 321065
+        },
+        {
+          "firstUncleared": "s06_system_vanguard_02",
+          "systemsCleared": 20,
+          "seconds": 8248,
+          "loot": 164136,
+          "paid": 41,
+          "operating": 260743
+        },
+        {
+          "firstUncleared": "s06_system_vanguard_02",
+          "systemsCleared": 20,
+          "seconds": 7695,
+          "loot": 150799,
+          "paid": 38,
+          "operating": 232012
+        },
+        {
+          "firstUncleared": "s06_system_siege_point_02",
+          "systemsCleared": 21,
+          "seconds": 8306,
+          "loot": 206636,
+          "paid": 48,
+          "operating": 259292
+        },
+        {
+          "firstUncleared": "s06_system_vanguard_02",
+          "systemsCleared": 20,
+          "seconds": 8850,
+          "loot": 177681,
+          "paid": 50,
+          "operating": 269961
+        },
+        {
+          "firstUncleared": "s06_system_vanguard_02",
+          "systemsCleared": 20,
+          "seconds": 8875,
+          "loot": 166229,
+          "paid": 42,
+          "operating": 261133
+        }
+      ]
+    },
+    {
+      "policy": "solo-range",
+      "runs": [
+        {
+          "firstUncleared": "s07_system_helix_core_02",
+          "systemsCleared": 26,
+          "seconds": 7774,
+          "loot": 335234,
+          "paid": 108,
+          "operating": 155446
+        },
+        {
+          "firstUncleared": "s05_system_silent_wake_02",
+          "systemsCleared": 19,
+          "seconds": 4072,
+          "loot": 100986,
+          "paid": 64,
+          "operating": 47935
+        },
+        {
+          "firstUncleared": "s07_system_nova_institute_02",
+          "systemsCleared": 27,
+          "seconds": 9084,
+          "loot": 399621,
+          "paid": 103,
+          "operating": 211151
+        },
+        {
+          "firstUncleared": "s07_system_helix_core_02",
+          "systemsCleared": 26,
+          "seconds": 7056,
+          "loot": 327521,
+          "paid": 112,
+          "operating": 145037
+        },
+        {
+          "firstUncleared": "s05_system_silent_wake_02",
+          "systemsCleared": 19,
+          "seconds": 4310,
+          "loot": 137302,
+          "paid": 64,
+          "operating": 51345
+        },
+        {
+          "firstUncleared": "s07_system_nova_institute_02",
+          "systemsCleared": 27,
+          "seconds": 8432,
+          "loot": 364396,
+          "paid": 117,
+          "operating": 187715
+        }
+      ]
+    },
+    {
+      "policy": "three-now",
+      "runs": [
+        {
+          "firstUncleared": null,
+          "systemsCleared": 46,
+          "seconds": 10009,
+          "loot": 4189614,
+          "paid": 124,
+          "operating": 386926
+        },
+        {
+          "firstUncleared": null,
+          "systemsCleared": 46,
+          "seconds": 8613,
+          "loot": 4268322,
+          "paid": 109,
+          "operating": 367363
+        },
+        {
+          "firstUncleared": null,
+          "systemsCleared": 46,
+          "seconds": 12987,
+          "loot": 4488604,
+          "paid": 92,
+          "operating": 412751
+        },
+        {
+          "firstUncleared": null,
+          "systemsCleared": 46,
+          "seconds": 9333,
+          "loot": 3586001,
+          "paid": 97,
+          "operating": 331376
+        },
+        {
+          "firstUncleared": null,
+          "systemsCleared": 46,
+          "seconds": 9172,
+          "loot": 4253280,
+          "paid": 96,
+          "operating": 385896
+        },
+        {
+          "firstUncleared": null,
+          "systemsCleared": 46,
+          "seconds": 10604,
+          "loot": 4800464,
+          "paid": 98,
+          "operating": 486415
+        }
+      ]
+    },
+    {
+      "policy": "three-late",
+      "runs": [
+        {
+          "firstUncleared": "s09_system_guardian_wall_02",
+          "systemsCleared": 35,
+          "seconds": 6740,
+          "loot": 1125782,
+          "paid": 86,
+          "operating": 401676
+        },
+        {
+          "firstUncleared": "s09_system_guardian_wall_02",
+          "systemsCleared": 35,
+          "seconds": 7728,
+          "loot": 1319541,
+          "paid": 81,
+          "operating": 417871
+        },
+        {
+          "firstUncleared": "s09_system_final_stand_02",
+          "systemsCleared": 37,
+          "seconds": 8382,
+          "loot": 1787705,
+          "paid": 83,
+          "operating": 561200
+        },
+        {
+          "firstUncleared": "s09_system_fortress_nova_02",
+          "systemsCleared": 36,
+          "seconds": 7209,
+          "loot": 1068975,
+          "paid": 83,
+          "operating": 458902
+        },
+        {
+          "firstUncleared": "s09_system_guardian_wall_02",
+          "systemsCleared": 35,
+          "seconds": 7463,
+          "loot": 1159605,
+          "paid": 83,
+          "operating": 425755
+        },
+        {
+          "firstUncleared": "s09_system_guardian_wall_02",
+          "systemsCleared": 35,
+          "seconds": 7157,
+          "loot": 1289788,
+          "paid": 81,
+          "operating": 404010
+        }
+      ]
+    }
+  ]
+}
