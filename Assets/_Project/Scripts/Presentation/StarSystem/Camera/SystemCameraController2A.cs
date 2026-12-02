@@ -1007,7 +1007,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         bool manual = _combatManualPanning || Time.unscaledTime < _combatPanUntil;
         if (!manual && zoom < hardRequired && hardRequired <= maxZoom)
         {
-            zoom = hardRequired;
+            zoom = Mathf.Min(maxZoom, hardRequired * 1.0001f);
             _combatZoomVelocity = 0f;
         }
         // Never sacrifice the minimum player ship size for a distant enemy.
@@ -1017,6 +1017,9 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         {
             _combatMoveVelocity = Vector3.zero;
             targetCamera.transform.position = ClampCameraPosition(targetCamera.transform.position);
+            #if UNITY_EDITOR || DEVELOPMENT_BUILD
+            _captureDesiredPosition = targetCamera.transform.position;
+            #endif
             return;
         }
         float height = 2f * targetCamera.orthographicSize;
@@ -1844,8 +1847,10 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     {
         public int frame, damage, hull, shield;
         public double seconds;
-        public string kind, actor, target, weapon;
-        public Vector3 position;
+        public string kind, actor, target, weapon, system, projectile, targetType;
+        public Vector3 position, targetPosition;
+        public float projectileSpeed;
+        public bool didHit;
     }
 
     [System.Serializable]
@@ -1879,6 +1884,8 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             _capturePreviousSample = 0;
             _captureActive = true;
             _captureStatus = "REC";
+            _eventBus.Subscribe<GalaxyNpcProjectileCreatedEvent>(CaptureProjectileCreated);
+            _eventBus.Subscribe<GalaxyNpcProjectileImpactEvent>(CaptureProjectileImpact);
             _eventBus.Subscribe<SystemNpcWeaponFiredEvent>(CaptureNpcFire);
             _eventBus.Subscribe<SystemNpcProjectileHitEvent>(CaptureNpcHit);
             _eventBus.Subscribe<SystemNpcDamagedEvent>(CaptureNpcDamage);
@@ -1914,6 +1921,8 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         _captureActive = false;
         if (_eventBus != null)
         {
+            _eventBus.Unsubscribe<GalaxyNpcProjectileCreatedEvent>(CaptureProjectileCreated);
+            _eventBus.Unsubscribe<GalaxyNpcProjectileImpactEvent>(CaptureProjectileImpact);
             _eventBus.Unsubscribe<SystemNpcWeaponFiredEvent>(CaptureNpcFire);
             _eventBus.Unsubscribe<SystemNpcProjectileHitEvent>(CaptureNpcHit);
             _eventBus.Unsubscribe<SystemNpcDamagedEvent>(CaptureNpcDamage);
@@ -2053,7 +2062,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         };
         ProjectCaptureShip(player, _combatPlayerSprite, frame.viewport, now);
         frame.ships.Add(player);
-        if (IsCombatMode && !frame.manualPan && player.hasRenderer && !player.insideSafe)
+        if (IsCombatMode && !frame.manualPan && !player.insideSafe)
             frame.automaticLoss = true;
         if (_npcRuntimeService != null && !string.IsNullOrEmpty(frame.system))
             foreach (var npc in _npcRuntimeService.Npcs)
@@ -2120,10 +2129,34 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         try
         {
             evt.frame = Time.frameCount;
+            if (string.IsNullOrEmpty(evt.system)) evt.system = _gameSessionService?.State?.Player?.CurrentSystemId;
             evt.seconds = Time.realtimeSinceStartupAsDouble - _captureStart;
             _captureEvents.WriteLine(JsonUtility.ToJson(evt));
         }
         catch (System.Exception ex) { Debug.LogWarning("Combat Analyzer event: " + ex.Message); }
+    }
+
+    private void CaptureProjectileCreated(GalaxyNpcProjectileCreatedEvent evt)
+    {
+        if (evt.SystemId != _gameSessionService?.State?.Player?.CurrentSystemId) return;
+        WriteCaptureEvent(new CaptureEvent
+        {
+            kind = "projectile_created", projectile = evt.ProjectileId, system = evt.SystemId,
+            actor = evt.ShooterNpcId, target = evt.TargetNpcId, targetType = evt.TargetType.ToString(),
+            weapon = evt.WeaponConfigId, position = evt.StartPosition, targetPosition = evt.TargetPosition,
+            projectileSpeed = evt.ProjectileSpeed
+        });
+    }
+
+    private void CaptureProjectileImpact(GalaxyNpcProjectileImpactEvent evt)
+    {
+        if (evt.SystemId != _gameSessionService?.State?.Player?.CurrentSystemId) return;
+        WriteCaptureEvent(new CaptureEvent
+        {
+            kind = "projectile_impact", projectile = evt.ProjectileId, system = evt.SystemId,
+            actor = evt.ShooterNpcId, target = evt.TargetNpcId, targetType = evt.TargetType.ToString(),
+            damage = evt.Damage, position = evt.HitPosition, didHit = evt.DidHit
+        });
     }
 
     private void CaptureNpcFire(SystemNpcWeaponFiredEvent evt) => WriteCaptureEvent(new CaptureEvent
@@ -2141,28 +2174,26 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         // Opt-in small debug panel. Use a single toggle when closed.
         float x = Screen.safeArea.xMin + 8f;
         float y = Screen.height - Screen.safeArea.yMax + Screen.safeArea.height * .32f;
-        if (!_captureShown && !_captureActive)
+        if (_captureActive)
+        {
+            // Avoid covering the actual battle with the diagnostic panel.
+            if (GUI.Button(new Rect(x, y, 100, 32), "STOP REC")) StopCombatCapture();
+            return;
+        }
+        if (!_captureShown)
         {
             if (GUI.Button(new Rect(x, y, 85, 32), "SF REC")) _captureShown = true;
             return;
         }
         GUILayout.BeginArea(new Rect(x, y, Mathf.Min(300f, Screen.width - x - 8f), 150f), GUI.skin.box);
         GUILayout.Label("Combat Visual Analyzer");
-        if (_captureActive)
-        {
-            GUILayout.Label("REC " + (Time.realtimeSinceStartupAsDouble - _captureStart).ToString("F1") + "s");
-            if (GUILayout.Button("Stop / export ZIP")) StopCombatCapture();
-        }
-        else
-        {
-            GUILayout.Label(_captureStatus);
-            if (GUILayout.Button("Start (10 fps, max 120s)")) StartCombatCapture();
-            #if UNITY_EDITOR
-            if (!string.IsNullOrEmpty(_captureArchive) && GUILayout.Button("Show ZIP"))
-                UnityEditor.EditorUtility.RevealInFinder(_captureArchive);
-            #endif
-            if (GUILayout.Button("Hide")) _captureShown = false;
-        }
+        GUILayout.Label(_captureStatus);
+        if (GUILayout.Button("Start (10 fps, max 120s)")) StartCombatCapture();
+        #if UNITY_EDITOR
+        if (!string.IsNullOrEmpty(_captureArchive) && GUILayout.Button("Show ZIP"))
+            UnityEditor.EditorUtility.RevealInFinder(_captureArchive);
+        #endif
+        if (GUILayout.Button("Hide")) _captureShown = false;
         GUILayout.EndArea();
     }
 #endif
