@@ -73,7 +73,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     private bool _combatManualPanning;
     private float _combatPanUntil;
     private float _combatZoomVelocity, _zoomInSince = -1f;
-    private Rect _combatViewport;
+    private Rect _combatViewport, _combatPreferredViewport, _combatFallbackViewport;
     private SystemPlayerWeaponListHud2A _combatWeaponHud;
     private SystemPlayerThreatListHud2A _combatThreatHud;
     private SystemSelectedTargetInfoHud2A _combatInfoHud;
@@ -922,7 +922,10 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         // enough space to keep hull sprites on screen.
         float side = Mathf.Max(.10f, cameraConfig.CombatFramePadding);
         float vertical = Mathf.Max(.05f, cameraConfig.CombatFramePadding);
-        _combatViewport = Rect.MinMaxRect(side, lower + vertical, 1f - side, upper - vertical);
+        _combatPreferredViewport = Rect.MinMaxRect(side, lower + vertical, 1f - side, upper - vertical);
+        float fallback = cameraConfig.CombatFramePadding;
+        _combatFallbackViewport = Rect.MinMaxRect(fallback, lower + fallback, 1f - fallback, upper - fallback);
+        _combatViewport = _combatPreferredViewport;
         // Deliberately fixed until leaving combat: expanded panels may occlude ships.
     }
 
@@ -955,6 +958,8 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         CollectCombatTargets();
         if (_combatRanges.Count == 0) { ExitCombatMode(); return; }
         _combatInfoHud?.EnsureCombatInfoTarget(PreferredCombatTarget());
+        Rect previousViewport = _combatViewport;
+        _combatViewport = _combatPreferredViewport;
         Vector2 player = GetShipTargetPosition();
         Vector2 playerRadius = Vector2.one * 4f;
         float shipWidth = 8f;
@@ -1006,12 +1011,15 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         {
             Vector2 position = npc.CurrentPosition;
             Vector2 radius = playerRadius;
+            Vector2 hullPosition = position, hullRadius = radius;
             if (_combatBinder != null && _combatBinder.TryGetView(npc.RuntimeNpcId, out var view))
             {
                 var renderer = view.GetComponentInChildren<SpriteRenderer>();
                 if (renderer != null)
                 {
                     Bounds visualBounds = renderer.bounds;
+                    hullPosition = visualBounds.center;
+                    hullRadius = visualBounds.extents;
                     var targetMarker = view.GetComponent<CombatWeaponTargetMarkerView2A>();
                     if (targetMarker != null && targetMarker.TryGetCombatVisualBounds(out var targetBounds))
                         visualBounds.Encapsulate(targetBounds);
@@ -1021,7 +1029,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
                     position = visualBounds.center;
                     radius = visualBounds.extents;
                 }
-                else position = view.transform.position;
+                else position = hullPosition = view.transform.position;
             }
             Vector2 nextMin = min, nextMax = max;
             ExpandCombatBounds(ref nextMin, ref nextMax, position, radius);
@@ -1029,6 +1037,22 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             {
                 closestMin = nextMin; closestMax = nextMax;
                 capturedClosest = true;
+            }
+            if (CombatRequiredZoom(nextMin, nextMax) > maxZoom && !hasFittingEnemy)
+            {
+                // A tighter composition must not unnecessarily discard the
+                // priority target. Relax the extra margins before giving up
+                // the existing hard player-size cap; if needed retain hulls.
+                Rect preferred = _combatViewport;
+                _combatViewport = _combatFallbackViewport;
+                if (CombatRequiredZoom(nextMin, nextMax) > maxZoom)
+                {
+                    Vector2 hullMin = min, hullMax = max;
+                    ExpandCombatBounds(ref hullMin, ref hullMax, hullPosition, hullRadius);
+                    if (CombatRequiredZoom(hullMin, hullMax) <= maxZoom)
+                    { nextMin = hullMin; nextMax = hullMax; }
+                    else _combatViewport = preferred;
+                }
             }
             if (CombatRequiredZoom(nextMin, nextMax) > maxZoom) continue;
             min = nextMin; max = nextMax;
@@ -1050,7 +1074,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         Vector2 predictedMin = min, predictedMax = max;
         float now = Time.unscaledTime;
         float elapsed = now - _combatPreviousTime;
-        if (hasFittingEnemy && _combatPreviousTime >= 0f && elapsed > .001f && elapsed < .2f &&
+        if (hasFittingEnemy && previousViewport == _combatViewport && _combatPreviousTime >= 0f && elapsed > .001f && elapsed < .2f &&
             _combatPreviousFramed.SetEquals(_combatFramed))
         {
             const float lead = .35f;
@@ -1949,7 +1973,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         public Quaternion cameraRotation;
         public float zoom, requiredZoom, desiredZoom, maxZoom;
         public Rect viewport, cameraPixelRect;
-        public bool manualPan, automaticLoss;
+        public bool manualPan, automaticLoss, relaxedCombatMargins;
         public List<CaptureShip> ships = new();
         public List<CaptureAssignment> assignments = new();
     }
@@ -2127,7 +2151,14 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
                     if (_captureReadbackPending || _captureEncodeTask != null)
                         _captureDroppedImages++;
                     else
-                        ScheduleCaptureImage(sample);
+                    {
+                        try { ScheduleCaptureImage(sample); }
+                        catch (System.Exception ex)
+                        {
+                            _captureDroppedImages++;
+                            Debug.LogWarning("Combat Analyzer image capture: " + ex.Message);
+                        }
+                    }
                 }
                 _captureFrames.WriteLine(JsonUtility.ToJson(sample));
                 _captureCount++;
@@ -2171,17 +2202,30 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         int width = Mathf.Max(1, Mathf.RoundToInt(Screen.width * ratio));
         int height = Mathf.Max(1, Mathf.RoundToInt(Screen.height * ratio));
         EnsureCaptureTextures(Screen.width, Screen.height, width, height);
-        ScreenCapture.CaptureScreenshotIntoRenderTexture(_captureFullRT);
-        Graphics.Blit(_captureFullRT, _captureSmallRT);
+        RenderTexture previousActive = RenderTexture.active;
+        try
+        {
+            ScreenCapture.CaptureScreenshotIntoRenderTexture(_captureFullRT);
+            Graphics.Blit(_captureFullRT, _captureSmallRT);
+        }
+        finally { RenderTexture.active = previousActive; }
         _capturePendingFile = System.IO.Path.Combine(_captureDirectory, "frames/" + sample.frame.ToString("D08") + ".jpg");
         _capturePendingWidth = width;
         _capturePendingHeight = height;
         if (_captureUseAsync)
         {
-            _captureReadback = AsyncGPUReadback.Request(_captureSmallRT, 0, TextureFormat.RGBA32);
-            _captureReadbackPending = true;
+            try
+            {
+                _captureReadback = AsyncGPUReadback.Request(_captureSmallRT, 0, TextureFormat.RGBA32);
+                _captureReadbackPending = true;
+            }
+            catch (System.Exception ex)
+            {
+                _captureUseAsync = false;
+                Debug.LogWarning("Combat Analyzer async GPU fallback: " + ex.Message);
+            }
         }
-        else
+        if (!_captureReadbackPending)
         {
             // Unsupported GPU: read only the reduced image, not the full Game View.
             RenderTexture prior = RenderTexture.active;
@@ -2275,6 +2319,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             camera = targetCamera.transform.position, cameraRotation = targetCamera.transform.rotation,
             cameraPixelRect = targetCamera.pixelRect, zoom = targetCamera.orthographicSize, mode = mode.ToString(),
             viewport = IsCombatMode ? _combatViewport : new Rect(0, 0, 1, 1),
+            relaxedCombatMargins = IsCombatMode && _combatViewport != _combatPreferredViewport,
             manualPan = IsCombatMode && (_combatManualPanning || Time.unscaledTime < _combatPanUntil),
             requiredZoom = IsCombatMode ? _captureRequiredZoom : 0f,
             desiredZoom = IsCombatMode ? _captureDesiredZoom : 0f,
