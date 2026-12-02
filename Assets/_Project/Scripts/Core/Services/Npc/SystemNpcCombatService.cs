@@ -835,6 +835,24 @@ public sealed partial class SystemNpcCombatService : CustomService, ISystemNpcCo
         }
     }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    public readonly struct ProjectileResolutionDiagnosticEvent
+    {
+        public readonly string ProjectileId, SystemId, ShooterId, TargetId, WeaponId, TargetType;
+        public readonly bool AllowDamage, DamageOnArrival, TargetAvailable, DidHit, SpawnHitFx;
+        public readonly int Damage;
+        public ProjectileResolutionDiagnosticEvent(string projectileId, string systemId, string shooterId,
+            string targetId, string weaponId, string targetType, int damage, bool allowDamage,
+            bool damageOnArrival, bool targetAvailable, bool didHit, bool spawnHitFx)
+        {
+            ProjectileId = projectileId; SystemId = systemId; ShooterId = shooterId;
+            TargetId = targetId; WeaponId = weaponId; TargetType = targetType; Damage = damage;
+            AllowDamage = allowDamage; DamageOnArrival = damageOnArrival; TargetAvailable = targetAvailable;
+            DidHit = didHit; SpawnHitFx = spawnHitFx;
+        }
+    }
+#endif
+
     private void ResolveProjectile(GalaxyNpcProjectileRuntimeState projectile)
     {
         ResolveProjectile(projectile, allowDamage: true);
@@ -890,6 +908,14 @@ public sealed partial class SystemNpcCombatService : CustomService, ISystemNpcCo
         bool shouldSpawnHitFx =
             didHit || projectile.ShouldSpawnHitFxOnMiss;
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        if (projectile.TargetType == CombatTargetType.Player)
+            _eventBus.Publish(new ProjectileResolutionDiagnosticEvent(projectile.ProjectileId,
+                projectile.SystemId, projectile.ShooterNpcId, projectile.TargetNpcId,
+                projectile.WeaponConfigId, projectile.TargetType.ToString(), projectile.Damage,
+                allowDamage, projectile.ShouldDamageOnArrival,
+                _playerTargetService.IsPlayerAvailableInSystem(projectile.SystemId), didHit, shouldSpawnHitFx));
+#endif
         _eventBus.Publish(new GalaxyNpcProjectileImpactEvent(
             projectile.ProjectileId,
             projectile.SystemId,
