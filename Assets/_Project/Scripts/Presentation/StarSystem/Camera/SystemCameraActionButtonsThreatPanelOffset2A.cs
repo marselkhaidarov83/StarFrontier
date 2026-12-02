@@ -34,14 +34,17 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
         if (_combatButton == null || Time.unscaledTime < _nextCombatRefresh) return;
         _nextCombatRefresh = Time.unscaledTime + .15f;
         if (_combatCamera == null) _combatCamera = FindFirstObjectByType<SystemCameraController2A>();
-        bool visible = _combatCamera != null && _combatCamera.HasCombatEnemies();
         bool active = _combatCamera != null && _combatCamera.IsCombatMode;
+        bool canEnter = _combatCamera != null && !active && _combatCamera.CanEnterCombatMode();
+        // Preserve the existing hostile-system affordance; a selected friendly
+        // or hostile pursuit makes the button available even without weapons.
+        bool visible = active || canEnter || (_combatCamera != null && _combatCamera.HasCombatEnemies());
         if (_combatButton.gameObject.activeSelf != visible)
         {
             _combatButton.gameObject.SetActive(visible);
             LayoutRebuilder.MarkLayoutForRebuild(actionButtonsRoot);
         }
-        _combatButton.interactable = visible && (active || _combatCamera.CanEnterCombatMode());
+        _combatButton.interactable = visible && (active || canEnter);
         if (_combatButton.image != null)
         {
             _combatButton.image.sprite = active && combatActiveSprite != null
