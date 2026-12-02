@@ -129,36 +129,6 @@ public sealed class PlayerAttackService : CustomService, IPlayerAttackService
             PublishAssignmentsChanged();
     }
 
-    // Duel presentation explicitly requests a single target for every installed weapon.
-    // Do not call SetNpcDestination: the player may be retreating or flying manually.
-    public void AssignAllWeaponsForDuel(string targetNpcId)
-    {
-        if (!_npcRuntimeService.TryGetNpc(targetNpcId, out var npc) || npc == null ||
-            !npc.IsAvailableForCombat() || !npc.IsHostileToPlayer ||
-            npc.CurrentSystemId != _gameSessionService?.State?.Player?.CurrentSystemId)
-            return;
-
-        var weaponIds = GetActiveShip()?.EquippedWeaponIds;
-        if (weaponIds == null) return;
-        int installedCount = 0;
-        bool changed = CurrentTargetNpcId != targetNpcId;
-        for (int i = 0; i < weaponIds.Count; i++)
-        {
-            if (string.IsNullOrEmpty(weaponIds[i])) continue;
-            installedCount++;
-            if (!_weaponTargetNpcIdsBySlot.TryGetValue(i, out string assigned) || assigned != targetNpcId)
-                changed = true;
-        }
-        if (!changed && _weaponTargetNpcIdsBySlot.Count == installedCount) return;
-
-        CurrentTargetNpcId = targetNpcId;
-        _weaponTargetNpcIdsBySlot.Clear();
-        for (int i = 0; i < weaponIds.Count; i++)
-            if (!string.IsNullOrEmpty(weaponIds[i])) _weaponTargetNpcIdsBySlot[i] = targetNpcId;
-        _nextAssignmentSlotIndex = 0;
-        PublishAssignmentsChanged();
-    }
-
     public void SetTarget(string targetNpcId)
     {
         if (!IsValidHostileTarget(targetNpcId))

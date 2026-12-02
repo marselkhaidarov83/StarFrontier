@@ -20,19 +20,6 @@ public sealed class SystemNpcViewBinder : CustomMonoBehaviour
     private readonly Dictionary<string, SystemNpcView> _viewsByNpcId = new();
     public int VisibleViewCount => _viewsByNpcId.Count;
 
-    private ISet<string> _combatVisibleNpcIds;
-    private float _combatCameraRoll;
-
-    public void ApplyCombatCameraPresentation(ISet<string> visibleNpcIds, float cameraRoll)
-    {
-        _combatVisibleNpcIds = visibleNpcIds;
-        _combatCameraRoll = cameraRoll;
-        foreach (var pair in _viewsByNpcId)
-            if (pair.Value != null)
-                pair.Value.ApplyCombatCameraPresentation(visibleNpcIds != null &&
-                    !visibleNpcIds.Contains(pair.Key), cameraRoll);
-    }
-
     public bool TryGetView(string npcId, out SystemNpcView view)
     {
         view = null;
@@ -246,8 +233,6 @@ public sealed class SystemNpcViewBinder : CustomMonoBehaviour
             worldSize);
 
         _viewsByNpcId.Add(npc.RuntimeNpcId, view);
-        if (_combatVisibleNpcIds != null)
-            view.ApplyCombatCameraPresentation(!_combatVisibleNpcIds.Contains(npc.RuntimeNpcId), _combatCameraRoll);
 
         LogNpcViewState("VIEW_CREATED", npc, source);
     }

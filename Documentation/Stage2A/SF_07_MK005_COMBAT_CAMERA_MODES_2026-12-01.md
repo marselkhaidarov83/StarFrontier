@@ -1,3 +1,15 @@
+# SUPERSEDED — previous two-mode camera implementation
+
+2026-12-02: Owner explicitly requested rollback to pre-combat-mode implementation `efd9643ff63eed838dc3f837968da130a08455cd` and a single combat mode control. All code, test and asset changes specific to the three previous combat-mode commits were reverted; independent economy commit `b143c4f2b2b9eb61b4ac9ca5db4a3dc00f3a5c7e` preserved. Only one new scene button is added; no combat mode behavior is implemented yet.
+
+## Current implementation
+
+- `Assets/_Project/Scenes/SystemScene.unity` / Canvas/SafeAreaRoot_BottomHud/SystemMapRightBottomHUD/ActionButtonsBlock/CombatModeButton. Scene object fileID 2126020100, RectTransform 2126020101, Button 2126020103, Image 2126020104. Cloned existing ReturnToShipButton layout (90x90), inserted immediately above it; existing center button and editor zoom remain unchanged. No click handler intentionally: UI-only step.
+- `Assets/Art/Icons/ui_button_combat_mode_icon_01.png`: approved-for-insertion generated circular PNG, 96x96 with transparent outside, sprite import GUID 5a981def9ed3400faf4d17e2f35a1a78.
+- No production completion or user acceptance claim. Compile, Unity PlayMode and Android pending; main untouched.
+
+## Historical notes (not current implementation)
+
 # SF_07 — MK-005 combat camera modes — 2026-12-01
 
 Base: stage-2a-prereliz @ efd9643ff63eed838dc3f837968da130a08455cd. Presentation only; no production status change.

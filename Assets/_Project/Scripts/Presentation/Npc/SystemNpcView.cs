@@ -46,94 +46,6 @@ public sealed class SystemNpcView : CustomMonoBehaviour, IPointerClickHandler
     private Quaternion _lastSpriteRotation;
 
     private bool _isInitialized;
-    private bool _combatCameraHidden;
-    private Renderer[] _combatHiddenRenderers;
-    private bool[] _combatOriginalForceRenderingOff;
-    private Collider2D _combatClickCollider;
-    private bool _combatOriginalColliderEnabled;
-
-    private sealed class CombatMarkerPose
-    {
-        public Transform Marker;
-        public Vector3 BasePosition, AppliedPosition;
-        public Quaternion BaseRotation, AppliedRotation;
-    }
-    private CombatMarkerPose[] _combatMarkerPoses;
-
-    // Presentation only; do not deactivate the NPC or change its runtime state.
-    public void ApplyCombatCameraPresentation(bool hidden, float cameraRoll)
-    {
-        if (_combatCameraHidden != hidden)
-        {
-            _combatCameraHidden = hidden;
-            if (hidden)
-            {
-                _combatHiddenRenderers = GetComponentsInChildren<Renderer>(true);
-                _combatOriginalForceRenderingOff = new bool[_combatHiddenRenderers.Length];
-                for (int i = 0; i < _combatHiddenRenderers.Length; i++)
-                {
-                    var renderer = _combatHiddenRenderers[i];
-                    _combatOriginalForceRenderingOff[i] = renderer.forceRenderingOff;
-                    renderer.forceRenderingOff = true;
-                }
-                // The prefab's root trigger collider is the NPC click surface.
-                _combatClickCollider = GetComponent<Collider2D>();
-                if (_combatClickCollider != null)
-                {
-                    _combatOriginalColliderEnabled = _combatClickCollider.enabled;
-                    _combatClickCollider.enabled = false;
-                }
-            }
-            else
-            {
-                if (_combatHiddenRenderers != null)
-                    for (int i = 0; i < _combatHiddenRenderers.Length; i++)
-                        if (_combatHiddenRenderers[i] != null)
-                            _combatHiddenRenderers[i].forceRenderingOff = _combatOriginalForceRenderingOff[i];
-                if (_combatClickCollider != null) _combatClickCollider.enabled = _combatOriginalColliderEnabled;
-                _combatHiddenRenderers = null;
-                _combatOriginalForceRenderingOff = null;
-                _combatClickCollider = null;
-            }
-        }
-        ApplyCombatMarkerRoll(hidden ? 0f : cameraRoll);
-    }
-
-    private void ApplyCombatMarkerRoll(float roll)
-    {
-        bool reset = Mathf.Abs(roll) < .001f;
-        if (_combatMarkerPoses == null)
-        {
-            if (reset) return;
-            _combatMarkerPoses = new CombatMarkerPose[2];
-            string[] names = { "CombatEnemyStatusMarker", "WeaponAssignmentText" };
-            for (int i = 0; i < names.Length; i++)
-            {
-                Transform marker = transform.Find(names[i]);
-                if (marker == null) continue;
-                _combatMarkerPoses[i] = new CombatMarkerPose
-                {
-                    Marker = marker,
-                    BasePosition = marker.localPosition, AppliedPosition = marker.localPosition,
-                    BaseRotation = marker.localRotation, AppliedRotation = marker.localRotation
-                };
-            }
-        }
-        Quaternion delta = Quaternion.AngleAxis(roll, Vector3.forward);
-        foreach (var pose in _combatMarkerPoses)
-        {
-            if (pose == null || pose.Marker == null) continue;
-            if ((pose.Marker.localPosition - pose.AppliedPosition).sqrMagnitude > .000001f)
-                pose.BasePosition = pose.Marker.localPosition;
-            if (Quaternion.Angle(pose.Marker.localRotation, pose.AppliedRotation) > .01f)
-                pose.BaseRotation = pose.Marker.localRotation;
-            pose.AppliedPosition = delta * pose.BasePosition;
-            pose.AppliedRotation = delta * pose.BaseRotation;
-            pose.Marker.localPosition = pose.AppliedPosition;
-            pose.Marker.localRotation = pose.AppliedRotation;
-        }
-        if (reset) _combatMarkerPoses = null;
-    }
 
     public bool IsBound => !string.IsNullOrWhiteSpace(runtimeNpcId);
     public string RuntimeNpcId => runtimeNpcId;
@@ -483,7 +395,7 @@ public sealed class SystemNpcView : CustomMonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (!IsBound || _combatCameraHidden)
+        if (!IsBound)
             return;
 
         _simpleEventBus?.Publish(
