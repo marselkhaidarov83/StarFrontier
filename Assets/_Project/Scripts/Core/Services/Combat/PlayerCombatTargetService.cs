@@ -78,6 +78,19 @@ public sealed class PlayerCombatTargetService : CustomService, IPlayerCombatTarg
         return position;
     }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    public readonly struct DamageDiagnosticEvent
+    {
+        public readonly int Requested, Applied;
+        public readonly string Reason;
+        public DamageDiagnosticEvent(int requested, int applied, string reason)
+        { Requested = requested; Applied = applied; Reason = reason; }
+    }
+
+    private void PublishDamageDiagnostic(int requested, int applied, string reason)
+        => _eventBus.Publish(new DamageDiagnosticEvent(requested, applied, reason));
+#endif
+
     public CombatDamageResult2A ApplyDamage(int damage)
     {
         LogPlayerDamage(
@@ -94,6 +107,9 @@ public sealed class PlayerCombatTargetService : CustomService, IPlayerCombatTarg
 
         if (IsGodModeEnabled())
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            PublishDamageDiagnostic(damage, 0, "god_mode");
+#endif
             LogPlayerDamage(
                 "BLOCKED | God mode enabled | " +
                 "RequestedDamage=" + damage);
@@ -110,6 +126,9 @@ public sealed class PlayerCombatTargetService : CustomService, IPlayerCombatTarg
 
         if (activeShip == null)
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            PublishDamageDiagnostic(damage, 0, "no_ship");
+#endif
             LogPlayerDamage(
                 "BLOCKED | Active ship is null | " +
                 "RequestedDamage=" + damage);
@@ -121,6 +140,9 @@ public sealed class PlayerCombatTargetService : CustomService, IPlayerCombatTarg
 
         if (activeShip.CurrentHull <= 0)
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            PublishDamageDiagnostic(damage, 0, "destroyed");
+#endif
             LogPlayerDamage(
                 "BLOCKED | Active ship already destroyed | " +
                 "ShipId=" + activeShip.ShipId +
@@ -143,6 +165,9 @@ public sealed class PlayerCombatTargetService : CustomService, IPlayerCombatTarg
 
         if (result.AppliedDamage <= 0)
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            PublishDamageDiagnostic(damage, 0, "zero_applied");
+#endif
             LogPlayerDamage(
                 "BLOCKED | Applied damage is zero | " +
                 "ShipId=" + activeShip.ShipId +
@@ -162,6 +187,9 @@ public sealed class PlayerCombatTargetService : CustomService, IPlayerCombatTarg
 
         activeShip.CurrentShield = result.CurrentShield;
         activeShip.CurrentHull = result.CurrentHull;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        PublishDamageDiagnostic(damage, result.AppliedDamage, "applied");
+#endif
 
         LogPlayerDamage(
             "APPLIED | " +
