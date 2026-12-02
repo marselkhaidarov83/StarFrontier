@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 
+[DefaultExecutionOrder(100)]
 public sealed class SystemFrameParallax2 : MonoBehaviour
 {
     [Serializable]
@@ -26,6 +27,7 @@ public sealed class SystemFrameParallax2 : MonoBehaviour
 
         [HideInInspector]
         public Vector3 baseLocalPosition;
+        [NonSerialized] public Vector3 baseLocalScale;
     }
 
     [Header("Target")]
@@ -50,6 +52,8 @@ public sealed class SystemFrameParallax2 : MonoBehaviour
 
     private Vector3 _targetStartPosition;
     private bool _initialized;
+    private SystemCameraController2A _combatCamera;
+    private const float CombatBackgroundReferenceZoom = 650f;
 
     private void Start()
     {
@@ -128,6 +132,7 @@ public sealed class SystemFrameParallax2 : MonoBehaviour
                 continue;
 
             layer.baseLocalPosition = layer.layer.localPosition;
+            layer.baseLocalScale = layer.layer.localScale;
         }
     }
 
@@ -141,6 +146,9 @@ public sealed class SystemFrameParallax2 : MonoBehaviour
 
         float cameraSize = GetCameraSize();
         float zoomMultiplier = GetZoomMultiplier(cameraSize);
+        if (_combatCamera == null) _combatCamera = FindFirstObjectByType<SystemCameraController2A>();
+        bool combat = _combatCamera != null && _combatCamera.IsCombatMode && targetCamera != null;
+        float combatScale = combat ? Mathf.Min(1f, cameraSize / CombatBackgroundReferenceZoom) : 1f;
 
         float maxOffset = Mathf.Max(
             1f,
@@ -190,10 +198,21 @@ public sealed class SystemFrameParallax2 : MonoBehaviour
                 0f
             );
 
-            layer.layer.localPosition =
-                layer.baseLocalPosition +
-                manualOffset +
-                parallaxOffset;
+            Vector3 position = layer.baseLocalPosition + manualOffset + parallaxOffset;
+            Vector3 scale = layer.baseLocalScale;
+            if (combatScale < 1f && layer.layer.parent != null)
+            {
+                // Zoom the background about the camera, not the map origin.
+                // Keep the apparent texture density of the normal 650-unit
+                // view when the combat camera is much closer.
+                Vector3 cameraLocal = layer.layer.parent.InverseTransformPoint(targetCamera.transform.position);
+                position.x = Mathf.Lerp(cameraLocal.x, position.x, combatScale);
+                position.y = Mathf.Lerp(cameraLocal.y, position.y, combatScale);
+                scale.x *= combatScale;
+                scale.y *= combatScale;
+            }
+            layer.layer.localScale = scale;
+            layer.layer.localPosition = position;
 
             if (debugLogs)
             {
