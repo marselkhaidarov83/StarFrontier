@@ -1,0 +1,22 @@
+{
+  "version": "death-loss-inputs-v0.8",
+  "numericalStatus": "ASSUMPTION",
+  "requirement": "ECO-087",
+  "targetLossFractionOfEligibleValue": 0.1,
+  "maximumExpectedInstalledLostCount": 1.2,
+  "maximumInstalledLostCount": 2,
+  "cargoEquipmentLossProbability": 0.1,
+  "priceBasis": "Historical player purchase-price candidate from SF_PROGRESSION_ECONOMY_V0_1.md, section Пробная раскладка валовой цены. Not current assets or a completed campaign price fit.",
+  "rows": [
+    {"level":1,"silverWeapon":703,"engine":393,"tank":337,"shield":422,"grabber":225,"radar":56,"scanner":56,"droid":56},
+    {"level":2,"silverWeapon":1765,"engine":988,"tank":847,"shield":1059,"grabber":565,"radar":141,"scanner":141,"droid":141},
+    {"level":3,"silverWeapon":1889,"engine":2116,"tank":1814,"shield":2267,"grabber":1209,"radar":302,"scanner":302,"droid":302},
+    {"level":4,"silverWeapon":3149,"engine":3527,"tank":3023,"shield":3779,"grabber":2016,"radar":504,"scanner":504,"droid":504},
+    {"level":5,"silverWeapon":3296,"engine":5537,"tank":4746,"shield":5933,"grabber":3164,"radar":791,"scanner":791,"droid":791},
+    {"level":6,"silverWeapon":4598,"engine":7725,"tank":6622,"shield":8277,"grabber":4414,"radar":1104,"scanner":1104,"droid":1104},
+    {"level":7,"silverWeapon":4701,"engine":10531,"tank":9026,"shield":11283,"grabber":6018,"radar":1504,"scanner":1504,"droid":1504},
+    {"level":8,"silverWeapon":6036,"engine":13521,"tank":11589,"shield":14486,"grabber":7726,"radar":1932,"scanner":1932,"droid":1932},
+    {"level":9,"silverWeapon":6107,"engine":17100,"tank":14657,"shield":18322,"grabber":9772,"radar":2443,"scanner":2443,"droid":2443},
+    {"level":10,"silverWeapon":7459,"engine":20885,"tank":17902,"shield":22377,"grabber":11934,"radar":2984,"scanner":2984,"droid":2984}
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "version": "integer-economy-v0.2",
+  "numericalStatus": "ASSUMPTION",
+  "parameters": {
+    "sampleCount": 2500,
+    "profileName": "integer-growth-trial-2026-12-01",
+    "outgoing": 313.65,
+    "incoming": [
+      216,
+      230.4,
+      315
+    ],
+    "systems": 27,
+    "periodSeconds": 70,
+    "weaponSalePrices": [
+      5100,
+      5700,
+      6300
+    ],
+    "hullTariff": 1,
+    "shieldTariff": 1,
+    "liberationReward": 115000,
+    "defenseReward": 8000,
+    "researchBonusMaximum": 0.1,
+    "cargoForWeapons": 38,
+    "startingReserveControl": 100000
+  },
+  "liberation": [
+    {
+      "delay": 56,
+      "minutes": 29,
+      "sampleCount": 2500,
+      "quantileProbabilities": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "totalSeconds": [
+        11750,
+        12331,
+        13175
+      ],
+      "idleSeconds": [
+        268,
+        375,
+        479
+      ],
+      "sorties": [
+        114,
+        120,
+        128
+      ],
+      "kills": [
+        334,
+        347,
+        365
+      ],
+      "grossCostCredits": [
+        1507716,
+        1575388,
+        1670042
+      ],
+      "netCredits": [
+        1771308,
+        2292981,
+        2855008
+      ],
+      "requiredReserveCredits": [
+        12805,
+        14180,
+        22125
+      ],
+      "requiredBaseRewardCredits": [
+        0,
+        0,
+        0
+      ],
+      "fractionFittingReserve": 1,
+      "fractionUnfixableByReward": 0,
+      "meanRetreatNet": 2545.8479053485103,
+      "losingRetreatShare": 0.2663740152936701,
+      "maxReserve": 55804,
+      "medianRate": 11064.86832509521,
+      "medianRatePlusResearch": 12030.190649114844
+    },
+    {
+      "delay": 56,
+      "minutes": 30,
+      "sampleCount": 2500,
+      "quantileProbabilities": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "totalSeconds": [
+        11902,
+        12265,
+        12762
+      ],
+      "idleSeconds": [
+        245,
+        363,
+        476
+      ],
+      "sorties": [
+        115,
+        119,
+        125
+      ],
+      "kills": [
+        336,
+        346,
+        357
+      ],
+      "grossCostCredits": [
+        1521392,
+        1565559,
+        1629214
+      ],
+      "netCredits": [
+        1777587,
+        2290088,
+        2867180
+      ],
+      "requiredReserveCredits": [
+        12805,
+        14165,
+        22145
+      ],
+      "requiredBaseRewardCredits": [
+        0,
+        0,
+        0
+      ],
+      "fractionFittingReserve": 1,
+      "fractionUnfixableByReward": 0,
+      "meanRetreatNet": 2572.7159865487306,
+      "losingRetreatShare": 0.2654380943747275,
+      "maxReserve": 53819,
+      "medianRate": 11183.663966019036,
+      "medianRatePlusResearch": 12167.232579462103
+    },
+    {
+      "delay": 80,
+      "minutes": 29,
+      "sampleCount": 2500,
+      "quantileProbabilities": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "totalSeconds": [
+        19361,
+        21267,
+        22793
+      ],
+      "idleSeconds": [
+        766,
+        956,
+        1149
+      ],
+      "sorties": [
+        147,
+        163,
+        176
+      ],
+      "kills": [
+        440,
+        478,
+        509
+      ],
+      "grossCostCredits": [
+        1981755,
+        2164274,
+        2312612
+      ],
+      "netCredits": [
+        2056608,
+        2618706,
+        3210032
+      ],
+      "requiredReserveCredits": [
+        12808,
+        14237,
+        22854
+      ],
+      "requiredBaseRewardCredits": [
+        0,
+        0,
+        0
+      ],
+      "fractionFittingReserve": 1,
+      "fractionUnfixableByReward": 0,
+      "meanRetreatNet": 2470.843298603414,
+      "losingRetreatShare": 0.27046478977314714,
+      "maxReserve": 61584,
+      "medianRate": 7413.889243145141,
+      "medianRatePlusResearch": 8037.738164036453
+    },
+    {
+      "delay": 80,
+      "minutes": 30,
+      "sampleCount": 2500,
+      "quantileProbabilities": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "totalSeconds": [
+        18153,
+        20202,
+        22095
+      ],
+      "idleSeconds": [
+        494,
+        684,
+        865
+      ],
+      "sorties": [
+        140,
+        157,
+        172
+      ],
+      "kills": [
+        421,
+        459,
+        494
+      ],
+      "grossCostCredits": [
+        1893304,
+        2078643,
+        2256186
+      ],
+      "netCredits": [
+        2043148,
+        2595111,
+        3191302
+      ],
+      "requiredReserveCredits": [
+        12805,
+        14237,
+        23005
+      ],
+      "requiredBaseRewardCredits": [
+        0,
+        0,
+        0
+      ],
+      "fractionFittingReserve": 1,
+      "fractionUnfixableByReward": 0,
+      "meanRetreatNet": 2477.1156621601617,
+      "losingRetreatShare": 0.2694065475896778,
+      "maxReserve": 63165,
+      "medianRate": 7695.803343723434,
+      "medianRatePlusResearch": 8346.895265814726
+    }
+  ],
+  "defense": [
+    {
+      "delay": 56,
+      "bonus": 0,
+      "medianRate": 4309.666666666667,
+      "upperMedianRate": 6563,
+      "negativeShare": 0.0184
+    },
+    {
+      "delay": 56,
+      "bonus": 0.1,
+      "medianRate": 4769.888888888889,
+      "upperMedianRate": 6953.777777777777,
+      "negativeShare": 0.0184
+    },
+    {
+      "delay": 80,
+      "bonus": 0,
+      "medianRate": 4309.555555555556,
+      "upperMedianRate": 6559.666666666667,
+      "negativeShare": 0.0184
+    },
+    {
+      "delay": 80,
+      "bonus": 0.1,
+      "medianRate": 4770.777777777777,
+      "upperMedianRate": 6958.777777777777,
+      "negativeShare": 0.0184
+    }
+  ],
+  "observedReserveRoundedTo5000": 65000,
+  "weakFarmWeaponOnlyBounds": [
+    {
+      "minutes": 29,
+      "expectedKillsPerHold": 4.630694975860937,
+      "optimisticCreditsPerMinute": 3989.8680792574746
+    },
+    {
+      "minutes": 30,
+      "expectedKillsPerHold": 4.630694975860937,
+      "optimisticCreditsPerMinute": 3979.964151401162
+    }
+  ],
+  "outstanding": [
+    "Non-weapon equipment and raw currency drops in the same cargo",
+    "Resource storage, actual market prices, purchases and station/research payments",
+    "All-level income curves, 51-system campaign, VIP and budget coverage",
+    "Projectile timing and generated-stat spread beyond the current mean-volley bounds"
+  ]
+}

@@ -1,0 +1,826 @@
+{
+  "version": "growth-coherent-v0.1",
+  "numericalStatus": "ASSUMPTION",
+  "profile": {
+    "name": "growth-coherent-trial-2026-12-01",
+    "levels": [
+      {
+        "level": 1,
+        "npcWeapons": 1,
+        "npcWeaponPower": 11,
+        "enemyDamage": 9.9,
+        "enemyDefense": 257,
+        "enemyShield": 103,
+        "playerWeapons": 1,
+        "playerWeaponPower": 38,
+        "hullMin": 114,
+        "hullMax": 129,
+        "shieldMin": 104,
+        "shieldMax": 130,
+        "droidMin": 5,
+        "droidMax": 7
+      },
+      {
+        "level": 2,
+        "npcWeapons": 1,
+        "npcWeaponPower": 12.5,
+        "enemyDamage": 11.25,
+        "enemyDefense": 329,
+        "enemyShield": 132,
+        "playerWeapons": 1,
+        "playerWeaponPower": 43,
+        "hullMin": 146,
+        "hullMax": 165,
+        "shieldMin": 133,
+        "shieldMax": 166,
+        "droidMin": 6,
+        "droidMax": 8
+      },
+      {
+        "level": 3,
+        "npcWeapons": 1,
+        "npcWeaponPower": 13,
+        "enemyDamage": 11.700000000000001,
+        "enemyDefense": 770,
+        "enemyShield": 308,
+        "playerWeapons": 2,
+        "playerWeaponPower": 45,
+        "hullMin": 169,
+        "hullMax": 192,
+        "shieldMin": 153,
+        "shieldMax": 191,
+        "droidMin": 7,
+        "droidMax": 9
+      },
+      {
+        "level": 4,
+        "npcWeapons": 2,
+        "npcWeaponPower": 13.5,
+        "enemyDamage": 24.3,
+        "enemyDefense": 888,
+        "enemyShield": 355,
+        "playerWeapons": 2,
+        "playerWeaponPower": 47,
+        "hullMin": 383,
+        "hullMax": 436,
+        "shieldMin": 348,
+        "shieldMax": 435,
+        "droidMin": 12,
+        "droidMax": 17
+      },
+      {
+        "level": 5,
+        "npcWeapons": 2,
+        "npcWeaponPower": 14,
+        "enemyDamage": 25.2,
+        "enemyDefense": 1521,
+        "enemyShield": 608,
+        "playerWeapons": 3,
+        "playerWeaponPower": 49,
+        "hullMin": 435,
+        "hullMax": 495,
+        "shieldMin": 396,
+        "shieldMax": 495,
+        "droidMin": 13,
+        "droidMax": 18
+      },
+      {
+        "level": 6,
+        "npcWeapons": 3,
+        "npcWeaponPower": 15,
+        "enemyDamage": 40.5,
+        "enemyDefense": 1721,
+        "enemyShield": 688,
+        "playerWeapons": 3,
+        "playerWeaponPower": 51,
+        "hullMin": 758,
+        "hullMax": 861,
+        "shieldMin": 690,
+        "shieldMax": 862,
+        "droidMin": 20,
+        "droidMax": 29
+      },
+      {
+        "level": 7,
+        "npcWeapons": 3,
+        "npcWeaponPower": 15.5,
+        "enemyDamage": 41.85,
+        "enemyDefense": 2576,
+        "enemyShield": 1030,
+        "playerWeapons": 4,
+        "playerWeaponPower": 53,
+        "hullMin": 844,
+        "hullMax": 958,
+        "shieldMin": 767,
+        "shieldMax": 959,
+        "droidMin": 21,
+        "droidMax": 30
+      },
+      {
+        "level": 8,
+        "npcWeapons": 4,
+        "npcWeaponPower": 16,
+        "enemyDamage": 57.6,
+        "enemyDefense": 2871,
+        "enemyShield": 1148,
+        "playerWeapons": 4,
+        "playerWeaponPower": 55,
+        "hullMin": 1244,
+        "hullMax": 1414,
+        "shieldMin": 1131,
+        "shieldMax": 1414,
+        "droidMin": 29,
+        "droidMax": 41
+      },
+      {
+        "level": 9,
+        "npcWeapons": 4,
+        "npcWeaponPower": 16.5,
+        "enemyDamage": 59.4,
+        "enemyDefense": 3976,
+        "enemyShield": 1590,
+        "playerWeapons": 5,
+        "playerWeaponPower": 57,
+        "hullMin": 1369,
+        "hullMax": 1555,
+        "shieldMin": 1244,
+        "shieldMax": 1555,
+        "droidMin": 30,
+        "droidMax": 42
+      },
+      {
+        "level": 10,
+        "npcWeapons": 5,
+        "npcWeaponPower": 17,
+        "enemyDamage": 76.5,
+        "enemyDefense": 4381,
+        "enemyShield": 1752,
+        "playerWeapons": 5,
+        "playerWeaponPower": 59,
+        "hullMin": 1873,
+        "hullMax": 2128,
+        "shieldMin": 1702,
+        "shieldMax": 2128,
+        "droidMin": 39,
+        "droidMax": 54
+      }
+    ],
+    "enemyDefense": [
+      2871,
+      3976,
+      4381
+    ],
+    "enemyDamage": [
+      57.6,
+      59.4,
+      76.5
+    ],
+    "enemyShield": [
+      1148,
+      1590,
+      1752
+    ],
+    "weaponSlots": [
+      4,
+      4,
+      5
+    ],
+    "enemyDroidMin": [
+      29,
+      30,
+      39
+    ],
+    "enemyDroidMax": [
+      41,
+      42,
+      54
+    ],
+    "playerHull": 2000.5,
+    "playerShield": 2128,
+    "outgoing": 265.5,
+    "reserveFraction": 0.05
+  },
+  "parameters": {
+    "sampleCount": 2500,
+    "systems": 27,
+    "period": 70,
+    "hullTariff": 1,
+    "shieldTariff": 1,
+    "weaponSalePrices": [
+      1300,
+      1450,
+      1600
+    ],
+    "liberationReward": 35000,
+    "defenseReward": 1800,
+    "missionBonusMaximum": 0.1,
+    "droidCycleSeconds": 10,
+    "cargo": 38,
+    "startingReserve": 25664,
+    "fuelCreditsPerSortie": 450
+  },
+  "combat": [
+    {
+      "level": 1,
+      "ranks": [
+        1,
+        1,
+        1
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        8
+      ],
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        24,
+        24
+      ],
+      "maneuverRemainingPercent": [
+        7.514910536779307,
+        9.502982107355846
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 10,
+      "minimumDeathLeadSeconds": 16
+    },
+    {
+      "level": 2,
+      "ranks": [
+        1,
+        1,
+        2
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        9
+      ],
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        23,
+        23
+      ],
+      "maneuverRemainingPercent": [
+        25.396578538102627,
+        27.262830482115067
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 10,
+      "minimumDeathLeadSeconds": 12
+    },
+    {
+      "level": 2,
+      "ranks": [
+        1,
+        2,
+        2
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        9
+      ],
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        25,
+        25
+      ],
+      "maneuverRemainingPercent": [
+        16.874027993779162,
+        17.325038880248822
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 10,
+      "minimumDeathLeadSeconds": 14
+    },
+    {
+      "level": 3,
+      "ranks": [
+        1,
+        2,
+        3
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        10
+      ],
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        19,
+        19
+      ],
+      "maneuverRemainingPercent": [
+        42.70524899057873,
+        44.58950201884252
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 10,
+      "minimumDeathLeadSeconds": 1
+    },
+    {
+      "level": 4,
+      "ranks": [
+        2,
+        3,
+        4
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        11
+      ],
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        25,
+        25
+      ],
+      "maneuverRemainingPercent": [
+        49.165186500888105,
+        49.165186500888105
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 10,
+      "minimumDeathLeadSeconds": 1
+    },
+    {
+      "level": 5,
+      "ranks": [
+        3,
+        4,
+        5
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        12
+      ],
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        25,
+        25
+      ],
+      "maneuverRemainingPercent": [
+        43.46875000000001,
+        44.82291666666667
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 10,
+      "minimumDeathLeadSeconds": 4
+    },
+    {
+      "level": 6,
+      "ranks": [
+        4,
+        5,
+        6
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        13
+      ],
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        32,
+        32
+      ],
+      "maneuverRemainingPercent": [
+        40.23332336224948,
+        41.42985342506731
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 10,
+      "minimumDeathLeadSeconds": 9
+    },
+    {
+      "level": 7,
+      "ranks": [
+        5,
+        6,
+        7
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        14
+      ],
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        32,
+        33
+      ],
+      "maneuverRemainingPercent": [
+        34.5322580645161,
+        37.01612903225804
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 20,
+      "minimumDeathLeadSeconds": 13
+    },
+    {
+      "level": 8,
+      "ranks": [
+        6,
+        7,
+        8
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        15
+      ],
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        38,
+        38
+      ],
+      "maneuverRemainingPercent": [
+        33.85344513306598,
+        34.91068173532628
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 10,
+      "minimumDeathLeadSeconds": 16
+    },
+    {
+      "level": 9,
+      "ranks": [
+        7,
+        8,
+        9
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        16
+      ],
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        39,
+        39
+      ],
+      "maneuverRemainingPercent": [
+        30.739144845873366,
+        31.32416307590322
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 10,
+      "minimumDeathLeadSeconds": 19
+    },
+    {
+      "level": 10,
+      "ranks": [
+        8,
+        9,
+        10
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        17
+      ],
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        43,
+        44
+      ],
+      "maneuverRemainingPercent": [
+        31.07666222599008,
+        32.51544144362361
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 20,
+      "minimumDeathLeadSeconds": 19
+    }
+  ],
+  "liberation": [
+    {
+      "delay": 56,
+      "minutes": 29,
+      "sampleCount": 2500,
+      "quantileProbabilities": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "totalSeconds": [
+        11783,
+        12392,
+        13216
+      ],
+      "idleSeconds": [
+        356,
+        457,
+        567
+      ],
+      "sorties": [
+        115,
+        121,
+        129
+      ],
+      "kills": [
+        333,
+        348,
+        366
+      ],
+      "grossCostCredits": [
+        411549,
+        431279,
+        456963
+      ],
+      "netCredits": [
+        492785,
+        652079,
+        821583
+      ],
+      "requiredReserveCredits": [
+        3588,
+        3949,
+        6647
+      ],
+      "requiredBaseRewardCredits": [
+        0,
+        0,
+        0
+      ],
+      "fractionFittingReserve": 1,
+      "fractionUnfixableByReward": 0,
+      "meanRetreatNet": 410.91185154298756,
+      "losingRetreatShare": 0.29838814972054806,
+      "maxReserve": 16269,
+      "maxKillsPerSortie": 4,
+      "medianNetCreditsPerMinute": 3146.850380388842,
+      "medianNetCreditsPerMinuteWithResearch": 3440.8257389650526
+    },
+    {
+      "delay": 56,
+      "minutes": 30,
+      "sampleCount": 2500,
+      "quantileProbabilities": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "totalSeconds": [
+        11936,
+        12268,
+        12754
+      ],
+      "idleSeconds": [
+        237,
+        335,
+        442
+      ],
+      "sorties": [
+        117,
+        121,
+        126
+      ],
+      "kills": [
+        339,
+        349,
+        360
+      ],
+      "grossCostCredits": [
+        419265,
+        430997,
+        447158
+      ],
+      "netCredits": [
+        491392,
+        651902,
+        827034
+      ],
+      "requiredReserveCredits": [
+        3588,
+        3950,
+        6647
+      ],
+      "requiredBaseRewardCredits": [
+        0,
+        0,
+        0
+      ],
+      "fractionFittingReserve": 1,
+      "fractionUnfixableByReward": 0,
+      "meanRetreatNet": 408.60690416101255,
+      "losingRetreatShare": 0.29873643538657296,
+      "maxReserve": 17085,
+      "maxKillsPerSortie": 4,
+      "medianNetCreditsPerMinute": 3174.56607495069,
+      "medianNetCreditsPerMinuteWithResearch": 3470.7005171603196
+    },
+    {
+      "delay": 80,
+      "minutes": 29,
+      "sampleCount": 2500,
+      "quantileProbabilities": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "totalSeconds": [
+        19190,
+        20864,
+        22378
+      ],
+      "idleSeconds": [
+        517,
+        703,
+        905
+      ],
+      "sorties": [
+        150,
+        164,
+        176
+      ],
+      "kills": [
+        440,
+        474,
+        505
+      ],
+      "grossCostCredits": [
+        540446,
+        586610,
+        627877
+      ],
+      "netCredits": [
+        567818,
+        732026,
+        911958
+      ],
+      "requiredReserveCredits": [
+        3591,
+        3962,
+        7138
+      ],
+      "requiredBaseRewardCredits": [
+        0,
+        0,
+        0
+      ],
+      "fractionFittingReserve": 1,
+      "fractionUnfixableByReward": 0,
+      "meanRetreatNet": 390.87835478048896,
+      "losingRetreatShare": 0.29806858401893915,
+      "maxReserve": 17554,
+      "maxKillsPerSortie": 4,
+      "medianNetCreditsPerMinute": 2109.0816953316953,
+      "medianNetCreditsPerMinuteWithResearch": 2301.3958618255615
+    },
+    {
+      "delay": 80,
+      "minutes": 30,
+      "sampleCount": 2500,
+      "quantileProbabilities": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "totalSeconds": [
+        18904,
+        20576,
+        22279
+      ],
+      "idleSeconds": [
+        705,
+        867,
+        1040
+      ],
+      "sorties": [
+        147,
+        160,
+        174
+      ],
+      "kills": [
+        432,
+        464,
+        496
+      ],
+      "grossCostCredits": [
+        531090,
+        573138,
+        617564
+      ],
+      "netCredits": [
+        555876,
+        723830,
+        908005
+      ],
+      "requiredReserveCredits": [
+        3591,
+        3959,
+        7145
+      ],
+      "requiredBaseRewardCredits": [
+        0,
+        0,
+        0
+      ],
+      "fractionFittingReserve": 1,
+      "fractionUnfixableByReward": 0,
+      "meanRetreatNet": 393.47830848159373,
+      "losingRetreatShare": 0.29788785214965047,
+      "maxReserve": 17461,
+      "maxKillsPerSortie": 4,
+      "medianNetCreditsPerMinute": 2117.4542077292194,
+      "medianNetCreditsPerMinuteWithResearch": 2313.7405628002743
+    }
+  ],
+  "defense": [
+    {
+      "delay": 56,
+      "missionBonus": 0,
+      "medianNetCreditsPerMinute": 991.3333333333334,
+      "upperMedianNetCreditsPerMinute": 1556.5555555555557,
+      "negativeShare": 0.0164
+    },
+    {
+      "delay": 56,
+      "missionBonus": 0.1,
+      "medianNetCreditsPerMinute": 1081.3333333333333,
+      "upperMedianNetCreditsPerMinute": 1658.111111111111,
+      "negativeShare": 0.0164
+    },
+    {
+      "delay": 80,
+      "missionBonus": 0,
+      "medianNetCreditsPerMinute": 991.3333333333334,
+      "upperMedianNetCreditsPerMinute": 1557.888888888889,
+      "negativeShare": 0.0164
+    },
+    {
+      "delay": 80,
+      "missionBonus": 0.1,
+      "medianNetCreditsPerMinute": 1080.5555555555557,
+      "upperMedianNetCreditsPerMinute": 1656.6666666666667,
+      "negativeShare": 0.0164
+    }
+  ],
+  "weakFarmBounds": [
+    {
+      "minutes": 29,
+      "expectedKillsPerHold": 4.630694975860937,
+      "optimisticCreditsPerMinute": 949.9685902993989
+    },
+    {
+      "minutes": 30,
+      "expectedKillsPerHold": 4.630694975860937,
+      "optimisticCreditsPerMinute": 947.6105122383719
+    }
+  ],
+  "outstanding": [
+    "Faction-specific integer damage and projectile timing",
+    "Reachability of the maneuver using actual speeds and ranges",
+    "Shared cargo allocation between equipment and astralites",
+    "All-level income and full 51-system campaign schedule",
+    "VIP and non-VIP budget coverage"
+  ]
+}

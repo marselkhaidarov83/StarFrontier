@@ -1,0 +1,85 @@
+{
+  "sampleCount": 10000,
+  "composition": [
+    6,
+    7,
+    7
+  ],
+  "equipmentPickup": 0.2,
+  "initialAstralites": 28,
+  "newAstraliteAllowance": 80,
+  "rows": [
+    {
+      "gearQuota": 76,
+      "cargoCapacity": 184,
+      "selected": 232657,
+      "picked": 81562,
+      "dropped": 1163675,
+      "retention": 0.3505675737244098,
+      "actualPickupFraction": 0.07009001654241949
+    },
+    {
+      "gearQuota": 128,
+      "cargoCapacity": 236,
+      "selected": 232657,
+      "picked": 135886,
+      "dropped": 1163675,
+      "retention": 0.5840615154497822,
+      "actualPickupFraction": 0.11677315401637055
+    },
+    {
+      "gearQuota": 176,
+      "cargoCapacity": 284,
+      "selected": 232657,
+      "picked": 180495,
+      "dropped": 1163675,
+      "retention": 0.7757987079692423,
+      "actualPickupFraction": 0.15510774056330162
+    },
+    {
+      "gearQuota": 224,
+      "cargoCapacity": 332,
+      "selected": 232657,
+      "picked": 213663,
+      "dropped": 1163675,
+      "retention": 0.9183605049493461,
+      "actualPickupFraction": 0.18361054418115025
+    },
+    {
+      "gearQuota": 272,
+      "cargoCapacity": 380,
+      "selected": 232657,
+      "picked": 228738,
+      "dropped": 1163675,
+      "retention": 0.9831554606136931,
+      "actualPickupFraction": 0.19656519217135368
+    },
+    {
+      "gearQuota": 320,
+      "cargoCapacity": 428,
+      "selected": 232657,
+      "picked": 232193,
+      "dropped": 1163675,
+      "retention": 0.9980056477991206,
+      "actualPickupFraction": 0.1995342342148796
+    },
+    {
+      "gearQuota": 368,
+      "cargoCapacity": 476,
+      "selected": 232657,
+      "picked": 232636,
+      "dropped": 1163675,
+      "retention": 0.9999097383702188,
+      "actualPickupFraction": 0.19991492469976582
+    },
+    {
+      "gearQuota": 416,
+      "cargoCapacity": 524,
+      "selected": 232657,
+      "picked": 232657,
+      "dropped": 1163675,
+      "retention": 1,
+      "actualPickupFraction": 0.19993297097557308
+    }
+  ]
+}

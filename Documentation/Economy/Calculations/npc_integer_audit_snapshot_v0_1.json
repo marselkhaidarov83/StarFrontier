@@ -1,0 +1,1028 @@
+{
+  "sourceHead": "74463ffa",
+  "numericalStatus": "ASSUMPTION",
+  "weapons": [
+    {
+      "id": "weapon_infected_tendril_silver_L10_01",
+      "shots": 14,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_infected_acid_silver_L03_01",
+      "shots": 3,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_infected_acid_silver_L02_01",
+      "shots": 2,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_infected_spore_silver_L05_01",
+      "shots": 5,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_infected_spore_silver_L04_01",
+      "shots": 4,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_infected_acid_silver_L09_01",
+      "shots": 9,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_infected_acid_silver_L08_01",
+      "shots": 8,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_infected_burst_silver_L08_01",
+      "shots": 8,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_infected_burst_silver_L09_01",
+      "shots": 9,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L06_01",
+      "shots": 10,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L07_01",
+      "shots": 11,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L04_01",
+      "shots": 4,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L05_01",
+      "shots": 5,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_infected_burst_silver_L02_01",
+      "shots": 2,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_infected_burst_silver_L03_01",
+      "shots": 3,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L01_01",
+      "shots": 5,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L03_01",
+      "shots": 3,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L02_01",
+      "shots": 2,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_infected_burst_silver_L05_01",
+      "shots": 5,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_infected_burst_silver_L04_01",
+      "shots": 4,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L09_01",
+      "shots": 9,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L08_01",
+      "shots": 8,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_infected_acid_silver_L04_01",
+      "shots": 4,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_infected_acid_silver_L05_01",
+      "shots": 5,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_infected_spore_silver_L02_01",
+      "shots": 2,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_infected_spore_silver_L03_01",
+      "shots": 3,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_infected_spore_silver_L08_01",
+      "shots": 8,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_infected_spore_silver_L09_01",
+      "shots": 9,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_infected_burst_silver_L01_01",
+      "shots": 1,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L05_01",
+      "shots": 9,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L04_01",
+      "shots": 8,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L07_01",
+      "shots": 7,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_infected_spore_silver_L10_01",
+      "shots": 10,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L06_01",
+      "shots": 6,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_infected_acid_silver_L01_01",
+      "shots": 1,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_infected_spore_silver_L06_01",
+      "shots": 6,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L10_01",
+      "shots": 10,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_infected_spore_silver_L07_01",
+      "shots": 7,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_infected_burst_silver_L10_01",
+      "shots": 10,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_infected_acid_silver_L07_01",
+      "shots": 7,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_infected_acid_silver_L06_01",
+      "shots": 6,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_infected_spore_silver_L01_01",
+      "shots": 1,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_infected_burst_silver_L06_01",
+      "shots": 6,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_infected_burst_silver_L07_01",
+      "shots": 7,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L08_01",
+      "shots": 12,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L09_01",
+      "shots": 13,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_infected_acid_silver_L10_01",
+      "shots": 10,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L02_01",
+      "shots": 6,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L03_01",
+      "shots": 7,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L01_01",
+      "shots": 1,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L10_01",
+      "shots": 10,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L01_01",
+      "shots": 1,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L01_01",
+      "shots": 1,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L10_01",
+      "shots": 10,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L01_01",
+      "shots": 5,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L06_01",
+      "shots": 6,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L07_01",
+      "shots": 7,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L06_01",
+      "shots": 6,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L07_01",
+      "shots": 7,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L06_01",
+      "shots": 10,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L07_01",
+      "shots": 11,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L10_01",
+      "shots": 10,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L01_01",
+      "shots": 1,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L01_01",
+      "shots": 1,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L10_01",
+      "shots": 10,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L10_01",
+      "shots": 14,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L07_01",
+      "shots": 7,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L06_01",
+      "shots": 6,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L06_01",
+      "shots": 6,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L07_01",
+      "shots": 7,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L08_01",
+      "shots": 12,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L09_01",
+      "shots": 13,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L05_01",
+      "shots": 5,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L04_01",
+      "shots": 4,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L02_01",
+      "shots": 6,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L03_01",
+      "shots": 7,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L05_01",
+      "shots": 5,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L04_01",
+      "shots": 4,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L02_01",
+      "shots": 2,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L03_01",
+      "shots": 3,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L09_01",
+      "shots": 9,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L08_01",
+      "shots": 8,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L08_01",
+      "shots": 8,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L09_01",
+      "shots": 9,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L03_01",
+      "shots": 3,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L02_01",
+      "shots": 2,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L05_01",
+      "shots": 5,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L04_01",
+      "shots": 4,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L04_01",
+      "shots": 4,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L05_01",
+      "shots": 5,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L02_01",
+      "shots": 2,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L03_01",
+      "shots": 3,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L08_01",
+      "shots": 8,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L09_01",
+      "shots": 9,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L05_01",
+      "shots": 9,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L04_01",
+      "shots": 8,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L08_01",
+      "shots": 8,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L09_01",
+      "shots": 9,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L02_01",
+      "shots": 2,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L03_01",
+      "shots": 3,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L01_01",
+      "shots": 1,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L04_01",
+      "shots": 4,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L05_01",
+      "shots": 5,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_ai_laser_silver_L01_01",
+      "shots": 5,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L02_01",
+      "shots": 2,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L03_01",
+      "shots": 3,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L01_01",
+      "shots": 1,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L08_01",
+      "shots": 8,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L09_01",
+      "shots": 9,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L10_01",
+      "shots": 10,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_ai_laser_silver_L07_01",
+      "shots": 11,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_ai_laser_silver_L06_01",
+      "shots": 10,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L05_01",
+      "shots": 5,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L04_01",
+      "shots": 4,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L07_01",
+      "shots": 7,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L06_01",
+      "shots": 6,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_ai_laser_silver_L10_01",
+      "shots": 14,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L07_01",
+      "shots": 7,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L06_01",
+      "shots": 6,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L10_01",
+      "shots": 10,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L03_01",
+      "shots": 3,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L02_01",
+      "shots": 2,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L09_01",
+      "shots": 9,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L08_01",
+      "shots": 8,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_ai_laser_silver_L09_01",
+      "shots": 13,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_ai_laser_silver_L08_01",
+      "shots": 12,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L09_01",
+      "shots": 9,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L08_01",
+      "shots": 8,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_ai_laser_silver_L03_01",
+      "shots": 7,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_ai_laser_silver_L02_01",
+      "shots": 6,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L01_01",
+      "shots": 1,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L03_01",
+      "shots": 3,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L02_01",
+      "shots": 2,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L10_01",
+      "shots": 10,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L09_01",
+      "shots": 9,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L08_01",
+      "shots": 8,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L03_01",
+      "shots": 3,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L02_01",
+      "shots": 2,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L07_01",
+      "shots": 7,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L06_01",
+      "shots": 6,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L04_01",
+      "shots": 4,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L05_01",
+      "shots": 5,
+      "shotType": 3
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L01_01",
+      "shots": 1,
+      "shotType": 4
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L10_01",
+      "shots": 10,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_ai_laser_silver_L04_01",
+      "shots": 8,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_ai_laser_silver_L05_01",
+      "shots": 9,
+      "shotType": 0
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L06_01",
+      "shots": 6,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L07_01",
+      "shots": 7,
+      "shotType": 1
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L04_01",
+      "shots": 4,
+      "shotType": 2
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L05_01",
+      "shots": 5,
+      "shotType": 2
+    }
+  ],
+  "targetNpcWeaponPower": [
+    11,
+    12.5,
+    13,
+    13.5,
+    14,
+    15,
+    15.5,
+    16,
+    16.5,
+    17
+  ],
+  "summary": [
+    {
+      "scale": 1,
+      "maximumRequiredTolerancePercent": 44,
+      "byType": [
+        {
+          "family": "weapon_ai_core_bolt_silver_Lxx_01",
+          "tolerance": 44,
+          "path": [
+            6.5,
+            7,
+            7.5,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20
+          ]
+        },
+        {
+          "family": "weapon_ai_disruptor_silver_Lxx_01",
+          "tolerance": 0,
+          "path": [
+            11,
+            12.5,
+            13,
+            13.5,
+            14,
+            15,
+            15.5,
+            16,
+            16.5,
+            17
+          ]
+        },
+        {
+          "family": "weapon_ai_laser_silver_Lxx_01",
+          "tolerance": 32,
+          "path": [
+            7.5,
+            9,
+            10.5,
+            12,
+            13.5,
+            15,
+            16.5,
+            18,
+            19.5,
+            21
+          ]
+        },
+        {
+          "family": "weapon_ai_pulse_silver_Lxx_01",
+          "tolerance": 44,
+          "path": [
+            6.5,
+            7,
+            7.5,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20
+          ]
+        },
+        {
+          "family": "weapon_ai_swarm_missile_silver_Lxx_01",
+          "tolerance": 44,
+          "path": [
+            6.5,
+            7,
+            7.5,
+            8,
+            10,
+            12,
+            14,
+            16,
+            18,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "scale": 2,
+      "maximumRequiredTolerancePercent": 28,
+      "byType": [
+        {
+          "family": "weapon_ai_core_bolt_silver_Lxx_01",
+          "tolerance": 18,
+          "path": [
+            22,
+            25,
+            25.5,
+            26,
+            27.5,
+            30,
+            31.5,
+            32,
+            36,
+            40
+          ]
+        },
+        {
+          "family": "weapon_ai_disruptor_silver_Lxx_01",
+          "tolerance": 0,
+          "path": [
+            22,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "family": "weapon_ai_laser_silver_Lxx_01",
+          "tolerance": 28,
+          "path": [
+            17.5,
+            18,
+            21,
+            24,
+            27,
+            30,
+            33,
+            36,
+            39,
+            42
+          ]
+        },
+        {
+          "family": "weapon_ai_pulse_silver_Lxx_01",
+          "tolerance": 18,
+          "path": [
+            22,
+            25,
+            25.5,
+            26,
+            27.5,
+            30,
+            31.5,
+            32,
+            36,
+            40
+          ]
+        },
+        {
+          "family": "weapon_ai_swarm_missile_silver_Lxx_01",
+          "tolerance": 18,
+          "path": [
+            22,
+            25,
+            25.5,
+            26,
+            27.5,
+            30,
+            31.5,
+            32,
+            36,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "scale": 3,
+      "maximumRequiredTolerancePercent": 21,
+      "byType": [
+        {
+          "family": "weapon_ai_core_bolt_silver_Lxx_01",
+          "tolerance": 3,
+          "path": [
+            33,
+            37,
+            39,
+            40,
+            42.5,
+            45,
+            45.5,
+            48,
+            49.5,
+            50
+          ]
+        },
+        {
+          "family": "weapon_ai_disruptor_silver_Lxx_01",
+          "tolerance": 0,
+          "path": [
+            33,
+            37.5,
+            39,
+            40.5,
+            42,
+            45,
+            46.5,
+            48,
+            49.5,
+            51
+          ]
+        },
+        {
+          "family": "weapon_ai_laser_silver_Lxx_01",
+          "tolerance": 21,
+          "path": [
+            27.5,
+            30,
+            31.5,
+            32,
+            36,
+            40,
+            44,
+            48,
+            52,
+            56
+          ]
+        },
+        {
+          "family": "weapon_ai_pulse_silver_Lxx_01",
+          "tolerance": 3,
+          "path": [
+            33,
+            37,
+            39,
+            40,
+            42.5,
+            45,
+            45.5,
+            48,
+            49.5,
+            50
+          ]
+        },
+        {
+          "family": "weapon_ai_swarm_missile_silver_Lxx_01",
+          "tolerance": 3,
+          "path": [
+            33,
+            37,
+            39,
+            40,
+            42.5,
+            45,
+            45.5,
+            48,
+            49.5,
+            50
+          ]
+        }
+      ]
+    }
+  ]
+}

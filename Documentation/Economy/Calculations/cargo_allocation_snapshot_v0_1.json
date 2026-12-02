@@ -1,0 +1,193 @@
+{
+  "numericalStatus": "ASSUMPTION",
+  "sourceHead": "74463ffa",
+  "enemies": [
+    {
+      "level": 8,
+      "astralites": [
+        {
+          "low": 8,
+          "high": 9,
+          "chance": 38
+        },
+        {
+          "low": 16,
+          "high": 18,
+          "chance": 48
+        },
+        {
+          "low": 24,
+          "high": 27,
+          "chance": 58
+        },
+        {
+          "low": 32,
+          "high": 36,
+          "chance": 68
+        },
+        {
+          "low": 40,
+          "high": 45,
+          "chance": 78
+        }
+      ],
+      "weaponSlots": 4,
+      "dropChance": 0.47,
+      "weaponSalePrice": 1300
+    },
+    {
+      "level": 9,
+      "astralites": [
+        {
+          "low": 9,
+          "high": 10,
+          "chance": 39
+        },
+        {
+          "low": 18,
+          "high": 20,
+          "chance": 49
+        },
+        {
+          "low": 27,
+          "high": 30,
+          "chance": 59
+        },
+        {
+          "low": 36,
+          "high": 40,
+          "chance": 69
+        },
+        {
+          "low": 45,
+          "high": 50,
+          "chance": 79
+        }
+      ],
+      "weaponSlots": 4,
+      "dropChance": 0.51,
+      "weaponSalePrice": 1450
+    },
+    {
+      "level": 10,
+      "astralites": [
+        {
+          "low": 10,
+          "high": 11,
+          "chance": 40
+        },
+        {
+          "low": 20,
+          "high": 22,
+          "chance": 50
+        },
+        {
+          "low": 30,
+          "high": 33,
+          "chance": 60
+        },
+        {
+          "low": 40,
+          "high": 44,
+          "chance": 70
+        },
+        {
+          "low": 50,
+          "high": 55,
+          "chance": 80
+        }
+      ],
+      "weaponSlots": 5,
+      "dropChance": 0.55,
+      "weaponSalePrice": 1600
+    }
+  ],
+  "parameters": {
+    "capacity": 156,
+    "astralitePickup": 0.3,
+    "equipmentPickup": 0.5
+  },
+  "results": [
+    {
+      "capacity": 156,
+      "carriedAstralites": 0,
+      "reservedForWeapons": 0,
+      "expectedNewAstralites": 79.60416893926748,
+      "expectedWeaponRevenue": 4265.669685749323,
+      "expectedUsedCargo": 107.54944488348538,
+      "probabilitySum": 0.9999999999999997
+    },
+    {
+      "capacity": 156,
+      "carriedAstralites": 0,
+      "reservedForWeapons": 38,
+      "expectedNewAstralites": 70.38307525878619,
+      "expectedWeaponRevenue": 4808.750249436817,
+      "expectedUsedCargo": 101.89341885702717,
+      "probabilitySum": 1
+    },
+    {
+      "capacity": 156,
+      "carriedAstralites": 0,
+      "reservedForWeapons": 76,
+      "expectedNewAstralites": 52.457485061871004,
+      "expectedWeaponRevenue": 4900.150821832128,
+      "expectedUsedCargo": 84.56937925486972,
+      "probabilitySum": 1.0000000000000004
+    },
+    {
+      "capacity": 156,
+      "carriedAstralites": 28,
+      "reservedForWeapons": 0,
+      "expectedNewAstralites": 73.6248529753172,
+      "expectedWeaponRevenue": 3745.6562145733615,
+      "expectedUsedCargo": 126.1563137632017,
+      "probabilitySum": 1
+    },
+    {
+      "capacity": 156,
+      "carriedAstralites": 28,
+      "reservedForWeapons": 38,
+      "expectedNewAstralites": 58.29301035110795,
+      "expectedWeaponRevenue": 4745.292749284474,
+      "expectedUsedCargo": 117.38569364568818,
+      "probabilitySum": 1.0000000000000004
+    },
+    {
+      "capacity": 156,
+      "carriedAstralites": 28,
+      "reservedForWeapons": 76,
+      "expectedNewAstralites": 34.023521430983934,
+      "expectedWeaponRevenue": 4899.811192350483,
+      "expectedUsedCargo": 94.13317463026819,
+      "probabilitySum": 1.0000000000000002
+    },
+    {
+      "capacity": 156,
+      "carriedAstralites": 55,
+      "reservedForWeapons": 0,
+      "expectedNewAstralites": 63.73073748374177,
+      "expectedWeaponRevenue": 3097.730350002794,
+      "expectedUsedCargo": 139.00968433821646,
+      "probabilitySum": 1.0000000000000002
+    },
+    {
+      "capacity": 156,
+      "carriedAstralites": 55,
+      "reservedForWeapons": 38,
+      "expectedNewAstralites": 41.33202924092381,
+      "expectedWeaponRevenue": 4689.75051653152,
+      "expectedUsedCargo": 127.05903053218978,
+      "probabilitySum": 1.0000000000000002
+    },
+    {
+      "capacity": 156,
+      "carriedAstralites": 55,
+      "reservedForWeapons": 76,
+      "expectedNewAstralites": 9.828499851922537,
+      "expectedWeaponRevenue": 4899.738848271802,
+      "expectedUsedCargo": 96.93768374499885,
+      "probabilitySum": 1.0000000000000009
+    }
+  ]
+}

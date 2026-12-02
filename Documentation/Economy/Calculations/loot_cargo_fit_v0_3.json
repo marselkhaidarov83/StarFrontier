@@ -1,0 +1,113 @@
+{
+  "sampleCount": 10000,
+  "composition": [
+    6,
+    7,
+    7
+  ],
+  "minimumRetention": 0.999,
+  "candidateGearQuota": 340,
+  "candidateFreeCargo": 448,
+  "rows": [
+    {
+      "priority": "slot-order",
+      "gearQuota": 330,
+      "cargoCapacity": 438,
+      "selected": 232657,
+      "picked": 232391,
+      "dropped": 1163675,
+      "retention": 0.9988566860227717,
+      "actualPickupFraction": 0.19970438481534794
+    },
+    {
+      "priority": "slot-order",
+      "gearQuota": 340,
+      "cargoCapacity": 448,
+      "selected": 232657,
+      "picked": 232514,
+      "dropped": 1163675,
+      "retention": 0.9993853612829187,
+      "actualPickupFraction": 0.19981008443079037
+    },
+    {
+      "priority": "slot-order",
+      "gearQuota": 350,
+      "cargoCapacity": 458,
+      "selected": 232657,
+      "picked": 232583,
+      "dropped": 1163675,
+      "retention": 0.9996819352093425,
+      "actualPickupFraction": 0.1998693793370142
+    },
+    {
+      "priority": "slot-order",
+      "gearQuota": 360,
+      "cargoCapacity": 468,
+      "selected": 232657,
+      "picked": 232617,
+      "dropped": 1163675,
+      "retention": 0.9998280730861311,
+      "actualPickupFraction": 0.1998985971168926
+    },
+    {
+      "priority": "slot-order",
+      "gearQuota": 368,
+      "cargoCapacity": 476,
+      "selected": 232657,
+      "picked": 232636,
+      "dropped": 1163675,
+      "retention": 0.9999097383702188,
+      "actualPickupFraction": 0.19991492469976582
+    },
+    {
+      "priority": "value-per-mass",
+      "gearQuota": 330,
+      "cargoCapacity": 438,
+      "selected": 232657,
+      "picked": 232372,
+      "dropped": 1163675,
+      "retention": 0.998775020738684,
+      "actualPickupFraction": 0.1996880572324747
+    },
+    {
+      "priority": "value-per-mass",
+      "gearQuota": 340,
+      "cargoCapacity": 448,
+      "selected": 232657,
+      "picked": 232507,
+      "dropped": 1163675,
+      "retention": 0.9993552740729915,
+      "actualPickupFraction": 0.1998040690055213
+    },
+    {
+      "priority": "value-per-mass",
+      "gearQuota": 350,
+      "cargoCapacity": 458,
+      "selected": 232657,
+      "picked": 232579,
+      "dropped": 1163675,
+      "retention": 0.9996647425179556,
+      "actualPickupFraction": 0.19986594195114615
+    },
+    {
+      "priority": "value-per-mass",
+      "gearQuota": 360,
+      "cargoCapacity": 468,
+      "selected": 232657,
+      "picked": 232616,
+      "dropped": 1163675,
+      "retention": 0.9998237749132843,
+      "actualPickupFraction": 0.1998977377704256
+    },
+    {
+      "priority": "value-per-mass",
+      "gearQuota": 368,
+      "cargoCapacity": 476,
+      "selected": 232657,
+      "picked": 232634,
+      "dropped": 1163675,
+      "retention": 0.9999011420245254,
+      "actualPickupFraction": 0.1999132060068318
+    }
+  ]
+}

@@ -1,0 +1,1862 @@
+{
+  "sourceHead": "74463ffa",
+  "groups": [{"id":"weapon_group_ally_ranger_L08_05","weapons":["weapon_common_missile_gold_L08_01","weapon_common_laser_silver_L08_01","weapon_common_wave_cannon_bronze_L08_01","weapon_common_pulse_silver_L08_01"]},{"id":"weapon_group_ally_ranger_L09_05","weapons":["weapon_common_missile_gold_L09_01","weapon_common_laser_silver_L09_01","weapon_common_wave_cannon_bronze_L09_01","weapon_common_pulse_silver_L09_01","weapon_common_plasma_bronze_L09_01"]},{"id":"weapon_group_ally_ranger_L05_02","weapons":["weapon_common_missile_gold_L05_01","weapon_common_wave_cannon_silver_L05_01","weapon_common_pulse_bronze_L05_01"]},{"id":"weapon_group_ally_ranger_L04_02","weapons":["weapon_common_missile_gold_L04_01","weapon_common_wave_cannon_bronze_L04_01"]},{"id":"weapon_group_ally_ranger_L02_05","weapons":["weapon_common_missile_silver_L02_01"]},{"id":"weapon_group_ally_ranger_L03_05","weapons":["weapon_common_missile_gold_L03_01","weapon_common_laser_bronze_L03_01"]},{"id":"weapon_group_ally_ranger_L05_04","weapons":["weapon_common_plasma_gold_L05_01","weapon_common_missile_silver_L05_01","weapon_common_laser_bronze_L05_01"]},{"id":"weapon_group_ally_ranger_L04_04","weapons":["weapon_common_plasma_gold_L04_01","weapon_common_missile_bronze_L04_01"]},{"id":"weapon_group_ally_ranger_L08_03","weapons":["weapon_common_wave_cannon_gold_L08_01","weapon_common_laser_silver_L08_01","weapon_common_missile_bronze_L08_01","weapon_common_pulse_silver_L08_01"]},{"id":"weapon_group_ally_ranger_L09_03","weapons":["weapon_common_wave_cannon_gold_L09_01","weapon_common_laser_silver_L09_01","weapon_common_missile_bronze_L09_01","weapon_common_pulse_silver_L09_01","weapon_common_plasma_bronze_L09_01"]},{"id":"weapon_group_ally_ranger_L02_01","weapons":["weapon_common_wave_cannon_silver_L02_01"]},{"id":"weapon_group_ally_ranger_L03_01","weapons":["weapon_common_wave_cannon_gold_L03_01","weapon_common_missile_bronze_L03_01"]},{"id":"weapon_group_ally_ranger_L02_03","weapons":["weapon_common_wave_cannon_silver_L02_01"]},{"id":"weapon_group_ally_ranger_L03_03","weapons":["weapon_common_wave_cannon_gold_L03_01","weapon_common_laser_bronze_L03_01"]},{"id":"weapon_group_ally_ranger_L08_01","weapons":["weapon_common_wave_cannon_gold_L08_01","weapon_common_missile_silver_L08_01","weapon_common_laser_bronze_L08_01","weapon_common_plasma_silver_L08_01"]},{"id":"weapon_group_ally_ranger_L09_01","weapons":["weapon_common_wave_cannon_gold_L09_01","weapon_common_missile_silver_L09_01","weapon_common_laser_bronze_L09_01","weapon_common_plasma_silver_L09_01","weapon_common_pulse_bronze_L09_01"]},{"id":"weapon_group_ally_ranger_L02_04","weapons":["weapon_common_plasma_silver_L02_01"]},{"id":"weapon_group_ally_ranger_L03_04","weapons":["weapon_common_plasma_gold_L03_01","weapon_common_missile_bronze_L03_01"]},{"id":"weapon_group_ally_ranger_L05_01","weapons":["weapon_common_wave_cannon_gold_L05_01","weapon_common_missile_silver_L05_01","weapon_common_laser_bronze_L05_01"]},{"id":"weapon_group_ally_ranger_L04_01","weapons":["weapon_common_wave_cannon_gold_L04_01","weapon_common_missile_bronze_L04_01"]},{"id":"weapon_group_ally_ranger_L05_03","weapons":["weapon_common_wave_cannon_gold_L05_01","weapon_common_laser_silver_L05_01","weapon_common_missile_bronze_L05_01"]},{"id":"weapon_group_ally_ranger_L04_03","weapons":["weapon_common_wave_cannon_gold_L04_01","weapon_common_laser_bronze_L04_01"]},{"id":"weapon_group_ally_ranger_L08_04","weapons":["weapon_common_plasma_gold_L08_01","weapon_common_missile_silver_L08_01","weapon_common_laser_bronze_L08_01","weapon_common_wave_cannon_silver_L08_01"]},{"id":"weapon_group_ally_ranger_L09_04","weapons":["weapon_common_plasma_gold_L09_01","weapon_common_missile_silver_L09_01","weapon_common_laser_bronze_L09_01","weapon_common_wave_cannon_silver_L09_01","weapon_common_pulse_bronze_L09_01"]},{"id":"weapon_group_ally_ranger_L02_02","weapons":["weapon_common_missile_silver_L02_01"]},{"id":"weapon_group_ally_ranger_L03_02","weapons":["weapon_common_missile_gold_L03_01","weapon_common_wave_cannon_bronze_L03_01"]},{"id":"weapon_group_ally_ranger_L08_02","weapons":["weapon_common_missile_gold_L08_01","weapon_common_wave_cannon_silver_L08_01","weapon_common_pulse_bronze_L08_01","weapon_common_laser_silver_L08_01"]},{"id":"weapon_group_ally_ranger_L09_02","weapons":["weapon_common_missile_gold_L09_01","weapon_common_wave_cannon_silver_L09_01","weapon_common_pulse_bronze_L09_01","weapon_common_laser_silver_L09_01","weapon_common_plasma_bronze_L09_01"]},{"id":"weapon_group_ally_ranger_L05_05","weapons":["weapon_common_missile_gold_L05_01","weapon_common_laser_silver_L05_01","weapon_common_wave_cannon_bronze_L05_01"]},{"id":"weapon_group_ally_ranger_L04_05","weapons":["weapon_common_missile_gold_L04_01","weapon_common_laser_bronze_L04_01"]},{"id":"weapon_group_ally_ranger_L01_03","weapons":["weapon_common_wave_cannon_silver_L01_01"]},{"id":"weapon_group_ally_ranger_L06_04","weapons":["weapon_common_plasma_gold_L06_01","weapon_common_missile_silver_L06_01","weapon_common_laser_bronze_L06_01"]},{"id":"weapon_group_ally_ranger_L07_04","weapons":["weapon_common_plasma_gold_L07_01","weapon_common_missile_silver_L07_01","weapon_common_laser_bronze_L07_01","weapon_common_wave_cannon_silver_L07_01"]},{"id":"weapon_group_ally_ranger_L10_02","weapons":["weapon_common_missile_gold_L10_01","weapon_common_wave_cannon_silver_L10_01","weapon_common_pulse_bronze_L10_01","weapon_common_laser_silver_L10_01","weapon_common_plasma_bronze_L10_01"]},{"id":"weapon_group_ally_ranger_L01_01","weapons":["weapon_common_wave_cannon_silver_L01_01"]},{"id":"weapon_group_ally_ranger_L01_05","weapons":["weapon_common_missile_silver_L01_01"]},{"id":"weapon_group_ally_ranger_L06_02","weapons":["weapon_common_missile_gold_L06_01","weapon_common_wave_cannon_silver_L06_01","weapon_common_pulse_bronze_L06_01"]},{"id":"weapon_group_ally_ranger_L07_02","weapons":["weapon_common_missile_gold_L07_01","weapon_common_wave_cannon_silver_L07_01","weapon_common_pulse_bronze_L07_01","weapon_common_laser_silver_L07_01"]},{"id":"weapon_group_ally_ranger_L10_04","weapons":["weapon_common_plasma_gold_L10_01","weapon_common_missile_silver_L10_01","weapon_common_laser_bronze_L10_01","weapon_common_wave_cannon_silver_L10_01","weapon_common_pulse_bronze_L10_01"]},{"id":"weapon_group_ally_ranger_L06_05","weapons":["weapon_common_missile_gold_L06_01","weapon_common_laser_silver_L06_01","weapon_common_wave_cannon_bronze_L06_01"]},{"id":"weapon_group_ally_ranger_L10_03","weapons":["weapon_common_wave_cannon_gold_L10_01","weapon_common_laser_silver_L10_01","weapon_common_missile_bronze_L10_01","weapon_common_pulse_silver_L10_01","weapon_common_plasma_bronze_L10_01"]},{"id":"weapon_group_ally_ranger_L07_05","weapons":["weapon_common_missile_gold_L07_01","weapon_common_laser_silver_L07_01","weapon_common_wave_cannon_bronze_L07_01","weapon_common_pulse_silver_L07_01"]},{"id":"weapon_group_ally_ranger_L01_02","weapons":["weapon_common_missile_silver_L01_01"]},{"id":"weapon_group_ally_ranger_L10_01","weapons":["weapon_common_wave_cannon_gold_L10_01","weapon_common_missile_silver_L10_01","weapon_common_laser_bronze_L10_01","weapon_common_plasma_silver_L10_01","weapon_common_pulse_bronze_L10_01"]},{"id":"weapon_group_ally_ranger_L06_03","weapons":["weapon_common_wave_cannon_gold_L06_01","weapon_common_laser_silver_L06_01","weapon_common_missile_bronze_L06_01"]},{"id":"weapon_group_ally_ranger_L10_05","weapons":["weapon_common_missile_gold_L10_01","weapon_common_laser_silver_L10_01","weapon_common_wave_cannon_bronze_L10_01","weapon_common_pulse_silver_L10_01","weapon_common_plasma_bronze_L10_01"]},{"id":"weapon_group_ally_ranger_L07_03","weapons":["weapon_common_wave_cannon_gold_L07_01","weapon_common_laser_silver_L07_01","weapon_common_missile_bronze_L07_01","weapon_common_pulse_silver_L07_01"]},{"id":"weapon_group_ally_ranger_L01_04","weapons":["weapon_common_plasma_silver_L01_01"]},{"id":"weapon_group_ally_ranger_L06_01","weapons":["weapon_common_wave_cannon_gold_L06_01","weapon_common_missile_silver_L06_01","weapon_common_laser_bronze_L06_01"]},{"id":"weapon_group_ally_ranger_L07_01","weapons":["weapon_common_wave_cannon_gold_L07_01","weapon_common_missile_silver_L07_01","weapon_common_laser_bronze_L07_01","weapon_common_plasma_silver_L07_01"]},{"id":"weapon_group_enemy_infected_L06_03","weapons":["weapon_infected_swarm_silver_L06_01","weapon_infected_burst_silver_L06_01","weapon_infected_acid_silver_L06_01"]},{"id":"weapon_group_enemy_infected_L07_03","weapons":["weapon_infected_swarm_silver_L07_01","weapon_infected_burst_silver_L07_01","weapon_infected_acid_silver_L07_01","weapon_infected_tendril_silver_L07_01"]},{"id":"weapon_group_enemy_infected_L10_05","weapons":["weapon_infected_burst_silver_L10_01","weapon_infected_acid_silver_L10_01","weapon_infected_tendril_silver_L10_01","weapon_infected_spore_silver_L10_01","weapon_infected_swarm_silver_L10_01"]},{"id":"weapon_group_enemy_infected_L06_01","weapons":["weapon_infected_spore_silver_L06_01","weapon_infected_swarm_silver_L06_01","weapon_infected_burst_silver_L06_01"]},{"id":"weapon_group_enemy_infected_L07_01","weapons":["weapon_infected_spore_silver_L07_01","weapon_infected_swarm_silver_L07_01","weapon_infected_burst_silver_L07_01","weapon_infected_acid_silver_L07_01"]},{"id":"weapon_group_enemy_infected_L01_04","weapons":["weapon_infected_tendril_silver_L01_01"]},{"id":"weapon_group_enemy_infected_L06_05","weapons":["weapon_infected_burst_silver_L06_01","weapon_infected_acid_silver_L06_01","weapon_infected_tendril_silver_L06_01"]},{"id":"weapon_group_enemy_infected_L07_05","weapons":["weapon_infected_burst_silver_L07_01","weapon_infected_acid_silver_L07_01","weapon_infected_tendril_silver_L07_01","weapon_infected_spore_silver_L07_01"]},{"id":"weapon_group_enemy_infected_L10_03","weapons":["weapon_infected_swarm_silver_L10_01","weapon_infected_burst_silver_L10_01","weapon_infected_acid_silver_L10_01","weapon_infected_tendril_silver_L10_01","weapon_infected_spore_silver_L10_01"]},{"id":"weapon_group_enemy_infected_L10_01","weapons":["weapon_infected_spore_silver_L10_01","weapon_infected_swarm_silver_L10_01","weapon_infected_burst_silver_L10_01","weapon_infected_acid_silver_L10_01","weapon_infected_tendril_silver_L10_01"]},{"id":"weapon_group_enemy_infected_L01_02","weapons":["weapon_infected_acid_silver_L01_01"]},{"id":"weapon_group_enemy_infected_L01_05","weapons":["weapon_infected_burst_silver_L01_01"]},{"id":"weapon_group_enemy_infected_L06_02","weapons":["weapon_infected_acid_silver_L06_01","weapon_infected_tendril_silver_L06_01","weapon_infected_spore_silver_L06_01"]},{"id":"weapon_group_enemy_infected_L10_04","weapons":["weapon_infected_tendril_silver_L10_01","weapon_infected_spore_silver_L10_01","weapon_infected_swarm_silver_L10_01","weapon_infected_burst_silver_L10_01","weapon_infected_acid_silver_L10_01"]},{"id":"weapon_group_enemy_infected_L07_02","weapons":["weapon_infected_acid_silver_L07_01","weapon_infected_tendril_silver_L07_01","weapon_infected_spore_silver_L07_01","weapon_infected_swarm_silver_L07_01"]},{"id":"weapon_group_enemy_infected_L01_03","weapons":["weapon_infected_swarm_silver_L01_01"]},{"id":"weapon_group_enemy_infected_L01_01","weapons":["weapon_infected_spore_silver_L01_01"]},{"id":"weapon_group_enemy_infected_L06_04","weapons":["weapon_infected_tendril_silver_L06_01","weapon_infected_spore_silver_L06_01","weapon_infected_swarm_silver_L06_01"]},{"id":"weapon_group_enemy_infected_L10_02","weapons":["weapon_infected_acid_silver_L10_01","weapon_infected_tendril_silver_L10_01","weapon_infected_spore_silver_L10_01","weapon_infected_swarm_silver_L10_01","weapon_infected_burst_silver_L10_01"]},{"id":"weapon_group_enemy_infected_L07_04","weapons":["weapon_infected_tendril_silver_L07_01","weapon_infected_spore_silver_L07_01","weapon_infected_swarm_silver_L07_01","weapon_infected_burst_silver_L07_01"]},{"id":"weapon_group_enemy_infected_L02_02","weapons":["weapon_infected_acid_silver_L02_01"]},{"id":"weapon_group_enemy_infected_L03_02","weapons":["weapon_infected_acid_silver_L03_01","weapon_infected_tendril_silver_L03_01"]},{"id":"weapon_group_enemy_infected_L05_05","weapons":["weapon_infected_burst_silver_L05_01","weapon_infected_acid_silver_L05_01","weapon_infected_tendril_silver_L05_01"]},{"id":"weapon_group_enemy_infected_L04_05","weapons":["weapon_infected_burst_silver_L04_01","weapon_infected_acid_silver_L04_01"]},{"id":"weapon_group_enemy_infected_L08_02","weapons":["weapon_infected_acid_silver_L08_01","weapon_infected_tendril_silver_L08_01","weapon_infected_spore_silver_L08_01","weapon_infected_swarm_silver_L08_01"]},{"id":"weapon_group_enemy_infected_L09_02","weapons":["weapon_infected_acid_silver_L09_01","weapon_infected_tendril_silver_L09_01","weapon_infected_spore_silver_L09_01","weapon_infected_swarm_silver_L09_01","weapon_infected_burst_silver_L09_01"]},{"id":"weapon_group_enemy_infected_L05_01","weapons":["weapon_infected_spore_silver_L05_01","weapon_infected_swarm_silver_L05_01","weapon_infected_burst_silver_L05_01"]},{"id":"weapon_group_enemy_infected_L04_01","weapons":["weapon_infected_spore_silver_L04_01","weapon_infected_swarm_silver_L04_01"]},{"id":"weapon_group_enemy_infected_L02_04","weapons":["weapon_infected_tendril_silver_L02_01"]},{"id":"weapon_group_enemy_infected_L03_04","weapons":["weapon_infected_tendril_silver_L03_01","weapon_infected_spore_silver_L03_01"]},{"id":"weapon_group_enemy_infected_L08_04","weapons":["weapon_infected_tendril_silver_L08_01","weapon_infected_spore_silver_L08_01","weapon_infected_swarm_silver_L08_01","weapon_infected_burst_silver_L08_01"]},{"id":"weapon_group_enemy_infected_L09_04","weapons":["weapon_infected_tendril_silver_L09_01","weapon_infected_spore_silver_L09_01","weapon_infected_swarm_silver_L09_01","weapon_infected_burst_silver_L09_01","weapon_infected_acid_silver_L09_01"]},{"id":"weapon_group_enemy_infected_L05_03","weapons":["weapon_infected_swarm_silver_L05_01","weapon_infected_burst_silver_L05_01","weapon_infected_acid_silver_L05_01"]},{"id":"weapon_group_enemy_infected_L04_03","weapons":["weapon_infected_swarm_silver_L04_01","weapon_infected_burst_silver_L04_01"]},{"id":"weapon_group_enemy_infected_L02_01","weapons":["weapon_infected_spore_silver_L02_01"]},{"id":"weapon_group_enemy_infected_L03_01","weapons":["weapon_infected_spore_silver_L03_01","weapon_infected_swarm_silver_L03_01"]},{"id":"weapon_group_enemy_infected_L08_03","weapons":["weapon_infected_swarm_silver_L08_01","weapon_infected_burst_silver_L08_01","weapon_infected_acid_silver_L08_01","weapon_infected_tendril_silver_L08_01"]},{"id":"weapon_group_enemy_infected_L09_03","weapons":["weapon_infected_swarm_silver_L09_01","weapon_infected_burst_silver_L09_01","weapon_infected_acid_silver_L09_01","weapon_infected_tendril_silver_L09_01","weapon_infected_spore_silver_L09_01"]},{"id":"weapon_group_enemy_infected_L05_04","weapons":["weapon_infected_tendril_silver_L05_01","weapon_infected_spore_silver_L05_01","weapon_infected_swarm_silver_L05_01"]},{"id":"weapon_group_enemy_infected_L04_04","weapons":["weapon_infected_tendril_silver_L04_01","weapon_infected_spore_silver_L04_01"]},{"id":"weapon_group_enemy_infected_L08_01","weapons":["weapon_infected_spore_silver_L08_01","weapon_infected_swarm_silver_L08_01","weapon_infected_burst_silver_L08_01","weapon_infected_acid_silver_L08_01"]},{"id":"weapon_group_enemy_infected_L09_01","weapons":["weapon_infected_spore_silver_L09_01","weapon_infected_swarm_silver_L09_01","weapon_infected_burst_silver_L09_01","weapon_infected_acid_silver_L09_01","weapon_infected_tendril_silver_L09_01"]},{"id":"weapon_group_enemy_infected_L02_03","weapons":["weapon_infected_swarm_silver_L02_01"]},{"id":"weapon_group_enemy_infected_L03_03","weapons":["weapon_infected_swarm_silver_L03_01","weapon_infected_burst_silver_L03_01"]},{"id":"weapon_group_enemy_infected_L05_02","weapons":["weapon_infected_acid_silver_L05_01","weapon_infected_tendril_silver_L05_01","weapon_infected_spore_silver_L05_01"]},{"id":"weapon_group_enemy_infected_L04_02","weapons":["weapon_infected_acid_silver_L04_01","weapon_infected_tendril_silver_L04_01"]},{"id":"weapon_group_enemy_infected_L08_05","weapons":["weapon_infected_burst_silver_L08_01","weapon_infected_acid_silver_L08_01","weapon_infected_tendril_silver_L08_01","weapon_infected_spore_silver_L08_01"]},{"id":"weapon_group_enemy_infected_L09_05","weapons":["weapon_infected_burst_silver_L09_01","weapon_infected_acid_silver_L09_01","weapon_infected_tendril_silver_L09_01","weapon_infected_spore_silver_L09_01","weapon_infected_swarm_silver_L09_01"]},{"id":"weapon_group_enemy_infected_L02_05","weapons":["weapon_infected_burst_silver_L02_01"]},{"id":"weapon_group_enemy_infected_L03_05","weapons":["weapon_infected_burst_silver_L03_01","weapon_infected_acid_silver_L03_01"]},{"id":"weapon_group_enemy_ancient_L05_01","weapons":["weapon_ancient_plasma_silver_L05_01","weapon_ancient_singularity_silver_L05_01","weapon_ancient_orb_silver_L05_01"]},{"id":"weapon_group_enemy_ancient_L04_01","weapons":["weapon_ancient_plasma_silver_L04_01","weapon_ancient_singularity_silver_L04_01"]},{"id":"weapon_group_enemy_ancient_L02_04","weapons":["weapon_ancient_shard_volley_silver_L02_01"]},{"id":"weapon_group_enemy_ancient_L03_04","weapons":["weapon_ancient_shard_volley_silver_L03_01","weapon_ancient_plasma_silver_L03_01"]},{"id":"weapon_group_enemy_ancient_L08_04","weapons":["weapon_ancient_shard_volley_silver_L08_01","weapon_ancient_plasma_silver_L08_01","weapon_ancient_singularity_silver_L08_01","weapon_ancient_orb_silver_L08_01"]},{"id":"weapon_group_enemy_ancient_L09_04","weapons":["weapon_ancient_shard_volley_silver_L09_01","weapon_ancient_plasma_silver_L09_01","weapon_ancient_singularity_silver_L09_01","weapon_ancient_orb_silver_L09_01","weapon_ancient_lance_silver_L09_01"]},{"id":"weapon_group_enemy_ancient_L05_03","weapons":["weapon_ancient_singularity_silver_L05_01","weapon_ancient_orb_silver_L05_01","weapon_ancient_lance_silver_L05_01"]},{"id":"weapon_group_enemy_ancient_L04_03","weapons":["weapon_ancient_singularity_silver_L04_01","weapon_ancient_orb_silver_L04_01"]},{"id":"weapon_group_enemy_ancient_L02_02","weapons":["weapon_ancient_lance_silver_L02_01"]},{"id":"weapon_group_enemy_ancient_L03_02","weapons":["weapon_ancient_lance_silver_L03_01","weapon_ancient_shard_volley_silver_L03_01"]},{"id":"weapon_group_enemy_ancient_L05_05","weapons":["weapon_ancient_orb_silver_L05_01","weapon_ancient_lance_silver_L05_01","weapon_ancient_shard_volley_silver_L05_01"]},{"id":"weapon_group_enemy_ancient_L04_05","weapons":["weapon_ancient_orb_silver_L04_01","weapon_ancient_lance_silver_L04_01"]},{"id":"weapon_group_enemy_ancient_L08_02","weapons":["weapon_ancient_lance_silver_L08_01","weapon_ancient_shard_volley_silver_L08_01","weapon_ancient_plasma_silver_L08_01","weapon_ancient_singularity_silver_L08_01"]},{"id":"weapon_group_enemy_ancient_L09_02","weapons":["weapon_ancient_lance_silver_L09_01","weapon_ancient_shard_volley_silver_L09_01","weapon_ancient_plasma_silver_L09_01","weapon_ancient_singularity_silver_L09_01","weapon_ancient_orb_silver_L09_01"]},{"id":"weapon_group_enemy_ancient_L05_02","weapons":["weapon_ancient_lance_silver_L05_01","weapon_ancient_shard_volley_silver_L05_01","weapon_ancient_plasma_silver_L05_01"]},{"id":"weapon_group_enemy_ancient_L04_02","weapons":["weapon_ancient_lance_silver_L04_01","weapon_ancient_shard_volley_silver_L04_01"]},{"id":"weapon_group_enemy_ancient_L08_05","weapons":["weapon_ancient_orb_silver_L08_01","weapon_ancient_lance_silver_L08_01","weapon_ancient_shard_volley_silver_L08_01","weapon_ancient_plasma_silver_L08_01"]},{"id":"weapon_group_enemy_ancient_L09_05","weapons":["weapon_ancient_orb_silver_L09_01","weapon_ancient_lance_silver_L09_01","weapon_ancient_shard_volley_silver_L09_01","weapon_ancient_plasma_silver_L09_01","weapon_ancient_singularity_silver_L09_01"]},{"id":"weapon_group_enemy_ancient_L02_05","weapons":["weapon_ancient_orb_silver_L02_01"]},{"id":"weapon_group_enemy_ancient_L03_05","weapons":["weapon_ancient_orb_silver_L03_01","weapon_ancient_lance_silver_L03_01"]},{"id":"weapon_group_enemy_ancient_L02_01","weapons":["weapon_ancient_plasma_silver_L02_01"]},{"id":"weapon_group_enemy_ancient_L03_01","weapons":["weapon_ancient_plasma_silver_L03_01","weapon_ancient_singularity_silver_L03_01"]},{"id":"weapon_group_enemy_ancient_L08_03","weapons":["weapon_ancient_singularity_silver_L08_01","weapon_ancient_orb_silver_L08_01","weapon_ancient_lance_silver_L08_01","weapon_ancient_shard_volley_silver_L08_01"]},{"id":"weapon_group_enemy_ancient_L09_03","weapons":["weapon_ancient_singularity_silver_L09_01","weapon_ancient_orb_silver_L09_01","weapon_ancient_lance_silver_L09_01","weapon_ancient_shard_volley_silver_L09_01","weapon_ancient_plasma_silver_L09_01"]},{"id":"weapon_group_enemy_ancient_L05_04","weapons":["weapon_ancient_shard_volley_silver_L05_01","weapon_ancient_plasma_silver_L05_01","weapon_ancient_singularity_silver_L05_01"]},{"id":"weapon_group_enemy_ancient_L04_04","weapons":["weapon_ancient_shard_volley_silver_L04_01","weapon_ancient_plasma_silver_L04_01"]},{"id":"weapon_group_enemy_ancient_L08_01","weapons":["weapon_ancient_plasma_silver_L08_01","weapon_ancient_singularity_silver_L08_01","weapon_ancient_orb_silver_L08_01","weapon_ancient_lance_silver_L08_01"]},{"id":"weapon_group_enemy_ancient_L09_01","weapons":["weapon_ancient_plasma_silver_L09_01","weapon_ancient_singularity_silver_L09_01","weapon_ancient_orb_silver_L09_01","weapon_ancient_lance_silver_L09_01","weapon_ancient_shard_volley_silver_L09_01"]},{"id":"weapon_group_enemy_ancient_L02_03","weapons":["weapon_ancient_singularity_silver_L02_01"]},{"id":"weapon_group_enemy_ancient_L03_03","weapons":["weapon_ancient_singularity_silver_L03_01","weapon_ancient_orb_silver_L03_01"]},{"id":"weapon_group_enemy_ancient_L06_05","weapons":["weapon_ancient_orb_silver_L06_01","weapon_ancient_lance_silver_L06_01","weapon_ancient_shard_volley_silver_L06_01"]},{"id":"weapon_group_enemy_ancient_L10_03","weapons":["weapon_ancient_singularity_silver_L10_01","weapon_ancient_orb_silver_L10_01","weapon_ancient_lance_silver_L10_01","weapon_ancient_shard_volley_silver_L10_01","weapon_ancient_plasma_silver_L10_01"]},{"id":"weapon_group_enemy_ancient_L07_05","weapons":["weapon_ancient_orb_silver_L07_01","weapon_ancient_lance_silver_L07_01","weapon_ancient_shard_volley_silver_L07_01","weapon_ancient_plasma_silver_L07_01"]},{"id":"weapon_group_enemy_ancient_L10_01","weapons":["weapon_ancient_plasma_silver_L10_01","weapon_ancient_singularity_silver_L10_01","weapon_ancient_orb_silver_L10_01","weapon_ancient_lance_silver_L10_01","weapon_ancient_shard_volley_silver_L10_01"]},{"id":"weapon_group_enemy_ancient_L01_02","weapons":["weapon_ancient_lance_silver_L01_01"]},{"id":"weapon_group_enemy_ancient_L06_03","weapons":["weapon_ancient_singularity_silver_L06_01","weapon_ancient_orb_silver_L06_01","weapon_ancient_lance_silver_L06_01"]},{"id":"weapon_group_enemy_ancient_L10_05","weapons":["weapon_ancient_orb_silver_L10_01","weapon_ancient_lance_silver_L10_01","weapon_ancient_shard_volley_silver_L10_01","weapon_ancient_plasma_silver_L10_01","weapon_ancient_singularity_silver_L10_01"]},{"id":"weapon_group_enemy_ancient_L07_03","weapons":["weapon_ancient_singularity_silver_L07_01","weapon_ancient_orb_silver_L07_01","weapon_ancient_lance_silver_L07_01","weapon_ancient_shard_volley_silver_L07_01"]},{"id":"weapon_group_enemy_ancient_L06_01","weapons":["weapon_ancient_plasma_silver_L06_01","weapon_ancient_singularity_silver_L06_01","weapon_ancient_orb_silver_L06_01"]},{"id":"weapon_group_enemy_ancient_L07_01","weapons":["weapon_ancient_plasma_silver_L07_01","weapon_ancient_singularity_silver_L07_01","weapon_ancient_orb_silver_L07_01","weapon_ancient_lance_silver_L07_01"]},{"id":"weapon_group_enemy_ancient_L01_04","weapons":["weapon_ancient_shard_volley_silver_L01_01"]},{"id":"weapon_group_enemy_ancient_L01_03","weapons":["weapon_ancient_singularity_silver_L01_01"]},{"id":"weapon_group_enemy_ancient_L01_01","weapons":["weapon_ancient_plasma_silver_L01_01"]},{"id":"weapon_group_enemy_ancient_L06_04","weapons":["weapon_ancient_shard_volley_silver_L06_01","weapon_ancient_plasma_silver_L06_01","weapon_ancient_singularity_silver_L06_01"]},{"id":"weapon_group_enemy_ancient_L07_04","weapons":["weapon_ancient_shard_volley_silver_L07_01","weapon_ancient_plasma_silver_L07_01","weapon_ancient_singularity_silver_L07_01","weapon_ancient_orb_silver_L07_01"]},{"id":"weapon_group_enemy_ancient_L10_02","weapons":["weapon_ancient_lance_silver_L10_01","weapon_ancient_shard_volley_silver_L10_01","weapon_ancient_plasma_silver_L10_01","weapon_ancient_singularity_silver_L10_01","weapon_ancient_orb_silver_L10_01"]},{"id":"weapon_group_enemy_ancient_L01_05","weapons":["weapon_ancient_orb_silver_L01_01"]},{"id":"weapon_group_enemy_ancient_L06_02","weapons":["weapon_ancient_lance_silver_L06_01","weapon_ancient_shard_volley_silver_L06_01","weapon_ancient_plasma_silver_L06_01"]},{"id":"weapon_group_enemy_ancient_L07_02","weapons":["weapon_ancient_lance_silver_L07_01","weapon_ancient_shard_volley_silver_L07_01","weapon_ancient_plasma_silver_L07_01","weapon_ancient_singularity_silver_L07_01"]},{"id":"weapon_group_enemy_ancient_L10_04","weapons":["weapon_ancient_shard_volley_silver_L10_01","weapon_ancient_plasma_silver_L10_01","weapon_ancient_singularity_silver_L10_01","weapon_ancient_orb_silver_L10_01","weapon_ancient_lance_silver_L10_01"]},{"id":"weapon_group_enemy_ai_L05_05","weapons":["weapon_ai_disruptor_silver_L05_01","weapon_ai_core_bolt_silver_L05_01","weapon_ai_swarm_missile_silver_L05_01"]},{"id":"weapon_group_enemy_ai_L04_05","weapons":["weapon_ai_disruptor_silver_L04_01","weapon_ai_core_bolt_silver_L04_01"]},{"id":"weapon_group_enemy_ai_L08_02","weapons":["weapon_ai_core_bolt_silver_L08_01","weapon_ai_swarm_missile_silver_L08_01","weapon_ai_laser_silver_L08_01","weapon_ai_pulse_silver_L08_01"]},{"id":"weapon_group_enemy_ai_L09_02","weapons":["weapon_ai_core_bolt_silver_L09_01","weapon_ai_swarm_missile_silver_L09_01","weapon_ai_laser_silver_L09_01","weapon_ai_pulse_silver_L09_01","weapon_ai_disruptor_silver_L09_01"]},{"id":"weapon_group_enemy_ai_L02_02","weapons":["weapon_ai_core_bolt_silver_L02_01"]},{"id":"weapon_group_enemy_ai_L03_02","weapons":["weapon_ai_core_bolt_silver_L03_01","weapon_ai_swarm_missile_silver_L03_01"]},{"id":"weapon_group_enemy_ai_L08_04","weapons":["weapon_ai_swarm_missile_silver_L08_01","weapon_ai_laser_silver_L08_01","weapon_ai_pulse_silver_L08_01","weapon_ai_disruptor_silver_L08_01"]},{"id":"weapon_group_enemy_ai_L09_04","weapons":["weapon_ai_swarm_missile_silver_L09_01","weapon_ai_laser_silver_L09_01","weapon_ai_pulse_silver_L09_01","weapon_ai_disruptor_silver_L09_01","weapon_ai_core_bolt_silver_L09_01"]},{"id":"weapon_group_enemy_ai_L05_03","weapons":["weapon_ai_pulse_silver_L05_01","weapon_ai_disruptor_silver_L05_01","weapon_ai_core_bolt_silver_L05_01"]},{"id":"weapon_group_enemy_ai_L04_03","weapons":["weapon_ai_pulse_silver_L04_01","weapon_ai_disruptor_silver_L04_01"]},{"id":"weapon_group_enemy_ai_L02_04","weapons":["weapon_ai_swarm_missile_silver_L02_01"]},{"id":"weapon_group_enemy_ai_L03_04","weapons":["weapon_ai_swarm_missile_silver_L03_01","weapon_ai_laser_silver_L03_01"]},{"id":"weapon_group_enemy_ai_L05_01","weapons":["weapon_ai_laser_silver_L05_01","weapon_ai_pulse_silver_L05_01","weapon_ai_disruptor_silver_L05_01"]},{"id":"weapon_group_enemy_ai_L04_01","weapons":["weapon_ai_laser_silver_L04_01","weapon_ai_pulse_silver_L04_01"]},{"id":"weapon_group_enemy_ai_L02_03","weapons":["weapon_ai_pulse_silver_L02_01"]},{"id":"weapon_group_enemy_ai_L03_03","weapons":["weapon_ai_pulse_silver_L03_01","weapon_ai_disruptor_silver_L03_01"]},{"id":"weapon_group_enemy_ai_L08_01","weapons":["weapon_ai_laser_silver_L08_01","weapon_ai_pulse_silver_L08_01","weapon_ai_disruptor_silver_L08_01","weapon_ai_core_bolt_silver_L08_01"]},{"id":"weapon_group_enemy_ai_L09_01","weapons":["weapon_ai_laser_silver_L09_01","weapon_ai_pulse_silver_L09_01","weapon_ai_disruptor_silver_L09_01","weapon_ai_core_bolt_silver_L09_01","weapon_ai_swarm_missile_silver_L09_01"]},{"id":"weapon_group_enemy_ai_L08_03","weapons":["weapon_ai_pulse_silver_L08_01","weapon_ai_disruptor_silver_L08_01","weapon_ai_core_bolt_silver_L08_01","weapon_ai_swarm_missile_silver_L08_01"]},{"id":"weapon_group_enemy_ai_L09_03","weapons":["weapon_ai_pulse_silver_L09_01","weapon_ai_disruptor_silver_L09_01","weapon_ai_core_bolt_silver_L09_01","weapon_ai_swarm_missile_silver_L09_01","weapon_ai_laser_silver_L09_01"]},{"id":"weapon_group_enemy_ai_L05_04","weapons":["weapon_ai_swarm_missile_silver_L05_01","weapon_ai_laser_silver_L05_01","weapon_ai_pulse_silver_L05_01"]},{"id":"weapon_group_enemy_ai_L04_04","weapons":["weapon_ai_swarm_missile_silver_L04_01","weapon_ai_laser_silver_L04_01"]},{"id":"weapon_group_enemy_ai_L02_01","weapons":["weapon_ai_laser_silver_L02_01"]},{"id":"weapon_group_enemy_ai_L03_01","weapons":["weapon_ai_laser_silver_L03_01","weapon_ai_pulse_silver_L03_01"]},{"id":"weapon_group_enemy_ai_L02_05","weapons":["weapon_ai_disruptor_silver_L02_01"]},{"id":"weapon_group_enemy_ai_L03_05","weapons":["weapon_ai_disruptor_silver_L03_01","weapon_ai_core_bolt_silver_L03_01"]},{"id":"weapon_group_enemy_ai_L05_02","weapons":["weapon_ai_core_bolt_silver_L05_01","weapon_ai_swarm_missile_silver_L05_01","weapon_ai_laser_silver_L05_01"]},{"id":"weapon_group_enemy_ai_L04_02","weapons":["weapon_ai_core_bolt_silver_L04_01","weapon_ai_swarm_missile_silver_L04_01"]},{"id":"weapon_group_enemy_ai_L08_05","weapons":["weapon_ai_disruptor_silver_L08_01","weapon_ai_core_bolt_silver_L08_01","weapon_ai_swarm_missile_silver_L08_01","weapon_ai_laser_silver_L08_01"]},{"id":"weapon_group_enemy_ai_L09_05","weapons":["weapon_ai_disruptor_silver_L09_01","weapon_ai_core_bolt_silver_L09_01","weapon_ai_swarm_missile_silver_L09_01","weapon_ai_laser_silver_L09_01","weapon_ai_pulse_silver_L09_01"]},{"id":"weapon_group_enemy_ai_L01_04","weapons":["weapon_ai_swarm_missile_silver_L01_01"]},{"id":"weapon_group_enemy_ai_L06_01","weapons":["weapon_ai_laser_silver_L06_01","weapon_ai_pulse_silver_L06_01","weapon_ai_disruptor_silver_L06_01"]},{"id":"weapon_group_enemy_ai_L07_01","weapons":["weapon_ai_laser_silver_L07_01","weapon_ai_pulse_silver_L07_01","weapon_ai_disruptor_silver_L07_01","weapon_ai_core_bolt_silver_L07_01"]},{"id":"weapon_group_enemy_ai_L06_03","weapons":["weapon_ai_pulse_silver_L06_01","weapon_ai_disruptor_silver_L06_01","weapon_ai_core_bolt_silver_L06_01"]},{"id":"weapon_group_enemy_ai_L10_05","weapons":["weapon_ai_disruptor_silver_L10_01","weapon_ai_core_bolt_silver_L10_01","weapon_ai_swarm_missile_silver_L10_01","weapon_ai_laser_silver_L10_01","weapon_ai_pulse_silver_L10_01"]},{"id":"weapon_group_enemy_ai_L07_03","weapons":["weapon_ai_pulse_silver_L07_01","weapon_ai_disruptor_silver_L07_01","weapon_ai_core_bolt_silver_L07_01","weapon_ai_swarm_missile_silver_L07_01"]},{"id":"weapon_group_enemy_ai_L01_02","weapons":["weapon_ai_core_bolt_silver_L01_01"]},{"id":"weapon_group_enemy_ai_L10_01","weapons":["weapon_ai_laser_silver_L10_01","weapon_ai_pulse_silver_L10_01","weapon_ai_disruptor_silver_L10_01","weapon_ai_core_bolt_silver_L10_01","weapon_ai_swarm_missile_silver_L10_01"]},{"id":"weapon_group_enemy_ai_L06_05","weapons":["weapon_ai_disruptor_silver_L06_01","weapon_ai_core_bolt_silver_L06_01","weapon_ai_swarm_missile_silver_L06_01"]},{"id":"weapon_group_enemy_ai_L10_03","weapons":["weapon_ai_pulse_silver_L10_01","weapon_ai_disruptor_silver_L10_01","weapon_ai_core_bolt_silver_L10_01","weapon_ai_swarm_missile_silver_L10_01","weapon_ai_laser_silver_L10_01"]},{"id":"weapon_group_enemy_ai_L07_05","weapons":["weapon_ai_disruptor_silver_L07_01","weapon_ai_core_bolt_silver_L07_01","weapon_ai_swarm_missile_silver_L07_01","weapon_ai_laser_silver_L07_01"]},{"id":"weapon_group_enemy_ai_L06_02","weapons":["weapon_ai_core_bolt_silver_L06_01","weapon_ai_swarm_missile_silver_L06_01","weapon_ai_laser_silver_L06_01"]},{"id":"weapon_group_enemy_ai_L07_02","weapons":["weapon_ai_core_bolt_silver_L07_01","weapon_ai_swarm_missile_silver_L07_01","weapon_ai_laser_silver_L07_01","weapon_ai_pulse_silver_L07_01"]},{"id":"weapon_group_enemy_ai_L10_04","weapons":["weapon_ai_swarm_missile_silver_L10_01","weapon_ai_laser_silver_L10_01","weapon_ai_pulse_silver_L10_01","weapon_ai_disruptor_silver_L10_01","weapon_ai_core_bolt_silver_L10_01"]},{"id":"weapon_group_enemy_ai_L01_05","weapons":["weapon_ai_disruptor_silver_L01_01"]},{"id":"weapon_group_enemy_ai_L06_04","weapons":["weapon_ai_swarm_missile_silver_L06_01","weapon_ai_laser_silver_L06_01","weapon_ai_pulse_silver_L06_01"]},{"id":"weapon_group_enemy_ai_L07_04","weapons":["weapon_ai_swarm_missile_silver_L07_01","weapon_ai_laser_silver_L07_01","weapon_ai_pulse_silver_L07_01","weapon_ai_disruptor_silver_L07_01"]},{"id":"weapon_group_enemy_ai_L10_02","weapons":["weapon_ai_core_bolt_silver_L10_01","weapon_ai_swarm_missile_silver_L10_01","weapon_ai_laser_silver_L10_01","weapon_ai_pulse_silver_L10_01","weapon_ai_disruptor_silver_L10_01"]},{"id":"weapon_group_enemy_ai_L01_01","weapons":["weapon_ai_laser_silver_L01_01"]},{"id":"weapon_group_enemy_ai_L01_03","weapons":["weapon_ai_pulse_silver_L01_01"]}],
+  "numericalStatus": "ASSUMPTION",
+  "profileInputs": {
+    "npcNominals": [
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70
+    ],
+    "playerNominals": [
+      50,
+      54,
+      56,
+      58,
+      60,
+      62,
+      64,
+      66,
+      68,
+      70
+    ],
+    "enemyDefenseCurve": [
+      338,
+      413,
+      958,
+      1096,
+      1863,
+      2081,
+      3110,
+      3410,
+      4731,
+      5132
+    ],
+    "defenseMargins": {
+      "3": 0.87,
+      "4": 0.885
+    },
+    "name": "integer-growth-trial-2026-12-01"
+  },
+  "weapons": [
+    {
+      "id": "weapon_infected_tendril_silver_L10_01",
+      "shots": 14,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L10_01.asset"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L03_01",
+      "shots": 3,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L02_01",
+      "shots": 2,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L02_01.asset"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L05_01",
+      "shots": 5,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L05_01.asset"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L04_01",
+      "shots": 4,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L09_01",
+      "shots": 9,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L09_01.asset"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L08_01",
+      "shots": 8,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L08_01.asset"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L08_01",
+      "shots": 8,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L08_01.asset"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L09_01",
+      "shots": 9,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L09_01.asset"
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L06_01",
+      "shots": 10,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L06_01.asset"
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L07_01",
+      "shots": 11,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L07_01.asset"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L04_01",
+      "shots": 4,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L05_01",
+      "shots": 5,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L05_01.asset"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L02_01",
+      "shots": 2,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L02_01.asset"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L03_01",
+      "shots": 3,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L01_01",
+      "shots": 5,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L01_01.asset"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L03_01",
+      "shots": 3,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L02_01",
+      "shots": 2,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L02_01.asset"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L05_01",
+      "shots": 5,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L05_01.asset"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L04_01",
+      "shots": 4,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L09_01",
+      "shots": 9,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L09_01.asset"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L08_01",
+      "shots": 8,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L08_01.asset"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L04_01",
+      "shots": 4,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L05_01",
+      "shots": 5,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L05_01.asset"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L02_01",
+      "shots": 2,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L02_01.asset"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L03_01",
+      "shots": 3,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L08_01",
+      "shots": 8,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L08_01.asset"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L09_01",
+      "shots": 9,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L09_01.asset"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L01_01",
+      "shots": 1,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L01_01.asset"
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L05_01",
+      "shots": 9,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L05_01.asset"
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L04_01",
+      "shots": 8,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L07_01",
+      "shots": 7,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L07_01.asset"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L10_01",
+      "shots": 10,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L10_01.asset"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L06_01",
+      "shots": 6,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L06_01.asset"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L01_01",
+      "shots": 1,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L01_01.asset"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L06_01",
+      "shots": 6,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L06_01.asset"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L10_01",
+      "shots": 10,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L10_01.asset"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L07_01",
+      "shots": 7,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L07_01.asset"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L10_01",
+      "shots": 10,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L10_01.asset"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L07_01",
+      "shots": 7,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L07_01.asset"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L06_01",
+      "shots": 6,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L06_01.asset"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L01_01",
+      "shots": 1,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L01_01.asset"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L06_01",
+      "shots": 6,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L06_01.asset"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L07_01",
+      "shots": 7,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L07_01.asset"
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L08_01",
+      "shots": 12,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L08_01.asset"
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L09_01",
+      "shots": 13,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L09_01.asset"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L10_01",
+      "shots": 10,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L10_01.asset"
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L02_01",
+      "shots": 6,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L02_01.asset"
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L03_01",
+      "shots": 7,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L01_01",
+      "shots": 1,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L01_01.asset"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L10_01",
+      "shots": 10,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L10_01.asset"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L01_01",
+      "shots": 1,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L01_01.asset"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L01_01",
+      "shots": 1,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L01_01.asset"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L10_01",
+      "shots": 10,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L10_01.asset"
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L01_01",
+      "shots": 5,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L01_01.asset"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L06_01",
+      "shots": 6,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L06_01.asset"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L07_01",
+      "shots": 7,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L07_01.asset"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L06_01",
+      "shots": 6,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L06_01.asset"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L07_01",
+      "shots": 7,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L07_01.asset"
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L06_01",
+      "shots": 10,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L06_01.asset"
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L07_01",
+      "shots": 11,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L07_01.asset"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L10_01",
+      "shots": 10,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L10_01.asset"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L01_01",
+      "shots": 1,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L01_01.asset"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L01_01",
+      "shots": 1,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L01_01.asset"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L10_01",
+      "shots": 10,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L10_01.asset"
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L10_01",
+      "shots": 14,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L10_01.asset"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L07_01",
+      "shots": 7,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L07_01.asset"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L06_01",
+      "shots": 6,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L06_01.asset"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L06_01",
+      "shots": 6,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L06_01.asset"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L07_01",
+      "shots": 7,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L07_01.asset"
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L08_01",
+      "shots": 12,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L08_01.asset"
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L09_01",
+      "shots": 13,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L09_01.asset"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L05_01",
+      "shots": 5,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L05_01.asset"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L04_01",
+      "shots": 4,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L02_01",
+      "shots": 6,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L02_01.asset"
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L03_01",
+      "shots": 7,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L05_01",
+      "shots": 5,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L05_01.asset"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L04_01",
+      "shots": 4,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L02_01",
+      "shots": 2,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L02_01.asset"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L03_01",
+      "shots": 3,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L09_01",
+      "shots": 9,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L09_01.asset"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L08_01",
+      "shots": 8,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L08_01.asset"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L08_01",
+      "shots": 8,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L08_01.asset"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L09_01",
+      "shots": 9,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L09_01.asset"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L03_01",
+      "shots": 3,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L02_01",
+      "shots": 2,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L02_01.asset"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L05_01",
+      "shots": 5,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L05_01.asset"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L04_01",
+      "shots": 4,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L04_01",
+      "shots": 4,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L05_01",
+      "shots": 5,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L05_01.asset"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L02_01",
+      "shots": 2,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L02_01.asset"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L03_01",
+      "shots": 3,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L08_01",
+      "shots": 8,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L08_01.asset"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L09_01",
+      "shots": 9,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L09_01.asset"
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L05_01",
+      "shots": 9,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L05_01.asset"
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L04_01",
+      "shots": 8,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L08_01",
+      "shots": 8,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L08_01.asset"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L09_01",
+      "shots": 9,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L09_01.asset"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L02_01",
+      "shots": 2,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L02_01.asset"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L03_01",
+      "shots": 3,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_bronze_L10_01",
+      "shots": 14,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L10_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_gold_L07_01",
+      "shots": 7,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L07_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_gold_L06_01",
+      "shots": 6,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L06_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_silver_L01_01",
+      "shots": 5,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L01_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_gold_L02_01",
+      "shots": 2,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L02_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_gold_L03_01",
+      "shots": 3,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L03_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_gold_L10_01",
+      "shots": 10,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L10_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_gold_L03_01",
+      "shots": 3,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L03_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_gold_L02_01",
+      "shots": 2,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L02_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_silver_L07_01",
+      "shots": 7,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L07_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_silver_L06_01",
+      "shots": 6,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L06_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L02_01",
+      "shots": 2,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L02_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L03_01",
+      "shots": 3,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_gold_L08_01",
+      "shots": 8,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L08_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_gold_L09_01",
+      "shots": 9,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L09_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_bronze_L06_01",
+      "shots": 6,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L06_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_bronze_L07_01",
+      "shots": 7,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L07_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_silver_L04_01",
+      "shots": 4,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_silver_L05_01",
+      "shots": 5,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L05_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L08_01",
+      "shots": 8,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L08_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L09_01",
+      "shots": 9,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L09_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_gold_L05_01",
+      "shots": 9,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L05_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_gold_L04_01",
+      "shots": 8,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L04_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_gold_L09_01",
+      "shots": 9,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L09_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_gold_L08_01",
+      "shots": 8,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L08_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_gold_L07_01",
+      "shots": 7,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L07_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_gold_L06_01",
+      "shots": 6,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L06_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_bronze_L06_01",
+      "shots": 10,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L06_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_bronze_L07_01",
+      "shots": 11,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L07_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_gold_L10_01",
+      "shots": 10,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L10_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_bronze_L08_01",
+      "shots": 8,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L08_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_bronze_L09_01",
+      "shots": 9,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L09_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_bronze_L04_01",
+      "shots": 4,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L04_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_bronze_L05_01",
+      "shots": 5,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L05_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_silver_L10_01",
+      "shots": 10,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L10_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_bronze_L01_01",
+      "shots": 1,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L01_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_bronze_L10_01",
+      "shots": 10,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L10_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_silver_L01_01",
+      "shots": 1,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L01_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_bronze_L02_01",
+      "shots": 2,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L02_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_bronze_L03_01",
+      "shots": 3,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L03_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_gold_L01_01",
+      "shots": 1,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L01_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_bronze_L01_01",
+      "shots": 5,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L01_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_silver_L10_01",
+      "shots": 14,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L10_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_bronze_L03_01",
+      "shots": 3,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L03_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_bronze_L02_01",
+      "shots": 2,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L02_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_bronze_L06_01",
+      "shots": 6,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L06_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_bronze_L07_01",
+      "shots": 7,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L07_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_silver_L07_01",
+      "shots": 7,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L07_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_silver_L06_01",
+      "shots": 6,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L06_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_bronze_L05_01",
+      "shots": 5,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L05_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_bronze_L04_01",
+      "shots": 4,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L04_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_bronze_L09_01",
+      "shots": 9,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L09_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_bronze_L08_01",
+      "shots": 8,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L08_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_silver_L07_01",
+      "shots": 11,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L07_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_silver_L06_01",
+      "shots": 10,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L06_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_gold_L01_01",
+      "shots": 1,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L01_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_gold_L05_01",
+      "shots": 5,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L05_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_gold_L04_01",
+      "shots": 4,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L04_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_gold_L04_01",
+      "shots": 4,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L04_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_gold_L05_01",
+      "shots": 5,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L05_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_gold_L08_01",
+      "shots": 12,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L08_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_gold_L09_01",
+      "shots": 13,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L09_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_silver_L09_01",
+      "shots": 9,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L09_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_silver_L08_01",
+      "shots": 8,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L08_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_silver_L01_01",
+      "shots": 1,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L01_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_bronze_L10_01",
+      "shots": 10,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L10_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L05_01",
+      "shots": 5,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L05_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L04_01",
+      "shots": 4,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_bronze_L01_01",
+      "shots": 1,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L01_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_silver_L10_01",
+      "shots": 10,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L10_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_silver_L03_01",
+      "shots": 3,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_silver_L02_01",
+      "shots": 2,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L02_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_gold_L02_01",
+      "shots": 6,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L02_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_gold_L03_01",
+      "shots": 7,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L03_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_silver_L03_01",
+      "shots": 3,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_silver_L02_01",
+      "shots": 2,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L02_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_gold_L10_01",
+      "shots": 14,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L10_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_bronze_L08_01",
+      "shots": 8,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L08_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_bronze_L09_01",
+      "shots": 9,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L09_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_bronze_L01_01",
+      "shots": 1,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L01_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_silver_L10_01",
+      "shots": 10,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L10_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_gold_L04_01",
+      "shots": 4,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L04_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_gold_L05_01",
+      "shots": 5,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L05_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_bronze_L05_01",
+      "shots": 9,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L05_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_bronze_L04_01",
+      "shots": 8,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L04_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_silver_L09_01",
+      "shots": 9,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L09_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_silver_L08_01",
+      "shots": 8,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L08_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_bronze_L02_01",
+      "shots": 2,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L02_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_bronze_L03_01",
+      "shots": 3,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L03_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_bronze_L07_01",
+      "shots": 7,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L07_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_bronze_L06_01",
+      "shots": 6,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L06_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_silver_L09_01",
+      "shots": 13,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L09_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_silver_L08_01",
+      "shots": 12,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L08_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_bronze_L05_01",
+      "shots": 5,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L05_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_bronze_L04_01",
+      "shots": 4,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L04_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_silver_L07_01",
+      "shots": 7,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L07_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_silver_L06_01",
+      "shots": 6,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L06_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_gold_L06_01",
+      "shots": 10,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L06_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_gold_L07_01",
+      "shots": 11,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L07_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_silver_L03_01",
+      "shots": 7,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_gold_L04_01",
+      "shots": 4,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L04_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_gold_L05_01",
+      "shots": 5,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L05_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_silver_L02_01",
+      "shots": 6,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L02_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_gold_L01_01",
+      "shots": 1,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L01_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_gold_L01_01",
+      "shots": 1,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L01_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L01_01",
+      "shots": 1,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L01_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_silver_L04_01",
+      "shots": 4,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_silver_L05_01",
+      "shots": 5,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L05_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_bronze_L10_01",
+      "shots": 10,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L10_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_bronze_L02_01",
+      "shots": 2,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L02_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_bronze_L03_01",
+      "shots": 3,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L03_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_gold_L09_01",
+      "shots": 9,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L09_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_gold_L08_01",
+      "shots": 8,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L08_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_silver_L09_01",
+      "shots": 9,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L09_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_silver_L08_01",
+      "shots": 8,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L08_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_bronze_L10_01",
+      "shots": 10,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L10_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_silver_L01_01",
+      "shots": 1,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L01_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_gold_L01_01",
+      "shots": 5,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L01_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_gold_L03_01",
+      "shots": 3,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L03_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_silver_L04_01",
+      "shots": 8,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_silver_L05_01",
+      "shots": 9,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L05_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_gold_L02_01",
+      "shots": 2,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L02_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_bronze_L08_01",
+      "shots": 8,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L08_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_bronze_L09_01",
+      "shots": 9,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L09_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_gold_L06_01",
+      "shots": 6,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L06_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_gold_L07_01",
+      "shots": 7,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L07_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_gold_L07_01",
+      "shots": 7,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L07_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_gold_L06_01",
+      "shots": 6,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L06_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L06_01",
+      "shots": 6,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L06_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L07_01",
+      "shots": 7,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L07_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_silver_L03_01",
+      "shots": 3,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_silver_L02_01",
+      "shots": 2,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L02_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_bronze_L08_01",
+      "shots": 12,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L08_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_bronze_L09_01",
+      "shots": 13,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L09_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_silver_L04_01",
+      "shots": 4,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_silver_L05_01",
+      "shots": 5,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L05_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_gold_L09_01",
+      "shots": 9,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L09_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_gold_L08_01",
+      "shots": 8,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L08_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_bronze_L06_01",
+      "shots": 6,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L06_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_bronze_L07_01",
+      "shots": 7,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L07_01.asset"
+    },
+    {
+      "id": "weapon_common_wave_cannon_gold_L10_01",
+      "shots": 10,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L10_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_gold_L03_01",
+      "shots": 3,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L03_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_gold_L02_01",
+      "shots": 2,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L02_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_bronze_L02_01",
+      "shots": 6,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L02_01.asset"
+    },
+    {
+      "id": "weapon_common_laser_bronze_L03_01",
+      "shots": 7,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L03_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L10_01",
+      "shots": 10,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L10_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_bronze_L05_01",
+      "shots": 5,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L05_01.asset"
+    },
+    {
+      "id": "weapon_common_missile_bronze_L04_01",
+      "shots": 4,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L04_01.asset"
+    },
+    {
+      "id": "weapon_common_pulse_bronze_L01_01",
+      "shots": 1,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L01_01.asset"
+    },
+    {
+      "id": "weapon_common_plasma_gold_L10_01",
+      "shots": 10,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L10_01.asset"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L01_01",
+      "shots": 1,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L01_01.asset"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L04_01",
+      "shots": 4,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L05_01",
+      "shots": 5,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L05_01.asset"
+    },
+    {
+      "id": "weapon_ai_laser_silver_L01_01",
+      "shots": 5,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L01_01.asset"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L02_01",
+      "shots": 2,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L02_01.asset"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L03_01",
+      "shots": 3,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L01_01",
+      "shots": 1,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L01_01.asset"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L08_01",
+      "shots": 8,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L08_01.asset"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L09_01",
+      "shots": 9,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L09_01.asset"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L10_01",
+      "shots": 10,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L10_01.asset"
+    },
+    {
+      "id": "weapon_ai_laser_silver_L07_01",
+      "shots": 11,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L07_01.asset"
+    },
+    {
+      "id": "weapon_ai_laser_silver_L06_01",
+      "shots": 10,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L06_01.asset"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L05_01",
+      "shots": 5,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L05_01.asset"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L04_01",
+      "shots": 4,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L07_01",
+      "shots": 7,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L07_01.asset"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L06_01",
+      "shots": 6,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L06_01.asset"
+    },
+    {
+      "id": "weapon_ai_laser_silver_L10_01",
+      "shots": 14,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L10_01.asset"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L07_01",
+      "shots": 7,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L07_01.asset"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L06_01",
+      "shots": 6,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L06_01.asset"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L10_01",
+      "shots": 10,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L10_01.asset"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L03_01",
+      "shots": 3,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L02_01",
+      "shots": 2,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L02_01.asset"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L09_01",
+      "shots": 9,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L09_01.asset"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L08_01",
+      "shots": 8,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L08_01.asset"
+    },
+    {
+      "id": "weapon_ai_laser_silver_L09_01",
+      "shots": 13,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L09_01.asset"
+    },
+    {
+      "id": "weapon_ai_laser_silver_L08_01",
+      "shots": 12,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L08_01.asset"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L09_01",
+      "shots": 9,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L09_01.asset"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L08_01",
+      "shots": 8,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L08_01.asset"
+    },
+    {
+      "id": "weapon_ai_laser_silver_L03_01",
+      "shots": 7,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_ai_laser_silver_L02_01",
+      "shots": 6,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L02_01.asset"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L01_01",
+      "shots": 1,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L01_01.asset"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L03_01",
+      "shots": 3,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L02_01",
+      "shots": 2,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L02_01.asset"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L10_01",
+      "shots": 10,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L10_01.asset"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L09_01",
+      "shots": 9,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L09_01.asset"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L08_01",
+      "shots": 8,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L08_01.asset"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L03_01",
+      "shots": 3,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L02_01",
+      "shots": 2,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L02_01.asset"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L07_01",
+      "shots": 7,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L07_01.asset"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L06_01",
+      "shots": 6,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L06_01.asset"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L04_01",
+      "shots": 4,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L05_01",
+      "shots": 5,
+      "shotType": 3,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L05_01.asset"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L01_01",
+      "shots": 1,
+      "shotType": 4,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L01_01.asset"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L10_01",
+      "shots": 10,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L10_01.asset"
+    },
+    {
+      "id": "weapon_ai_laser_silver_L04_01",
+      "shots": 8,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_ai_laser_silver_L05_01",
+      "shots": 9,
+      "shotType": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L05_01.asset"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L06_01",
+      "shots": 6,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L06_01.asset"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L07_01",
+      "shots": 7,
+      "shotType": 1,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L07_01.asset"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L04_01",
+      "shots": 4,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L05_01",
+      "shots": 5,
+      "shotType": 2,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L05_01.asset"
+    }
+  ],
+  "typeFactors": [
+    0.92,
+    0.9,
+    1.1,
+    1.03,
+    1.05
+  ],
+  "qualityFactors": {
+    "bronze": 0.9,
+    "silver": 1,
+    "gold": 1.1
+  }
+}

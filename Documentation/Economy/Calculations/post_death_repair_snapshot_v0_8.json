@@ -1,0 +1,233 @@
+{
+  "version": "post-death-repair-v0.8",
+  "numericalStatus": "ASSUMPTION",
+  "requirements": [
+    "ECO-087",
+    "ECO-088",
+    "ECO-089"
+  ],
+  "inputs": {
+    "hullTariff": 1,
+    "shieldTariff": 1,
+    "respawnHull": 1,
+    "respawnShield": 0,
+    "hullRepresentative": "rounded midpoint; shield uses the prior maximal reference"
+  },
+  "rows": [
+    {
+      "level": 1,
+      "representativeHull": 277,
+      "shieldCapacity": 295,
+      "respawnHull": 1,
+      "respawnShield": 0,
+      "fullOrdinaryRepairCredits": 571,
+      "expectedImmediateRepairBeforeReplacements": 541.5,
+      "maximumRepairPlusEquipmentCredits": 1696,
+      "expectedRepairPlusEquipmentCredits": 795.7999999999998,
+      "separateDiamondRecoveryMaximum": 3,
+      "freeDroidFullHullWaitSecondsRange": [
+        171,
+        260
+      ],
+      "fullyCashPurchasedEquipmentRepairCredits": 571
+    },
+    {
+      "level": 2,
+      "representativeHull": 374,
+      "shieldCapacity": 398,
+      "respawnHull": 1,
+      "respawnShield": 0,
+      "fullOrdinaryRepairCredits": 771,
+      "expectedImmediateRepairBeforeReplacements": 731.2000000000004,
+      "maximumRepairPlusEquipmentCredits": 3595,
+      "expectedRepairPlusEquipmentCredits": 1335.699999999999,
+      "separateDiamondRecoveryMaximum": 3,
+      "freeDroidFullHullWaitSecondsRange": [
+        191,
+        270
+      ],
+      "fullyCashPurchasedEquipmentRepairCredits": 771
+    },
+    {
+      "level": 3,
+      "representativeHull": 422,
+      "shieldCapacity": 448,
+      "respawnHull": 1,
+      "respawnShield": 0,
+      "fullOrdinaryRepairCredits": 869,
+      "expectedImmediateRepairBeforeReplacements": 824.1999999999999,
+      "maximumRepairPlusEquipmentCredits": 5403,
+      "expectedRepairPlusEquipmentCredits": 2078.0000000000005,
+      "separateDiamondRecoveryMaximum": 4,
+      "freeDroidFullHullWaitSecondsRange": [
+        191,
+        270
+      ],
+      "fullyCashPurchasedEquipmentRepairCredits": 869
+    },
+    {
+      "level": 4,
+      "representativeHull": 1078,
+      "shieldCapacity": 1147,
+      "respawnHull": 1,
+      "respawnShield": 0,
+      "fullOrdinaryRepairCredits": 2224,
+      "expectedImmediateRepairBeforeReplacements": 2109.2999999999975,
+      "maximumRepairPlusEquipmentCredits": 9782,
+      "expectedRepairPlusEquipmentCredits": 4239.500000000002,
+      "separateDiamondRecoveryMaximum": 5,
+      "freeDroidFullHullWaitSecondsRange": [
+        211,
+        300
+      ],
+      "fullyCashPurchasedEquipmentRepairCredits": 2224
+    },
+    {
+      "level": 5,
+      "representativeHull": 1496,
+      "shieldCapacity": 1590,
+      "respawnHull": 1,
+      "respawnShield": 0,
+      "fullOrdinaryRepairCredits": 3085,
+      "expectedImmediateRepairBeforeReplacements": 2925.9999999999995,
+      "maximumRepairPlusEquipmentCredits": 14555,
+      "expectedRepairPlusEquipmentCredits": 6249.099999999998,
+      "separateDiamondRecoveryMaximum": 8,
+      "freeDroidFullHullWaitSecondsRange": [
+        261,
+        370
+      ],
+      "fullyCashPurchasedEquipmentRepairCredits": 3085
+    },
+    {
+      "level": 6,
+      "representativeHull": 2700,
+      "shieldCapacity": 2872,
+      "respawnHull": 1,
+      "respawnShield": 0,
+      "fullOrdinaryRepairCredits": 5571,
+      "expectedImmediateRepairBeforeReplacements": 5283.799999999993,
+      "maximumRepairPlusEquipmentCredits": 21573,
+      "expectedRepairPlusEquipmentCredits": 9985.399999999998,
+      "separateDiamondRecoveryMaximum": 8,
+      "freeDroidFullHullWaitSecondsRange": [
+        281,
+        400
+      ],
+      "fullyCashPurchasedEquipmentRepairCredits": 5571
+    },
+    {
+      "level": 7,
+      "representativeHull": 3198,
+      "shieldCapacity": 3402,
+      "respawnHull": 1,
+      "respawnShield": 0,
+      "fullOrdinaryRepairCredits": 6599,
+      "expectedImmediateRepairBeforeReplacements": 6258.799999999987,
+      "maximumRepairPlusEquipmentCredits": 28413,
+      "expectedRepairPlusEquipmentCredits": 12616.39999999999,
+      "separateDiamondRecoveryMaximum": 14,
+      "freeDroidFullHullWaitSecondsRange": [
+        301,
+        430
+      ],
+      "fullyCashPurchasedEquipmentRepairCredits": 6599
+    },
+    {
+      "level": 8,
+      "representativeHull": 4984,
+      "shieldCapacity": 5302,
+      "respawnHull": 1,
+      "respawnShield": 0,
+      "fullOrdinaryRepairCredits": 10285,
+      "expectedImmediateRepairBeforeReplacements": 9754.800000000007,
+      "maximumRepairPlusEquipmentCredits": 38292,
+      "expectedRepairPlusEquipmentCredits": 18011.199999999986,
+      "separateDiamondRecoveryMaximum": 16,
+      "freeDroidFullHullWaitSecondsRange": [
+        321,
+        460
+      ],
+      "fullyCashPurchasedEquipmentRepairCredits": 10285
+    },
+    {
+      "level": 9,
+      "representativeHull": 5759,
+      "shieldCapacity": 6127,
+      "respawnHull": 1,
+      "respawnShield": 0,
+      "fullOrdinaryRepairCredits": 11885,
+      "expectedImmediateRepairBeforeReplacements": 11272.3,
+      "maximumRepairPlusEquipmentCredits": 47307,
+      "expectedRepairPlusEquipmentCredits": 21534.399999999994,
+      "separateDiamondRecoveryMaximum": 19,
+      "freeDroidFullHullWaitSecondsRange": [
+        341,
+        490
+      ],
+      "fullyCashPurchasedEquipmentRepairCredits": 11885
+    },
+    {
+      "level": 10,
+      "representativeHull": 8237,
+      "shieldCapacity": 8763,
+      "respawnHull": 1,
+      "respawnShield": 0,
+      "fullOrdinaryRepairCredits": 16999,
+      "expectedImmediateRepairBeforeReplacements": 16122.700000000019,
+      "maximumRepairPlusEquipmentCredits": 60261,
+      "expectedRepairPlusEquipmentCredits": 28784.299999999992,
+      "separateDiamondRecoveryMaximum": 20,
+      "freeDroidFullHullWaitSecondsRange": [
+        361,
+        520
+      ],
+      "fullyCashPurchasedEquipmentRepairCredits": 16999
+    }
+  ],
+  "teleportSensitivity": [
+    {
+      "respawnSeconds": 0,
+      "normalReturnSeconds": 18,
+      "returnFuelCreditsSaved": 225,
+      "conditionalCreditTimeAdvantage": 3353.758631178707
+    },
+    {
+      "respawnSeconds": 10,
+      "normalReturnSeconds": 18,
+      "returnFuelCreditsSaved": 225,
+      "conditionalCreditTimeAdvantage": 1615.559391634981
+    },
+    {
+      "respawnSeconds": 20,
+      "normalReturnSeconds": 18,
+      "returnFuelCreditsSaved": 225,
+      "conditionalCreditTimeAdvantage": -122.63984790874525
+    },
+    {
+      "respawnSeconds": 30,
+      "normalReturnSeconds": 18,
+      "returnFuelCreditsSaved": 225,
+      "conditionalCreditTimeAdvantage": -1860.8390874524712
+    },
+    {
+      "respawnSeconds": 60,
+      "normalReturnSeconds": 18,
+      "returnFuelCreditsSaved": 225,
+      "conditionalCreditTimeAdvantage": -7075.4368060836505
+    }
+  ],
+  "logicalFields": {
+    "firstFreeEquipmentRestorationDoesNotWaiveHullShieldRepair": true,
+    "repairAfterShieldReplacementUsesRestoredShieldCapacity": true,
+    "emergencyEquipmentDoesNotFillHullOrShield": true
+  },
+  "limitations": [
+    "No ordinary cargo, hull ownership or wallet confiscation is added",
+    "Respawn hull 1 and shield 0 are numerical assumptions; user confirmed paid repair, not these values",
+    "Full repair assumes the lost shield module is restored/replaced; do not charge shield capacity before it exists",
+    "Free droid wait requires an installed working droid and being in space; it does not restore shields",
+    "No defeat-frequency, extra failed-flight fuel or market-search time is included",
+    "Teleport sensitivity is a conditional edge case, not a proven available game strategy or an approved extra waiting rule"
+  ]
+}

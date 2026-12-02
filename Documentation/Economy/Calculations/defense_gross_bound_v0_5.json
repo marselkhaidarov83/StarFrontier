@@ -1,0 +1,22 @@
+{
+  "version": "defense-gross-bound-v0.5",
+  "numericalStatus": "ASSUMPTION",
+  "sampleCount": 2500,
+  "defense": [
+    {
+      "bonus": 0,
+      "upperMedianCreditsPerMinute": 9067.888888888889
+    },
+    {
+      "bonus": 0.1,
+      "upperMedianCreditsPerMinute": 9480.222222222223
+    }
+  ],
+  "assumptions": [
+    "No repair/fuel costs",
+    "Unlimited cargo",
+    "Currency pickup 100%, equipment 20%",
+    "Exactly 540-second denominator even if action timing exceeds it",
+    "Same stress invasion counts and loot distribution as v0.4"
+  ]
+}

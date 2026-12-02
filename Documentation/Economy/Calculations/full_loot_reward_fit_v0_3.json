@@ -1,0 +1,208 @@
+{
+  "numericalStatus": "ASSUMPTION",
+  "margin": 0.1,
+  "defenseBounds": [
+    {
+      "bonus": 0,
+      "rate": 7066.888888888889
+    },
+    {
+      "bonus": 0.1,
+      "rate": 7465.222222222223
+    }
+  ],
+  "constraints": [
+    {
+      "policy": "slot-order",
+      "delay": 56,
+      "minutes": 29,
+      "bonus": 0,
+      "targetRate": 7773.5777777777785,
+      "minimumBaseReward": 79684
+    },
+    {
+      "policy": "slot-order",
+      "delay": 56,
+      "minutes": 29,
+      "bonus": 0.1,
+      "targetRate": 8211.744444444446,
+      "minimumBaseReward": 77184
+    },
+    {
+      "policy": "slot-order",
+      "delay": 56,
+      "minutes": 30,
+      "bonus": 0,
+      "targetRate": 7773.5777777777785,
+      "minimumBaseReward": 78619
+    },
+    {
+      "policy": "slot-order",
+      "delay": 56,
+      "minutes": 30,
+      "bonus": 0.1,
+      "targetRate": 8211.744444444446,
+      "minimumBaseReward": 76224
+    },
+    {
+      "policy": "slot-order",
+      "delay": 80,
+      "minutes": 29,
+      "bonus": 0,
+      "targetRate": 7773.5777777777785,
+      "minimumBaseReward": 127405
+    },
+    {
+      "policy": "slot-order",
+      "delay": 80,
+      "minutes": 29,
+      "bonus": 0.1,
+      "targetRate": 8211.744444444446,
+      "minimumBaseReward": 123001
+    },
+    {
+      "policy": "slot-order",
+      "delay": 80,
+      "minutes": 30,
+      "bonus": 0,
+      "targetRate": 7773.5777777777785,
+      "minimumBaseReward": 121540
+    },
+    {
+      "policy": "slot-order",
+      "delay": 80,
+      "minutes": 30,
+      "bonus": 0.1,
+      "targetRate": 8211.744444444446,
+      "minimumBaseReward": 117528
+    },
+    {
+      "policy": "value-per-mass",
+      "delay": 56,
+      "minutes": 29,
+      "bonus": 0,
+      "targetRate": 7773.5777777777785,
+      "minimumBaseReward": 59209
+    },
+    {
+      "policy": "value-per-mass",
+      "delay": 56,
+      "minutes": 29,
+      "bonus": 0.1,
+      "targetRate": 8211.744444444446,
+      "minimumBaseReward": 58651
+    },
+    {
+      "policy": "value-per-mass",
+      "delay": 56,
+      "minutes": 30,
+      "bonus": 0,
+      "targetRate": 7773.5777777777785,
+      "minimumBaseReward": 58441
+    },
+    {
+      "policy": "value-per-mass",
+      "delay": 56,
+      "minutes": 30,
+      "bonus": 0.1,
+      "targetRate": 8211.744444444446,
+      "minimumBaseReward": 57773
+    },
+    {
+      "policy": "value-per-mass",
+      "delay": 80,
+      "minutes": 29,
+      "bonus": 0,
+      "targetRate": 7773.5777777777785,
+      "minimumBaseReward": 101715
+    },
+    {
+      "policy": "value-per-mass",
+      "delay": 80,
+      "minutes": 29,
+      "bonus": 0.1,
+      "targetRate": 8211.744444444446,
+      "minimumBaseReward": 99821
+    },
+    {
+      "policy": "value-per-mass",
+      "delay": 80,
+      "minutes": 30,
+      "bonus": 0,
+      "targetRate": 7773.5777777777785,
+      "minimumBaseReward": 96490
+    },
+    {
+      "policy": "value-per-mass",
+      "delay": 80,
+      "minutes": 30,
+      "bonus": 0.1,
+      "targetRate": 8211.744444444446,
+      "minimumBaseReward": 94796
+    }
+  ],
+  "minimumCommonReward": 127405,
+  "candidateBaseReward": 130000,
+  "candidateRewardAtMaximumResearch": 143000,
+  "repriced": [
+    {
+      "policy": "slot-order",
+      "delay": 56,
+      "minutes": 29,
+      "medianCreditsPerMinute": 12005.523825760805,
+      "medianCreditsPerMinuteWithResearch": 13101.48399933676
+    },
+    {
+      "policy": "slot-order",
+      "delay": 56,
+      "minutes": 30,
+      "medianCreditsPerMinute": 12119.566697103013,
+      "medianCreditsPerMinuteWithResearch": 13232.56050338819
+    },
+    {
+      "policy": "slot-order",
+      "delay": 80,
+      "minutes": 29,
+      "medianCreditsPerMinute": 7916.408262682093,
+      "medianCreditsPerMinuteWithResearch": 8634.987514188422
+    },
+    {
+      "policy": "slot-order",
+      "delay": 80,
+      "minutes": 30,
+      "medianCreditsPerMinute": 8252.318322835386,
+      "medianCreditsPerMinuteWithResearch": 9001.645863140757
+    },
+    {
+      "policy": "value-per-mass",
+      "delay": 56,
+      "minutes": 29,
+      "medianCreditsPerMinute": 13721.733550098399,
+      "medianCreditsPerMinuteWithResearch": 14817.590306355738
+    },
+    {
+      "policy": "value-per-mass",
+      "delay": 56,
+      "minutes": 30,
+      "medianCreditsPerMinute": 13856.329900149383,
+      "medianCreditsPerMinuteWithResearch": 14966.30521785094
+    },
+    {
+      "policy": "value-per-mass",
+      "delay": 80,
+      "minutes": 29,
+      "medianCreditsPerMinute": 9325.618314505648,
+      "medianCreditsPerMinuteWithResearch": 10033.413809753742
+    },
+    {
+      "policy": "value-per-mass",
+      "delay": 80,
+      "minutes": 30,
+      "medianCreditsPerMinute": 9685.599107550328,
+      "medianCreditsPerMinuteWithResearch": 10432.959746628525
+    }
+  ],
+  "reserveBoundCredits": 50000,
+  "reserveProof": "The candidate reward is not lower than the simulated reward; all B increments are nonnegative.",
+  "scope": "Enemy loot, fixed collection policies and fixed combat/service trajectories; allied mortality is not included."
+}

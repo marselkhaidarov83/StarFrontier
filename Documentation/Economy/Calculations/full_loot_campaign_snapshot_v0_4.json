@@ -1,0 +1,6290 @@
+{
+  "version": "full-loot-stress-v0.4",
+  "numericalStatus": "ASSUMPTION",
+  "parameters": {
+    "profile": "integer-growth-trial-2026-12-01",
+    "systems": 27,
+    "period": 70,
+    "hullTariff": 1,
+    "shieldTariff": 1,
+    "droidMin": 159,
+    "droidMax": 223,
+    "enemyDroids": true,
+    "sampleCount": 2500,
+    "reward": 115000,
+    "missionBonus": 0,
+    "startingReserveCredits": 100000,
+    "cargo": 448,
+    "recordReserveEnvelope": true,
+    "policies": [
+      {
+        "name": "slot-order",
+        "priority": "slot-order",
+        "currencyPickup": 0.3
+      },
+      {
+        "name": "value-per-mass",
+        "priority": "value-per-mass",
+        "currencyPickup": 1
+      }
+    ],
+    "gearQuota": 340,
+    "carriedAstralites": 28,
+    "astralitePickup": 0.3,
+    "maximumGrabberMass": 87,
+    "depositAfterSortie": true
+  },
+  "curve": [
+    {
+      "level": 1,
+      "installedBudget": 3000,
+      "weapon": 940,
+      "components": [
+        524,
+        449,
+        75,
+        75,
+        75,
+        300,
+        562
+      ]
+    },
+    {
+      "level": 2,
+      "installedBudget": 5000,
+      "weapon": 1060,
+      "components": [
+        1003,
+        860,
+        143,
+        143,
+        143,
+        573,
+        1075
+      ]
+    },
+    {
+      "level": 3,
+      "installedBudget": 7000,
+      "weapon": 1180,
+      "components": [
+        1481,
+        1270,
+        212,
+        212,
+        212,
+        847,
+        1586
+      ]
+    },
+    {
+      "level": 4,
+      "installedBudget": 9500,
+      "weapon": 1290,
+      "components": [
+        1761,
+        1510,
+        252,
+        252,
+        252,
+        1007,
+        1886
+      ]
+    },
+    {
+      "level": 5,
+      "installedBudget": 12000,
+      "weapon": 1410,
+      "components": [
+        2337,
+        2003,
+        334,
+        334,
+        334,
+        1335,
+        2503
+      ]
+    },
+    {
+      "level": 6,
+      "installedBudget": 14500,
+      "weapon": 1530,
+      "components": [
+        2523,
+        2162,
+        360,
+        360,
+        360,
+        1441,
+        2704
+      ]
+    },
+    {
+      "level": 7,
+      "installedBudget": 17500,
+      "weapon": 1650,
+      "components": [
+        3195,
+        2738,
+        456,
+        456,
+        456,
+        1825,
+        3424
+      ]
+    },
+    {
+      "level": 8,
+      "installedBudget": 20400,
+      "weapon": 1760,
+      "components": [
+        3401,
+        2915,
+        486,
+        486,
+        486,
+        1943,
+        3643
+      ]
+    },
+    {
+      "level": 9,
+      "installedBudget": 22800,
+      "weapon": 1880,
+      "components": [
+        3889,
+        3334,
+        556,
+        556,
+        556,
+        2223,
+        4166
+      ]
+    },
+    {
+      "level": 10,
+      "installedBudget": 31500,
+      "weapon": 2000,
+      "components": [
+        5473,
+        4691,
+        782,
+        782,
+        782,
+        3127,
+        5863
+      ]
+    }
+  ],
+  "proposedCatalog": [
+    {
+      "equipmentId": "enemy_equipment_ai_engine_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "adb053bf9f394d76bc719a9d5ac82ce1",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 524,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_engine_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "71c5610e3b4e4aeeb2a253f089fef632",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1003,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_engine_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "f993fee991d64007a58fae92a1664136",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1481,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_engine_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "ddacf7e7fae84edda8acee8a8f54eecd",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1761,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_engine_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "9e008c6acd054132bfe5cce897b7385a",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2337,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_engine_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "b92851ab784f45c088ac5b6616ab6896",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2523,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_engine_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "d4769da949ff4c88bbfc0ca3133bd9fb",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3195,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_engine_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "584b64c933cf43fd98dd7d68e4577f48",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3401,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_engine_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "978de6b83b764b3dbaf25a1b44713fbf",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3889,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_engine_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_engine_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "8651fa6d53014c4da5e7e590dd4124fd",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 5473,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_grabber_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_grabber_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "eb8720b5b8974a21a7e794c8f95cf299",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 300,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_grabber_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_grabber_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "8f7d927fcb0d447d883db867887ae40d",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 573,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_grabber_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_grabber_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "052c16f090c943cbb4c0e44120c71d4c",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 847,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_grabber_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_grabber_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "afb4e2dc51a74606b35ad102e48eb820",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1007,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_grabber_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_grabber_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "59000115d68544fb91266f9fcf8ecbe1",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1335,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_grabber_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_grabber_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "5983667ec38746e9b287ca365e56ae35",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1441,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_grabber_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_grabber_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "507b89d8b3864d05ad9ef3c51929ced5",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1825,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_grabber_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_grabber_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "70f7907126b2479d94cae7fd421ad5c2",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1943,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_grabber_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_grabber_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "1fb230640124464dabf0697eb09b6d9e",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2223,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_grabber_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_grabber_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "fa6de861b9f044538ff08bee6879e528",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3127,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_radar_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_radar_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "4a8c5527460c4f39b37ccdcead805f59",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 75,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_radar_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_radar_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "64452eeb61514f8da473beac6c32d28d",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 143,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_radar_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_radar_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "ba4052ef67b244f0b792d7202c9ee7b1",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 212,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_radar_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_radar_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "c4ed47a8ca844e4fb1c5c38f110b4249",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 252,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_radar_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_radar_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "1fe4dc89151d4f268097e02d9f7f8d61",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 334,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_radar_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_radar_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "45e44cf958c94b8e9bfc5ebbc161c740",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 360,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_radar_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_radar_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "337454d9e07846b1b8b23f158fa94ea3",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 456,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_radar_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_radar_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "2e2ab47453d647fdaecc2d7b39711f91",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 486,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_radar_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_radar_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "7e8baa82f60b4cc6a74b0e778bd279de",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 556,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_radar_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_radar_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "c75601fb6a894af5863615e77baa8ca3",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 782,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_repair_droid_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_repair_droid_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "7fc04d21915544f5ad2ce1391f3b9283",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 75,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_repair_droid_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_repair_droid_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "74b6ad90558e462099857b636ae93b1c",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 143,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_repair_droid_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_repair_droid_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "4aa37bb6d22948dc9b9b16e0ad74535c",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 212,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_repair_droid_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_repair_droid_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "cf50f1828bef49ed8233d12c91b151f9",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 252,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_repair_droid_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_repair_droid_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "078d04c738154147a623184dd96f4b95",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 334,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_repair_droid_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_repair_droid_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "8c7afb3f18214fd9ac7dd127d1f206a4",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 360,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_repair_droid_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_repair_droid_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "81c4d7b5f94a4ef580b00e800f460a94",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 456,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_repair_droid_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_repair_droid_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "2c5cee6e2ce7481d82ce5739a85228a4",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 486,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_repair_droid_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_repair_droid_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "b2984a2a65f047c8a3a63754ef0dedf3",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 556,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_repair_droid_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_repair_droid_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "2079ccda53194e79b54601dab7699f6c",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 782,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_scanner_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_scanner_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "8aef40f34b2e464cac438ae7347bf3de",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 75,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_scanner_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_scanner_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "27610b30582a49b7b4e3d946cbae4ea7",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 143,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_scanner_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_scanner_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "91aaefedaebe47918d4a74f3b93d0e44",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 212,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_scanner_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_scanner_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "48cb4cb1eaac4f2f8a93505a8641286f",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 252,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_scanner_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_scanner_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "a134338cea5b4d0bbd60ee844ef53214",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 334,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_scanner_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_scanner_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "53e24c1ea8d3411989c91984d8ff6b62",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 360,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_scanner_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_scanner_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "87c7974ac0d04bd6924b8a41bba8d17c",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 456,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_scanner_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_scanner_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "5fc0a6069512494d8ce842746489d368",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 486,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_scanner_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_scanner_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "b18dc07a0f634f22b4409e3f2bbbbb7e",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 556,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_scanner_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_scanner_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "3d0b6c95eead447c9416d910e8e2d2f6",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 782,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_shield_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_shield_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "6bcee2ff5f0448d39ceed3b73a11f1f0",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 562,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_shield_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_shield_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "98ad73d372b34dc298678ac1a4453a47",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1075,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_shield_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_shield_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "05fd4fdf0e6f492bb2e31deb10c8a765",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1586,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_shield_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_shield_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "4347ba4d742a4fe4be85643bdf25524b",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1886,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_shield_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_shield_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "1cf2e0a22e724b14aacff4e6856bc694",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2503,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_shield_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_shield_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "8f0f06c906194341b1e5228ae4802884",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2704,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_shield_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_shield_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "6082b3c2449d4ff9a95a0b745903c938",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3424,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_shield_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_shield_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "3352930f522d428c99c4d5c8e73deff6",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3643,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_shield_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_shield_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "d16a0c44efde459cbe7fd0d24e5aa32b",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 4166,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_shield_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_shield_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "c83ae9b7b4394588a80c0af2530efea7",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 5863,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_tank_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_tank_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "385cb8d0c33d4c2fa50ee8e24a18fa30",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 449,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_tank_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_tank_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "6b97da1d772e42f8afb3e3d1a4ea6943",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 860,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_tank_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_tank_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "1b3cf24a1cac4bb3957ca512e5aaeb4d",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1270,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_tank_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_tank_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "2a24a5e7696b4dadaf56561f32d49ba6",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1510,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_tank_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_tank_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "d2c6deb69e864b009d38d1be12387304",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2003,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_tank_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_tank_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "0525da5be5604057a2c4b9c62304d128",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2162,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_tank_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_tank_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "ad4534b82d124f7881f5103fbe62ad32",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2738,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_tank_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_tank_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "fbaf328b8fd24b8986b8f59607c6e564",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2915,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_tank_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_tank_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "b9fb1efa806f4818be86628c554ec53a",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3334,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ai_tank_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ai/enemy_equipment_ai_tank_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "d42bf175071c4b90a7d45c7cdb402347",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 4691,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_engine_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "f84cc43e7fa9483f92452d5d149b3495",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 524,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_engine_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "ff925decd143413094fda88d16200834",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1003,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_engine_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "c5b6a29152b846d28533b1c1299dcfcc",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1481,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_engine_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "70710a137bd0490c92f049f212a5aa59",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1761,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_engine_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "2a392bb4599844ee8c76d64dd73d458d",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2337,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_engine_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "399f9c8b89994ba58bbf16dd75f7b135",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2523,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_engine_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "181755283e744243824634ab4fb1aa06",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3195,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_engine_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "c3aeab3f9b6b4889ba8e8245a33a121d",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3401,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_engine_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "2b5b4e49a17b475f90ab626850a70192",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3889,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_engine_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_engine_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "fe93ffb168314a3898cceecf60501860",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 5473,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_grabber_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_grabber_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "ba1e9af4e9f148959b4c8350afd1b632",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 300,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_grabber_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_grabber_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "b28adf0bbd4a4c799eb737a854e9e5e8",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 573,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_grabber_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_grabber_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "48f9b3877ed84db7bc4112a1c5c54b38",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 847,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_grabber_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_grabber_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "8c507d43c14b400d9586a3fa5377998f",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1007,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_grabber_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_grabber_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "b35009b74e594a0b8df6e71dba6ae027",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1335,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_grabber_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_grabber_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "7e0e4ee0e95449b5a2af8e64b29221fc",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1441,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_grabber_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_grabber_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "8f37764d9b9248c7a0f056c4c84d0dbb",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1825,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_grabber_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_grabber_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "952b32ec00fd43f183db1ba30576e6b0",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1943,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_grabber_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_grabber_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "9d6c44c3e1f4434b809a76206336ac89",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2223,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_grabber_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_grabber_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "038c9eb2a6444a17a7143d60dc8aea82",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3127,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_radar_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_radar_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "5423c38f8ec946eca5faefde0636f9ef",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 75,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_radar_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_radar_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "7abf61d1ec7744e6a5d7f42a304809b1",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 143,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_radar_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_radar_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "186c818246b54f7da3bae8c021003fbe",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 212,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_radar_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_radar_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "a4c356b3a85e4adc80121e836f686208",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 252,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_radar_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_radar_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "b08ea8b7d8f64ab8a794a81b606bc1cb",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 334,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_radar_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_radar_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "541417eb7fd3471c88899209acf9eab8",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 360,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_radar_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_radar_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "509c253084ed4e9f93fb085403a09b7b",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 456,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_radar_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_radar_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "c437615de90c43c4a56086943c66c432",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 486,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_radar_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_radar_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "f464f0c96bc14894a5360177a84ec4b2",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 556,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_radar_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_radar_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "1259110b3aaf4c9f89f73b6ab80a8891",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 782,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_repair_droid_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_repair_droid_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "13de9c2238de435eb88a29a3aa105aea",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 75,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_repair_droid_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_repair_droid_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "49481455df4d4de9a1dfab1bc447f3a4",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 143,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_repair_droid_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_repair_droid_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "5684f3d23c2047c0a5e27362c7fc6a02",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 212,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_repair_droid_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_repair_droid_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "091974ef6d464887a69d8ae836d34487",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 252,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_repair_droid_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_repair_droid_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "9f811c22069743eb8032924c5a9fd2cd",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 334,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_repair_droid_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_repair_droid_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "766658666eab43a6a86c9c357b659fe6",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 360,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_repair_droid_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_repair_droid_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "b6bf71c2471a43dc9af4a5f238e9b442",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 456,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_repair_droid_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_repair_droid_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "0ec9f752b54f4639a4d1c5515c6bbf18",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 486,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_repair_droid_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_repair_droid_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "ae1bba2eb30c4cf398964d282a88703d",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 556,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_repair_droid_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_repair_droid_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "af2201f530f44e11b33f6acd517f726e",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 782,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_scanner_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_scanner_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "b22a339991514946b2c0a4ac343858a2",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 75,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_scanner_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_scanner_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "c31ebf3216ab4608b137c3eb7b13319d",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 143,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_scanner_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_scanner_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "553659c63ff54812ac8c25d3ceaeabf1",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 212,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_scanner_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_scanner_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "1f0d3662870f40468c11213b6c836fc7",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 252,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_scanner_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_scanner_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "43b5d89cc2284e79bc557294f056a68b",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 334,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_scanner_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_scanner_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "9189f72bbe9847999c93d570af48dfe0",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 360,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_scanner_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_scanner_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "c96f27d85edb48d6ad4768c4c4a02178",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 456,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_scanner_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_scanner_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "3502be48f5b34c509be5a86fc568f007",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 486,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_scanner_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_scanner_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "327b1e9f2c5f4d228906cdaf529b105d",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 556,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_scanner_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_scanner_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "5549b14492474858b5b5654fcba72551",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 782,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_shield_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_shield_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "6ca38ba2e16f4e17a5ce4a0d4b549267",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 562,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_shield_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_shield_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "ba9163a8ce9b4fbab8e4b7ef15f5aa3f",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1075,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_shield_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_shield_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "c653c1221a1b453892dffb8502f641a7",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1586,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_shield_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_shield_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "1fbfe8a0eb784b139363c8d0348645c7",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1886,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_shield_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_shield_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "c0913bf74e4241c29a6c570ca437a005",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2503,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_shield_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_shield_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "8d2581740f7c4a4e9e8d1581e31eaa68",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2704,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_shield_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_shield_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "97150aea1bf64c30aa41bfd54755ecb6",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3424,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_shield_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_shield_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "b52c9316606c4196b12bcdf4b187b66c",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3643,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_shield_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_shield_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "e4713a3861f04824ba235d01b33cc454",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 4166,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_shield_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_shield_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "b35ec402bb2c45e0afb62a5820b4f5ee",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 5863,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_tank_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_tank_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "7fdde501a7014054b2ad514caebb3be8",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 449,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_tank_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_tank_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "535c965276da4b9fb3f07811d05b4e45",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 860,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_tank_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_tank_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "c3ff6592aebe48f69ef967dccba9087b",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1270,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_tank_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_tank_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "38ef5218e42d4ad587d9ea1a36513b0f",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1510,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_tank_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_tank_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "d8c734f7795a4deb88cec553a1aabe44",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2003,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_tank_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_tank_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "f9c18599e60747f6b82c0ad9ace6c6be",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2162,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_tank_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_tank_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "98e143493f294f3e8a42a97a31574620",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2738,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_tank_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_tank_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "56fdd96a9afc4316aa7fab44035833cd",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2915,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_tank_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_tank_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "b3ad0fdedf214f97b98dfea25edf3975",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3334,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_ancients_tank_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/ancients/enemy_equipment_ancients_tank_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "23f6099cfd3f4905bb395e3c2b7d4efc",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 4691,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_engine_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "9ac642f506fc49429b3684962fb15cc2",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 524,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_engine_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "f6f41427706645678bece76fabccdd22",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1003,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_engine_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "f7f3ec9eddc248cab9696b9b37aa8664",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1481,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_engine_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "a068b33be331465aad96e7b68e87b8d3",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1761,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_engine_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "dbabcb547f8040d8874b5a573ad79202",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2337,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_engine_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "26442c8701214a868beb9de98371cb2c",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2523,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_engine_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "ea076bc2d2da468bb6c5bb8ebf58d774",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3195,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_engine_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "8fac4b5949b74244bb836960a146ebab",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3401,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_engine_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "45cc23663f6648f9b1c467d5dd259db2",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3889,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_engine_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_engine_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "4cc24bb5db804b0191e4083220966f09",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 5473,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_grabber_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_grabber_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "3ce43a54b8f444a48ec3e71ca5f911cb",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 300,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_grabber_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_grabber_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "445c362d7e914348a8f5119cbb2614f8",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 573,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_grabber_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_grabber_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "e008966059ef42faac1afb8bc3dd3051",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 847,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_grabber_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_grabber_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "be50a470d75f43ddbca1361a223ba692",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1007,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_grabber_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_grabber_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "630a8b783ad54011b3a296a93f59b7c7",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1335,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_grabber_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_grabber_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "45da49137b1d444f97ee797ef04c1e5c",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1441,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_grabber_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_grabber_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "e3d84ed4e827476aa08ea9450ce74653",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1825,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_grabber_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_grabber_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "0c227bc524fa4205bc32066aab0fa536",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1943,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_grabber_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_grabber_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "105e81ce0b7e41b894f3dc6193ff9a3b",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2223,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_grabber_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_grabber_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "0df05dabfe9d4ea5954f5df8661be1a1",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3127,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_radar_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_radar_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "7c7584a7ce934e8597c29497ad5a8ce7",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 75,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_radar_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_radar_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "196b1796c9524d039edd39e46424480b",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 143,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_radar_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_radar_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "36634b033b2945bab75ee6c52485542c",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 212,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_radar_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_radar_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "4773f0e567f444a684517b4fc7f3de1d",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 252,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_radar_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_radar_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "b6c91be22e954a19918a657c1cb61004",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 334,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_radar_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_radar_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "a7f81a60938f44149f7c8c62ec05a7b1",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 360,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_radar_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_radar_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "20a902d9870e4f21b7a07b694666bfd5",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 456,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_radar_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_radar_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "326a686acd064ea3a12e8edfe773cb1f",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 486,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_radar_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_radar_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "f3cce5fe035d474cab7fed6cd842598f",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 556,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_radar_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_radar_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "70004116eb104d1390fff181d3448f18",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 782,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_repair_droid_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_repair_droid_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "3059d573c2f144549c5ea344395fafbd",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 75,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_repair_droid_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_repair_droid_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "65f08c908d274d628c43d10e49bdf4b2",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 143,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_repair_droid_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_repair_droid_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "6ccb5503b663497a89d34fe70b0c2708",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 212,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_repair_droid_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_repair_droid_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "c89c8c7cd8494bcd8b31814fb280247e",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 252,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_repair_droid_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_repair_droid_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "1b581e1491f84f1787665e97b3cd7154",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 334,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_repair_droid_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_repair_droid_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "44831a422c474794b2fae74853b4bc69",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 360,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_repair_droid_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_repair_droid_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "7e8f060c89c3462fa2297b7e37057242",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 456,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_repair_droid_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_repair_droid_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "4ace28d0714647eb9d1a1d1aed11b69f",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 486,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_repair_droid_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_repair_droid_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "6031a0b0d7e145a4bce872e8c68834c9",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 556,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_repair_droid_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_repair_droid_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "e8b44e7cddec49deb041be2cfafdad90",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 782,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_scanner_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_scanner_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "be33fdc9eae4499cb8a0a22b08aedc8f",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 75,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_scanner_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_scanner_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "50a7dbcfe7804315b74b17aa1da1a304",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 143,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_scanner_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_scanner_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "0d9c6f47025b4717aca9e6131f3a213c",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 212,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_scanner_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_scanner_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "8943463921f84f8ea43edecf46bf398b",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 252,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_scanner_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_scanner_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "faf270f8ae414d39a69ff5f2c20ca51d",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 334,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_scanner_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_scanner_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "f4c20542aa8744fca229c805e541a98b",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 360,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_scanner_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_scanner_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "0ceddb9d914846068c0a97d143a7b958",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 456,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_scanner_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_scanner_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "ba08fa11b9b541659f5740ecc89b9e78",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 486,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_scanner_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_scanner_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "cbb45b2d519848a1b142e23cadb6a186",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 556,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_scanner_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_scanner_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "6ec5a330094540748471965c571d6fba",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 782,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_shield_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_shield_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "4a5591d2014b488297384f16368f7e9c",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 562,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_shield_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_shield_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "637c759ecd054183ba9dff397f2e9c5f",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1075,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_shield_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_shield_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "437f6770d1c04af994078083077a2c41",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1586,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_shield_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_shield_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "e0ba5c9a3767481bb21af70808d2fd0e",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1886,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_shield_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_shield_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "bed2f20ca23348d399ee0596a0b9d736",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2503,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_shield_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_shield_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "1876c2b81b604754bc1cb61b0daa75f5",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2704,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_shield_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_shield_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "3b06d1ce4c334402b1f74b125357d515",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3424,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_shield_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_shield_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "b59fa6469d3741e0a31d130769d9ebd6",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3643,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_shield_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_shield_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "63a055a50d78421fbff17e940a371e02",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 4166,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_shield_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_shield_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "3e7a90cbd7d7463099743ad3fd99113b",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 5863,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_tank_L01_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_tank_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "ebb1e14713ca4d4da0f7dc7de16d4099",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 449,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_tank_L02_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_tank_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "fac97f76b47a4a478fba38cbd008ffce",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 860,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_tank_L03_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_tank_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "fa940ade236245a7b748361b01707b65",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1270,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_tank_L04_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_tank_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "6a8abe9f98aa4e6289553996b4b8bd66",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 1510,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_tank_L05_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_tank_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "c6bda5860c1c4267b00ff8479d11247c",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2003,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_tank_L06_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_tank_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "efd662712a5f4119b6fb8ee4324bf907",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2162,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_tank_L07_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_tank_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "c46383d84b344c2f9bd8d4ce92d6b397",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2738,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_tank_L08_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_tank_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "cb498129b59c4cb1a6598457ad102914",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 2915,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_tank_L09_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_tank_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "586c0700fc1545bd8a5d9ee4aa9a47b5",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 3334,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "enemy_equipment_infected_tank_L10_01",
+      "path": "Assets/_Project/Content/Configs/Market/EnemyShipEquipment/infected/enemy_equipment_infected_tank_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "fileID": 0
+      },
+      "Component": {
+        "guid": "4c3b5fe46593499e829b13b13f67888b",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "NewPrice": 4691,
+      "currentPriceSources": 0
+    },
+    {
+      "equipmentId": "weapon_ai_core_bolt_silver_L01_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "57880381f70bb4b20baedc62304ccc59",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 940,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_core_bolt_silver_L02_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "f46478182f0dd436e95d7f48607df7d1",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1060,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_core_bolt_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "206d8f78b8a9b4700a64f50f2e2969df",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1180,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_core_bolt_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "cbaca6f65a0324b8084571f365bf475d",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1290,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_core_bolt_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "77dd2084debdb4a228dd7ddda7f4c3d5",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1410,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_core_bolt_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "f38c5ae94efb6446fa87def3533ece77",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1530,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_core_bolt_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "9e1d14eb8b3bf43ce8ed9feb95c09bff",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1650,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_core_bolt_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "b7736c9bce3db477798ff7e148be7e35",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1760,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_core_bolt_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "4732131a29217471eb573a74612bda74",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1880,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_core_bolt_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "70cead55e46a349c1806e3478a2135e4",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 2000,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_disruptor_silver_L01_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "dce31340f7f634b998add53fab4dfe27",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 940,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_disruptor_silver_L02_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "218ad90928b8a49569a204b1b2ce8546",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1060,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_disruptor_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "087483cb181584221b556d5198e6c377",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1180,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_disruptor_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "5926ae3094f794c7a8782097f425ebd9",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1290,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_disruptor_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "3e3f50a7809354904a95396b3d3e0d6c",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1410,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_disruptor_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "dfcb6e15cfc5147e5a8eeb0616336928",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1530,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_disruptor_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "a561f97dd833445bcaa29d27b19c3417",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1650,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_disruptor_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "0f58f036ac0b3420aaab67dc5311cc62",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1760,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_disruptor_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "5552a6321d743464ea09e0fdbed33440",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1880,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_disruptor_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "dc8de91d349234685bb8967f0553404a",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 2000,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_laser_silver_L01_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "09a2e92ca02884268b1af7fc45544fea",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 940,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_laser_silver_L02_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "5eabcc5e2c7f04615b85e0a16e55bce6",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1060,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_laser_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "54070785718b84957934c5a73ed5bf7f",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1180,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_laser_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "0e57b557b860643468608f167dd6d80d",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1290,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_laser_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "8ab2e434023b042f6b615e63c8e62f14",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1410,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_laser_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "4a8b5178ff7024ab6b57c9a13db2f953",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1530,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_laser_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "21777be19c6154877a3c4139ea15465d",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1650,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_laser_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "74ac1e4ca1ef94e24ab406ceb0cc70be",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1760,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_laser_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "8cab15c5485cd4c60a1cd624cc455f4e",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1880,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_laser_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "365bfbad745eb4892884a35f907a0177",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 2000,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_pulse_silver_L01_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "9ef7ce54f7eab4185a58b726aa99efb7",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 940,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_pulse_silver_L02_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "5c88478d9fc66490d961a9de699765e2",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1060,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_pulse_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "7ec03b63aedff4e7e9bc3d4977816b54",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1180,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_pulse_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "7e4b7024a193946fdbc63c0f8a4f32eb",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1290,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_pulse_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "480c524cf2da74410a2fc229fbd5a4fb",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1410,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_pulse_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "b4ad2524fe9d64b09a0491d62626fb93",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1530,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_pulse_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "376ff2d38da514114b8fe3aea3e3c194",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1650,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_pulse_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "bfe6cc409801d4562b68722c3550524f",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1760,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_pulse_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "445345da532a94039a48f37f422256fb",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1880,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_pulse_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "04337ea184f2e40f8a4314ac43cd53f6",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 2000,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_swarm_missile_silver_L01_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "06bbb7ceb48284a0fb57cc673802efad",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 940,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_swarm_missile_silver_L02_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "85bdbacd96c7444318d3398455f5f064",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1060,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_swarm_missile_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "7eb9123855cbe40b2ac1eb0d75e37bd9",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1180,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_swarm_missile_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "7af8c115d6e3b49e5b635e280b6fe80f",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1290,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_swarm_missile_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "ee9a468c179584637b3c7266109a244b",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1410,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_swarm_missile_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "91b6845d5e6ed4067b28b28384f88e3b",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1530,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_swarm_missile_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "cd8ad30af9f014c98813013aca9a8418",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1650,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_swarm_missile_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "41078f44cdc3649b88a0026469515134",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1760,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_swarm_missile_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "3bc639c09d64949b79d7c7fd755356bf",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1880,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ai_swarm_missile_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "c1ba0336b308f4b89a314e317f5a114a",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 2000,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_lance_silver_L01_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "a49f04cbff0e646b982cd626eee7ad38",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 940,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_lance_silver_L02_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "6ac1b38925b0047d3bd7839ff1db1756",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1060,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_lance_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "cfa1edd813a774acd8a8e79d449c6b28",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1180,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_lance_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "b8cda0b7bdb3e4b0b929c951e2079944",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1290,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_lance_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "4d42bfd2357644e43b343941a2cdddfe",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1410,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_lance_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "b29b3a91eb4024c03ac9ffef7ee3d566",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1530,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_lance_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "576c4ab6e73b043c090f05799b483d02",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1650,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_lance_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "779321aab0bf7436392b697a9a178ea3",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1760,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_lance_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "ca73a82779df646adba704da43a82649",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1880,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_lance_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "ab9479dbdffc74c67b13b3405383147e",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 2000,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_orb_silver_L01_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "15762e096edb34e4899770d024629985",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 940,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_orb_silver_L02_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "7b65af09b1329402398ad5a37e46b7dc",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1060,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_orb_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "b95c46ca904e042a2a7bd35e5e6c64da",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1180,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_orb_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "1e22b4f54ff0f4377842f33a4944ff67",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1290,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_orb_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "edb4fdf16b2d54142b41fd62032eaf69",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1410,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_orb_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "3eb334a37b1cd4d569e7f1faa94a324e",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1530,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_orb_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "495cb800d5d1444b88de54b110befe44",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1650,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_orb_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "29f72633a258f4621aa937769f1e096c",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1760,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_orb_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "45e07a053b40942918bc20e95101ef6b",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1880,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_orb_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "661a80c4c13884bbc8d3929800d5b085",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 2000,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_plasma_silver_L01_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "51c89839bcb92485f9e518eda055ee53",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 940,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_plasma_silver_L02_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "24f93d2df1c1e41a39c050f2ef89830c",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1060,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_plasma_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "b705cabadbff3451c8e247dd49ea7a20",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1180,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_plasma_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "cb109bfe9babd4c83b3cc7cdda1f2f4d",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1290,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_plasma_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "0e2f6ccdafe1240119209482f2f35827",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1410,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_plasma_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "687000ae2a13b446ab6f85839dc6cf69",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1530,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_plasma_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "8b01b5c4872104bb29f5be606627a714",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1650,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_plasma_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "b6f658eb1c179447f9760345f5019bf0",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1760,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_plasma_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "bd94e3d96697542f6a3b25b2242fe2e5",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1880,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_plasma_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "2dc975b585fd24110bd0727cbab3f857",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 2000,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_shard_volley_silver_L01_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "03539f26f78084125b07063d4a1b7b27",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 940,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_shard_volley_silver_L02_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "26db38e33acc641b5940983c3a981aae",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1060,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_shard_volley_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "d7f9a2a0d492b489fae63789a23afe38",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1180,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_shard_volley_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "e28da12d93e7e46adb547308c6518edd",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1290,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_shard_volley_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "0a4e2af6da0b3434fa455896148935ef",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1410,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_shard_volley_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "332fd711c092b4ee4b2d047002d28417",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1530,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_shard_volley_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "a30cb80de5d124d53bb5e21cd41821b0",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1650,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_shard_volley_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "c31e742eb8faf4d7c891522d0c9143e1",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1760,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_shard_volley_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "e18c659d6cd0041dc81ea89ca59c2429",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1880,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_shard_volley_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "1657396c7733a42ea96de7cfef4c70d9",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 2000,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_singularity_silver_L01_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "76a51045e0df543f39108954393a69e2",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 940,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_singularity_silver_L02_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "d9e799c34692e4b0c933bf2caf3b2f48",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1060,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_singularity_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "c8da0213b05f34579b0870ec19f619f5",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1180,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_singularity_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "600e515d7f84e4118b573949b7aaad05",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1290,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_singularity_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "aece6a3398bf84c568481ade30428258",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1410,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_singularity_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "12682c533e28e46dbb8226a72a854d85",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1530,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_singularity_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "78d1bda8f7a3e40ee8af7399c89ce7c9",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1650,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_singularity_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "f56d63eab11564884b4b0e21d87901d8",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1760,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_singularity_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "1f69274330b2840a9a6071e346a504ac",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1880,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_ancient_singularity_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "f80bd1f273d134777b3374f195fab974",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 2000,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_acid_silver_L01_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "d6d9adfb1c0b343e88d1ad6637a37969",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 940,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_acid_silver_L02_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "9413f43bfdc644b6096848fd36dc7521",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1060,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_acid_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "4da193d5a0b2e4accb8742b5bef6794e",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1180,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_acid_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "c49752a76e3f5482db833735cc741b31",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1290,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_acid_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "97f01980af2014a8a9fb1ae34b82f9a7",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1410,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_acid_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "1f298283e1aa7493885aaed6fbebab4e",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1530,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_acid_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "78b4f7ce52c0d4ae5824b23b4ffc0496",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1650,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_acid_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "b91f39f8b98144bbc8bb736bde5093b7",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1760,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_acid_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "175df66cb7c4944f6a3faf44ef2b54d8",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1880,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_acid_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "40a9724ad5d3e4b17817dbded22ab072",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 2000,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_burst_silver_L01_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "02aaa55005b734b0db7e93197b9ee8af",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 940,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_burst_silver_L02_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "deb23632fe8274045bfdf819c0fb630b",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1060,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_burst_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "f340f06a404c644c09a862bba683fbb2",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1180,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_burst_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "d971c30fa4cf14a4c8f9ab622e06cd99",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1290,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_burst_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "817e42f28b81846c588e88c1d46ef64d",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1410,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_burst_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "2603e2367bcfa4a0b9f18edeef04f0d0",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1530,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_burst_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "72d97f6b0b0f64f21b16fabc20655fb6",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1650,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_burst_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "15c2ed11e91054b52a3ce51dff2fdd95",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1760,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_burst_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "0221601993aa142a5b80648fcb4f6db7",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1880,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_burst_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "c695e5dc9782847fb9472b8110e752ce",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 2000,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_spore_silver_L01_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "273869ab5d91e43c4ab676ba361d59db",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 940,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_spore_silver_L02_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "0bef6a1f9467447488111b6cd634ad39",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1060,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_spore_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "186556083977a4908b1acf95e2775149",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1180,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_spore_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "cdcd0ac91ee8c44e186f2cebdbdc1772",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1290,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_spore_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "df308d2f23e1e41feb227622ad615769",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1410,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_spore_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "453124626f18c4b59ab8e5abc0bfcea9",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1530,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_spore_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "fbe6844da66bb427cb64540f1b52b72b",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1650,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_spore_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "c27f58e41f30b4ae0a7c42b36cf4ff87",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1760,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_spore_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "f9185cd6aa9264e21a83cd4a2ef299da",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1880,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_spore_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "c0e447486103e46c2baead2e8240d74b",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 2000,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_swarm_silver_L01_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "547c353d67acf46abaa97f6b8634a0ed",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 940,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_swarm_silver_L02_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "b69da416525fa4d869357d2289adf116",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1060,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_swarm_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "ee2ac674dc3574607baeae96cf8c0a56",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1180,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_swarm_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "87119b56723ea426abb5d74e77e2d10f",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1290,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_swarm_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "619d92ff979e8401eba8cdc5a96e5184",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1410,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_swarm_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "3f588ad050cfe444f96fa1829b0de008",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1530,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_swarm_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "aa0256b5ff62d44058680556ac85bdc6",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1650,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_swarm_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "5b71c9d940c2f4ae2a5d131677e9615b",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1760,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_swarm_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "2e6f4c4673c5f45a4b3423b990f007b0",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1880,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_swarm_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "d02efd6bedd064bc0bd8c18df645857f",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 2000,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_tendril_silver_L01_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L01_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "6cf50e9df9e96428c869b12c6cbf3604",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 940,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_tendril_silver_L02_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L02_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "89ffe06253a60454ea5570047d6e1ee0",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1060,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_tendril_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L03_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "925fc3a646e6943c481cbb2be4beab6d",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1180,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_tendril_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L04_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "29bbcee578b96443ba195b6b84cb3f6a",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1290,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_tendril_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L05_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "20acc7fd22099451a9a58e3a7a7e6d2d",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1410,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_tendril_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L06_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "829b808064f5e46ebbc600c7f06de63b",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1530,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_tendril_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L07_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "a70c0cfbb013f4916934f60b0f270531",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1650,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_tendril_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L08_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "24fff3b05fe774fdda4ec5c6bb26f9f5",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1760,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_tendril_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L09_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "b848a2375827946deaaa37500e656217",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 1880,
+      "currentPriceSources": 1
+    },
+    {
+      "equipmentId": "weapon_infected_tendril_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L10_01.asset",
+      "Allied": false,
+      "Weapon": {
+        "guid": "be0ba30cce99b49cfb372a3099658b8b",
+        "fileID": 11400000,
+        "type": 2
+      },
+      "Component": {
+        "fileID": 0
+      },
+      "NewPrice": 2000,
+      "currentPriceSources": 1
+    }
+  ],
+  "liberation": [
+    {
+      "policy": "slot-order",
+      "delay": 56,
+      "minutes": 29,
+      "sampleCount": 2500,
+      "quantileProbabilities": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "totalSeconds": [
+        11750,
+        12331,
+        13175
+      ],
+      "idleSeconds": [
+        268,
+        375,
+        479
+      ],
+      "sorties": [
+        114,
+        120,
+        128
+      ],
+      "kills": [
+        334,
+        347,
+        365
+      ],
+      "grossCostCredits": [
+        1507716,
+        1575388,
+        1670042
+      ],
+      "netCredits": [
+        2189694,
+        2711845,
+        3281679
+      ],
+      "requiredReserveCredits": [
+        12481,
+        13748,
+        16153
+      ],
+      "requiredBaseRewardCredits": [
+        0,
+        0,
+        0
+      ],
+      "fractionFittingReserve": 1,
+      "fractionUnfixableByReward": 0,
+      "meanRetreatNet": 6177.914559762004,
+      "losingRetreatShare": 0.18742226002658655,
+      "maximumReserve": 30358,
+      "medianCreditsPerMinute": 13083.800904977375,
+      "medianCreditsPerMinuteWithResearch": 14056.030759162304,
+      "rawCredits": 27160,
+      "diamonds": 288,
+      "astralitesCollected": 6102,
+      "equipmentCredits": 2263888,
+      "weaponsSold": 390,
+      "componentsSold": 623,
+      "objectsPicked": 1354,
+      "skippedValue": 0,
+      "achievedEquipmentPickupFraction": 0.49993345529258804,
+      "equipmentRetention": 1,
+      "allResourceLedgersConserveAstralites": true
+    },
+    {
+      "policy": "slot-order",
+      "delay": 56,
+      "minutes": 30,
+      "sampleCount": 2500,
+      "quantileProbabilities": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "totalSeconds": [
+        11902,
+        12265,
+        12762
+      ],
+      "idleSeconds": [
+        245,
+        363,
+        476
+      ],
+      "sorties": [
+        115,
+        119,
+        125
+      ],
+      "kills": [
+        336,
+        346,
+        357
+      ],
+      "grossCostCredits": [
+        1521392,
+        1565559,
+        1629214
+      ],
+      "netCredits": [
+        2189774,
+        2710435,
+        3301421
+      ],
+      "requiredReserveCredits": [
+        12487,
+        13735,
+        16025
+      ],
+      "requiredBaseRewardCredits": [
+        0,
+        0,
+        0
+      ],
+      "fractionFittingReserve": 1,
+      "fractionUnfixableByReward": 0,
+      "meanRetreatNet": 6194.115915752576,
+      "losingRetreatShare": 0.18693638274818586,
+      "maximumReserve": 30732,
+      "medianCreditsPerMinute": 13236.61008569545,
+      "medianCreditsPerMinuteWithResearch": 14216.891191709845,
+      "rawCredits": 26960,
+      "diamonds": 286,
+      "astralitesCollected": 6064,
+      "equipmentCredits": 2251588,
+      "weaponsSold": 387,
+      "componentsSold": 620,
+      "objectsPicked": 1347,
+      "skippedValue": 0,
+      "achievedEquipmentPickupFraction": 0.49985847345584433,
+      "equipmentRetention": 1,
+      "allResourceLedgersConserveAstralites": true
+    },
+    {
+      "policy": "slot-order",
+      "delay": 80,
+      "minutes": 29,
+      "sampleCount": 2500,
+      "quantileProbabilities": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "totalSeconds": [
+        19361,
+        21267,
+        22793
+      ],
+      "idleSeconds": [
+        766,
+        956,
+        1149
+      ],
+      "sorties": [
+        147,
+        163,
+        176
+      ],
+      "kills": [
+        440,
+        478,
+        509
+      ],
+      "grossCostCredits": [
+        1981755,
+        2164274,
+        2312612
+      ],
+      "netCredits": [
+        2638010,
+        3202795,
+        3793813
+      ],
+      "requiredReserveCredits": [
+        12474,
+        13760,
+        16228
+      ],
+      "requiredBaseRewardCredits": [
+        0,
+        0,
+        0
+      ],
+      "fractionFittingReserve": 1,
+      "fractionUnfixableByReward": 0,
+      "meanRetreatNet": 6056.04842976428,
+      "losingRetreatShare": 0.1929003177418163,
+      "maximumReserve": 32729,
+      "medianCreditsPerMinute": 9054.02798134577,
+      "medianCreditsPerMinuteWithResearch": 9677.355201958384,
+      "rawCredits": 37200,
+      "diamonds": 391,
+      "astralitesCollected": 8321,
+      "equipmentCredits": 3095884,
+      "weaponsSold": 534,
+      "componentsSold": 854,
+      "objectsPicked": 1857,
+      "skippedValue": 0,
+      "achievedEquipmentPickupFraction": 0.4997090684749313,
+      "equipmentRetention": 1,
+      "allResourceLedgersConserveAstralites": true
+    },
+    {
+      "policy": "slot-order",
+      "delay": 80,
+      "minutes": 30,
+      "sampleCount": 2500,
+      "quantileProbabilities": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "totalSeconds": [
+        18153,
+        20202,
+        22095
+      ],
+      "idleSeconds": [
+        494,
+        684,
+        865
+      ],
+      "sorties": [
+        140,
+        157,
+        172
+      ],
+      "kills": [
+        421,
+        459,
+        494
+      ],
+      "grossCostCredits": [
+        1893304,
+        2078643,
+        2256186
+      ],
+      "netCredits": [
+        2602411,
+        3155430,
+        3769767
+      ],
+      "requiredReserveCredits": [
+        12472,
+        13750,
+        16124
+      ],
+      "requiredBaseRewardCredits": [
+        0,
+        0,
+        0
+      ],
+      "fractionFittingReserve": 1,
+      "fractionUnfixableByReward": 0,
+      "meanRetreatNet": 6064.641026668969,
+      "losingRetreatShare": 0.19116975872107367,
+      "maximumReserve": 32729,
+      "medianCreditsPerMinute": 9375.513838326242,
+      "medianCreditsPerMinuteWithResearch": 10033.650498338871,
+      "rawCredits": 36000,
+      "diamonds": 378,
+      "astralitesCollected": 8005,
+      "equipmentCredits": 2975290,
+      "weaponsSold": 512,
+      "componentsSold": 822,
+      "objectsPicked": 1785,
+      "skippedValue": 0,
+      "achievedEquipmentPickupFraction": 0.4998176211111915,
+      "equipmentRetention": 1,
+      "allResourceLedgersConserveAstralites": true
+    },
+    {
+      "policy": "value-per-mass",
+      "delay": 56,
+      "minutes": 29,
+      "sampleCount": 2500,
+      "quantileProbabilities": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "totalSeconds": [
+        11750,
+        12331,
+        13175
+      ],
+      "idleSeconds": [
+        268,
+        375,
+        479
+      ],
+      "sorties": [
+        114,
+        120,
+        128
+      ],
+      "kills": [
+        334,
+        347,
+        365
+      ],
+      "grossCostCredits": [
+        1507716,
+        1575388,
+        1670042
+      ],
+      "netCredits": [
+        2254846,
+        2774238,
+        3344839
+      ],
+      "requiredReserveCredits": [
+        11618,
+        12886,
+        14900
+      ],
+      "requiredBaseRewardCredits": [
+        0,
+        0,
+        0
+      ],
+      "fractionFittingReserve": 1,
+      "fractionUnfixableByReward": 0,
+      "meanRetreatNet": 6735.770026458305,
+      "losingRetreatShare": 0.16593503823417524,
+      "maximumReserve": 28238,
+      "medianCreditsPerMinute": 13388.536605184041,
+      "medianCreditsPerMinuteWithResearch": 14353.928406821324,
+      "rawCredits": 90920,
+      "diamonds": 960,
+      "astralitesCollected": 6102,
+      "equipmentCredits": 2263888,
+      "weaponsSold": 390,
+      "componentsSold": 623,
+      "objectsPicked": 1650,
+      "skippedValue": 0,
+      "achievedEquipmentPickupFraction": 0.49993345529258804,
+      "equipmentRetention": 1,
+      "allResourceLedgersConserveAstralites": true
+    },
+    {
+      "policy": "value-per-mass",
+      "delay": 56,
+      "minutes": 30,
+      "sampleCount": 2500,
+      "quantileProbabilities": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "totalSeconds": [
+        11902,
+        12265,
+        12762
+      ],
+      "idleSeconds": [
+        245,
+        363,
+        476
+      ],
+      "sorties": [
+        115,
+        119,
+        125
+      ],
+      "kills": [
+        336,
+        346,
+        357
+      ],
+      "grossCostCredits": [
+        1521392,
+        1565559,
+        1629214
+      ],
+      "netCredits": [
+        2256025,
+        2773180,
+        3360210
+      ],
+      "requiredReserveCredits": [
+        11623,
+        12879,
+        14841
+      ],
+      "requiredBaseRewardCredits": [
+        0,
+        0,
+        0
+      ],
+      "fractionFittingReserve": 1,
+      "fractionUnfixableByReward": 0,
+      "meanRetreatNet": 6753.715313121895,
+      "losingRetreatShare": 0.16472193083561046,
+      "maximumReserve": 28052,
+      "medianCreditsPerMinute": 13541.012658227848,
+      "medianCreditsPerMinuteWithResearch": 14523.252922158666,
+      "rawCredits": 90480,
+      "diamonds": 955,
+      "astralitesCollected": 6064,
+      "equipmentCredits": 2251588,
+      "weaponsSold": 387,
+      "componentsSold": 620,
+      "objectsPicked": 1641,
+      "skippedValue": 0,
+      "achievedEquipmentPickupFraction": 0.49985847345584433,
+      "equipmentRetention": 1,
+      "allResourceLedgersConserveAstralites": true
+    },
+    {
+      "policy": "value-per-mass",
+      "delay": 80,
+      "minutes": 29,
+      "sampleCount": 2500,
+      "quantileProbabilities": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "totalSeconds": [
+        19361,
+        21267,
+        22793
+      ],
+      "idleSeconds": [
+        766,
+        956,
+        1149
+      ],
+      "sorties": [
+        147,
+        163,
+        176
+      ],
+      "kills": [
+        440,
+        478,
+        509
+      ],
+      "grossCostCredits": [
+        1981755,
+        2164274,
+        2312612
+      ],
+      "netCredits": [
+        2723990,
+        3289446,
+        3875936
+      ],
+      "requiredReserveCredits": [
+        11618,
+        12879,
+        14838
+      ],
+      "requiredBaseRewardCredits": [
+        0,
+        0,
+        0
+      ],
+      "fractionFittingReserve": 1,
+      "fractionUnfixableByReward": 0,
+      "meanRetreatNet": 6603.219581763097,
+      "losingRetreatShare": 0.17048400206901648,
+      "maximumReserve": 28329,
+      "medianCreditsPerMinute": 9300.949193793733,
+      "medianCreditsPerMinuteWithResearch": 9927.387838049086,
+      "rawCredits": 124080,
+      "diamonds": 1312,
+      "astralitesCollected": 8321,
+      "equipmentCredits": 3095884,
+      "weaponsSold": 534,
+      "componentsSold": 854,
+      "objectsPicked": 2261,
+      "skippedValue": 0,
+      "achievedEquipmentPickupFraction": 0.4997090684749313,
+      "equipmentRetention": 1,
+      "allResourceLedgersConserveAstralites": true
+    },
+    {
+      "policy": "value-per-mass",
+      "delay": 80,
+      "minutes": 30,
+      "sampleCount": 2500,
+      "quantileProbabilities": [
+        0.1,
+        0.5,
+        0.9
+      ],
+      "totalSeconds": [
+        18153,
+        20202,
+        22095
+      ],
+      "idleSeconds": [
+        494,
+        684,
+        865
+      ],
+      "sorties": [
+        140,
+        157,
+        172
+      ],
+      "kills": [
+        421,
+        459,
+        494
+      ],
+      "grossCostCredits": [
+        1893304,
+        2078643,
+        2256186
+      ],
+      "netCredits": [
+        2685434,
+        3237771,
+        3852687
+      ],
+      "requiredReserveCredits": [
+        11613,
+        12873,
+        14798
+      ],
+      "requiredBaseRewardCredits": [
+        0,
+        0,
+        0
+      ],
+      "fractionFittingReserve": 1,
+      "fractionUnfixableByReward": 0,
+      "meanRetreatNet": 6611.668953841219,
+      "losingRetreatShare": 0.16917587704149603,
+      "maximumReserve": 28087,
+      "medianCreditsPerMinute": 9629.907388351512,
+      "medianCreditsPerMinuteWithResearch": 10281.386586284852,
+      "rawCredits": 119680,
+      "diamonds": 1260,
+      "astralitesCollected": 8005,
+      "equipmentCredits": 2975290,
+      "weaponsSold": 512,
+      "componentsSold": 822,
+      "objectsPicked": 2174,
+      "skippedValue": 0,
+      "achievedEquipmentPickupFraction": 0.4998176211111915,
+      "equipmentRetention": 1,
+      "allResourceLedgersConserveAstralites": true
+    }
+  ],
+  "defense": [
+    {
+      "policy": "slot-order",
+      "delay": 56,
+      "bonus": 0,
+      "medianCreditsPerMinute": 6739.111111111111,
+      "upperMedianCreditsPerMinute": 6739.111111111111,
+      "negativeShare": 0.0008,
+      "medianDiamonds": 12,
+      "medianAstralites": 76,
+      "meanRepairCredits": 18968.4356,
+      "meanPaidUnits": 4.566,
+      "achievedEquipmentPickupFraction": 0.19828326550692865,
+      "equipmentRetention": 0.9999782357934142
+    },
+    {
+      "policy": "slot-order",
+      "delay": 56,
+      "bonus": 0.1,
+      "medianCreditsPerMinute": 7159.444444444444,
+      "upperMedianCreditsPerMinute": 7159.444444444444,
+      "negativeShare": 0.0008,
+      "medianDiamonds": 12,
+      "medianAstralites": 76,
+      "meanRepairCredits": 18968.4356,
+      "meanPaidUnits": 5.022599999999997,
+      "achievedEquipmentPickupFraction": 0.19828326550692865,
+      "equipmentRetention": 0.9999782357934142
+    },
+    {
+      "policy": "slot-order",
+      "delay": 80,
+      "bonus": 0,
+      "medianCreditsPerMinute": 6734,
+      "upperMedianCreditsPerMinute": 6734,
+      "negativeShare": 0.0008,
+      "medianDiamonds": 12,
+      "medianAstralites": 76,
+      "meanRepairCredits": 18979.4048,
+      "meanPaidUnits": 4.566,
+      "achievedEquipmentPickupFraction": 0.19828326550692865,
+      "equipmentRetention": 0.9999782357934142
+    },
+    {
+      "policy": "slot-order",
+      "delay": 80,
+      "bonus": 0.1,
+      "medianCreditsPerMinute": 7159.444444444444,
+      "upperMedianCreditsPerMinute": 7159.444444444444,
+      "negativeShare": 0.0008,
+      "medianDiamonds": 12,
+      "medianAstralites": 76,
+      "meanRepairCredits": 18979.4048,
+      "meanPaidUnits": 5.022599999999997,
+      "achievedEquipmentPickupFraction": 0.19828326550692865,
+      "equipmentRetention": 0.9999782357934142
+    },
+    {
+      "policy": "value-per-mass",
+      "delay": 56,
+      "bonus": 0,
+      "medianCreditsPerMinute": 7066.888888888889,
+      "upperMedianCreditsPerMinute": 7066.888888888889,
+      "negativeShare": 0.0008,
+      "medianDiamonds": 44,
+      "medianAstralites": 76,
+      "meanRepairCredits": 18968.4356,
+      "meanPaidUnits": 4.566,
+      "achievedEquipmentPickupFraction": 0.19828326550692865,
+      "equipmentRetention": 0.9999782357934142
+    },
+    {
+      "policy": "value-per-mass",
+      "delay": 56,
+      "bonus": 0.1,
+      "medianCreditsPerMinute": 7465.222222222223,
+      "upperMedianCreditsPerMinute": 7465.222222222223,
+      "negativeShare": 0.0008,
+      "medianDiamonds": 44,
+      "medianAstralites": 76,
+      "meanRepairCredits": 18968.4356,
+      "meanPaidUnits": 5.022599999999997,
+      "achievedEquipmentPickupFraction": 0.19828326550692865,
+      "equipmentRetention": 0.9999782357934142
+    },
+    {
+      "policy": "value-per-mass",
+      "delay": 80,
+      "bonus": 0,
+      "medianCreditsPerMinute": 7065.333333333333,
+      "upperMedianCreditsPerMinute": 7065.333333333333,
+      "negativeShare": 0.0008,
+      "medianDiamonds": 44,
+      "medianAstralites": 76,
+      "meanRepairCredits": 18979.4048,
+      "meanPaidUnits": 4.566,
+      "achievedEquipmentPickupFraction": 0.19828326550692865,
+      "equipmentRetention": 0.9999782357934142
+    },
+    {
+      "policy": "value-per-mass",
+      "delay": 80,
+      "bonus": 0.1,
+      "medianCreditsPerMinute": 7465.222222222223,
+      "upperMedianCreditsPerMinute": 7465.222222222223,
+      "negativeShare": 0.0008,
+      "medianDiamonds": 44,
+      "medianAstralites": 76,
+      "meanRepairCredits": 18979.4048,
+      "meanPaidUnits": 5.022599999999997,
+      "achievedEquipmentPickupFraction": 0.19828326550692865,
+      "equipmentRetention": 0.9999782357934142
+    }
+  ],
+  "weakFarmBounds": [
+    {
+      "policy": "slot-order",
+      "minutes": 29,
+      "expectedGrossCreditsPerKill": 4866,
+      "upperCreditsPerMinuteIgnoringAllCosts": 4506.443349753695
+    },
+    {
+      "policy": "slot-order",
+      "minutes": 30,
+      "expectedGrossCreditsPerKill": 4866,
+      "upperCreditsPerMinuteIgnoringAllCosts": 4495.257142857143
+    },
+    {
+      "policy": "value-per-mass",
+      "minutes": 29,
+      "expectedGrossCreditsPerKill": 5034,
+      "upperCreditsPerMinuteIgnoringAllCosts": 4662.029556650246
+    },
+    {
+      "policy": "value-per-mass",
+      "minutes": 30,
+      "expectedGrossCreditsPerKill": 5034,
+      "upperCreditsPerMinuteIgnoringAllCosts": 4650.457142857143
+    }
+  ],
+  "observedReserveRoundedTo5000": 35000,
+  "limitations": [
+    "27 repetitions of the late stress profile, not the full 51-system campaign",
+    "Per-object pickup/storage time is contained in the earlier fixed service allowance, not replayed",
+    "Allied deaths have per-loss yields but no guaranteed campaign frequency",
+    "Proposed catalog rows and new currency rows are not applied to game assets",
+    "Stored astralites require withdrawal before payment; no spending is simulated here"
+  ],
+  "hullCargoCandidate": {
+    "hullId": "hull_ally_ranger_L10_01",
+    "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L10_01.asset",
+    "CargoCapacityMin": 580,
+    "CargoCapacityMax": 588,
+    "installedMaximum": 132
+  }
+}

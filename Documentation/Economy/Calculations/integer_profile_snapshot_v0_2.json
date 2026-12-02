@@ -1,0 +1,6489 @@
+{
+  "version": "integer-profile-v0.2",
+  "numericalStatus": "ASSUMPTION",
+  "sourceHead": "74463ffa",
+  "profile": {
+    "name": "integer-growth-trial-2026-12-01",
+    "levels": [
+      {
+        "level": 1,
+        "npcWeapons": 1,
+        "npcWeaponPower": 25,
+        "enemyDamage": 22.5,
+        "enemyDefense": 338,
+        "enemyShield": 135,
+        "playerWeapons": 1,
+        "playerWeaponPower": 50,
+        "hullMin": 259,
+        "hullMax": 294,
+        "shieldMin": 236,
+        "shieldMax": 295,
+        "droidMin": 11,
+        "droidMax": 16
+      },
+      {
+        "level": 2,
+        "npcWeapons": 1,
+        "npcWeaponPower": 30,
+        "enemyDamage": 27,
+        "enemyDefense": 413,
+        "enemyShield": 165,
+        "playerWeapons": 1,
+        "playerWeaponPower": 54,
+        "hullMin": 350,
+        "hullMax": 397,
+        "shieldMin": 318,
+        "shieldMax": 398,
+        "droidMin": 14,
+        "droidMax": 19
+      },
+      {
+        "level": 3,
+        "npcWeapons": 1,
+        "npcWeaponPower": 35,
+        "enemyDamage": 31.5,
+        "enemyDefense": 958,
+        "enemyShield": 383,
+        "playerWeapons": 2,
+        "playerWeaponPower": 56,
+        "hullMin": 395,
+        "hullMax": 449,
+        "shieldMin": 358,
+        "shieldMax": 448,
+        "droidMin": 16,
+        "droidMax": 22
+      },
+      {
+        "level": 4,
+        "npcWeapons": 2,
+        "npcWeaponPower": 40,
+        "enemyDamage": 72,
+        "enemyDefense": 1096,
+        "enemyShield": 438,
+        "playerWeapons": 2,
+        "playerWeaponPower": 58,
+        "hullMin": 1009,
+        "hullMax": 1147,
+        "shieldMin": 918,
+        "shieldMax": 1147,
+        "droidMin": 36,
+        "droidMax": 51
+      },
+      {
+        "level": 5,
+        "npcWeapons": 2,
+        "npcWeaponPower": 45,
+        "enemyDamage": 81,
+        "enemyDefense": 1863,
+        "enemyShield": 745,
+        "playerWeapons": 3,
+        "playerWeaponPower": 60,
+        "hullMin": 1400,
+        "hullMax": 1591,
+        "shieldMin": 1272,
+        "shieldMax": 1590,
+        "droidMin": 41,
+        "droidMax": 57
+      },
+      {
+        "level": 6,
+        "npcWeapons": 3,
+        "npcWeaponPower": 50,
+        "enemyDamage": 135,
+        "enemyDefense": 2081,
+        "enemyShield": 832,
+        "playerWeapons": 3,
+        "playerWeaponPower": 62,
+        "hullMin": 2527,
+        "hullMax": 2872,
+        "shieldMin": 2298,
+        "shieldMax": 2872,
+        "droidMin": 68,
+        "droidMax": 95
+      },
+      {
+        "level": 7,
+        "npcWeapons": 3,
+        "npcWeaponPower": 55,
+        "enemyDamage": 148.5,
+        "enemyDefense": 3110,
+        "enemyShield": 1244,
+        "playerWeapons": 4,
+        "playerWeaponPower": 64,
+        "hullMin": 2994,
+        "hullMax": 3402,
+        "shieldMin": 2722,
+        "shieldMax": 3402,
+        "droidMin": 75,
+        "droidMax": 105
+      },
+      {
+        "level": 8,
+        "npcWeapons": 4,
+        "npcWeaponPower": 60,
+        "enemyDamage": 216,
+        "enemyDefense": 3410,
+        "enemyShield": 1364,
+        "playerWeapons": 4,
+        "playerWeaponPower": 66,
+        "hullMin": 4666,
+        "hullMax": 5301,
+        "shieldMin": 4242,
+        "shieldMax": 5302,
+        "droidMin": 109,
+        "droidMax": 153
+      },
+      {
+        "level": 9,
+        "npcWeapons": 4,
+        "npcWeaponPower": 65,
+        "enemyDamage": 234,
+        "enemyDefense": 4731,
+        "enemyShield": 1892,
+        "playerWeapons": 5,
+        "playerWeaponPower": 68,
+        "hullMin": 5391,
+        "hullMax": 6126,
+        "shieldMin": 4902,
+        "shieldMax": 6127,
+        "droidMin": 118,
+        "droidMax": 165
+      },
+      {
+        "level": 10,
+        "npcWeapons": 5,
+        "npcWeaponPower": 70,
+        "enemyDamage": 315,
+        "enemyDefense": 5132,
+        "enemyShield": 2053,
+        "playerWeapons": 5,
+        "playerWeaponPower": 70,
+        "hullMin": 7711,
+        "hullMax": 8763,
+        "shieldMin": 7010,
+        "shieldMax": 8763,
+        "droidMin": 159,
+        "droidMax": 223
+      }
+    ],
+    "enemyDefense": [
+      3410,
+      4731,
+      5132
+    ],
+    "enemyDamage": [
+      216,
+      234,
+      315
+    ],
+    "enemyShield": [
+      1364,
+      1892,
+      2053
+    ],
+    "weaponSlots": [
+      4,
+      4,
+      5
+    ],
+    "enemyDroidMin": [
+      109,
+      118,
+      159
+    ],
+    "enemyDroidMax": [
+      153,
+      165,
+      223
+    ],
+    "playerHull": 8237,
+    "playerShield": 8763,
+    "outgoing": 315,
+    "reserveFraction": 0.05
+  },
+  "familiesSummary": [
+    {
+      "family": "weapon_infected_tendril_silver_Lxx_01",
+      "tolerancePercent": 0
+    },
+    {
+      "family": "weapon_infected_acid_silver_Lxx_01",
+      "tolerancePercent": 4
+    },
+    {
+      "family": "weapon_infected_spore_silver_Lxx_01",
+      "tolerancePercent": 0
+    },
+    {
+      "family": "weapon_infected_burst_silver_Lxx_01",
+      "tolerancePercent": 4
+    },
+    {
+      "family": "weapon_infected_swarm_silver_Lxx_01",
+      "tolerancePercent": 4
+    },
+    {
+      "family": "weapon_ancient_orb_silver_Lxx_01",
+      "tolerancePercent": 4
+    },
+    {
+      "family": "weapon_ancient_plasma_silver_Lxx_01",
+      "tolerancePercent": 4
+    },
+    {
+      "family": "weapon_ancient_singularity_silver_Lxx_01",
+      "tolerancePercent": 0
+    },
+    {
+      "family": "weapon_ancient_shard_volley_silver_Lxx_01",
+      "tolerancePercent": 4
+    },
+    {
+      "family": "weapon_ancient_lance_silver_Lxx_01",
+      "tolerancePercent": 0
+    },
+    {
+      "family": "weapon_common_laser_bronze_Lxx_01",
+      "tolerancePercent": 20
+    },
+    {
+      "family": "weapon_common_missile_gold_Lxx_01",
+      "tolerancePercent": 2
+    },
+    {
+      "family": "weapon_common_laser_silver_Lxx_01",
+      "tolerancePercent": 13
+    },
+    {
+      "family": "weapon_common_wave_cannon_gold_Lxx_01",
+      "tolerancePercent": 1
+    },
+    {
+      "family": "weapon_common_pulse_gold_Lxx_01",
+      "tolerancePercent": 4
+    },
+    {
+      "family": "weapon_common_plasma_gold_Lxx_01",
+      "tolerancePercent": 2
+    },
+    {
+      "family": "weapon_common_missile_silver_Lxx_01",
+      "tolerancePercent": 4
+    },
+    {
+      "family": "weapon_common_pulse_silver_Lxx_01",
+      "tolerancePercent": 4
+    },
+    {
+      "family": "weapon_common_plasma_bronze_Lxx_01",
+      "tolerancePercent": 2
+    },
+    {
+      "family": "weapon_common_wave_cannon_silver_Lxx_01",
+      "tolerancePercent": 1
+    },
+    {
+      "family": "weapon_common_laser_gold_Lxx_01",
+      "tolerancePercent": 9
+    },
+    {
+      "family": "weapon_common_wave_cannon_bronze_Lxx_01",
+      "tolerancePercent": 1
+    },
+    {
+      "family": "weapon_common_pulse_bronze_Lxx_01",
+      "tolerancePercent": 6
+    },
+    {
+      "family": "weapon_common_missile_bronze_Lxx_01",
+      "tolerancePercent": 4
+    },
+    {
+      "family": "weapon_common_plasma_silver_Lxx_01",
+      "tolerancePercent": 5
+    },
+    {
+      "family": "weapon_ai_core_bolt_silver_Lxx_01",
+      "tolerancePercent": 4
+    },
+    {
+      "family": "weapon_ai_disruptor_silver_Lxx_01",
+      "tolerancePercent": 0
+    },
+    {
+      "family": "weapon_ai_laser_silver_Lxx_01",
+      "tolerancePercent": 0
+    },
+    {
+      "family": "weapon_ai_pulse_silver_Lxx_01",
+      "tolerancePercent": 4
+    },
+    {
+      "family": "weapon_ai_swarm_missile_silver_Lxx_01",
+      "tolerancePercent": 4
+    }
+  ],
+  "proposedWeapons": [
+    {
+      "level": 1,
+      "id": "weapon_infected_tendril_silver_L01_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 5,
+      "shotType": 0,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_infected_tendril_silver_L02_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 6,
+      "shotType": 0,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_infected_tendril_silver_L03_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 7,
+      "shotType": 0,
+      "nominalVolley": 35,
+      "target": 35,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_infected_tendril_silver_L04_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 8,
+      "shotType": 0,
+      "nominalVolley": 40,
+      "target": 40,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_infected_tendril_silver_L05_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 9,
+      "shotType": 0,
+      "nominalVolley": 45,
+      "target": 45,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_infected_tendril_silver_L06_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 10,
+      "shotType": 0,
+      "nominalVolley": 50,
+      "target": 50,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_infected_tendril_silver_L07_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 11,
+      "shotType": 0,
+      "nominalVolley": 55,
+      "target": 55,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_infected_tendril_silver_L08_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 12,
+      "shotType": 0,
+      "nominalVolley": 60,
+      "target": 60,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_infected_tendril_silver_L09_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 13,
+      "shotType": 0,
+      "nominalVolley": 65,
+      "target": 65,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_infected_tendril_silver_L10_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 14,
+      "shotType": 0,
+      "nominalVolley": 70,
+      "target": 70,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_infected_acid_silver_L01_01",
+      "baseDamageMin": 25,
+      "baseDamageMax": 25,
+      "shotCount": 1,
+      "shotType": 3,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_infected_acid_silver_L02_01",
+      "baseDamageMin": 15,
+      "baseDamageMax": 15,
+      "shotCount": 2,
+      "shotType": 3,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_infected_acid_silver_L03_01",
+      "baseDamageMin": 11,
+      "baseDamageMax": 12,
+      "shotCount": 3,
+      "shotType": 3,
+      "nominalVolley": 34.5,
+      "target": 35,
+      "relativeError": 0.014285714285714285,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_infected_acid_silver_L04_01",
+      "baseDamageMin": 10,
+      "baseDamageMax": 10,
+      "shotCount": 4,
+      "shotType": 3,
+      "nominalVolley": 40,
+      "target": 40,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_infected_acid_silver_L05_01",
+      "baseDamageMin": 9,
+      "baseDamageMax": 9,
+      "shotCount": 5,
+      "shotType": 3,
+      "nominalVolley": 45,
+      "target": 45,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_infected_acid_silver_L06_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 9,
+      "shotCount": 6,
+      "shotType": 3,
+      "nominalVolley": 51,
+      "target": 50,
+      "relativeError": 0.02,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_infected_acid_silver_L07_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 8,
+      "shotCount": 7,
+      "shotType": 3,
+      "nominalVolley": 56,
+      "target": 55,
+      "relativeError": 0.01818181818181818,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_infected_acid_silver_L08_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 8,
+      "shotCount": 8,
+      "shotType": 3,
+      "nominalVolley": 60,
+      "target": 60,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_infected_acid_silver_L09_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 9,
+      "shotType": 3,
+      "nominalVolley": 63,
+      "target": 65,
+      "relativeError": 0.03076923076923077,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_infected_acid_silver_L10_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 10,
+      "shotType": 3,
+      "nominalVolley": 70,
+      "target": 70,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_infected_spore_silver_L01_01",
+      "baseDamageMin": 25,
+      "baseDamageMax": 25,
+      "shotCount": 1,
+      "shotType": 4,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_infected_spore_silver_L02_01",
+      "baseDamageMin": 30,
+      "baseDamageMax": 30,
+      "shotCount": 2,
+      "shotType": 4,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_infected_spore_silver_L03_01",
+      "baseDamageMin": 35,
+      "baseDamageMax": 35,
+      "shotCount": 3,
+      "shotType": 4,
+      "nominalVolley": 35,
+      "target": 35,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_infected_spore_silver_L04_01",
+      "baseDamageMin": 40,
+      "baseDamageMax": 40,
+      "shotCount": 4,
+      "shotType": 4,
+      "nominalVolley": 40,
+      "target": 40,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_infected_spore_silver_L05_01",
+      "baseDamageMin": 45,
+      "baseDamageMax": 45,
+      "shotCount": 5,
+      "shotType": 4,
+      "nominalVolley": 45,
+      "target": 45,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_infected_spore_silver_L06_01",
+      "baseDamageMin": 50,
+      "baseDamageMax": 50,
+      "shotCount": 6,
+      "shotType": 4,
+      "nominalVolley": 50,
+      "target": 50,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_infected_spore_silver_L07_01",
+      "baseDamageMin": 55,
+      "baseDamageMax": 55,
+      "shotCount": 7,
+      "shotType": 4,
+      "nominalVolley": 55,
+      "target": 55,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_infected_spore_silver_L08_01",
+      "baseDamageMin": 60,
+      "baseDamageMax": 60,
+      "shotCount": 8,
+      "shotType": 4,
+      "nominalVolley": 60,
+      "target": 60,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_infected_spore_silver_L09_01",
+      "baseDamageMin": 65,
+      "baseDamageMax": 65,
+      "shotCount": 9,
+      "shotType": 4,
+      "nominalVolley": 65,
+      "target": 65,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_infected_spore_silver_L10_01",
+      "baseDamageMin": 70,
+      "baseDamageMax": 70,
+      "shotCount": 10,
+      "shotType": 4,
+      "nominalVolley": 70,
+      "target": 70,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_infected_burst_silver_L01_01",
+      "baseDamageMin": 25,
+      "baseDamageMax": 25,
+      "shotCount": 1,
+      "shotType": 1,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_infected_burst_silver_L02_01",
+      "baseDamageMin": 15,
+      "baseDamageMax": 15,
+      "shotCount": 2,
+      "shotType": 1,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_infected_burst_silver_L03_01",
+      "baseDamageMin": 11,
+      "baseDamageMax": 12,
+      "shotCount": 3,
+      "shotType": 1,
+      "nominalVolley": 34.5,
+      "target": 35,
+      "relativeError": 0.014285714285714285,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_infected_burst_silver_L04_01",
+      "baseDamageMin": 10,
+      "baseDamageMax": 10,
+      "shotCount": 4,
+      "shotType": 1,
+      "nominalVolley": 40,
+      "target": 40,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_infected_burst_silver_L05_01",
+      "baseDamageMin": 9,
+      "baseDamageMax": 9,
+      "shotCount": 5,
+      "shotType": 1,
+      "nominalVolley": 45,
+      "target": 45,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_infected_burst_silver_L06_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 9,
+      "shotCount": 6,
+      "shotType": 1,
+      "nominalVolley": 51,
+      "target": 50,
+      "relativeError": 0.02,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_infected_burst_silver_L07_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 8,
+      "shotCount": 7,
+      "shotType": 1,
+      "nominalVolley": 56,
+      "target": 55,
+      "relativeError": 0.01818181818181818,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_infected_burst_silver_L08_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 8,
+      "shotCount": 8,
+      "shotType": 1,
+      "nominalVolley": 60,
+      "target": 60,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_infected_burst_silver_L09_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 9,
+      "shotType": 1,
+      "nominalVolley": 63,
+      "target": 65,
+      "relativeError": 0.03076923076923077,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_infected_burst_silver_L10_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 10,
+      "shotType": 1,
+      "nominalVolley": 70,
+      "target": 70,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_infected_swarm_silver_L01_01",
+      "baseDamageMin": 25,
+      "baseDamageMax": 25,
+      "shotCount": 1,
+      "shotType": 2,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_infected_swarm_silver_L02_01",
+      "baseDamageMin": 15,
+      "baseDamageMax": 15,
+      "shotCount": 2,
+      "shotType": 2,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_infected_swarm_silver_L03_01",
+      "baseDamageMin": 11,
+      "baseDamageMax": 12,
+      "shotCount": 3,
+      "shotType": 2,
+      "nominalVolley": 34.5,
+      "target": 35,
+      "relativeError": 0.014285714285714285,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_infected_swarm_silver_L04_01",
+      "baseDamageMin": 10,
+      "baseDamageMax": 10,
+      "shotCount": 4,
+      "shotType": 2,
+      "nominalVolley": 40,
+      "target": 40,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_infected_swarm_silver_L05_01",
+      "baseDamageMin": 9,
+      "baseDamageMax": 9,
+      "shotCount": 5,
+      "shotType": 2,
+      "nominalVolley": 45,
+      "target": 45,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_infected_swarm_silver_L06_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 9,
+      "shotCount": 6,
+      "shotType": 2,
+      "nominalVolley": 51,
+      "target": 50,
+      "relativeError": 0.02,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_infected_swarm_silver_L07_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 8,
+      "shotCount": 7,
+      "shotType": 2,
+      "nominalVolley": 56,
+      "target": 55,
+      "relativeError": 0.01818181818181818,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_infected_swarm_silver_L08_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 8,
+      "shotCount": 8,
+      "shotType": 2,
+      "nominalVolley": 60,
+      "target": 60,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_infected_swarm_silver_L09_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 9,
+      "shotType": 2,
+      "nominalVolley": 63,
+      "target": 65,
+      "relativeError": 0.03076923076923077,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_infected_swarm_silver_L10_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 10,
+      "shotType": 2,
+      "nominalVolley": 70,
+      "target": 70,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_ancient_orb_silver_L01_01",
+      "baseDamageMin": 25,
+      "baseDamageMax": 25,
+      "shotCount": 1,
+      "shotType": 2,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_ancient_orb_silver_L02_01",
+      "baseDamageMin": 15,
+      "baseDamageMax": 15,
+      "shotCount": 2,
+      "shotType": 2,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_ancient_orb_silver_L03_01",
+      "baseDamageMin": 11,
+      "baseDamageMax": 12,
+      "shotCount": 3,
+      "shotType": 2,
+      "nominalVolley": 34.5,
+      "target": 35,
+      "relativeError": 0.014285714285714285,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_ancient_orb_silver_L04_01",
+      "baseDamageMin": 10,
+      "baseDamageMax": 10,
+      "shotCount": 4,
+      "shotType": 2,
+      "nominalVolley": 40,
+      "target": 40,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_ancient_orb_silver_L05_01",
+      "baseDamageMin": 9,
+      "baseDamageMax": 9,
+      "shotCount": 5,
+      "shotType": 2,
+      "nominalVolley": 45,
+      "target": 45,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_ancient_orb_silver_L06_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 9,
+      "shotCount": 6,
+      "shotType": 2,
+      "nominalVolley": 51,
+      "target": 50,
+      "relativeError": 0.02,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_ancient_orb_silver_L07_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 8,
+      "shotCount": 7,
+      "shotType": 2,
+      "nominalVolley": 56,
+      "target": 55,
+      "relativeError": 0.01818181818181818,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_ancient_orb_silver_L08_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 8,
+      "shotCount": 8,
+      "shotType": 2,
+      "nominalVolley": 60,
+      "target": 60,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_ancient_orb_silver_L09_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 9,
+      "shotType": 2,
+      "nominalVolley": 63,
+      "target": 65,
+      "relativeError": 0.03076923076923077,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_ancient_orb_silver_L10_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 10,
+      "shotType": 2,
+      "nominalVolley": 70,
+      "target": 70,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_ancient_plasma_silver_L01_01",
+      "baseDamageMin": 25,
+      "baseDamageMax": 25,
+      "shotCount": 1,
+      "shotType": 3,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_ancient_plasma_silver_L02_01",
+      "baseDamageMin": 15,
+      "baseDamageMax": 15,
+      "shotCount": 2,
+      "shotType": 3,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_ancient_plasma_silver_L03_01",
+      "baseDamageMin": 11,
+      "baseDamageMax": 12,
+      "shotCount": 3,
+      "shotType": 3,
+      "nominalVolley": 34.5,
+      "target": 35,
+      "relativeError": 0.014285714285714285,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_ancient_plasma_silver_L04_01",
+      "baseDamageMin": 10,
+      "baseDamageMax": 10,
+      "shotCount": 4,
+      "shotType": 3,
+      "nominalVolley": 40,
+      "target": 40,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_ancient_plasma_silver_L05_01",
+      "baseDamageMin": 9,
+      "baseDamageMax": 9,
+      "shotCount": 5,
+      "shotType": 3,
+      "nominalVolley": 45,
+      "target": 45,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_ancient_plasma_silver_L06_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 9,
+      "shotCount": 6,
+      "shotType": 3,
+      "nominalVolley": 51,
+      "target": 50,
+      "relativeError": 0.02,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_ancient_plasma_silver_L07_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 8,
+      "shotCount": 7,
+      "shotType": 3,
+      "nominalVolley": 56,
+      "target": 55,
+      "relativeError": 0.01818181818181818,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_ancient_plasma_silver_L08_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 8,
+      "shotCount": 8,
+      "shotType": 3,
+      "nominalVolley": 60,
+      "target": 60,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_ancient_plasma_silver_L09_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 9,
+      "shotType": 3,
+      "nominalVolley": 63,
+      "target": 65,
+      "relativeError": 0.03076923076923077,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_ancient_plasma_silver_L10_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 10,
+      "shotType": 3,
+      "nominalVolley": 70,
+      "target": 70,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_ancient_singularity_silver_L01_01",
+      "baseDamageMin": 25,
+      "baseDamageMax": 25,
+      "shotCount": 1,
+      "shotType": 4,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_ancient_singularity_silver_L02_01",
+      "baseDamageMin": 30,
+      "baseDamageMax": 30,
+      "shotCount": 2,
+      "shotType": 4,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_ancient_singularity_silver_L03_01",
+      "baseDamageMin": 35,
+      "baseDamageMax": 35,
+      "shotCount": 3,
+      "shotType": 4,
+      "nominalVolley": 35,
+      "target": 35,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_ancient_singularity_silver_L04_01",
+      "baseDamageMin": 40,
+      "baseDamageMax": 40,
+      "shotCount": 4,
+      "shotType": 4,
+      "nominalVolley": 40,
+      "target": 40,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_ancient_singularity_silver_L05_01",
+      "baseDamageMin": 45,
+      "baseDamageMax": 45,
+      "shotCount": 5,
+      "shotType": 4,
+      "nominalVolley": 45,
+      "target": 45,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_ancient_singularity_silver_L06_01",
+      "baseDamageMin": 50,
+      "baseDamageMax": 50,
+      "shotCount": 6,
+      "shotType": 4,
+      "nominalVolley": 50,
+      "target": 50,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_ancient_singularity_silver_L07_01",
+      "baseDamageMin": 55,
+      "baseDamageMax": 55,
+      "shotCount": 7,
+      "shotType": 4,
+      "nominalVolley": 55,
+      "target": 55,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_ancient_singularity_silver_L08_01",
+      "baseDamageMin": 60,
+      "baseDamageMax": 60,
+      "shotCount": 8,
+      "shotType": 4,
+      "nominalVolley": 60,
+      "target": 60,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_ancient_singularity_silver_L09_01",
+      "baseDamageMin": 65,
+      "baseDamageMax": 65,
+      "shotCount": 9,
+      "shotType": 4,
+      "nominalVolley": 65,
+      "target": 65,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_ancient_singularity_silver_L10_01",
+      "baseDamageMin": 70,
+      "baseDamageMax": 70,
+      "shotCount": 10,
+      "shotType": 4,
+      "nominalVolley": 70,
+      "target": 70,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_ancient_shard_volley_silver_L01_01",
+      "baseDamageMin": 25,
+      "baseDamageMax": 25,
+      "shotCount": 1,
+      "shotType": 1,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_ancient_shard_volley_silver_L02_01",
+      "baseDamageMin": 15,
+      "baseDamageMax": 15,
+      "shotCount": 2,
+      "shotType": 1,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_ancient_shard_volley_silver_L03_01",
+      "baseDamageMin": 11,
+      "baseDamageMax": 12,
+      "shotCount": 3,
+      "shotType": 1,
+      "nominalVolley": 34.5,
+      "target": 35,
+      "relativeError": 0.014285714285714285,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_ancient_shard_volley_silver_L04_01",
+      "baseDamageMin": 10,
+      "baseDamageMax": 10,
+      "shotCount": 4,
+      "shotType": 1,
+      "nominalVolley": 40,
+      "target": 40,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_ancient_shard_volley_silver_L05_01",
+      "baseDamageMin": 9,
+      "baseDamageMax": 9,
+      "shotCount": 5,
+      "shotType": 1,
+      "nominalVolley": 45,
+      "target": 45,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_ancient_shard_volley_silver_L06_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 9,
+      "shotCount": 6,
+      "shotType": 1,
+      "nominalVolley": 51,
+      "target": 50,
+      "relativeError": 0.02,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_ancient_shard_volley_silver_L07_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 8,
+      "shotCount": 7,
+      "shotType": 1,
+      "nominalVolley": 56,
+      "target": 55,
+      "relativeError": 0.01818181818181818,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_ancient_shard_volley_silver_L08_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 8,
+      "shotCount": 8,
+      "shotType": 1,
+      "nominalVolley": 60,
+      "target": 60,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_ancient_shard_volley_silver_L09_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 9,
+      "shotType": 1,
+      "nominalVolley": 63,
+      "target": 65,
+      "relativeError": 0.03076923076923077,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_ancient_shard_volley_silver_L10_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 10,
+      "shotType": 1,
+      "nominalVolley": 70,
+      "target": 70,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_ancient_lance_silver_L01_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 5,
+      "shotType": 0,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_ancient_lance_silver_L02_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 6,
+      "shotType": 0,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_ancient_lance_silver_L03_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 7,
+      "shotType": 0,
+      "nominalVolley": 35,
+      "target": 35,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_ancient_lance_silver_L04_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 8,
+      "shotType": 0,
+      "nominalVolley": 40,
+      "target": 40,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_ancient_lance_silver_L05_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 9,
+      "shotType": 0,
+      "nominalVolley": 45,
+      "target": 45,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_ancient_lance_silver_L06_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 10,
+      "shotType": 0,
+      "nominalVolley": 50,
+      "target": 50,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_ancient_lance_silver_L07_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 11,
+      "shotType": 0,
+      "nominalVolley": 55,
+      "target": 55,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_ancient_lance_silver_L08_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 12,
+      "shotType": 0,
+      "nominalVolley": 60,
+      "target": 60,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_ancient_lance_silver_L09_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 13,
+      "shotType": 0,
+      "nominalVolley": 65,
+      "target": 65,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_ancient_lance_silver_L10_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 14,
+      "shotType": 0,
+      "nominalVolley": 70,
+      "target": 70,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_common_laser_bronze_L01_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 5,
+      "shotType": 0,
+      "nominalVolley": 35,
+      "target": 41.400000000000006,
+      "relativeError": 0.15458937198067643,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_common_laser_bronze_L02_01",
+      "baseDamageMin": 6,
+      "baseDamageMax": 6,
+      "shotCount": 6,
+      "shotType": 0,
+      "nominalVolley": 36,
+      "target": 44.712,
+      "relativeError": 0.19484702093397752,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_common_laser_bronze_L03_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 6,
+      "shotCount": 7,
+      "shotType": 0,
+      "nominalVolley": 38.5,
+      "target": 46.368,
+      "relativeError": 0.16968599033816428,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_common_laser_bronze_L04_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 8,
+      "shotType": 0,
+      "nominalVolley": 40,
+      "target": 48.024,
+      "relativeError": 0.16708312510411463,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_common_laser_bronze_L05_01",
+      "baseDamageMin": 4,
+      "baseDamageMax": 5,
+      "shotCount": 9,
+      "shotType": 0,
+      "nominalVolley": 40.5,
+      "target": 49.68000000000001,
+      "relativeError": 0.18478260869565227,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_common_laser_bronze_L06_01",
+      "baseDamageMin": 4,
+      "baseDamageMax": 5,
+      "shotCount": 10,
+      "shotType": 0,
+      "nominalVolley": 45,
+      "target": 51.336000000000006,
+      "relativeError": 0.12342215988779813,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_common_laser_bronze_L07_01",
+      "baseDamageMin": 4,
+      "baseDamageMax": 5,
+      "shotCount": 11,
+      "shotType": 0,
+      "nominalVolley": 49.5,
+      "target": 52.992000000000004,
+      "relativeError": 0.06589673913043487,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_common_laser_bronze_L08_01",
+      "baseDamageMin": 4,
+      "baseDamageMax": 5,
+      "shotCount": 12,
+      "shotType": 0,
+      "nominalVolley": 54,
+      "target": 54.648,
+      "relativeError": 0.011857707509881481,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_common_laser_bronze_L09_01",
+      "baseDamageMin": 4,
+      "baseDamageMax": 5,
+      "shotCount": 13,
+      "shotType": 0,
+      "nominalVolley": 58.5,
+      "target": 56.304,
+      "relativeError": 0.039002557544757,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_common_laser_bronze_L10_01",
+      "baseDamageMin": 4,
+      "baseDamageMax": 5,
+      "shotCount": 14,
+      "shotType": 0,
+      "nominalVolley": 63,
+      "target": 57.96000000000001,
+      "relativeError": 0.08695652173913028,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_bronze_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_common_missile_gold_L01_01",
+      "baseDamageMin": 60,
+      "baseDamageMax": 61,
+      "shotCount": 1,
+      "shotType": 2,
+      "nominalVolley": 60.5,
+      "target": 60.50000000000001,
+      "relativeError": 1.1744508029092563e-16,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_common_missile_gold_L02_01",
+      "baseDamageMin": 32,
+      "baseDamageMax": 33,
+      "shotCount": 2,
+      "shotType": 2,
+      "nominalVolley": 65,
+      "target": 65.34,
+      "relativeError": 0.005203550658096165,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_common_missile_gold_L03_01",
+      "baseDamageMin": 22,
+      "baseDamageMax": 23,
+      "shotCount": 3,
+      "shotType": 2,
+      "nominalVolley": 67.5,
+      "target": 67.76,
+      "relativeError": 0.003837072018890276,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_common_missile_gold_L04_01",
+      "baseDamageMin": 17,
+      "baseDamageMax": 18,
+      "shotCount": 4,
+      "shotType": 2,
+      "nominalVolley": 70,
+      "target": 70.18,
+      "relativeError": 0.0025648332858365175,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_common_missile_gold_L05_01",
+      "baseDamageMin": 14,
+      "baseDamageMax": 15,
+      "shotCount": 5,
+      "shotType": 2,
+      "nominalVolley": 72.5,
+      "target": 72.60000000000001,
+      "relativeError": 0.0013774104683196766,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_common_missile_gold_L06_01",
+      "baseDamageMin": 12,
+      "baseDamageMax": 13,
+      "shotCount": 6,
+      "shotType": 2,
+      "nominalVolley": 75,
+      "target": 75.02000000000001,
+      "relativeError": 0.0002665955745135994,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_common_missile_gold_L07_01",
+      "baseDamageMin": 11,
+      "baseDamageMax": 11,
+      "shotCount": 7,
+      "shotType": 2,
+      "nominalVolley": 77,
+      "target": 77.44000000000001,
+      "relativeError": 0.0056818181818183355,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_common_missile_gold_L08_01",
+      "baseDamageMin": 10,
+      "baseDamageMax": 10,
+      "shotCount": 8,
+      "shotType": 2,
+      "nominalVolley": 80,
+      "target": 79.86000000000001,
+      "relativeError": 0.001753067868770177,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_common_missile_gold_L09_01",
+      "baseDamageMin": 9,
+      "baseDamageMax": 9,
+      "shotCount": 9,
+      "shotType": 2,
+      "nominalVolley": 81,
+      "target": 82.28000000000002,
+      "relativeError": 0.015556635877491676,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_common_missile_gold_L10_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 9,
+      "shotCount": 10,
+      "shotType": 2,
+      "nominalVolley": 85,
+      "target": 84.70000000000002,
+      "relativeError": 0.0035419126328215217,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_gold_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_common_laser_silver_L01_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 9,
+      "shotCount": 5,
+      "shotType": 0,
+      "nominalVolley": 42.5,
+      "target": 46,
+      "relativeError": 0.07608695652173914,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_common_laser_silver_L02_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 8,
+      "shotCount": 6,
+      "shotType": 0,
+      "nominalVolley": 45,
+      "target": 49.68,
+      "relativeError": 0.09420289855072463,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_common_laser_silver_L03_01",
+      "baseDamageMin": 6,
+      "baseDamageMax": 7,
+      "shotCount": 7,
+      "shotType": 0,
+      "nominalVolley": 45.5,
+      "target": 51.52,
+      "relativeError": 0.11684782608695657,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_common_laser_silver_L04_01",
+      "baseDamageMin": 6,
+      "baseDamageMax": 6,
+      "shotCount": 8,
+      "shotType": 0,
+      "nominalVolley": 48,
+      "target": 53.36,
+      "relativeError": 0.10044977511244377,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_common_laser_silver_L05_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 6,
+      "shotCount": 9,
+      "shotType": 0,
+      "nominalVolley": 49.5,
+      "target": 55.2,
+      "relativeError": 0.10326086956521743,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_common_laser_silver_L06_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 10,
+      "shotType": 0,
+      "nominalVolley": 50,
+      "target": 57.04,
+      "relativeError": 0.12342215988779802,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_common_laser_silver_L07_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 11,
+      "shotType": 0,
+      "nominalVolley": 55,
+      "target": 58.88,
+      "relativeError": 0.06589673913043483,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_common_laser_silver_L08_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 12,
+      "shotType": 0,
+      "nominalVolley": 60,
+      "target": 60.720000000000006,
+      "relativeError": 0.01185770750988152,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_common_laser_silver_L09_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 13,
+      "shotType": 0,
+      "nominalVolley": 65,
+      "target": 62.56,
+      "relativeError": 0.039002557544757,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_common_laser_silver_L10_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 14,
+      "shotType": 0,
+      "nominalVolley": 70,
+      "target": 64.4,
+      "relativeError": 0.08695652173913034,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_common_wave_cannon_gold_L01_01",
+      "baseDamageMin": 58,
+      "baseDamageMax": 58,
+      "shotCount": 1,
+      "shotType": 4,
+      "nominalVolley": 58,
+      "target": 57.750000000000014,
+      "relativeError": 0.004329004329004082,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_common_wave_cannon_gold_L02_01",
+      "baseDamageMin": 62,
+      "baseDamageMax": 63,
+      "shotCount": 2,
+      "shotType": 4,
+      "nominalVolley": 62.5,
+      "target": 62.37000000000001,
+      "relativeError": 0.002084335417668564,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_common_wave_cannon_gold_L03_01",
+      "baseDamageMin": 64,
+      "baseDamageMax": 65,
+      "shotCount": 3,
+      "shotType": 4,
+      "nominalVolley": 64.5,
+      "target": 64.68,
+      "relativeError": 0.002782931354360031,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_common_wave_cannon_gold_L04_01",
+      "baseDamageMin": 67,
+      "baseDamageMax": 67,
+      "shotCount": 4,
+      "shotType": 4,
+      "nominalVolley": 67,
+      "target": 66.99000000000001,
+      "relativeError": 0.00014927601134484108,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_common_wave_cannon_gold_L05_01",
+      "baseDamageMin": 69,
+      "baseDamageMax": 70,
+      "shotCount": 5,
+      "shotType": 4,
+      "nominalVolley": 69.5,
+      "target": 69.30000000000001,
+      "relativeError": 0.0028860028860027216,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_common_wave_cannon_gold_L06_01",
+      "baseDamageMin": 71,
+      "baseDamageMax": 72,
+      "shotCount": 6,
+      "shotType": 4,
+      "nominalVolley": 71.5,
+      "target": 71.61000000000001,
+      "relativeError": 0.0015360983102920488,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_common_wave_cannon_gold_L07_01",
+      "baseDamageMin": 74,
+      "baseDamageMax": 74,
+      "shotCount": 7,
+      "shotType": 4,
+      "nominalVolley": 74,
+      "target": 73.92000000000002,
+      "relativeError": 0.0010822510822508667,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_common_wave_cannon_gold_L08_01",
+      "baseDamageMin": 76,
+      "baseDamageMax": 76,
+      "shotCount": 8,
+      "shotType": 4,
+      "nominalVolley": 76,
+      "target": 76.23000000000002,
+      "relativeError": 0.0030171848353668916,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_common_wave_cannon_gold_L09_01",
+      "baseDamageMin": 78,
+      "baseDamageMax": 79,
+      "shotCount": 9,
+      "shotType": 4,
+      "nominalVolley": 78.5,
+      "target": 78.54000000000002,
+      "relativeError": 0.0005092946269419461,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_common_wave_cannon_gold_L10_01",
+      "baseDamageMin": 81,
+      "baseDamageMax": 81,
+      "shotCount": 10,
+      "shotType": 4,
+      "nominalVolley": 81,
+      "target": 80.85000000000002,
+      "relativeError": 0.0018552875695730022,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_gold_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_common_pulse_gold_L01_01",
+      "baseDamageMin": 49,
+      "baseDamageMax": 50,
+      "shotCount": 1,
+      "shotType": 1,
+      "nominalVolley": 49.5,
+      "target": 49.50000000000001,
+      "relativeError": 1.4354398702224245e-16,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_common_pulse_gold_L02_01",
+      "baseDamageMin": 26,
+      "baseDamageMax": 27,
+      "shotCount": 2,
+      "shotType": 1,
+      "nominalVolley": 53,
+      "target": 53.46000000000001,
+      "relativeError": 0.008604564160119864,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_common_pulse_gold_L03_01",
+      "baseDamageMin": 18,
+      "baseDamageMax": 19,
+      "shotCount": 3,
+      "shotType": 1,
+      "nominalVolley": 55.5,
+      "target": 55.440000000000005,
+      "relativeError": 0.001082251082250995,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_common_pulse_gold_L04_01",
+      "baseDamageMin": 14,
+      "baseDamageMax": 14,
+      "shotCount": 4,
+      "shotType": 1,
+      "nominalVolley": 56,
+      "target": 57.42000000000001,
+      "relativeError": 0.024730059212817984,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_common_pulse_gold_L05_01",
+      "baseDamageMin": 11,
+      "baseDamageMax": 12,
+      "shotCount": 5,
+      "shotType": 1,
+      "nominalVolley": 57.5,
+      "target": 59.400000000000006,
+      "relativeError": 0.03198653198653208,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_common_pulse_gold_L06_01",
+      "baseDamageMin": 10,
+      "baseDamageMax": 10,
+      "shotCount": 6,
+      "shotType": 1,
+      "nominalVolley": 60,
+      "target": 61.38000000000001,
+      "relativeError": 0.02248289345063554,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_common_pulse_gold_L07_01",
+      "baseDamageMin": 9,
+      "baseDamageMax": 9,
+      "shotCount": 7,
+      "shotType": 1,
+      "nominalVolley": 63,
+      "target": 63.36000000000001,
+      "relativeError": 0.005681818181818284,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_common_pulse_gold_L08_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 8,
+      "shotCount": 8,
+      "shotType": 1,
+      "nominalVolley": 64,
+      "target": 65.34,
+      "relativeError": 0.020508111417202376,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_common_pulse_gold_L09_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 8,
+      "shotCount": 9,
+      "shotType": 1,
+      "nominalVolley": 67.5,
+      "target": 67.32000000000001,
+      "relativeError": 0.0026737967914437404,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_common_pulse_gold_L10_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 10,
+      "shotType": 1,
+      "nominalVolley": 70,
+      "target": 69.30000000000001,
+      "relativeError": 0.010101010101009935,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_gold_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_common_plasma_gold_L01_01",
+      "baseDamageMin": 56,
+      "baseDamageMax": 57,
+      "shotCount": 1,
+      "shotType": 3,
+      "nominalVolley": 56.5,
+      "target": 56.65000000000001,
+      "relativeError": 0.0026478375992941353,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_common_plasma_gold_L02_01",
+      "baseDamageMin": 30,
+      "baseDamageMax": 31,
+      "shotCount": 2,
+      "shotType": 3,
+      "nominalVolley": 61,
+      "target": 61.18200000000001,
+      "relativeError": 0.0029747311300710867,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_common_plasma_gold_L03_01",
+      "baseDamageMin": 21,
+      "baseDamageMax": 21,
+      "shotCount": 3,
+      "shotType": 3,
+      "nominalVolley": 63,
+      "target": 63.448000000000015,
+      "relativeError": 0.007060900264783988,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_common_plasma_gold_L04_01",
+      "baseDamageMin": 16,
+      "baseDamageMax": 17,
+      "shotCount": 4,
+      "shotType": 3,
+      "nominalVolley": 66,
+      "target": 65.71400000000001,
+      "relativeError": 0.004352192835620828,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_common_plasma_gold_L05_01",
+      "baseDamageMin": 13,
+      "baseDamageMax": 14,
+      "shotCount": 5,
+      "shotType": 3,
+      "nominalVolley": 67.5,
+      "target": 67.98000000000002,
+      "relativeError": 0.007060900264784026,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_common_plasma_gold_L06_01",
+      "baseDamageMin": 11,
+      "baseDamageMax": 12,
+      "shotCount": 6,
+      "shotType": 3,
+      "nominalVolley": 69,
+      "target": 70.24600000000001,
+      "relativeError": 0.017737664778065786,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_common_plasma_gold_L07_01",
+      "baseDamageMin": 10,
+      "baseDamageMax": 11,
+      "shotCount": 7,
+      "shotType": 3,
+      "nominalVolley": 73.5,
+      "target": 72.51200000000001,
+      "relativeError": 0.013625330979699707,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_common_plasma_gold_L08_01",
+      "baseDamageMin": 9,
+      "baseDamageMax": 10,
+      "shotCount": 8,
+      "shotType": 3,
+      "nominalVolley": 76,
+      "target": 74.77800000000002,
+      "relativeError": 0.016341704779480323,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_common_plasma_gold_L09_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 9,
+      "shotCount": 9,
+      "shotType": 3,
+      "nominalVolley": 76.5,
+      "target": 77.04400000000001,
+      "relativeError": 0.007060900264783903,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_common_plasma_gold_L10_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 8,
+      "shotCount": 10,
+      "shotType": 3,
+      "nominalVolley": 80,
+      "target": 79.31000000000002,
+      "relativeError": 0.008700037826251209,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_gold_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_common_missile_silver_L01_01",
+      "baseDamageMin": 55,
+      "baseDamageMax": 55,
+      "shotCount": 1,
+      "shotType": 2,
+      "nominalVolley": 55,
+      "target": 55.00000000000001,
+      "relativeError": 1.291895883200182e-16,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_common_missile_silver_L02_01",
+      "baseDamageMin": 29,
+      "baseDamageMax": 30,
+      "shotCount": 2,
+      "shotType": 2,
+      "nominalVolley": 59,
+      "target": 59.400000000000006,
+      "relativeError": 0.006734006734006829,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_common_missile_silver_L03_01",
+      "baseDamageMin": 20,
+      "baseDamageMax": 21,
+      "shotCount": 3,
+      "shotType": 2,
+      "nominalVolley": 61.5,
+      "target": 61.60000000000001,
+      "relativeError": 0.0016233766233767616,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_common_missile_silver_L04_01",
+      "baseDamageMin": 16,
+      "baseDamageMax": 16,
+      "shotCount": 4,
+      "shotType": 2,
+      "nominalVolley": 64,
+      "target": 63.800000000000004,
+      "relativeError": 0.003134796238244447,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_common_missile_silver_L05_01",
+      "baseDamageMin": 13,
+      "baseDamageMax": 13,
+      "shotCount": 5,
+      "shotType": 2,
+      "nominalVolley": 65,
+      "target": 66,
+      "relativeError": 0.015151515151515152,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_common_missile_silver_L06_01",
+      "baseDamageMin": 11,
+      "baseDamageMax": 12,
+      "shotCount": 6,
+      "shotType": 2,
+      "nominalVolley": 69,
+      "target": 68.2,
+      "relativeError": 0.011730205278592334,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_common_missile_silver_L07_01",
+      "baseDamageMin": 10,
+      "baseDamageMax": 10,
+      "shotCount": 7,
+      "shotType": 2,
+      "nominalVolley": 70,
+      "target": 70.4,
+      "relativeError": 0.005681818181818262,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_common_missile_silver_L08_01",
+      "baseDamageMin": 9,
+      "baseDamageMax": 9,
+      "shotCount": 8,
+      "shotType": 2,
+      "nominalVolley": 72,
+      "target": 72.60000000000001,
+      "relativeError": 0.008264462809917472,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_common_missile_silver_L09_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 9,
+      "shotCount": 9,
+      "shotType": 2,
+      "nominalVolley": 76.5,
+      "target": 74.80000000000001,
+      "relativeError": 0.022727272727272572,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_common_missile_silver_L10_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 8,
+      "shotCount": 10,
+      "shotType": 2,
+      "nominalVolley": 80,
+      "target": 77,
+      "relativeError": 0.03896103896103896,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_common_pulse_silver_L01_01",
+      "baseDamageMin": 45,
+      "baseDamageMax": 45,
+      "shotCount": 1,
+      "shotType": 1,
+      "nominalVolley": 45,
+      "target": 45,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_common_pulse_silver_L02_01",
+      "baseDamageMin": 24,
+      "baseDamageMax": 25,
+      "shotCount": 2,
+      "shotType": 1,
+      "nominalVolley": 49,
+      "target": 48.6,
+      "relativeError": 0.00823045267489709,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_common_pulse_silver_L03_01",
+      "baseDamageMin": 17,
+      "baseDamageMax": 17,
+      "shotCount": 3,
+      "shotType": 1,
+      "nominalVolley": 51,
+      "target": 50.4,
+      "relativeError": 0.011904761904761934,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_common_pulse_silver_L04_01",
+      "baseDamageMin": 13,
+      "baseDamageMax": 13,
+      "shotCount": 4,
+      "shotType": 1,
+      "nominalVolley": 52,
+      "target": 52.2,
+      "relativeError": 0.0038314176245211272,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_common_pulse_silver_L05_01",
+      "baseDamageMin": 11,
+      "baseDamageMax": 11,
+      "shotCount": 5,
+      "shotType": 1,
+      "nominalVolley": 55,
+      "target": 54,
+      "relativeError": 0.018518518518518517,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_common_pulse_silver_L06_01",
+      "baseDamageMin": 9,
+      "baseDamageMax": 10,
+      "shotCount": 6,
+      "shotType": 1,
+      "nominalVolley": 57,
+      "target": 55.800000000000004,
+      "relativeError": 0.021505376344085943,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_common_pulse_silver_L07_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 9,
+      "shotCount": 7,
+      "shotType": 1,
+      "nominalVolley": 59.5,
+      "target": 57.6,
+      "relativeError": 0.032986111111111084,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_common_pulse_silver_L08_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 8,
+      "shotCount": 8,
+      "shotType": 1,
+      "nominalVolley": 60,
+      "target": 59.4,
+      "relativeError": 0.010101010101010124,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_common_pulse_silver_L09_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 9,
+      "shotType": 1,
+      "nominalVolley": 63,
+      "target": 61.2,
+      "relativeError": 0.029411764705882304,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_common_pulse_silver_L10_01",
+      "baseDamageMin": 6,
+      "baseDamageMax": 7,
+      "shotCount": 10,
+      "shotType": 1,
+      "nominalVolley": 65,
+      "target": 63,
+      "relativeError": 0.031746031746031744,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_common_plasma_bronze_L01_01",
+      "baseDamageMin": 46,
+      "baseDamageMax": 47,
+      "shotCount": 1,
+      "shotType": 3,
+      "nominalVolley": 46.5,
+      "target": 46.35,
+      "relativeError": 0.003236245954692526,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_common_plasma_bronze_L02_01",
+      "baseDamageMin": 25,
+      "baseDamageMax": 25,
+      "shotCount": 2,
+      "shotType": 3,
+      "nominalVolley": 50,
+      "target": 50.058,
+      "relativeError": 0.001158655959087455,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_common_plasma_bronze_L03_01",
+      "baseDamageMin": 17,
+      "baseDamageMax": 18,
+      "shotCount": 3,
+      "shotType": 3,
+      "nominalVolley": 52.5,
+      "target": 51.912000000000006,
+      "relativeError": 0.01132686084142383,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_common_plasma_bronze_L04_01",
+      "baseDamageMin": 13,
+      "baseDamageMax": 14,
+      "shotCount": 4,
+      "shotType": 3,
+      "nominalVolley": 54,
+      "target": 53.766000000000005,
+      "relativeError": 0.004352192835620924,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_common_plasma_bronze_L05_01",
+      "baseDamageMin": 11,
+      "baseDamageMax": 11,
+      "shotCount": 5,
+      "shotType": 3,
+      "nominalVolley": 55,
+      "target": 55.620000000000005,
+      "relativeError": 0.011147069399496664,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_common_plasma_bronze_L06_01",
+      "baseDamageMin": 9,
+      "baseDamageMax": 10,
+      "shotCount": 6,
+      "shotType": 3,
+      "nominalVolley": 57,
+      "target": 57.474000000000004,
+      "relativeError": 0.008247207432926257,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_common_plasma_bronze_L07_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 9,
+      "shotCount": 7,
+      "shotType": 3,
+      "nominalVolley": 59.5,
+      "target": 59.328,
+      "relativeError": 0.0028991370010786987,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_common_plasma_bronze_L08_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 8,
+      "shotCount": 8,
+      "shotType": 3,
+      "nominalVolley": 60,
+      "target": 61.182,
+      "relativeError": 0.019319407668922265,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_common_plasma_bronze_L09_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 9,
+      "shotType": 3,
+      "nominalVolley": 63,
+      "target": 63.036,
+      "relativeError": 0.000571102227298708,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_common_plasma_bronze_L10_01",
+      "baseDamageMin": 6,
+      "baseDamageMax": 7,
+      "shotCount": 10,
+      "shotType": 3,
+      "nominalVolley": 65,
+      "target": 64.89,
+      "relativeError": 0.0016951764524579971,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_bronze_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_common_wave_cannon_silver_L01_01",
+      "baseDamageMin": 52,
+      "baseDamageMax": 53,
+      "shotCount": 1,
+      "shotType": 4,
+      "nominalVolley": 52.5,
+      "target": 52.5,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_common_wave_cannon_silver_L02_01",
+      "baseDamageMin": 56,
+      "baseDamageMax": 57,
+      "shotCount": 2,
+      "shotType": 4,
+      "nominalVolley": 56.5,
+      "target": 56.7,
+      "relativeError": 0.003527336860670244,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_common_wave_cannon_silver_L03_01",
+      "baseDamageMin": 59,
+      "baseDamageMax": 59,
+      "shotCount": 3,
+      "shotType": 4,
+      "nominalVolley": 59,
+      "target": 58.800000000000004,
+      "relativeError": 0.0034013605442176145,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_common_wave_cannon_silver_L04_01",
+      "baseDamageMin": 61,
+      "baseDamageMax": 61,
+      "shotCount": 4,
+      "shotType": 4,
+      "nominalVolley": 61,
+      "target": 60.900000000000006,
+      "relativeError": 0.001642036124794652,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_common_wave_cannon_silver_L05_01",
+      "baseDamageMin": 63,
+      "baseDamageMax": 63,
+      "shotCount": 5,
+      "shotType": 4,
+      "nominalVolley": 63,
+      "target": 63,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_common_wave_cannon_silver_L06_01",
+      "baseDamageMin": 65,
+      "baseDamageMax": 65,
+      "shotCount": 6,
+      "shotType": 4,
+      "nominalVolley": 65,
+      "target": 65.10000000000001,
+      "relativeError": 0.0015360983102919894,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_common_wave_cannon_silver_L07_01",
+      "baseDamageMin": 67,
+      "baseDamageMax": 67,
+      "shotCount": 7,
+      "shotType": 4,
+      "nominalVolley": 67,
+      "target": 67.2,
+      "relativeError": 0.0029761904761905185,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_common_wave_cannon_silver_L08_01",
+      "baseDamageMin": 69,
+      "baseDamageMax": 70,
+      "shotCount": 8,
+      "shotType": 4,
+      "nominalVolley": 69.5,
+      "target": 69.3,
+      "relativeError": 0.002886002886002927,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_common_wave_cannon_silver_L09_01",
+      "baseDamageMin": 71,
+      "baseDamageMax": 72,
+      "shotCount": 9,
+      "shotType": 4,
+      "nominalVolley": 71.5,
+      "target": 71.4,
+      "relativeError": 0.001400560224089556,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_common_wave_cannon_silver_L10_01",
+      "baseDamageMin": 73,
+      "baseDamageMax": 74,
+      "shotCount": 10,
+      "shotType": 4,
+      "nominalVolley": 73.5,
+      "target": 73.5,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_common_laser_gold_L01_01",
+      "baseDamageMin": 10,
+      "baseDamageMax": 10,
+      "shotCount": 5,
+      "shotType": 0,
+      "nominalVolley": 50,
+      "target": 50.60000000000001,
+      "relativeError": 0.011857707509881589,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_common_laser_gold_L02_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 9,
+      "shotCount": 6,
+      "shotType": 0,
+      "nominalVolley": 51,
+      "target": 54.64800000000001,
+      "relativeError": 0.0667545015371104,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_common_laser_gold_L03_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 8,
+      "shotCount": 7,
+      "shotType": 0,
+      "nominalVolley": 52.5,
+      "target": 56.67200000000001,
+      "relativeError": 0.07361660079051402,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_common_laser_gold_L04_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 8,
+      "shotType": 0,
+      "nominalVolley": 56,
+      "target": 58.69600000000001,
+      "relativeError": 0.0459315796647133,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_common_laser_gold_L05_01",
+      "baseDamageMin": 6,
+      "baseDamageMax": 7,
+      "shotCount": 9,
+      "shotType": 0,
+      "nominalVolley": 58.5,
+      "target": 60.72000000000001,
+      "relativeError": 0.03656126482213459,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_common_laser_gold_L06_01",
+      "baseDamageMin": 6,
+      "baseDamageMax": 6,
+      "shotCount": 10,
+      "shotType": 0,
+      "nominalVolley": 60,
+      "target": 62.744000000000014,
+      "relativeError": 0.04373326533214353,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_common_laser_gold_L07_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 6,
+      "shotCount": 11,
+      "shotType": 0,
+      "nominalVolley": 60.5,
+      "target": 64.76800000000001,
+      "relativeError": 0.06589673913043499,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_common_laser_gold_L08_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 6,
+      "shotCount": 12,
+      "shotType": 0,
+      "nominalVolley": 66,
+      "target": 66.79200000000002,
+      "relativeError": 0.011857707509881656,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_common_laser_gold_L09_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 6,
+      "shotCount": 13,
+      "shotType": 0,
+      "nominalVolley": 71.5,
+      "target": 68.81600000000002,
+      "relativeError": 0.03900255754475678,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_common_laser_gold_L10_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 6,
+      "shotCount": 14,
+      "shotType": 0,
+      "nominalVolley": 77,
+      "target": 70.84000000000002,
+      "relativeError": 0.08695652173913017,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_gold_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_common_wave_cannon_bronze_L01_01",
+      "baseDamageMin": 47,
+      "baseDamageMax": 47,
+      "shotCount": 1,
+      "shotType": 4,
+      "nominalVolley": 47,
+      "target": 47.25,
+      "relativeError": 0.005291005291005291,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_common_wave_cannon_bronze_L02_01",
+      "baseDamageMin": 51,
+      "baseDamageMax": 51,
+      "shotCount": 2,
+      "shotType": 4,
+      "nominalVolley": 51,
+      "target": 51.03,
+      "relativeError": 0.0005878894767783879,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_common_wave_cannon_bronze_L03_01",
+      "baseDamageMin": 53,
+      "baseDamageMax": 53,
+      "shotCount": 3,
+      "shotType": 4,
+      "nominalVolley": 53,
+      "target": 52.92,
+      "relativeError": 0.0015117157974300509,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_common_wave_cannon_bronze_L04_01",
+      "baseDamageMin": 55,
+      "baseDamageMax": 55,
+      "shotCount": 4,
+      "shotType": 4,
+      "nominalVolley": 55,
+      "target": 54.81,
+      "relativeError": 0.0034665207078999768,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_common_wave_cannon_bronze_L05_01",
+      "baseDamageMin": 56,
+      "baseDamageMax": 57,
+      "shotCount": 5,
+      "shotType": 4,
+      "nominalVolley": 56.5,
+      "target": 56.7,
+      "relativeError": 0.003527336860670244,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_common_wave_cannon_bronze_L06_01",
+      "baseDamageMin": 58,
+      "baseDamageMax": 59,
+      "shotCount": 6,
+      "shotType": 4,
+      "nominalVolley": 58.5,
+      "target": 58.59,
+      "relativeError": 0.0015360983102919168,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_common_wave_cannon_bronze_L07_01",
+      "baseDamageMin": 60,
+      "baseDamageMax": 61,
+      "shotCount": 7,
+      "shotType": 4,
+      "nominalVolley": 60.5,
+      "target": 60.480000000000004,
+      "relativeError": 0.00033068783068776486,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_common_wave_cannon_bronze_L08_01",
+      "baseDamageMin": 62,
+      "baseDamageMax": 63,
+      "shotCount": 8,
+      "shotType": 4,
+      "nominalVolley": 62.5,
+      "target": 62.370000000000005,
+      "relativeError": 0.002084335417668678,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_common_wave_cannon_bronze_L09_01",
+      "baseDamageMin": 64,
+      "baseDamageMax": 65,
+      "shotCount": 9,
+      "shotType": 4,
+      "nominalVolley": 64.5,
+      "target": 64.26,
+      "relativeError": 0.003734827264238949,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_common_wave_cannon_bronze_L10_01",
+      "baseDamageMin": 66,
+      "baseDamageMax": 66,
+      "shotCount": 10,
+      "shotType": 4,
+      "nominalVolley": 66,
+      "target": 66.15,
+      "relativeError": 0.0022675736961452106,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_bronze_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_common_pulse_bronze_L01_01",
+      "baseDamageMin": 40,
+      "baseDamageMax": 41,
+      "shotCount": 1,
+      "shotType": 1,
+      "nominalVolley": 40.5,
+      "target": 40.5,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_common_pulse_bronze_L02_01",
+      "baseDamageMin": 22,
+      "baseDamageMax": 22,
+      "shotCount": 2,
+      "shotType": 1,
+      "nominalVolley": 44,
+      "target": 43.74,
+      "relativeError": 0.005944215820758985,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_common_pulse_bronze_L03_01",
+      "baseDamageMin": 15,
+      "baseDamageMax": 15,
+      "shotCount": 3,
+      "shotType": 1,
+      "nominalVolley": 45,
+      "target": 45.36,
+      "relativeError": 0.007936507936507924,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_common_pulse_bronze_L04_01",
+      "baseDamageMin": 11,
+      "baseDamageMax": 12,
+      "shotCount": 4,
+      "shotType": 1,
+      "nominalVolley": 46,
+      "target": 46.980000000000004,
+      "relativeError": 0.02085994040017037,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_common_pulse_bronze_L05_01",
+      "baseDamageMin": 9,
+      "baseDamageMax": 10,
+      "shotCount": 5,
+      "shotType": 1,
+      "nominalVolley": 47.5,
+      "target": 48.6,
+      "relativeError": 0.022633744855967107,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_common_pulse_bronze_L06_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 8,
+      "shotCount": 6,
+      "shotType": 1,
+      "nominalVolley": 48,
+      "target": 50.220000000000006,
+      "relativeError": 0.04420549581839916,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_common_pulse_bronze_L07_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 7,
+      "shotType": 1,
+      "nominalVolley": 49,
+      "target": 51.84,
+      "relativeError": 0.054783950617284013,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_common_pulse_bronze_L08_01",
+      "baseDamageMin": 6,
+      "baseDamageMax": 7,
+      "shotCount": 8,
+      "shotType": 1,
+      "nominalVolley": 52,
+      "target": 53.46,
+      "relativeError": 0.027310138421249547,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_common_pulse_bronze_L09_01",
+      "baseDamageMin": 6,
+      "baseDamageMax": 6,
+      "shotCount": 9,
+      "shotType": 1,
+      "nominalVolley": 54,
+      "target": 55.080000000000005,
+      "relativeError": 0.019607843137255,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_common_pulse_bronze_L10_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 6,
+      "shotCount": 10,
+      "shotType": 1,
+      "nominalVolley": 55,
+      "target": 56.7,
+      "relativeError": 0.029982363315696696,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_bronze_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_common_missile_bronze_L01_01",
+      "baseDamageMin": 49,
+      "baseDamageMax": 50,
+      "shotCount": 1,
+      "shotType": 2,
+      "nominalVolley": 49.5,
+      "target": 49.50000000000001,
+      "relativeError": 1.4354398702224245e-16,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_common_missile_bronze_L02_01",
+      "baseDamageMin": 26,
+      "baseDamageMax": 27,
+      "shotCount": 2,
+      "shotType": 2,
+      "nominalVolley": 53,
+      "target": 53.46000000000001,
+      "relativeError": 0.008604564160119864,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_common_missile_bronze_L03_01",
+      "baseDamageMin": 18,
+      "baseDamageMax": 19,
+      "shotCount": 3,
+      "shotType": 2,
+      "nominalVolley": 55.5,
+      "target": 55.440000000000005,
+      "relativeError": 0.001082251082250995,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_common_missile_bronze_L04_01",
+      "baseDamageMin": 14,
+      "baseDamageMax": 14,
+      "shotCount": 4,
+      "shotType": 2,
+      "nominalVolley": 56,
+      "target": 57.42000000000001,
+      "relativeError": 0.024730059212817984,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_common_missile_bronze_L05_01",
+      "baseDamageMin": 11,
+      "baseDamageMax": 12,
+      "shotCount": 5,
+      "shotType": 2,
+      "nominalVolley": 57.5,
+      "target": 59.400000000000006,
+      "relativeError": 0.03198653198653208,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_common_missile_bronze_L06_01",
+      "baseDamageMin": 10,
+      "baseDamageMax": 10,
+      "shotCount": 6,
+      "shotType": 2,
+      "nominalVolley": 60,
+      "target": 61.38000000000001,
+      "relativeError": 0.02248289345063554,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_common_missile_bronze_L07_01",
+      "baseDamageMin": 9,
+      "baseDamageMax": 9,
+      "shotCount": 7,
+      "shotType": 2,
+      "nominalVolley": 63,
+      "target": 63.36000000000001,
+      "relativeError": 0.005681818181818284,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_common_missile_bronze_L08_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 8,
+      "shotCount": 8,
+      "shotType": 2,
+      "nominalVolley": 64,
+      "target": 65.34,
+      "relativeError": 0.020508111417202376,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_common_missile_bronze_L09_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 8,
+      "shotCount": 9,
+      "shotType": 2,
+      "nominalVolley": 67.5,
+      "target": 67.32000000000001,
+      "relativeError": 0.0026737967914437404,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_common_missile_bronze_L10_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 10,
+      "shotType": 2,
+      "nominalVolley": 70,
+      "target": 69.30000000000001,
+      "relativeError": 0.010101010101009935,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_bronze_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_common_plasma_silver_L01_01",
+      "baseDamageMin": 51,
+      "baseDamageMax": 52,
+      "shotCount": 1,
+      "shotType": 3,
+      "nominalVolley": 51.5,
+      "target": 51.5,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_common_plasma_silver_L02_01",
+      "baseDamageMin": 28,
+      "baseDamageMax": 28,
+      "shotCount": 2,
+      "shotType": 3,
+      "nominalVolley": 56,
+      "target": 55.620000000000005,
+      "relativeError": 0.006832074793239759,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_common_plasma_silver_L03_01",
+      "baseDamageMin": 19,
+      "baseDamageMax": 19,
+      "shotCount": 3,
+      "shotType": 3,
+      "nominalVolley": 57,
+      "target": 57.68,
+      "relativeError": 0.011789181692094308,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_common_plasma_silver_L04_01",
+      "baseDamageMin": 15,
+      "baseDamageMax": 15,
+      "shotCount": 4,
+      "shotType": 3,
+      "nominalVolley": 60,
+      "target": 59.74,
+      "relativeError": 0.004352192835620991,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_common_plasma_silver_L05_01",
+      "baseDamageMin": 12,
+      "baseDamageMax": 13,
+      "shotCount": 5,
+      "shotType": 3,
+      "nominalVolley": 62.5,
+      "target": 61.800000000000004,
+      "relativeError": 0.011326860841423878,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_common_plasma_silver_L06_01",
+      "baseDamageMin": 10,
+      "baseDamageMax": 11,
+      "shotCount": 6,
+      "shotType": 3,
+      "nominalVolley": 63,
+      "target": 63.86,
+      "relativeError": 0.013466958972752888,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_common_plasma_silver_L07_01",
+      "baseDamageMin": 9,
+      "baseDamageMax": 10,
+      "shotCount": 7,
+      "shotType": 3,
+      "nominalVolley": 66.5,
+      "target": 65.92,
+      "relativeError": 0.008798543689320362,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_common_plasma_silver_L08_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 9,
+      "shotCount": 8,
+      "shotType": 3,
+      "nominalVolley": 68,
+      "target": 67.98,
+      "relativeError": 0.00029420417769926476,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_common_plasma_silver_L09_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 8,
+      "shotCount": 9,
+      "shotType": 3,
+      "nominalVolley": 72,
+      "target": 70.04,
+      "relativeError": 0.027984009137635546,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_common_plasma_silver_L10_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 8,
+      "shotCount": 10,
+      "shotType": 3,
+      "nominalVolley": 75,
+      "target": 72.10000000000001,
+      "relativeError": 0.04022191400832165,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_ai_core_bolt_silver_L01_01",
+      "baseDamageMin": 25,
+      "baseDamageMax": 25,
+      "shotCount": 1,
+      "shotType": 3,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_ai_core_bolt_silver_L02_01",
+      "baseDamageMin": 15,
+      "baseDamageMax": 15,
+      "shotCount": 2,
+      "shotType": 3,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_ai_core_bolt_silver_L03_01",
+      "baseDamageMin": 11,
+      "baseDamageMax": 12,
+      "shotCount": 3,
+      "shotType": 3,
+      "nominalVolley": 34.5,
+      "target": 35,
+      "relativeError": 0.014285714285714285,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_ai_core_bolt_silver_L04_01",
+      "baseDamageMin": 10,
+      "baseDamageMax": 10,
+      "shotCount": 4,
+      "shotType": 3,
+      "nominalVolley": 40,
+      "target": 40,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_ai_core_bolt_silver_L05_01",
+      "baseDamageMin": 9,
+      "baseDamageMax": 9,
+      "shotCount": 5,
+      "shotType": 3,
+      "nominalVolley": 45,
+      "target": 45,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_ai_core_bolt_silver_L06_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 9,
+      "shotCount": 6,
+      "shotType": 3,
+      "nominalVolley": 51,
+      "target": 50,
+      "relativeError": 0.02,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_ai_core_bolt_silver_L07_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 8,
+      "shotCount": 7,
+      "shotType": 3,
+      "nominalVolley": 56,
+      "target": 55,
+      "relativeError": 0.01818181818181818,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_ai_core_bolt_silver_L08_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 8,
+      "shotCount": 8,
+      "shotType": 3,
+      "nominalVolley": 60,
+      "target": 60,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_ai_core_bolt_silver_L09_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 9,
+      "shotType": 3,
+      "nominalVolley": 63,
+      "target": 65,
+      "relativeError": 0.03076923076923077,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_ai_core_bolt_silver_L10_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 10,
+      "shotType": 3,
+      "nominalVolley": 70,
+      "target": 70,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_ai_disruptor_silver_L01_01",
+      "baseDamageMin": 25,
+      "baseDamageMax": 25,
+      "shotCount": 1,
+      "shotType": 4,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_ai_disruptor_silver_L02_01",
+      "baseDamageMin": 30,
+      "baseDamageMax": 30,
+      "shotCount": 2,
+      "shotType": 4,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_ai_disruptor_silver_L03_01",
+      "baseDamageMin": 35,
+      "baseDamageMax": 35,
+      "shotCount": 3,
+      "shotType": 4,
+      "nominalVolley": 35,
+      "target": 35,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_ai_disruptor_silver_L04_01",
+      "baseDamageMin": 40,
+      "baseDamageMax": 40,
+      "shotCount": 4,
+      "shotType": 4,
+      "nominalVolley": 40,
+      "target": 40,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_ai_disruptor_silver_L05_01",
+      "baseDamageMin": 45,
+      "baseDamageMax": 45,
+      "shotCount": 5,
+      "shotType": 4,
+      "nominalVolley": 45,
+      "target": 45,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_ai_disruptor_silver_L06_01",
+      "baseDamageMin": 50,
+      "baseDamageMax": 50,
+      "shotCount": 6,
+      "shotType": 4,
+      "nominalVolley": 50,
+      "target": 50,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_ai_disruptor_silver_L07_01",
+      "baseDamageMin": 55,
+      "baseDamageMax": 55,
+      "shotCount": 7,
+      "shotType": 4,
+      "nominalVolley": 55,
+      "target": 55,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_ai_disruptor_silver_L08_01",
+      "baseDamageMin": 60,
+      "baseDamageMax": 60,
+      "shotCount": 8,
+      "shotType": 4,
+      "nominalVolley": 60,
+      "target": 60,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_ai_disruptor_silver_L09_01",
+      "baseDamageMin": 65,
+      "baseDamageMax": 65,
+      "shotCount": 9,
+      "shotType": 4,
+      "nominalVolley": 65,
+      "target": 65,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_ai_disruptor_silver_L10_01",
+      "baseDamageMin": 70,
+      "baseDamageMax": 70,
+      "shotCount": 10,
+      "shotType": 4,
+      "nominalVolley": 70,
+      "target": 70,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_ai_laser_silver_L01_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 5,
+      "shotType": 0,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_ai_laser_silver_L02_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 6,
+      "shotType": 0,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_ai_laser_silver_L03_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 7,
+      "shotType": 0,
+      "nominalVolley": 35,
+      "target": 35,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_ai_laser_silver_L04_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 8,
+      "shotType": 0,
+      "nominalVolley": 40,
+      "target": 40,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_ai_laser_silver_L05_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 9,
+      "shotType": 0,
+      "nominalVolley": 45,
+      "target": 45,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_ai_laser_silver_L06_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 10,
+      "shotType": 0,
+      "nominalVolley": 50,
+      "target": 50,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_ai_laser_silver_L07_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 11,
+      "shotType": 0,
+      "nominalVolley": 55,
+      "target": 55,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_ai_laser_silver_L08_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 12,
+      "shotType": 0,
+      "nominalVolley": 60,
+      "target": 60,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_ai_laser_silver_L09_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 13,
+      "shotType": 0,
+      "nominalVolley": 65,
+      "target": 65,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_ai_laser_silver_L10_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 14,
+      "shotType": 0,
+      "nominalVolley": 70,
+      "target": 70,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_ai_pulse_silver_L01_01",
+      "baseDamageMin": 25,
+      "baseDamageMax": 25,
+      "shotCount": 1,
+      "shotType": 1,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_ai_pulse_silver_L02_01",
+      "baseDamageMin": 15,
+      "baseDamageMax": 15,
+      "shotCount": 2,
+      "shotType": 1,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_ai_pulse_silver_L03_01",
+      "baseDamageMin": 11,
+      "baseDamageMax": 12,
+      "shotCount": 3,
+      "shotType": 1,
+      "nominalVolley": 34.5,
+      "target": 35,
+      "relativeError": 0.014285714285714285,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_ai_pulse_silver_L04_01",
+      "baseDamageMin": 10,
+      "baseDamageMax": 10,
+      "shotCount": 4,
+      "shotType": 1,
+      "nominalVolley": 40,
+      "target": 40,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_ai_pulse_silver_L05_01",
+      "baseDamageMin": 9,
+      "baseDamageMax": 9,
+      "shotCount": 5,
+      "shotType": 1,
+      "nominalVolley": 45,
+      "target": 45,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_ai_pulse_silver_L06_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 9,
+      "shotCount": 6,
+      "shotType": 1,
+      "nominalVolley": 51,
+      "target": 50,
+      "relativeError": 0.02,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_ai_pulse_silver_L07_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 8,
+      "shotCount": 7,
+      "shotType": 1,
+      "nominalVolley": 56,
+      "target": 55,
+      "relativeError": 0.01818181818181818,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_ai_pulse_silver_L08_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 8,
+      "shotCount": 8,
+      "shotType": 1,
+      "nominalVolley": 60,
+      "target": 60,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_ai_pulse_silver_L09_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 9,
+      "shotType": 1,
+      "nominalVolley": 63,
+      "target": 65,
+      "relativeError": 0.03076923076923077,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_ai_pulse_silver_L10_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 10,
+      "shotType": 1,
+      "nominalVolley": 70,
+      "target": 70,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 1,
+      "id": "weapon_ai_swarm_missile_silver_L01_01",
+      "baseDamageMin": 25,
+      "baseDamageMax": 25,
+      "shotCount": 1,
+      "shotType": 2,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 2,
+      "id": "weapon_ai_swarm_missile_silver_L02_01",
+      "baseDamageMin": 15,
+      "baseDamageMax": 15,
+      "shotCount": 2,
+      "shotType": 2,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 3,
+      "id": "weapon_ai_swarm_missile_silver_L03_01",
+      "baseDamageMin": 11,
+      "baseDamageMax": 12,
+      "shotCount": 3,
+      "shotType": 2,
+      "nominalVolley": 34.5,
+      "target": 35,
+      "relativeError": 0.014285714285714285,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L03_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 4,
+      "id": "weapon_ai_swarm_missile_silver_L04_01",
+      "baseDamageMin": 10,
+      "baseDamageMax": 10,
+      "shotCount": 4,
+      "shotType": 2,
+      "nominalVolley": 40,
+      "target": 40,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L04_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 5,
+      "id": "weapon_ai_swarm_missile_silver_L05_01",
+      "baseDamageMin": 9,
+      "baseDamageMax": 9,
+      "shotCount": 5,
+      "shotType": 2,
+      "nominalVolley": 45,
+      "target": 45,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L05_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 6,
+      "id": "weapon_ai_swarm_missile_silver_L06_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 9,
+      "shotCount": 6,
+      "shotType": 2,
+      "nominalVolley": 51,
+      "target": 50,
+      "relativeError": 0.02,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L06_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 7,
+      "id": "weapon_ai_swarm_missile_silver_L07_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 8,
+      "shotCount": 7,
+      "shotType": 2,
+      "nominalVolley": 56,
+      "target": 55,
+      "relativeError": 0.01818181818181818,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L07_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 8,
+      "id": "weapon_ai_swarm_missile_silver_L08_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 8,
+      "shotCount": 8,
+      "shotType": 2,
+      "nominalVolley": 60,
+      "target": 60,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L08_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 9,
+      "id": "weapon_ai_swarm_missile_silver_L09_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 9,
+      "shotType": 2,
+      "nominalVolley": 63,
+      "target": 65,
+      "relativeError": 0.03076923076923077,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L09_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    },
+    {
+      "level": 10,
+      "id": "weapon_ai_swarm_missile_silver_L10_01",
+      "baseDamageMin": 7,
+      "baseDamageMax": 7,
+      "shotCount": 10,
+      "shotType": 2,
+      "nominalVolley": 70,
+      "target": 70,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L10_01.asset",
+      "numericalStatus": "ASSUMPTION"
+    }
+  ],
+  "proposedGroups": [
+    {
+      "id": "weapon_group_ally_ranger_L08_05",
+      "weapons": [
+        "weapon_common_missile_gold_L08_01",
+        "weapon_common_laser_silver_L08_01",
+        "weapon_common_wave_cannon_bronze_L08_01",
+        "weapon_common_pulse_silver_L08_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_ally_ranger_L09_05",
+      "weapons": [
+        "weapon_common_missile_gold_L09_01",
+        "weapon_common_laser_silver_L09_01",
+        "weapon_common_wave_cannon_bronze_L09_01",
+        "weapon_common_pulse_silver_L09_01",
+        "weapon_common_plasma_bronze_L09_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_ally_ranger_L05_02",
+      "weapons": [
+        "weapon_common_missile_gold_L05_01",
+        "weapon_common_wave_cannon_silver_L05_01",
+        "weapon_common_pulse_bronze_L05_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_ally_ranger_L04_02",
+      "weapons": [
+        "weapon_common_missile_gold_L04_01",
+        "weapon_common_wave_cannon_bronze_L04_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_ally_ranger_L02_05",
+      "weapons": [
+        "weapon_common_missile_silver_L02_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_ally_ranger_L03_05",
+      "weapons": [
+        "weapon_common_missile_gold_L03_01",
+        "weapon_common_laser_bronze_L03_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_ally_ranger_L05_04",
+      "weapons": [
+        "weapon_common_plasma_gold_L05_01",
+        "weapon_common_missile_silver_L05_01",
+        "weapon_common_laser_bronze_L05_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_ally_ranger_L04_04",
+      "weapons": [
+        "weapon_common_plasma_gold_L04_01",
+        "weapon_common_missile_bronze_L04_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_ally_ranger_L08_03",
+      "weapons": [
+        "weapon_common_wave_cannon_gold_L08_01",
+        "weapon_common_laser_silver_L08_01",
+        "weapon_common_missile_bronze_L08_01",
+        "weapon_common_pulse_silver_L08_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_ally_ranger_L09_03",
+      "weapons": [
+        "weapon_common_wave_cannon_gold_L09_01",
+        "weapon_common_laser_silver_L09_01",
+        "weapon_common_missile_bronze_L09_01",
+        "weapon_common_pulse_silver_L09_01",
+        "weapon_common_plasma_bronze_L09_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_ally_ranger_L02_01",
+      "weapons": [
+        "weapon_common_wave_cannon_silver_L02_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_ally_ranger_L03_01",
+      "weapons": [
+        "weapon_common_wave_cannon_gold_L03_01",
+        "weapon_common_missile_bronze_L03_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_ally_ranger_L02_03",
+      "weapons": [
+        "weapon_common_wave_cannon_silver_L02_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_ally_ranger_L03_03",
+      "weapons": [
+        "weapon_common_wave_cannon_gold_L03_01",
+        "weapon_common_laser_bronze_L03_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_ally_ranger_L08_01",
+      "weapons": [
+        "weapon_common_wave_cannon_gold_L08_01",
+        "weapon_common_missile_silver_L08_01",
+        "weapon_common_laser_bronze_L08_01",
+        "weapon_common_plasma_silver_L08_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_ally_ranger_L09_01",
+      "weapons": [
+        "weapon_common_wave_cannon_gold_L09_01",
+        "weapon_common_missile_silver_L09_01",
+        "weapon_common_laser_bronze_L09_01",
+        "weapon_common_plasma_silver_L09_01",
+        "weapon_common_pulse_bronze_L09_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_ally_ranger_L02_04",
+      "weapons": [
+        "weapon_common_plasma_silver_L02_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_ally_ranger_L03_04",
+      "weapons": [
+        "weapon_common_plasma_gold_L03_01",
+        "weapon_common_missile_bronze_L03_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_ally_ranger_L05_01",
+      "weapons": [
+        "weapon_common_wave_cannon_gold_L05_01",
+        "weapon_common_missile_silver_L05_01",
+        "weapon_common_laser_bronze_L05_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_ally_ranger_L04_01",
+      "weapons": [
+        "weapon_common_wave_cannon_gold_L04_01",
+        "weapon_common_missile_bronze_L04_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_ally_ranger_L05_03",
+      "weapons": [
+        "weapon_common_wave_cannon_gold_L05_01",
+        "weapon_common_laser_silver_L05_01",
+        "weapon_common_missile_bronze_L05_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_ally_ranger_L04_03",
+      "weapons": [
+        "weapon_common_wave_cannon_gold_L04_01",
+        "weapon_common_laser_bronze_L04_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_ally_ranger_L08_04",
+      "weapons": [
+        "weapon_common_plasma_gold_L08_01",
+        "weapon_common_missile_silver_L08_01",
+        "weapon_common_laser_bronze_L08_01",
+        "weapon_common_wave_cannon_silver_L08_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_ally_ranger_L09_04",
+      "weapons": [
+        "weapon_common_plasma_gold_L09_01",
+        "weapon_common_missile_silver_L09_01",
+        "weapon_common_laser_bronze_L09_01",
+        "weapon_common_wave_cannon_silver_L09_01",
+        "weapon_common_pulse_bronze_L09_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_ally_ranger_L02_02",
+      "weapons": [
+        "weapon_common_missile_silver_L02_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_ally_ranger_L03_02",
+      "weapons": [
+        "weapon_common_missile_gold_L03_01",
+        "weapon_common_wave_cannon_bronze_L03_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_ally_ranger_L08_02",
+      "weapons": [
+        "weapon_common_missile_gold_L08_01",
+        "weapon_common_wave_cannon_silver_L08_01",
+        "weapon_common_pulse_bronze_L08_01",
+        "weapon_common_laser_silver_L08_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_ally_ranger_L09_02",
+      "weapons": [
+        "weapon_common_missile_gold_L09_01",
+        "weapon_common_wave_cannon_silver_L09_01",
+        "weapon_common_pulse_bronze_L09_01",
+        "weapon_common_laser_silver_L09_01",
+        "weapon_common_plasma_bronze_L09_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_ally_ranger_L05_05",
+      "weapons": [
+        "weapon_common_missile_gold_L05_01",
+        "weapon_common_laser_silver_L05_01",
+        "weapon_common_wave_cannon_bronze_L05_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_ally_ranger_L04_05",
+      "weapons": [
+        "weapon_common_missile_gold_L04_01",
+        "weapon_common_laser_bronze_L04_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_ally_ranger_L01_03",
+      "weapons": [
+        "weapon_common_wave_cannon_silver_L01_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_ally_ranger_L06_04",
+      "weapons": [
+        "weapon_common_plasma_gold_L06_01",
+        "weapon_common_missile_silver_L06_01",
+        "weapon_common_laser_bronze_L06_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_ally_ranger_L07_04",
+      "weapons": [
+        "weapon_common_plasma_gold_L07_01",
+        "weapon_common_missile_silver_L07_01",
+        "weapon_common_laser_bronze_L07_01",
+        "weapon_common_wave_cannon_silver_L07_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_ally_ranger_L10_02",
+      "weapons": [
+        "weapon_common_missile_gold_L10_01",
+        "weapon_common_wave_cannon_silver_L10_01",
+        "weapon_common_pulse_bronze_L10_01",
+        "weapon_common_laser_silver_L10_01",
+        "weapon_common_plasma_bronze_L10_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_ally_ranger_L01_01",
+      "weapons": [
+        "weapon_common_wave_cannon_silver_L01_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_ally_ranger_L01_05",
+      "weapons": [
+        "weapon_common_missile_silver_L01_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_ally_ranger_L06_02",
+      "weapons": [
+        "weapon_common_missile_gold_L06_01",
+        "weapon_common_wave_cannon_silver_L06_01",
+        "weapon_common_pulse_bronze_L06_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_ally_ranger_L07_02",
+      "weapons": [
+        "weapon_common_missile_gold_L07_01",
+        "weapon_common_wave_cannon_silver_L07_01",
+        "weapon_common_pulse_bronze_L07_01",
+        "weapon_common_laser_silver_L07_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_ally_ranger_L10_04",
+      "weapons": [
+        "weapon_common_plasma_gold_L10_01",
+        "weapon_common_missile_silver_L10_01",
+        "weapon_common_laser_bronze_L10_01",
+        "weapon_common_wave_cannon_silver_L10_01",
+        "weapon_common_pulse_bronze_L10_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_ally_ranger_L06_05",
+      "weapons": [
+        "weapon_common_missile_gold_L06_01",
+        "weapon_common_laser_silver_L06_01",
+        "weapon_common_wave_cannon_bronze_L06_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_ally_ranger_L10_03",
+      "weapons": [
+        "weapon_common_wave_cannon_gold_L10_01",
+        "weapon_common_laser_silver_L10_01",
+        "weapon_common_missile_bronze_L10_01",
+        "weapon_common_pulse_silver_L10_01",
+        "weapon_common_plasma_bronze_L10_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_ally_ranger_L07_05",
+      "weapons": [
+        "weapon_common_missile_gold_L07_01",
+        "weapon_common_laser_silver_L07_01",
+        "weapon_common_wave_cannon_bronze_L07_01",
+        "weapon_common_pulse_silver_L07_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_ally_ranger_L01_02",
+      "weapons": [
+        "weapon_common_missile_silver_L01_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_ally_ranger_L10_01",
+      "weapons": [
+        "weapon_common_wave_cannon_gold_L10_01",
+        "weapon_common_missile_silver_L10_01",
+        "weapon_common_laser_bronze_L10_01",
+        "weapon_common_plasma_silver_L10_01",
+        "weapon_common_pulse_bronze_L10_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_ally_ranger_L06_03",
+      "weapons": [
+        "weapon_common_wave_cannon_gold_L06_01",
+        "weapon_common_laser_silver_L06_01",
+        "weapon_common_missile_bronze_L06_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_ally_ranger_L10_05",
+      "weapons": [
+        "weapon_common_missile_gold_L10_01",
+        "weapon_common_laser_silver_L10_01",
+        "weapon_common_wave_cannon_bronze_L10_01",
+        "weapon_common_pulse_silver_L10_01",
+        "weapon_common_plasma_bronze_L10_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_ally_ranger_L07_03",
+      "weapons": [
+        "weapon_common_wave_cannon_gold_L07_01",
+        "weapon_common_laser_silver_L07_01",
+        "weapon_common_missile_bronze_L07_01",
+        "weapon_common_pulse_silver_L07_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_ally_ranger_L01_04",
+      "weapons": [
+        "weapon_common_plasma_silver_L01_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_ally_ranger_L06_01",
+      "weapons": [
+        "weapon_common_wave_cannon_gold_L06_01",
+        "weapon_common_missile_silver_L06_01",
+        "weapon_common_laser_bronze_L06_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_ally_ranger_L07_01",
+      "weapons": [
+        "weapon_common_wave_cannon_gold_L07_01",
+        "weapon_common_missile_silver_L07_01",
+        "weapon_common_laser_bronze_L07_01",
+        "weapon_common_plasma_silver_L07_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_infected_L06_03",
+      "weapons": [
+        "weapon_infected_swarm_silver_L06_01",
+        "weapon_infected_burst_silver_L06_01",
+        "weapon_infected_acid_silver_L06_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_infected_L07_03",
+      "weapons": [
+        "weapon_infected_swarm_silver_L07_01",
+        "weapon_infected_burst_silver_L07_01",
+        "weapon_infected_acid_silver_L07_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_infected_L10_05",
+      "weapons": [
+        "weapon_infected_burst_silver_L10_01",
+        "weapon_infected_acid_silver_L10_01",
+        "weapon_infected_tendril_silver_L10_01",
+        "weapon_infected_spore_silver_L10_01",
+        "weapon_infected_swarm_silver_L10_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_enemy_infected_L06_01",
+      "weapons": [
+        "weapon_infected_spore_silver_L06_01",
+        "weapon_infected_swarm_silver_L06_01",
+        "weapon_infected_burst_silver_L06_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_infected_L07_01",
+      "weapons": [
+        "weapon_infected_spore_silver_L07_01",
+        "weapon_infected_swarm_silver_L07_01",
+        "weapon_infected_burst_silver_L07_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_infected_L01_04",
+      "weapons": [
+        "weapon_infected_tendril_silver_L01_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_infected_L06_05",
+      "weapons": [
+        "weapon_infected_burst_silver_L06_01",
+        "weapon_infected_acid_silver_L06_01",
+        "weapon_infected_tendril_silver_L06_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_infected_L07_05",
+      "weapons": [
+        "weapon_infected_burst_silver_L07_01",
+        "weapon_infected_acid_silver_L07_01",
+        "weapon_infected_tendril_silver_L07_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_infected_L10_03",
+      "weapons": [
+        "weapon_infected_swarm_silver_L10_01",
+        "weapon_infected_burst_silver_L10_01",
+        "weapon_infected_acid_silver_L10_01",
+        "weapon_infected_tendril_silver_L10_01",
+        "weapon_infected_spore_silver_L10_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_enemy_infected_L10_01",
+      "weapons": [
+        "weapon_infected_spore_silver_L10_01",
+        "weapon_infected_swarm_silver_L10_01",
+        "weapon_infected_burst_silver_L10_01",
+        "weapon_infected_acid_silver_L10_01",
+        "weapon_infected_tendril_silver_L10_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_enemy_infected_L01_02",
+      "weapons": [
+        "weapon_infected_acid_silver_L01_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_infected_L01_05",
+      "weapons": [
+        "weapon_infected_burst_silver_L01_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_infected_L06_02",
+      "weapons": [
+        "weapon_infected_acid_silver_L06_01",
+        "weapon_infected_tendril_silver_L06_01",
+        "weapon_infected_spore_silver_L06_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_infected_L10_04",
+      "weapons": [
+        "weapon_infected_tendril_silver_L10_01",
+        "weapon_infected_spore_silver_L10_01",
+        "weapon_infected_swarm_silver_L10_01",
+        "weapon_infected_burst_silver_L10_01",
+        "weapon_infected_acid_silver_L10_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_enemy_infected_L07_02",
+      "weapons": [
+        "weapon_infected_acid_silver_L07_01",
+        "weapon_infected_tendril_silver_L07_01",
+        "weapon_infected_spore_silver_L07_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_infected_L01_03",
+      "weapons": [
+        "weapon_infected_swarm_silver_L01_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_infected_L01_01",
+      "weapons": [
+        "weapon_infected_spore_silver_L01_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_infected_L06_04",
+      "weapons": [
+        "weapon_infected_tendril_silver_L06_01",
+        "weapon_infected_spore_silver_L06_01",
+        "weapon_infected_swarm_silver_L06_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_infected_L10_02",
+      "weapons": [
+        "weapon_infected_acid_silver_L10_01",
+        "weapon_infected_tendril_silver_L10_01",
+        "weapon_infected_spore_silver_L10_01",
+        "weapon_infected_swarm_silver_L10_01",
+        "weapon_infected_burst_silver_L10_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_enemy_infected_L07_04",
+      "weapons": [
+        "weapon_infected_tendril_silver_L07_01",
+        "weapon_infected_spore_silver_L07_01",
+        "weapon_infected_swarm_silver_L07_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_infected_L02_02",
+      "weapons": [
+        "weapon_infected_acid_silver_L02_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_infected_L03_02",
+      "weapons": [
+        "weapon_infected_acid_silver_L03_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_infected_L05_05",
+      "weapons": [
+        "weapon_infected_burst_silver_L05_01",
+        "weapon_infected_acid_silver_L05_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_infected_L04_05",
+      "weapons": [
+        "weapon_infected_burst_silver_L04_01",
+        "weapon_infected_acid_silver_L04_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_infected_L08_02",
+      "weapons": [
+        "weapon_infected_acid_silver_L08_01",
+        "weapon_infected_tendril_silver_L08_01",
+        "weapon_infected_spore_silver_L08_01",
+        "weapon_infected_swarm_silver_L08_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_infected_L09_02",
+      "weapons": [
+        "weapon_infected_acid_silver_L09_01",
+        "weapon_infected_tendril_silver_L09_01",
+        "weapon_infected_spore_silver_L09_01",
+        "weapon_infected_swarm_silver_L09_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_infected_L05_01",
+      "weapons": [
+        "weapon_infected_spore_silver_L05_01",
+        "weapon_infected_swarm_silver_L05_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_infected_L04_01",
+      "weapons": [
+        "weapon_infected_spore_silver_L04_01",
+        "weapon_infected_swarm_silver_L04_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_infected_L02_04",
+      "weapons": [
+        "weapon_infected_tendril_silver_L02_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_infected_L03_04",
+      "weapons": [
+        "weapon_infected_tendril_silver_L03_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_infected_L08_04",
+      "weapons": [
+        "weapon_infected_tendril_silver_L08_01",
+        "weapon_infected_spore_silver_L08_01",
+        "weapon_infected_swarm_silver_L08_01",
+        "weapon_infected_burst_silver_L08_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_infected_L09_04",
+      "weapons": [
+        "weapon_infected_tendril_silver_L09_01",
+        "weapon_infected_spore_silver_L09_01",
+        "weapon_infected_swarm_silver_L09_01",
+        "weapon_infected_burst_silver_L09_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_infected_L05_03",
+      "weapons": [
+        "weapon_infected_swarm_silver_L05_01",
+        "weapon_infected_burst_silver_L05_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_infected_L04_03",
+      "weapons": [
+        "weapon_infected_swarm_silver_L04_01",
+        "weapon_infected_burst_silver_L04_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_infected_L02_01",
+      "weapons": [
+        "weapon_infected_spore_silver_L02_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_infected_L03_01",
+      "weapons": [
+        "weapon_infected_spore_silver_L03_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_infected_L08_03",
+      "weapons": [
+        "weapon_infected_swarm_silver_L08_01",
+        "weapon_infected_burst_silver_L08_01",
+        "weapon_infected_acid_silver_L08_01",
+        "weapon_infected_tendril_silver_L08_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_infected_L09_03",
+      "weapons": [
+        "weapon_infected_swarm_silver_L09_01",
+        "weapon_infected_burst_silver_L09_01",
+        "weapon_infected_acid_silver_L09_01",
+        "weapon_infected_tendril_silver_L09_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_infected_L05_04",
+      "weapons": [
+        "weapon_infected_tendril_silver_L05_01",
+        "weapon_infected_spore_silver_L05_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_infected_L04_04",
+      "weapons": [
+        "weapon_infected_tendril_silver_L04_01",
+        "weapon_infected_spore_silver_L04_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_infected_L08_01",
+      "weapons": [
+        "weapon_infected_spore_silver_L08_01",
+        "weapon_infected_swarm_silver_L08_01",
+        "weapon_infected_burst_silver_L08_01",
+        "weapon_infected_acid_silver_L08_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_infected_L09_01",
+      "weapons": [
+        "weapon_infected_spore_silver_L09_01",
+        "weapon_infected_swarm_silver_L09_01",
+        "weapon_infected_burst_silver_L09_01",
+        "weapon_infected_acid_silver_L09_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_infected_L02_03",
+      "weapons": [
+        "weapon_infected_swarm_silver_L02_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_infected_L03_03",
+      "weapons": [
+        "weapon_infected_swarm_silver_L03_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_infected_L05_02",
+      "weapons": [
+        "weapon_infected_acid_silver_L05_01",
+        "weapon_infected_tendril_silver_L05_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_infected_L04_02",
+      "weapons": [
+        "weapon_infected_acid_silver_L04_01",
+        "weapon_infected_tendril_silver_L04_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_infected_L08_05",
+      "weapons": [
+        "weapon_infected_burst_silver_L08_01",
+        "weapon_infected_acid_silver_L08_01",
+        "weapon_infected_tendril_silver_L08_01",
+        "weapon_infected_spore_silver_L08_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_infected_L09_05",
+      "weapons": [
+        "weapon_infected_burst_silver_L09_01",
+        "weapon_infected_acid_silver_L09_01",
+        "weapon_infected_tendril_silver_L09_01",
+        "weapon_infected_spore_silver_L09_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_infected_L02_05",
+      "weapons": [
+        "weapon_infected_burst_silver_L02_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_infected_L03_05",
+      "weapons": [
+        "weapon_infected_burst_silver_L03_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L05_01",
+      "weapons": [
+        "weapon_ancient_plasma_silver_L05_01",
+        "weapon_ancient_singularity_silver_L05_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L04_01",
+      "weapons": [
+        "weapon_ancient_plasma_silver_L04_01",
+        "weapon_ancient_singularity_silver_L04_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L02_04",
+      "weapons": [
+        "weapon_ancient_shard_volley_silver_L02_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L03_04",
+      "weapons": [
+        "weapon_ancient_shard_volley_silver_L03_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L08_04",
+      "weapons": [
+        "weapon_ancient_shard_volley_silver_L08_01",
+        "weapon_ancient_plasma_silver_L08_01",
+        "weapon_ancient_singularity_silver_L08_01",
+        "weapon_ancient_orb_silver_L08_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L09_04",
+      "weapons": [
+        "weapon_ancient_shard_volley_silver_L09_01",
+        "weapon_ancient_plasma_silver_L09_01",
+        "weapon_ancient_singularity_silver_L09_01",
+        "weapon_ancient_orb_silver_L09_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L05_03",
+      "weapons": [
+        "weapon_ancient_singularity_silver_L05_01",
+        "weapon_ancient_orb_silver_L05_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L04_03",
+      "weapons": [
+        "weapon_ancient_singularity_silver_L04_01",
+        "weapon_ancient_orb_silver_L04_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L02_02",
+      "weapons": [
+        "weapon_ancient_lance_silver_L02_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L03_02",
+      "weapons": [
+        "weapon_ancient_lance_silver_L03_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L05_05",
+      "weapons": [
+        "weapon_ancient_orb_silver_L05_01",
+        "weapon_ancient_lance_silver_L05_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L04_05",
+      "weapons": [
+        "weapon_ancient_orb_silver_L04_01",
+        "weapon_ancient_lance_silver_L04_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L08_02",
+      "weapons": [
+        "weapon_ancient_lance_silver_L08_01",
+        "weapon_ancient_shard_volley_silver_L08_01",
+        "weapon_ancient_plasma_silver_L08_01",
+        "weapon_ancient_singularity_silver_L08_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L09_02",
+      "weapons": [
+        "weapon_ancient_lance_silver_L09_01",
+        "weapon_ancient_shard_volley_silver_L09_01",
+        "weapon_ancient_plasma_silver_L09_01",
+        "weapon_ancient_singularity_silver_L09_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L05_02",
+      "weapons": [
+        "weapon_ancient_lance_silver_L05_01",
+        "weapon_ancient_shard_volley_silver_L05_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L04_02",
+      "weapons": [
+        "weapon_ancient_lance_silver_L04_01",
+        "weapon_ancient_shard_volley_silver_L04_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L08_05",
+      "weapons": [
+        "weapon_ancient_orb_silver_L08_01",
+        "weapon_ancient_lance_silver_L08_01",
+        "weapon_ancient_shard_volley_silver_L08_01",
+        "weapon_ancient_plasma_silver_L08_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L09_05",
+      "weapons": [
+        "weapon_ancient_orb_silver_L09_01",
+        "weapon_ancient_lance_silver_L09_01",
+        "weapon_ancient_shard_volley_silver_L09_01",
+        "weapon_ancient_plasma_silver_L09_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L02_05",
+      "weapons": [
+        "weapon_ancient_orb_silver_L02_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L03_05",
+      "weapons": [
+        "weapon_ancient_orb_silver_L03_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L02_01",
+      "weapons": [
+        "weapon_ancient_plasma_silver_L02_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L03_01",
+      "weapons": [
+        "weapon_ancient_plasma_silver_L03_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L08_03",
+      "weapons": [
+        "weapon_ancient_singularity_silver_L08_01",
+        "weapon_ancient_orb_silver_L08_01",
+        "weapon_ancient_lance_silver_L08_01",
+        "weapon_ancient_shard_volley_silver_L08_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L09_03",
+      "weapons": [
+        "weapon_ancient_singularity_silver_L09_01",
+        "weapon_ancient_orb_silver_L09_01",
+        "weapon_ancient_lance_silver_L09_01",
+        "weapon_ancient_shard_volley_silver_L09_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L05_04",
+      "weapons": [
+        "weapon_ancient_shard_volley_silver_L05_01",
+        "weapon_ancient_plasma_silver_L05_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L04_04",
+      "weapons": [
+        "weapon_ancient_shard_volley_silver_L04_01",
+        "weapon_ancient_plasma_silver_L04_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L08_01",
+      "weapons": [
+        "weapon_ancient_plasma_silver_L08_01",
+        "weapon_ancient_singularity_silver_L08_01",
+        "weapon_ancient_orb_silver_L08_01",
+        "weapon_ancient_lance_silver_L08_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L09_01",
+      "weapons": [
+        "weapon_ancient_plasma_silver_L09_01",
+        "weapon_ancient_singularity_silver_L09_01",
+        "weapon_ancient_orb_silver_L09_01",
+        "weapon_ancient_lance_silver_L09_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L02_03",
+      "weapons": [
+        "weapon_ancient_singularity_silver_L02_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L03_03",
+      "weapons": [
+        "weapon_ancient_singularity_silver_L03_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L06_05",
+      "weapons": [
+        "weapon_ancient_orb_silver_L06_01",
+        "weapon_ancient_lance_silver_L06_01",
+        "weapon_ancient_shard_volley_silver_L06_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L10_03",
+      "weapons": [
+        "weapon_ancient_singularity_silver_L10_01",
+        "weapon_ancient_orb_silver_L10_01",
+        "weapon_ancient_lance_silver_L10_01",
+        "weapon_ancient_shard_volley_silver_L10_01",
+        "weapon_ancient_plasma_silver_L10_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L07_05",
+      "weapons": [
+        "weapon_ancient_orb_silver_L07_01",
+        "weapon_ancient_lance_silver_L07_01",
+        "weapon_ancient_shard_volley_silver_L07_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L10_01",
+      "weapons": [
+        "weapon_ancient_plasma_silver_L10_01",
+        "weapon_ancient_singularity_silver_L10_01",
+        "weapon_ancient_orb_silver_L10_01",
+        "weapon_ancient_lance_silver_L10_01",
+        "weapon_ancient_shard_volley_silver_L10_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L01_02",
+      "weapons": [
+        "weapon_ancient_lance_silver_L01_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L06_03",
+      "weapons": [
+        "weapon_ancient_singularity_silver_L06_01",
+        "weapon_ancient_orb_silver_L06_01",
+        "weapon_ancient_lance_silver_L06_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L10_05",
+      "weapons": [
+        "weapon_ancient_orb_silver_L10_01",
+        "weapon_ancient_lance_silver_L10_01",
+        "weapon_ancient_shard_volley_silver_L10_01",
+        "weapon_ancient_plasma_silver_L10_01",
+        "weapon_ancient_singularity_silver_L10_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L07_03",
+      "weapons": [
+        "weapon_ancient_singularity_silver_L07_01",
+        "weapon_ancient_orb_silver_L07_01",
+        "weapon_ancient_lance_silver_L07_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L06_01",
+      "weapons": [
+        "weapon_ancient_plasma_silver_L06_01",
+        "weapon_ancient_singularity_silver_L06_01",
+        "weapon_ancient_orb_silver_L06_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L07_01",
+      "weapons": [
+        "weapon_ancient_plasma_silver_L07_01",
+        "weapon_ancient_singularity_silver_L07_01",
+        "weapon_ancient_orb_silver_L07_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L01_04",
+      "weapons": [
+        "weapon_ancient_shard_volley_silver_L01_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L01_03",
+      "weapons": [
+        "weapon_ancient_singularity_silver_L01_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L01_01",
+      "weapons": [
+        "weapon_ancient_plasma_silver_L01_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L06_04",
+      "weapons": [
+        "weapon_ancient_shard_volley_silver_L06_01",
+        "weapon_ancient_plasma_silver_L06_01",
+        "weapon_ancient_singularity_silver_L06_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L07_04",
+      "weapons": [
+        "weapon_ancient_shard_volley_silver_L07_01",
+        "weapon_ancient_plasma_silver_L07_01",
+        "weapon_ancient_singularity_silver_L07_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L10_02",
+      "weapons": [
+        "weapon_ancient_lance_silver_L10_01",
+        "weapon_ancient_shard_volley_silver_L10_01",
+        "weapon_ancient_plasma_silver_L10_01",
+        "weapon_ancient_singularity_silver_L10_01",
+        "weapon_ancient_orb_silver_L10_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L01_05",
+      "weapons": [
+        "weapon_ancient_orb_silver_L01_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L06_02",
+      "weapons": [
+        "weapon_ancient_lance_silver_L06_01",
+        "weapon_ancient_shard_volley_silver_L06_01",
+        "weapon_ancient_plasma_silver_L06_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L07_02",
+      "weapons": [
+        "weapon_ancient_lance_silver_L07_01",
+        "weapon_ancient_shard_volley_silver_L07_01",
+        "weapon_ancient_plasma_silver_L07_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L10_04",
+      "weapons": [
+        "weapon_ancient_shard_volley_silver_L10_01",
+        "weapon_ancient_plasma_silver_L10_01",
+        "weapon_ancient_singularity_silver_L10_01",
+        "weapon_ancient_orb_silver_L10_01",
+        "weapon_ancient_lance_silver_L10_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_enemy_ai_L05_05",
+      "weapons": [
+        "weapon_ai_disruptor_silver_L05_01",
+        "weapon_ai_core_bolt_silver_L05_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_ai_L04_05",
+      "weapons": [
+        "weapon_ai_disruptor_silver_L04_01",
+        "weapon_ai_core_bolt_silver_L04_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_ai_L08_02",
+      "weapons": [
+        "weapon_ai_core_bolt_silver_L08_01",
+        "weapon_ai_swarm_missile_silver_L08_01",
+        "weapon_ai_laser_silver_L08_01",
+        "weapon_ai_pulse_silver_L08_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_ai_L09_02",
+      "weapons": [
+        "weapon_ai_core_bolt_silver_L09_01",
+        "weapon_ai_swarm_missile_silver_L09_01",
+        "weapon_ai_laser_silver_L09_01",
+        "weapon_ai_pulse_silver_L09_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_ai_L02_02",
+      "weapons": [
+        "weapon_ai_core_bolt_silver_L02_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ai_L03_02",
+      "weapons": [
+        "weapon_ai_core_bolt_silver_L03_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ai_L08_04",
+      "weapons": [
+        "weapon_ai_swarm_missile_silver_L08_01",
+        "weapon_ai_laser_silver_L08_01",
+        "weapon_ai_pulse_silver_L08_01",
+        "weapon_ai_disruptor_silver_L08_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_ai_L09_04",
+      "weapons": [
+        "weapon_ai_swarm_missile_silver_L09_01",
+        "weapon_ai_laser_silver_L09_01",
+        "weapon_ai_pulse_silver_L09_01",
+        "weapon_ai_disruptor_silver_L09_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_ai_L05_03",
+      "weapons": [
+        "weapon_ai_pulse_silver_L05_01",
+        "weapon_ai_disruptor_silver_L05_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_ai_L04_03",
+      "weapons": [
+        "weapon_ai_pulse_silver_L04_01",
+        "weapon_ai_disruptor_silver_L04_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_ai_L02_04",
+      "weapons": [
+        "weapon_ai_swarm_missile_silver_L02_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ai_L03_04",
+      "weapons": [
+        "weapon_ai_swarm_missile_silver_L03_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ai_L05_01",
+      "weapons": [
+        "weapon_ai_laser_silver_L05_01",
+        "weapon_ai_pulse_silver_L05_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_ai_L04_01",
+      "weapons": [
+        "weapon_ai_laser_silver_L04_01",
+        "weapon_ai_pulse_silver_L04_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_ai_L02_03",
+      "weapons": [
+        "weapon_ai_pulse_silver_L02_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ai_L03_03",
+      "weapons": [
+        "weapon_ai_pulse_silver_L03_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ai_L08_01",
+      "weapons": [
+        "weapon_ai_laser_silver_L08_01",
+        "weapon_ai_pulse_silver_L08_01",
+        "weapon_ai_disruptor_silver_L08_01",
+        "weapon_ai_core_bolt_silver_L08_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_ai_L09_01",
+      "weapons": [
+        "weapon_ai_laser_silver_L09_01",
+        "weapon_ai_pulse_silver_L09_01",
+        "weapon_ai_disruptor_silver_L09_01",
+        "weapon_ai_core_bolt_silver_L09_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_ai_L08_03",
+      "weapons": [
+        "weapon_ai_pulse_silver_L08_01",
+        "weapon_ai_disruptor_silver_L08_01",
+        "weapon_ai_core_bolt_silver_L08_01",
+        "weapon_ai_swarm_missile_silver_L08_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_ai_L09_03",
+      "weapons": [
+        "weapon_ai_pulse_silver_L09_01",
+        "weapon_ai_disruptor_silver_L09_01",
+        "weapon_ai_core_bolt_silver_L09_01",
+        "weapon_ai_swarm_missile_silver_L09_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_ai_L05_04",
+      "weapons": [
+        "weapon_ai_swarm_missile_silver_L05_01",
+        "weapon_ai_laser_silver_L05_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_ai_L04_04",
+      "weapons": [
+        "weapon_ai_swarm_missile_silver_L04_01",
+        "weapon_ai_laser_silver_L04_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_ai_L02_01",
+      "weapons": [
+        "weapon_ai_laser_silver_L02_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ai_L03_01",
+      "weapons": [
+        "weapon_ai_laser_silver_L03_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ai_L02_05",
+      "weapons": [
+        "weapon_ai_disruptor_silver_L02_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ai_L03_05",
+      "weapons": [
+        "weapon_ai_disruptor_silver_L03_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ai_L05_02",
+      "weapons": [
+        "weapon_ai_core_bolt_silver_L05_01",
+        "weapon_ai_swarm_missile_silver_L05_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_ai_L04_02",
+      "weapons": [
+        "weapon_ai_core_bolt_silver_L04_01",
+        "weapon_ai_swarm_missile_silver_L04_01"
+      ],
+      "weaponCount": 2
+    },
+    {
+      "id": "weapon_group_enemy_ai_L08_05",
+      "weapons": [
+        "weapon_ai_disruptor_silver_L08_01",
+        "weapon_ai_core_bolt_silver_L08_01",
+        "weapon_ai_swarm_missile_silver_L08_01",
+        "weapon_ai_laser_silver_L08_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_ai_L09_05",
+      "weapons": [
+        "weapon_ai_disruptor_silver_L09_01",
+        "weapon_ai_core_bolt_silver_L09_01",
+        "weapon_ai_swarm_missile_silver_L09_01",
+        "weapon_ai_laser_silver_L09_01"
+      ],
+      "weaponCount": 4
+    },
+    {
+      "id": "weapon_group_enemy_ai_L01_04",
+      "weapons": [
+        "weapon_ai_swarm_missile_silver_L01_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ai_L06_01",
+      "weapons": [
+        "weapon_ai_laser_silver_L06_01",
+        "weapon_ai_pulse_silver_L06_01",
+        "weapon_ai_disruptor_silver_L06_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_ai_L07_01",
+      "weapons": [
+        "weapon_ai_laser_silver_L07_01",
+        "weapon_ai_pulse_silver_L07_01",
+        "weapon_ai_disruptor_silver_L07_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_ai_L06_03",
+      "weapons": [
+        "weapon_ai_pulse_silver_L06_01",
+        "weapon_ai_disruptor_silver_L06_01",
+        "weapon_ai_core_bolt_silver_L06_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_ai_L10_05",
+      "weapons": [
+        "weapon_ai_disruptor_silver_L10_01",
+        "weapon_ai_core_bolt_silver_L10_01",
+        "weapon_ai_swarm_missile_silver_L10_01",
+        "weapon_ai_laser_silver_L10_01",
+        "weapon_ai_pulse_silver_L10_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_enemy_ai_L07_03",
+      "weapons": [
+        "weapon_ai_pulse_silver_L07_01",
+        "weapon_ai_disruptor_silver_L07_01",
+        "weapon_ai_core_bolt_silver_L07_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_ai_L01_02",
+      "weapons": [
+        "weapon_ai_core_bolt_silver_L01_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ai_L10_01",
+      "weapons": [
+        "weapon_ai_laser_silver_L10_01",
+        "weapon_ai_pulse_silver_L10_01",
+        "weapon_ai_disruptor_silver_L10_01",
+        "weapon_ai_core_bolt_silver_L10_01",
+        "weapon_ai_swarm_missile_silver_L10_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_enemy_ai_L06_05",
+      "weapons": [
+        "weapon_ai_disruptor_silver_L06_01",
+        "weapon_ai_core_bolt_silver_L06_01",
+        "weapon_ai_swarm_missile_silver_L06_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_ai_L10_03",
+      "weapons": [
+        "weapon_ai_pulse_silver_L10_01",
+        "weapon_ai_disruptor_silver_L10_01",
+        "weapon_ai_core_bolt_silver_L10_01",
+        "weapon_ai_swarm_missile_silver_L10_01",
+        "weapon_ai_laser_silver_L10_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_enemy_ai_L07_05",
+      "weapons": [
+        "weapon_ai_disruptor_silver_L07_01",
+        "weapon_ai_core_bolt_silver_L07_01",
+        "weapon_ai_swarm_missile_silver_L07_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_ai_L06_02",
+      "weapons": [
+        "weapon_ai_core_bolt_silver_L06_01",
+        "weapon_ai_swarm_missile_silver_L06_01",
+        "weapon_ai_laser_silver_L06_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_ai_L07_02",
+      "weapons": [
+        "weapon_ai_core_bolt_silver_L07_01",
+        "weapon_ai_swarm_missile_silver_L07_01",
+        "weapon_ai_laser_silver_L07_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_ai_L10_04",
+      "weapons": [
+        "weapon_ai_swarm_missile_silver_L10_01",
+        "weapon_ai_laser_silver_L10_01",
+        "weapon_ai_pulse_silver_L10_01",
+        "weapon_ai_disruptor_silver_L10_01",
+        "weapon_ai_core_bolt_silver_L10_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_enemy_ai_L01_05",
+      "weapons": [
+        "weapon_ai_disruptor_silver_L01_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ai_L06_04",
+      "weapons": [
+        "weapon_ai_swarm_missile_silver_L06_01",
+        "weapon_ai_laser_silver_L06_01",
+        "weapon_ai_pulse_silver_L06_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_ai_L07_04",
+      "weapons": [
+        "weapon_ai_swarm_missile_silver_L07_01",
+        "weapon_ai_laser_silver_L07_01",
+        "weapon_ai_pulse_silver_L07_01"
+      ],
+      "weaponCount": 3
+    },
+    {
+      "id": "weapon_group_enemy_ai_L10_02",
+      "weapons": [
+        "weapon_ai_core_bolt_silver_L10_01",
+        "weapon_ai_swarm_missile_silver_L10_01",
+        "weapon_ai_laser_silver_L10_01",
+        "weapon_ai_pulse_silver_L10_01",
+        "weapon_ai_disruptor_silver_L10_01"
+      ],
+      "weaponCount": 5
+    },
+    {
+      "id": "weapon_group_enemy_ai_L01_01",
+      "weapons": [
+        "weapon_ai_laser_silver_L01_01"
+      ],
+      "weaponCount": 1
+    },
+    {
+      "id": "weapon_group_enemy_ai_L01_03",
+      "weapons": [
+        "weapon_ai_pulse_silver_L01_01"
+      ],
+      "weaponCount": 1
+    }
+  ],
+  "qualityViolations": [],
+  "referenceCombat": [
+    {
+      "level": 1,
+      "ranks": [
+        1,
+        1,
+        1
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        8
+      ],
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        24,
+        24
+      ],
+      "maneuverRemainingPercent": [
+        7.436570428696413,
+        9.361329833770778
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 10,
+      "minimumDeathLeadSeconds": 16
+    },
+    {
+      "level": 2,
+      "ranks": [
+        1,
+        1,
+        2
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        9
+      ],
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        23,
+        25
+      ],
+      "maneuverRemainingPercent": [
+        21.840570317563188,
+        29.48801036941024
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 40,
+      "minimumDeathLeadSeconds": 11
+    },
+    {
+      "level": 2,
+      "ranks": [
+        1,
+        2,
+        2
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        9
+      ],
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        25,
+        26
+      ],
+      "maneuverRemainingPercent": [
+        15.489306545690214,
+        18.405703175631885
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 20,
+      "minimumDeathLeadSeconds": 14
+    },
+    {
+      "level": 3,
+      "ranks": [
+        1,
+        2,
+        3
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        10
+      ],
+      "sameLevelKills": [
+        2,
+        2
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        19,
+        19
+      ],
+      "maneuverRemainingPercent": [
+        37.93103448275862,
+        39.770114942528735
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 10,
+      "minimumDeathLeadSeconds": 4
+    },
+    {
+      "level": 4,
+      "ranks": [
+        2,
+        3,
+        4
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        11
+      ],
+      "sameLevelKills": [
+        2,
+        2
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        25,
+        26
+      ],
+      "maneuverRemainingPercent": [
+        44.17977528089887,
+        47.01123595505618
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 20,
+      "minimumDeathLeadSeconds": 3
+    },
+    {
+      "level": 5,
+      "ranks": [
+        3,
+        4,
+        5
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        12
+      ],
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        25,
+        27
+      ],
+      "maneuverRemainingPercent": [
+        42.683519688867285,
+        47.36671528115378
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 40,
+      "minimumDeathLeadSeconds": 3
+    },
+    {
+      "level": 6,
+      "ranks": [
+        4,
+        5,
+        6
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        13
+      ],
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        32,
+        32
+      ],
+      "maneuverRemainingPercent": [
+        42.00843578928475,
+        43.22893296239792
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 10,
+      "minimumDeathLeadSeconds": 8
+    },
+    {
+      "level": 7,
+      "ranks": [
+        5,
+        6,
+        7
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        14
+      ],
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        33,
+        33
+      ],
+      "maneuverRemainingPercent": [
+        37,
+        38.13636363636363
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 10,
+      "minimumDeathLeadSeconds": 14
+    },
+    {
+      "level": 8,
+      "ranks": [
+        6,
+        7,
+        8
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        15
+      ],
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        38,
+        39
+      ],
+      "maneuverRemainingPercent": [
+        35.161149190608135,
+        37.533420835156285
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 20,
+      "minimumDeathLeadSeconds": 15
+    },
+    {
+      "level": 9,
+      "ranks": [
+        7,
+        8,
+        9
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        16
+      ],
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        39,
+        39
+      ],
+      "maneuverRemainingPercent": [
+        32.947709393799165,
+        33.94051575449077
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 10,
+      "minimumDeathLeadSeconds": 18
+    },
+    {
+      "level": 10,
+      "ranks": [
+        8,
+        9,
+        10
+      ],
+      "reserveFraction": 0.05,
+      "sameLevelDuelSeconds": [
+        17
+      ],
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "unboundedSameLevelCases": 0,
+      "trioSeconds": [
+        44,
+        45
+      ],
+      "maneuverRemainingPercent": [
+        31.776470588235295,
+        33.43529411764706
+      ],
+      "allManeuverCasesMeetReserve": true,
+      "combinedSurvivors": 0,
+      "combinedCases": 20,
+      "minimumDeathLeadSeconds": 19
+    }
+  ],
+  "fittedLoadoutBounds": [
+    {
+      "level": 1,
+      "minimumManeuverRemainingPercent": 7.436570428696413,
+      "combinedSurvivors": 0,
+      "combinedCases": 50,
+      "minimumDeathLeadSeconds": 12,
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "outgoingRange": [
+        46.35,
+        49.5
+      ],
+      "incomingRange": [
+        22.5,
+        22.5
+      ]
+    },
+    {
+      "level": 2,
+      "minimumManeuverRemainingPercent": 15.489306545690214,
+      "combinedSurvivors": 0,
+      "combinedCases": 100,
+      "minimumDeathLeadSeconds": 10,
+      "sameLevelKills": [
+        3,
+        3
+      ],
+      "outgoingRange": [
+        50.4,
+        53.1
+      ],
+      "incomingRange": [
+        27,
+        27
+      ]
+    },
+    {
+      "level": 3,
+      "minimumManeuverRemainingPercent": 34.310344827586206,
+      "combinedSurvivors": 0,
+      "combinedCases": 50,
+      "minimumDeathLeadSeconds": 1,
+      "sameLevelKills": [
+        2,
+        3
+      ],
+      "outgoingRange": [
+        92.7,
+        108.45
+      ],
+      "incomingRange": [
+        31.05,
+        31.5
+      ]
+    },
+    {
+      "level": 4,
+      "minimumManeuverRemainingPercent": 39.52808988764045,
+      "combinedSurvivors": 0,
+      "combinedCases": 50,
+      "minimumDeathLeadSeconds": 1,
+      "sameLevelKills": [
+        2,
+        3
+      ],
+      "outgoingRange": [
+        96.3,
+        112.5
+      ],
+      "incomingRange": [
+        72,
+        72
+      ]
+    },
+    {
+      "level": 5,
+      "minimumManeuverRemainingPercent": 40.05833738454059,
+      "combinedSurvivors": 0,
+      "combinedCases": 50,
+      "minimumDeathLeadSeconds": 3,
+      "sameLevelKills": [
+        2,
+        3
+      ],
+      "outgoingRange": [
+        155.70000000000002,
+        164.70000000000002
+      ],
+      "incomingRange": [
+        81,
+        81
+      ]
+    },
+    {
+      "level": 6,
+      "minimumManeuverRemainingPercent": 37.61464596607736,
+      "combinedSurvivors": 0,
+      "combinedCases": 50,
+      "minimumDeathLeadSeconds": 8,
+      "sameLevelKills": [
+        2,
+        3
+      ],
+      "outgoingRange": [
+        163.35,
+        169.20000000000002
+      ],
+      "incomingRange": [
+        135.9,
+        137.70000000000002
+      ]
+    },
+    {
+      "level": 7,
+      "minimumManeuverRemainingPercent": 33.72727272727275,
+      "combinedSurvivors": 0,
+      "combinedCases": 50,
+      "minimumDeathLeadSeconds": 9,
+      "sameLevelKills": [
+        2,
+        3
+      ],
+      "outgoingRange": [
+        223.20000000000002,
+        234
+      ],
+      "incomingRange": [
+        149.4,
+        151.20000000000002
+      ]
+    },
+    {
+      "level": 8,
+      "minimumManeuverRemainingPercent": 32.43109231442326,
+      "combinedSurvivors": 0,
+      "combinedCases": 50,
+      "minimumDeathLeadSeconds": 12,
+      "sameLevelKills": [
+        2,
+        3
+      ],
+      "outgoingRange": [
+        234,
+        244.35
+      ],
+      "incomingRange": [
+        216,
+        216
+      ]
+    },
+    {
+      "level": 9,
+      "minimumManeuverRemainingPercent": 31.2439527154937,
+      "combinedSurvivors": 0,
+      "combinedCases": 50,
+      "minimumDeathLeadSeconds": 17,
+      "sameLevelKills": [
+        2,
+        3
+      ],
+      "outgoingRange": [
+        301.05,
+        305.55
+      ],
+      "incomingRange": [
+        228.6,
+        230.4
+      ]
+    },
+    {
+      "level": 10,
+      "minimumManeuverRemainingPercent": 30.65058823529413,
+      "combinedSurvivors": 0,
+      "combinedCases": 50,
+      "minimumDeathLeadSeconds": 18,
+      "sameLevelKills": [
+        2,
+        3
+      ],
+      "outgoingRange": [
+        313.65000000000003,
+        318.6
+      ],
+      "incomingRange": [
+        315,
+        315
+      ]
+    }
+  ],
+  "outstanding": [
+    "Battle replay with proposed real loadouts and projectile events",
+    "Minimum/maximum generated weapon stats and faction contact timing",
+    "Repair tariffs, trophy values, mission payments and campaign recalculation for this profile"
+  ]
+}

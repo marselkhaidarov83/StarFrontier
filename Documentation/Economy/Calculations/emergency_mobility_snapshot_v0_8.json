@@ -1,0 +1,142 @@
+{
+  "version": "emergency-mobility-v0.8",
+  "numericalStatus": "ASSUMPTION",
+  "requirement": "ECO-088",
+  "homeSystemAssumption": "s01_system_solaria_02",
+  "homeSystemPath": "Assets/_Project/Content/Configs/Galaxy/StarSystems/s01_system_solaria_02.asset",
+  "starterFile": "Assets/_Project/Content/Configs/Game/newGameConfig_01.asset",
+  "targets": [
+    {
+      "systemId": "s01_system_frontier_point_02",
+      "planets": [
+        "planet_frontier_point_frontier_01",
+        "planet_frontier_point_hub_01",
+        "planet_frontier_point_industrial_01",
+        "planet_frontier_point_mining_01",
+        "planet_frontier_point_science_01"
+      ],
+      "fuel": 24,
+      "reachableWithoutRefuel": true
+    },
+    {
+      "systemId": "s01_system_helios_gate_02",
+      "planets": [
+        "planet_helios_gate_frontier_01",
+        "planet_helios_gate_hub_01",
+        "planet_helios_gate_industrial_01",
+        "planet_helios_gate_mining_01",
+        "planet_helios_gate_science_01"
+      ],
+      "fuel": 12,
+      "reachableWithoutRefuel": true
+    },
+    {
+      "systemId": "s01_system_new_horizon_02",
+      "planets": [
+        "planet_new_horizon_frontier_01",
+        "planet_new_horizon_hub_01",
+        "planet_new_horizon_industrial_01",
+        "planet_new_horizon_mining_01",
+        "planet_new_horizon_science_01"
+      ],
+      "fuel": 12,
+      "reachableWithoutRefuel": true
+    },
+    {
+      "systemId": "s01_system_vega_reach_02",
+      "planets": [
+        "planet_vega_reach_frontier_01",
+        "planet_vega_reach_hub_01",
+        "planet_vega_reach_industrial_01",
+        "planet_vega_reach_mining_01",
+        "planet_vega_reach_science_01"
+      ],
+      "fuel": 24,
+      "reachableWithoutRefuel": true
+    }
+  ],
+  "reachableTargetCount": 4,
+  "routeRows": [
+    {
+      "id": "route_helios_gate_frontier_point_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_helios_gate_frontier_point_02.asset",
+      "sha256": "ad859afb039217620be7d254e686d8825c2e2b675c531bc0ed529531147a5288",
+      "from": "s01_system_helios_gate_02",
+      "to": "s01_system_frontier_point_02",
+      "locked": 0,
+      "sector": 1,
+      "fuel": 12
+    },
+    {
+      "id": "route_helios_gate_solaria_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_helios_gate_solaria_02.asset",
+      "sha256": "54c910039979eb19d826c080fd724e8ffb337a77346baa533d9405ce6fc8b06c",
+      "from": "s01_system_helios_gate_02",
+      "to": "s01_system_solaria_02",
+      "locked": 0,
+      "sector": 1,
+      "fuel": 12
+    },
+    {
+      "id": "route_helios_gate_vega_reach_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_helios_gate_vega_reach_02.asset",
+      "sha256": "9b106f6a7b6c885eae39d152d398ab4736fcfba7b61a919a3de24fb2b2700bf6",
+      "from": "s01_system_helios_gate_02",
+      "to": "s01_system_vega_reach_02",
+      "locked": 0,
+      "sector": 1,
+      "fuel": 12
+    },
+    {
+      "id": "route_new_horizon_solaria_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_new_horizon_solaria_02.asset",
+      "sha256": "8b189a2f7cb944c01d51bc552509ffd444c99270aff2d436495c117c278bf7ec",
+      "from": "s01_system_new_horizon_02",
+      "to": "s01_system_solaria_02",
+      "locked": 0,
+      "sector": 1,
+      "fuel": 12
+    }
+  ],
+  "allRouteCount": 111,
+  "proposedLogicalFields": {
+    "engineLevel": 1,
+    "tankLevel": 1,
+    "tankCapacity": 38,
+    "initialFuel": 38,
+    "resaleAllowed": false,
+    "maximumLoanEngineCount": 1,
+    "maximumLoanTankCount": 1,
+    "debtCredits": 0,
+    "engineConfigReference": "ship_engine_industrial_L01_01",
+    "tankConfigReference": "ship_tank_industrial_L01_01"
+  },
+  "deliveryPriceSource": {
+    "path": "Assets/_Project/Content/Configs/Mission/MissionTemplates/mission_delivery_basic_01.asset",
+    "fuelRewardDeflator": 50
+  },
+  "shortestDeliveryExample": [
+    {
+      "targetSystemId": "s01_system_helios_gate_02",
+      "fuel": 12,
+      "firstFuelGrantValueCredits": 114,
+      "grossCurrentFormulaCredits": 600,
+      "futureRoundTripFuelCredits": 72,
+      "netAfterFutureRoundTripFuel": 528,
+      "candidateOwnedEngineAndTankCredits": 730,
+      "fillOwnedTankCredits": 114,
+      "conservativeJobsToReplaceLoans": 2,
+      "levelOneOrdinaryRepairCredits": 571,
+      "conservativeJobsToReplaceAndRepair": 3
+    }
+  ],
+  "limitations": [
+    "Return to the new-game system is a location assumption; no dedicated respawn config is implemented",
+    "All sector-1 systems are assumed discovered/allied; runtime capture can invalidate these targets",
+    "A reachable target does not guarantee a current mission offer",
+    "Mission cargo is granted on acceptance by existing code, but available cargo space still matters",
+    "Existing delivery formula is a comparison, not a final mission price proposal",
+    "Full tank 38 is the minimal proposed level-1 tank, not its current asset value 100–120",
+    "No loan item metadata, sell prohibition, respawn or fuel grant is applied to Unity"
+  ]
+}

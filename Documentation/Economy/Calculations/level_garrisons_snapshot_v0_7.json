@@ -1,0 +1,1842 @@
+{
+  "version": "level-garrisons-v0.7",
+  "numericalStatus": "ASSUMPTION",
+  "sampleCount": 1000,
+  "rows": [
+    {
+      "level": 1,
+      "ranks": [
+        1,
+        1,
+        1
+      ],
+      "capacity": [
+        0,
+        0,
+        3
+      ],
+      "sourcePopulation": [
+        {
+          "faction": "ai",
+          "level": 1,
+          "interval": 180,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L01_01",
+              "level": 1,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "faction": "ancients",
+          "level": 1,
+          "interval": 180,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L01_01",
+              "level": 1,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "faction": "infected",
+          "level": 1,
+          "interval": 180,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L01_01",
+              "level": 1,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            }
+          ]
+        }
+      ],
+      "period": 180,
+      "sampleCount": 1000,
+      "coverageMinimum": 2073,
+      "coverageOnlyMonotoneCandidate": 2100,
+      "candidateWithResearch": 2310,
+      "medianStressMinutes": 61.11666666666667,
+      "medianSorties": 55,
+      "medianKills": 92,
+      "meanRetreatNet": 181.90482032039256,
+      "meanServiceSeconds": 50.00394765699247,
+      "medianNetCreditsPerMinute": 481.64272160477094,
+      "maximumObservedReserve": 3336,
+      "maximumSessionOverrun": 0
+    },
+    {
+      "level": 2,
+      "ranks": [
+        1,
+        1,
+        2
+      ],
+      "capacity": [
+        0,
+        2,
+        2
+      ],
+      "sourcePopulation": [
+        {
+          "faction": "ai",
+          "level": 2,
+          "interval": 165,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ai_L01_01",
+              "level": 1,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "faction": "ancients",
+          "level": 2,
+          "interval": 165,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ancients_L01_01",
+              "level": 1,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "faction": "infected",
+          "level": 2,
+          "interval": 165,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_infected_L01_01",
+              "level": 1,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            }
+          ]
+        }
+      ],
+      "period": 165,
+      "sampleCount": 1000,
+      "coverageMinimum": 2927,
+      "coverageOnlyMonotoneCandidate": 3000,
+      "candidateWithResearch": 3300,
+      "medianStressMinutes": 67.63333333333334,
+      "medianSorties": 55,
+      "medianKills": 124,
+      "meanRetreatNet": 516.284003269716,
+      "meanServiceSeconds": 51.55766545151169,
+      "medianNetCreditsPerMinute": 853.3742621015348,
+      "maximumObservedReserve": 3194,
+      "maximumSessionOverrun": 0
+    },
+    {
+      "level": 3,
+      "ranks": [
+        1,
+        2,
+        3
+      ],
+      "capacity": [
+        1,
+        2,
+        2
+      ],
+      "sourcePopulation": [
+        {
+          "faction": "ai",
+          "level": 3,
+          "interval": 150,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L03_01",
+              "level": 3,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ai_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ai_L01_01",
+              "level": 1,
+              "minimum": 0,
+              "maximum": 1,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "faction": "ancients",
+          "level": 3,
+          "interval": 150,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L03_01",
+              "level": 3,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ancients_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ancients_L01_01",
+              "level": 1,
+              "minimum": 0,
+              "maximum": 1,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "faction": "infected",
+          "level": 3,
+          "interval": 150,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L03_01",
+              "level": 3,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_infected_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_infected_L01_01",
+              "level": 1,
+              "minimum": 0,
+              "maximum": 1,
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "period": 150,
+      "sampleCount": 1000,
+      "coverageMinimum": 3576,
+      "coverageOnlyMonotoneCandidate": 3600,
+      "candidateWithResearch": 3960,
+      "medianStressMinutes": 71.28333333333333,
+      "medianSorties": 55,
+      "medianKills": 155,
+      "meanRetreatNet": 1597.6507068267385,
+      "meanServiceSeconds": 53.332396562352685,
+      "medianNetCreditsPerMinute": 1530.383631713555,
+      "maximumObservedReserve": 2860,
+      "maximumSessionOverrun": 0
+    },
+    {
+      "level": 4,
+      "ranks": [
+        2,
+        3,
+        4
+      ],
+      "capacity": [
+        2,
+        2,
+        2
+      ],
+      "sourcePopulation": [
+        {
+          "faction": "ai",
+          "level": 4,
+          "interval": 135,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L04_01",
+              "level": 4,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ai_L03_01",
+              "level": 3,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ai_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "faction": "ancients",
+          "level": 4,
+          "interval": 135,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L04_01",
+              "level": 4,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ancients_L03_01",
+              "level": 3,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ancients_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "faction": "infected",
+          "level": 4,
+          "interval": 135,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L04_01",
+              "level": 4,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_infected_L03_01",
+              "level": 3,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_infected_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "period": 135,
+      "sampleCount": 1000,
+      "coverageMinimum": 7486,
+      "coverageOnlyMonotoneCandidate": 7500,
+      "candidateWithResearch": 8250,
+      "medianStressMinutes": 86.28333333333333,
+      "medianSorties": 57,
+      "medianKills": 197,
+      "meanRetreatNet": 2704.3261223935338,
+      "meanServiceSeconds": 55.71381497360309,
+      "medianNetCreditsPerMinute": 2441.531375935521,
+      "maximumObservedReserve": 6440,
+      "maximumSessionOverrun": 0
+    },
+    {
+      "level": 5,
+      "ranks": [
+        3,
+        4,
+        5
+      ],
+      "capacity": [
+        2,
+        2,
+        3
+      ],
+      "sourcePopulation": [
+        {
+          "faction": "ai",
+          "level": 5,
+          "interval": 120,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L05_01",
+              "level": 5,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ai_L04_01",
+              "level": 4,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ai_L03_01",
+              "level": 3,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "faction": "ancients",
+          "level": 5,
+          "interval": 120,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L05_01",
+              "level": 5,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ancients_L04_01",
+              "level": 4,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ancients_L03_01",
+              "level": 3,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "faction": "infected",
+          "level": 5,
+          "interval": 120,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L05_01",
+              "level": 5,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_infected_L04_01",
+              "level": 4,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_infected_L03_01",
+              "level": 3,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "period": 120,
+      "sampleCount": 1000,
+      "coverageMinimum": 14007,
+      "coverageOnlyMonotoneCandidate": 14100,
+      "candidateWithResearch": 15510,
+      "medianStressMinutes": 125.23333333333333,
+      "medianSorties": 86,
+      "medianKills": 248,
+      "meanRetreatNet": 2957.31168720782,
+      "meanServiceSeconds": 55.39657442470143,
+      "medianNetCreditsPerMinute": 3293.2285493429526,
+      "maximumObservedReserve": 5356,
+      "maximumSessionOverrun": 0
+    },
+    {
+      "level": 6,
+      "ranks": [
+        4,
+        5,
+        6
+      ],
+      "capacity": [
+        2,
+        3,
+        3
+      ],
+      "sourcePopulation": [
+        {
+          "faction": "ai",
+          "level": 6,
+          "interval": 105,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L06_01",
+              "level": 6,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ai_L05_01",
+              "level": 5,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ai_L04_01",
+              "level": 4,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "faction": "ancients",
+          "level": 6,
+          "interval": 105,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L06_01",
+              "level": 6,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ancients_L05_01",
+              "level": 5,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ancients_L04_01",
+              "level": 4,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "faction": "infected",
+          "level": 6,
+          "interval": 105,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L06_01",
+              "level": 6,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_infected_L05_01",
+              "level": 5,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_infected_L04_01",
+              "level": 4,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "period": 105,
+      "sampleCount": 1000,
+      "coverageMinimum": 27162,
+      "coverageOnlyMonotoneCandidate": 27200,
+      "candidateWithResearch": 29920,
+      "medianStressMinutes": 156.18333333333334,
+      "medianSorties": 95,
+      "medianKills": 306,
+      "meanRetreatNet": 4001.4750339173006,
+      "meanServiceSeconds": 58.16247943298317,
+      "medianNetCreditsPerMinute": 4656.275413959338,
+      "maximumObservedReserve": 10743,
+      "maximumSessionOverrun": 0
+    },
+    {
+      "level": 7,
+      "ranks": [
+        5,
+        6,
+        7
+      ],
+      "capacity": [
+        3,
+        3,
+        3
+      ],
+      "sourcePopulation": [
+        {
+          "faction": "ai",
+          "level": 7,
+          "interval": 90,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L07_01",
+              "level": 7,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ai_L06_01",
+              "level": 6,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ai_L05_01",
+              "level": 5,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "faction": "ancients",
+          "level": 7,
+          "interval": 90,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L07_01",
+              "level": 7,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ancients_L06_01",
+              "level": 6,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ancients_L05_01",
+              "level": 5,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "faction": "infected",
+          "level": 7,
+          "interval": 90,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L07_01",
+              "level": 7,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_infected_L06_01",
+              "level": 6,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_infected_L05_01",
+              "level": 5,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "period": 90,
+      "sampleCount": 1000,
+      "coverageMinimum": 41540,
+      "coverageOnlyMonotoneCandidate": 41600,
+      "candidateWithResearch": 45760,
+      "medianStressMinutes": 196.36666666666667,
+      "medianSorties": 120,
+      "medianKills": 373,
+      "meanRetreatNet": 4974.680212827458,
+      "meanServiceSeconds": 59.42282553629712,
+      "medianNetCreditsPerMinute": 5728.845962526944,
+      "maximumObservedReserve": 10007,
+      "maximumSessionOverrun": 0
+    },
+    {
+      "level": 8,
+      "ranks": [
+        6,
+        7,
+        8
+      ],
+      "capacity": [
+        3,
+        3,
+        4
+      ],
+      "sourcePopulation": [
+        {
+          "faction": "ai",
+          "level": 8,
+          "interval": 75,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L08_01",
+              "level": 8,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ai_L07_01",
+              "level": 7,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ai_L06_01",
+              "level": 6,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "faction": "ancients",
+          "level": 8,
+          "interval": 75,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L08_01",
+              "level": 8,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ancients_L07_01",
+              "level": 7,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ancients_L06_01",
+              "level": 6,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "faction": "infected",
+          "level": 8,
+          "interval": 75,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L08_01",
+              "level": 8,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_infected_L07_01",
+              "level": 7,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_infected_L06_01",
+              "level": 6,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "period": 75,
+      "sampleCount": 1000,
+      "coverageMinimum": 83119,
+      "coverageOnlyMonotoneCandidate": 83200,
+      "candidateWithResearch": 91520,
+      "medianStressMinutes": 316.81666666666666,
+      "medianSorties": 181,
+      "medianKills": 534,
+      "meanRetreatNet": 4832.236326483103,
+      "meanServiceSeconds": 61.17456865702866,
+      "medianNetCreditsPerMinute": 7045.282393801764,
+      "maximumObservedReserve": 18964,
+      "maximumSessionOverrun": 5
+    },
+    {
+      "level": 9,
+      "ranks": [
+        7,
+        8,
+        9
+      ],
+      "capacity": [
+        3,
+        4,
+        4
+      ],
+      "sourcePopulation": [
+        {
+          "faction": "ai",
+          "level": 9,
+          "interval": 60,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L09_01",
+              "level": 9,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ai_L08_01",
+              "level": 8,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ai_L07_01",
+              "level": 7,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "faction": "ancients",
+          "level": 9,
+          "interval": 60,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L09_01",
+              "level": 9,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ancients_L08_01",
+              "level": 8,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ancients_L07_01",
+              "level": 7,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "faction": "infected",
+          "level": 9,
+          "interval": 60,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L09_01",
+              "level": 9,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_infected_L08_01",
+              "level": 8,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_infected_L07_01",
+              "level": 7,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "period": 70,
+      "sampleCount": 1000,
+      "coverageMinimum": 114946,
+      "coverageOnlyMonotoneCandidate": 115000,
+      "candidateWithResearch": 126500,
+      "medianStressMinutes": 390.56666666666666,
+      "medianSorties": 217,
+      "medianKills": 656,
+      "meanRetreatNet": 6574.64452952669,
+      "meanServiceSeconds": 63.778808117605934,
+      "medianNetCreditsPerMinute": 8502.952569003906,
+      "maximumObservedReserve": 18007,
+      "maximumSessionOverrun": 2
+    },
+    {
+      "level": 10,
+      "ranks": [
+        8,
+        9,
+        10
+      ],
+      "capacity": [
+        4,
+        4,
+        4
+      ],
+      "sourcePopulation": [
+        {
+          "faction": "ai",
+          "level": 10,
+          "interval": 45,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L10_01",
+              "level": 10,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ai_L09_01",
+              "level": 9,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ai_L08_01",
+              "level": 8,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "faction": "ancients",
+          "level": 10,
+          "interval": 45,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L10_01",
+              "level": 10,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ancients_L09_01",
+              "level": 9,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ancients_L08_01",
+              "level": 8,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "faction": "infected",
+          "level": 10,
+          "interval": 45,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L10_01",
+              "level": 10,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_infected_L09_01",
+              "level": 9,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_infected_L08_01",
+              "level": 8,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "period": 70,
+      "sampleCount": 1000,
+      "coverageMinimum": 169886,
+      "coverageOnlyMonotoneCandidate": 169900,
+      "candidateWithResearch": 186890,
+      "medianStressMinutes": 456.05,
+      "medianSorties": 231,
+      "medianKills": 728,
+      "meanRetreatNet": 7722.712355089958,
+      "meanServiceSeconds": 67.16411754819191,
+      "medianNetCreditsPerMinute": 10429.195437262357,
+      "maximumObservedReserve": 27022,
+      "maximumSessionOverrun": 17
+    }
+  ],
+  "population": [
+    {
+      "faction": "ai",
+      "path": "Assets/_Project/Content/Configs/Population/EnemySpawnRules/enemy_spawn_rule_ai_01.asset",
+      "sha256": "0131805cb4c7b581285f4fb7eeb56a238c9e90460a0dddb0ce2684c5c40a8a92",
+      "rows": [
+        {
+          "level": 1,
+          "interval": 180,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L01_01",
+              "level": 1,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "interval": 165,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ai_L01_01",
+              "level": 1,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "interval": 150,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L03_01",
+              "level": 3,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ai_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ai_L01_01",
+              "level": 1,
+              "minimum": 0,
+              "maximum": 1,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "interval": 135,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L04_01",
+              "level": 4,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ai_L03_01",
+              "level": 3,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ai_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "interval": 120,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L05_01",
+              "level": 5,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ai_L04_01",
+              "level": 4,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ai_L03_01",
+              "level": 3,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "interval": 105,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L06_01",
+              "level": 6,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ai_L05_01",
+              "level": 5,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ai_L04_01",
+              "level": 4,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "interval": 90,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L07_01",
+              "level": 7,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ai_L06_01",
+              "level": 6,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ai_L05_01",
+              "level": 5,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 8,
+          "interval": 75,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L08_01",
+              "level": 8,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ai_L07_01",
+              "level": 7,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ai_L06_01",
+              "level": 6,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "interval": 60,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L09_01",
+              "level": 9,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ai_L08_01",
+              "level": 8,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ai_L07_01",
+              "level": 7,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 10,
+          "interval": 45,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L10_01",
+              "level": 10,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ai_L09_01",
+              "level": 9,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ai_L08_01",
+              "level": 8,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "faction": "ancients",
+      "path": "Assets/_Project/Content/Configs/Population/EnemySpawnRules/enemy_spawn_rule_ancients_01.asset",
+      "sha256": "8f2dd4dfff99bba5ff24f6d4177267e7fdda46d1b70cfff2d5a927d7e440e569",
+      "rows": [
+        {
+          "level": 1,
+          "interval": 180,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L01_01",
+              "level": 1,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "interval": 165,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ancients_L01_01",
+              "level": 1,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "interval": 150,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L03_01",
+              "level": 3,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ancients_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ancients_L01_01",
+              "level": 1,
+              "minimum": 0,
+              "maximum": 1,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "interval": 135,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L04_01",
+              "level": 4,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ancients_L03_01",
+              "level": 3,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ancients_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "interval": 120,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L05_01",
+              "level": 5,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ancients_L04_01",
+              "level": 4,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ancients_L03_01",
+              "level": 3,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "interval": 105,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L06_01",
+              "level": 6,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ancients_L05_01",
+              "level": 5,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ancients_L04_01",
+              "level": 4,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "interval": 90,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L07_01",
+              "level": 7,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ancients_L06_01",
+              "level": 6,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ancients_L05_01",
+              "level": 5,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 8,
+          "interval": 75,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L08_01",
+              "level": 8,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ancients_L07_01",
+              "level": 7,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ancients_L06_01",
+              "level": 6,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "interval": 60,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L09_01",
+              "level": 9,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ancients_L08_01",
+              "level": 8,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ancients_L07_01",
+              "level": 7,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 10,
+          "interval": 45,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L10_01",
+              "level": 10,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ancients_L09_01",
+              "level": 9,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_ancients_L08_01",
+              "level": 8,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "faction": "infected",
+      "path": "Assets/_Project/Content/Configs/Population/EnemySpawnRules/enemy_spawn_rule_infected_01.asset",
+      "sha256": "6deb56b0b400e263372545db84a0b23a64a4d090525645cdb223c7c0496a8f2e",
+      "rows": [
+        {
+          "level": 1,
+          "interval": 180,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L01_01",
+              "level": 1,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "interval": 165,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_infected_L01_01",
+              "level": 1,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "interval": 150,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L03_01",
+              "level": 3,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_infected_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_infected_L01_01",
+              "level": 1,
+              "minimum": 0,
+              "maximum": 1,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "interval": 135,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L04_01",
+              "level": 4,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_infected_L03_01",
+              "level": 3,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_infected_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "interval": 120,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L05_01",
+              "level": 5,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_infected_L04_01",
+              "level": 4,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_infected_L03_01",
+              "level": 3,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "interval": 105,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L06_01",
+              "level": 6,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_infected_L05_01",
+              "level": 5,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_infected_L04_01",
+              "level": 4,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "interval": 90,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L07_01",
+              "level": 7,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_infected_L06_01",
+              "level": 6,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_infected_L05_01",
+              "level": 5,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 8,
+          "interval": 75,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L08_01",
+              "level": 8,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_infected_L07_01",
+              "level": 7,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_infected_L06_01",
+              "level": 6,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "interval": 60,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L09_01",
+              "level": 9,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_infected_L08_01",
+              "level": 8,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_infected_L07_01",
+              "level": 7,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "level": 10,
+          "interval": 45,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L10_01",
+              "level": 10,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_infected_L09_01",
+              "level": 9,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            },
+            {
+              "actorId": "enemy_infected_L08_01",
+              "level": 8,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Garrison L+2 and 5% payout growth are new numerical assumptions",
+    "Coverage-only mission prices have not been compared against defense/trade/recon",
+    "27 repetitions of each level, not actual geography or a 51-system campaign",
+    "Personal award share is sampled only on the final sortie; physical allies are absent",
+    "Spawn periods floor at 70 seconds, unlike current source late levels",
+    "Additional garrisons supersede the earlier 7-enemy late stress scenario only after comparison"
+  ]
+}

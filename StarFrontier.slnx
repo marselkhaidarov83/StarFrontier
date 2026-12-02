@@ -4,6 +4,7 @@
   <Project Path="Presentation.csproj" />
   <Project Path="Editor.csproj" />
   <Project Path="Sprint3Verification.csproj" />
+  <Project Path="GalaxyMap.csproj" />
   <Project Path="Tools.csproj" />
   <Project Path="Sprint7Verification.csproj" />
   <Project Path="Sprint4Verification.csproj" />
