@@ -66,7 +66,7 @@ function scenario(level,faction,run,count,late,lootModel,service, sortie=null) {
         if(participates) rangers.push(actor);
     }
     const actors=[player,...enemies,...rangers], hits=new Map(), deaths=[],step=15;
-    let tick=0,ended=false,retreated=false,spawned=0;
+    let tick=0,ended=false,retreated=false,spawned=0,lastKill=0;
     const live=(a,t)=>a.hull>0 && a.entry<=t;
     const possibleTargets=(a, friends, foes)=>{
         if(a.side!=='enemy') return foes;
@@ -78,11 +78,14 @@ function scenario(level,faction,run,count,late,lootModel,service, sortie=null) {
             if(hit.target.hull<=0 || (hit.beam && hit.shooter.hull<=0))continue;
             const protectedDamage=Math.min(hit.target.shield,hit.amount);
             hit.target.shield-=protectedDamage;hit.target.hull-=hit.amount-protectedDamage;
-            if(hit.target.hull<=0)deaths.push({victim:hit.target,shooter:hit.shooter});
+            if(hit.target.hull<=0){
+                deaths.push({victim:hit.target,shooter:hit.shooter});
+                if(hit.target.side==='enemy')lastKill=tick;
+            }
         }
         hits.delete(frame);
         if(player.hull<=0)break;
-        if(sortie && frame%60===0 && tick>0 && (sortie.clock+tick)%population[level-1].period===0){
+        if(sortie && frame%60===0 && tick>0 && (sortie.clock+tick)%(sortie.period ?? population[level-1].period)===0){
             const ranks=population[level-1].ranks;
             const deficit=ranks.map((rank,index)=>population[level-1].capacity[index]-
                 enemies.filter(e=>e.hull>0&&e.level===rank).length);
@@ -132,8 +135,12 @@ function scenario(level,faction,run,count,late,lootModel,service, sortie=null) {
             }
             const follow=a.follow && live(a.follow,tick)?a.follow:target;
             const d=distance(a,follow);
-            const stop=sortie?.perimeter && a===player
+            let stop=sortie?.perimeter && a===player
                 ? Math.max(...a.guns.map(w=>w.rangeMax))*.90 : Math.min(...a.guns.map(w=>w.rangeMin))*.6;
+            if(sortie?.adjustRange && a===player && tick-lastKill>40)
+                stop=Math.min(...a.guns.map(w=>w.rangeMin))*.75;
+            if(sortie?.runtimeHold && a!==player)
+                stop=Math.max(3,Math.min(...a.guns.map(w=>w.rangeMin))*.90);
             let delta=d>0?Math.min(Math.max(0,d-stop),a.speed*step/60)/d:0;
             if(sortie && a===player && d<stop*(sortie.perimeter?.99:.85) && !friends.length && d>0)
                 delta=-Math.min(stop-d,a.speed*step/60)/d;
@@ -141,6 +148,10 @@ function scenario(level,faction,run,count,late,lootModel,service, sortie=null) {
         }
         for(const [a,x,y] of moves){a.x=x;a.y=y;}
     }
+    // At the contact horizon the candidate pilot leaves for service while still alive.
+    // If all enemies have fallen, unresolved incoming fire remains censored.
+    if(sortie?.withdrawAtLimit && !ended && player.hull>0 && enemies.some(e=>e.hull>0))
+        retreated=true;
     const enemyDead=deaths.filter(d=>d.victim.side==='enemy');
     const personal=enemyDead.filter(d=>d.shooter===player).length;
     const killedIds=deaths.map(d=>d.victim.side==='enemy'?

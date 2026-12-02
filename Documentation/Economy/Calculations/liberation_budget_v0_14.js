@@ -48,13 +48,16 @@ function makeInputs(level){
 }
 function runSystem(level,systemIndex,seed,policy,input) {
     const row=garrisons[level-1],full=row.ranks.flatMap((r,i)=>Array(row.capacity[i]).fill(r));
-    let ranks=full.slice(),clock=(seed*17+systemIndex*23)%row.period;
+    const period=policy.period ?? row.period;
+    let ranks=full.slice(),clock=(seed*17+systemIndex*23)%period;
     const out={cleared:false,trips:0,wonWithPersonal:0,personal:0,enemyKills:0,paid:0,enemyGear:0,loot:0,fuel:0,repair:0,loss:0,
         seconds:0,retreats:0,deaths:0,alliedDeaths:0,respawn:0,resources:[0,0,0],initial:full.length,events:[]};
     const faction=['ai','ancient','infected'][(seed+systemIndex)%3];
     for(let trip=0;trip<18;trip++){
         const number=seed*377+systemIndex*61+trip+22000;
-        const b=scenario(level,faction,number,policy.count,policy.delay,input.loot,input.timing,{ranks,clock,spread:850,perimeter:policy.perimeter});
+        const b=scenario(level,faction,number,policy.count,policy.delay,input.loot,input.timing,
+            {ranks,clock,period,spread:850,perimeter:policy.perimeter,adjustRange:policy.adjustRange,
+                runtimeHold:policy.runtimeHold,withdrawAtLimit:policy.withdrawAtLimit});
         const killedBefore=ranks.length;
         ranks=b.survivingRanks;
         if(killedBefore+b.spawned!==ranks.length+b.kills)throw Error('Fleet accounting');
@@ -66,24 +69,25 @@ function runSystem(level,systemIndex,seed,policy,input) {
         b.resourceByFaction.forEach((v,i)=>out.resources[i]+=v);
         const fight=Math.ceil(b.combatSeconds),service=b.serviceSeconds;
         out.seconds+=fight+service;out.respawn+=b.spawned;
-        out.events.push({paid:b.paidKills,loot:b.lootCredits,enemyGear:b.enemyGear,cost,repair,loss,seconds:fight+service});
+        out.events.push({paid:b.paidKills,loot:b.lootCredits,enemyGear:b.enemyGear,cost,repair,loss,seconds:fight+service,
+            ...(policy.withdrawAtLimit ? {retreated:b.retreated} : {})});
         if(b.clear && b.paidKills>0){out.cleared=true;out.wonWithPersonal=1;break;}
         // No personal kill on the decisive sortie. The mission does not grant liberation.
         // For the next attempt allow the first replacement to arrive on the current spawn clock.
         if(b.clear && !ranks.length){
-            const untilNext=row.period-((clock+fight+service)%row.period);
+            const untilNext=period-((clock+fight+service)%period);
             out.seconds+=untilNext;
             ranks.push(full[number%full.length]);out.respawn++;
             clock=0;continue;
         }
-        const due=Math.floor((clock+fight+service)/row.period)-Math.floor((clock+fight)/row.period);
+        const due=Math.floor((clock+fight+service)/period)-Math.floor((clock+fight)/period);
         for(let i=0;i<due;i++){
             const missing=full.slice();
             for(const r of ranks){const index=missing.indexOf(r);if(index>=0)missing.splice(index,1);}
             if(!missing.length)break;
             ranks.push(missing[(number+i)%missing.length]);out.respawn++;
         }
-        clock=(clock+fight+service)%row.period;
+        clock=(clock+fight+service)%period;
         if(b.timeout)break;
     }
     if(out.enemyKills+ranks.length!==out.initial+out.respawn)throw Error('Final population mismatch');
@@ -126,4 +130,5 @@ function calculate(){
     }
     return {version:'0.14',routeCount:edges.length,order,rows,summaries};
 }
+module.exports={frontier,makeInputs,runSystem};
 if(require.main===module)fs.writeFileSync(path.join(__dirname,'liberation_budget_snapshot_v0_14.json'),JSON.stringify(calculate(),null,2)+'\n');

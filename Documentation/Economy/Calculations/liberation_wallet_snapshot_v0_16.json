@@ -1,0 +1,6649 @@
+{
+  "ordinaryRewardPerPersonalKill": [
+    150,
+    150,
+    150,
+    300,
+    300,
+    550,
+    1150,
+    2050,
+    2300,
+    4200
+  ],
+  "equipment": [
+    2810,
+    7060,
+    15115,
+    25195,
+    39550,
+    55180,
+    75220,
+    96575,
+    122145,
+    149180
+  ],
+  "mapCredits": [
+    0,
+    0,
+    2600,
+    2900,
+    3300,
+    3800,
+    4200,
+    4700,
+    5000,
+    5500
+  ],
+  "mapAstralites": [
+    0,
+    0,
+    13,
+    15,
+    17,
+    19,
+    21,
+    24,
+    25,
+    28
+  ],
+  "otherIncomeRates": [
+    215,
+    226,
+    407,
+    428,
+    510,
+    535,
+    562,
+    590,
+    620,
+    657
+  ],
+  "coverage": [
+    {
+      "series": "holdout",
+      "level": 1,
+      "paid": 702,
+      "successfulCosts": 91388,
+      "awards": 105300
+    },
+    {
+      "series": "holdout",
+      "level": 2,
+      "paid": 520,
+      "successfulCosts": 70143,
+      "awards": 78000
+    },
+    {
+      "series": "holdout",
+      "level": 3,
+      "paid": 660,
+      "successfulCosts": 73234,
+      "awards": 99000
+    },
+    {
+      "series": "holdout",
+      "level": 4,
+      "paid": 699,
+      "successfulCosts": 181028,
+      "awards": 209700
+    },
+    {
+      "series": "holdout",
+      "level": 5,
+      "paid": 800,
+      "successfulCosts": 200172,
+      "awards": 240000
+    },
+    {
+      "series": "holdout",
+      "level": 6,
+      "paid": 768,
+      "successfulCosts": 384221,
+      "awards": 422400
+    },
+    {
+      "series": "holdout",
+      "level": 7,
+      "paid": 474,
+      "successfulCosts": 481577,
+      "awards": 545100
+    },
+    {
+      "series": "holdout",
+      "level": 8,
+      "paid": 398,
+      "successfulCosts": 771112,
+      "awards": 815900
+    },
+    {
+      "series": "holdout",
+      "level": 9,
+      "paid": 460,
+      "successfulCosts": 969375,
+      "awards": 1058000
+    },
+    {
+      "series": "holdout",
+      "level": 10,
+      "paid": 434,
+      "successfulCosts": 1548942,
+      "awards": 1822800
+    },
+    {
+      "series": "independent",
+      "level": 1,
+      "paid": 711,
+      "successfulCosts": 95913,
+      "awards": 106650
+    },
+    {
+      "series": "independent",
+      "level": 2,
+      "paid": 715,
+      "successfulCosts": 96145,
+      "awards": 107250
+    },
+    {
+      "series": "independent",
+      "level": 3,
+      "paid": 843,
+      "successfulCosts": 96524,
+      "awards": 126450
+    },
+    {
+      "series": "independent",
+      "level": 4,
+      "paid": 918,
+      "successfulCosts": 262406,
+      "awards": 275400
+    },
+    {
+      "series": "independent",
+      "level": 5,
+      "paid": 1105,
+      "successfulCosts": 273419,
+      "awards": 331500
+    },
+    {
+      "series": "independent",
+      "level": 6,
+      "paid": 1094,
+      "successfulCosts": 522142,
+      "awards": 601700
+    },
+    {
+      "series": "independent",
+      "level": 7,
+      "paid": 578,
+      "successfulCosts": 625981,
+      "awards": 664700
+    },
+    {
+      "series": "independent",
+      "level": 8,
+      "paid": 522,
+      "successfulCosts": 972600,
+      "awards": 1070100
+    },
+    {
+      "series": "independent",
+      "level": 9,
+      "paid": 583,
+      "successfulCosts": 1315223,
+      "awards": 1340900
+    },
+    {
+      "series": "independent",
+      "level": 10,
+      "paid": 595,
+      "successfulCosts": 2064966,
+      "awards": 2499000
+    }
+  ],
+  "series": [
+    {
+      "split": "holdout",
+      "starts": 36,
+      "finished": 21,
+      "completedMedian": {
+        "seconds": 26733,
+        "rewards": 151800,
+        "netBeforePurchases": 840808,
+        "withoutMission": 687058,
+        "minimumOutsideIncome": 45158,
+        "minimumOutsideAstralites": 0,
+        "bridgeMinutes": 129.33381322162964,
+        "initialSweepHours": 9.858426602286137,
+        "finalCash": 225588,
+        "finalAstralites": 5524
+      },
+      "completedRange": {
+        "seconds": [
+          25231,
+          29339
+        ],
+        "rewards": [
+          112550,
+          172700
+        ],
+        "netBeforePurchases": [
+          587554,
+          1122965
+        ],
+        "withoutMission": [
+          458354,
+          965815
+        ],
+        "minimumOutsideIncome": [
+          15644,
+          147952
+        ],
+        "minimumOutsideAstralites": [
+          0,
+          0
+        ],
+        "bridgeMinutes": [
+          48.40238262148651,
+          294.586778575305
+        ],
+        "initialSweepHours": [
+          8.166984154802552,
+          12.883390754032861
+        ],
+        "finalCash": [
+          -27666,
+          507745
+        ],
+        "finalAstralites": [
+          5054,
+          6020
+        ]
+      },
+      "perRun": [
+        {
+          "seed": 401,
+          "cleared": 46,
+          "rewards": 172700,
+          "seconds": 26057,
+          "netBeforePurchases": 786813,
+          "withoutMission": 614113,
+          "minimumOutsideIncome": 28458,
+          "bridgeMinutes": 93.20117611011568,
+          "initialSweepHours": 8.79140849072415,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 171593,
+          "finalAstralites": 5118,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 6076,
+              "additional": 5060,
+              "astralites": 62
+            },
+            {
+              "level": 3,
+              "before": -11639,
+              "after": 6013,
+              "additional": 6579,
+              "astralites": 183
+            },
+            {
+              "level": 4,
+              "before": -22082,
+              "after": 14392,
+              "additional": 10443,
+              "astralites": 368
+            },
+            {
+              "level": 5,
+              "before": -28458,
+              "after": 50786,
+              "additional": 6376,
+              "astralites": 713
+            },
+            {
+              "level": 6,
+              "before": -8194,
+              "after": 79723,
+              "additional": 0,
+              "astralites": 1154
+            },
+            {
+              "level": 7,
+              "before": 303,
+              "after": 145757,
+              "additional": 0,
+              "astralites": 1704
+            },
+            {
+              "level": 8,
+              "before": 44482,
+              "after": 168059,
+              "additional": 0,
+              "astralites": 2535
+            },
+            {
+              "level": 9,
+              "before": 40914,
+              "after": 212304,
+              "additional": 0,
+              "astralites": 3599
+            },
+            {
+              "level": 10,
+              "before": 57624,
+              "after": 171593,
+              "additional": 0,
+              "astralites": 5118
+            }
+          ]
+        },
+        {
+          "seed": 402,
+          "cleared": 46,
+          "rewards": 143500,
+          "seconds": 27526,
+          "netBeforePurchases": 759499,
+          "withoutMission": 615999,
+          "minimumOutsideIncome": 32075,
+          "bridgeMinutes": 105.84154583339978,
+          "initialSweepHours": 9.410136875001108,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 144279,
+          "finalAstralites": 5500,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 3860,
+              "additional": 5060,
+              "astralites": 90
+            },
+            {
+              "level": 3,
+              "before": -13855,
+              "after": -314,
+              "additional": 8795,
+              "astralites": 203
+            },
+            {
+              "level": 4,
+              "before": -28409,
+              "after": 13261,
+              "additional": 14554,
+              "astralites": 431
+            },
+            {
+              "level": 5,
+              "before": -29589,
+              "after": 26905,
+              "additional": 1180,
+              "astralites": 775
+            },
+            {
+              "level": 6,
+              "before": -32075,
+              "after": 73989,
+              "additional": 2486,
+              "astralites": 1161
+            },
+            {
+              "level": 7,
+              "before": -5431,
+              "after": 133216,
+              "additional": 0,
+              "astralites": 1794
+            },
+            {
+              "level": 8,
+              "before": 31941,
+              "after": 154250,
+              "additional": 0,
+              "astralites": 2560
+            },
+            {
+              "level": 9,
+              "before": 27105,
+              "after": 211846,
+              "additional": 0,
+              "astralites": 3754
+            },
+            {
+              "level": 10,
+              "before": 57166,
+              "after": 144279,
+              "additional": 0,
+              "astralites": 5500
+            }
+          ]
+        },
+        {
+          "seed": 403,
+          "cleared": 40,
+          "rewards": 108700,
+          "seconds": 23402,
+          "netBeforePurchases": 410192,
+          "withoutMission": 301492,
+          "minimumOutsideIncome": 246174,
+          "bridgeMinutes": 467.0774508223823,
+          "initialSweepHours": 14.285179735928596,
+          "minimumOutsideAstralites": 0,
+          "finalCash": -205028,
+          "finalAstralites": 4344,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 3831,
+              "additional": 5060,
+              "astralites": 72
+            },
+            {
+              "level": 3,
+              "before": -13884,
+              "after": 5105,
+              "additional": 8824,
+              "astralites": 278
+            },
+            {
+              "level": 4,
+              "before": -22990,
+              "after": 24446,
+              "additional": 9106,
+              "astralites": 423
+            },
+            {
+              "level": 5,
+              "before": -18404,
+              "after": 33451,
+              "additional": 0,
+              "astralites": 727
+            },
+            {
+              "level": 6,
+              "before": -25529,
+              "after": 29518,
+              "additional": 2539,
+              "astralites": 1267
+            },
+            {
+              "level": 7,
+              "before": -49902,
+              "after": -12906,
+              "additional": 24373,
+              "astralites": 2096
+            },
+            {
+              "level": 8,
+              "before": -114181,
+              "after": -39736,
+              "additional": 64279,
+              "astralites": 3048
+            },
+            {
+              "level": 9,
+              "before": -166881,
+              "after": -91494,
+              "additional": 52700,
+              "astralites": 4256
+            },
+            {
+              "level": 10,
+              "before": -246174,
+              "after": -205028,
+              "additional": 79293,
+              "astralites": 4344
+            }
+          ]
+        },
+        {
+          "seed": 404,
+          "cleared": 27,
+          "rewards": 32300,
+          "seconds": 10233,
+          "netBeforePurchases": 277101,
+          "withoutMission": 244801,
+          "minimumOutsideIncome": 46095,
+          "bridgeMinutes": 129.8817318547687,
+          "initialSweepHours": 5.007195530912812,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 44981,
+          "finalAstralites": 1561,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 8585,
+              "additional": 5060,
+              "astralites": 70
+            },
+            {
+              "level": 3,
+              "before": -9130,
+              "after": 2614,
+              "additional": 4070,
+              "astralites": 140
+            },
+            {
+              "level": 4,
+              "before": -25481,
+              "after": -3245,
+              "additional": 16351,
+              "astralites": 426
+            },
+            {
+              "level": 5,
+              "before": -46095,
+              "after": 41982,
+              "additional": 20614,
+              "astralites": 673
+            },
+            {
+              "level": 6,
+              "before": -16998,
+              "after": 77615,
+              "additional": 0,
+              "astralites": 1106
+            },
+            {
+              "level": 7,
+              "before": -1805,
+              "after": 44981,
+              "additional": 0,
+              "astralites": 1561
+            }
+          ]
+        },
+        {
+          "seed": 405,
+          "cleared": 46,
+          "rewards": 162650,
+          "seconds": 26609,
+          "netBeforePurchases": 771229,
+          "withoutMission": 608579,
+          "minimumOutsideIncome": 15644,
+          "bridgeMinutes": 70.36674212800988,
+          "initialSweepHours": 8.56416792435572,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 156009,
+          "finalAstralites": 5524,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 2071,
+              "additional": 5060,
+              "astralites": 76
+            },
+            {
+              "level": 3,
+              "before": -15644,
+              "after": 12724,
+              "additional": 10584,
+              "astralites": 170
+            },
+            {
+              "level": 4,
+              "before": -15371,
+              "after": 28099,
+              "additional": 0,
+              "astralites": 334
+            },
+            {
+              "level": 5,
+              "before": -14751,
+              "after": 58419,
+              "additional": 0,
+              "astralites": 657
+            },
+            {
+              "level": 6,
+              "before": -561,
+              "after": 110609,
+              "additional": 0,
+              "astralites": 1066
+            },
+            {
+              "level": 7,
+              "before": 31189,
+              "after": 143908,
+              "additional": 0,
+              "astralites": 1588
+            },
+            {
+              "level": 8,
+              "before": 42633,
+              "after": 144084,
+              "additional": 0,
+              "astralites": 2500
+            },
+            {
+              "level": 9,
+              "before": 16939,
+              "after": 200605,
+              "additional": 0,
+              "astralites": 3783
+            },
+            {
+              "level": 10,
+              "before": 45925,
+              "after": 156009,
+              "additional": 0,
+              "astralites": 5524
+            }
+          ]
+        },
+        {
+          "seed": 406,
+          "cleared": 46,
+          "rewards": 129200,
+          "seconds": 28554,
+          "netBeforePurchases": 587554,
+          "withoutMission": 458354,
+          "minimumOutsideIncome": 140170,
+          "bridgeMinutes": 267.17583675615697,
+          "initialSweepHours": 12.384597279269283,
+          "minimumOutsideAstralites": 0,
+          "finalCash": -27666,
+          "finalAstralites": 5254,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 9414,
+              "additional": 5060,
+              "astralites": 81
+            },
+            {
+              "level": 3,
+              "before": -8301,
+              "after": 14608,
+              "additional": 3241,
+              "astralites": 253
+            },
+            {
+              "level": 4,
+              "before": -13487,
+              "after": 12459,
+              "additional": 5186,
+              "astralites": 500
+            },
+            {
+              "level": 5,
+              "before": -30391,
+              "after": 32565,
+              "additional": 16904,
+              "astralites": 714
+            },
+            {
+              "level": 6,
+              "before": -26415,
+              "after": 66362,
+              "additional": 0,
+              "astralites": 1130
+            },
+            {
+              "level": 7,
+              "before": -13058,
+              "after": 73964,
+              "additional": 0,
+              "astralites": 1778
+            },
+            {
+              "level": 8,
+              "before": -27311,
+              "after": 125790,
+              "additional": 0,
+              "astralites": 2360
+            },
+            {
+              "level": 9,
+              "before": -1355,
+              "after": 14510,
+              "additional": 0,
+              "astralites": 3693
+            },
+            {
+              "level": 10,
+              "before": -140170,
+              "after": -27666,
+              "additional": 109779,
+              "astralites": 5254
+            }
+          ]
+        },
+        {
+          "seed": 407,
+          "cleared": 46,
+          "rewards": 158600,
+          "seconds": 27268,
+          "netBeforePurchases": 1013912,
+          "withoutMission": 855312,
+          "minimumOutsideIncome": 33856,
+          "bridgeMinutes": 96.98828149600658,
+          "initialSweepHours": 9.19091580271122,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 398692,
+          "finalAstralites": 5192,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 8350,
+              "additional": 5060,
+              "astralites": 83
+            },
+            {
+              "level": 3,
+              "before": -9365,
+              "after": 10990,
+              "additional": 4305,
+              "astralites": 166
+            },
+            {
+              "level": 4,
+              "before": -17105,
+              "after": 15726,
+              "additional": 7740,
+              "astralites": 391
+            },
+            {
+              "level": 5,
+              "before": -27124,
+              "after": 32284,
+              "additional": 10019,
+              "astralites": 657
+            },
+            {
+              "level": 6,
+              "before": -26696,
+              "after": 56487,
+              "additional": 0,
+              "astralites": 986
+            },
+            {
+              "level": 7,
+              "before": -22933,
+              "after": 67419,
+              "additional": 0,
+              "astralites": 1586
+            },
+            {
+              "level": 8,
+              "before": -33856,
+              "after": 142885,
+              "additional": 6732,
+              "astralites": 2503
+            },
+            {
+              "level": 9,
+              "before": 15740,
+              "after": 288897,
+              "additional": 0,
+              "astralites": 3507
+            },
+            {
+              "level": 10,
+              "before": 134217,
+              "after": 398692,
+              "additional": 0,
+              "astralites": 5192
+            }
+          ]
+        },
+        {
+          "seed": 408,
+          "cleared": 46,
+          "rewards": 134000,
+          "seconds": 28705,
+          "netBeforePurchases": 712894,
+          "withoutMission": 578894,
+          "minimumOutsideIncome": 147952,
+          "bridgeMinutes": 294.586778575305,
+          "initialSweepHours": 12.883390754032861,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 97674,
+          "finalAstralites": 5857,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 7387,
+              "additional": 5060,
+              "astralites": 52
+            },
+            {
+              "level": 3,
+              "before": -10328,
+              "after": 11322,
+              "additional": 5268,
+              "astralites": 144
+            },
+            {
+              "level": 4,
+              "before": -16773,
+              "after": 12516,
+              "additional": 6445,
+              "astralites": 278
+            },
+            {
+              "level": 5,
+              "before": -30334,
+              "after": 25375,
+              "additional": 13561,
+              "astralites": 587
+            },
+            {
+              "level": 6,
+              "before": -33605,
+              "after": 48246,
+              "additional": 3271,
+              "astralites": 997
+            },
+            {
+              "level": 7,
+              "before": -31174,
+              "after": 69067,
+              "additional": 0,
+              "astralites": 1620
+            },
+            {
+              "level": 8,
+              "before": -32208,
+              "after": -20807,
+              "additional": 0,
+              "astralites": 2570
+            },
+            {
+              "level": 9,
+              "before": -147952,
+              "after": 105127,
+              "additional": 114347,
+              "astralites": 3602
+            },
+            {
+              "level": 10,
+              "before": -49553,
+              "after": 97674,
+              "additional": 0,
+              "astralites": 5857
+            }
+          ]
+        },
+        {
+          "seed": 409,
+          "cleared": 46,
+          "rewards": 139950,
+          "seconds": 29339,
+          "netBeforePurchases": 679673,
+          "withoutMission": 539723,
+          "minimumOutsideIncome": 95677,
+          "bridgeMinutes": 204.8999199026236,
+          "initialSweepHours": 11.56472088726595,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 64453,
+          "finalAstralites": 5910,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 3261,
+              "additional": 5060,
+              "astralites": 77
+            },
+            {
+              "level": 3,
+              "before": -14454,
+              "after": 3223,
+              "additional": 9394,
+              "astralites": 219
+            },
+            {
+              "level": 4,
+              "before": -24872,
+              "after": 30654,
+              "additional": 10418,
+              "astralites": 385
+            },
+            {
+              "level": 5,
+              "before": -12196,
+              "after": 54900,
+              "additional": 0,
+              "astralites": 619
+            },
+            {
+              "level": 6,
+              "before": -4080,
+              "after": 82897,
+              "additional": 0,
+              "astralites": 1077
+            },
+            {
+              "level": 7,
+              "before": 3477,
+              "after": 134244,
+              "additional": 0,
+              "astralites": 1571
+            },
+            {
+              "level": 8,
+              "before": 32969,
+              "after": 165878,
+              "additional": 0,
+              "astralites": 2377
+            },
+            {
+              "level": 9,
+              "before": 38733,
+              "after": 59003,
+              "additional": 0,
+              "astralites": 3956
+            },
+            {
+              "level": 10,
+              "before": -95677,
+              "after": 64453,
+              "additional": 70805,
+              "astralites": 5910
+            }
+          ]
+        },
+        {
+          "seed": 410,
+          "cleared": 35,
+          "rewards": 71400,
+          "seconds": 16387,
+          "netBeforePurchases": 428313,
+          "withoutMission": 356913,
+          "minimumOutsideIncome": 22797,
+          "bridgeMinutes": 79.91815507207025,
+          "initialSweepHours": 5.8839136956456155,
+          "minimumOutsideAstralites": 0,
+          "finalCash": -32227,
+          "finalAstralites": 2771,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 5533,
+              "additional": 5060,
+              "astralites": 74
+            },
+            {
+              "level": 3,
+              "before": -12182,
+              "after": 15344,
+              "additional": 7122,
+              "astralites": 185
+            },
+            {
+              "level": 4,
+              "before": -12751,
+              "after": 20053,
+              "additional": 569,
+              "astralites": 364
+            },
+            {
+              "level": 5,
+              "before": -22797,
+              "after": 59156,
+              "additional": 10046,
+              "astralites": 596
+            },
+            {
+              "level": 6,
+              "before": 176,
+              "after": 92512,
+              "additional": 0,
+              "astralites": 948
+            },
+            {
+              "level": 7,
+              "before": 13092,
+              "after": 108591,
+              "additional": 0,
+              "astralites": 1607
+            },
+            {
+              "level": 8,
+              "before": 7316,
+              "after": 157669,
+              "additional": 0,
+              "astralites": 2540
+            },
+            {
+              "level": 9,
+              "before": 30524,
+              "after": -32227,
+              "additional": 0,
+              "astralites": 2771
+            }
+          ]
+        },
+        {
+          "seed": 411,
+          "cleared": 46,
+          "rewards": 153750,
+          "seconds": 28547,
+          "netBeforePurchases": 840808,
+          "withoutMission": 687058,
+          "minimumOutsideIncome": 121496,
+          "bridgeMinutes": 250.62504932947223,
+          "initialSweepHours": 12.106806377713427,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 225588,
+          "finalAstralites": 5179,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 4410,
+              "additional": 5060,
+              "astralites": 110
+            },
+            {
+              "level": 3,
+              "before": -13305,
+              "after": 15744,
+              "additional": 8245,
+              "astralites": 191
+            },
+            {
+              "level": 4,
+              "before": -12351,
+              "after": 18270,
+              "additional": 0,
+              "astralites": 357
+            },
+            {
+              "level": 5,
+              "before": -24580,
+              "after": 59326,
+              "additional": 11275,
+              "astralites": 735
+            },
+            {
+              "level": 6,
+              "before": 346,
+              "after": 82557,
+              "additional": 0,
+              "astralites": 1050
+            },
+            {
+              "level": 7,
+              "before": 3137,
+              "after": 126400,
+              "additional": 0,
+              "astralites": 1663
+            },
+            {
+              "level": 8,
+              "before": 25125,
+              "after": 5649,
+              "additional": 0,
+              "astralites": 2508
+            },
+            {
+              "level": 9,
+              "before": -121496,
+              "after": 109220,
+              "additional": 96916,
+              "astralites": 3588
+            },
+            {
+              "level": 10,
+              "before": -45460,
+              "after": 225588,
+              "additional": 0,
+              "astralites": 5179
+            }
+          ]
+        },
+        {
+          "seed": 412,
+          "cleared": 31,
+          "rewards": 49400,
+          "seconds": 11497,
+          "netBeforePurchases": 379819,
+          "withoutMission": 330419,
+          "minimumOutsideIncome": 27181,
+          "bridgeMinutes": 84.09576804266973,
+          "initialSweepHours": 4.595207245155607,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 46424,
+          "finalAstralites": 1943,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 9463,
+              "additional": 5060,
+              "astralites": 69
+            },
+            {
+              "level": 3,
+              "before": -8252,
+              "after": 1508,
+              "additional": 3192,
+              "astralites": 218
+            },
+            {
+              "level": 4,
+              "before": -26587,
+              "after": 15669,
+              "additional": 18335,
+              "astralites": 509
+            },
+            {
+              "level": 5,
+              "before": -27181,
+              "after": 39924,
+              "additional": 594,
+              "astralites": 764
+            },
+            {
+              "level": 6,
+              "before": -19056,
+              "after": 93144,
+              "additional": 0,
+              "astralites": 1256
+            },
+            {
+              "level": 7,
+              "before": 13724,
+              "after": 104073,
+              "additional": 0,
+              "astralites": 1693
+            },
+            {
+              "level": 8,
+              "before": 2798,
+              "after": 46424,
+              "additional": 0,
+              "astralites": 1943
+            }
+          ]
+        },
+        {
+          "seed": 413,
+          "cleared": 27,
+          "rewards": 33300,
+          "seconds": 8261,
+          "netBeforePurchases": 251982,
+          "withoutMission": 218682,
+          "minimumOutsideIncome": 18735,
+          "bridgeMinutes": 61.37454200840094,
+          "initialSweepHours": 3.3176312556955714,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 19862,
+          "finalAstralites": 1274,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 10052,
+              "additional": 5060,
+              "astralites": 73
+            },
+            {
+              "level": 3,
+              "before": -7663,
+              "after": 16676,
+              "additional": 2603,
+              "astralites": 156
+            },
+            {
+              "level": 4,
+              "before": -11419,
+              "after": 24115,
+              "additional": 3756,
+              "astralites": 346
+            },
+            {
+              "level": 5,
+              "before": -18735,
+              "after": 44426,
+              "additional": 7316,
+              "astralites": 580
+            },
+            {
+              "level": 6,
+              "before": -14554,
+              "after": 77854,
+              "additional": 0,
+              "astralites": 921
+            },
+            {
+              "level": 7,
+              "before": -1566,
+              "after": 19862,
+              "additional": 0,
+              "astralites": 1274
+            }
+          ]
+        },
+        {
+          "seed": 414,
+          "cleared": 26,
+          "rewards": 34700,
+          "seconds": 8617,
+          "netBeforePurchases": 287448,
+          "withoutMission": 252748,
+          "minimumOutsideIncome": 14880,
+          "bridgeMinutes": 66.98621115455856,
+          "initialSweepHours": 3.510047963687087,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 55328,
+          "finalAstralites": 1240,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 2835,
+              "additional": 5060,
+              "astralites": 90
+            },
+            {
+              "level": 3,
+              "before": -14880,
+              "after": 17412,
+              "additional": 9820,
+              "astralites": 201
+            },
+            {
+              "level": 4,
+              "before": -10683,
+              "after": 32441,
+              "additional": 0,
+              "astralites": 391
+            },
+            {
+              "level": 5,
+              "before": -10409,
+              "after": 68070,
+              "additional": 0,
+              "astralites": 729
+            },
+            {
+              "level": 6,
+              "before": 9090,
+              "after": 128131,
+              "additional": 0,
+              "astralites": 1111
+            },
+            {
+              "level": 7,
+              "before": 48711,
+              "after": 55328,
+              "additional": 0,
+              "astralites": 1240
+            }
+          ]
+        },
+        {
+          "seed": 415,
+          "cleared": 46,
+          "rewards": 144500,
+          "seconds": 26523,
+          "netBeforePurchases": 741284,
+          "withoutMission": 596784,
+          "minimumOutsideIncome": 139403,
+          "bridgeMinutes": 263.7554567110149,
+          "initialSweepHours": 11.763424278516915,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 126064,
+          "finalAstralites": 5627,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 11992,
+              "additional": 5060,
+              "astralites": 55
+            },
+            {
+              "level": 3,
+              "before": -5723,
+              "after": 13664,
+              "additional": 663,
+              "astralites": 156
+            },
+            {
+              "level": 4,
+              "before": -14431,
+              "after": 9884,
+              "additional": 8708,
+              "astralites": 356
+            },
+            {
+              "level": 5,
+              "before": -32966,
+              "after": 32524,
+              "additional": 18535,
+              "astralites": 622
+            },
+            {
+              "level": 6,
+              "before": -26456,
+              "after": 56118,
+              "additional": 0,
+              "astralites": 978
+            },
+            {
+              "level": 7,
+              "before": -23302,
+              "after": 79347,
+              "additional": 0,
+              "astralites": 1599
+            },
+            {
+              "level": 8,
+              "before": -21928,
+              "after": 83050,
+              "additional": 0,
+              "astralites": 2365
+            },
+            {
+              "level": 9,
+              "before": -44095,
+              "after": 15277,
+              "additional": 11129,
+              "astralites": 3697
+            },
+            {
+              "level": 10,
+              "before": -139403,
+              "after": 126064,
+              "additional": 95308,
+              "astralites": 5627
+            }
+          ]
+        },
+        {
+          "seed": 416,
+          "cleared": 46,
+          "rewards": 158450,
+          "seconds": 25231,
+          "netBeforePurchases": 1094673,
+          "withoutMission": 936223,
+          "minimumOutsideIncome": 45158,
+          "bridgeMinutes": 125.37432904515762,
+          "initialSweepHours": 9.098183261863738,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 479453,
+          "finalAstralites": 5147,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 9360,
+              "additional": 5060,
+              "astralites": 91
+            },
+            {
+              "level": 3,
+              "before": -8355,
+              "after": 9193,
+              "additional": 3295,
+              "astralites": 207
+            },
+            {
+              "level": 4,
+              "before": -18902,
+              "after": -2308,
+              "additional": 10547,
+              "astralites": 579
+            },
+            {
+              "level": 5,
+              "before": -45158,
+              "after": 29511,
+              "additional": 26256,
+              "astralites": 804
+            },
+            {
+              "level": 6,
+              "before": -29469,
+              "after": 58180,
+              "additional": 0,
+              "astralites": 1143
+            },
+            {
+              "level": 7,
+              "before": -21240,
+              "after": 68299,
+              "additional": 0,
+              "astralites": 1732
+            },
+            {
+              "level": 8,
+              "before": -32976,
+              "after": 93590,
+              "additional": 0,
+              "astralites": 2517
+            },
+            {
+              "level": 9,
+              "before": -33555,
+              "after": 267643,
+              "additional": 0,
+              "astralites": 3471
+            },
+            {
+              "level": 10,
+              "before": 112963,
+              "after": 479453,
+              "additional": 0,
+              "astralites": 5147
+            }
+          ]
+        },
+        {
+          "seed": 417,
+          "cleared": 39,
+          "rewards": 89800,
+          "seconds": 20102,
+          "netBeforePurchases": 437002,
+          "withoutMission": 347202,
+          "minimumOutsideIncome": 72952,
+          "bridgeMinutes": 158.3133712389593,
+          "initialSweepHours": 8.222445076204878,
+          "minimumOutsideAstralites": 0,
+          "finalCash": -23538,
+          "finalAstralites": 3440,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 8785,
+              "additional": 5060,
+              "astralites": 55
+            },
+            {
+              "level": 3,
+              "before": -8930,
+              "after": 8986,
+              "additional": 3870,
+              "astralites": 178
+            },
+            {
+              "level": 4,
+              "before": -19109,
+              "after": 27900,
+              "additional": 10179,
+              "astralites": 338
+            },
+            {
+              "level": 5,
+              "before": -14950,
+              "after": 34660,
+              "additional": 0,
+              "astralites": 575
+            },
+            {
+              "level": 6,
+              "before": -24320,
+              "after": 63005,
+              "additional": 5211,
+              "astralites": 872
+            },
+            {
+              "level": 7,
+              "before": -16415,
+              "after": 114152,
+              "additional": 0,
+              "astralites": 1399
+            },
+            {
+              "level": 8,
+              "before": 12877,
+              "after": 54193,
+              "additional": 0,
+              "astralites": 2461
+            },
+            {
+              "level": 9,
+              "before": -72952,
+              "after": -23538,
+              "additional": 48632,
+              "astralites": 3440
+            }
+          ]
+        },
+        {
+          "seed": 418,
+          "cleared": 46,
+          "rewards": 136450,
+          "seconds": 26609,
+          "netBeforePurchases": 897297,
+          "withoutMission": 760847,
+          "minimumOutsideIncome": 47803,
+          "bridgeMinutes": 148.02226280383493,
+          "initialSweepHours": 9.858426602286137,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 282077,
+          "finalAstralites": 5054,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 2216,
+              "additional": 5060,
+              "astralites": 73
+            },
+            {
+              "level": 3,
+              "before": -15499,
+              "after": -10800,
+              "additional": 10439,
+              "astralites": 199
+            },
+            {
+              "level": 4,
+              "before": -38895,
+              "after": -4953,
+              "additional": 23396,
+              "astralites": 357
+            },
+            {
+              "level": 5,
+              "before": -47803,
+              "after": 12316,
+              "additional": 8908,
+              "astralites": 677
+            },
+            {
+              "level": 6,
+              "before": -46664,
+              "after": 68877,
+              "additional": 0,
+              "astralites": 1053
+            },
+            {
+              "level": 7,
+              "before": -10543,
+              "after": 58139,
+              "additional": 0,
+              "astralites": 1786
+            },
+            {
+              "level": 8,
+              "before": -43136,
+              "after": 102129,
+              "additional": 0,
+              "astralites": 2439
+            },
+            {
+              "level": 9,
+              "before": -25016,
+              "after": 174466,
+              "additional": 0,
+              "astralites": 3626
+            },
+            {
+              "level": 10,
+              "before": 19786,
+              "after": 282077,
+              "additional": 0,
+              "astralites": 5054
+            }
+          ]
+        },
+        {
+          "seed": 419,
+          "cleared": 41,
+          "rewards": 107850,
+          "seconds": 24523,
+          "netBeforePurchases": 476534,
+          "withoutMission": 368684,
+          "minimumOutsideIncome": 148861,
+          "bridgeMinutes": 321.04093961091564,
+          "initialSweepHours": 12.162626771293038,
+          "minimumOutsideAstralites": 0,
+          "finalCash": -138686,
+          "finalAstralites": 4628,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 4209,
+              "additional": 5060,
+              "astralites": 109
+            },
+            {
+              "level": 3,
+              "before": -13506,
+              "after": 5786,
+              "additional": 8446,
+              "astralites": 231
+            },
+            {
+              "level": 4,
+              "before": -22309,
+              "after": -6480,
+              "additional": 8803,
+              "astralites": 448
+            },
+            {
+              "level": 5,
+              "before": -49330,
+              "after": 4002,
+              "additional": 27021,
+              "astralites": 658
+            },
+            {
+              "level": 6,
+              "before": -54978,
+              "after": 15015,
+              "additional": 5648,
+              "astralites": 1025
+            },
+            {
+              "level": 7,
+              "before": -64405,
+              "after": -4949,
+              "additional": 9427,
+              "astralites": 1994
+            },
+            {
+              "level": 8,
+              "before": -106224,
+              "after": -21716,
+              "additional": 41819,
+              "astralites": 2947
+            },
+            {
+              "level": 9,
+              "before": -148861,
+              "after": 126338,
+              "additional": 42637,
+              "astralites": 4023
+            },
+            {
+              "level": 10,
+              "before": -28342,
+              "after": -138686,
+              "additional": 0,
+              "astralites": 4628
+            }
+          ]
+        },
+        {
+          "seed": 420,
+          "cleared": 46,
+          "rewards": 164650,
+          "seconds": 26358,
+          "netBeforePurchases": 852637,
+          "withoutMission": 687987,
+          "minimumOutsideIncome": 31795,
+          "bridgeMinutes": 89.90935610188507,
+          "initialSweepHours": 8.820155935031417,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 237417,
+          "finalAstralites": 5092,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 9596,
+              "additional": 5060,
+              "astralites": 82
+            },
+            {
+              "level": 3,
+              "before": -8119,
+              "after": 10656,
+              "additional": 3059,
+              "astralites": 189
+            },
+            {
+              "level": 4,
+              "before": -17439,
+              "after": 20644,
+              "additional": 9320,
+              "astralites": 357
+            },
+            {
+              "level": 5,
+              "before": -22206,
+              "after": 27185,
+              "additional": 4767,
+              "astralites": 701
+            },
+            {
+              "level": 6,
+              "before": -31795,
+              "after": 55032,
+              "additional": 9589,
+              "astralites": 1030
+            },
+            {
+              "level": 7,
+              "before": -24388,
+              "after": 134937,
+              "additional": 0,
+              "astralites": 1575
+            },
+            {
+              "level": 8,
+              "before": 33662,
+              "after": 140635,
+              "additional": 0,
+              "astralites": 2442
+            },
+            {
+              "level": 9,
+              "before": 13490,
+              "after": 146000,
+              "additional": 0,
+              "astralites": 3395
+            },
+            {
+              "level": 10,
+              "before": -8680,
+              "after": 237417,
+              "additional": 0,
+              "astralites": 5092
+            }
+          ]
+        },
+        {
+          "seed": 421,
+          "cleared": 46,
+          "rewards": 112550,
+          "seconds": 28007,
+          "netBeforePurchases": 941140,
+          "withoutMission": 828590,
+          "minimumOutsideIncome": 74535,
+          "bridgeMinutes": 148.1565084480403,
+          "initialSweepHours": 10.248997363022893,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 325920,
+          "finalAstralites": 5970,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 11778,
+              "additional": 5060,
+              "astralites": 101
+            },
+            {
+              "level": 3,
+              "before": -5937,
+              "after": 17352,
+              "additional": 877,
+              "astralites": 214
+            },
+            {
+              "level": 4,
+              "before": -10743,
+              "after": 27489,
+              "additional": 4806,
+              "astralites": 460
+            },
+            {
+              "level": 5,
+              "before": -15361,
+              "after": 50089,
+              "additional": 4618,
+              "astralites": 786
+            },
+            {
+              "level": 6,
+              "before": -8891,
+              "after": 64279,
+              "additional": 0,
+              "astralites": 1342
+            },
+            {
+              "level": 7,
+              "before": -15141,
+              "after": 69687,
+              "additional": 0,
+              "astralites": 1981
+            },
+            {
+              "level": 8,
+              "before": -31588,
+              "after": 115200,
+              "additional": 16227,
+              "astralites": 2820
+            },
+            {
+              "level": 9,
+              "before": -11945,
+              "after": 80145,
+              "additional": 0,
+              "astralites": 4281
+            },
+            {
+              "level": 10,
+              "before": -74535,
+              "after": 325920,
+              "additional": 42947,
+              "astralites": 5970
+            }
+          ]
+        },
+        {
+          "seed": 422,
+          "cleared": 37,
+          "rewards": 89300,
+          "seconds": 18909,
+          "netBeforePurchases": 418389,
+          "withoutMission": 329089,
+          "minimumOutsideIncome": 57598,
+          "bridgeMinutes": 153.0249835562691,
+          "initialSweepHours": 7.802916392604485,
+          "minimumOutsideAstralites": 0,
+          "finalCash": -42151,
+          "finalAstralites": 3249,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 5188,
+              "additional": 5060,
+              "astralites": 85
+            },
+            {
+              "level": 3,
+              "before": -12527,
+              "after": 5816,
+              "additional": 7467,
+              "astralites": 177
+            },
+            {
+              "level": 4,
+              "before": -22279,
+              "after": 5931,
+              "additional": 9752,
+              "astralites": 355
+            },
+            {
+              "level": 5,
+              "before": -36919,
+              "after": 9894,
+              "additional": 14640,
+              "astralites": 607
+            },
+            {
+              "level": 6,
+              "before": -49086,
+              "after": 52356,
+              "additional": 12167,
+              "astralites": 1043
+            },
+            {
+              "level": 7,
+              "before": -27064,
+              "after": 60290,
+              "additional": 0,
+              "astralites": 1718
+            },
+            {
+              "level": 8,
+              "before": -40985,
+              "after": 69547,
+              "additional": 0,
+              "astralites": 2636
+            },
+            {
+              "level": 9,
+              "before": -57598,
+              "after": -42151,
+              "additional": 8512,
+              "astralites": 3249
+            }
+          ]
+        },
+        {
+          "seed": 423,
+          "cleared": 41,
+          "rewards": 110950,
+          "seconds": 21848,
+          "netBeforePurchases": 683679,
+          "withoutMission": 572729,
+          "minimumOutsideIncome": 54982,
+          "bridgeMinutes": 142.47845404367703,
+          "initialSweepHours": 8.44352978961684,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 68459,
+          "finalAstralites": 4358,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 6918,
+              "additional": 5060,
+              "astralites": 97
+            },
+            {
+              "level": 3,
+              "before": -10797,
+              "after": 4791,
+              "additional": 5737,
+              "astralites": 215
+            },
+            {
+              "level": 4,
+              "before": -23304,
+              "after": 5303,
+              "additional": 12507,
+              "astralites": 396
+            },
+            {
+              "level": 5,
+              "before": -37547,
+              "after": 30129,
+              "additional": 14243,
+              "astralites": 705
+            },
+            {
+              "level": 6,
+              "before": -28851,
+              "after": 51769,
+              "additional": 0,
+              "astralites": 1328
+            },
+            {
+              "level": 7,
+              "before": -27651,
+              "after": 105964,
+              "additional": 0,
+              "astralites": 1832
+            },
+            {
+              "level": 8,
+              "before": 4689,
+              "after": 72163,
+              "additional": 0,
+              "astralites": 2710
+            },
+            {
+              "level": 9,
+              "before": -54982,
+              "after": 121315,
+              "additional": 17435,
+              "astralites": 4054
+            },
+            {
+              "level": 10,
+              "before": -33365,
+              "after": 68459,
+              "additional": 0,
+              "astralites": 4358
+            }
+          ]
+        },
+        {
+          "seed": 424,
+          "cleared": 46,
+          "rewards": 151800,
+          "seconds": 26497,
+          "netBeforePurchases": 924809,
+          "withoutMission": 773009,
+          "minimumOutsideIncome": 17436,
+          "bridgeMinutes": 48.40238262148651,
+          "initialSweepHours": 8.166984154802552,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 309589,
+          "finalAstralites": 5622,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 11881,
+              "additional": 5060,
+              "astralites": 83
+            },
+            {
+              "level": 3,
+              "before": -5834,
+              "after": 19027,
+              "additional": 774,
+              "astralites": 229
+            },
+            {
+              "level": 4,
+              "before": -9068,
+              "after": 50196,
+              "additional": 3234,
+              "astralites": 388
+            },
+            {
+              "level": 5,
+              "before": 7346,
+              "after": 73993,
+              "additional": 0,
+              "astralites": 709
+            },
+            {
+              "level": 6,
+              "before": 15013,
+              "after": 106373,
+              "additional": 0,
+              "astralites": 1138
+            },
+            {
+              "level": 7,
+              "before": 26953,
+              "after": 163201,
+              "additional": 0,
+              "astralites": 1844
+            },
+            {
+              "level": 8,
+              "before": 61926,
+              "after": 160308,
+              "additional": 0,
+              "astralites": 2625
+            },
+            {
+              "level": 9,
+              "before": 33163,
+              "after": 137244,
+              "additional": 0,
+              "astralites": 3753
+            },
+            {
+              "level": 10,
+              "before": -17436,
+              "after": 309589,
+              "additional": 8368,
+              "astralites": 5622
+            }
+          ]
+        },
+        {
+          "seed": 425,
+          "cleared": 27,
+          "rewards": 32300,
+          "seconds": 8128,
+          "netBeforePurchases": 276472,
+          "withoutMission": 244172,
+          "minimumOutsideIncome": 35568,
+          "bridgeMinutes": 118.15920705968995,
+          "initialSweepHours": 4.227097895439277,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 44352,
+          "finalAstralites": 1294,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 2072,
+              "additional": 5060,
+              "astralites": 55
+            },
+            {
+              "level": 3,
+              "before": -15643,
+              "after": 2140,
+              "additional": 10583,
+              "astralites": 150
+            },
+            {
+              "level": 4,
+              "before": -25955,
+              "after": 7282,
+              "additional": 10312,
+              "astralites": 401
+            },
+            {
+              "level": 5,
+              "before": -35568,
+              "after": 57328,
+              "additional": 9613,
+              "astralites": 645
+            },
+            {
+              "level": 6,
+              "before": -1652,
+              "after": 108917,
+              "additional": 0,
+              "astralites": 963
+            },
+            {
+              "level": 7,
+              "before": 29497,
+              "after": 44352,
+              "additional": 0,
+              "astralites": 1294
+            }
+          ]
+        },
+        {
+          "seed": 426,
+          "cleared": 46,
+          "rewards": 154550,
+          "seconds": 25946,
+          "netBeforePurchases": 852260,
+          "withoutMission": 697710,
+          "minimumOutsideIncome": 65845,
+          "bridgeMinutes": 159.3618335762273,
+          "initialSweepHours": 9.863252781826011,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 237040,
+          "finalAstralites": 5188,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 4832,
+              "additional": 5060,
+              "astralites": 73
+            },
+            {
+              "level": 3,
+              "before": -12883,
+              "after": 6030,
+              "additional": 7823,
+              "astralites": 229
+            },
+            {
+              "level": 4,
+              "before": -22065,
+              "after": 19949,
+              "additional": 9182,
+              "astralites": 393
+            },
+            {
+              "level": 5,
+              "before": -22901,
+              "after": 21365,
+              "additional": 836,
+              "astralites": 746
+            },
+            {
+              "level": 6,
+              "before": -37615,
+              "after": 43211,
+              "additional": 14714,
+              "astralites": 1135
+            },
+            {
+              "level": 7,
+              "before": -36209,
+              "after": 106314,
+              "additional": 0,
+              "astralites": 1638
+            },
+            {
+              "level": 8,
+              "before": 5039,
+              "after": 61300,
+              "additional": 0,
+              "astralites": 2561
+            },
+            {
+              "level": 9,
+              "before": -65845,
+              "after": 170607,
+              "additional": 28230,
+              "astralites": 3544
+            },
+            {
+              "level": 10,
+              "before": 15927,
+              "after": 237040,
+              "additional": 0,
+              "astralites": 5188
+            }
+          ]
+        },
+        {
+          "seed": 427,
+          "cleared": 46,
+          "rewards": 130250,
+          "seconds": 27573,
+          "netBeforePurchases": 727849,
+          "withoutMission": 597599,
+          "minimumOutsideIncome": 118193,
+          "bridgeMinutes": 231.49079051145156,
+          "initialSweepHours": 11.517346508524193,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 112629,
+          "finalAstralites": 6007,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 11892,
+              "additional": 5060,
+              "astralites": 89
+            },
+            {
+              "level": 3,
+              "before": -5823,
+              "after": 21575,
+              "additional": 763,
+              "astralites": 206
+            },
+            {
+              "level": 4,
+              "before": -6520,
+              "after": 12768,
+              "additional": 697,
+              "astralites": 443
+            },
+            {
+              "level": 5,
+              "before": -30082,
+              "after": 49144,
+              "additional": 23562,
+              "astralites": 706
+            },
+            {
+              "level": 6,
+              "before": -9836,
+              "after": 111757,
+              "additional": 0,
+              "astralites": 1082
+            },
+            {
+              "level": 7,
+              "before": 32337,
+              "after": 68850,
+              "additional": 0,
+              "astralites": 1909
+            },
+            {
+              "level": 8,
+              "before": -32425,
+              "after": 29957,
+              "additional": 2343,
+              "astralites": 2817
+            },
+            {
+              "level": 9,
+              "before": -97188,
+              "after": 36487,
+              "additional": 64763,
+              "astralites": 4137
+            },
+            {
+              "level": 10,
+              "before": -118193,
+              "after": 112629,
+              "additional": 21005,
+              "astralites": 6007
+            }
+          ]
+        },
+        {
+          "seed": 428,
+          "cleared": 46,
+          "rewards": 132750,
+          "seconds": 28835,
+          "netBeforePurchases": 706462,
+          "withoutMission": 573712,
+          "minimumOutsideIncome": 84918,
+          "bridgeMinutes": 195.1952998137825,
+          "initialSweepHours": 11.262977219118596,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 91242,
+          "finalAstralites": 5734,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": -538,
+              "additional": 5060,
+              "astralites": 81
+            },
+            {
+              "level": 3,
+              "before": -18253,
+              "after": 16148,
+              "additional": 13193,
+              "astralites": 165
+            },
+            {
+              "level": 4,
+              "before": -11947,
+              "after": 18301,
+              "additional": 0,
+              "astralites": 339
+            },
+            {
+              "level": 5,
+              "before": -24549,
+              "after": 37767,
+              "additional": 6296,
+              "astralites": 618
+            },
+            {
+              "level": 6,
+              "before": -21213,
+              "after": 95661,
+              "additional": 0,
+              "astralites": 991
+            },
+            {
+              "level": 7,
+              "before": 16241,
+              "after": 98350,
+              "additional": 0,
+              "astralites": 1833
+            },
+            {
+              "level": 8,
+              "before": -2925,
+              "after": 87907,
+              "additional": 0,
+              "astralites": 2692
+            },
+            {
+              "level": 9,
+              "before": -39238,
+              "after": 69762,
+              "additional": 14689,
+              "astralites": 3931
+            },
+            {
+              "level": 10,
+              "before": -84918,
+              "after": 91242,
+              "additional": 45680,
+              "astralites": 5734
+            }
+          ]
+        },
+        {
+          "seed": 429,
+          "cleared": 46,
+          "rewards": 151600,
+          "seconds": 26733,
+          "netBeforePurchases": 963840,
+          "withoutMission": 812240,
+          "minimumOutsideIncome": 31747,
+          "bridgeMinutes": 88.68281201308078,
+          "initialSweepHours": 8.903880200218014,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 348620,
+          "finalAstralites": 5489,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 7531,
+              "additional": 5060,
+              "astralites": 93
+            },
+            {
+              "level": 3,
+              "before": -10184,
+              "after": 18627,
+              "additional": 5124,
+              "astralites": 196
+            },
+            {
+              "level": 4,
+              "before": -9468,
+              "after": 32147,
+              "additional": 0,
+              "astralites": 450
+            },
+            {
+              "level": 5,
+              "before": -10703,
+              "after": 27233,
+              "additional": 519,
+              "astralites": 825
+            },
+            {
+              "level": 6,
+              "before": -31747,
+              "after": 66478,
+              "additional": 21044,
+              "astralites": 1212
+            },
+            {
+              "level": 7,
+              "before": -12942,
+              "after": 137394,
+              "additional": 0,
+              "astralites": 1640
+            },
+            {
+              "level": 8,
+              "before": 36119,
+              "after": 164615,
+              "additional": 0,
+              "astralites": 2439
+            },
+            {
+              "level": 9,
+              "before": 37470,
+              "after": 233523,
+              "additional": 0,
+              "astralites": 3557
+            },
+            {
+              "level": 10,
+              "before": 78843,
+              "after": 348620,
+              "additional": 0,
+              "astralites": 5489
+            }
+          ]
+        },
+        {
+          "seed": 430,
+          "cleared": 43,
+          "rewards": 128750,
+          "seconds": 25326,
+          "netBeforePurchases": 796959,
+          "withoutMission": 668209,
+          "minimumOutsideIncome": 73726,
+          "bridgeMinutes": 155.6756180510455,
+          "initialSweepHours": 9.629593634184092,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 181739,
+          "finalAstralites": 5285,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 14390,
+              "additional": 5060,
+              "astralites": 61
+            },
+            {
+              "level": 3,
+              "before": -3325,
+              "after": 6636,
+              "additional": 0,
+              "astralites": 166
+            },
+            {
+              "level": 4,
+              "before": -21459,
+              "after": 19070,
+              "additional": 16399,
+              "astralites": 352
+            },
+            {
+              "level": 5,
+              "before": -23780,
+              "after": 34899,
+              "additional": 2321,
+              "astralites": 634
+            },
+            {
+              "level": 6,
+              "before": -24081,
+              "after": 32851,
+              "additional": 301,
+              "astralites": 1114
+            },
+            {
+              "level": 7,
+              "before": -46569,
+              "after": 76695,
+              "additional": 22488,
+              "astralites": 1746
+            },
+            {
+              "level": 8,
+              "before": -24580,
+              "after": 92638,
+              "additional": 0,
+              "astralites": 2769
+            },
+            {
+              "level": 9,
+              "before": -34507,
+              "after": 80954,
+              "additional": 0,
+              "astralites": 4313
+            },
+            {
+              "level": 10,
+              "before": -73726,
+              "after": 181739,
+              "additional": 27157,
+              "astralites": 5285
+            }
+          ]
+        },
+        {
+          "seed": 431,
+          "cleared": 46,
+          "rewards": 157400,
+          "seconds": 26596,
+          "netBeforePurchases": 893118,
+          "withoutMission": 735718,
+          "minimumOutsideIncome": 23362,
+          "bridgeMinutes": 66.27444676855451,
+          "initialSweepHours": 8.49235189058702,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 277898,
+          "finalAstralites": 5783,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 10610,
+              "additional": 5060,
+              "astralites": 72
+            },
+            {
+              "level": 3,
+              "before": -7105,
+              "after": 19843,
+              "additional": 2045,
+              "astralites": 182
+            },
+            {
+              "level": 4,
+              "before": -8252,
+              "after": 30892,
+              "additional": 1147,
+              "astralites": 413
+            },
+            {
+              "level": 5,
+              "before": -11958,
+              "after": 36428,
+              "additional": 3706,
+              "astralites": 757
+            },
+            {
+              "level": 6,
+              "before": -22552,
+              "after": 58608,
+              "additional": 10594,
+              "astralites": 1190
+            },
+            {
+              "level": 7,
+              "before": -20812,
+              "after": 77913,
+              "additional": 0,
+              "astralites": 1832
+            },
+            {
+              "level": 8,
+              "before": -23362,
+              "after": 139671,
+              "additional": 810,
+              "astralites": 2621
+            },
+            {
+              "level": 9,
+              "before": 12526,
+              "after": 183925,
+              "additional": 0,
+              "astralites": 3776
+            },
+            {
+              "level": 10,
+              "before": 29245,
+              "after": 277898,
+              "additional": 0,
+              "astralites": 5783
+            }
+          ]
+        },
+        {
+          "seed": 432,
+          "cleared": 46,
+          "rewards": 161750,
+          "seconds": 28518,
+          "netBeforePurchases": 768098,
+          "withoutMission": 606348,
+          "minimumOutsideIncome": 41702,
+          "bridgeMinutes": 129.33381322162964,
+          "initialSweepHours": 10.077230220360494,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 152878,
+          "finalAstralites": 6020,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 1546,
+              "additional": 5060,
+              "astralites": 101
+            },
+            {
+              "level": 3,
+              "before": -16169,
+              "after": -1333,
+              "additional": 11109,
+              "astralites": 235
+            },
+            {
+              "level": 4,
+              "before": -29428,
+              "after": 19317,
+              "additional": 13259,
+              "astralites": 445
+            },
+            {
+              "level": 5,
+              "before": -23533,
+              "after": 17278,
+              "additional": 0,
+              "astralites": 796
+            },
+            {
+              "level": 6,
+              "before": -41702,
+              "after": 59033,
+              "additional": 12274,
+              "astralites": 1272
+            },
+            {
+              "level": 7,
+              "before": -20387,
+              "after": 116285,
+              "additional": 0,
+              "astralites": 1849
+            },
+            {
+              "level": 8,
+              "before": 15010,
+              "after": 122912,
+              "additional": 0,
+              "astralites": 2884
+            },
+            {
+              "level": 9,
+              "before": -4233,
+              "after": 173986,
+              "additional": 0,
+              "astralites": 3936
+            },
+            {
+              "level": 10,
+              "before": 19306,
+              "after": 152878,
+              "additional": 0,
+              "astralites": 6020
+            }
+          ]
+        },
+        {
+          "seed": 433,
+          "cleared": 43,
+          "rewards": 126400,
+          "seconds": 25798,
+          "netBeforePurchases": 573889,
+          "withoutMission": 447489,
+          "minimumOutsideIncome": 94989,
+          "bridgeMinutes": 188.69068694494734,
+          "initialSweepHours": 10.3109558935269,
+          "minimumOutsideAstralites": 0,
+          "finalCash": -41331,
+          "finalAstralites": 4996,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 11309,
+              "additional": 5060,
+              "astralites": 67
+            },
+            {
+              "level": 3,
+              "before": -6406,
+              "after": 9771,
+              "additional": 1346,
+              "astralites": 228
+            },
+            {
+              "level": 4,
+              "before": -18324,
+              "after": 18116,
+              "additional": 11918,
+              "astralites": 424
+            },
+            {
+              "level": 5,
+              "before": -24734,
+              "after": 29571,
+              "additional": 6410,
+              "astralites": 640
+            },
+            {
+              "level": 6,
+              "before": -29409,
+              "after": 71277,
+              "additional": 4675,
+              "astralites": 1113
+            },
+            {
+              "level": 7,
+              "before": -8143,
+              "after": 93049,
+              "additional": 0,
+              "astralites": 1708
+            },
+            {
+              "level": 8,
+              "before": -8226,
+              "after": 112221,
+              "additional": 0,
+              "astralites": 2534
+            },
+            {
+              "level": 9,
+              "before": -14924,
+              "after": 59691,
+              "additional": 0,
+              "astralites": 4009
+            },
+            {
+              "level": 10,
+              "before": -94989,
+              "after": -41331,
+              "additional": 65580,
+              "astralites": 4996
+            }
+          ]
+        },
+        {
+          "seed": 434,
+          "cleared": 46,
+          "rewards": 157150,
+          "seconds": 25444,
+          "netBeforePurchases": 1122965,
+          "withoutMission": 965815,
+          "minimumOutsideIncome": 29163,
+          "bridgeMinutes": 84.46142146084156,
+          "initialSweepHours": 8.47546813545847,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 507745,
+          "finalAstralites": 5623,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 11241,
+              "additional": 5060,
+              "astralites": 69
+            },
+            {
+              "level": 3,
+              "before": -6474,
+              "after": 7866,
+              "additional": 1414,
+              "astralites": 204
+            },
+            {
+              "level": 4,
+              "before": -20229,
+              "after": 13687,
+              "additional": 13755,
+              "astralites": 429
+            },
+            {
+              "level": 5,
+              "before": -29163,
+              "after": 39958,
+              "additional": 8934,
+              "astralites": 646
+            },
+            {
+              "level": 6,
+              "before": -19022,
+              "after": 94504,
+              "additional": 0,
+              "astralites": 1079
+            },
+            {
+              "level": 7,
+              "before": 15084,
+              "after": 139662,
+              "additional": 0,
+              "astralites": 1702
+            },
+            {
+              "level": 8,
+              "before": 38387,
+              "after": 214192,
+              "additional": 0,
+              "astralites": 2687
+            },
+            {
+              "level": 9,
+              "before": 87047,
+              "after": 263319,
+              "additional": 0,
+              "astralites": 3902
+            },
+            {
+              "level": 10,
+              "before": 108639,
+              "after": 507745,
+              "additional": 0,
+              "astralites": 5623
+            }
+          ]
+        },
+        {
+          "seed": 435,
+          "cleared": 26,
+          "rewards": 28350,
+          "seconds": 7962,
+          "netBeforePurchases": 250578,
+          "withoutMission": 222228,
+          "minimumOutsideIncome": 28680,
+          "bridgeMinutes": 91.5028554106371,
+          "initialSweepHours": 3.7367142568439515,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 18458,
+          "finalAstralites": 1164,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 7099,
+              "additional": 5060,
+              "astralites": 49
+            },
+            {
+              "level": 3,
+              "before": -10616,
+              "after": 7705,
+              "additional": 5556,
+              "astralites": 210
+            },
+            {
+              "level": 4,
+              "before": -20390,
+              "after": 14170,
+              "additional": 9774,
+              "astralites": 443
+            },
+            {
+              "level": 5,
+              "before": -28680,
+              "after": 31661,
+              "additional": 8290,
+              "astralites": 788
+            },
+            {
+              "level": 6,
+              "before": -27319,
+              "after": 79583,
+              "additional": 0,
+              "astralites": 1083
+            },
+            {
+              "level": 7,
+              "before": 163,
+              "after": 18458,
+              "additional": 0,
+              "astralites": 1164
+            }
+          ]
+        },
+        {
+          "seed": 436,
+          "cleared": 41,
+          "rewards": 93500,
+          "seconds": 22801,
+          "netBeforePurchases": 551027,
+          "withoutMission": 457527,
+          "minimumOutsideIncome": 104787,
+          "bridgeMinutes": 224.84038768017638,
+          "initialSweepHours": 10.080950905780718,
+          "minimumOutsideAstralites": 0,
+          "finalCash": -64193,
+          "finalAstralites": 4574,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 5286,
+              "additional": 5060,
+              "astralites": 80
+            },
+            {
+              "level": 3,
+              "before": -12429,
+              "after": 5156,
+              "additional": 7369,
+              "astralites": 173
+            },
+            {
+              "level": 4,
+              "before": -22939,
+              "after": 4897,
+              "additional": 10510,
+              "astralites": 422
+            },
+            {
+              "level": 5,
+              "before": -37953,
+              "after": 25207,
+              "additional": 15014,
+              "astralites": 642
+            },
+            {
+              "level": 6,
+              "before": -33773,
+              "after": 52390,
+              "additional": 0,
+              "astralites": 1007
+            },
+            {
+              "level": 7,
+              "before": -27030,
+              "after": 84114,
+              "additional": 0,
+              "astralites": 1740
+            },
+            {
+              "level": 8,
+              "before": -17161,
+              "after": 124661,
+              "additional": 0,
+              "astralites": 2583
+            },
+            {
+              "level": 9,
+              "before": -2484,
+              "after": 49893,
+              "additional": 0,
+              "astralites": 4052
+            },
+            {
+              "level": 10,
+              "before": -104787,
+              "after": -64193,
+              "additional": 66834,
+              "astralites": 4574
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "split": "independent",
+      "starts": 48,
+      "finished": 28,
+      "completedMedian": {
+        "seconds": 27049.5,
+        "rewards": 149350.0,
+        "netBeforePurchases": 850358.5,
+        "withoutMission": 703497.0,
+        "minimumOutsideIncome": 51839.5,
+        "minimumOutsideAstralites": 0.0,
+        "bridgeMinutes": 134.87870360116972,
+        "initialSweepHours": 9.658302667201433,
+        "finalCash": 235138.5,
+        "finalAstralites": 5380.5
+      },
+      "completedRange": {
+        "seconds": [
+          25527,
+          28551
+        ],
+        "rewards": [
+          120250,
+          187450
+        ],
+        "netBeforePurchases": [
+          610501,
+          1129977
+        ],
+        "withoutMission": [
+          456951,
+          978377
+        ],
+        "minimumOutsideIncome": [
+          11163,
+          133087
+        ],
+        "minimumOutsideAstralites": [
+          0,
+          0
+        ],
+        "bridgeMinutes": [
+          38.529969716016225,
+          283.8696680520817
+        ],
+        "initialSweepHours": [
+          7.992166161933604,
+          12.180883356423584
+        ],
+        "finalCash": [
+          -4719,
+          514757
+        ],
+        "finalAstralites": [
+          4726,
+          5866
+        ]
+      },
+      "perRun": [
+        {
+          "seed": 701,
+          "cleared": 46,
+          "rewards": 141050,
+          "seconds": 27247,
+          "netBeforePurchases": 730633,
+          "withoutMission": 589583,
+          "minimumOutsideIncome": 73413,
+          "bridgeMinutes": 155.42012335544877,
+          "initialSweepHours": 10.15894650036859,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 115413,
+          "finalAstralites": 5416,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 16037,
+              "additional": 5060,
+              "astralites": 77
+            },
+            {
+              "level": 3,
+              "before": -1678,
+              "after": 11416,
+              "additional": 0,
+              "astralites": 227
+            },
+            {
+              "level": 4,
+              "before": -16679,
+              "after": 15494,
+              "additional": 11619,
+              "astralites": 461
+            },
+            {
+              "level": 5,
+              "before": -27356,
+              "after": 29966,
+              "additional": 10677,
+              "astralites": 763
+            },
+            {
+              "level": 6,
+              "before": -29014,
+              "after": 38458,
+              "additional": 1658,
+              "astralites": 1106
+            },
+            {
+              "level": 7,
+              "before": -40962,
+              "after": 59135,
+              "additional": 11948,
+              "astralites": 1713
+            },
+            {
+              "level": 8,
+              "before": -42140,
+              "after": 81701,
+              "additional": 1178,
+              "astralites": 2505
+            },
+            {
+              "level": 9,
+              "before": -45444,
+              "after": 81267,
+              "additional": 3304,
+              "astralites": 3669
+            },
+            {
+              "level": 10,
+              "before": -73413,
+              "after": 115413,
+              "additional": 27969,
+              "astralites": 5416
+            }
+          ]
+        },
+        {
+          "seed": 702,
+          "cleared": 45,
+          "rewards": 171400,
+          "seconds": 27454,
+          "netBeforePurchases": 735355,
+          "withoutMission": 563955,
+          "minimumOutsideIncome": 66287,
+          "bridgeMinutes": 165.67642761520625,
+          "initialSweepHours": 10.387384904697882,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 120135,
+          "finalAstralites": 5366,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": -1907,
+              "additional": 5060,
+              "astralites": 83
+            },
+            {
+              "level": 3,
+              "before": -19622,
+              "after": 7709,
+              "additional": 14562,
+              "astralites": 229
+            },
+            {
+              "level": 4,
+              "before": -20386,
+              "after": 30111,
+              "additional": 764,
+              "astralites": 445
+            },
+            {
+              "level": 5,
+              "before": -12739,
+              "after": 43053,
+              "additional": 0,
+              "astralites": 690
+            },
+            {
+              "level": 6,
+              "before": -15927,
+              "after": 63395,
+              "additional": 0,
+              "astralites": 1124
+            },
+            {
+              "level": 7,
+              "before": -16025,
+              "after": 70094,
+              "additional": 0,
+              "astralites": 1840
+            },
+            {
+              "level": 8,
+              "before": -31181,
+              "after": 106256,
+              "additional": 10795,
+              "astralites": 2523
+            },
+            {
+              "level": 9,
+              "before": -20889,
+              "after": 88393,
+              "additional": 0,
+              "astralites": 3740
+            },
+            {
+              "level": 10,
+              "before": -66287,
+              "after": 120135,
+              "additional": 35106,
+              "astralites": 5366
+            }
+          ]
+        },
+        {
+          "seed": 703,
+          "cleared": 46,
+          "rewards": 149900,
+          "seconds": 27842,
+          "netBeforePurchases": 790461,
+          "withoutMission": 640561,
+          "minimumOutsideIncome": 90094,
+          "bridgeMinutes": 224.23337087070468,
+          "initialSweepHours": 11.471111736733967,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 175241,
+          "finalAstralites": 5789,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 254,
+              "additional": 5060,
+              "astralites": 95
+            },
+            {
+              "level": 3,
+              "before": -17461,
+              "after": -1050,
+              "additional": 12401,
+              "astralites": 234
+            },
+            {
+              "level": 4,
+              "before": -29145,
+              "after": -12298,
+              "additional": 11684,
+              "astralites": 457
+            },
+            {
+              "level": 5,
+              "before": -55148,
+              "after": 21619,
+              "additional": 26003,
+              "astralites": 771
+            },
+            {
+              "level": 6,
+              "before": -37361,
+              "after": 61500,
+              "additional": 0,
+              "astralites": 1128
+            },
+            {
+              "level": 7,
+              "before": -17920,
+              "after": 88584,
+              "additional": 0,
+              "astralites": 1713
+            },
+            {
+              "level": 8,
+              "before": -12691,
+              "after": 119221,
+              "additional": 0,
+              "astralites": 2458
+            },
+            {
+              "level": 9,
+              "before": -7924,
+              "after": 64586,
+              "additional": 0,
+              "astralites": 3971
+            },
+            {
+              "level": 10,
+              "before": -90094,
+              "after": 175241,
+              "additional": 34946,
+              "astralites": 5789
+            }
+          ]
+        },
+        {
+          "seed": 704,
+          "cleared": 46,
+          "rewards": 172150,
+          "seconds": 26561,
+          "netBeforePurchases": 951715,
+          "withoutMission": 779565,
+          "minimumOutsideIncome": 25310,
+          "bridgeMinutes": 78.91244723041004,
+          "initialSweepHours": 8.693263009395723,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 336495,
+          "finalAstralites": 5589,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 9324,
+              "additional": 5060,
+              "astralites": 55
+            },
+            {
+              "level": 3,
+              "before": -8391,
+              "after": 10511,
+              "additional": 3331,
+              "astralites": 178
+            },
+            {
+              "level": 4,
+              "before": -17584,
+              "after": 17540,
+              "additional": 9193,
+              "astralites": 436
+            },
+            {
+              "level": 5,
+              "before": -25310,
+              "after": 37341,
+              "additional": 7726,
+              "astralites": 710
+            },
+            {
+              "level": 6,
+              "before": -21639,
+              "after": 108666,
+              "additional": 0,
+              "astralites": 1139
+            },
+            {
+              "level": 7,
+              "before": 29246,
+              "after": 116580,
+              "additional": 0,
+              "astralites": 1921
+            },
+            {
+              "level": 8,
+              "before": 15305,
+              "after": 133027,
+              "additional": 0,
+              "astralites": 2962
+            },
+            {
+              "level": 9,
+              "before": 5882,
+              "after": 208406,
+              "additional": 0,
+              "astralites": 3929
+            },
+            {
+              "level": 10,
+              "before": 53726,
+              "after": 336495,
+              "additional": 0,
+              "astralites": 5589
+            }
+          ]
+        },
+        {
+          "seed": 705,
+          "cleared": 41,
+          "rewards": 104150,
+          "seconds": 22331,
+          "netBeforePurchases": 819506,
+          "withoutMission": 715356,
+          "minimumOutsideIncome": 29814,
+          "bridgeMinutes": 90.65654922334019,
+          "initialSweepHours": 7.713998042611225,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 204286,
+          "finalAstralites": 4067,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 7905,
+              "additional": 5060,
+              "astralites": 95
+            },
+            {
+              "level": 3,
+              "before": -9810,
+              "after": 12095,
+              "additional": 4750,
+              "astralites": 276
+            },
+            {
+              "level": 4,
+              "before": -16000,
+              "after": 15188,
+              "additional": 6190,
+              "astralites": 455
+            },
+            {
+              "level": 5,
+              "before": -27662,
+              "after": 40799,
+              "additional": 11662,
+              "astralites": 711
+            },
+            {
+              "level": 6,
+              "before": -18181,
+              "after": 104053,
+              "additional": 0,
+              "astralites": 1046
+            },
+            {
+              "level": 7,
+              "before": 24633,
+              "after": 127263,
+              "additional": 0,
+              "astralites": 1720
+            },
+            {
+              "level": 8,
+              "before": 25988,
+              "after": 97331,
+              "additional": 0,
+              "astralites": 2541
+            },
+            {
+              "level": 9,
+              "before": -29814,
+              "after": 251014,
+              "additional": 2152,
+              "astralites": 3796
+            },
+            {
+              "level": 10,
+              "before": 96334,
+              "after": 204286,
+              "additional": 0,
+              "astralites": 4067
+            }
+          ]
+        },
+        {
+          "seed": 706,
+          "cleared": 35,
+          "rewards": 59450,
+          "seconds": 17665,
+          "netBeforePurchases": 373859,
+          "withoutMission": 314409,
+          "minimumOutsideIncome": 35791,
+          "bridgeMinutes": 113.74571529972145,
+          "initialSweepHours": 6.802706366106468,
+          "minimumOutsideAstralites": 0,
+          "finalCash": -86681,
+          "finalAstralites": 3046,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 4501,
+              "additional": 5060,
+              "astralites": 89
+            },
+            {
+              "level": 3,
+              "before": -13214,
+              "after": 3424,
+              "additional": 8154,
+              "astralites": 297
+            },
+            {
+              "level": 4,
+              "before": -24671,
+              "after": 7059,
+              "additional": 11457,
+              "astralites": 539
+            },
+            {
+              "level": 5,
+              "before": -35791,
+              "after": 36288,
+              "additional": 11120,
+              "astralites": 839
+            },
+            {
+              "level": 6,
+              "before": -22692,
+              "after": 54220,
+              "additional": 0,
+              "astralites": 1333
+            },
+            {
+              "level": 7,
+              "before": -25200,
+              "after": 99324,
+              "additional": 0,
+              "astralites": 1991
+            },
+            {
+              "level": 8,
+              "before": -1951,
+              "after": 101533,
+              "additional": 0,
+              "astralites": 2750
+            },
+            {
+              "level": 9,
+              "before": -25612,
+              "after": -86681,
+              "additional": 0,
+              "astralites": 3046
+            }
+          ]
+        },
+        {
+          "seed": 707,
+          "cleared": 45,
+          "rewards": 142600,
+          "seconds": 26997,
+          "netBeforePurchases": 868485,
+          "withoutMission": 725885,
+          "minimumOutsideIncome": 20939,
+          "bridgeMinutes": 62.549625735672244,
+          "initialSweepHours": 8.541660428927871,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 253265,
+          "finalAstralites": 5208,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 13078,
+              "additional": 5060,
+              "astralites": 68
+            },
+            {
+              "level": 3,
+              "before": -4637,
+              "after": 7156,
+              "additional": 0,
+              "astralites": 187
+            },
+            {
+              "level": 4,
+              "before": -20939,
+              "after": 24849,
+              "additional": 15879,
+              "astralites": 426
+            },
+            {
+              "level": 5,
+              "before": -18001,
+              "after": 54228,
+              "additional": 0,
+              "astralites": 738
+            },
+            {
+              "level": 6,
+              "before": -4752,
+              "after": 137909,
+              "additional": 0,
+              "astralites": 1065
+            },
+            {
+              "level": 7,
+              "before": 58489,
+              "after": 112200,
+              "additional": 0,
+              "astralites": 1707
+            },
+            {
+              "level": 8,
+              "before": 10925,
+              "after": 148979,
+              "additional": 0,
+              "astralites": 2617
+            },
+            {
+              "level": 9,
+              "before": 21834,
+              "after": 265187,
+              "additional": 0,
+              "astralites": 3621
+            },
+            {
+              "level": 10,
+              "before": 110507,
+              "after": 253265,
+              "additional": 0,
+              "astralites": 5208
+            }
+          ]
+        },
+        {
+          "seed": 708,
+          "cleared": 46,
+          "rewards": 151450,
+          "seconds": 26677,
+          "netBeforePurchases": 930057,
+          "withoutMission": 778607,
+          "minimumOutsideIncome": 39931,
+          "bridgeMinutes": 115.77311838190836,
+          "initialSweepHours": 9.339829750809583,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 314837,
+          "finalAstralites": 5515,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 4624,
+              "additional": 5060,
+              "astralites": 77
+            },
+            {
+              "level": 3,
+              "before": -13091,
+              "after": 5760,
+              "additional": 8031,
+              "astralites": 210
+            },
+            {
+              "level": 4,
+              "before": -22335,
+              "after": 16155,
+              "additional": 9244,
+              "astralites": 337
+            },
+            {
+              "level": 5,
+              "before": -26695,
+              "after": 27134,
+              "additional": 4360,
+              "astralites": 661
+            },
+            {
+              "level": 6,
+              "before": -31846,
+              "after": 87428,
+              "additional": 5151,
+              "astralites": 1056
+            },
+            {
+              "level": 7,
+              "before": 8008,
+              "after": 152299,
+              "additional": 0,
+              "astralites": 1666
+            },
+            {
+              "level": 8,
+              "before": 51024,
+              "after": 87214,
+              "additional": 0,
+              "astralites": 2671
+            },
+            {
+              "level": 9,
+              "before": -39931,
+              "after": 155615,
+              "additional": 8085,
+              "astralites": 3943
+            },
+            {
+              "level": 10,
+              "before": 935,
+              "after": 314837,
+              "additional": 0,
+              "astralites": 5515
+            }
+          ]
+        },
+        {
+          "seed": 709,
+          "cleared": 46,
+          "rewards": 128800,
+          "seconds": 27031,
+          "netBeforePurchases": 878769,
+          "withoutMission": 749969,
+          "minimumOutsideIncome": 29884,
+          "bridgeMinutes": 95.61820300912092,
+          "initialSweepHours": 9.102247827929792,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 263549,
+          "finalAstralites": 5864,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 5493,
+              "additional": 5060,
+              "astralites": 86
+            },
+            {
+              "level": 3,
+              "before": -12222,
+              "after": 5775,
+              "additional": 7162,
+              "astralites": 185
+            },
+            {
+              "level": 4,
+              "before": -22320,
+              "after": 17440,
+              "additional": 10098,
+              "astralites": 385
+            },
+            {
+              "level": 5,
+              "before": -25410,
+              "after": 39697,
+              "additional": 3090,
+              "astralites": 654
+            },
+            {
+              "level": 6,
+              "before": -19283,
+              "after": 49536,
+              "additional": 0,
+              "astralites": 1192
+            },
+            {
+              "level": 7,
+              "before": -29884,
+              "after": 77708,
+              "additional": 4474,
+              "astralites": 1818
+            },
+            {
+              "level": 8,
+              "before": -23567,
+              "after": 100007,
+              "additional": 0,
+              "astralites": 2697
+            },
+            {
+              "level": 9,
+              "before": -27138,
+              "after": 152796,
+              "additional": 0,
+              "astralites": 3988
+            },
+            {
+              "level": 10,
+              "before": -1884,
+              "after": 263549,
+              "additional": 0,
+              "astralites": 5864
+            }
+          ]
+        },
+        {
+          "seed": 710,
+          "cleared": 27,
+          "rewards": 30400,
+          "seconds": 9434,
+          "netBeforePurchases": 251729,
+          "withoutMission": 221329,
+          "minimumOutsideIncome": 5060,
+          "bridgeMinutes": 23.53488372093023,
+          "initialSweepHours": 3.012803617571059,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 19609,
+          "finalAstralites": 1629,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 19707,
+              "additional": 5060,
+              "astralites": 83
+            },
+            {
+              "level": 3,
+              "before": 1992,
+              "after": 30860,
+              "additional": 0,
+              "astralites": 249
+            },
+            {
+              "level": 4,
+              "before": 2765,
+              "after": 41827,
+              "additional": 0,
+              "astralites": 432
+            },
+            {
+              "level": 5,
+              "before": -1023,
+              "after": 57537,
+              "additional": 0,
+              "astralites": 767
+            },
+            {
+              "level": 6,
+              "before": -1443,
+              "after": 77528,
+              "additional": 0,
+              "astralites": 1278
+            },
+            {
+              "level": 7,
+              "before": -1892,
+              "after": 19609,
+              "additional": 0,
+              "astralites": 1629
+            }
+          ]
+        },
+        {
+          "seed": 711,
+          "cleared": 46,
+          "rewards": 139250,
+          "seconds": 28461,
+          "netBeforePurchases": 852074,
+          "withoutMission": 712824,
+          "minimumOutsideIncome": 90993,
+          "bridgeMinutes": 197.19384738484035,
+          "initialSweepHours": 11.192397456414005,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 236854,
+          "finalAstralites": 5866,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 4533,
+              "additional": 5060,
+              "astralites": 84
+            },
+            {
+              "level": 3,
+              "before": -13182,
+              "after": 6363,
+              "additional": 8122,
+              "astralites": 262
+            },
+            {
+              "level": 4,
+              "before": -21732,
+              "after": 20988,
+              "additional": 8550,
+              "astralites": 487
+            },
+            {
+              "level": 5,
+              "before": -21862,
+              "after": 23798,
+              "additional": 130,
+              "astralites": 822
+            },
+            {
+              "level": 6,
+              "before": -35182,
+              "after": 81562,
+              "additional": 13320,
+              "astralites": 1166
+            },
+            {
+              "level": 7,
+              "before": 2142,
+              "after": 117624,
+              "additional": 0,
+              "astralites": 1715
+            },
+            {
+              "level": 8,
+              "before": 16349,
+              "after": 88617,
+              "additional": 0,
+              "astralites": 2726
+            },
+            {
+              "level": 9,
+              "before": -38528,
+              "after": 63687,
+              "additional": 3346,
+              "astralites": 3948
+            },
+            {
+              "level": 10,
+              "before": -90993,
+              "after": 236854,
+              "additional": 52465,
+              "astralites": 5866
+            }
+          ]
+        },
+        {
+          "seed": 712,
+          "cleared": 46,
+          "rewards": 129900,
+          "seconds": 28163,
+          "netBeforePurchases": 808337,
+          "withoutMission": 678437,
+          "minimumOutsideIncome": 18083,
+          "bridgeMinutes": 54.79017660940069,
+          "initialSweepHours": 8.736225165712233,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 193117,
+          "finalAstralites": 5808,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 13078,
+              "additional": 5060,
+              "astralites": 115
+            },
+            {
+              "level": 3,
+              "before": -4637,
+              "after": 16169,
+              "additional": 0,
+              "astralites": 254
+            },
+            {
+              "level": 4,
+              "before": -11926,
+              "after": 24767,
+              "additional": 6866,
+              "astralites": 475
+            },
+            {
+              "level": 5,
+              "before": -18083,
+              "after": 53640,
+              "additional": 6157,
+              "astralites": 714
+            },
+            {
+              "level": 6,
+              "before": -5340,
+              "after": 74809,
+              "additional": 0,
+              "astralites": 1281
+            },
+            {
+              "level": 7,
+              "before": -4611,
+              "after": 135931,
+              "additional": 0,
+              "astralites": 1936
+            },
+            {
+              "level": 8,
+              "before": 34656,
+              "after": 163078,
+              "additional": 0,
+              "astralites": 2531
+            },
+            {
+              "level": 9,
+              "before": 35933,
+              "after": 209584,
+              "additional": 0,
+              "astralites": 3884
+            },
+            {
+              "level": 10,
+              "before": 54904,
+              "after": 193117,
+              "additional": 0,
+              "astralites": 5808
+            }
+          ]
+        },
+        {
+          "seed": 713,
+          "cleared": 45,
+          "rewards": 130250,
+          "seconds": 28028,
+          "netBeforePurchases": 828211,
+          "withoutMission": 697961,
+          "minimumOutsideIncome": 69730,
+          "bridgeMinutes": 188.43377519011153,
+          "initialSweepHours": 10.926118475390748,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 212991,
+          "finalAstralites": 5521,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 3281,
+              "additional": 5060,
+              "astralites": 69
+            },
+            {
+              "level": 3,
+              "before": -14434,
+              "after": 7699,
+              "additional": 9374,
+              "astralites": 194
+            },
+            {
+              "level": 4,
+              "before": -20396,
+              "after": -15223,
+              "additional": 5962,
+              "astralites": 353
+            },
+            {
+              "level": 5,
+              "before": -58073,
+              "after": 16460,
+              "additional": 37677,
+              "astralites": 657
+            },
+            {
+              "level": 6,
+              "before": -42520,
+              "after": 63667,
+              "additional": 0,
+              "astralites": 1136
+            },
+            {
+              "level": 7,
+              "before": -15753,
+              "after": 31545,
+              "additional": 0,
+              "astralites": 1909
+            },
+            {
+              "level": 8,
+              "before": -69730,
+              "after": 104780,
+              "additional": 11657,
+              "astralites": 2744
+            },
+            {
+              "level": 9,
+              "before": -22365,
+              "after": 197552,
+              "additional": 0,
+              "astralites": 3805
+            },
+            {
+              "level": 10,
+              "before": 42872,
+              "after": 212991,
+              "additional": 0,
+              "astralites": 5521
+            }
+          ]
+        },
+        {
+          "seed": 714,
+          "cleared": 38,
+          "rewards": 85600,
+          "seconds": 17293,
+          "netBeforePurchases": 642795,
+          "withoutMission": 557195,
+          "minimumOutsideIncome": 56256,
+          "bridgeMinutes": 138.732319223533,
+          "initialSweepHours": 7.115816431503328,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 182255,
+          "finalAstralites": 3178,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 10495,
+              "additional": 5060,
+              "astralites": 74
+            },
+            {
+              "level": 3,
+              "before": -7220,
+              "after": 7208,
+              "additional": 2160,
+              "astralites": 192
+            },
+            {
+              "level": 4,
+              "before": -20887,
+              "after": 14640,
+              "additional": 13667,
+              "astralites": 329
+            },
+            {
+              "level": 5,
+              "before": -28210,
+              "after": 2955,
+              "additional": 7323,
+              "astralites": 667
+            },
+            {
+              "level": 6,
+              "before": -56025,
+              "after": 43408,
+              "additional": 27815,
+              "astralites": 1018
+            },
+            {
+              "level": 7,
+              "before": -36012,
+              "after": 45019,
+              "additional": 0,
+              "astralites": 1525
+            },
+            {
+              "level": 8,
+              "before": -56256,
+              "after": 93855,
+              "additional": 231,
+              "astralites": 2248
+            },
+            {
+              "level": 9,
+              "before": -33290,
+              "after": 182255,
+              "additional": 0,
+              "astralites": 3178
+            }
+          ]
+        },
+        {
+          "seed": 715,
+          "cleared": 46,
+          "rewards": 187450,
+          "seconds": 26266,
+          "netBeforePurchases": 891701,
+          "withoutMission": 704251,
+          "minimumOutsideIncome": 59150,
+          "bridgeMinutes": 158.58350035697683,
+          "initialSweepHours": 9.939169450394058,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 276481,
+          "finalAstralites": 5453,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 4208,
+              "additional": 5060,
+              "astralites": 101
+            },
+            {
+              "level": 3,
+              "before": -13507,
+              "after": 6779,
+              "additional": 8447,
+              "astralites": 200
+            },
+            {
+              "level": 4,
+              "before": -21316,
+              "after": 7964,
+              "additional": 7809,
+              "astralites": 384
+            },
+            {
+              "level": 5,
+              "before": -34886,
+              "after": 2119,
+              "additional": 13570,
+              "astralites": 651
+            },
+            {
+              "level": 6,
+              "before": -56861,
+              "after": 51179,
+              "additional": 21975,
+              "astralites": 1123
+            },
+            {
+              "level": 7,
+              "before": -28241,
+              "after": 95495,
+              "additional": 0,
+              "astralites": 1724
+            },
+            {
+              "level": 8,
+              "before": -5780,
+              "after": 138998,
+              "additional": 0,
+              "astralites": 2513
+            },
+            {
+              "level": 9,
+              "before": 11853,
+              "after": 95530,
+              "additional": 0,
+              "astralites": 3775
+            },
+            {
+              "level": 10,
+              "before": -59150,
+              "after": 276481,
+              "additional": 2289,
+              "astralites": 5453
+            }
+          ]
+        },
+        {
+          "seed": 716,
+          "cleared": 46,
+          "rewards": 145900,
+          "seconds": 25527,
+          "netBeforePurchases": 848643,
+          "withoutMission": 702743,
+          "minimumOutsideIncome": 60663,
+          "bridgeMinutes": 146.82289057374012,
+          "initialSweepHours": 9.537881509562336,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 233423,
+          "finalAstralites": 4790,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 6012,
+              "additional": 5060,
+              "astralites": 53
+            },
+            {
+              "level": 3,
+              "before": -11703,
+              "after": 6642,
+              "additional": 6643,
+              "astralites": 195
+            },
+            {
+              "level": 4,
+              "before": -21453,
+              "after": 17805,
+              "additional": 9750,
+              "astralites": 350
+            },
+            {
+              "level": 5,
+              "before": -25045,
+              "after": 24344,
+              "additional": 3592,
+              "astralites": 668
+            },
+            {
+              "level": 6,
+              "before": -34636,
+              "after": 69513,
+              "additional": 9591,
+              "astralites": 942
+            },
+            {
+              "level": 7,
+              "before": -9907,
+              "after": 76095,
+              "additional": 0,
+              "astralites": 1565
+            },
+            {
+              "level": 8,
+              "before": -25180,
+              "after": 83230,
+              "additional": 0,
+              "astralites": 2287
+            },
+            {
+              "level": 9,
+              "before": -43915,
+              "after": 94017,
+              "additional": 9279,
+              "astralites": 3316
+            },
+            {
+              "level": 10,
+              "before": -60663,
+              "after": 233423,
+              "additional": 16748,
+              "astralites": 4790
+            }
+          ]
+        },
+        {
+          "seed": 717,
+          "cleared": 46,
+          "rewards": 150950,
+          "seconds": 27760,
+          "netBeforePurchases": 831101,
+          "withoutMission": 680151,
+          "minimumOutsideIncome": 52780,
+          "bridgeMinutes": 133.3006443785745,
+          "initialSweepHours": 9.932788517420686,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 215881,
+          "finalAstralites": 5276,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 8681,
+              "additional": 5060,
+              "astralites": 83
+            },
+            {
+              "level": 3,
+              "before": -9034,
+              "after": 7502,
+              "additional": 3974,
+              "astralites": 198
+            },
+            {
+              "level": 4,
+              "before": -20593,
+              "after": 20475,
+              "additional": 11559,
+              "astralites": 371
+            },
+            {
+              "level": 5,
+              "before": -22375,
+              "after": 6200,
+              "additional": 1782,
+              "astralites": 735
+            },
+            {
+              "level": 6,
+              "before": -52780,
+              "after": 27785,
+              "additional": 30405,
+              "astralites": 1043
+            },
+            {
+              "level": 7,
+              "before": -51635,
+              "after": 66139,
+              "additional": 0,
+              "astralites": 1625
+            },
+            {
+              "level": 8,
+              "before": -35136,
+              "after": 74469,
+              "additional": 0,
+              "astralites": 2459
+            },
+            {
+              "level": 9,
+              "before": -52676,
+              "after": 148817,
+              "additional": 0,
+              "astralites": 3542
+            },
+            {
+              "level": 10,
+              "before": -5863,
+              "after": 215881,
+              "additional": 0,
+              "astralites": 5276
+            }
+          ]
+        },
+        {
+          "seed": 718,
+          "cleared": 37,
+          "rewards": 73600,
+          "seconds": 16753,
+          "netBeforePurchases": 555060,
+          "withoutMission": 481460,
+          "minimumOutsideIncome": 55344,
+          "bridgeMinutes": 147.95048606246922,
+          "initialSweepHours": 7.119452545485598,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 94520,
+          "finalAstralites": 3061,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 5492,
+              "additional": 5060,
+              "astralites": 68
+            },
+            {
+              "level": 3,
+              "before": -12223,
+              "after": -3539,
+              "additional": 7163,
+              "astralites": 214
+            },
+            {
+              "level": 4,
+              "before": -31634,
+              "after": 9696,
+              "additional": 19411,
+              "astralites": 424
+            },
+            {
+              "level": 5,
+              "before": -33154,
+              "after": 43624,
+              "additional": 1520,
+              "astralites": 691
+            },
+            {
+              "level": 6,
+              "before": -15356,
+              "after": 24076,
+              "additional": 0,
+              "astralites": 1167
+            },
+            {
+              "level": 7,
+              "before": -55344,
+              "after": 91477,
+              "additional": 22190,
+              "astralites": 1868
+            },
+            {
+              "level": 8,
+              "before": -9798,
+              "after": 191952,
+              "additional": 0,
+              "astralites": 2487
+            },
+            {
+              "level": 9,
+              "before": 64807,
+              "after": 94520,
+              "additional": 0,
+              "astralites": 3061
+            }
+          ]
+        },
+        {
+          "seed": 719,
+          "cleared": 27,
+          "rewards": 35750,
+          "seconds": 8215,
+          "netBeforePurchases": 256628,
+          "withoutMission": 220878,
+          "minimumOutsideIncome": 33328,
+          "bridgeMinutes": 104.45857029568761,
+          "initialSweepHours": 4.022920616039238,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 24508,
+          "finalAstralites": 1482,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 3940,
+              "additional": 5060,
+              "astralites": 61
+            },
+            {
+              "level": 3,
+              "before": -13775,
+              "after": 9606,
+              "additional": 8715,
+              "astralites": 229
+            },
+            {
+              "level": 4,
+              "before": -18489,
+              "after": 19880,
+              "additional": 4714,
+              "astralites": 426
+            },
+            {
+              "level": 5,
+              "before": -22970,
+              "after": 25652,
+              "additional": 4481,
+              "astralites": 705
+            },
+            {
+              "level": 6,
+              "before": -33328,
+              "after": 71807,
+              "additional": 10358,
+              "astralites": 1098
+            },
+            {
+              "level": 7,
+              "before": -7613,
+              "after": 24508,
+              "additional": 0,
+              "astralites": 1482
+            }
+          ]
+        },
+        {
+          "seed": 720,
+          "cleared": 29,
+          "rewards": 40900,
+          "seconds": 10154,
+          "netBeforePurchases": 256226,
+          "withoutMission": 215326,
+          "minimumOutsideIncome": 33759,
+          "bridgeMinutes": 111.89361886689045,
+          "initialSweepHours": 4.685449203337062,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 24106,
+          "finalAstralites": 1571,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 2247,
+              "additional": 5060,
+              "astralites": 85
+            },
+            {
+              "level": 3,
+              "before": -15468,
+              "after": 2361,
+              "additional": 10408,
+              "astralites": 189
+            },
+            {
+              "level": 4,
+              "before": -25734,
+              "after": 13531,
+              "additional": 10266,
+              "astralites": 346
+            },
+            {
+              "level": 5,
+              "before": -29319,
+              "after": 25221,
+              "additional": 3585,
+              "astralites": 655
+            },
+            {
+              "level": 6,
+              "before": -33759,
+              "after": 65139,
+              "additional": 4440,
+              "astralites": 1009
+            },
+            {
+              "level": 7,
+              "before": -14281,
+              "after": 24106,
+              "additional": 0,
+              "astralites": 1571
+            }
+          ]
+        },
+        {
+          "seed": 721,
+          "cleared": 46,
+          "rewards": 173800,
+          "seconds": 27351,
+          "netBeforePurchases": 772893,
+          "withoutMission": 599093,
+          "minimumOutsideIncome": 11238,
+          "bridgeMinutes": 38.76214392822184,
+          "initialSweepHours": 8.243535732137032,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 157673,
+          "finalAstralites": 5436,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 12535,
+              "additional": 5060,
+              "astralites": 60
+            },
+            {
+              "level": 3,
+              "before": -5180,
+              "after": 17080,
+              "additional": 120,
+              "astralites": 162
+            },
+            {
+              "level": 4,
+              "before": -11015,
+              "after": 32359,
+              "additional": 5835,
+              "astralites": 326
+            },
+            {
+              "level": 5,
+              "before": -10491,
+              "after": 51011,
+              "additional": 0,
+              "astralites": 583
+            },
+            {
+              "level": 6,
+              "before": -7969,
+              "after": 72587,
+              "additional": 0,
+              "astralites": 990
+            },
+            {
+              "level": 7,
+              "before": -6833,
+              "after": 133230,
+              "additional": 0,
+              "astralites": 1568
+            },
+            {
+              "level": 8,
+              "before": 31955,
+              "after": 148006,
+              "additional": 0,
+              "astralites": 2298
+            },
+            {
+              "level": 9,
+              "before": 20861,
+              "after": 143442,
+              "additional": 0,
+              "astralites": 3488
+            },
+            {
+              "level": 10,
+              "before": -11238,
+              "after": 157673,
+              "additional": 223,
+              "astralites": 5436
+            }
+          ]
+        },
+        {
+          "seed": 722,
+          "cleared": 27,
+          "rewards": 40400,
+          "seconds": 9237,
+          "netBeforePurchases": 237606,
+          "withoutMission": 197206,
+          "minimumOutsideIncome": 59351,
+          "bridgeMinutes": 165.21583110051708,
+          "initialSweepHours": 5.31943051834195,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 5486,
+          "finalAstralites": 1259,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 6351,
+              "additional": 5060,
+              "astralites": 61
+            },
+            {
+              "level": 3,
+              "before": -11364,
+              "after": 2895,
+              "additional": 6304,
+              "astralites": 171
+            },
+            {
+              "level": 4,
+              "before": -25200,
+              "after": -16501,
+              "additional": 13836,
+              "astralites": 409
+            },
+            {
+              "level": 5,
+              "before": -59351,
+              "after": 11978,
+              "additional": 34151,
+              "astralites": 687
+            },
+            {
+              "level": 6,
+              "before": -47002,
+              "after": 46989,
+              "additional": 0,
+              "astralites": 1046
+            },
+            {
+              "level": 7,
+              "before": -32431,
+              "after": 5486,
+              "additional": 0,
+              "astralites": 1259
+            }
+          ]
+        },
+        {
+          "seed": 723,
+          "cleared": 46,
+          "rewards": 159350,
+          "seconds": 26634,
+          "netBeforePurchases": 921619,
+          "withoutMission": 762269,
+          "minimumOutsideIncome": 20483,
+          "bridgeMinutes": 65.122800353136,
+          "initialSweepHours": 8.483713339218932,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 306399,
+          "finalAstralites": 4726,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 9996,
+              "additional": 5060,
+              "astralites": 77
+            },
+            {
+              "level": 3,
+              "before": -7719,
+              "after": 21226,
+              "additional": 2659,
+              "astralites": 254
+            },
+            {
+              "level": 4,
+              "before": -6869,
+              "after": 22367,
+              "additional": 0,
+              "astralites": 412
+            },
+            {
+              "level": 5,
+              "before": -20483,
+              "after": 45577,
+              "additional": 12764,
+              "astralites": 680
+            },
+            {
+              "level": 6,
+              "before": -13403,
+              "after": 110414,
+              "additional": 0,
+              "astralites": 983
+            },
+            {
+              "level": 7,
+              "before": 30994,
+              "after": 157915,
+              "additional": 0,
+              "astralites": 1543
+            },
+            {
+              "level": 8,
+              "before": 56640,
+              "after": 116248,
+              "additional": 0,
+              "astralites": 2316
+            },
+            {
+              "level": 9,
+              "before": -10897,
+              "after": 144545,
+              "additional": 0,
+              "astralites": 3254
+            },
+            {
+              "level": 10,
+              "before": -10135,
+              "after": 306399,
+              "additional": 0,
+              "astralites": 4726
+            }
+          ]
+        },
+        {
+          "seed": 724,
+          "cleared": 46,
+          "rewards": 137050,
+          "seconds": 27894,
+          "netBeforePurchases": 881408,
+          "withoutMission": 744358,
+          "minimumOutsideIncome": 66801,
+          "bridgeMinutes": 158.36170123754826,
+          "initialSweepHours": 10.387695020625804,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 266188,
+          "finalAstralites": 5575,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 3742,
+              "additional": 5060,
+              "astralites": 98
+            },
+            {
+              "level": 3,
+              "before": -13973,
+              "after": 6446,
+              "additional": 8913,
+              "astralites": 209
+            },
+            {
+              "level": 4,
+              "before": -21649,
+              "after": 27875,
+              "additional": 7676,
+              "astralites": 384
+            },
+            {
+              "level": 5,
+              "before": -14975,
+              "after": 52700,
+              "additional": 0,
+              "astralites": 742
+            },
+            {
+              "level": 6,
+              "before": -6280,
+              "after": 89144,
+              "additional": 0,
+              "astralites": 1091
+            },
+            {
+              "level": 7,
+              "before": 9724,
+              "after": 125548,
+              "additional": 0,
+              "astralites": 1827
+            },
+            {
+              "level": 8,
+              "before": 24273,
+              "after": 60344,
+              "additional": 0,
+              "astralites": 2690
+            },
+            {
+              "level": 9,
+              "before": -66801,
+              "after": 180644,
+              "additional": 45152,
+              "astralites": 3945
+            },
+            {
+              "level": 10,
+              "before": 25964,
+              "after": 266188,
+              "additional": 0,
+              "astralites": 5575
+            }
+          ]
+        },
+        {
+          "seed": 725,
+          "cleared": 46,
+          "rewards": 155700,
+          "seconds": 27337,
+          "netBeforePurchases": 929427,
+          "withoutMission": 773727,
+          "minimumOutsideIncome": 72011,
+          "bridgeMinutes": 164.21970785112117,
+          "initialSweepHours": 10.33060624196313,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 314207,
+          "finalAstralites": 5208,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 11922,
+              "additional": 5060,
+              "astralites": 57
+            },
+            {
+              "level": 3,
+              "before": -5793,
+              "after": 12217,
+              "additional": 733,
+              "astralites": 152
+            },
+            {
+              "level": 4,
+              "before": -15878,
+              "after": 4612,
+              "additional": 10085,
+              "astralites": 386
+            },
+            {
+              "level": 5,
+              "before": -38238,
+              "after": 18949,
+              "additional": 22360,
+              "astralites": 699
+            },
+            {
+              "level": 6,
+              "before": -40031,
+              "after": 42183,
+              "additional": 1793,
+              "astralites": 1077
+            },
+            {
+              "level": 7,
+              "before": -37237,
+              "after": 29264,
+              "additional": 0,
+              "astralites": 1639
+            },
+            {
+              "level": 8,
+              "before": -72011,
+              "after": 57684,
+              "additional": 31980,
+              "astralites": 2374
+            },
+            {
+              "level": 9,
+              "before": -69461,
+              "after": 118252,
+              "additional": 0,
+              "astralites": 3437
+            },
+            {
+              "level": 10,
+              "before": -36428,
+              "after": 314207,
+              "additional": 0,
+              "astralites": 5208
+            }
+          ]
+        },
+        {
+          "seed": 726,
+          "cleared": 46,
+          "rewards": 131750,
+          "seconds": 27044,
+          "netBeforePurchases": 777196,
+          "withoutMission": 645446,
+          "minimumOutsideIncome": 81372,
+          "bridgeMinutes": 152.87725660228617,
+          "initialSweepHours": 10.06017649892699,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 161976,
+          "finalAstralites": 4783,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 15341,
+              "additional": 5060,
+              "astralites": 57
+            },
+            {
+              "level": 3,
+              "before": -2374,
+              "after": 29849,
+              "additional": 0,
+              "astralites": 151
+            },
+            {
+              "level": 4,
+              "before": 1754,
+              "after": 64859,
+              "additional": 0,
+              "astralites": 331
+            },
+            {
+              "level": 5,
+              "before": 22009,
+              "after": 56464,
+              "additional": 0,
+              "astralites": 719
+            },
+            {
+              "level": 6,
+              "before": -2516,
+              "after": 80518,
+              "additional": 0,
+              "astralites": 1021
+            },
+            {
+              "level": 7,
+              "before": 1098,
+              "after": 101217,
+              "additional": 0,
+              "astralites": 1567
+            },
+            {
+              "level": 8,
+              "before": -58,
+              "after": 45773,
+              "additional": 0,
+              "astralites": 2388
+            },
+            {
+              "level": 9,
+              "before": -81372,
+              "after": 89406,
+              "additional": 76312,
+              "astralites": 3266
+            },
+            {
+              "level": 10,
+              "before": -65274,
+              "after": 161976,
+              "additional": 0,
+              "astralites": 4783
+            }
+          ]
+        },
+        {
+          "seed": 727,
+          "cleared": 37,
+          "rewards": 67900,
+          "seconds": 18166,
+          "netBeforePurchases": 427368,
+          "withoutMission": 359468,
+          "minimumOutsideIncome": 18802,
+          "bridgeMinutes": 55.64236035644425,
+          "initialSweepHours": 5.973483783718516,
+          "minimumOutsideAstralites": 0,
+          "finalCash": -33172,
+          "finalAstralites": 3185,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 19270,
+              "additional": 5060,
+              "astralites": 75
+            },
+            {
+              "level": 3,
+              "before": 1555,
+              "after": 27206,
+              "additional": 0,
+              "astralites": 205
+            },
+            {
+              "level": 4,
+              "before": -889,
+              "after": 24048,
+              "additional": 0,
+              "astralites": 380
+            },
+            {
+              "level": 5,
+              "before": -18802,
+              "after": 73683,
+              "additional": 13742,
+              "astralites": 585
+            },
+            {
+              "level": 6,
+              "before": 14703,
+              "after": 90359,
+              "additional": 0,
+              "astralites": 1067
+            },
+            {
+              "level": 7,
+              "before": 10939,
+              "after": 121773,
+              "additional": 0,
+              "astralites": 1660
+            },
+            {
+              "level": 8,
+              "before": 20498,
+              "after": 129071,
+              "additional": 0,
+              "astralites": 2399
+            },
+            {
+              "level": 9,
+              "before": 1926,
+              "after": -33172,
+              "additional": 0,
+              "astralites": 3185
+            }
+          ]
+        },
+        {
+          "seed": 728,
+          "cleared": 46,
+          "rewards": 168300,
+          "seconds": 26581,
+          "netBeforePurchases": 848370,
+          "withoutMission": 680070,
+          "minimumOutsideIncome": 13797,
+          "bridgeMinutes": 44.84641709285977,
+          "initialSweepHours": 8.131051395992108,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 233150,
+          "finalAstralites": 5374,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 12225,
+              "additional": 5060,
+              "astralites": 80
+            },
+            {
+              "level": 3,
+              "before": -5490,
+              "after": 32779,
+              "additional": 430,
+              "astralites": 153
+            },
+            {
+              "level": 4,
+              "before": 4684,
+              "after": 29053,
+              "additional": 0,
+              "astralites": 397
+            },
+            {
+              "level": 5,
+              "before": -13797,
+              "after": 83987,
+              "additional": 8307,
+              "astralites": 685
+            },
+            {
+              "level": 6,
+              "before": 25007,
+              "after": 151009,
+              "additional": 0,
+              "astralites": 1063
+            },
+            {
+              "level": 7,
+              "before": 71589,
+              "after": 179673,
+              "additional": 0,
+              "astralites": 1689
+            },
+            {
+              "level": 8,
+              "before": 78398,
+              "after": 136608,
+              "additional": 0,
+              "astralites": 2621
+            },
+            {
+              "level": 9,
+              "before": 9463,
+              "after": 200881,
+              "additional": 0,
+              "astralites": 3557
+            },
+            {
+              "level": 10,
+              "before": 46201,
+              "after": 233150,
+              "additional": 0,
+              "astralites": 5374
+            }
+          ]
+        },
+        {
+          "seed": 729,
+          "cleared": 46,
+          "rewards": 151600,
+          "seconds": 26914,
+          "netBeforePurchases": 1129977,
+          "withoutMission": 978377,
+          "minimumOutsideIncome": 14566,
+          "bridgeMinutes": 59.10513659649284,
+          "initialSweepHours": 8.461196721052659,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 514757,
+          "finalAstralites": 5132,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 6448,
+              "additional": 5060,
+              "astralites": 112
+            },
+            {
+              "level": 3,
+              "before": -11267,
+              "after": 13529,
+              "additional": 6207,
+              "astralites": 236
+            },
+            {
+              "level": 4,
+              "before": -14566,
+              "after": 46119,
+              "additional": 3299,
+              "astralites": 433
+            },
+            {
+              "level": 5,
+              "before": 3269,
+              "after": 46207,
+              "additional": 0,
+              "astralites": 826
+            },
+            {
+              "level": 6,
+              "before": -12773,
+              "after": 95209,
+              "additional": 0,
+              "astralites": 1185
+            },
+            {
+              "level": 7,
+              "before": 15789,
+              "after": 147490,
+              "additional": 0,
+              "astralites": 1698
+            },
+            {
+              "level": 8,
+              "before": 46215,
+              "after": 206457,
+              "additional": 0,
+              "astralites": 2322
+            },
+            {
+              "level": 9,
+              "before": 79312,
+              "after": 309646,
+              "additional": 0,
+              "astralites": 3321
+            },
+            {
+              "level": 10,
+              "before": 154966,
+              "after": 514757,
+              "additional": 0,
+              "astralites": 5132
+            }
+          ]
+        },
+        {
+          "seed": 730,
+          "cleared": 46,
+          "rewards": 148800,
+          "seconds": 27071,
+          "netBeforePurchases": 872726,
+          "withoutMission": 723926,
+          "minimumOutsideIncome": 34069,
+          "bridgeMinutes": 92.33540517606255,
+          "initialSweepHours": 9.058645641823265,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 257506,
+          "finalAstralites": 5133,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 10020,
+              "additional": 5060,
+              "astralites": 57
+            },
+            {
+              "level": 3,
+              "before": -7695,
+              "after": 11511,
+              "additional": 2635,
+              "astralites": 204
+            },
+            {
+              "level": 4,
+              "before": -16584,
+              "after": 20662,
+              "additional": 8889,
+              "astralites": 371
+            },
+            {
+              "level": 5,
+              "before": -22188,
+              "after": 38929,
+              "additional": 5604,
+              "astralites": 592
+            },
+            {
+              "level": 6,
+              "before": -20051,
+              "after": 45351,
+              "additional": 0,
+              "astralites": 950
+            },
+            {
+              "level": 7,
+              "before": -34069,
+              "after": 116236,
+              "additional": 11881,
+              "astralites": 1433
+            },
+            {
+              "level": 8,
+              "before": 14961,
+              "after": 122579,
+              "additional": 0,
+              "astralites": 2273
+            },
+            {
+              "level": 9,
+              "before": -4566,
+              "after": 145165,
+              "additional": 0,
+              "astralites": 3556
+            },
+            {
+              "level": 10,
+              "before": -9515,
+              "after": 257506,
+              "additional": 0,
+              "astralites": 5133
+            }
+          ]
+        },
+        {
+          "seed": 731,
+          "cleared": 39,
+          "rewards": 93900,
+          "seconds": 19361,
+          "netBeforePurchases": 609308,
+          "withoutMission": 515408,
+          "minimumOutsideIncome": 51546,
+          "bridgeMinutes": 160.52688677841587,
+          "initialSweepHours": 8.053503668529153,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 148768,
+          "finalAstralites": 3476,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 148,
+              "additional": 5060,
+              "astralites": 71
+            },
+            {
+              "level": 3,
+              "before": -17567,
+              "after": -8228,
+              "additional": 12507,
+              "astralites": 164
+            },
+            {
+              "level": 4,
+              "before": -36323,
+              "after": -8696,
+              "additional": 18756,
+              "astralites": 410
+            },
+            {
+              "level": 5,
+              "before": -51546,
+              "after": 16966,
+              "additional": 15223,
+              "astralites": 722
+            },
+            {
+              "level": 6,
+              "before": -42014,
+              "after": 37964,
+              "additional": 0,
+              "astralites": 1098
+            },
+            {
+              "level": 7,
+              "before": -41456,
+              "after": 66091,
+              "additional": 0,
+              "astralites": 1910
+            },
+            {
+              "level": 8,
+              "before": -35184,
+              "after": 134060,
+              "additional": 0,
+              "astralites": 2580
+            },
+            {
+              "level": 9,
+              "before": 6915,
+              "after": 148768,
+              "additional": 0,
+              "astralites": 3476
+            }
+          ]
+        },
+        {
+          "seed": 732,
+          "cleared": 45,
+          "rewards": 158900,
+          "seconds": 28074,
+          "netBeforePurchases": 768119,
+          "withoutMission": 609219,
+          "minimumOutsideIncome": 61070,
+          "bridgeMinutes": 166.15215501125556,
+          "initialSweepHours": 10.56753591685426,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 152899,
+          "finalAstralites": 5395,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 3874,
+              "additional": 5060,
+              "astralites": 59
+            },
+            {
+              "level": 3,
+              "before": -13841,
+              "after": 154,
+              "additional": 8781,
+              "astralites": 184
+            },
+            {
+              "level": 4,
+              "before": -27941,
+              "after": -908,
+              "additional": 14100,
+              "astralites": 322
+            },
+            {
+              "level": 5,
+              "before": -43758,
+              "after": 3030,
+              "additional": 15817,
+              "astralites": 628
+            },
+            {
+              "level": 6,
+              "before": -55950,
+              "after": 43405,
+              "additional": 12192,
+              "astralites": 967
+            },
+            {
+              "level": 7,
+              "before": -36015,
+              "after": 60353,
+              "additional": 0,
+              "astralites": 1425
+            },
+            {
+              "level": 8,
+              "before": -40922,
+              "after": 98790,
+              "additional": 0,
+              "astralites": 2430
+            },
+            {
+              "level": 9,
+              "before": -28355,
+              "after": 93610,
+              "additional": 0,
+              "astralites": 3467
+            },
+            {
+              "level": 10,
+              "before": -61070,
+              "after": 152899,
+              "additional": 5120,
+              "astralites": 5395
+            }
+          ]
+        },
+        {
+          "seed": 733,
+          "cleared": 46,
+          "rewards": 153550,
+          "seconds": 26819,
+          "netBeforePurchases": 610501,
+          "withoutMission": 456951,
+          "minimumOutsideIncome": 133087,
+          "bridgeMinutes": 283.8696680520817,
+          "initialSweepHours": 12.180883356423584,
+          "minimumOutsideAstralites": 0,
+          "finalCash": -4719,
+          "finalAstralites": 5335,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 1980,
+              "additional": 5060,
+              "astralites": 78
+            },
+            {
+              "level": 3,
+              "before": -15735,
+              "after": 357,
+              "additional": 10675,
+              "astralites": 208
+            },
+            {
+              "level": 4,
+              "before": -27738,
+              "after": 1534,
+              "additional": 12003,
+              "astralites": 353
+            },
+            {
+              "level": 5,
+              "before": -41316,
+              "after": 43133,
+              "additional": 13578,
+              "astralites": 573
+            },
+            {
+              "level": 6,
+              "before": -15847,
+              "after": 35905,
+              "additional": 0,
+              "astralites": 980
+            },
+            {
+              "level": 7,
+              "before": -43515,
+              "after": 37915,
+              "additional": 2199,
+              "astralites": 1634
+            },
+            {
+              "level": 8,
+              "before": -63360,
+              "after": 78134,
+              "additional": 19845,
+              "astralites": 2245
+            },
+            {
+              "level": 9,
+              "before": -49011,
+              "after": 21593,
+              "additional": 0,
+              "astralites": 3598
+            },
+            {
+              "level": 10,
+              "before": -133087,
+              "after": -4719,
+              "additional": 69727,
+              "astralites": 5335
+            }
+          ]
+        },
+        {
+          "seed": 734,
+          "cleared": 46,
+          "rewards": 155250,
+          "seconds": 27016,
+          "netBeforePurchases": 865890,
+          "withoutMission": 710640,
+          "minimumOutsideIncome": 50899,
+          "bridgeMinutes": 136.45676282376493,
+          "initialSweepHours": 9.778723824840528,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 250670,
+          "finalAstralites": 5018,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 7063,
+              "additional": 5060,
+              "astralites": 86
+            },
+            {
+              "level": 3,
+              "before": -10652,
+              "after": 8609,
+              "additional": 5592,
+              "astralites": 255
+            },
+            {
+              "level": 4,
+              "before": -19486,
+              "after": 2740,
+              "additional": 8834,
+              "astralites": 484
+            },
+            {
+              "level": 5,
+              "before": -40110,
+              "after": 35415,
+              "additional": 20624,
+              "astralites": 753
+            },
+            {
+              "level": 6,
+              "before": -23565,
+              "after": 57484,
+              "additional": 0,
+              "astralites": 1154
+            },
+            {
+              "level": 7,
+              "before": -21936,
+              "after": 92368,
+              "additional": 0,
+              "astralites": 1730
+            },
+            {
+              "level": 8,
+              "before": -8907,
+              "after": 76246,
+              "additional": 0,
+              "astralites": 2460
+            },
+            {
+              "level": 9,
+              "before": -50899,
+              "after": 134257,
+              "additional": 10789,
+              "astralites": 3589
+            },
+            {
+              "level": 10,
+              "before": -20423,
+              "after": 250670,
+              "additional": 0,
+              "astralites": 5018
+            }
+          ]
+        },
+        {
+          "seed": 735,
+          "cleared": 46,
+          "rewards": 142450,
+          "seconds": 26460,
+          "netBeforePurchases": 896983,
+          "withoutMission": 754533,
+          "minimumOutsideIncome": 11163,
+          "bridgeMinutes": 38.529969716016225,
+          "initialSweepHours": 7.992166161933604,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 281763,
+          "finalAstralites": 5243,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 13487,
+              "additional": 5060,
+              "astralites": 67
+            },
+            {
+              "level": 3,
+              "before": -4228,
+              "after": 16932,
+              "additional": 0,
+              "astralites": 187
+            },
+            {
+              "level": 4,
+              "before": -11163,
+              "after": 39948,
+              "additional": 6103,
+              "astralites": 398
+            },
+            {
+              "level": 5,
+              "before": -2902,
+              "after": 54582,
+              "additional": 0,
+              "astralites": 626
+            },
+            {
+              "level": 6,
+              "before": -4398,
+              "after": 86334,
+              "additional": 0,
+              "astralites": 942
+            },
+            {
+              "level": 7,
+              "before": 6914,
+              "after": 143473,
+              "additional": 0,
+              "astralites": 1490
+            },
+            {
+              "level": 8,
+              "before": 42198,
+              "after": 142991,
+              "additional": 0,
+              "astralites": 2295
+            },
+            {
+              "level": 9,
+              "before": 15846,
+              "after": 219611,
+              "additional": 0,
+              "astralites": 3472
+            },
+            {
+              "level": 10,
+              "before": 64931,
+              "after": 281763,
+              "additional": 0,
+              "astralites": 5243
+            }
+          ]
+        },
+        {
+          "seed": 736,
+          "cleared": 40,
+          "rewards": 93200,
+          "seconds": 21435,
+          "netBeforePurchases": 577414,
+          "withoutMission": 484214,
+          "minimumOutsideIncome": 104691,
+          "bridgeMinutes": 234.48267123771564,
+          "initialSweepHours": 9.86221118729526,
+          "minimumOutsideAstralites": 0,
+          "finalCash": -37806,
+          "finalAstralites": 4069,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 1058,
+              "additional": 5060,
+              "astralites": 72
+            },
+            {
+              "level": 3,
+              "before": -16657,
+              "after": 992,
+              "additional": 11597,
+              "astralites": 204
+            },
+            {
+              "level": 4,
+              "before": -27103,
+              "after": 5890,
+              "additional": 10446,
+              "astralites": 373
+            },
+            {
+              "level": 5,
+              "before": -36960,
+              "after": 32985,
+              "additional": 9857,
+              "astralites": 694
+            },
+            {
+              "level": 6,
+              "before": -25995,
+              "after": 54346,
+              "additional": 0,
+              "astralites": 1165
+            },
+            {
+              "level": 7,
+              "before": -25074,
+              "after": 54139,
+              "additional": 0,
+              "astralites": 1996
+            },
+            {
+              "level": 8,
+              "before": -47136,
+              "after": 91178,
+              "additional": 10176,
+              "astralites": 2715
+            },
+            {
+              "level": 9,
+              "before": -35967,
+              "after": 49989,
+              "additional": 0,
+              "astralites": 4023
+            },
+            {
+              "level": 10,
+              "before": -104691,
+              "after": -37806,
+              "additional": 57555,
+              "astralites": 4069
+            }
+          ]
+        },
+        {
+          "seed": 737,
+          "cleared": 45,
+          "rewards": 159650,
+          "seconds": 26858,
+          "netBeforePurchases": 696453,
+          "withoutMission": 536803,
+          "minimumOutsideIncome": 59248,
+          "bridgeMinutes": 171.8089507519239,
+          "initialSweepHours": 10.32403806808762,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 81233,
+          "finalAstralites": 5225,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 2663,
+              "additional": 5060,
+              "astralites": 84
+            },
+            {
+              "level": 3,
+              "before": -15052,
+              "after": 6407,
+              "additional": 9992,
+              "astralites": 243
+            },
+            {
+              "level": 4,
+              "before": -21688,
+              "after": -16398,
+              "additional": 6636,
+              "astralites": 473
+            },
+            {
+              "level": 5,
+              "before": -59248,
+              "after": 28364,
+              "additional": 37560,
+              "astralites": 692
+            },
+            {
+              "level": 6,
+              "before": -30616,
+              "after": 70336,
+              "additional": 0,
+              "astralites": 1083
+            },
+            {
+              "level": 7,
+              "before": -9084,
+              "after": 80625,
+              "additional": 0,
+              "astralites": 1603
+            },
+            {
+              "level": 8,
+              "before": -20650,
+              "after": 117290,
+              "additional": 0,
+              "astralites": 2203
+            },
+            {
+              "level": 9,
+              "before": -9855,
+              "after": 199271,
+              "additional": 0,
+              "astralites": 3460
+            },
+            {
+              "level": 10,
+              "before": 44591,
+              "after": 81233,
+              "additional": 0,
+              "astralites": 5225
+            }
+          ]
+        },
+        {
+          "seed": 738,
+          "cleared": 29,
+          "rewards": 37100,
+          "seconds": 10251,
+          "netBeforePurchases": 357065,
+          "withoutMission": 319965,
+          "minimumOutsideIncome": 9503,
+          "bridgeMinutes": 34.45134563739215,
+          "initialSweepHours": 3.421689093956536,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 124945,
+          "finalAstralites": 1595,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 13433,
+              "additional": 5060,
+              "astralites": 77
+            },
+            {
+              "level": 3,
+              "before": -4282,
+              "after": 18592,
+              "additional": 0,
+              "astralites": 178
+            },
+            {
+              "level": 4,
+              "before": -9503,
+              "after": 33939,
+              "additional": 4443,
+              "astralites": 350
+            },
+            {
+              "level": 5,
+              "before": -8911,
+              "after": 55299,
+              "additional": 0,
+              "astralites": 586
+            },
+            {
+              "level": 6,
+              "before": -3681,
+              "after": 96618,
+              "additional": 0,
+              "astralites": 1026
+            },
+            {
+              "level": 7,
+              "before": 17198,
+              "after": 124945,
+              "additional": 0,
+              "astralites": 1595
+            }
+          ]
+        },
+        {
+          "seed": 739,
+          "cleared": 46,
+          "rewards": 136600,
+          "seconds": 27231,
+          "netBeforePurchases": 773028,
+          "withoutMission": 636428,
+          "minimumOutsideIncome": 43323,
+          "bridgeMinutes": 116.29065871798747,
+          "initialSweepHours": 9.502344311966457,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 157808,
+          "finalAstralites": 5358,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 7995,
+              "additional": 5060,
+              "astralites": 33
+            },
+            {
+              "level": 3,
+              "before": -9720,
+              "after": 5977,
+              "additional": 4660,
+              "astralites": 139
+            },
+            {
+              "level": 4,
+              "before": -22118,
+              "after": 10404,
+              "additional": 12398,
+              "astralites": 401
+            },
+            {
+              "level": 5,
+              "before": -32446,
+              "after": 32095,
+              "additional": 10328,
+              "astralites": 647
+            },
+            {
+              "level": 6,
+              "before": -26885,
+              "after": 56671,
+              "additional": 0,
+              "astralites": 1114
+            },
+            {
+              "level": 7,
+              "before": -22749,
+              "after": 115976,
+              "additional": 0,
+              "astralites": 1660
+            },
+            {
+              "level": 8,
+              "before": 14701,
+              "after": 156489,
+              "additional": 0,
+              "astralites": 2491
+            },
+            {
+              "level": 9,
+              "before": 29344,
+              "after": 111357,
+              "additional": 0,
+              "astralites": 3768
+            },
+            {
+              "level": 10,
+              "before": -43323,
+              "after": 157808,
+              "additional": 10877,
+              "astralites": 5358
+            }
+          ]
+        },
+        {
+          "seed": 740,
+          "cleared": 46,
+          "rewards": 154500,
+          "seconds": 26716,
+          "netBeforePurchases": 968537,
+          "withoutMission": 814037,
+          "minimumOutsideIncome": 23095,
+          "bridgeMinutes": 79.09736256452916,
+          "initialSweepHours": 8.739400487186597,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 353317,
+          "finalAstralites": 5234,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 6325,
+              "additional": 5060,
+              "astralites": 81
+            },
+            {
+              "level": 3,
+              "before": -11390,
+              "after": 11322,
+              "additional": 6330,
+              "astralites": 209
+            },
+            {
+              "level": 4,
+              "before": -16773,
+              "after": 20551,
+              "additional": 5383,
+              "astralites": 409
+            },
+            {
+              "level": 5,
+              "before": -22299,
+              "after": 49135,
+              "additional": 5526,
+              "astralites": 712
+            },
+            {
+              "level": 6,
+              "before": -9845,
+              "after": 86136,
+              "additional": 0,
+              "astralites": 1082
+            },
+            {
+              "level": 7,
+              "before": 6716,
+              "after": 78180,
+              "additional": 0,
+              "astralites": 1894
+            },
+            {
+              "level": 8,
+              "before": -23095,
+              "after": 178901,
+              "additional": 796,
+              "astralites": 2772
+            },
+            {
+              "level": 9,
+              "before": 51756,
+              "after": 290196,
+              "additional": 0,
+              "astralites": 3870
+            },
+            {
+              "level": 10,
+              "before": 135516,
+              "after": 353317,
+              "additional": 0,
+              "astralites": 5234
+            }
+          ]
+        },
+        {
+          "seed": 741,
+          "cleared": 46,
+          "rewards": 131150,
+          "seconds": 28551,
+          "netBeforePurchases": 696083,
+          "withoutMission": 564933,
+          "minimumOutsideIncome": 130284,
+          "bridgeMinutes": 253.8732467120884,
+          "initialSweepHours": 12.162054111868141,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 80863,
+          "finalAstralites": 5515,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 6219,
+              "additional": 5060,
+              "astralites": 98
+            },
+            {
+              "level": 3,
+              "before": -11496,
+              "after": 15793,
+              "additional": 6436,
+              "astralites": 235
+            },
+            {
+              "level": 4,
+              "before": -12302,
+              "after": 45758,
+              "additional": 806,
+              "astralites": 444
+            },
+            {
+              "level": 5,
+              "before": 2908,
+              "after": 44786,
+              "additional": 0,
+              "astralites": 825
+            },
+            {
+              "level": 6,
+              "before": -14194,
+              "after": 69917,
+              "additional": 1892,
+              "astralites": 1206
+            },
+            {
+              "level": 7,
+              "before": -9503,
+              "after": 95945,
+              "additional": 0,
+              "astralites": 1673
+            },
+            {
+              "level": 8,
+              "before": -5330,
+              "after": 4084,
+              "additional": 0,
+              "astralites": 2688
+            },
+            {
+              "level": 9,
+              "before": -123061,
+              "after": 24396,
+              "additional": 108867,
+              "astralites": 3685
+            },
+            {
+              "level": 10,
+              "before": -130284,
+              "after": 80863,
+              "additional": 7223,
+              "astralites": 5515
+            }
+          ]
+        },
+        {
+          "seed": 742,
+          "cleared": 38,
+          "rewards": 92850,
+          "seconds": 19435,
+          "netBeforePurchases": 491995,
+          "withoutMission": 399145,
+          "minimumOutsideIncome": 45967,
+          "bridgeMinutes": 134.53311778216568,
+          "initialSweepHours": 7.640829740813873,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 31455,
+          "finalAstralites": 3459,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 5601,
+              "additional": 5060,
+              "astralites": 95
+            },
+            {
+              "level": 3,
+              "before": -12114,
+              "after": 10257,
+              "additional": 7054,
+              "astralites": 266
+            },
+            {
+              "level": 4,
+              "before": -17838,
+              "after": -3117,
+              "additional": 5724,
+              "astralites": 493
+            },
+            {
+              "level": 5,
+              "before": -45967,
+              "after": 20595,
+              "additional": 28129,
+              "astralites": 868
+            },
+            {
+              "level": 6,
+              "before": -38385,
+              "after": 86231,
+              "additional": 0,
+              "astralites": 1262
+            },
+            {
+              "level": 7,
+              "before": 6811,
+              "after": 114585,
+              "additional": 0,
+              "astralites": 1826
+            },
+            {
+              "level": 8,
+              "before": 13310,
+              "after": 132993,
+              "additional": 0,
+              "astralites": 2541
+            },
+            {
+              "level": 9,
+              "before": 5848,
+              "after": 31455,
+              "additional": 0,
+              "astralites": 3459
+            }
+          ]
+        },
+        {
+          "seed": 743,
+          "cleared": 27,
+          "rewards": 32150,
+          "seconds": 9178,
+          "netBeforePurchases": 263633,
+          "withoutMission": 231483,
+          "minimumOutsideIncome": 12620,
+          "bridgeMinutes": 51.46884286409456,
+          "initialSweepHours": 3.407258492179354,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 31513,
+          "finalAstralites": 1512,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 7737,
+              "additional": 5060,
+              "astralites": 103
+            },
+            {
+              "level": 3,
+              "before": -9978,
+              "after": 20107,
+              "additional": 4918,
+              "astralites": 203
+            },
+            {
+              "level": 4,
+              "before": -7988,
+              "after": 30230,
+              "additional": 0,
+              "astralites": 419
+            },
+            {
+              "level": 5,
+              "before": -12620,
+              "after": 70607,
+              "additional": 2642,
+              "astralites": 718
+            },
+            {
+              "level": 6,
+              "before": 11627,
+              "after": 94249,
+              "additional": 0,
+              "astralites": 1125
+            },
+            {
+              "level": 7,
+              "before": 14829,
+              "after": 31513,
+              "additional": 0,
+              "astralites": 1512
+            }
+          ]
+        },
+        {
+          "seed": 744,
+          "cleared": 46,
+          "rewards": 125000,
+          "seconds": 27019,
+          "netBeforePurchases": 774078,
+          "withoutMission": 649078,
+          "minimumOutsideIncome": 98799,
+          "bridgeMinutes": 215.71776988513432,
+          "initialSweepHours": 11.100573942530017,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 158858,
+          "finalAstralites": 5742,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 3219,
+              "additional": 5060,
+              "astralites": 97
+            },
+            {
+              "level": 3,
+              "before": -14496,
+              "after": 2065,
+              "additional": 9436,
+              "astralites": 236
+            },
+            {
+              "level": 4,
+              "before": -26030,
+              "after": 30114,
+              "additional": 11534,
+              "astralites": 363
+            },
+            {
+              "level": 5,
+              "before": -12736,
+              "after": 84342,
+              "additional": 0,
+              "astralites": 609
+            },
+            {
+              "level": 6,
+              "before": 25362,
+              "after": 127658,
+              "additional": 0,
+              "astralites": 1025
+            },
+            {
+              "level": 7,
+              "before": 48238,
+              "after": 130789,
+              "additional": 0,
+              "astralites": 1841
+            },
+            {
+              "level": 8,
+              "before": 29514,
+              "after": 43535,
+              "additional": 0,
+              "astralites": 2982
+            },
+            {
+              "level": 9,
+              "before": -83610,
+              "after": 55881,
+              "additional": 57580,
+              "astralites": 4056
+            },
+            {
+              "level": 10,
+              "before": -98799,
+              "after": 158858,
+              "additional": 15189,
+              "astralites": 5742
+            }
+          ]
+        },
+        {
+          "seed": 745,
+          "cleared": 46,
+          "rewards": 144200,
+          "seconds": 28009,
+          "netBeforePurchases": 624585,
+          "withoutMission": 480385,
+          "minimumOutsideIncome": 91422,
+          "bridgeMinutes": 206.35787823833942,
+          "initialSweepHours": 11.219575748416768,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 9365,
+          "finalAstralites": 5570,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 5083,
+              "additional": 5060,
+              "astralites": 60
+            },
+            {
+              "level": 3,
+              "before": -12632,
+              "after": 2405,
+              "additional": 7572,
+              "astralites": 199
+            },
+            {
+              "level": 4,
+              "before": -25690,
+              "after": 1659,
+              "additional": 13058,
+              "astralites": 438
+            },
+            {
+              "level": 5,
+              "before": -41191,
+              "after": 45737,
+              "additional": 15501,
+              "astralites": 665
+            },
+            {
+              "level": 6,
+              "before": -13243,
+              "after": 79110,
+              "additional": 0,
+              "astralites": 1172
+            },
+            {
+              "level": 7,
+              "before": -310,
+              "after": 78211,
+              "additional": 0,
+              "astralites": 1808
+            },
+            {
+              "level": 8,
+              "before": -23064,
+              "after": 109346,
+              "additional": 0,
+              "astralites": 2616
+            },
+            {
+              "level": 9,
+              "before": -17799,
+              "after": 63258,
+              "additional": 0,
+              "astralites": 3643
+            },
+            {
+              "level": 10,
+              "before": -91422,
+              "after": 9365,
+              "additional": 50231,
+              "astralites": 5570
+            }
+          ]
+        },
+        {
+          "seed": 746,
+          "cleared": 39,
+          "rewards": 101750,
+          "seconds": 18507,
+          "netBeforePurchases": 475332,
+          "withoutMission": 373582,
+          "minimumOutsideIncome": 50311,
+          "bridgeMinutes": 129.36327578983128,
+          "initialSweepHours": 7.296887929830521,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 14792,
+          "finalAstralites": 3513,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 10328,
+              "additional": 5060,
+              "astralites": 71
+            },
+            {
+              "level": 3,
+              "before": -7387,
+              "after": 11989,
+              "additional": 2327,
+              "astralites": 234
+            },
+            {
+              "level": 4,
+              "before": -16106,
+              "after": 8002,
+              "additional": 8719,
+              "astralites": 457
+            },
+            {
+              "level": 5,
+              "before": -34848,
+              "after": 8669,
+              "additional": 18742,
+              "astralites": 739
+            },
+            {
+              "level": 6,
+              "before": -50311,
+              "after": 51614,
+              "additional": 15463,
+              "astralites": 1100
+            },
+            {
+              "level": 7,
+              "before": -27806,
+              "after": 52120,
+              "additional": 0,
+              "astralites": 1760
+            },
+            {
+              "level": 8,
+              "before": -49155,
+              "after": 80792,
+              "additional": 0,
+              "astralites": 2374
+            },
+            {
+              "level": 9,
+              "before": -46353,
+              "after": 14792,
+              "additional": 0,
+              "astralites": 3513
+            }
+          ]
+        },
+        {
+          "seed": 747,
+          "cleared": 46,
+          "rewards": 120250,
+          "seconds": 27746,
+          "netBeforePurchases": 808709,
+          "withoutMission": 688459,
+          "minimumOutsideIncome": 94437,
+          "bridgeMinutes": 204.5951161362016,
+          "initialSweepHours": 11.11714082449225,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 193489,
+          "finalAstralites": 5235,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 4158,
+              "additional": 5060,
+              "astralites": 80
+            },
+            {
+              "level": 3,
+              "before": -13557,
+              "after": 12990,
+              "additional": 8497,
+              "astralites": 148
+            },
+            {
+              "level": 4,
+              "before": -15105,
+              "after": 19203,
+              "additional": 1548,
+              "astralites": 408
+            },
+            {
+              "level": 5,
+              "before": -23647,
+              "after": 65506,
+              "additional": 8542,
+              "astralites": 676
+            },
+            {
+              "level": 6,
+              "before": 6526,
+              "after": 112440,
+              "additional": 0,
+              "astralites": 1069
+            },
+            {
+              "level": 7,
+              "before": 33020,
+              "after": 129052,
+              "additional": 0,
+              "astralites": 1582
+            },
+            {
+              "level": 8,
+              "before": 27777,
+              "after": 36141,
+              "additional": 0,
+              "astralites": 2399
+            },
+            {
+              "level": 9,
+              "before": -91004,
+              "after": 60243,
+              "additional": 67357,
+              "astralites": 3562
+            },
+            {
+              "level": 10,
+              "before": -94437,
+              "after": 193489,
+              "additional": 3433,
+              "astralites": 5235
+            }
+          ]
+        },
+        {
+          "seed": 748,
+          "cleared": 46,
+          "rewards": 158400,
+          "seconds": 27055,
+          "netBeforePurchases": 964480,
+          "withoutMission": 806080,
+          "minimumOutsideIncome": 34214,
+          "bridgeMinutes": 103.409229057086,
+          "initialSweepHours": 9.23876492872921,
+          "minimumOutsideAstralites": 0,
+          "finalCash": 349260,
+          "finalAstralites": 5387,
+          "sectors": [
+            {
+              "level": 2,
+              "before": -5060,
+              "after": 8119,
+              "additional": 5060,
+              "astralites": 89
+            },
+            {
+              "level": 3,
+              "before": -9596,
+              "after": -454,
+              "additional": 4536,
+              "astralites": 235
+            },
+            {
+              "level": 4,
+              "before": -28549,
+              "after": 8636,
+              "additional": 18953,
+              "astralites": 365
+            },
+            {
+              "level": 5,
+              "before": -34214,
+              "after": 27444,
+              "additional": 5665,
+              "astralites": 626
+            },
+            {
+              "level": 6,
+              "before": -31536,
+              "after": 49704,
+              "additional": 0,
+              "astralites": 1054
+            },
+            {
+              "level": 7,
+              "before": -29716,
+              "after": 92733,
+              "additional": 0,
+              "astralites": 1594
+            },
+            {
+              "level": 8,
+              "before": -8542,
+              "after": 124848,
+              "additional": 0,
+              "astralites": 2391
+            },
+            {
+              "level": 9,
+              "before": -2297,
+              "after": 133901,
+              "additional": 0,
+              "astralites": 3737
+            },
+            {
+              "level": 10,
+              "before": -20779,
+              "after": 349260,
+              "additional": 0,
+              "astralites": 5387
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
