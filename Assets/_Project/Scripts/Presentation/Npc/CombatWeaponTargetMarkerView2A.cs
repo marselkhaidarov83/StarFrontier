@@ -60,6 +60,28 @@ public sealed class CombatWeaponTargetMarkerView2A : MonoBehaviour
     private bool _layoutDirty = true;
     private bool _lastVisibleState;
 
+    // Camera framing uses visible marker and assignment label geometry.
+    public bool TryGetCombatVisualBounds(out Bounds bounds)
+    {
+        bounds = default;
+        bool found = false;
+        if (markerRoot != null && markerRoot.activeInHierarchy)
+        {
+            if (markerRenderer != null && markerRenderer.enabled && markerRenderer.sprite != null)
+            { bounds = markerRenderer.bounds; found = true; }
+            if (_fallbackLineRenderer != null && _fallbackLineRenderer.enabled)
+            { if (found) bounds.Encapsulate(_fallbackLineRenderer.bounds); else { bounds = _fallbackLineRenderer.bounds; found = true; } }
+        }
+        if (weaponAssignmentsText != null && weaponAssignmentsText.isActiveAndEnabled &&
+            !string.IsNullOrEmpty(weaponAssignmentsText.text))
+        {
+            var renderer = weaponAssignmentsText.GetComponent<Renderer>();
+            if (renderer != null && renderer.enabled)
+            { if (found) bounds.Encapsulate(renderer.bounds); else { bounds = renderer.bounds; found = true; } }
+        }
+        return found;
+    }
+
     private void Awake()
     {
         _npcView = GetComponent<SystemNpcView>();
@@ -415,7 +437,7 @@ public sealed class CombatWeaponTargetMarkerView2A : MonoBehaviour
 
         float markerWorldSize = Mathf.Max(
             markerMinWorldSize,
-            shipWorldSize * markerScaleMultiplier);
+            shipWorldSize * Mathf.Max(1.10f, markerScaleMultiplier * .88f));
 
         if (markerRoot != null)
         {
