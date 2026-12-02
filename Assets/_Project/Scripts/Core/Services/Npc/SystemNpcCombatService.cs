@@ -869,6 +869,10 @@ public sealed partial class SystemNpcCombatService : CustomService, ISystemNpcCo
 
         bool didHit = false;
         Vector3 hitPosition = projectile.CurrentPosition;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        bool playerAvailableAtResolution = projectile.TargetType == CombatTargetType.Player &&
+            _playerTargetService.IsPlayerAvailableInSystem(projectile.SystemId);
+#endif
 
         if (allowDamage && projectile.ShouldDamageOnArrival)
         {
@@ -914,7 +918,7 @@ public sealed partial class SystemNpcCombatService : CustomService, ISystemNpcCo
                 projectile.SystemId, projectile.ShooterNpcId, projectile.TargetNpcId,
                 projectile.WeaponConfigId, projectile.TargetType.ToString(), projectile.Damage,
                 allowDamage, projectile.ShouldDamageOnArrival,
-                _playerTargetService.IsPlayerAvailableInSystem(projectile.SystemId), didHit, shouldSpawnHitFx));
+                playerAvailableAtResolution, didHit, shouldSpawnHitFx));
 #endif
         _eventBus.Publish(new GalaxyNpcProjectileImpactEvent(
             projectile.ProjectileId,
