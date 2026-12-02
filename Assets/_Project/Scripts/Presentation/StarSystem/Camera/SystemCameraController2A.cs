@@ -915,8 +915,11 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         lower = Mathf.Max(lower, CombatHudEdge(_combatWeaponHud?.CombatPanelRect, false, lower));
         lower = Mathf.Max(lower, CombatHudEdge(_combatThreatHud?.CombatPanelRect, false, lower));
         if (upper - lower < .25f) { lower = .15f; upper = .85f; }
-        float padding = cameraConfig.CombatFramePadding;
-        _combatViewport = Rect.MinMaxRect(padding, lower + padding, 1f - padding, upper - padding);
+        // Leave visible breathing room around the entire battle, not just
+        // enough space to keep hull sprites on screen.
+        float side = Mathf.Max(.10f, cameraConfig.CombatFramePadding);
+        float vertical = Mathf.Max(.05f, cameraConfig.CombatFramePadding);
+        _combatViewport = Rect.MinMaxRect(side, lower + vertical, 1f - side, upper - vertical);
         // Deliberately fixed until leaving combat: expanded panels may occlude ships.
     }
 
@@ -1005,8 +1008,15 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
                 var renderer = view.GetComponentInChildren<SpriteRenderer>();
                 if (renderer != null)
                 {
-                    position = renderer.bounds.center;
-                    radius = renderer.bounds.extents;
+                    Bounds visualBounds = renderer.bounds;
+                    var targetMarker = view.GetComponent<CombatWeaponTargetMarkerView2A>();
+                    if (targetMarker != null && targetMarker.TryGetCombatVisualBounds(out var targetBounds))
+                        visualBounds.Encapsulate(targetBounds);
+                    var statusMarker = view.GetComponent<CombatEnemyStatusMarkerView2A>();
+                    if (statusMarker != null && statusMarker.TryGetCombatVisualBounds(out var statusBounds))
+                        visualBounds.Encapsulate(statusBounds);
+                    position = visualBounds.center;
+                    radius = visualBounds.extents;
                 }
                 else position = view.transform.position;
             }
@@ -1102,14 +1112,26 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             max.x <= actual.x + (_combatViewport.xMax - .5f) * width &&
             min.y >= actual.y + (_combatViewport.yMin - .5f) * height &&
             max.y <= actual.y + (_combatViewport.yMax - .5f) * height;
-        Vector2 dead = new Vector2(width * _combatViewport.width, height * _combatViewport.height) * cameraConfig.CombatDeadZone;
+        // Position dead zone is independent of the larger zoom dead zone.
+        // Tight group centering is essential during fast pursuit.
+        Vector2 dead = new Vector2(width, height) * .01f;
         if (fits && Mathf.Abs(center.x - actual.x) <= dead.x && Mathf.Abs(center.y - actual.y) <= dead.y)
         {
             desiredPosition = actual;
             _combatMoveVelocity = Vector3.zero;
         }
         Vector3 smooth = Vector3.SmoothDamp(actual, desiredPosition, ref _combatMoveVelocity,
-            cameraConfig.CombatMoveSmoothTime, Mathf.Infinity, dt);
+            Mathf.Min(.12f, cameraConfig.CombatMoveSmoothTime), Mathf.Infinity, dt);
+        if (hasFittingEnemy)
+        {
+            // Limit composition error to 2% of screen on each axis, even at
+            // low FPS. Both ends of the group receive equal priority.
+            float sx = Mathf.Clamp(smooth.x, center.x - width * .02f, center.x + width * .02f);
+            float sy = Mathf.Clamp(smooth.y, center.y - height * .02f, center.y + height * .02f);
+            if (sx != smooth.x) _combatMoveVelocity.x = 0f;
+            if (sy != smooth.y) _combatMoveVelocity.y = 0f;
+            smooth.x = sx; smooth.y = sy;
+        }
         // Clamp to the feasible center interval for ALL admitted ships.
         // If they cannot fit under the agreed zoom cap, preserve player priority.
         Vector2 safeMin = hasFittingEnemy && hardRequired <= targetCamera.orthographicSize
