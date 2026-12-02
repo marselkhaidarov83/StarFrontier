@@ -29,6 +29,20 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
     private Texture2D _panoramaMaster;
     private readonly Dictionary<Vector2Int, Sprite[]> _panoramaBands = new();
 
+    // Not another device profile: any valid portrait/landscape safe area
+    // not matching a reviewed profile uses the responsive path.
+    internal const int AdaptivePanoramaProfile = -1;
+
+    internal static int GetEffectivePanoramaProfile(Rect area, int width, int height)
+    {
+        int reviewed = GetPanoramaProfile(area, width, height);
+        if (reviewed != 0) return reviewed;
+        return width > 1 && height > 1 && area.width > 1f && area.height > 1f &&
+            area.xMin >= 0f && area.yMin >= 0f &&
+            area.xMax <= width + 1f && area.yMax <= height + 1f
+            ? AdaptivePanoramaProfile : 0;
+    }
+
     public static int GetPanoramaProfile(Rect area, int width, int height)
     {
         if (Matches(area, width, height, 1440, 2560, 0, 0)) return 1;
@@ -174,10 +188,10 @@ public sealed class GalaxySectorVisualFitter2A : MonoBehaviour
             ExtendTopSectorImage(sectorImages);
     }
 
-    // Never apply partial artwork. Unsupported layouts retain the old visuals.
+    // Never apply partial artwork. Invalid geometry or missing resources retain the old visuals.
     private bool TryFitPanorama()
     {
-        int profile = GetPanoramaProfile(GalaxyMapScreenMetrics2A.SafeArea, GalaxyMapScreenMetrics2A.Width, GalaxyMapScreenMetrics2A.Height);
+        int profile = GetEffectivePanoramaProfile(GalaxyMapScreenMetrics2A.SafeArea, GalaxyMapScreenMetrics2A.Width, GalaxyMapScreenMetrics2A.Height);
         if (profile == 0) return false;
         var viewFitter = GetComponent<GalaxyMapViewFitter>();
         if (viewFitter == null) return false;
