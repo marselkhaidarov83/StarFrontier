@@ -4447,6 +4447,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c9d6fbc2e274390a43310e00573f8c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Presentation::SystemCameraActionButtonsThreatPanelOffset2A
+  combatActiveSprite: {fileID: 21300000, guid: 73c5d340cfb348e6b15d18396863a7c2, type: 3}
   actionButtonsRoot: {fileID: 426864318}
   threatPanel: {fileID: 0}
   panelGap: 18

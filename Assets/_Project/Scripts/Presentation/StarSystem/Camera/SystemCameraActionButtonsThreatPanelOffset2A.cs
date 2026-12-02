@@ -6,6 +6,8 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
     MonoBehaviour
 {
     private const string ThreatPanelName = "PlayerThreatListPanel";
+    [SerializeField] private Sprite combatActiveSprite;
+    private Sprite _combatInactiveSprite;
     private Button _combatButton;
     private SystemCameraController2A _combatCamera;
     private float _nextCombatRefresh;
@@ -15,6 +17,7 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
         if (_combatButton != null || actionButtonsRoot == null) return;
         var child = actionButtonsRoot.Find("CombatModeButton");
         if (child == null || !child.TryGetComponent<Button>(out _combatButton)) return;
+        _combatInactiveSprite = _combatButton.image != null ? _combatButton.image.sprite : null;
         _combatButton.onClick.AddListener(ToggleCombatMode);
         _combatButton.gameObject.SetActive(false);
     }
@@ -40,7 +43,11 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
         }
         _combatButton.interactable = visible && (active || _combatCamera.CanEnterCombatMode());
         if (_combatButton.image != null)
-            _combatButton.image.color = active ? new Color(.40f, 1f, .65f, 1f) : Color.white;
+        {
+            _combatButton.image.sprite = active && combatActiveSprite != null
+                ? combatActiveSprite : _combatInactiveSprite;
+            _combatButton.image.color = Color.white;
+        }
     }
 
     private void OnDestroy()

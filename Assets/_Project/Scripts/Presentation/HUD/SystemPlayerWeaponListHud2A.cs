@@ -303,7 +303,7 @@ public sealed class SystemPlayerWeaponListHud2A :
         string selectedName = ResolveSelectedTargetName();
         if (!string.IsNullOrWhiteSpace(selectedName))
         {
-            headerText.text = "ЦЕЛЬ " + selectedName;
+            headerText.text = selectedName;
 
             return;
         }
@@ -398,7 +398,7 @@ public sealed class SystemPlayerWeaponListHud2A :
             AppendTargetHeaderLine(
                 ref text,
                 pair.Key,
-                isNpc ? "Враг " + GetDisplayName(target) : ResolveLootName(loot));
+                isNpc ? GetDisplayName(target) : ResolveLootName(loot));
 
             List<int> slots = pair.Value;
             slots.Sort();
@@ -1126,13 +1126,12 @@ public sealed class SystemPlayerWeaponListHud2A :
 
     private static string GetDisplayName(SystemNpcRuntimeState npc)
     {
-        if (npc == null)
-            return "Враг";
-
-        if (!string.IsNullOrWhiteSpace(npc.DisplayName))
-            return npc.DisplayName.Trim();
-
-        return "Враг";
+        if (npc == null) return "Неизвестная цель";
+        string name = npc.DisplayName?.Trim();
+        if (!string.IsNullOrEmpty(name) &&
+            name.StartsWith("Враг ", System.StringComparison.OrdinalIgnoreCase))
+            name = name.Substring(5).Trim();
+        return string.IsNullOrEmpty(name) || name == "Враг" ? "Неизвестная цель" : name;
     }
 
     private static string EscapeRichText(string value)

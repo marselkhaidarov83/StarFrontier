@@ -444,10 +444,12 @@ public sealed class SystemPlayerThreatListHud2A :
 
     private string BuildThreatRowText(SystemNpcRuntimeState threat)
     {
-        string displayName = "Враг";
-
-        if (threat != null && !string.IsNullOrWhiteSpace(threat.DisplayName))
-            displayName = threat.DisplayName.Trim();
+        string displayName = threat?.DisplayName?.Trim();
+        if (!string.IsNullOrEmpty(displayName) &&
+            displayName.StartsWith("Враг ", System.StringComparison.OrdinalIgnoreCase))
+            displayName = displayName.Substring(5).Trim();
+        if (string.IsNullOrEmpty(displayName) || displayName == "Враг")
+            displayName = "Неизвестная цель";
 
         string color = IsNpcAimingAtPlayer(threat) ? "#FF8585" : "#FFFFFF";
 

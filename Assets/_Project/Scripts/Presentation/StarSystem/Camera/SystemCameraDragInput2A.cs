@@ -25,7 +25,7 @@ public sealed class SystemCameraDragInput2A :
             return;
 
         _isDragging = true;
-        cameraController.EnterFreeLook();
+        cameraController.BeginManualPan();
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -41,6 +41,13 @@ public sealed class SystemCameraDragInput2A :
 
     public void OnEndDrag(PointerEventData eventData)
     {
+        _isDragging = false;
+        if (cameraController != null) cameraController.EndManualPan();
+    }
+
+    private void OnDisable()
+    {
+        if (_isDragging && cameraController != null) cameraController.EndManualPan();
         _isDragging = false;
     }
 }

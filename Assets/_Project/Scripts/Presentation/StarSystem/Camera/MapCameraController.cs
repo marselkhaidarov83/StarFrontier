@@ -143,6 +143,7 @@ public class MapCameraController : MonoBehaviour
     // Automatic framing and clamping must not overwrite it.
     private void SetManualZoom(float value)
     {
+        if (systemCameraController != null && systemCameraController.IsCombatMode) return;
         float next = ClampZoom(value);
         if (Mathf.Approximately(targetZoom, next)) return;
         targetZoom = next;

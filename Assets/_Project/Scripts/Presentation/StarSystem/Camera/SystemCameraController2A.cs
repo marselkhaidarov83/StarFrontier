@@ -64,6 +64,8 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     private Vector3 _positionBeforeCombat;
     private float _zoomBeforeCombat;
     private Vector3 _combatMoveVelocity;
+    private bool _combatManualPanning;
+    private float _combatPanUntil;
     private float _combatZoomVelocity, _zoomInSince = -1f;
     private Rect _combatViewport;
     private SystemPlayerWeaponListHud2A _combatWeaponHud;
@@ -624,18 +626,39 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         }
     }
 
+    public void BeginManualPan()
+    {
+        if (IsCombatMode)
+        {
+            _combatManualPanning = true;
+            _combatMoveVelocity = Vector3.zero;
+        }
+        else EnterFreeLook();
+    }
+
+    public void EndManualPan()
+    {
+        if (!IsCombatMode) return;
+        _combatManualPanning = false;
+        _combatPanUntil = Time.unscaledTime + cameraConfig.CombatPanResumeDelay;
+    }
+
     public void MoveFreeLookByScreenDelta(
         Vector2 screenDelta
     )
     {
-        if (IsCombatMode) return;
         if (!_isSystemCameraActive)
             return;
 
         if (targetCamera == null)
             return;
 
-        EnterFreeLook();
+        if (!IsCombatMode) EnterFreeLook();
+        else
+        {
+            _combatPanUntil = Time.unscaledTime + cameraConfig.CombatPanResumeDelay;
+            _combatMoveVelocity = Vector3.zero;
+        }
 
         float unitsPerPixel =
             GetWorldUnitsPerScreenPixel();
@@ -707,8 +730,14 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
                 !_npcRuntimeService.TryGetNpc(pair.Value, out var npc) ||
                 !IsCombatEnemy(npc, player.CurrentSystemId) || !npc.IsAvailableForCombat()) continue;
             var installed = ShipLoadoutRules.Weapon(ship, pair.Key);
-            float range = installed?.RolledStats.Range ??
-                (_configService?.GetWeaponConfigById(ship.EquippedWeaponIds[pair.Key])?.RangeMax ?? 0f);
+            // Range is a weapon stat, not the result of a current hit/reach check.
+            float range = installed?.RolledStats.Range ?? 0f;
+            if (!(range > 0f) || float.IsInfinity(range))
+            {
+                var config = _configService?.GetWeaponConfigById(ship.EquippedWeaponIds[pair.Key]);
+                range = config != null ? Mathf.Max(config.RangeMin, config.RangeMax) : 0f;
+                if (!(range > 0f) || float.IsInfinity(range)) range = 0f;
+            }
             _combatRanges.TryGetValue(pair.Value, out float previous);
             _combatRanges[pair.Value] = Mathf.Max(previous, range);
         }
@@ -729,6 +758,8 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         _zoomBeforeCombat = targetCamera.orthographicSize;
         _combatMoveVelocity = Vector3.zero;
         _combatZoomVelocity = 0f;
+        _combatManualPanning = false;
+        _combatPanUntil = 0f;
         _zoomInSince = -1f;
         _combatNear.Clear(); _combatSeen.Clear();
         _combatPlayerSprite = shipTarget != null ? shipTarget.GetComponentInChildren<SpriteRenderer>() : null;
@@ -777,6 +808,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         _combatRanges.Clear(); _combatNear.Clear(); _combatSeen.Clear(); _combatCandidates.Clear();
         _cameraVelocity = Vector3.zero; _zoomVelocity = 0f;
         _combatMoveVelocity = Vector3.zero; _combatZoomVelocity = 0f;
+        _combatManualPanning = false; _combatPanUntil = 0f;
         if (targetCamera != null && _zoomBeforeCombat > 0f)
         {
             SetZoomImmediate(_zoomBeforeCombat);
@@ -869,7 +901,9 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             // Newly assigned targets start with the full exclusion radius.
             if (_combatSeen.Add(pair.Key))
                 limit = pair.Value * cameraConfig.CombatExcludeRangeFactor;
-            if (Vector2.Distance(player, npc.CurrentPosition) > limit)
+            // Unknown/invalid range cannot by itself disqualify an assigned enemy;
+            // the geometric player-size cap still limits zoom.
+            if (pair.Value > 0f && Vector2.Distance(player, npc.CurrentPosition) > limit)
             {
                 _combatNear.Remove(pair.Key);
                 continue;
@@ -879,6 +913,9 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         }
         _combatSortOrigin = player;
         _combatCandidates.Sort(CompareCombatDistance);
+        bool hasFittingEnemy = false;
+        Vector2 closestMin = min, closestMax = max;
+        bool capturedClosest = false;
         foreach (var npc in _combatCandidates)
         {
             Vector2 position = npc.CurrentPosition;
@@ -895,10 +932,25 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             }
             Vector2 nextMin = min, nextMax = max;
             ExpandCombatBounds(ref nextMin, ref nextMax, position, radius);
+            if (!capturedClosest)
+            {
+                closestMin = nextMin; closestMax = nextMax;
+                capturedClosest = true;
+            }
             if (CombatRequiredZoom(nextMin, nextMax) > maxZoom) continue;
             min = nextMin; max = nextMax;
+            hasFittingEnemy = true;
         }
-        float required = Mathf.Min(maxZoom, CombatRequiredZoom(min, max));
+        // If a target is assigned but none fit the 10% player-size limit,
+        // stay at the widest allowed combat frame instead of zooming into the player alone.
+        // Bias toward the closest in-range candidate, if one exists.
+        if (!hasFittingEnemy && capturedClosest)
+        {
+            min = closestMin; max = closestMax;
+        }
+        float required = hasFittingEnemy
+            ? Mathf.Min(maxZoom, CombatRequiredZoom(min, max))
+            : maxZoom;
         float dt = Mathf.Max(0f, Time.unscaledDeltaTime);
         float current = targetCamera.orthographicSize;
         float desired = current;
@@ -920,6 +972,13 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             Mathf.Infinity, dt);
         // Hard limit: never sacrifice the minimum player ship size for a distant enemy.
         targetCamera.orthographicSize = Mathf.Clamp(zoom, .01f, maxZoom);
+        // Keep combat zoom automatic, but give manual pan priority over automatic centering.
+        if (_combatManualPanning || Time.unscaledTime < _combatPanUntil)
+        {
+            _combatMoveVelocity = Vector3.zero;
+            targetCamera.transform.position = ClampCameraPosition(targetCamera.transform.position);
+            return;
+        }
         float height = 2f * targetCamera.orthographicSize;
         float width = height * targetCamera.aspect;
         Vector2 center = (min + max) * .5f - new Vector2(

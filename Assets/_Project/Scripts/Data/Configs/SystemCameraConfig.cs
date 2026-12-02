@@ -32,6 +32,7 @@ public sealed class SystemCameraConfig : BaseConfig
     [SerializeField, Min(.01f)] private float combatZoomInSmoothTime = .80f;
     [SerializeField, Range(0f, .2f)] private float combatDeadZone = .05f;
     [SerializeField, Min(0f)] private float combatZoomInDelay = 1f;
+    [SerializeField, Min(0f)] private float combatPanResumeDelay = 1f;
     [SerializeField, Min(1f)] private float combatExcludeRangeFactor = 1.50f;
     [SerializeField, Min(1f)] private float combatIncludeRangeFactor = 1.30f;
     [SerializeField, Range(0f, .1f)] private float combatFramePadding = .03f;
@@ -42,6 +43,7 @@ public sealed class SystemCameraConfig : BaseConfig
     public float CombatZoomInSmoothTime => Mathf.Max(.01f, combatZoomInSmoothTime);
     public float CombatDeadZone => Mathf.Clamp(combatDeadZone, 0f, .2f);
     public float CombatZoomInDelay => Mathf.Max(0f, combatZoomInDelay);
+    public float CombatPanResumeDelay => Mathf.Max(0f, combatPanResumeDelay);
     public float CombatExcludeRangeFactor => Mathf.Max(1f, combatExcludeRangeFactor);
     public float CombatIncludeRangeFactor => Mathf.Clamp(combatIncludeRangeFactor, 1f, CombatExcludeRangeFactor);
     public float CombatFramePadding => Mathf.Clamp(combatFramePadding, 0f, .1f);
