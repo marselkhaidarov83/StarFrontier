@@ -184,10 +184,11 @@ public sealed class GalaxyMapViewFitter : MonoBehaviour
         var controller = mapCamera.GetComponent<MapCameraController2A>();
         if (controller != null)
         {
-            bool panorama = GalaxySectorVisualFitter2A.GetEffectivePanoramaProfile(
+            int panoramaProfile = GalaxySectorVisualFitter2A.GetEffectivePanoramaProfile(
                 GalaxyMapScreenMetrics2A.SafeArea, GalaxyMapScreenMetrics2A.Width,
-                GalaxyMapScreenMetrics2A.Height) != 0;
-            controller.SetGalaxyOverviewFit(FitOrthographicSize, mapCamera.transform.position, panorama);
+                GalaxyMapScreenMetrics2A.Height);
+            controller.SetGalaxyOverviewFit(FitOrthographicSize, mapCamera.transform.position,
+                panoramaProfile != 0, panoramaProfile == GalaxySectorVisualFitter2A.AdaptivePanoramaProfile);
         }
         FitBackgroundToCamera();
         _lastUsableArea = usableScreenRect;
