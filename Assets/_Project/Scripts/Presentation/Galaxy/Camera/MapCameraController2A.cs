@@ -17,6 +17,7 @@ public class MapCameraController2A : MonoBehaviour
     [SerializeField] private float mouseZoomSpeed = 0.15f;
     private float maxZoom;
     private bool _hasGalaxyOverviewFit;
+    private bool _hasResponsiveOverviewFit;
     private Vector3 _galaxyOverviewCenter;
 
     private Camera cam;
@@ -278,30 +279,36 @@ public class MapCameraController2A : MonoBehaviour
             return;
         }
 
-        float halfMapWidth = mapWidth / 2f;
-        float halfMapHeight = mapHeight / 2f;
+        // Responsive layouts project the ten bands into the actual fitted
+        // overview, which can extend beyond the old symmetric map rectangle.
+        // Keep the entire projected map reachable when zooming or dragging.
+        float halfMapWidth = _hasResponsiveOverviewFit ? maxZoom * cam.aspect : mapWidth / 2f;
+        float halfMapHeight = _hasResponsiveOverviewFit ? maxZoom : mapHeight / 2f;
+        float centerX = _hasResponsiveOverviewFit ? _galaxyOverviewCenter.x : 0f;
+        float centerY = _hasResponsiveOverviewFit ? _galaxyOverviewCenter.y : 0f;
 
         float cameraHalfHeight = cam.orthographicSize;
         float cameraHalfWidth = cam.orthographicSize * cam.aspect;
 
-        float minX = -halfMapWidth + cameraHalfWidth;
-        float maxX = halfMapWidth - cameraHalfWidth;
+        float minX = centerX - halfMapWidth + cameraHalfWidth;
+        float maxX = centerX + halfMapWidth - cameraHalfWidth;
 
-        float minY = -halfMapHeight + cameraHalfHeight;
-        float maxY = halfMapHeight - cameraHalfHeight;
+        float minY = centerY - halfMapHeight + cameraHalfHeight;
+        float maxY = centerY + halfMapHeight - cameraHalfHeight;
 
         Vector3 position = transform.position;
 
-        position.x = minX > maxX ? 0f : Mathf.Clamp(position.x, minX, maxX);
-        position.y = minY > maxY ? 0f : Mathf.Clamp(position.y, minY, maxY);
+        position.x = minX > maxX ? centerX : Mathf.Clamp(position.x, minX, maxX);
+        position.y = minY > maxY ? centerY : Mathf.Clamp(position.y, minY, maxY);
         position.z = -10f;
 
         transform.position = position;
     }
 
-    internal void SetGalaxyOverviewFit(float size, Vector3 center, bool enabled)
+    internal void SetGalaxyOverviewFit(float size, Vector3 center, bool enabled, bool responsive = false)
     {
         _hasGalaxyOverviewFit = enabled;
+        _hasResponsiveOverviewFit = enabled && responsive;
         _galaxyOverviewCenter = center;
         if (!enabled) return;
         maxZoom = Mathf.Max(minZoom, size);
