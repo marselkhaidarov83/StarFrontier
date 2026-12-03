@@ -1,0 +1,1567 @@
+{
+  "version": "v0.29",
+  "sourceRef": "74841483672581353e74b4c4caa89bbb3df86dd4",
+  "sourceSpawnAssets": [
+    {
+      "faction": "ai",
+      "sha": "c423d9605ce6b7afaf672b976e940fc3814912aa",
+      "rows": [
+        {
+          "level": 1,
+          "interval": 180,
+          "entries": [
+            [
+              2,
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "level": 2,
+          "interval": 165,
+          "entries": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "level": 3,
+          "interval": 150,
+          "entries": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 4,
+          "interval": 135,
+          "entries": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 5,
+          "interval": 120,
+          "entries": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 6,
+          "interval": 105,
+          "entries": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 7,
+          "interval": 90,
+          "entries": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 8,
+          "interval": 75,
+          "entries": [
+            [
+              2,
+              3,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 9,
+          "interval": 60,
+          "entries": [
+            [
+              2,
+              3,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 10,
+          "interval": 45,
+          "entries": [
+            [
+              2,
+              3,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "faction": "ancients",
+      "sha": "625d15eccc27d35dfa3fe1a0fd4ea559bc2691b1",
+      "rows": [
+        {
+          "level": 1,
+          "interval": 180,
+          "entries": [
+            [
+              2,
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "level": 2,
+          "interval": 165,
+          "entries": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "level": 3,
+          "interval": 150,
+          "entries": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 4,
+          "interval": 135,
+          "entries": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 5,
+          "interval": 120,
+          "entries": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 6,
+          "interval": 105,
+          "entries": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 7,
+          "interval": 90,
+          "entries": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 8,
+          "interval": 75,
+          "entries": [
+            [
+              2,
+              3,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 9,
+          "interval": 60,
+          "entries": [
+            [
+              2,
+              3,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 10,
+          "interval": 45,
+          "entries": [
+            [
+              2,
+              3,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "faction": "infected",
+      "sha": "b32b5ec107b7a8d954928ab9a9d042695e4eaca2",
+      "rows": [
+        {
+          "level": 1,
+          "interval": 180,
+          "entries": [
+            [
+              2,
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "level": 2,
+          "interval": 165,
+          "entries": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "level": 3,
+          "interval": 150,
+          "entries": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 4,
+          "interval": 135,
+          "entries": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 5,
+          "interval": 120,
+          "entries": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 6,
+          "interval": 105,
+          "entries": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 7,
+          "interval": 90,
+          "entries": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 8,
+          "interval": 75,
+          "entries": [
+            [
+              2,
+              3,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 9,
+          "interval": 60,
+          "entries": [
+            [
+              2,
+              3,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "level": 10,
+          "interval": 45,
+          "entries": [
+            [
+              2,
+              3,
+              3
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "level": 1,
+      "source": {
+        "interval": 180,
+        "entries": [
+          {
+            "rank": 1,
+            "min": 2,
+            "max": 3,
+            "w": 3
+          }
+        ]
+      },
+      "candidate": {
+        "interval": 180,
+        "entries": [
+          {
+            "rank": 1,
+            "min": 2,
+            "max": 3,
+            "w": 3
+          }
+        ]
+      },
+      "attack": [
+        {
+          "rank": 1,
+          "min": 2,
+          "max": 3
+        }
+      ],
+      "solo": {
+        "samples": 12,
+        "kills": 3,
+        "initial": 3,
+        "respawn": 0
+      },
+      "yields": [
+        {
+          "id": "enemy_ai_L01_01",
+          "gear": 900.79,
+          "astr": 12.975,
+          "cash": 100
+        },
+        {
+          "id": "enemy_ancients_L01_01",
+          "gear": 900.79,
+          "astr": 12.975,
+          "cash": 100
+        },
+        {
+          "id": "enemy_infected_L01_01",
+          "gear": 900.79,
+          "astr": 12.975,
+          "cash": 100
+        }
+      ],
+      "recap": {
+        "t": 4,
+        "cost": 140,
+        "reward": 561,
+        "gear": 453,
+        "cash": 78,
+        "astr": 6
+      }
+    },
+    {
+      "level": 2,
+      "source": {
+        "interval": 165,
+        "entries": [
+          {
+            "rank": 2,
+            "min": 1,
+            "max": 2,
+            "w": 3
+          },
+          {
+            "rank": 1,
+            "min": 1,
+            "max": 2,
+            "w": 2
+          }
+        ]
+      },
+      "candidate": {
+        "interval": 165,
+        "entries": [
+          {
+            "rank": 2,
+            "min": 1,
+            "max": 2,
+            "w": 3
+          },
+          {
+            "rank": 1,
+            "min": 1,
+            "max": 2,
+            "w": 2
+          }
+        ]
+      },
+      "attack": [
+        {
+          "rank": 2,
+          "min": 2,
+          "max": 3
+        },
+        {
+          "rank": 1,
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "solo": {
+        "samples": 60,
+        "kills": 4,
+        "initial": 4,
+        "respawn": 0
+      },
+      "yields": [
+        {
+          "id": "enemy_ai_L02_01",
+          "gear": 1909,
+          "astr": 22,
+          "cash": 120
+        },
+        {
+          "id": "enemy_ancients_L02_01",
+          "gear": 1909,
+          "astr": 22,
+          "cash": 120
+        },
+        {
+          "id": "enemy_infected_L02_01",
+          "gear": 1909,
+          "astr": 22,
+          "cash": 120
+        }
+      ],
+      "recap": {
+        "t": 4.555555555555555,
+        "cost": 1136,
+        "gear": 3149,
+        "cash": 136,
+        "reward": 450,
+        "astr": 16
+      }
+    },
+    {
+      "level": 3,
+      "source": {
+        "interval": 150,
+        "entries": [
+          {
+            "rank": 3,
+            "min": 1,
+            "max": 2,
+            "w": 3
+          },
+          {
+            "rank": 2,
+            "min": 1,
+            "max": 2,
+            "w": 2
+          },
+          {
+            "rank": 1,
+            "min": 0,
+            "max": 1,
+            "w": 1
+          }
+        ]
+      },
+      "candidate": {
+        "interval": 150,
+        "entries": [
+          {
+            "rank": 3,
+            "min": 1,
+            "max": 2,
+            "w": 3
+          },
+          {
+            "rank": 2,
+            "min": 1,
+            "max": 2,
+            "w": 2
+          },
+          {
+            "rank": 1,
+            "min": 0,
+            "max": 1,
+            "w": 1
+          }
+        ]
+      },
+      "attack": [
+        {
+          "rank": 3,
+          "min": 2,
+          "max": 3
+        },
+        {
+          "rank": 2,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "rank": 1,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "solo": {
+        "samples": 60,
+        "kills": 6,
+        "initial": 5,
+        "respawn": 1
+      },
+      "yields": [
+        {
+          "id": "enemy_ai_L03_01",
+          "gear": 2243.16,
+          "astr": 31.325000000000003,
+          "cash": 140
+        },
+        {
+          "id": "enemy_ancients_L03_01",
+          "gear": 2243.16,
+          "astr": 31.325000000000003,
+          "cash": 140
+        },
+        {
+          "id": "enemy_infected_L03_01",
+          "gear": 2243.16,
+          "astr": 31.325000000000003,
+          "cash": 140
+        }
+      ],
+      "recap": {
+        "t": 5.111111111111111,
+        "cost": 2150,
+        "gear": 5592,
+        "cash": 208,
+        "reward": 540,
+        "astr": 27
+      }
+    },
+    {
+      "level": 4,
+      "source": {
+        "interval": 135,
+        "entries": [
+          {
+            "rank": 4,
+            "min": 1,
+            "max": 2,
+            "w": 3
+          },
+          {
+            "rank": 3,
+            "min": 1,
+            "max": 2,
+            "w": 2
+          },
+          {
+            "rank": 2,
+            "min": 1,
+            "max": 2,
+            "w": 1
+          }
+        ]
+      },
+      "candidate": {
+        "interval": 150,
+        "entries": [
+          {
+            "rank": 4,
+            "min": 1,
+            "max": 2,
+            "w": 3
+          },
+          {
+            "rank": 3,
+            "min": 1,
+            "max": 2,
+            "w": 2
+          },
+          {
+            "rank": 2,
+            "min": 1,
+            "max": 2,
+            "w": 1
+          }
+        ]
+      },
+      "attack": [
+        {
+          "rank": 4,
+          "min": 2,
+          "max": 3
+        },
+        {
+          "rank": 3,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "rank": 2,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "solo": {
+        "samples": 60,
+        "kills": 7,
+        "initial": 6,
+        "respawn": 1
+      },
+      "yields": [
+        {
+          "id": "enemy_ai_L04_01",
+          "gear": 4707.35,
+          "astr": 40.95,
+          "cash": 160
+        },
+        {
+          "id": "enemy_ancients_L04_01",
+          "gear": 4707.35,
+          "astr": 40.95,
+          "cash": 160
+        },
+        {
+          "id": "enemy_infected_L04_01",
+          "gear": 4707.35,
+          "astr": 40.95,
+          "cash": 160
+        }
+      ],
+      "recap": {
+        "t": 5.666666666666667,
+        "cost": 4574,
+        "gear": 10614,
+        "cash": 312,
+        "reward": 1200,
+        "astr": 43
+      }
+    },
+    {
+      "level": 5,
+      "source": {
+        "interval": 120,
+        "entries": [
+          {
+            "rank": 5,
+            "min": 1,
+            "max": 2,
+            "w": 3
+          },
+          {
+            "rank": 4,
+            "min": 1,
+            "max": 2,
+            "w": 2
+          },
+          {
+            "rank": 3,
+            "min": 1,
+            "max": 2,
+            "w": 1
+          }
+        ]
+      },
+      "candidate": {
+        "interval": 150,
+        "entries": [
+          {
+            "rank": 5,
+            "min": 1,
+            "max": 3,
+            "w": 3
+          },
+          {
+            "rank": 4,
+            "min": 1,
+            "max": 2,
+            "w": 2
+          },
+          {
+            "rank": 3,
+            "min": 1,
+            "max": 2,
+            "w": 1
+          }
+        ]
+      },
+      "attack": [
+        {
+          "rank": 5,
+          "min": 2,
+          "max": 3
+        },
+        {
+          "rank": 4,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "rank": 3,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "solo": {
+        "samples": 60,
+        "kills": 8.5,
+        "initial": 7,
+        "respawn": 1.5
+      },
+      "yields": [
+        {
+          "id": "enemy_ai_L05_01",
+          "gear": 5317.9,
+          "astr": 50.875,
+          "cash": 180
+        },
+        {
+          "id": "enemy_ancients_L05_01",
+          "gear": 5317.9,
+          "astr": 50.875,
+          "cash": 180
+        },
+        {
+          "id": "enemy_infected_L05_01",
+          "gear": 5317.9,
+          "astr": 50.875,
+          "cash": 180
+        }
+      ],
+      "recap": {
+        "t": 6.222222222222222,
+        "cost": 6081,
+        "gear": 17008,
+        "cash": 392,
+        "reward": 1380,
+        "astr": 64
+      }
+    },
+    {
+      "level": 6,
+      "source": {
+        "interval": 105,
+        "entries": [
+          {
+            "rank": 6,
+            "min": 1,
+            "max": 2,
+            "w": 3
+          },
+          {
+            "rank": 5,
+            "min": 1,
+            "max": 2,
+            "w": 2
+          },
+          {
+            "rank": 4,
+            "min": 1,
+            "max": 2,
+            "w": 1
+          }
+        ]
+      },
+      "candidate": {
+        "interval": 165,
+        "entries": [
+          {
+            "rank": 6,
+            "min": 1,
+            "max": 3,
+            "w": 3
+          },
+          {
+            "rank": 5,
+            "min": 1,
+            "max": 3,
+            "w": 2
+          },
+          {
+            "rank": 4,
+            "min": 1,
+            "max": 2,
+            "w": 1
+          }
+        ]
+      },
+      "attack": [
+        {
+          "rank": 6,
+          "min": 2,
+          "max": 3
+        },
+        {
+          "rank": 5,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "rank": 4,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "solo": {
+        "samples": 60,
+        "kills": 10,
+        "initial": 8,
+        "respawn": 2
+      },
+      "yields": [
+        {
+          "id": "enemy_ai_L06_01",
+          "gear": 6850.349999999999,
+          "astr": 61.10000000000001,
+          "cash": 200
+        },
+        {
+          "id": "enemy_ancients_L06_01",
+          "gear": 6850.349999999999,
+          "astr": 61.10000000000001,
+          "cash": 200
+        },
+        {
+          "id": "enemy_infected_L06_01",
+          "gear": 6850.349999999999,
+          "astr": 61.10000000000001,
+          "cash": 200
+        }
+      ],
+      "recap": {
+        "t": 6.81,
+        "cost": 11556,
+        "gear": 27969,
+        "cash": 512,
+        "reward": 2420,
+        "astr": 81
+      }
+    },
+    {
+      "level": 7,
+      "source": {
+        "interval": 90,
+        "entries": [
+          {
+            "rank": 7,
+            "min": 1,
+            "max": 2,
+            "w": 3
+          },
+          {
+            "rank": 6,
+            "min": 1,
+            "max": 2,
+            "w": 2
+          },
+          {
+            "rank": 5,
+            "min": 1,
+            "max": 2,
+            "w": 1
+          }
+        ]
+      },
+      "candidate": {
+        "interval": 180,
+        "entries": [
+          {
+            "rank": 7,
+            "min": 1,
+            "max": 3,
+            "w": 3
+          },
+          {
+            "rank": 6,
+            "min": 1,
+            "max": 3,
+            "w": 2
+          },
+          {
+            "rank": 5,
+            "min": 1,
+            "max": 3,
+            "w": 1
+          }
+        ]
+      },
+      "attack": [
+        {
+          "rank": 7,
+          "min": 2,
+          "max": 3
+        },
+        {
+          "rank": 6,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "rank": 5,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "solo": {
+        "samples": 58,
+        "kills": 12,
+        "initial": 9,
+        "respawn": 3
+      },
+      "yields": [
+        {
+          "id": "enemy_ai_L07_01",
+          "gear": 7829.439999999999,
+          "astr": 71.625,
+          "cash": 220
+        },
+        {
+          "id": "enemy_ancients_L07_01",
+          "gear": 7829.439999999999,
+          "astr": 71.625,
+          "cash": 220
+        },
+        {
+          "id": "enemy_infected_L07_01",
+          "gear": 7829.439999999999,
+          "astr": 71.625,
+          "cash": 220
+        }
+      ],
+      "recap": {
+        "t": 10.523333333333333,
+        "cost": 20333,
+        "gear": 39994,
+        "cash": 640,
+        "reward": 2760,
+        "astr": 124
+      }
+    },
+    {
+      "level": 8,
+      "source": {
+        "interval": 75,
+        "entries": [
+          {
+            "rank": 8,
+            "min": 2,
+            "max": 3,
+            "w": 3
+          },
+          {
+            "rank": 7,
+            "min": 1,
+            "max": 2,
+            "w": 2
+          },
+          {
+            "rank": 6,
+            "min": 1,
+            "max": 2,
+            "w": 1
+          }
+        ]
+      },
+      "candidate": {
+        "interval": 210,
+        "entries": [
+          {
+            "rank": 8,
+            "min": 2,
+            "max": 4,
+            "w": 3
+          },
+          {
+            "rank": 7,
+            "min": 1,
+            "max": 3,
+            "w": 2
+          },
+          {
+            "rank": 6,
+            "min": 1,
+            "max": 3,
+            "w": 1
+          }
+        ]
+      },
+      "attack": [
+        {
+          "rank": 8,
+          "min": 2,
+          "max": 3
+        },
+        {
+          "rank": 7,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "rank": 6,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "solo": {
+        "samples": 60,
+        "kills": 13,
+        "initial": 10,
+        "respawn": 3
+      },
+      "yields": [
+        {
+          "id": "enemy_ai_L08_01",
+          "gear": 10907.760000000002,
+          "astr": 82.44999999999999,
+          "cash": 240
+        },
+        {
+          "id": "enemy_ancients_L08_01",
+          "gear": 10907.760000000002,
+          "astr": 82.44999999999999,
+          "cash": 240
+        },
+        {
+          "id": "enemy_infected_L08_01",
+          "gear": 10907.760000000002,
+          "astr": 82.44999999999999,
+          "cash": 240
+        }
+      ],
+      "recap": {
+        "t": 12.623333333333333,
+        "cost": 37332,
+        "gear": 54086,
+        "cash": 880,
+        "reward": 4510,
+        "astr": 169
+      }
+    },
+    {
+      "level": 9,
+      "source": {
+        "interval": 60,
+        "entries": [
+          {
+            "rank": 9,
+            "min": 2,
+            "max": 3,
+            "w": 3
+          },
+          {
+            "rank": 8,
+            "min": 1,
+            "max": 2,
+            "w": 2
+          },
+          {
+            "rank": 7,
+            "min": 1,
+            "max": 2,
+            "w": 1
+          }
+        ]
+      },
+      "candidate": {
+        "interval": 255,
+        "entries": [
+          {
+            "rank": 9,
+            "min": 2,
+            "max": 4,
+            "w": 3
+          },
+          {
+            "rank": 8,
+            "min": 1,
+            "max": 4,
+            "w": 2
+          },
+          {
+            "rank": 7,
+            "min": 1,
+            "max": 3,
+            "w": 1
+          }
+        ]
+      },
+      "attack": [
+        {
+          "rank": 9,
+          "min": 2,
+          "max": 3
+        },
+        {
+          "rank": 8,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "rank": 7,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "solo": {
+        "samples": 59,
+        "kills": 15,
+        "initial": 11,
+        "respawn": 4
+      },
+      "yields": [
+        {
+          "id": "enemy_ai_L09_01",
+          "gear": 19499.85,
+          "astr": 93.57499999999999,
+          "cash": 260
+        },
+        {
+          "id": "enemy_ancients_L09_01",
+          "gear": 19499.85,
+          "astr": 93.57499999999999,
+          "cash": 260
+        },
+        {
+          "id": "enemy_infected_L09_01",
+          "gear": 19499.85,
+          "astr": 93.57499999999999,
+          "cash": 260
+        }
+      ],
+      "recap": {
+        "t": 17.87333333333333,
+        "cost": 67628,
+        "gear": 93469,
+        "cash": 1056,
+        "reward": 5980,
+        "astr": 238
+      }
+    },
+    {
+      "level": 10,
+      "source": {
+        "interval": 45,
+        "entries": [
+          {
+            "rank": 10,
+            "min": 2,
+            "max": 3,
+            "w": 3
+          },
+          {
+            "rank": 9,
+            "min": 1,
+            "max": 2,
+            "w": 2
+          },
+          {
+            "rank": 8,
+            "min": 1,
+            "max": 2,
+            "w": 1
+          }
+        ]
+      },
+      "candidate": {
+        "interval": 300,
+        "entries": [
+          {
+            "rank": 10,
+            "min": 2,
+            "max": 4,
+            "w": 3
+          },
+          {
+            "rank": 9,
+            "min": 1,
+            "max": 4,
+            "w": 2
+          },
+          {
+            "rank": 8,
+            "min": 1,
+            "max": 4,
+            "w": 1
+          }
+        ]
+      },
+      "attack": [
+        {
+          "rank": 10,
+          "min": 1,
+          "max": 1
+        },
+        {
+          "rank": 9,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "rank": 8,
+          "min": 2,
+          "max": 2
+        }
+      ],
+      "solo": {
+        "samples": 72,
+        "kills": 16,
+        "initial": 12,
+        "respawn": 4
+      },
+      "yields": [
+        {
+          "id": "enemy_ai_L10_01",
+          "gear": 22711.15,
+          "astr": 105,
+          "cash": 280
+        },
+        {
+          "id": "enemy_ancients_L10_01",
+          "gear": 22711.15,
+          "astr": 105,
+          "cash": 280
+        },
+        {
+          "id": "enemy_infected_L10_01",
+          "gear": 22711.15,
+          "astr": 105,
+          "cash": 280
+        }
+      ],
+      "recap": {
+        "t": 20.77777777777778,
+        "cost": 104253,
+        "gear": 136513,
+        "cash": 1267,
+        "reward": 9100,
+        "astr": 294
+      }
+    }
+  ],
+  "assumptions": [
+    "Ordinary source minima are filled at first eligible population tick with no pending respawn timer; candidate max and period are prior proposals; minima and weights unchanged.",
+    "No combat/destruction during wait; elapsed is active population-tick time, not offline calendar time.",
+    "Invasion survivors branch is conditional on at least one survivor at capture; retained flag tests unresolved cleanup behavior; q is diagnostic, not measured.",
+    "Gear expectation before cargo at 50% pickup; astralites and raw credits at separate 30% proxy from v0.16; proposed raw credits not live assets.",
+    "No actual combat, player kill attribution, repair, route or sale availability here."
+  ]
+}
