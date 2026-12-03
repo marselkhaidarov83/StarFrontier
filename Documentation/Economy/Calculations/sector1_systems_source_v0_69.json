@@ -1,0 +1,144 @@
+{
+  "version": "v0.69",
+  "sourceRef": "fc3e964a4fe315a101c6e6f35a0f67fedc3ac71a",
+  "sources": [
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/StarSystems/s01_system_frontier_point_02.asset",
+      "sha": "b4f5a60f181b92acd44bc1b116d1a244cb338988"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/StarSystems/s01_system_frontier_point_02.asset.meta",
+      "sha": "5e740731e90856fb1576eeeeb3b702881b151caf"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/StarSystems/s01_system_helios_gate_02.asset",
+      "sha": "ccadba3d69089194cdf3108ec3d2c59c570fe8ca"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/StarSystems/s01_system_helios_gate_02.asset.meta",
+      "sha": "a9afa10a00087028fb0caa503d726979540147b4"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/StarSystems/s01_system_new_horizon_02.asset",
+      "sha": "766811e0cb998970fc94af7a961ae0f68e9f6260"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/StarSystems/s01_system_new_horizon_02.asset.meta",
+      "sha": "bf0bc63d4a6d8e30b8ec46c9bfc9780c53c6a905"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/StarSystems/s01_system_solaria_02.asset",
+      "sha": "f0336e6a02c1ed7d5428d9b8a613d0d519734200"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/StarSystems/s01_system_solaria_02.asset.meta",
+      "sha": "ec3bcfa018698dd1f1a8ea65507a4b84f9314c2d"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/StarSystems/s01_system_vega_reach_02.asset",
+      "sha": "2fec957c8120a21b21af2f05f6d8f0d7a18a88eb"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/StarSystems/s01_system_vega_reach_02.asset.meta",
+      "sha": "339be28021d07f09e75d8877d579ba6fedb288e5"
+    }
+  ],
+  "systems": [
+    {
+      "id": "s01_system_frontier_point_02",
+      "guid": "a7beacc0c21ab4a2c956364c433009e6",
+      "start": false,
+      "planetGuids": [
+        "369dc129def024d62a83e6d36983a853",
+        "ce045d527dc75415bab4056a4abdf76d",
+        "1b83b81f1191746caa3aba1cb3477b38",
+        "a1a5f80c365d74738ab8b877e28459f0",
+        "b13dab391c8dc4317b68ac95fa9fcea7",
+        "4c60a17f59cfe4ddda702dce7af7ae71",
+        "53d7c2541dacf42b4aa50b586483ea34"
+      ],
+      "routeGuids": [
+        "d8140bee0c8db44c08f3a5d883fcc0e9",
+        "e16d4f1b41e3940d09958d72de1396ea",
+        "4a416ce557c9241479dde3512a0f7e9c"
+      ]
+    },
+    {
+      "id": "s01_system_helios_gate_02",
+      "guid": "48006508003f14c158fbcc25d4f4c9e1",
+      "start": false,
+      "planetGuids": [
+        "0fee0afd12d0148ac8b6c013eb92c9b9",
+        "a39d0b5ab9ecb4b5491c6d935ac852ca",
+        "ec4a7be48015344a484dd1e731a864bf",
+        "1522afdea6eab47e0b0a0e9014b345a5",
+        "c91c722b2f1f643669f17fa7fb1a6c64",
+        "166f30acd033f4aa6aa6ea12a5682002"
+      ],
+      "routeGuids": [
+        "d8140bee0c8db44c08f3a5d883fcc0e9",
+        "4c42f818cc1444b0d9f26d091b5648e3",
+        "12d8214bc6ed648978b28d17aea4c62b",
+        "7942f401b911941b7805fdcf48ba8797"
+      ]
+    },
+    {
+      "id": "s01_system_new_horizon_02",
+      "guid": "6e8c013720e2643fab196b990ae888cd",
+      "start": false,
+      "planetGuids": [
+        "7415eed3b014c4f08b34b4fad2668872",
+        "c5d9abc4c3c4b402691a56deae20bcd0",
+        "c7385874f543a4ac1bdf67d85fab0b32",
+        "73df0aa809b78450982fc823cbde080d",
+        "a4e68aad7e41646779526faef7a3064f",
+        "21962ce0748a542a9baa2d6b4aca0ca3"
+      ],
+      "routeGuids": [
+        "e16d4f1b41e3940d09958d72de1396ea",
+        "5953765dc4738437a9b01463c195274f",
+        "ccc2324b25d3443b6a99fdb03648eb65"
+      ]
+    },
+    {
+      "id": "s01_system_solaria_02",
+      "guid": "79cf3b4bb4bd444ac9a26a63576072f6",
+      "start": true,
+      "planetGuids": [
+        "9f4f2e7189f8e4aaba831085216b8f5e",
+        "2ea61d86b5dbb4e27bb595d02b02195f",
+        "11957f1f877b448b2be546e45aa10df1",
+        "a660bb1e98566449493e40bfe8bbf8fa",
+        "5d375ce206af44128a0f4cbdf304b5a4",
+        "d4c0846d14b4747ae9f07d4a6c5adfc9",
+        "98f685346fdb0476a8804fef0b058976"
+      ],
+      "routeGuids": [
+        "df0f3f31f97fa4a9da4a76fa6b3f9d0b",
+        "12d8214bc6ed648978b28d17aea4c62b",
+        "ccc2324b25d3443b6a99fdb03648eb65",
+        "ef61adb865fc949e4aaae600f26b5f46",
+        "9d2ffb09fd4ca42e68d299c859c520ad"
+      ]
+    },
+    {
+      "id": "s01_system_vega_reach_02",
+      "guid": "03a893a7348d3438ca180070a07d7109",
+      "start": false,
+      "planetGuids": [
+        "18b7b31d84290474daae2f1bf5433180",
+        "efa99a1acd55e4c77bf8f222dbb72c0f",
+        "8aea1a64b60664c36ad465a74261e3d0",
+        "423c0ddb3b7b54502b375212eb0c093f",
+        "f2287a4d9852b4a118c4b3c8d5b366bd",
+        "c31ce42de00ce47b1ad7458ddd4c3338",
+        "51302fe3d957d40ae9c0035d780fd6b0"
+      ],
+      "routeGuids": [
+        "7942f401b911941b7805fdcf48ba8797",
+        "6a5c324b99101466693b355bd558bceb",
+        "9d2ffb09fd4ca42e68d299c859c520ad"
+      ]
+    }
+  ]
+}
