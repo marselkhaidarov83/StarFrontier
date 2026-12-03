@@ -1,0 +1,337 @@
+{
+  "status": "ASSUMPTION_CONDITIONAL_NUMERIC_CANDIDATE",
+  "rows": [
+    {
+      "s": 1,
+      "ranks": [
+        1
+      ],
+      "counts": [
+        2.5
+      ],
+      "range": [
+        [
+          2,
+          3
+        ]
+      ],
+      "reward": 561,
+      "personal": 1,
+      "cost": 140,
+      "baseNet": 238,
+      "vipNet": 302,
+      "astr": 6,
+      "minRatio": 2.8374328745432718,
+      "pass": true
+    },
+    {
+      "s": 2,
+      "ranks": [
+        2,
+        1
+      ],
+      "counts": [
+        2.5,
+        1.5
+      ],
+      "range": [
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "reward": 561,
+      "personal": 1,
+      "cost": 235,
+      "baseNet": 378,
+      "vipNet": 477,
+      "astr": 12,
+      "minRatio": 2.399658428364788,
+      "pass": true
+    },
+    {
+      "s": 3,
+      "ranks": [
+        3,
+        2,
+        1
+      ],
+      "counts": [
+        2.5,
+        1,
+        1
+      ],
+      "range": [
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "reward": 1188,
+      "personal": 1,
+      "cost": 293,
+      "baseNet": 530,
+      "vipNet": 669,
+      "astr": 18,
+      "minRatio": 1.868695772228806,
+      "pass": true
+    },
+    {
+      "s": 4,
+      "ranks": [
+        4,
+        3,
+        2
+      ],
+      "counts": [
+        2.5,
+        1,
+        1
+      ],
+      "range": [
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "reward": 1188,
+      "personal": 1,
+      "cost": 697,
+      "baseNet": 683,
+      "vipNet": 876,
+      "astr": 25,
+      "minRatio": 2.5603908397532003,
+      "pass": true
+    },
+    {
+      "s": 5,
+      "ranks": [
+        5,
+        4,
+        3
+      ],
+      "counts": [
+        2.5,
+        1,
+        1
+      ],
+      "range": [
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "reward": 1188,
+      "personal": 1,
+      "cost": 698,
+      "baseNet": 766,
+      "vipNet": 976,
+      "astr": 31,
+      "minRatio": 3.0691169381414323,
+      "pass": true
+    },
+    {
+      "s": 6,
+      "ranks": [
+        6,
+        5,
+        4
+      ],
+      "counts": [
+        2.5,
+        1,
+        1
+      ],
+      "range": [
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "reward": 1286,
+      "personal": 1,
+      "cost": 1286,
+      "baseNet": 846,
+      "vipNet": 1096,
+      "astr": 37,
+      "minRatio": 3.1883355445107937,
+      "pass": true
+    },
+    {
+      "s": 7,
+      "ranks": [
+        7,
+        6,
+        5
+      ],
+      "counts": [
+        2.5,
+        1,
+        1
+      ],
+      "range": [
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "reward": 1942,
+      "personal": 1,
+      "cost": 1942,
+      "baseNet": 900,
+      "vipNet": 1181,
+      "astr": 43,
+      "minRatio": 2.452913014917095,
+      "pass": true
+    },
+    {
+      "s": 8,
+      "ranks": [
+        8,
+        7,
+        6
+      ],
+      "counts": [
+        2.5,
+        1,
+        1
+      ],
+      "range": [
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "reward": 3437,
+      "personal": 1,
+      "cost": 3437,
+      "baseNet": 1098,
+      "vipNet": 1472,
+      "astr": 49,
+      "minRatio": 1.6407325591288608,
+      "pass": true
+    },
+    {
+      "s": 9,
+      "ranks": [
+        9,
+        8,
+        7
+      ],
+      "counts": [
+        2.5,
+        1,
+        1
+      ],
+      "range": [
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "reward": 5156,
+      "personal": 1,
+      "cost": 5156,
+      "baseNet": 1663,
+      "vipNet": 2221,
+      "astr": 56,
+      "minRatio": 1.1264089567170512,
+      "pass": true
+    },
+    {
+      "s": 10,
+      "ranks": [
+        10,
+        9,
+        8
+      ],
+      "counts": [
+        1,
+        1.5,
+        2
+      ],
+      "range": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "reward": 7156,
+      "personal": 1,
+      "cost": 7156,
+      "baseNet": 1689,
+      "vipNet": 2300,
+      "astr": 63,
+      "minRatio": 1.1557331446019323,
+      "pass": true
+    }
+  ]
+}
