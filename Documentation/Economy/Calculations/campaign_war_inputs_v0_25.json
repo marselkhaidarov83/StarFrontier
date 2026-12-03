@@ -1,0 +1,423 @@
+{
+  "worlds": [
+    {
+      "id": "s01_system_frontier_point_02",
+      "sector": 1,
+      "type": "ranger"
+    },
+    {
+      "id": "s01_system_helios_gate_02",
+      "sector": 1,
+      "type": "military"
+    },
+    {
+      "id": "s01_system_new_horizon_02",
+      "sector": 1,
+      "type": "medical"
+    },
+    {
+      "id": "s01_system_solaria_02",
+      "sector": 1,
+      "type": "trade"
+    },
+    {
+      "id": "s01_system_vega_reach_02",
+      "sector": 1,
+      "type": "science"
+    },
+    {
+      "id": "s02_system_ashen_crossing_02",
+      "sector": 2,
+      "type": "ranger"
+    },
+    {
+      "id": "s02_system_broken_shield_02",
+      "sector": 2,
+      "type": "military"
+    },
+    {
+      "id": "s02_system_dust_harbor_02",
+      "sector": 2,
+      "type": "trade"
+    },
+    {
+      "id": "s02_system_ember_watch_02",
+      "sector": 2,
+      "type": "science"
+    },
+    {
+      "id": "s02_system_iron_vale_02",
+      "sector": 2,
+      "type": "medical"
+    },
+    {
+      "id": "s03_system_cargo_prime_02",
+      "sector": 3,
+      "type": "trade"
+    },
+    {
+      "id": "s03_system_meridian_02",
+      "sector": 3,
+      "type": "ranger"
+    },
+    {
+      "id": "s03_system_orion_trade_02",
+      "sector": 3,
+      "type": "science"
+    },
+    {
+      "id": "s03_system_port_helios_02",
+      "sector": 3,
+      "type": "medical"
+    },
+    {
+      "id": "s03_system_silver_route_02",
+      "sector": 3,
+      "type": "military"
+    },
+    {
+      "id": "s04_system_deep_foundry_02",
+      "sector": 4,
+      "type": "medical"
+    },
+    {
+      "id": "s04_system_forge_axis_02",
+      "sector": 4,
+      "type": "trade"
+    },
+    {
+      "id": "s04_system_iron_forge_02",
+      "sector": 4,
+      "type": "military"
+    },
+    {
+      "id": "s04_system_reactor_spine_02",
+      "sector": 4,
+      "type": "science"
+    },
+    {
+      "id": "s04_system_titan_works_02",
+      "sector": 4,
+      "type": "ranger"
+    },
+    {
+      "id": "s05_system_black_dust_02",
+      "sector": 5,
+      "type": "trade"
+    },
+    {
+      "id": "s05_system_grave_line_02",
+      "sector": 5,
+      "type": "military"
+    },
+    {
+      "id": "s05_system_hollow_reach_02",
+      "sector": 5,
+      "type": "medical"
+    },
+    {
+      "id": "s05_system_lost_echo_02",
+      "sector": 5,
+      "type": "science"
+    },
+    {
+      "id": "s05_system_silent_wake_02",
+      "sector": 5,
+      "type": "ranger"
+    },
+    {
+      "id": "s06_system_bastion_front_02",
+      "sector": 6,
+      "type": "trade"
+    },
+    {
+      "id": "s06_system_crimson_line_02",
+      "sector": 6,
+      "type": "military"
+    },
+    {
+      "id": "s06_system_last_march_02",
+      "sector": 6,
+      "type": "medical"
+    },
+    {
+      "id": "s06_system_siege_point_02",
+      "sector": 6,
+      "type": "science"
+    },
+    {
+      "id": "s06_system_vanguard_02",
+      "sector": 6,
+      "type": "ranger"
+    },
+    {
+      "id": "s07_system_eventide_lab_02",
+      "sector": 7,
+      "type": "medical"
+    },
+    {
+      "id": "s07_system_helix_core_02",
+      "sector": 7,
+      "type": "science"
+    },
+    {
+      "id": "s07_system_nova_institute_02",
+      "sector": 7,
+      "type": "trade"
+    },
+    {
+      "id": "s07_system_quantum_reach_02",
+      "sector": 7,
+      "type": "ranger"
+    },
+    {
+      "id": "s07_system_zenith_array_02",
+      "sector": 7,
+      "type": "military"
+    },
+    {
+      "id": "s08_system_collapse_gate_02",
+      "sector": 8,
+      "type": "ranger"
+    },
+    {
+      "id": "s08_system_dread_horizon_02",
+      "sector": 8,
+      "type": "military"
+    },
+    {
+      "id": "s08_system_fallen_crown_02",
+      "sector": 8,
+      "type": "medical"
+    },
+    {
+      "id": "s08_system_ruin_spiral_02",
+      "sector": 8,
+      "type": "science"
+    },
+    {
+      "id": "s08_system_void_harbor_02",
+      "sector": 8,
+      "type": "trade"
+    },
+    {
+      "id": "s09_system_citadel_prime_02",
+      "sector": 9,
+      "type": "trade"
+    },
+    {
+      "id": "s09_system_elysium_reach_02",
+      "sector": 9,
+      "type": "science"
+    },
+    {
+      "id": "s09_system_final_stand_02",
+      "sector": 9,
+      "type": "military"
+    },
+    {
+      "id": "s09_system_fortress_nova_02",
+      "sector": 9,
+      "type": "medical"
+    },
+    {
+      "id": "s09_system_guardian_wall_02",
+      "sector": 9,
+      "type": "ranger"
+    },
+    {
+      "id": "s10_system_abyss_gate_02",
+      "sector": 10,
+      "type": "ranger"
+    },
+    {
+      "id": "s10_system_black_star_02",
+      "sector": 10,
+      "type": "military"
+    },
+    {
+      "id": "s10_system_dark_pulse_02",
+      "sector": 10,
+      "type": "trade"
+    },
+    {
+      "id": "s10_system_eternal_maw_02",
+      "sector": 10,
+      "type": "medical"
+    },
+    {
+      "id": "s10_system_null_field_02",
+      "sector": 10,
+      "type": "science"
+    },
+    {
+      "id": "s10_system_void_heart_02",
+      "sector": 10,
+      "type": null
+    }
+  ],
+  "defense": [
+    {
+      "t": 4,
+      "cost": 140,
+      "reward": 561,
+      "gear": 453,
+      "cash": 78,
+      "astr": 6
+    },
+    {
+      "t": 4.555555555555555,
+      "cost": 235,
+      "reward": 561,
+      "gear": 1260,
+      "cash": 134,
+      "astr": 12
+    },
+    {
+      "t": 5.111111111111111,
+      "cost": 293,
+      "reward": 1188,
+      "gear": 1646,
+      "cash": 168,
+      "astr": 18
+    },
+    {
+      "t": 5.666666666666667,
+      "cost": 697,
+      "reward": 1188,
+      "gear": 3191,
+      "cash": 188,
+      "astr": 25
+    },
+    {
+      "t": 6.222222222222222,
+      "cost": 698,
+      "reward": 1188,
+      "gear": 4046,
+      "cash": 231,
+      "astr": 31
+    },
+    {
+      "t": 6.777777777777778,
+      "cost": 1286,
+      "reward": 1286,
+      "gear": 5485,
+      "cash": 249,
+      "astr": 37
+    },
+    {
+      "t": 7.333333333333334,
+      "cost": 1942,
+      "reward": 1942,
+      "gear": 6311,
+      "cash": 289,
+      "astr": 43
+    },
+    {
+      "t": 7.888888888888889,
+      "cost": 3437,
+      "reward": 3437,
+      "gear": 8357,
+      "cash": 304,
+      "astr": 49
+    },
+    {
+      "t": 8.444444444444445,
+      "cost": 5156,
+      "reward": 5156,
+      "gear": 13712,
+      "cash": 328,
+      "astr": 56
+    },
+    {
+      "t": 9,
+      "cost": 7156,
+      "reward": 7156,
+      "gear": 14855,
+      "cash": 342,
+      "astr": 63
+    }
+  ],
+  "recap": [
+    {
+      "t": 4,
+      "cost": 140,
+      "reward": 561,
+      "gear": 453,
+      "cash": 78,
+      "astr": 6
+    },
+    {
+      "t": 4.555555555555555,
+      "cost": 1136,
+      "gear": 3149,
+      "cash": 136,
+      "reward": 450,
+      "astr": 16
+    },
+    {
+      "t": 5.111111111111111,
+      "cost": 2150,
+      "gear": 5592,
+      "cash": 208,
+      "reward": 540,
+      "astr": 27
+    },
+    {
+      "t": 5.666666666666667,
+      "cost": 4574,
+      "gear": 10614,
+      "cash": 312,
+      "reward": 1200,
+      "astr": 43
+    },
+    {
+      "t": 6.222222222222222,
+      "cost": 6081,
+      "gear": 17008,
+      "cash": 392,
+      "reward": 1380,
+      "astr": 64
+    },
+    {
+      "t": 6.81,
+      "cost": 11556,
+      "gear": 27969,
+      "cash": 512,
+      "reward": 2420,
+      "astr": 81
+    },
+    {
+      "t": 10.523333333333333,
+      "cost": 20333,
+      "gear": 39994,
+      "cash": 640,
+      "reward": 2760,
+      "astr": 124
+    },
+    {
+      "t": 12.623333333333333,
+      "cost": 37332,
+      "gear": 54086,
+      "cash": 880,
+      "reward": 4510,
+      "astr": 169
+    },
+    {
+      "t": 17.87333333333333,
+      "cost": 67628,
+      "gear": 93469,
+      "cash": 1056,
+      "reward": 5980,
+      "astr": 238
+    },
+    {
+      "t": 20.77777777777778,
+      "cost": 104253,
+      "gear": 136513,
+      "cash": 1267,
+      "reward": 9100,
+      "astr": 294
+    }
+  ]
+}
