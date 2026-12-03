@@ -1,0 +1,128 @@
+{
+  "version": "v0.69",
+  "sourceRef": "fc3e964a4fe315a101c6e6f35a0f67fedc3ac71a",
+  "system": "s01_system_frontier_point_02",
+  "sources": [
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_frontier_point_dead01_01.asset",
+      "sha": "bb5d2506328289c7ee367f1c05565f265bc81d95"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_frontier_point_dead01_01.asset.meta",
+      "sha": "984ccd44e008fbd6fcb2ec739854b8e93b5e795c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_frontier_point_dead01_02.asset",
+      "sha": "d0b525c4c840b1a73e92e979f1272485e892c96e"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_frontier_point_dead01_02.asset.meta",
+      "sha": "bd95d3347b40e4b5ea74f050904b1e371dbcaa9a"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_frontier_point_frontier_01.asset",
+      "sha": "ab27446fb894a2071c7daacda0c2eca8684e2bf8"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_frontier_point_frontier_01.asset.meta",
+      "sha": "e17da3ca1fe28af2db9f081a5e8462e492ec5f7e"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_frontier_point_hub_01.asset",
+      "sha": "2ba39cdf0f3d55edc4bc145546ab3bbc168f91cb"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_frontier_point_hub_01.asset.meta",
+      "sha": "5c6593fbe58ee43fab6c81b1b4dbdeb1c67aa315"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_frontier_point_industrial_01.asset",
+      "sha": "dd66f1fce1530de79b7b0b0c22effb82142af2a0"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_frontier_point_industrial_01.asset.meta",
+      "sha": "eccc99e9f6ef357e5bb726248e354e67ade7f925"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_frontier_point_mining_01.asset",
+      "sha": "aa1d519090a4c5e9392051e5bb09158e30d6c791"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_frontier_point_mining_01.asset.meta",
+      "sha": "29f1822799ed62ea2b45ca2bc3a3c80d4fd6c536"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_frontier_point_science_01.asset",
+      "sha": "df0af978789a52a2f875cd68dc9b1412a060c1b8"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_frontier_point_science_01.asset.meta",
+      "sha": "2ca0a723116b56d92cbf6177e67f7bb81aada4cb"
+    }
+  ],
+  "planets": [
+    {
+      "id": "planet_frontier_point_dead01_01",
+      "guid": "369dc129def024d62a83e6d36983a853",
+      "type": "planet_type_dead_01",
+      "inhabited": false,
+      "market": null,
+      "missionPoolGuid": null,
+      "orbitGuid": "63f47499b2c5444e8b8c38fb2362d40c"
+    },
+    {
+      "id": "planet_frontier_point_dead01_02",
+      "guid": "ce045d527dc75415bab4056a4abdf76d",
+      "type": "planet_type_dead_01",
+      "inhabited": false,
+      "market": null,
+      "missionPoolGuid": null,
+      "orbitGuid": "e9ec4d7053ae1426281e58b02accf342"
+    },
+    {
+      "id": "planet_frontier_point_frontier_01",
+      "guid": "1b83b81f1191746caa3aba1cb3477b38",
+      "type": "planet_type_frontier_01",
+      "inhabited": true,
+      "market": "mMarketProfile_frontier_01",
+      "missionPoolGuid": "3b0a9e61e3be4d7195bf7e07e9f91cad",
+      "orbitGuid": "072a0564e2937457a901cc42aef54e8f"
+    },
+    {
+      "id": "planet_frontier_point_hub_01",
+      "guid": "a1a5f80c365d74738ab8b877e28459f0",
+      "type": "planet_type_hub_01",
+      "inhabited": true,
+      "market": "mMarketProfile_hub_01",
+      "missionPoolGuid": "53aa874218404690b38be47582b6836e",
+      "orbitGuid": "7eea7bca563684d4f8013e9a96133b8f"
+    },
+    {
+      "id": "planet_frontier_point_industrial_01",
+      "guid": "b13dab391c8dc4317b68ac95fa9fcea7",
+      "type": "planet_type_industrial_01",
+      "inhabited": true,
+      "market": "mMarketProfile_industrial_01",
+      "missionPoolGuid": "c0f22f6e704b40aaaba4066b424b8873",
+      "orbitGuid": "113fd38be930f4779a0e89e2c5d0750e"
+    },
+    {
+      "id": "planet_frontier_point_mining_01",
+      "guid": "4c60a17f59cfe4ddda702dce7af7ae71",
+      "type": "planet_type_mining_01",
+      "inhabited": true,
+      "market": "mMarketProfile_mining_01",
+      "missionPoolGuid": "74417866307b4c0f8d35d4915655440e",
+      "orbitGuid": "6d344a0f3f2864306995088eae215ca7"
+    },
+    {
+      "id": "planet_frontier_point_science_01",
+      "guid": "53d7c2541dacf42b4aa50b586483ea34",
+      "type": "planet_type_science_01",
+      "inhabited": true,
+      "market": "mMarketProfile_science_01",
+      "missionPoolGuid": "1e8107180903471987f224b484ddd871",
+      "orbitGuid": "a6d648acce8fa483ba42cb7aac6d73a9"
+    }
+  ]
+}
