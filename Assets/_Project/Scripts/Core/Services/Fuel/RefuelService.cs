@@ -1,6 +1,7 @@
 using System;
+using System.Collections.Generic;
 
-public class RefuelService : IRefuelService
+public class RefuelService : IRefuelService, IStoredTankRefuelService
 {
     private bool _refueling;
 
@@ -9,6 +10,8 @@ public class RefuelService : IRefuelService
     private readonly IRefuelCostProvider _refuelCostProvider;
     private readonly IRefuelAvailabilityProvider
         _refuelAvailabilityProvider;
+    private readonly IConfigService _configService;
+    private readonly IPlanetMarketService _marketService;
 
     /// <summary>
     /// Production-конструктор.
@@ -27,7 +30,9 @@ public class RefuelService : IRefuelService
             new RefuelCostProvider(
                 () => LocationServicePrices.Price(Bootstrapper.Instance.ServiceRegistry.Get<IConfigService>(), LocationServicePrices.FuelItemId)),
 
-            new PlanetRefuelAvailabilityProvider())
+            new PlanetRefuelAvailabilityProvider(),
+            Bootstrapper.Instance.ServiceRegistry.Get<IConfigService>(),
+            Bootstrapper.Instance.ServiceRegistry.Get<IPlanetMarketService>())
     {
     }
 
@@ -40,7 +45,9 @@ public class RefuelService : IRefuelService
         SimpleEventBus eventBus,
         IRefuelCostProvider refuelCostProvider,
         IRefuelAvailabilityProvider
-            refuelAvailabilityProvider)
+            refuelAvailabilityProvider,
+        IConfigService configService = null,
+        IPlanetMarketService marketService = null)
     {
         _gameSessionService =
             gameSessionService ??
@@ -61,6 +68,8 @@ public class RefuelService : IRefuelService
             refuelAvailabilityProvider ??
             throw new ArgumentNullException(
                 nameof(refuelAvailabilityProvider));
+        _configService = configService;
+        _marketService = marketService;
     }
 
     public int GetCurrentFuel()
@@ -189,7 +198,37 @@ public class RefuelService : IRefuelService
         return Refuel(missingFuel);
     }
 
-    public RefuelResult Refuel(int fuelCount)
+    private List<SystemNpcWeaponRuntimeState> StoredEquipment(bool warehouse) => warehouse
+        ? _marketService?.CurrentMarket?.PersonalEquipment
+        : _gameSessionService.State?.Player?.GetActiveShip()?.CargoEquipment;
+
+    private ShipEquipmentConfig TankConfig(SystemNpcWeaponRuntimeState item) =>
+        item?.IsComponent == true && _configService?.GetItemConfigById(item.ComponentConfigId) is ShipEquipmentConfig config &&
+        config.Slot == ShipComponentSlot.FuelTank ? config : null;
+
+    public void GetStoredFuelTanks(bool warehouse, List<StoredFuelTank> tanks)
+    {
+        tanks.Clear();
+        var equipment = StoredEquipment(warehouse);
+        if (equipment == null) return;
+        foreach (var item in equipment)
+        {
+            var config = TankConfig(item);
+            if (config != null)
+                tanks.Add(new StoredFuelTank(item, config, Math.Max(0, item.GetComponentStats(config).FuelCapacity)));
+        }
+    }
+
+    public bool CanRefuelStoredTank(SystemNpcWeaponRuntimeState tank, bool warehouse, int fuelCount) =>
+        tank != null && ValidateRefuel(fuelCount, tank, warehouse).ResultType == RefuelResultType.Success;
+
+    public RefuelResult RefuelStoredTank(SystemNpcWeaponRuntimeState tank, bool warehouse, int fuelCount) => tank != null
+        ? Refuel(fuelCount, tank, warehouse)
+        : RefuelResult.Create(RefuelResultType.RefuelUnavailable, 0, 0, 0, 0);
+
+    public RefuelResult Refuel(int fuelCount) => Refuel(fuelCount, null, false);
+
+    private RefuelResult Refuel(int fuelCount, SystemNpcWeaponRuntimeState tank, bool warehouse)
     {
         if (_refueling) return RefuelResult.Create(RefuelResultType.InvalidFuelCount, 0, 0, GetCurrentFuel(), GetFuelCapacity());
         _refueling = true;
@@ -198,7 +237,7 @@ public class RefuelService : IRefuelService
             using (var observation = PlayerAnalyticsSafe.Observe(PlayerAnalyticsAction.Refuel, null, fuelCount))
             {
                 RefuelValidation validation =
-                    ValidateRefuel(fuelCount);
+                    ValidateRefuel(fuelCount, tank, warehouse);
 
                 if (validation.ResultType !=
                     RefuelResultType.Success)
@@ -246,10 +285,13 @@ public class RefuelService : IRefuelService
                 player.Credits -=
                     validation.TotalPrice;
 
-                activeShip.CurrentFuel +=
-                    fuelCount;
-
-                _eventBus.PublishSafely(new FuelChangedEvent(activeShip.CurrentFuel), _ => { });
+                int newFuel = validation.CurrentFuel + fuelCount;
+                if (tank == null)
+                {
+                    activeShip.CurrentFuel = newFuel;
+                    _eventBus.PublishSafely(new FuelChangedEvent(newFuel), _ => { });
+                }
+                else tank.StoredFuel = newFuel;
 
                 _eventBus.PublishSafely(new CreditsChangedEvent(player.Credits), _ => { });
 
@@ -264,8 +306,8 @@ public class RefuelService : IRefuelService
                     RefuelResultType.Success,
                     fuelCount,
                     validation.TotalPrice,
-                    activeShip.CurrentFuel,
-                    activeShip.FuelCapacity));
+                    newFuel,
+                    validation.FuelCapacity));
 
             }
         }
@@ -418,7 +460,7 @@ public class RefuelService : IRefuelService
     }
 
     private RefuelValidation ValidateRefuel(
-        int fuelCount)
+        int fuelCount, SystemNpcWeaponRuntimeState tank = null, bool warehouse = false)
     {
         if (!TryGetPlayer(
                 out PlayerState player))
@@ -460,6 +502,16 @@ public class RefuelService : IRefuelService
 
         int fuelCapacity =
             activeShip.FuelCapacity;
+
+        if (tank != null)
+        {
+            var config = TankConfig(tank);
+            if (config == null || StoredEquipment(warehouse)?.Contains(tank) != true)
+                return new RefuelValidation(RefuelResultType.RefuelUnavailable, 0, 0, 0);
+
+            fuelCapacity = tank.GetComponentStats(config).FuelCapacity;
+            currentFuel = Math.Max(0, tank.StoredFuel);
+        }
 
         if (fuelCount <= 0)
         {

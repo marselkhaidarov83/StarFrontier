@@ -1,5 +1,7 @@
 using NUnit.Framework;
 using System.IO;
+using UnityEditor;
+using UnityEngine;
 
 public sealed class S04_04_T04_PlayerWeaponListHudTests
 {
@@ -136,8 +138,8 @@ public sealed class S04_04_T04_PlayerWeaponListHudTests
             "Weapon list HUD header must show targeted/total weapon count.");
 
         Assert.IsTrue(
-            hudText.Contains("\"ЦЕЛЬ \" + selectedName"),
-            "Weapon list HUD header must show only selected enemy name while a target is selected.");
+            hudText.Contains("headerText.text = selectedName;"),
+            "Weapon list HUD header must show the selected target name without a prefix.");
 
         Assert.IsFalse(
             hudText.Contains("string arrow = isCollapsed"),
@@ -215,13 +217,24 @@ public sealed class S04_04_T04_PlayerWeaponListHudTests
             prefabText.Contains("PlayerWeaponListPanel"),
             "System bottom HUD prefab must contain authored player weapon panel.");
 
-        Assert.IsTrue(
-            prefabText.Contains("m_SizeDelta: {x: 500, y: 180}"),
-            "Weapon panel must be wide enough for weapon names and damage text.");
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+            "Assets/_Project/Prefabs/Hud/PF_SystemHudBottomRoot.prefab");
+        var weaponPanel = (RectTransform)prefab.transform.Find("PlayerWeaponListPanel");
+        var threatPanel = (RectTransform)prefab.transform.Find("PlayerThreatListPanel");
+        Assert.That(weaponPanel.anchorMin.x, Is.Zero);
+        Assert.That(weaponPanel.anchorMax.x, Is.EqualTo(0.5f));
+        Assert.That(threatPanel.anchorMin.x, Is.EqualTo(0.5f));
+        Assert.That(threatPanel.anchorMax.x, Is.EqualTo(1f));
 
-        Assert.IsTrue(
-            prefabText.Contains("m_SizeDelta: {x: 500, y: 260}"),
-            "Threat panel must be wide enough for enemy names and status text.");
+        const float portraitReferenceWidth = 1080f;
+        float weaponWidth = portraitReferenceWidth * (weaponPanel.anchorMax.x - weaponPanel.anchorMin.x)
+            + weaponPanel.sizeDelta.x;
+        float threatWidth = portraitReferenceWidth * (threatPanel.anchorMax.x - threatPanel.anchorMin.x)
+            + threatPanel.sizeDelta.x;
+        Assert.That(weaponWidth, Is.GreaterThanOrEqualTo(500f),
+            "Weapon panel must be wide enough for weapon names and damage text.");
+        Assert.That(threatWidth, Is.GreaterThanOrEqualTo(500f),
+            "Threat panel must be wide enough for enemy names.");
 
         Assert.IsTrue(
             prefabText.Contains("PlayerWeaponListHeaderText"),

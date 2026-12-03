@@ -609,6 +609,29 @@ public sealed partial class DebugController2A : CustomMonoBehaviour
             ", Hull: " + hullBefore + " -> " + activeShipAfter.CurrentHull);
     }
 
+    [ContextMenu("STAR FRONTIER/Damage/Повредить установленное оборудование")]
+    private void DebugDamageInstalledEquipment()
+    {
+        if (!DeveloperModeGate.CanRunExplicitCommand(Application.isPlaying,
+                Application.isEditor, DeveloperModeGate.IsEnabled))
+        {
+            DebugCombatWarning("Запусти игру в редакторе или включи режим разработчика в сборке.");
+            return;
+        }
+
+        var registry = ServiceRegistry;
+        if (registry == null || !registry.TryGet<IHangarService>(out var hangar))
+        {
+            DebugCombatWarning("Сервис ангара недоступен.");
+            return;
+        }
+
+        if (hangar.TryDebugDamageInstalledEquipment(out var result))
+            DebugCombatLog(result);
+        else
+            DebugCombatWarning(result);
+    }
+
     [ContextMenu("STAR FRONTIER/Kill/ First Enemy In Current System")]
     private void DebugKillFirstEnemyInCurrentSystem()
     {

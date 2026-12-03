@@ -551,6 +551,34 @@ public sealed partial class PlanetMarketEconomyTests
         Assert.That(saves, Is.EqualTo(2));
     }
 
+    [Test]
+    public void HangarRepair_RepairsInstalledShieldGeneratorAtItsEquipmentRate()
+    {
+        var shieldConfig = Asset<ShipEquipmentConfig>("test-shield-generator");
+        shieldConfig.Slot = ShipComponentSlot.ShieldGenerator;
+        shieldConfig.MaximumDurability = 120;
+        _config.Components.Add(shieldConfig);
+        var repairTariff = _config.GetItemConfigById("item_repair_shield_generator_01");
+        Set(repairTariff, "basePrice", 5);
+
+        var hull = ConfigureHull("shield-repair-hull", 1, 1000);
+        SetComponents(hull, new[] { shieldConfig });
+        var hangar = ConfigureLoadout(hull);
+        var shield = ShipLoadoutRules.Component(Ship, ShipComponentSlot.ShieldGenerator);
+        Assert.That(shield, Is.Not.Null);
+        shield.CurrentDurability = 90;
+        int slot = ShipLoadoutRules.FirstComponentSlot + (int)ShipComponentSlot.ShieldGenerator;
+        int credits = _session.State.Player.Credits;
+
+        long price = hangar.GetRepairPrice(HangarRepairScope.Installed, slot);
+        Assert.That(price, Is.EqualTo(150));
+        Assert.That(hangar.TryRepair(HangarRepairScope.Installed, slot, null, false, price, out var reason), Is.True, reason);
+        Assert.That(ShipLoadoutRules.Component(Ship, ShipComponentSlot.ShieldGenerator), Is.SameAs(shield));
+        Assert.That(shield.CurrentDurability, Is.EqualTo(120));
+        Assert.That(hangar.GetRepairPrice(HangarRepairScope.Installed, slot), Is.Zero);
+        Assert.That(_session.State.Player.Credits, Is.EqualTo(credits - price));
+    }
+
     [Test] public void HangarRepair_RepairsStoredHullInPlaceAndChecksFunds()
     {
         var hangar = ConfigureLoadout(ConfigureHull("active-hull", 1, 1000));
@@ -570,6 +598,40 @@ public sealed partial class PlanetMarketEconomyTests
         Assert.That(stored.CurrentDurability, Is.EqualTo(120));
         Assert.That(Ship.CurrentHull, Is.EqualTo(50));
         Assert.That(_session.State.Player.Credits, Is.Zero);
+    }
+
+    [Test] public void DebugDamageInstalledEquipment_AffectsEveryInstalledItemAndSavesOnce()
+    {
+        var hangar = ConfigureLoadout(ConfigureHull("debug-damage-hull", 2, 1000));
+        foreach (ShipComponentSlot slot in Enum.GetValues(typeof(ShipComponentSlot)))
+            Ship.InstalledComponents.Add(new SystemNpcWeaponRuntimeState
+            {
+                InstanceId = "installed-" + slot, ComponentConfigId = slot.ToString(), SlotIndex = (int)slot,
+                CurrentDurability = 80, MaximumDurability = 100
+            });
+        var weapon = new SystemNpcWeaponRuntimeState { InstanceId = "weapon-1", SlotIndex = 0, CurrentDurability = 60 };
+        var lowWeapon = new SystemNpcWeaponRuntimeState { InstanceId = "weapon-2", SlotIndex = 1, CurrentDurability = 4 };
+        Ship.InstalledWeapons.Add(weapon);
+        Ship.InstalledWeapons.Add(lowWeapon);
+        var cargo = new SystemNpcWeaponRuntimeState { InstanceId = "cargo", CurrentDurability = 80 };
+        var storage = new SystemNpcWeaponRuntimeState { InstanceId = "storage", CurrentDurability = 80 };
+        Ship.CargoEquipment.Add(cargo);
+        Market.PersonalEquipment.Add(storage);
+        var hullBefore = Ship.CurrentHull;
+        int saves = 0;
+        int notifications = 0;
+        _events.Subscribe<SaveNeedEvent>(_ => saves++);
+        _events.Subscribe<ShipEquipmentChangedEvent>(evt => { if (evt.ShipId == Ship.ShipId) notifications++; });
+
+        Assert.That(hangar.TryDebugDamageInstalledEquipment(out var reason), Is.True, reason);
+        Assert.That(Ship.InstalledComponents.Select(item => item.CurrentDurability), Is.All.EqualTo(70));
+        Assert.That(weapon.CurrentDurability, Is.EqualTo(50));
+        Assert.That(lowWeapon.CurrentDurability, Is.Zero);
+        Assert.That(Ship.CurrentHull, Is.EqualTo(hullBefore));
+        Assert.That(cargo.CurrentDurability, Is.EqualTo(80));
+        Assert.That(storage.CurrentDurability, Is.EqualTo(80));
+        Assert.That(saves, Is.EqualTo(1));
+        Assert.That(notifications, Is.EqualTo(1));
     }
 
     [Test] public void ComponentDurability_SurvivesDamageRepairTransferAndUsedSale()
@@ -630,9 +692,17 @@ public sealed partial class PlanetMarketEconomyTests
         Assert.That(_inventory.GetUsedCargo(), Is.EqualTo(_weapon.CargoSize));
     }
 
-    private MarketHullRule EnterHullStation()
+    private HullConfig CreateMarketHull(string id)
     {
-        var config = Asset<HullConfig>("hull_test"); config.MaximumHullMin = config.MaximumHullMax = 120;
+        var config = Asset<HullConfig>(id);
+        config.Hull = Asset<AllyConfig>(id + "-ally");
+        config.MaximumHullMin = config.MaximumHullMax = 120;
+        return config;
+    }
+
+    private void EnterHullStation()
+    {
+        var config = CreateMarketHull("hull_test");
         var rule = new MarketHullRule { Hull = config, NewPrice = 200 };
         _profile.GalaxyLevels[0].Hulls.Add(rule); _config.HullCatalog.Add(rule);
         _profile.GalaxyLevels[0].HullOfferCount = 1;
@@ -643,8 +713,9 @@ public sealed partial class PlanetMarketEconomyTests
         Set(_config.System, "station", station);
         _session.State.Galaxy.Systems[0].Station = new StationRuntimeState { ConfigId = "station", Level = 1 };
         _session.State.Player.CurrentPlanetId = ""; _session.State.Player.CurrentStationId = "station";
-        Assert.That(_market.CurrentMarket, Is.Not.Null);
-        return rule;
+        var market = _market.CurrentMarket;
+        Assert.That(market, Is.Not.Null);
+        Assert.That(market.Hulls, Has.Count.EqualTo(1), "The station must seed the configured hull offer.");
     }
     private void ReloadThroughSaveValidation()
     {
@@ -731,20 +802,22 @@ public sealed partial class PlanetMarketEconomyTests
         Assert.That(_market.CanTradeHull(hull.InstanceId, false, true), Is.False);
         Assert.That(MarketPersistenceRules.Errors(_session.State), Does.Contain("InvalidStoredHull"));
     }
-    [Test] public void PlanetHullOffers_SeedBatch_PersistAndRefreshAfterPurchase()
+    [Test] public void PlanetHullOffers_RefreshAfterPurchaseAndKeepSoldHullUntilNextBatch()
     {
-        var config = Asset<HullConfig>("planet-hull");
-        config.MaximumHullMin = config.MaximumHullMax = 120;
+        var config = CreateMarketHull("planet-hull");
         _profile.GalaxyLevels[0].Hulls.Add(new MarketHullRule
         {
             Hull = config, NewPrice = 200
         });
 
         _profile.GalaxyLevels[0].HullOfferCount = 1;
-        Market.OffersInitialized = false;
+        foreach (var market in _session.State.Markets)
+            market.OffersInitialized = false;
         ReloadThroughSaveValidation();
+        Assert.That(Market.Hulls, Has.Count.EqualTo(1), "The first planet must seed its hull offer.");
         var hull = Market.Hulls.Single().Hull;
         _session.State.Player.CurrentPlanetId = "two";
+        Assert.That(Market.Hulls, Has.Count.EqualTo(1), "The second planet must seed its own hull offer.");
         Assert.That(Market.Hulls.Single().Hull.InstanceId, Is.Not.EqualTo(hull.InstanceId));
         _session.State.Player.CurrentPlanetId = "one";
         ReloadThroughSaveValidation();
@@ -754,16 +827,33 @@ public sealed partial class PlanetMarketEconomyTests
         Assert.That(_market.TradeHull(hull.InstanceId, true, "planet-hull-buy", Market.Revision, out var reason, true), Is.True, reason);
         Assert.That(Market.PersonalHulls.Single().InstanceId, Is.EqualTo(hull.InstanceId));
         Assert.That(_session.State.Player.Credits, Is.EqualTo(credits - 200));
-        Assert.That(_market.CanTradeHull(hull.InstanceId, false, true), Is.False);
+        Assert.That(_market.CanTradeHull(hull.InstanceId, false, true), Is.True);
         ReloadThroughSaveValidation();
         Assert.That(Market.Hulls, Is.Empty);
         _market.AdvanceTime(10);
         Assert.That(Market.Hulls.Single().Hull.InstanceId, Is.Not.EqualTo(hull.InstanceId));
+
+        _market.AdvanceTime(2);
+        Market.PersonalHulls.Single().CurrentDurability = 60;
+        Assert.That(_market.TradeHull(hull.InstanceId, false, "planet-hull-sell", Market.Revision, out var saleReason, true),
+            Is.True, saleReason);
+        Assert.That(Market.PersonalHulls, Is.Empty);
+        Assert.That(_session.State.Player.Credits, Is.EqualTo(credits - 100));
+        var sold = Market.Hulls.Single(x => x.Hull.InstanceId == hull.InstanceId);
+        Assert.That(sold.Hull.CurrentDurability, Is.EqualTo(60));
+        Assert.That(sold.ExpiresAtSeconds, Is.EqualTo(20d));
+        Assert.That(_market.CanTradeHull(hull.InstanceId, true, true), Is.True);
+
+        ReloadThroughSaveValidation();
+        _market.AdvanceTime(7);
+        Assert.That(Market.Hulls.Any(x => x.Hull.InstanceId == hull.InstanceId), Is.True);
+        _market.AdvanceTime(1);
+        Assert.That(Market.Hulls.Any(x => x.Hull.InstanceId == hull.InstanceId), Is.False);
     }
 
     [Test] public void HullListings_ExpireButPersonalHullsDoNot()
     {
-        var rule = EnterHullStation(); _market.AdvanceTime(10);
+        EnterHullStation(); _market.AdvanceTime(10);
         var hull = Market.Hulls.Single().Hull;
         Assert.That(_market.TradeHull(hull.InstanceId, true, "keep-hull", -1, out _, true), Is.True);
         _market.AdvanceTime(10); string publicId = Market.Hulls.Single().Hull.InstanceId;
@@ -815,6 +905,56 @@ public sealed partial class PlanetMarketEconomyTests
     [Test] public void EnemyEquipmentSale_PaysButDoesNotCreateBuybackListing()
     { var item = CargoWeapon(true); Assert.That(_market.TradeEquipment(item.InstanceId, false, "sell", -1, out _), Is.True);
       Assert.That(Market.Equipment, Is.Empty); Assert.That(_market.TradeEquipment(item.InstanceId, true, "buy", -1, out _), Is.False); }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public void EnemyTrophyWithoutCatalogPrice_SellsFromCargoOrWarehouse_OneInstanceAtATime(bool warehouse)
+    {
+        _profile.GalaxyLevels[0].Equipment.Clear();
+        Set(_weapon, "enemyOnly", true);
+        Set(_weapon, "level", 3);
+        var first = CargoWeapon(true, 60);
+        var second = CargoWeapon(true, 40);
+        second.InstanceId = "second-enemy-weapon";
+        second.RolledStats.Damage = 31;
+
+        if (warehouse)
+        {
+            Assert.That(_market.Transfer(first.InstanceId, true, true, 1, "store-first", -1, out _), Is.True);
+            Assert.That(_market.Transfer(second.InstanceId, true, true, 1, "store-second", -1, out _), Is.True);
+        }
+
+        int credits = _session.State.Player.Credits;
+        Assert.That(_market.EquipmentPrice(first, false), Is.EqualTo(180));
+        Assert.That(_market.EquipmentPrice(second, false), Is.EqualTo(120));
+        Assert.That(_market.CanTradeEquipment(first.InstanceId, false, warehouse), Is.True);
+        Assert.That(_market.TradeEquipment(first.InstanceId, false, "sell-first", -1, out var reason, warehouse), Is.True, reason);
+        var remaining = (warehouse ? Market.PersonalEquipment : Ship.CargoEquipment).Single();
+        Assert.That(remaining, Is.SameAs(second));
+        Assert.That(remaining.RolledStats.Damage, Is.EqualTo(31));
+        Assert.That(remaining.CurrentDurability, Is.EqualTo(40));
+        Assert.That(_session.State.Player.Credits, Is.EqualTo(credits + 180));
+        Assert.That(Market.Equipment, Is.Empty);
+    }
+
+    [Test] public void EnemyComponentWithoutCatalogPrice_SellsFromWarehouse()
+    {
+        var engine = Asset<ShipEquipmentConfig>("enemy-engine");
+        engine.Level = 2;
+        Set(engine, "enemyOnly", true);
+        _config.Components.Add(engine);
+        var item = SystemNpcWeaponRuntimeState.NewComponent(engine, "enemy-engine-instance");
+        Market.PersonalEquipment.Add(item);
+
+        int credits = _session.State.Player.Credits;
+        Assert.That(_market.EquipmentPrice(item, false), Is.EqualTo(200));
+        Assert.That(_market.CanTradeEquipment(item.InstanceId, false, true), Is.True);
+        Assert.That(_market.TradeEquipment(item.InstanceId, false, "sell-engine", -1, out var reason, true), Is.True, reason);
+        Assert.That(Market.PersonalEquipment, Is.Empty);
+        Assert.That(Market.Equipment, Is.Empty);
+        Assert.That(_session.State.Player.Credits, Is.EqualTo(credits + 200));
+    }
+
     [Test] public void SoldEquipmentExpires_AndGeneratedEquipmentRespectsCapacity()
     { var item = CargoWeapon(); Assert.That(_market.TradeEquipment(item.InstanceId, false, "sell", -1, out _), Is.True);
       _market.AdvanceTime(20); Assert.That(Market.Equipment.Count, Is.EqualTo(1));
@@ -834,6 +974,144 @@ public sealed partial class PlanetMarketEconomyTests
       _events.Subscribe<FuelChangedEvent>(_ => throw new Exception("observer")); _events.Subscribe<SaveNeedEvent>(_ => saves++);
       Assert.That(fuel.Refuel(3).totalPrice, Is.EqualTo(12)); Assert.That(Ship.CurrentFuel, Is.EqualTo(13));
       price = 7; Assert.That(fuel.GetFuelUnitPrice(), Is.EqualTo(7)); Assert.That(saves, Is.EqualTo(1)); }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public void RefuelPanel_RefuelsSelectedSpareTankWithoutFillingOtherTanks(bool warehouse)
+    {
+        var config = Asset<ShipEquipmentConfig>("spare-tank");
+        config.Slot = ShipComponentSlot.FuelTank;
+        config.FuelCapacity = 60;
+        _config.Components.Add(config);
+        var first = SystemNpcWeaponRuntimeState.NewComponent(config, "first-tank");
+        var second = SystemNpcWeaponRuntimeState.NewComponent(config, "second-tank");
+        second.StoredFuel = 7;
+        var equipment = warehouse ? Market.PersonalEquipment : Ship.CargoEquipment;
+        equipment.Add(first);
+        equipment.Add(second);
+
+        int credits = _session.State.Player.Credits;
+        int saves = 0;
+        int shipFuelEvents = 0;
+        _events.Subscribe<SaveNeedEvent>(_ => saves++);
+        _events.Subscribe<FuelChangedEvent>(_ => shipFuelEvents++);
+        var fuel = new RefuelService(_session, _events, new RefuelCostProvider(() => 4), new FuelAvailable(), _config, _market);
+        var root = new GameObject("RefuelTankFixture", typeof(RectTransform));
+        try
+        {
+            root.GetComponent<RectTransform>().sizeDelta = new Vector2(1440, 2560);
+            var controller = root.AddComponent<RefuelPanelController>();
+            controller.Initialize(fuel, _session, _events, () => null, () => null);
+            var view = root.GetComponent<RefuelPanelView2A>();
+            view.TankColumn.Find(warehouse ? "TankSource_2" : "TankSource_1")
+                .GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+            var secondRow = view.TankColumn.Find("TankList/Viewport/Content/Tank_1");
+            Assert.That(secondRow, Is.Not.Null);
+            secondRow.GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+            Assert.That(view.Slider.maxValue, Is.EqualTo(60f));
+            view.Slider.value = 12;
+            Assert.That(view.Refuel.interactable, Is.True);
+            view.Refuel.onClick.Invoke();
+
+            Assert.That(second.StoredFuel, Is.EqualTo(12));
+            Assert.That(first.StoredFuel, Is.Zero);
+            Assert.That(Ship.CurrentFuel, Is.EqualTo(10));
+            Assert.That(_session.State.Player.Credits, Is.EqualTo(credits - 20));
+            Assert.That(saves, Is.EqualTo(1));
+            Assert.That(shipFuelEvents, Is.Zero);
+            Assert.That(view.Refuel.interactable, Is.False);
+            Assert.That(fuel.CanRefuelStoredTank(second, !warehouse, 1), Is.False);
+
+            ReloadThroughSaveValidation();
+            var restored = warehouse ? Market.PersonalEquipment : Ship.CargoEquipment;
+            Assert.That(restored.Single(item => item.InstanceId == second.InstanceId).StoredFuel, Is.EqualTo(12));
+        }
+        finally { UnityEngine.Object.DestroyImmediate(root); }
+    }
+
+    [Test]
+    public void RefuelPanel_TankCardDetailsAndActionsPreserveEachTanksFuel()
+    {
+        var tankConfig = Asset<ShipEquipmentConfig>("refuel-panel-tank");
+        tankConfig.Slot = ShipComponentSlot.FuelTank;
+        tankConfig.FuelCapacity = 80;
+        _config.Components.Add(tankConfig);
+        var hull = ConfigureHull("refuel-panel-hull", 1, 1000);
+        SetComponents(hull, new[] { tankConfig });
+        var hangar = ConfigureLoadout(hull);
+        Ship.FuelCapacity = tankConfig.FuelCapacity;
+        var installed = ShipLoadoutRules.Component(Ship, ShipComponentSlot.FuelTank);
+        var spare = SystemNpcWeaponRuntimeState.NewComponent(tankConfig, "spare-tank");
+        spare.StoredFuel = 23;
+        Market.PersonalEquipment.Add(spare);
+        var fuel = new RefuelService(_session, _events, new RefuelCostProvider(() => 4), new FuelAvailable(), _config, _market);
+        var root = new GameObject("RefuelTankActionsFixture", typeof(RectTransform));
+        try
+        {
+            root.GetComponent<RectTransform>().sizeDelta = new Vector2(1440, 2560);
+            root.AddComponent<RefuelPanelController>().Initialize(fuel, _session, _events, () => null, () => null,
+                hangar, _market, _config);
+            var column = root.GetComponent<RefuelPanelView2A>().TankColumn;
+            UnityEngine.UI.Button Control(string path) => column.Find(path).GetComponent<UnityEngine.UI.Button>();
+            void ExpectActions(string first, string second)
+            {
+                var group = column.Find("TankActions");
+                var visible = group.Cast<RectTransform>().Where(row => row.gameObject.activeSelf).ToArray();
+                Assert.That(visible.Select(row => row.name), Is.EqualTo(new[] { first, second }));
+                Assert.That(visible[0].anchoredPosition.x, Is.EqualTo(visible[1].anchoredPosition.x));
+                Assert.That(visible[0].rect.width, Is.EqualTo(visible[1].rect.width));
+                Assert.That(visible[0].anchoredPosition.y, Is.GreaterThan(visible[1].anchoredPosition.y));
+            }
+            void RunAction(string name)
+            {
+                var button = Control("TankActions/" + name);
+                Assert.That(button.interactable, Is.True, name);
+                button.onClick.Invoke();
+            }
+
+            ExpectActions("Remove", "ToWarehouse");
+            var card = Control("TankList/Viewport/Content/Tank_0");
+            var info = root.transform.Find("SharedRefuelLayout/EquipmentModal");
+            card.onClick.Invoke();
+            Assert.That(info.gameObject.activeSelf, Is.False);
+            card.onClick.Invoke();
+            Assert.That(info.gameObject.activeSelf, Is.True);
+            Assert.That(info.Find("EquipmentWindow/EquipmentDetails/Viewport/Content/EquipmentInfo").GetComponent<TMPro.TMP_Text>().text,
+                Does.Contain("Топливо: 10 / 80"));
+            Assert.That(info.Find("EquipmentWindow/DurabilityTrack").gameObject.activeSelf, Is.True);
+            Assert.That(info.Find("EquipmentWindow/Trade"), Is.Null);
+            info.Find("EquipmentWindow/Close").GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+
+            Control("TankSource_2").onClick.Invoke();
+            ExpectActions("Replace", "ToCargo");
+            RunAction("Replace");
+            Assert.That(ShipLoadoutRules.Component(Ship, ShipComponentSlot.FuelTank), Is.SameAs(spare));
+            Assert.That(Ship.CurrentFuel, Is.EqualTo(23));
+            Assert.That(Market.PersonalEquipment.Single(), Is.SameAs(installed));
+            Assert.That(installed.StoredFuel, Is.EqualTo(10));
+
+            RunAction("Remove");
+            Assert.That(Ship.CargoEquipment.Single(), Is.SameAs(spare));
+            Assert.That(spare.StoredFuel, Is.EqualTo(23));
+            Assert.That(Ship.FuelCapacity, Is.Zero);
+            ExpectActions("Install", "ToWarehouse");
+            RunAction("ToWarehouse");
+            Assert.That(Ship.CargoEquipment, Is.Empty);
+            Assert.That(Market.PersonalEquipment, Does.Contain(spare));
+            ExpectActions("Install", "ToCargo");
+            RunAction("ToCargo");
+            Assert.That(Ship.CargoEquipment.Single(), Is.SameAs(spare));
+            RunAction("Install");
+            Assert.That(Ship.CurrentFuel, Is.EqualTo(23));
+
+            RunAction("ToWarehouse");
+            Assert.That(ShipLoadoutRules.Component(Ship, ShipComponentSlot.FuelTank), Is.Null);
+            Assert.That(Market.PersonalEquipment, Does.Contain(spare));
+            Assert.That(spare.StoredFuel, Is.EqualTo(23));
+        }
+        finally { UnityEngine.Object.DestroyImmediate(root); }
+    }
+
     [Test] public void LegacyMigration_PreservesStocksAndInitializesCollectionsIdempotently()
     { Stock.Quantity = 137; Market.Equipment = null; Market.Receipts = null; _session.State.Meta.SaveDataVersion = SaveDataVersions.StationEffectsAndResearch;
       SaveMigrationService.Migrate(_session.State); Assert.That(Stock.Quantity, Is.EqualTo(137)); Assert.That(Market.Equipment, Is.Not.Null);
@@ -920,7 +1198,7 @@ public sealed partial class PlanetMarketEconomyTests
       Set(logs, "marketLogs", true); Assert.That(logs.IsEnabled(DebugLogChannel.Market), Is.True);
       Set(logs, "economyLogs", true); Set(logs, "logsEnabled", false);
       Assert.That(logs.IsEnabled(DebugLogChannel.Market), Is.False); Assert.That(logs.IsEnabled(DebugLogChannel.Economy), Is.False); }
-    [Test] public void ProductionAssets_AreBoundToTenLevelProfilesAndTwoResearchNodes()
+    [Test] public void ProductionAssets_AreBoundToTenLevelProfilesAndMarketExpansionResearch()
     {
         foreach (string id in AssetDatabase.FindAssets("t:MarketProfileConfig", new[] { "Assets/_Project/Content/Configs/Market/MarketProfiles" })) {
             var profile = AssetDatabase.LoadAssetAtPath<MarketProfileConfig>(AssetDatabase.GUIDToAssetPath(id));
@@ -931,19 +1209,14 @@ public sealed partial class PlanetMarketEconomyTests
         const string tradePath = "Assets/_Project/Content/Configs/Research/research_branch_trade.asset";
         var trade = AssetDatabase.LoadAssetAtPath<ResearchBranchConfig>(tradePath);
         Assert.That(trade, Is.Not.Null, "Trade research branch must be imported: " + tradePath);
-        var loadedIds = (trade.Nodes ?? Array.Empty<ResearchNode>()).Where(x => x != null).Select(x => x.Upgrade).ToArray();
-        Assert.That(loadedIds, Does.Contain(ResearchUpgrade.EconomyWarProtection),
-            "Trade branch is missing EconomyWarProtection (17). Loaded IDs: " + string.Join(", ", loadedIds));
-        Assert.That(loadedIds, Does.Contain(ResearchUpgrade.EquipmentBuyout),
-            "Trade branch is missing EquipmentBuyout (18). Loaded IDs: " + string.Join(", ", loadedIds));
+        var expansion = trade.Nodes.SingleOrDefault(x => x != null && x.Upgrade == ResearchUpgrade.TradeNewGoods);
+        Assert.That(expansion, Is.Not.Null, "Trade branch must define market expansion research.");
+        Assert.That(expansion.MaxLevel, Is.EqualTo(10));
         var tree = AssetDatabase.LoadAssetAtPath<ResearchTreeConfig>("Assets/_Project/Content/Configs/Research/research_tree_galaxy.asset");
         Assert.That(tree, Is.Not.Null, "Production research tree must be imported.");
         Assert.That(tree.Branches, Does.Contain(trade), "Production tree must reference the trade branch asset.");
         Assert.That(ResearchRules.Errors(tree), Is.Empty);
-        Assert.That(ResearchRules.Find(tree, ResearchUpgrade.EconomyWarProtection), Is.Not.Null,
-            "Production tree must expose EconomyWarProtection (17).");
-        Assert.That(ResearchRules.Find(tree, ResearchUpgrade.EquipmentBuyout), Is.Not.Null,
-            "Production tree must expose EquipmentBuyout (18).");
+        Assert.That(ResearchRules.Find(tree, ResearchUpgrade.TradeNewGoods), Is.SameAs(expansion));
     }
 
     [Test] public void ProductionInhabitedPlanets_HaveUsableMarketProfiles()

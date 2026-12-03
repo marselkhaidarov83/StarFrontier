@@ -481,8 +481,22 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
         // Buying used equipment never costs less than its current sale quote.
         return MarketEconomyRules.EquipmentSellPrice(basic, equipment.CurrentDurability, equipment.MaximumDurability);
     }
-    private int EquipmentBasePrice(MarketProfileConfig profile, SystemNpcWeaponRuntimeState item) =>
-        EquipmentRule(profile, item)?.NewPrice ?? (item.IsComponent ? GetPrice(item.ComponentConfigId, true) : 0);
+    private int EquipmentBasePrice(MarketProfileConfig profile, SystemNpcWeaponRuntimeState item)
+    {
+        int configuredPrice = EquipmentRule(profile, item)?.NewPrice ?? 0;
+        if (configuredPrice > 0) return configuredPrice;
+
+        if (IsEnemyEquipment(item))
+        {
+            int level = item.IsComponent
+                ? (_config.GetItemConfigById(item.ComponentConfigId) as ShipEquipmentConfig)?.Level ?? 0
+                : _config.GetWeaponConfigById(item.WeaponConfigId)?.Level ?? 0;
+            // Use the existing catalogue's default per-level pricing for uncatalogued trophies.
+            return 100 * Mathf.Clamp(level, 0, 10);
+        }
+
+        return item.IsComponent ? GetPrice(item.ComponentConfigId, true) : 0;
+    }
 
     private bool HasEquipmentConfig(SystemNpcWeaponRuntimeState item) =>
         item.IsComponent ? _config.GetItemConfigById(item.ComponentConfigId) is ShipEquipmentConfig

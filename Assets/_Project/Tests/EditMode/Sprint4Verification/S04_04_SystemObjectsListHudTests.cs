@@ -1,14 +1,18 @@
 using NUnit.Framework;
 using System.IO;
+using UnityEditor;
+using UnityEngine;
 
 public sealed class S04_04_SystemObjectsListHudTests
 {
+    private const string TopHudPrefabPath = "Assets/_Project/Prefabs/Hud/PF_HudTopRoot.prefab";
+
     [Test]
     public void TopHudPrefab_HasSystemObjectsPanelAndClickRelays()
     {
         string prefabText =
             ReadProjectFile(
-                "Assets/_Project/Prefabs/Hud/PF_HudTopRoot.prefab");
+                TopHudPrefabPath);
 
         Assert.IsTrue(
             prefabText.Contains("SystemObjectsListHud2A"),
@@ -38,8 +42,13 @@ public sealed class S04_04_SystemObjectsListHudTests
             prefabText.Contains("systemTitleClickRelay: {fileID: 9300030}"),
             "System title must open the system objects panel through pointer relay.");
 
-        Assert.IsTrue(
-            prefabText.Contains("m_AnchoredPosition: {x: 20, y: -210}"),
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(TopHudPrefabPath);
+        var root = (RectTransform)prefab.transform;
+        var panel = (RectTransform)root.Find("SystemObjectsListPanel");
+        Assert.That(panel.anchorMin.y, Is.EqualTo(1f));
+        Assert.That(panel.anchorMax.y, Is.EqualTo(1f));
+        Assert.That(panel.pivot.y, Is.EqualTo(1f));
+        Assert.That(-panel.anchoredPosition.y, Is.GreaterThanOrEqualTo(root.rect.height),
             "System objects panel must sit below the top HUD.");
 
         Assert.IsTrue(
@@ -47,7 +56,8 @@ public sealed class S04_04_SystemObjectsListHudTests
             "System objects panel header must use the same red background as lower panels.");
 
         Assert.IsTrue(
-            prefabText.Contains("maxPanelHeight: 680"),
+            new SerializedObject(prefab.GetComponent<SystemObjectsListHud2A>())
+                .FindProperty("maxPanelHeight").floatValue >= 680f,
             "System objects panel must be tall enough to show planets, station and exits.");
 
         Assert.IsTrue(
@@ -232,7 +242,7 @@ public sealed class S04_04_SystemObjectsListHudTests
     {
         string prefabText =
             ReadProjectFile(
-                "Assets/_Project/Prefabs/Hud/PF_HudTopRoot.prefab");
+                TopHudPrefabPath);
 
         Assert.IsTrue(
             prefabText.Contains("SystemSelectedTargetInfoHud2A"),
@@ -248,8 +258,16 @@ public sealed class S04_04_SystemObjectsListHudTests
             prefabText.Contains("rowsText: {fileID: 9310023}"),
             "Selected target info HUD must be wired to authored panel text objects.");
 
-        Assert.IsTrue(
-            prefabText.Contains("m_AnchoredPosition: {x: 20, y: -210}"),
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(TopHudPrefabPath);
+        var objectsPanel = (RectTransform)prefab.transform.Find("SystemObjectsListPanel");
+        var targetPanel = (RectTransform)prefab.transform.Find("SelectedTargetInfoPanel");
+        Assert.That(objectsPanel.anchorMin, Is.EqualTo(new Vector2(0f, 1f)));
+        Assert.That(objectsPanel.anchorMax, Is.EqualTo(objectsPanel.anchorMin));
+        Assert.That(objectsPanel.pivot, Is.EqualTo(objectsPanel.anchorMin));
+        Assert.That(targetPanel.anchorMin, Is.EqualTo(objectsPanel.anchorMin));
+        Assert.That(targetPanel.anchorMax, Is.EqualTo(objectsPanel.anchorMax));
+        Assert.That(targetPanel.pivot, Is.EqualTo(objectsPanel.pivot));
+        Assert.That(targetPanel.anchoredPosition, Is.EqualTo(objectsPanel.anchoredPosition),
             "Selected target info panel top-left corner must match system objects panel.");
 
         Assert.IsTrue(
@@ -257,7 +275,8 @@ public sealed class S04_04_SystemObjectsListHudTests
             "Selected target info panel must have authored header text.");
 
         Assert.IsTrue(
-            prefabText.Contains("maxPanelHeight: 680"),
+            new SerializedObject(prefab.GetComponent<SystemSelectedTargetInfoHud2A>())
+                .FindProperty("maxPanelHeight").floatValue >= 680f,
             "Selected target info panel must be tall enough to show target weapons.");
     }
 

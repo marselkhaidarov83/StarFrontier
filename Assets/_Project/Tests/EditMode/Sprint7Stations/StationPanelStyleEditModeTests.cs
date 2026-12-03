@@ -106,10 +106,11 @@ public sealed class StationPanelStyleEditModeTests
     {
         var panel = CreatePanelUnderShortHud(600);
         StationPanelStyle2A.FitHeightToCanvas(panel, 800);
-        Assert.That(panel.rect.height, Is.EqualTo(290).Within(.01f));
+        Assert.That(panel.rect.height, Is.EqualTo(170f).Within(.01f));
         var bottom = panel.TransformPoint(new Vector3(0, panel.rect.yMin, 0));
         float bottomInCanvas = _root.transform.InverseTransformPoint(bottom).y;
-        Assert.That(bottomInCanvas, Is.EqualTo(-200).Within(.01f));
+        var canvas = _root.GetComponent<RectTransform>();
+        Assert.That(bottomInCanvas - canvas.rect.yMin, Is.EqualTo(220f).Within(.01f));
     }
 
     [Test] public void StationHeaderIcon_IsImmediatelyLeftOfTitle()
@@ -301,7 +302,7 @@ public sealed class StationPanelStyleEditModeTests
         var health = maximum - (int)System.Math.Ceiling(maximum * damage / 100d);
         var card = new StationCardSnapshot { Damage = damage, Station = new StationRuntimeState { Level = level, StationType = StationType.Science, HealthVersion = 1, HealthLevel = level, MaxHealth = maximum, Health = health } };
         var describe = typeof(SystemStationPanel2A).GetMethod("Describe", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
-        Assert.That(describe.Invoke(panel, new object[] { card }), Is.EqualTo("Тип станции: Научная станция\nСостояние: Уровень станции: " + level + "/10\nЗдоровье: " + health + " / " + maximum + "\nСила исследований: 0 / 0\nПовреждения: " + text));
+        Assert.That(describe.Invoke(panel, new object[] { card }), Is.EqualTo("Тип станции: Научная станция\nУровень станции: " + level + "/10\nЗдоровье: " + health + " / " + maximum + "\nСила исследований: 0 / 0\nПовреждения: " + text));
     }
     [Test] public void UpgradeVisibility_UsesNextLevelGalaxyRequirement_AndHidesAtMaximum()
     {
@@ -359,6 +360,6 @@ public sealed class StationPanelStyleEditModeTests
         var describe = typeof(SystemStationPanel2A).GetMethod("Describe",
             System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
         Assert.That(describe.Invoke(panel, new object[] { card }), Is.EqualTo(
-            "Тип станции: Военная база\nСостояние: Уровень станции " + level + "/10\nЗдоровье: 0 / " + StationInfrastructureRules.DefaultMaxHealth(level) + "\nПопуляция военных: 0 / 0\nПовреждение: разрушена"));
+            "Тип станции: Военная база\nУровень станции: " + level + "/10\nЗдоровье: 0 / " + StationInfrastructureRules.DefaultMaxHealth(level) + "\nПопуляция военных: 0 / 0\nПовреждение: разрушена"));
     }
 }

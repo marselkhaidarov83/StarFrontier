@@ -391,26 +391,18 @@ public sealed class S04_02_SystemMapCombatLifecycleTests
         string fieldName,
         object value)
     {
-        FieldInfo field =
-            target.GetType().GetField(
-                fieldName,
-                BindingFlags.Instance |
-                BindingFlags.NonPublic);
-
-        if (field == null)
+        for (System.Type type = target.GetType(); type != null; type = type.BaseType)
         {
-            field =
-                target.GetType().BaseType.GetField(
-                    fieldName,
-                    BindingFlags.Instance |
-                    BindingFlags.NonPublic);
+            FieldInfo field = type.GetField(fieldName,
+                BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
+            if (field == null)
+                continue;
+
+            field.SetValue(target, value);
+            return;
         }
 
-        Assert.NotNull(
-            field,
-            "Missing private field: " + fieldName);
-
-        field.SetValue(target, value);
+        Assert.Fail($"Missing private field '{fieldName}' in the hierarchy of {target.GetType().FullName}.");
     }
 
     private sealed class TestPlayerCombatTargetService :

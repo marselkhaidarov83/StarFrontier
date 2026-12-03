@@ -9,7 +9,7 @@ public sealed partial class PlanetMarketEconomyTests
     {
         var settings = _profile.GalaxyLevels[0];
         settings.HullOfferCount = 2; settings.WeaponOfferCount = 3; settings.EquipmentOfferCount = 4;
-        var hull = Asset<HullConfig>("batch-hull");
+        var hull = CreateMarketHull("batch-hull");
         settings.Hulls.Add(new MarketHullRule { Hull = hull, NewPrice = 300, Weight = 100 });
         var component = Asset<ShipEquipmentConfig>("batch-engine");
         _config.Components.Add(component);

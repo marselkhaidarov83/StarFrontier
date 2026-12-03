@@ -3,6 +3,8 @@ using System.Collections.Generic;
 
 public partial class HangarService
 {
+    private const int DebugDurabilityDamage = 10;
+
     private sealed class RepairPlan
     {
         public bool RepairActiveHull;
@@ -161,7 +163,6 @@ public partial class HangarService
         _changingLoadout = true;
         try
         {
-            const int damage = 10;
             var ship = GetActiveShipState();
             var market = _market.CurrentMarket;
             if (ship?.HasModularLoadout != true || market == null) return false;
@@ -174,17 +175,16 @@ public partial class HangarService
                 if (hull == null) return false;
                 before = activeHull ? ship.CurrentHull : hull.CurrentDurability;
                 if (before <= 0) return false;
-                after = Math.Max(0, before - damage);
+                after = Math.Max(0, before - DebugDurabilityDamage);
                 hull.CurrentDurability = after;
                 if (activeHull) ship.CurrentHull = after;
             }
             else
             {
                 var item = SelectedEquipment(ship, market, slot, itemId, warehouse);
-                if (item == null || item.CurrentDurability <= 0) return false;
-                before = item.CurrentDurability;
-                after = Math.Max(0, before - damage);
-                item.CurrentDurability = after;
+                before = item?.CurrentDurability ?? 0;
+                if (!DamageEquipmentDurability(item)) return false;
+                after = item.CurrentDurability;
             }
 
             market.Revision++;
@@ -196,5 +196,47 @@ public partial class HangarService
             return true;
         }
         finally { _changingLoadout = false; }
+    }
+
+    public bool TryDebugDamageInstalledEquipment(out string reason)
+    {
+        reason = "Оборудование сейчас недоступно.";
+        if (_changingLoadout) return false;
+        var ship = GetActiveShipState();
+        if (ship?.HasModularLoadout != true) return false;
+
+        _changingLoadout = true;
+        try
+        {
+            var market = _market.CurrentMarket;
+            int damaged = 0;
+            foreach (var item in ship.InstalledComponents)
+                if (DamageEquipmentDurability(item)) damaged++;
+            foreach (var item in ship.InstalledWeapons)
+                if (DamageEquipmentDurability(item)) damaged++;
+            if (damaged == 0)
+            {
+                reason = "На корабле нет установленных модулей или орудий с ненулевой прочностью.";
+                return false;
+            }
+
+            if (market != null)
+            {
+                market.Revision++;
+                PublishLoadoutEvent(new MarketStateChangedEvent(market.SystemId, market.PlanetId));
+            }
+            PublishLoadoutEvent(new ShipEquipmentChangedEvent(ship.ShipId));
+            PublishLoadoutEvent(new SaveNeedEvent("hangar_debug_damage_installed"));
+            reason = $"Повреждено модулей и орудий: {damaged}. Прочность каждого снижена на {DebugDurabilityDamage} ед. до минимума 0.";
+            return true;
+        }
+        finally { _changingLoadout = false; }
+    }
+
+    private static bool DamageEquipmentDurability(SystemNpcWeaponRuntimeState item)
+    {
+        if (item == null || item.CurrentDurability <= 0) return false;
+        item.CurrentDurability = Math.Max(0, item.CurrentDurability - DebugDurabilityDamage);
+        return true;
     }
 }

@@ -14,6 +14,21 @@ public sealed class MarketCardData2A
     // Market offers use -1. Owned goods expose the ordinary amount separately from mission-owned cargo.
     public int TradeableQuantity = -1;
     public bool Locked => !Equipment && TradeableQuantity == 0;
+
+    internal static MarketCardData2A ForComponent(SystemNpcWeaponRuntimeState item, ShipEquipmentConfig config,
+        Color levelColor, int? installedFuel = null) =>
+        new MarketCardData2A
+        {
+            Key = "module:" + item.InstanceId, Id = item.InstanceId,
+            Title = config != null ? config.DisplayName : item.ComponentConfigId, Icon = config?.Icon,
+            Info = HangarScreenController.ComponentInfo(item, config, installedFuel),
+            Level = config?.Level ?? 0, LevelColor = levelColor,
+            Component = true, Equipment = true, Quantity = 1,
+            CargoSize = item.RolledStats.CargoSize, CurrentDurability = item.CurrentDurability,
+            MaximumDurability = item.MaximumDurability,
+            CategoryKey = MarketScreenRules2A.ComponentCategory(config?.Slot), CategoryTitle = "Модули"
+        };
+
     public bool Matches(MarketKindFilter2A kind, string category) =>
         (!(Equipment || Component) || Quantity > 0) &&
         (kind == MarketKindFilter2A.All ||
@@ -33,7 +48,7 @@ public static class MarketScreenRules2A
         slot.HasValue ? "module:" + slot.Value : AllComponentsCategory;
 
     public static (string Range, string Damage, string Shots, string Cargo) WeaponDetails(float range, int damage, int shots, int cargo) =>
-        ("Дальность: " + range.ToString("0.##"), "Урон: " + damage, "Кол-во выстрелов: " + shots, "Занимает в трюме: " + cargo);
+        ("Дальность: " + range.ToString("0.##"), "Урон: " + damage, "Выстрелов за атаку: " + shots, "Занимает в трюме: " + cargo);
 
     public static void CollectAlliedWeaponTypes(IEnumerable<MarketEquipmentCatalogEntry> catalog, List<WeaponType> result)
     {

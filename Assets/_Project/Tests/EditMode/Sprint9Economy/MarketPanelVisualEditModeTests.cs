@@ -98,19 +98,30 @@ public sealed class MarketPanelVisualEditModeTests
         }
         finally { UnityEngine.Object.DestroyImmediate(ally); UnityEngine.Object.DestroyImmediate(enemy); }
     }
-    [Test] public void FiveTopButtons_SelectTheirCorrespondingKind_AndFitInOneRow()
+    [Test] public void FiveTopButtons_SelectTheirCorrespondingKind_InOneScrollableRow()
     {
         var selected = MarketKindFilter2A.All;
         var view = View(kind: value => selected = value);
-        var market = _root.transform.Find("SharedMarketLayout/MarketWorkspace/MarketInventory").GetComponent<RectTransform>();
+        _root.GetComponent<RectTransform>().sizeDelta = new Vector2(1080, 1920);
+        view.SetPurchase(false, 1, 1, 0);
+        var filters = _root.transform.Find("SharedMarketLayout/MarketWorkspace/MarketInventory/KindFilters");
+        Assert.That(filters, Is.Not.Null);
+        var scroll = filters.GetComponent<ScrollRect>();
+        Assert.That(scroll.horizontal, Is.True);
+        Assert.That(scroll.vertical, Is.False);
+        var content = scroll.content;
+        LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+        Assert.That(content.childCount, Is.EqualTo(5));
+        Assert.That(content.GetChild(0).name, Is.EqualTo("Kind_" + (int)MarketKindFilter2A.All));
+        Assert.That(content.rect.width, Is.GreaterThan(scroll.viewport.rect.width));
         string[] labels = { "\u0422\u043e\u0432\u0430\u0440\u044b", "\u041a\u043e\u0440\u043f\u0443\u0441\u0430", "\u041e\u0440\u0443\u0436\u0438\u0435", "Модули", "\u0412\u0441\u0435" };
+        float rowY = ((RectTransform)content.GetChild(0)).anchoredPosition.y;
         for (int i = 0; i < labels.Length; i++)
         {
-            var button = market.Find("Kind_" + i).GetComponent<Button>();
+            var button = content.Find("Kind_" + i).GetComponent<Button>();
             Assert.That(button.GetComponentInChildren<TMP_Text>().text, Is.EqualTo(labels[i]));
             button.onClick.Invoke(); Assert.That(selected, Is.EqualTo((MarketKindFilter2A)i));
-            var rect = (RectTransform)button.transform;
-            Assert.That(rect.anchoredPosition.x + rect.sizeDelta.x, Is.LessThanOrEqualTo(market.sizeDelta.x - 14 + .1f));
+            Assert.That(((RectTransform)button.transform).anchoredPosition.y, Is.EqualTo(rowY).Within(.1f));
         }
     }
     [Test] public void MissionGoodsRemainVisibleButCarryALockedState()
@@ -122,16 +133,12 @@ public sealed class MarketPanelVisualEditModeTests
         Assert.That(card.Locked, Is.False, "Mixed mission and ordinary stacks still allow the ordinary units to be traded.");
         Assert.That(card.Quantity, Is.EqualTo(5), "The displayed hold quantity includes mission-owned units.");
     }
-    [Test] public void SharedLayout_HasFourTopFiltersTwoStorageTabsAndTwoTradeActions()
+    [Test] public void SharedLayout_HasTwoStorageTabsAndTradeActions()
     {
         var view = View(); Assert.That(view.IsReady, Is.True);
         var layout = _root.transform.Find("SharedMarketLayout");
         var market = layout.Find("MarketWorkspace/MarketInventory");
         var personal = layout.Find("MarketWorkspace/PersonalInventory");
-        Assert.That(market.Find("Kind_0").GetComponent<Button>(), Is.Not.Null);
-        Assert.That(market.Find("Kind_1").GetComponent<Button>(), Is.Not.Null);
-        Assert.That(market.Find("Kind_2").GetComponent<Button>(), Is.Not.Null);
-        Assert.That(market.Find("Kind_3").GetComponent<Button>(), Is.Not.Null);
         Assert.That(personal.Find("CargoTab").GetComponent<Button>(), Is.Not.Null);
         Assert.That(personal.Find("StorageTab").GetComponent<Button>(), Is.Not.Null);
         Assert.That(market.Find("Buy").GetComponent<Button>(), Is.Not.Null);
@@ -183,25 +190,62 @@ public sealed class MarketPanelVisualEditModeTests
         var rect = (RectTransform)rendered.transform;
         rect.sizeDelta = new Vector2(320, 236);
         rendered.Bind(card, false);
-        Assert.That(rendered.transform.Find("CardHeader"), Is.Not.Null);
+        var header = rendered.transform.Find("CardHeader").GetComponent<RectTransform>();
         var title = rendered.transform.Find("Name").GetComponent<RectTransform>();
         Assert.That(title.anchoredPosition.x + title.sizeDelta.x / 2, Is.EqualTo(160).Within(.1f));
         var image = rendered.transform.Find("ItemImage").GetComponent<RectTransform>();
         Assert.That(image.anchorMin, Is.EqualTo(Vector2.zero));
         Assert.That(image.anchorMax, Is.EqualTo(Vector2.one));
-        Assert.That(image.offsetMin, Is.EqualTo(new Vector2(12, 50)));
-        Assert.That(image.offsetMax, Is.EqualTo(new Vector2(-12, -52)));
         var stock = rendered.transform.Find("Quantity").GetComponent<TMP_Text>();
+        var volume = rendered.transform.Find("CargoSizeBadge/CargoSize").GetComponent<TMP_Text>();
+        float goodsImageBottom = rect.rect.height + stock.rectTransform.anchoredPosition.y + 8f;
+        Assert.That(image.offsetMin, Is.EqualTo(new Vector2(12, goodsImageBottom)));
+        Assert.That(image.offsetMax, Is.EqualTo(new Vector2(-12, -header.rect.height - 8f)));
         Assert.That(stock.text, Is.EqualTo("0 ед."));
         card.Equipment = true; card.Quantity = 1;
         rendered.Bind(card, false);
-        Assert.That(image.offsetMin, Is.EqualTo(new Vector2(12, 52)));
+        var footer = rendered.transform.Find("CardFooter").GetComponent<RectTransform>();
+        Assert.That(image.offsetMin, Is.EqualTo(new Vector2(12, footer.rect.height + 8f)));
         Assert.That(stock.gameObject.activeSelf, Is.False);
+        Assert.That(volume.text, Is.EqualTo("2"));
         card.Equipment = false;
         rendered.Bind(card, false);
-        Assert.That(image.offsetMin, Is.EqualTo(new Vector2(12, 50)));
+        Assert.That(image.offsetMin, Is.EqualTo(new Vector2(12, goodsImageBottom)));
         Assert.That(stock.gameObject.activeSelf, Is.True, "Pooled cards restore the goods stock label.");
-        Assert.That(stock.rectTransform.anchoredPosition.y, Is.EqualTo(rendered.transform.Find("UnitPrice").GetComponent<RectTransform>().anchoredPosition.y));
+        Assert.That(volume.text, Is.EqualTo("2"));
+        var price = (RectTransform)rendered.transform.Find("UnitPrice");
+        Assert.That(stock.rectTransform.anchoredPosition.y, Is.EqualTo(price.anchoredPosition.y));
+        Assert.That(stock.rectTransform.anchoredPosition.x, Is.GreaterThan(price.anchoredPosition.x));
+        Assert.That(stock.alignment, Is.EqualTo(TextAlignmentOptions.Right));
+        Assert.That(volume.rectTransform.parent.GetComponent<RectTransform>().anchoredPosition.y,
+            Is.EqualTo(stock.rectTransform.anchoredPosition.y - 3f));
+    }
+
+    [TestCase(false, 19, 239, 81, 77)]
+    [TestCase(false, 20, 244, 197, 62)]
+    [TestCase(true, 80, 244, 197, 62)]
+    [TestCase(true, 81, 76, 207, 124)]
+    public void EquipmentCard_ShowsLevelAndDurability(bool hull, int current, int red, int green, int blue)
+    {
+        var view = View();
+        var item = new MarketCardData2A { Key = "equipment", Title = "Оборудование", Equipment = true,
+            Hull = hull, Level = 8, Quantity = 1, CurrentDurability = current, MaximumDurability = 100 };
+        view.SetCards(new[] { item }, Array.Empty<MarketCardData2A>(), null, null);
+        var rendered = _root.GetComponentInChildren<MarketCardView2A>(true);
+        var stars = (RectTransform)rendered.transform.Find("LevelStars");
+        var track = (RectTransform)rendered.transform.Find("DurabilityTrack");
+        var fill = track.Find("Fill").GetComponent<Image>();
+        Assert.That(stars.gameObject.activeSelf, Is.True);
+        Assert.That(stars.GetComponent<CanvasRenderer>(), Is.Not.Null);
+        Assert.That(stars.anchorMax, Is.EqualTo(Vector2.right));
+        Assert.That(track.gameObject.activeSelf, Is.True);
+        Assert.That(track.anchorMin, Is.EqualTo(Vector2.up));
+        Assert.That(fill.rectTransform.anchorMax.x, Is.EqualTo(current / 100f).Within(.001f));
+        Assert.That((Color32)fill.color, Is.EqualTo(new Color32((byte)red, (byte)green, (byte)blue, 255)));
+
+        rendered.Bind(new MarketCardData2A { Key = "goods", Quantity = 1 }, false);
+        Assert.That(stars.gameObject.activeSelf, Is.False);
+        Assert.That(track.gameObject.activeSelf, Is.False);
     }
     [Test] public void PurchaseQuantityForwardsChanges_RespectsLimits_AndHidesForEquipment()
     {
@@ -219,9 +263,8 @@ public sealed class MarketPanelVisualEditModeTests
         Assert.That(rowRect.anchoredPosition.x + rowRect.sizeDelta.x / 2,
             Is.EqualTo(((RectTransform)panel).sizeDelta.x / 2).Within(.1f));
         var info = row.Find("PurchaseSelection").GetComponent<RectTransform>();
-        var pickerRect = (RectTransform)picker;
         Assert.That(info.gameObject.activeSelf, Is.False);
-        Assert.That(picker.Find("Plus").GetComponent<RectTransform>().sizeDelta.y, Is.EqualTo(36));
+        Assert.That(picker.Find("Plus").GetComponent<RectTransform>().sizeDelta.y, Is.EqualTo(64f));
         Assert.That(picker.Find("Minus").GetComponent<Button>().interactable, Is.False);
         var plus = picker.Find("Plus").GetComponent<Button>();
         Assert.That(plus.interactable, Is.True);
@@ -244,11 +287,22 @@ public sealed class MarketPanelVisualEditModeTests
         view.SetPurchase(false, 1, 1, 100);
         Assert.That(picker.gameObject.activeSelf, Is.False);
         var personal = panel.parent.Find("PersonalInventory");
-        var sale = personal.Find("SaleRow/SaleQuantity");
+        var saleRow = personal.Find("SaleRow");
+        var sale = saleRow.Find("SaleQuantity");
+        var owned = (RectTransform)personal.Find("OwnedItems");
+        var transfer = (RectTransform)personal.Find("Transfer");
+        float fullListHeight = owned.rect.height;
+        Assert.That(saleRow.gameObject.activeSelf, Is.False);
+        Assert.That(owned.anchoredPosition.y - fullListHeight, Is.EqualTo(transfer.anchoredPosition.y + 8f).Within(.1f));
         view.SetSale(true, 1, 5, 90);
-        Assert.That(sale.gameObject.activeSelf, Is.True);
-        Assert.That(sale.Find("Max").GetComponent<RectTransform>().anchoredPosition.x,
-            Is.GreaterThan(sale.Find("Plus").GetComponent<RectTransform>().anchoredPosition.x));
+        Assert.That(sale.gameObject.activeInHierarchy, Is.True);
+        Assert.That(owned.rect.height, Is.LessThan(fullListHeight));
+        var salePlus = sale.Find("Plus").GetComponent<RectTransform>();
+        var saleMax = sale.Find("Max").GetComponent<RectTransform>();
+        var saleMin = sale.Find("Min").GetComponent<RectTransform>();
+        Assert.That(saleMax.anchoredPosition.y, Is.LessThan(salePlus.anchoredPosition.y));
+        Assert.That(saleMin.anchoredPosition.y, Is.EqualTo(saleMax.anchoredPosition.y));
+        Assert.That(saleMax.anchoredPosition.x, Is.GreaterThan(saleMin.anchoredPosition.x));
         sale.Find("Plus").GetComponent<Button>().onClick.Invoke();
         sale.Find("Max").GetComponent<Button>().onClick.Invoke();
         Assert.That(saleDelta, Is.EqualTo(1)); Assert.That(saleMaxCalls, Is.EqualTo(1));
@@ -258,7 +312,8 @@ public sealed class MarketPanelVisualEditModeTests
         Assert.That(saleMinCalls, Is.EqualTo(1));
         Assert.That(sale.Find("Plus").GetComponent<Button>().interactable, Is.False);
         view.SetSale(false, 1, 1, 100);
-        Assert.That(sale.gameObject.activeSelf, Is.False);
+        Assert.That(saleRow.gameObject.activeSelf, Is.False);
+        Assert.That(owned.rect.height, Is.EqualTo(fullListHeight).Within(.1f));
         Assert.That(panel.parent.Find("Notice"), Is.Null);
     }
     [TestCase(false)]
@@ -326,14 +381,17 @@ public sealed class MarketPanelVisualEditModeTests
     }
     [Test] public void LayoutKeepsWideMarketAndNarrowPersonalColumn_BelowIllustration()
     {
-        var view = View();
+        View();
         var layout = _root.transform.Find("SharedMarketLayout");
         var hero = layout.Find("MarketIllustration").GetComponent<RectTransform>();
         var workspace = layout.Find("MarketWorkspace").GetComponent<RectTransform>();
         var market = workspace.Find("MarketInventory").GetComponent<RectTransform>();
         var personal = workspace.Find("PersonalInventory").GetComponent<RectTransform>();
-        Assert.That(-hero.anchoredPosition.y, Is.EqualTo(194));
-        Assert.That(-workspace.anchoredPosition.y, Is.EqualTo(194 + 1440 * 4f / 9f).Within(.1f));
+        Assert.That(-hero.anchoredPosition.y, Is.EqualTo(214f));
+        Assert.That(hero.rect.height, Is.EqualTo(1440 * 4f / 9f).Within(.1f));
+        Assert.That(workspace.anchoredPosition.y, Is.EqualTo(hero.anchoredPosition.y - hero.rect.height).Within(.1f));
+        Assert.That(_root.GetComponent<RectTransform>().rect.height + workspace.anchoredPosition.y - workspace.rect.height,
+            Is.EqualTo(212f).Within(.1f));
         Assert.That(market.sizeDelta.x, Is.GreaterThan(personal.sizeDelta.x));
         var buy = market.Find("Buy").GetComponent<RectTransform>();
         var sell = personal.Find("Sell").GetComponent<RectTransform>();

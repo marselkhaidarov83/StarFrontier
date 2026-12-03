@@ -23,12 +23,7 @@ public sealed class MarketPanelView2A : MonoBehaviour
     private Vector2 _lastSize;
     private Sprite _lastHero;
     private bool _equipmentVisible;
-    private RectTransform _infoWindow, _infoHeading;
-    private Image _infoOverlay, _infoPicture, _infoDurabilityTrack, _infoDurabilityFill;
-    private ScrollRect _infoScroll;
-    private TMP_Text _infoTitle, _infoText, _infoDurability, _infoTradeLabel;
-    private Button _infoClose, _infoTrade;
-    private string _infoKey;
+    private EquipmentInfoWindow2A _equipmentInfo;
     private bool _infoOwned;
     public Image Header { get; private set; }
     public bool IsReady => _screen != null && Header != null && _buy != null && _sell != null;
@@ -74,7 +69,7 @@ public sealed class MarketPanelView2A : MonoBehaviour
         _purchaseRow = ResearchPanelUi2A.Rect(_left, "PurchaseRow");
         _saleRow = ResearchPanelUi2A.Rect(_right, "SaleRow");
         _buyInfo = ResearchPanelUi2A.Text(_purchaseRow, template, "PurchaseSelection", "Выбери товар на рынке");
-        _sellInfo = ResearchPanelUi2A.Text(_saleRow, template, "SaleSelection", "Выбери предмет");
+        _sellInfo = ResearchPanelUi2A.Text(_saleRow, template, "SaleSelection", string.Empty);
         _quantityPicker = CreateQuantityPicker(_purchaseRow, "PurchaseQuantity", quantityChanged, purchaseMax, purchaseMin,
             out _minus, out _plus, out _maximum, out _minimum, out _quantityLabel);
         _salePicker = CreateQuantityPicker(_saleRow, "SaleQuantity", saleQuantityChanged, saleMax, saleMin,
@@ -86,7 +81,11 @@ public sealed class MarketPanelView2A : MonoBehaviour
         _ownedEmpty = ResearchPanelUi2A.Text(_right, template, "OwnedEmpty", "Здесь пока пусто");
         foreach (var text in new[] { _buyInfo, _sellInfo, _marketEmpty, _ownedEmpty })
         { text.fontSize = 30; text.fontSizeMax = 30; text.fontSizeMin = 26; }
-        BuildInfoWindow();
+        _equipmentInfo = new EquipmentInfoWindow2A(_screen, template, () =>
+        {
+            var action = _infoOwned ? _sell : _buy;
+            if (action.interactable) action.onClick.Invoke();
+        });
         Layout();
     }
     private static ScrollRect GridScroll(Transform parent, out RectTransform content)
@@ -150,11 +149,11 @@ public sealed class MarketPanelView2A : MonoBehaviour
         foreach (var item in market) if (item.Equipment || item.MaximumDurability > 0) { _equipmentVisible = true; break; }
         Fill(_marketCards, _leftContent, market, selectedLeft, _leftSelect);
         Fill(_ownedCards, _rightContent, owned, selectedRight, _rightSelect);
-        if (_infoKey != null)
+        if (_equipmentInfo.ItemKey != null)
         {
-            var item = FindCard(_infoOwned ? owned : market, _infoKey);
-            if (item == null || _infoKey != (_infoOwned ? selectedRight : selectedLeft)) CloseInfo();
-            else BindInfo(item);
+            var item = FindCard(_infoOwned ? owned : market, _equipmentInfo.ItemKey);
+            if (item == null || _equipmentInfo.ItemKey != (_infoOwned ? selectedRight : selectedLeft)) _equipmentInfo.Close();
+            else _equipmentInfo.Bind(item);
         }
         _marketEmpty.gameObject.SetActive(market.Count == 0); _ownedEmpty.gameObject.SetActive(owned.Count == 0);
         Layout();
@@ -169,64 +168,6 @@ public sealed class MarketPanelView2A : MonoBehaviour
         for (int i = 0; i < pool.Count; i++)
         { pool[i].gameObject.SetActive(i < items.Count); if (i < items.Count) pool[i].Bind(items[i], items[i].Key == selected); }
     }
-    private void BuildInfoWindow()
-    {
-        var rootCanvas = _screen.GetComponentInParent<Canvas>()?.rootCanvas;
-        var host = rootCanvas != null ? (RectTransform)rootCanvas.transform : _screen;
-        _infoOverlay = ResearchPanelUi2A.Picture(host, "EquipmentModal", new Color(0, 0, 0, .75f));
-        ResearchPanelUi2A.Stretch(_infoOverlay.rectTransform);
-        _infoOverlay.raycastTarget = true;
-        var canvas = _infoOverlay.gameObject.AddComponent<Canvas>();
-        canvas.overrideSorting = true;
-        if (rootCanvas != null) canvas.sortingLayerID = rootCanvas.sortingLayerID;
-        canvas.sortingOrder = 100;
-        _infoOverlay.gameObject.AddComponent<GraphicRaycaster>();
-
-        var backdrop = ResearchPanelUi2A.Picture(_infoOverlay.transform, "CloseBackdrop", Color.clear);
-        ResearchPanelUi2A.Stretch(backdrop.rectTransform);
-        backdrop.raycastTarget = true;
-        var closeBackdrop = backdrop.gameObject.AddComponent<Button>();
-        closeBackdrop.transition = Selectable.Transition.None;
-        closeBackdrop.navigation = new Navigation { mode = Navigation.Mode.None };
-        closeBackdrop.onClick.AddListener(CloseInfo);
-
-        _infoWindow = Panel(_infoOverlay.transform, "EquipmentWindow");
-        _infoWindow.GetComponent<Image>().raycastTarget = true;
-        _infoHeading = Panel(_infoWindow, "Heading");
-        _infoTitle = ResearchPanelUi2A.Text(_infoHeading, _template, "Title", string.Empty);
-        _infoTitle.alignment = TextAlignmentOptions.Center;
-        _infoTitle.textWrappingMode = TextWrappingModes.Normal;
-        _infoClose = ResearchPanelUi2A.Button(_infoWindow, _template, "Close", "×", out _);
-        _infoClose.navigation = new Navigation { mode = Navigation.Mode.None };
-        _infoClose.onClick.AddListener(CloseInfo);
-
-        _infoScroll = ResearchPanelUi2A.Scroll(_infoWindow, "EquipmentDetails", false, out var content);
-        content.GetComponent<VerticalLayoutGroup>().padding = new RectOffset(16, 16, 12, 12);
-        _infoPicture = ResearchPanelUi2A.Picture(content, "Image", Color.white);
-        _infoPicture.preserveAspect = true;
-        _infoPicture.gameObject.AddComponent<LayoutElement>().preferredHeight = 280;
-        _infoText = ResearchPanelUi2A.Text(content, _template, "EquipmentInfo", string.Empty);
-        _infoText.gameObject.AddComponent<LayoutElement>();
-        _infoText.alignment = TextAlignmentOptions.Center;
-        _infoText.enableAutoSizing = false;
-        _infoText.textWrappingMode = TextWrappingModes.Normal;
-        _infoText.overflowMode = TextOverflowModes.Overflow;
-
-        _infoDurabilityTrack = ResearchPanelUi2A.Picture(_infoWindow, "DurabilityTrack", MissionPanelStyle2A.Workspace);
-        MissionPanelStyle2A.Frame(_infoDurabilityTrack, MissionPanelStyle2A.CardAccent);
-        _infoDurabilityFill = ResearchPanelUi2A.Picture(_infoDurabilityTrack.transform, "Fill", MissionPanelStyle2A.ActionBackground);
-        _infoDurability = ResearchPanelUi2A.Text(_infoDurabilityTrack.transform, _template, "Durability", string.Empty);
-        ResearchPanelUi2A.Stretch(_infoDurability.rectTransform);
-        _infoDurability.alignment = TextAlignmentOptions.Center;
-        _infoTrade = ResearchPanelUi2A.Button(_infoWindow, _template, "Trade", string.Empty, out _infoTradeLabel);
-        _infoTrade.onClick.AddListener(() =>
-        {
-            var action = _infoOwned ? _sell : _buy;
-            if (_infoKey != null && _infoTrade.interactable && action.interactable) action.onClick.Invoke();
-        });
-        CloseInfo();
-    }
-
     private static MarketCardData2A FindCard(IReadOnlyList<MarketCardData2A> cards, string key)
     {
         foreach (var card in cards)
@@ -236,92 +177,30 @@ public sealed class MarketPanelView2A : MonoBehaviour
 
     private void OpenInfo(MarketCardData2A item, bool owned)
     {
-        _infoKey = item.Key;
         _infoOwned = owned;
-        BindInfo(item);
         UpdateInfoTrade();
-        _infoOverlay.gameObject.SetActive(true);
-        _infoOverlay.transform.SetAsLastSibling();
-        LayoutInfoWindow();
-        _infoScroll.StopMovement();
-        _infoScroll.verticalNormalizedPosition = 1;
-        UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(_infoClose.gameObject);
+        _equipmentInfo.Open(item);
     }
 
-    private void BindInfo(MarketCardData2A item)
-    {
-        _infoTitle.SetText(item.Title);
-        _infoPicture.sprite = item.Icon;
-        _infoPicture.gameObject.SetActive(item.Icon != null);
-        _infoText.SetText(item.Info);
-        _infoText.gameObject.SetActive(!string.IsNullOrWhiteSpace(item.Info));
-        bool showDurability = item.MaximumDurability > 0;
-        _infoDurabilityTrack.gameObject.SetActive(showDurability);
-        _infoDurability.SetText($"Прочность: {item.CurrentDurability} / {item.MaximumDurability}");
-        var fill = _infoDurabilityFill.rectTransform;
-        fill.anchorMin = Vector2.zero;
-        fill.anchorMax = new Vector2(showDurability ? Mathf.Clamp01((float)item.CurrentDurability / item.MaximumDurability) : 0, 1);
-        fill.offsetMin = fill.offsetMax = Vector2.zero;
-    }
-
-    private void CloseInfo()
-    {
-        if (_infoOverlay == null) return;
-        _infoKey = null;
-        _infoOverlay.gameObject.SetActive(false);
-        var events = UnityEngine.EventSystems.EventSystem.current;
-        if (events != null && events.currentSelectedGameObject != null &&
-            events.currentSelectedGameObject.transform.IsChildOf(_infoOverlay.transform))
-            events.SetSelectedGameObject(null);
-    }
-
-    private void OnDisable() => CloseInfo();
-    private void OnDestroy()
-    {
-        if (_infoOverlay != null && _infoOverlay.transform.parent != _screen)
-            Destroy(_infoOverlay.gameObject);
-    }
+    private void OnDisable() => _equipmentInfo?.Close();
+    private void OnDestroy() => _equipmentInfo?.Dispose();
 
     private void UpdateInfoTrade()
     {
         var action = _infoOwned ? _sell : _buy;
-        _infoTradeLabel.SetText((_infoOwned ? _sellLabel : _buyLabel).text);
-        SetButton(_infoTrade, action.interactable);
-    }
-
-    private void LayoutInfoWindow()
-    {
-        const float header = 64;
-        const float inset = 16;
-        const float barHeight = 46;
-        const float buttonHeight = 64;
-        var overlay = _infoOverlay.rectTransform.rect;
-        float width = overlay.width * .94f;
-        float maxHeight = overlay.height * .9f;
-        if (width <= 0 || maxHeight <= 0) return;
-        float barSpace = _infoDurabilityTrack.gameObject.activeSelf ? barHeight + 12 : 0;
-        float footer = inset * 2 + buttonHeight + barSpace;
-        var content = _infoScroll.content;
-        var textHeight = _infoText.GetPreferredValues(_infoText.text, Mathf.Max(1, width - 2 * inset), 0).y;
-        _infoText.GetComponent<LayoutElement>().preferredHeight = Mathf.Ceil(textHeight) + 8;
-        LayoutRebuilder.ForceRebuildLayoutImmediate(content);
-        float body = Mathf.Min(LayoutUtility.GetPreferredHeight(content), Mathf.Max(0, maxHeight - header - footer));
-        float height = header + body + footer;
-        ResearchPanelUi2A.Place(_infoWindow, (overlay.width - width) / 2, (overlay.height - height) / 2, width, height);
-        ResearchPanelUi2A.Place(_infoHeading, 0, 0, width, header);
-        ResearchPanelUi2A.Place(_infoTitle.rectTransform, 74, 0, width - 148, header);
-        ResearchPanelUi2A.Place((RectTransform)_infoClose.transform, width - 68, 10, 56, 48);
-        ResearchPanelUi2A.Place((RectTransform)_infoScroll.transform, 0, header, width, body);
-        ResearchPanelUi2A.Place(_infoDurabilityTrack.rectTransform, inset, header + body, width - 2 * inset, barHeight);
-        ResearchPanelUi2A.Place((RectTransform)_infoTrade.transform, inset, header + body + barSpace + inset,
-            width - 2 * inset, buttonHeight);
+        _equipmentInfo.SetTrade((_infoOwned ? _sellLabel : _buyLabel).text, action.interactable);
     }
 
     public void SetActions(string buyInfo, string sellInfo, bool canBuy, bool canSell, bool canTransfer)
     {
+        bool showSaleInfo = !_salePicker.gameObject.activeSelf && !string.IsNullOrEmpty(sellInfo);
+        bool saleInfoVisibilityChanged = _sellInfo.gameObject.activeSelf != showSaleInfo;
         _buyInfo.SetText(buyInfo); _sellInfo.SetText(sellInfo);
+        _buyInfo.gameObject.SetActive(!_quantityPicker.gameObject.activeSelf && !string.IsNullOrEmpty(buyInfo));
+        _sellInfo.gameObject.SetActive(showSaleInfo);
         SetButton(_buy, canBuy); SetButton(_sell, canSell); SetButton(_transfer, canTransfer);
-        if (_infoKey != null) UpdateInfoTrade();
+        if (_equipmentInfo.ItemKey != null) UpdateInfoTrade();
+        if (saleInfoVisibilityChanged) Layout();
     }
     private RectTransform CreateQuantityPicker(Transform parent, string name, Action<int> change, Action maximum, Action minimum,
         out Button minus, out Button plus, out Button max, out Button min, out TMP_Text label)
@@ -404,7 +283,7 @@ public sealed class MarketPanelView2A : MonoBehaviour
             ResearchPanelUi2A.Place((RectTransform)picker.Find("Max"), edge + gap, 68, edge, 64);
         }
 
-        info.gameObject.SetActive(!visible);
+        info.gameObject.SetActive(!visible && !string.IsNullOrEmpty(info.text));
         info.alignment = TextAlignmentOptions.Center;
         ResearchPanelUi2A.Place(info.rectTransform, 0, 0, rowWidth, rowHeight);
     }
@@ -433,19 +312,23 @@ public sealed class MarketPanelView2A : MonoBehaviour
         // Horizontal fitting controls width only; retain a real button-height content rectangle.
         _categoryContent.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, 72f);
         float purchaseTop = panelHeight - 90f - QuantityRowHeight(left);
-        float saleTop = panelHeight - 148f - QuantityRowHeight(right);
+        float transferTop = panelHeight - 140f;
+        bool showSaleRow = _salePicker.gameObject.activeSelf || !string.IsNullOrEmpty(_sellInfo.text);
+        float saleTop = showSaleRow ? transferTop - 8f - QuantityRowHeight(right) : transferTop;
         ResearchPanelUi2A.Place((RectTransform)_marketScroll.transform, 10, 176, left - 20, Mathf.Max(0, purchaseTop - 176 - 8));
         ResearchPanelUi2A.Place((RectTransform)_ownedScroll.transform, 10, 176, right - 20, Mathf.Max(0, saleTop - 176 - 8));
         ResearchPanelUi2A.Place((RectTransform)_cargo.transform, 14, 14, right - 28, 64);
         ResearchPanelUi2A.Place((RectTransform)_storage.transform, 14, 94, right - 28, 64);
         LayoutQuantity(_purchaseRow, _quantityPicker, _buyInfo, left, purchaseTop);
-        LayoutQuantity(_saleRow, _salePicker, _sellInfo, right, saleTop);
+        _saleRow.gameObject.SetActive(showSaleRow);
+        if (showSaleRow)
+            LayoutQuantity(_saleRow, _salePicker, _sellInfo, right, saleTop);
         ResearchPanelUi2A.Place((RectTransform)_buy.transform, 14, panelHeight - 82, left - 28, 68);
-        ResearchPanelUi2A.Place((RectTransform)_transfer.transform, 14, panelHeight - 140, right - 28, 48);
+        ResearchPanelUi2A.Place((RectTransform)_transfer.transform, 14, transferTop, right - 28, 48);
         ResearchPanelUi2A.Place((RectTransform)_sell.transform, 14, panelHeight - 82, right - 28, 68);
         ResearchPanelUi2A.Place(_marketEmpty.rectTransform, 20, 188, left - 40, 80);
         ResearchPanelUi2A.Place(_ownedEmpty.rectTransform, 20, 188, right - 40, 80);
-        if (_infoOverlay.gameObject.activeSelf) LayoutInfoWindow();
+        if (_equipmentInfo.IsOpen) _equipmentInfo.Layout();
         _grid.constraintCount = left >= 820 ? 3 : 2;
         _grid.cellSize = new Vector2(Mathf.Max(80, (left - 28 - 14 * (_grid.constraintCount - 1)) / _grid.constraintCount), _equipmentVisible ? 380 : 300);
     }

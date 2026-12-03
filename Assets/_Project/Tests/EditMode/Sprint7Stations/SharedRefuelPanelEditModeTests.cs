@@ -113,16 +113,32 @@ public sealed class SharedRefuelPanelEditModeTests
     [Test] public void WorkingArea_StartsBelowIllustration_AndLeavesBottomHud()
     {
         _view.RefreshLayout();
-        Assert.That(_view.Header.rectTransform.anchoredPosition.y, Is.EqualTo(-194));
-        Assert.That(_view.Header.rectTransform.rect.height, Is.EqualTo(640).Within(.01));
+        var illustration = _view.Header.rectTransform;
+        Assert.That(illustration.anchoredPosition.y, Is.EqualTo(-214f));
+        Assert.That(illustration.rect.height, Is.EqualTo(640f).Within(.01f));
         var workspace = _view.TankColumn.parent as RectTransform;
-        Assert.That(workspace.offsetMax.y, Is.EqualTo(-834).Within(.01));
-        Assert.That(workspace.offsetMin.y, Is.EqualTo(142));
-        Assert.That(_view.TankColumn.childCount, Is.Zero);
+        Assert.That(workspace.offsetMax.y, Is.EqualTo(illustration.anchoredPosition.y - illustration.rect.height).Within(.01f));
+        Assert.That(workspace.offsetMin.y, Is.EqualTo(212f));
+        Assert.That(_view.TankColumn.Find("TankSource_0/Label").GetComponent<TMP_Text>().text, Is.EqualTo("Корабль"));
+        Assert.That(_view.TankColumn.Find("TankSource_1/Label").GetComponent<TMP_Text>().text, Is.EqualTo("Трюм"));
+        Assert.That(_view.TankColumn.Find("TankSource_2/Label").GetComponent<TMP_Text>().text, Is.EqualTo("Планета"));
+        var shipFilter = (RectTransform)_view.TankColumn.Find("TankSource_0");
+        var cargoFilter = (RectTransform)_view.TankColumn.Find("TankSource_1");
+        var planetFilter = (RectTransform)_view.TankColumn.Find("TankSource_2");
+        Assert.That(cargoFilter.anchoredPosition.x, Is.EqualTo(shipFilter.anchoredPosition.x));
+        Assert.That(planetFilter.anchoredPosition.x, Is.EqualTo(shipFilter.anchoredPosition.x));
+        Assert.That(cargoFilter.anchoredPosition.y, Is.LessThan(shipFilter.anchoredPosition.y));
+        Assert.That(planetFilter.anchoredPosition.y, Is.LessThan(cargoFilter.anchoredPosition.y));
+        var tankList = (RectTransform)_view.TankColumn.Find("TankList");
+        var actions = (RectTransform)_view.TankColumn.Find("TankActions");
+        Assert.That(actions.anchoredPosition.y, Is.LessThanOrEqualTo(tankList.anchoredPosition.y - tankList.rect.height));
+        var card = tankList.Find("Viewport/Content/Tank_0");
+        Assert.That(card.GetComponent<MarketCardView2A>(), Is.Not.Null);
+        Assert.That(card.Find("ItemImage").GetComponent<Image>(), Is.Not.Null);
+        Assert.That(card.Find("CardFooter/UnitPrice").gameObject.activeSelf, Is.False);
         foreach (var text in _root.GetComponentsInChildren<TMP_Text>(true))
         {
             Assert.That(text.text, Is.Not.EqualTo("ЗАПРАВКА"));
-            Assert.That(text.text, Is.Not.EqualTo("Корабль"));
             Assert.That(text.text, Is.Not.EqualTo("Баки корабля"));
             Assert.That(text.text, Does.Not.StartWith("Сейчас"));
         }

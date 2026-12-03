@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 public interface IRefuelService
 {
     /// <summary>
@@ -51,4 +53,25 @@ public interface IRefuelService
     bool Consume(
         int fuelCount,
         out FuelConsumeFailReason reason);
+}
+
+public interface IStoredTankRefuelService
+{
+    void GetStoredFuelTanks(bool warehouse, List<StoredFuelTank> tanks);
+    bool CanRefuelStoredTank(SystemNpcWeaponRuntimeState tank, bool warehouse, int fuelCount);
+    RefuelResult RefuelStoredTank(SystemNpcWeaponRuntimeState tank, bool warehouse, int fuelCount);
+}
+
+public readonly struct StoredFuelTank
+{
+    public readonly SystemNpcWeaponRuntimeState Item;
+    public readonly ShipEquipmentConfig Config;
+    public readonly int Capacity;
+
+    public StoredFuelTank(SystemNpcWeaponRuntimeState item, ShipEquipmentConfig config, int capacity)
+    {
+        Item = item;
+        Config = config;
+        Capacity = capacity;
+    }
 }

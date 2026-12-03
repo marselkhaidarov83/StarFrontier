@@ -43,11 +43,13 @@ public sealed class ShipEquipmentProgressionTests
     }
 
     [Test]
-    public void EverySlotHasThreeVariantsTenLevelsAndIncreasingRangesAndCargo()
+    public void EveryAlliedEquipmentSlotHasThreeVariantsTenLevelsAndIncreasingRangesAndCargo()
     {
-        var equipment = AssetDatabase.FindAssets("t:ShipEquipmentConfig")
+        var equipment = AssetDatabase.FindAssets("t:ShipEquipmentConfig",
+                new[] { "Assets/_Project/Content/Configs/Market/ShipEquipment" })
             .Select(g => AssetDatabase.LoadAssetAtPath<ShipEquipmentConfig>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
         Assert.AreEqual(210, equipment.Length);
+        Assert.IsTrue(equipment.All(c => c != null && !c.EnemyOnly));
         foreach (ShipComponentSlot slot in Enum.GetValues(typeof(ShipComponentSlot)))
         foreach (ShipEquipmentVariant variant in Enum.GetValues(typeof(ShipEquipmentVariant)))
         {

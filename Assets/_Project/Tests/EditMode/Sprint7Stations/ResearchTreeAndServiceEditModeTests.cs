@@ -457,12 +457,23 @@ public sealed class ResearchTreeAndServiceEditModeTests
         Assert.That(service.TryStart("science", _node.Upgrade, "pay", 0, out _), Is.True);
         Assert.That(session.State.Player.Diamonds, Is.EqualTo(9));
     }
-    [Test] public void StationDirections_AreExplicitlyBoundAcrossAllFiveAssets()
+    [Test] public void StationDirections_BindFourStationTypesAndScienceOnlyMissions()
     {
         var tree = UnityEditor.AssetDatabase.LoadAssetAtPath<ResearchTreeConfig>(
             "Assets/_Project/Content/Configs/Research/research_tree_galaxy.asset");
-        Assert.That(tree.Branches.Select(b => b.StationType).Distinct().Count(), Is.EqualTo(5));
+        Assert.That(tree.Branches.Where(b => !b.ScienceOnly).Select(b => b.StationType), Is.EquivalentTo(new[]
+        {
+            StationType.Military, StationType.RangerBase, StationType.Trade, StationType.Science
+        }));
         Assert.That(ResearchRules.BranchForStation(tree, StationType.RangerBase).Id, Is.EqualTo("research_branch_ranger_base"));
+        Assert.That(ResearchRules.BranchForStation(tree, StationType.Medical), Is.Null);
+
+        var missions = tree.Branches.Single(b => b.ScienceOnly);
+        Assert.That(missions.Id, Is.EqualTo("research_branch_missions"));
+        Assert.That(missions.StationType, Is.EqualTo(StationType.Science));
+        foreach (var stationType in new[] { StationType.Military, StationType.RangerBase, StationType.Trade, StationType.Medical })
+            Assert.That(ResearchRules.CanAccessUpgrade(tree, stationType, missions.Nodes[0].Upgrade), Is.False);
+
         foreach (var branch in tree.Branches)
         {
             Assert.That(ResearchRules.CanAccessUpgrade(tree, branch.StationType, branch.Nodes[0].Upgrade), Is.True);

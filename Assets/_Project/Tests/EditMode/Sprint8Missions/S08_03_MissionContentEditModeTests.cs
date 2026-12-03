@@ -5,7 +5,7 @@ using UnityEditor;
 
 public sealed class S08_03_MissionContentEditModeTests
 {
-    private const string Root = "Assets/_Project/Content/Configs/";
+    private const string TemplateRoot = "Assets/_Project/Content/Configs/Mission/MissionTemplates/";
     private static readonly HashSet<string> SupportedTokens = new()
     {
         "sourceSystem", "sourcePlanet", "targetSystem", "targetPlanet", "itemName",
@@ -18,7 +18,7 @@ public sealed class S08_03_MissionContentEditModeTests
     [TestCase("mission_route_improve_01.asset", MissionType.RouteSearch)]
     public void ActiveMissionTemplate_HasObjectiveAndOutcomeCopy(string file, MissionType type)
     {
-        string path = Root + "MissionTemplates/" + file;
+        string path = TemplateRoot + file;
         var template = AssetDatabase.LoadAssetAtPath<MissionTemplateConfig>(path);
         Assert.That(template, Is.Not.Null, path);
         Assert.That(template.MissionType, Is.EqualTo(type), path);
@@ -47,7 +47,7 @@ public sealed class S08_03_MissionContentEditModeTests
     [Test]
     public void BattleGameplayConfig_HasSeparateDefenseAndLiberationText()
     {
-        var text = AssetDatabase.LoadAssetAtPath<MissionGameplayConfig>(Root + "Mission/MissionTemplates/mission_gameplay_01.asset");
+        var text = AssetDatabase.LoadAssetAtPath<MissionGameplayConfig>(TemplateRoot + "mission_gameplay_01.asset");
         Assert.That(text, Is.Not.Null);
         Assert.That(text.DefenseTitlePattern, Is.Not.Empty);
         Assert.That(text.LiberationTitlePattern, Is.Not.Empty);

@@ -1,5 +1,7 @@
 using NUnit.Framework;
 using System.IO;
+using UnityEditor;
+using UnityEngine;
 
 public sealed class S04_04_T07_CombatUiAndroidReadabilityTests
 {
@@ -26,38 +28,21 @@ public sealed class S04_04_T07_CombatUiAndroidReadabilityTests
     [Test]
     public void CombatHudPrefab_HasTouchReadablePanels()
     {
-        string prefabText =
-            ReadProjectFile(
-                "Assets/_Project/Prefabs/Hud/PF_SystemHudBottomRoot.prefab");
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+            "Assets/_Project/Prefabs/Hud/PF_SystemHudBottomRoot.prefab");
+        var threats = new SerializedObject(prefab.GetComponent<SystemPlayerThreatListHud2A>());
+        var weapons = new SerializedObject(prefab.GetComponent<SystemPlayerWeaponListHud2A>());
 
-        Assert.IsTrue(
-            prefabText.Contains("m_Name: PlayerThreatListPanel"),
-            "Combat HUD must have right threat list panel.");
-
-        Assert.IsTrue(
-            prefabText.Contains("m_Name: PlayerWeaponListPanel"),
-            "Combat HUD must have left player weapon list panel.");
-
-        Assert.IsTrue(
-            prefabText.Contains("headerHeight: 48"),
-            "Combat HUD panel headers must be touch-readable.");
-
-        Assert.IsTrue(
-            prefabText.Contains("rowHeight: 40"),
-            "Combat HUD rows must be touch-readable.");
-
-        Assert.IsTrue(
-            prefabText.Contains("m_SizeDelta: {x: 500, y: 260}") &&
-            prefabText.Contains("m_SizeDelta: {x: 500, y: 180}"),
-            "Combat HUD panels must be wide enough for Russian text.");
-
-        Assert.IsTrue(
-            prefabText.Contains("threatRowsText: {fileID: 9100044}"),
-            "Threat list must use authored clickable text rows.");
-
-        Assert.IsTrue(
-            prefabText.Contains("rowsText: {fileID: 9200404}"),
-            "Weapon list must use authored clickable text rows.");
+        Assert.That(threats.FindProperty("panelRoot").objectReferenceValue.name, Is.EqualTo("PlayerThreatListPanel"));
+        Assert.That(weapons.FindProperty("panelRoot").objectReferenceValue.name, Is.EqualTo("PlayerWeaponListPanel"));
+        Assert.That(threats.FindProperty("headerHeight").floatValue, Is.GreaterThanOrEqualTo(48f));
+        Assert.That(weapons.FindProperty("headerHeight").floatValue, Is.GreaterThanOrEqualTo(48f));
+        Assert.That(threats.FindProperty("rowHeight").floatValue, Is.GreaterThanOrEqualTo(40f));
+        Assert.That(weapons.FindProperty("rowHeight").floatValue, Is.GreaterThanOrEqualTo(40f));
+        Assert.That(threats.FindProperty("threatRowsText").objectReferenceValue, Is.Not.Null);
+        Assert.That(weapons.FindProperty("rowsText").objectReferenceValue, Is.Not.Null);
+        Assert.That(threats.FindProperty("rowsButton").objectReferenceValue, Is.Not.Null);
+        Assert.That(weapons.FindProperty("rowsButton").objectReferenceValue, Is.Not.Null);
     }
 
     [Test]

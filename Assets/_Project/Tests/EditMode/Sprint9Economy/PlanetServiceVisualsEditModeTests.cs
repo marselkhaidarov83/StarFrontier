@@ -95,13 +95,14 @@ public sealed class PlanetServiceVisualsEditModeTests
         foreach (var image in new[] { repair.Header, fuel.Header, market.Header })
         {
             Assert.That(image.preserveAspect, Is.True);
-            Assert.That(image.rectTransform.anchoredPosition, Is.EqualTo(new Vector2(0, -194)));
+            Assert.That(image.rectTransform.anchoredPosition, Is.EqualTo(new Vector2(0, -214f)));
             Assert.That(image.rectTransform.sizeDelta.x, Is.EqualTo(1440));
             Assert.That(image.rectTransform.sizeDelta.y, Is.EqualTo(640).Within(.1f));
         }
         var work = repairRoot.transform.Find("SharedRepairLayout/RepairWorkspace").GetComponent<RectTransform>();
-        Assert.That(work.offsetMax.y, Is.EqualTo(-834).Within(.1f));
-        Assert.That(work.offsetMin.y, Is.EqualTo(142));
+        var hero = repair.Header.rectTransform;
+        Assert.That(work.offsetMax.y, Is.EqualTo(hero.anchoredPosition.y - hero.rect.height).Within(.1f));
+        Assert.That(work.offsetMin.y, Is.EqualTo(212f));
     }
     [Test] public void StackedHangar_ReservesSideMenusAndPinsHorizontalInventoryToTheBottom()
     {
@@ -145,6 +146,24 @@ public sealed class PlanetServiceVisualsEditModeTests
         var last = (RectTransform)scroll.content.Find("Item_4");
         Assert.That(last.anchoredPosition.y, Is.EqualTo(first.anchoredPosition.y).Within(.1f));
         Assert.That(last.anchoredPosition.x, Is.GreaterThan(scroll.viewport.rect.width - last.rect.width));
+        Assert.That(first.rect.height, Is.GreaterThan(162f));
+
+        var hold = (RectTransform)inventory.Find("Hold");
+        var warehouse = (RectTransform)inventory.Find("Warehouse");
+        var repair = (RectTransform)inventory.Find("RepairInventory");
+        var install = (RectTransform)inventory.Find("Install");
+        Assert.That(warehouse.anchoredPosition.x, Is.GreaterThan(hold.anchoredPosition.x + hold.rect.width));
+        float tabsRight = warehouse.anchoredPosition.x + warehouse.rect.width;
+        Assert.That(repair.anchoredPosition.x - tabsRight, Is.GreaterThanOrEqualTo(55.9f));
+        var divider = (RectTransform)inventory.Find("InventoryControlsDivider");
+        Assert.That(divider.anchoredPosition.x + divider.rect.width * .5f,
+            Is.EqualTo((tabsRight + repair.anchoredPosition.x) * .5f).Within(.1f));
+        Assert.That(install.anchoredPosition.x, Is.GreaterThan(repair.anchoredPosition.x + repair.rect.width));
+        Assert.That(warehouse.anchoredPosition.y, Is.EqualTo(hold.anchoredPosition.y));
+        Assert.That(repair.anchoredPosition.y, Is.EqualTo(hold.anchoredPosition.y));
+        Assert.That(install.anchoredPosition.y, Is.EqualTo(hold.anchoredPosition.y));
+        var list = (RectTransform)scroll.transform;
+        Assert.That(list.anchoredPosition.y - list.rect.height, Is.GreaterThan(hold.anchoredPosition.y));
 
         float inventoryHeight = inventory.rect.height;
         var hull = (RectTransform)ship.Find("ShipLoadout/Viewport/Content/ShipSlots/Slot_0");
@@ -176,7 +195,7 @@ public sealed class PlanetServiceVisualsEditModeTests
         Assert.That(vacant.r, Is.GreaterThan(vacant.b));
         Assert.That(vacant.g, Is.GreaterThan(vacant.b));
         Assert.That(title.text, Is.EqualTo("Оружие дальнего боя"));
-        Assert.That(title.fontSize, Is.EqualTo(25));
+        Assert.That(title.fontSize, Is.EqualTo(32f));
         Assert.That(title.textWrappingMode, Is.EqualTo(TextWrappingModes.Normal));
     }
 
@@ -191,12 +210,15 @@ public sealed class PlanetServiceVisualsEditModeTests
         int selections = 0, equips = 0, removals = 0, installedRepairs = 0, inventoryRepairs = 0;
         view.BuildLoadout(null, null, _ => selections++, _ => { }, _ => selections++, () => equips++, () => removals++,
             () => installedRepairs++, repairInventory: () => inventoryRepairs++);
-        if (inventory) view.SetChoice(0, "Двигатель", null, true, details, "engine", (80, 100));
-        else view.SetSlot(ShipLoadoutRules.FirstComponentSlot, "", null, true, true, details, "engine", equipmentName: "Двигатель", durability: (80, 100));
+        if (inventory) view.SetChoice(0, "Двигатель", null, true, details, "engine", (80, 100), level: 8);
+        else view.SetSlot(ShipLoadoutRules.FirstComponentSlot, "", null, true, true, details, "engine", equipmentName: "Двигатель", durability: (80, 100), level: 8);
         view.SetLoadoutActions(occupied, false, !inventory, "", "", 40, 0, 80, 100, true);
 
         string name = inventory ? "Item_0" : "Slot_" + ShipLoadoutRules.FirstComponentSlot;
         var button = System.Array.Find(root.GetComponentsInChildren<Button>(true), x => x.name == name);
+        Assert.That(button.transform.Find("LevelStars").gameObject.activeSelf, Is.True);
+        var cardFill = (RectTransform)button.transform.Find("DurabilityTrack/Fill");
+        Assert.That(cardFill.anchorMax.x, Is.EqualTo(.8f).Within(.001f));
         if (inventory) Assert.That(button.transform.Find("Label").gameObject.activeSelf, Is.False);
         var modal = root.transform.Find("SharedRepairLayout/EquipmentModal");
         button.onClick.Invoke();

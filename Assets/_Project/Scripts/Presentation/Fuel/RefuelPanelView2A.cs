@@ -1,6 +1,11 @@
+using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+
+[Flags]
+public enum RefuelTankAction { None = 0, Remove = 1, Install = 2, Replace = 4, ToWarehouse = 8, ToCargo = 16 }
 
 /// <summary>One shared refuelling layout for both landed planets and stations.</summary>
 public sealed class RefuelPanelView2A : MonoBehaviour
@@ -8,6 +13,23 @@ public sealed class RefuelPanelView2A : MonoBehaviour
     private const float TopHud = 214f;
     private const float BottomHud = 212f;
     private RectTransform _screen, _work, _left, _right, _shipArea, _sliderArea, _handleArea;
+    private RectTransform _tankContent;
+    private ScrollRect _tankScroll;
+    private readonly Button[] _tankTabs = new Button[3];
+    private readonly List<MarketCardView2A> _tankViews = new();
+    private readonly (RefuelTankAction Action, string Label)[] _actions =
+    {
+        (RefuelTankAction.Remove, "Снять"), (RefuelTankAction.Install, "Установить"),
+        (RefuelTankAction.Replace, "Заменить"), (RefuelTankAction.ToWarehouse, "На склад"),
+        (RefuelTankAction.ToCargo, "В трюм")
+    };
+    private readonly Button[] _tankActions = new Button[5];
+    private RectTransform _actionsPanel;
+    private EquipmentInfoWindow2A _equipmentInfo;
+    private string _lastClickedTank;
+    private TMP_Text _warehouseLabel, _emptyTanks, _tankTemplate;
+    private Action<int> _selectTank;
+    private int _activeTankSource = -1;
     private TMP_Text _levelLabel, _maximum, _zero;
     private Image _buttonImage;
     private TMP_Text _buttonLabel;
@@ -15,6 +37,8 @@ public sealed class RefuelPanelView2A : MonoBehaviour
     private Sprite _lastHeader;
     private bool _warningVisible, _disposed;
     public bool IsReady => !_disposed && _screen != null && _work != null && _left != null && _right != null &&
+        _tankScroll != null && _tankContent != null && _emptyTanks != null && _warehouseLabel != null &&
+        _tankTabs[0] != null && _tankTabs[1] != null && _tankTabs[2] != null &&
         _shipArea != null && _sliderArea != null && _handleArea != null && Header != null && Ship != null &&
         FuelOverlay != null && Slider != null && Refuel != null && _buttonImage != null && _buttonLabel != null &&
         Level != null && Amount != null && Cost != null && Warning != null && _levelLabel != null &&
@@ -30,7 +54,8 @@ public sealed class RefuelPanelView2A : MonoBehaviour
     public Button Refuel { get; private set; }
     public RectTransform TankColumn => _right;
 
-    public void Build(TMP_Text template, Sprite sliderKnob = null)
+    public void Build(TMP_Text template, Sprite sliderKnob = null, Action<int> selectSource = null,
+        Action<int> selectTank = null, Action<RefuelTankAction> tankAction = null)
     {
         if (_disposed || _screen != null) return;
         // Retire the old fuel controls while retaining the existing scene entry point.
@@ -48,7 +73,7 @@ public sealed class RefuelPanelView2A : MonoBehaviour
         CardTrim(_left, "CardTopTrim", true); CardTrim(_left, "CardLeftTrim", false);
         var tankCard = Picture(_work, "TankColumn", MissionPanelStyle2A.CardBackground);
         _right = tankCard.rectTransform; MissionPanelStyle2A.Frame(tankCard, MissionPanelStyle2A.CardAccent);
-        // Intentionally empty. Tank equipment is scheduled for Sprint 9.
+        BuildTankColumn(template, selectSource, selectTank, tankAction);
         _levelLabel = Text(_left, template, "FuelLevelLabel", "Уровень топлива");
         Level = Text(_left, template, "FuelLevel", string.Empty); Level.alignment = TextAlignmentOptions.Right;
         _shipArea = Rect(_left, "ShipPreview");
@@ -97,6 +122,101 @@ public sealed class RefuelPanelView2A : MonoBehaviour
         RefreshLayout();
     }
 
+    private void BuildTankColumn(TMP_Text template, Action<int> selectSource, Action<int> selectTank,
+        Action<RefuelTankAction> tankAction)
+    {
+        _tankTemplate = template;
+        string[] labels = { "Корабль", "Трюм", "Планета" };
+        for (int i = 0; i < labels.Length; i++)
+        {
+            int source = i;
+            var tab = ResearchPanelUi2A.Button(_right, template, "TankSource_" + i, labels[i], out var label);
+            label.textWrappingMode = TextWrappingModes.NoWrap;
+            label.margin = new Vector4(2, 2, 2, 2);
+            label.fontSizeMin = 18f;
+            label.fontSizeMax = 28f;
+            tab.onClick.AddListener(() => selectSource?.Invoke(source));
+            _tankTabs[i] = tab;
+            if (i == 2) _warehouseLabel = label;
+        }
+        _tankScroll = ResearchPanelUi2A.Scroll(_right, "TankList", false, out _tankContent);
+        _emptyTanks = ResearchPanelUi2A.Text(_tankContent, template, "EmptyTanks", "Топливных баков нет");
+        _emptyTanks.alignment = TextAlignmentOptions.Center;
+        _emptyTanks.gameObject.AddComponent<LayoutElement>().preferredHeight = 72f;
+        _actionsPanel = Rect(_right, "TankActions");
+        for (int i = 0; i < _actions.Length; i++)
+        {
+            var (action, actionLabel) = _actions[i];
+            var button = ResearchPanelUi2A.Button(_actionsPanel, template, action.ToString(), actionLabel, out var label);
+            label.textWrappingMode = TextWrappingModes.NoWrap;
+            label.margin = new Vector4(2, 0, 2, 0);
+            label.fontSizeMin = 16f;
+            label.fontSizeMax = 26f;
+            button.onClick.AddListener(() => tankAction?.Invoke(action));
+            _tankActions[i] = button;
+            button.gameObject.SetActive(false);
+        }
+        _equipmentInfo = new EquipmentInfoWindow2A(_screen, template);
+        _selectTank = selectTank;
+    }
+
+    public void SetTanks(int source, IReadOnlyList<MarketCardData2A> cards, int selected, bool atStation)
+    {
+        if (!IsReady) return;
+        _warehouseLabel.SetText(atStation ? "Станция" : "Планета");
+        for (int i = 0; i < _tankTabs.Length; i++)
+            _tankTabs[i].image.color = i == source ? MissionPanelStyle2A.ActionBackground : MissionPanelStyle2A.CardBackground;
+
+        while (_tankViews.Count < cards.Count)
+        {
+            int index = _tankViews.Count;
+            var rect = Rect(_tankContent, "Tank_" + index);
+            var view = rect.gameObject.AddComponent<MarketCardView2A>();
+            view.Build(_tankTemplate, key =>
+            {
+                _lastClickedTank = key;
+                _selectTank?.Invoke(index);
+            }, _equipmentInfo.Open, showPrice: false, canShowInfo: key => key == _lastClickedTank);
+            _tankViews.Add(view);
+        }
+        for (int i = 0; i < _tankViews.Count; i++)
+        {
+            var view = _tankViews[i];
+            view.gameObject.SetActive(i < cards.Count);
+            if (i < cards.Count) view.Bind(cards[i], i == selected);
+        }
+        _emptyTanks.gameObject.SetActive(cards.Count == 0);
+        if (_activeTankSource != source || selected < 0 || _lastClickedTank != cards[selected].Key)
+            ResetTankClick();
+        else if (_equipmentInfo.IsOpen)
+            _equipmentInfo.Bind(cards[selected]);
+
+        if (_activeTankSource != source)
+        {
+            _activeTankSource = source;
+            _tankScroll.StopMovement();
+            _tankScroll.verticalNormalizedPosition = 1f;
+        }
+    }
+
+    public void SetTankActions(RefuelTankAction visible, RefuelTankAction available)
+    {
+        for (int i = 0; i < _actions.Length; i++)
+        {
+            var button = _tankActions[i];
+            var action = _actions[i].Action;
+            button.gameObject.SetActive((visible & action) != 0);
+            button.interactable = (available & action) != 0;
+            MissionPanelStyle2A.Action(button, button.interactable);
+        }
+    }
+
+    public void ResetTankClick()
+    {
+        _lastClickedTank = null;
+        _equipmentInfo?.Close();
+    }
+
     public void SetSprites(Sprite header, Sprite ship)
     {
         if (!IsReady) return;
@@ -130,7 +250,12 @@ public sealed class RefuelPanelView2A : MonoBehaviour
         _warningVisible = visible;
         RefreshLayout();
     }
-    private void OnDestroy() { _disposed = true; }
+    private void OnDestroy()
+    {
+        _disposed = true;
+        _equipmentInfo?.Dispose();
+    }
+    private void OnDisable() => ResetTankClick();
     private void LateUpdate()
     {
         if (IsReady && (_lastSize != _screen.rect.size || _lastHeader != Header.sprite)) RefreshLayout();
@@ -153,6 +278,26 @@ public sealed class RefuelPanelView2A : MonoBehaviour
         float cardHeight = Mathf.Max(0, workHeight - 2 * margin);
         Place(_left, margin, margin, leftWidth, cardHeight);
         Place(_right, margin + leftWidth + gap, margin, rightWidth, cardHeight);
+        const float columnPadding = 10f, buttonGap = 6f;
+        float buttonHeightRight = Mathf.Clamp(cardHeight * .11f, 32f, 54f);
+        float columnWidth = Mathf.Max(0, rightWidth - 2 * columnPadding);
+        float listTop = columnPadding + _tankTabs.Length * (buttonHeightRight + buttonGap);
+        int actionRows = 0;
+        foreach (var button in _tankActions)
+            if (button.gameObject.activeSelf) actionRows++;
+        float actionsHeight = actionRows == 0 ? 0 : actionRows * (buttonHeightRight + buttonGap) - buttonGap;
+        float actionsTop = Mathf.Max(listTop, cardHeight - columnPadding - actionsHeight);
+        for (int i = 0; i < _tankTabs.Length; i++)
+            Place((RectTransform)_tankTabs[i].transform, columnPadding,
+                columnPadding + i * (buttonHeightRight + buttonGap), columnWidth, buttonHeightRight);
+        Place((RectTransform)_tankScroll.transform, columnPadding, listTop, columnWidth,
+            Mathf.Max(0, actionsTop - listTop - (actionRows > 0 ? buttonGap : 0)));
+        Place(_actionsPanel, columnPadding, actionsTop, columnWidth, actionsHeight);
+        int row = 0;
+        foreach (var button in _tankActions)
+            if (button.gameObject.activeSelf)
+                Place((RectTransform)button.transform, 0, row++ * (buttonHeightRight + buttonGap), columnWidth, buttonHeightRight);
+        if (_equipmentInfo.IsOpen) _equipmentInfo.Layout();
         float padding = Mathf.Min(34, leftWidth * .06f), line = 48;
         float valueWidth = Mathf.Min(230, leftWidth * .4f);
         Place(_levelLabel.rectTransform, padding, padding, Mathf.Max(0, leftWidth - 2 * padding - valueWidth), line);

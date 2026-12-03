@@ -137,6 +137,10 @@ public sealed class Stage2A_S06_04_T08_WarMapUiVerificationTests
             ReadProjectFile(
                 "Assets/_Project/Scripts/Presentation/Galaxy/Camera/GalaxyMapViewFitter.cs");
 
+        string screenMetricsText =
+            ReadProjectFile(
+                "Assets/_Project/Scripts/Presentation/Galaxy/Camera/GalaxyMapScreenMetrics2A.cs");
+
         string cameraText =
             ReadProjectFile(
                 "Assets/_Project/Scripts/Presentation/Galaxy/Camera/MapCameraController2A.cs");
@@ -144,7 +148,10 @@ public sealed class Stage2A_S06_04_T08_WarMapUiVerificationTests
         Assert.That(sceneText, Does.Contain("useSafeArea: 1"));
         Assert.That(sceneText, Does.Contain("SystemHudSafeAreaAdapter2A"));
 
-        Assert.That(viewFitterText, Does.Contain("Screen.safeArea"));
+        Assert.That(viewFitterText, Does.Contain("? GalaxyMapScreenMetrics2A.SafeArea"),
+            "The map fitter must use the shared safe area when enabled.");
+        Assert.That(screenMetricsText, Does.Contain("?? Screen.safeArea"),
+            "The shared screen metrics must use the device safe area when no override is set.");
 
         Assert.That(cameraText, Does.Contain("EnhancedTouchSupport.Enable"));
         Assert.That(cameraText, Does.Contain("HandleTouchDrag"));

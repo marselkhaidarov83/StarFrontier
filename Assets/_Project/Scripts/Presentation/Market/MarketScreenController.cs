@@ -112,7 +112,7 @@ public class MarketScreenController : CustomMonoBehaviour
         bool canTransfer = sell != null && !sell.Hull && !sell.Locked &&
             _market.CanTransfer(sell.Id, sell.Equipment, !_warehouse, sell.Equipment ? 1 : _saleQuantity);
         string buyInfo = buy == null ? "Выбери товар на рынке" : "";
-        string sellInfo = sell == null ? "Выбери предмет" : sell.Locked ? "Миссионный груз" : "";
+        string sellInfo = sell?.Locked == true ? "Миссионный груз" : "";
         _view.SetPurchase(buy != null && !buy.Equipment && !buy.Component, _purchaseQuantity, _purchaseMaximum, totalPrice);
         _view.SetSale(sell != null && !sell.Equipment, _saleQuantity, _saleMaximum, salePrice);
         _view.SetActions(buyInfo, sellInfo, canBuy, canSell, canTransfer);
@@ -174,14 +174,9 @@ public class MarketScreenController : CustomMonoBehaviour
         if (item.IsComponent)
         {
             var component = _config.GetItemConfigById(item.ComponentConfigId) as ShipEquipmentConfig;
-            return new MarketCardData2A { Key = "module:" + item.InstanceId, Id = item.InstanceId,
-                Title = component != null ? component.DisplayName : item.ComponentConfigId, Icon = component?.Icon,
-                Info = HangarScreenController.ComponentInfo(item, component),
-                Level = component?.Level ?? 0, LevelColor = LevelColor(component?.Level ?? 1),
-                Component = true, Equipment = true, Quantity = 1, Price = _market.EquipmentPrice(item, buy),
-                CargoSize = item.RolledStats.CargoSize, CurrentDurability = item.CurrentDurability,
-                MaximumDurability = item.MaximumDurability,
-                CategoryKey = MarketScreenRules2A.ComponentCategory(component?.Slot), CategoryTitle = "Модули" };
+            var card = MarketCardData2A.ForComponent(item, component, LevelColor(component?.Level ?? 1));
+            card.Price = _market.EquipmentPrice(item, buy);
+            return card;
         }
         var config = _config.GetWeaponConfigById(item.WeaponConfigId);
         WeaponType type = config != null ? config.WeaponType : item.RolledStats.WeaponType;

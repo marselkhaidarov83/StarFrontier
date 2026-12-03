@@ -16,13 +16,13 @@ public sealed class S05_04_NpcIdentificationAndStatusPanelTests
 
         Assert.IsTrue(
             binderText.Contains("GetAllyConfigById(npc.ConfigId)") &&
-            binderText.Contains("return allyConfig.MapSprite"),
-            "Ally NPC identity must be shown through AllyConfig.MapSprite.");
+            binderText.Contains("allyConfig.HullGroup?.Resolve(npc.InstalledHull?.ConfigId)?.Icon"),
+            "Ally NPC identity must use the installed hull's icon resolved through AllyConfig.HullGroup.");
 
         Assert.IsTrue(
             binderText.Contains("GetEnemyConfigById(npc.ConfigId)") &&
-            binderText.Contains("return enemyConfig.CombatSprite"),
-            "Enemy NPC identity must be shown through EnemyConfig.CombatSprite.");
+            binderText.Contains("enemyConfig.HullGroup?.Resolve(npc.InstalledHull?.ConfigId)?.Icon"),
+            "Enemy NPC identity must use the installed hull's icon resolved through EnemyConfig.HullGroup.");
 
         Assert.IsTrue(
             binderText.Contains("GetPirateConfigById(npc.ConfigId)") &&

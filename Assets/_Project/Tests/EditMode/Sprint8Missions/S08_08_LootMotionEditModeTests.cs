@@ -219,6 +219,7 @@ public sealed class S08_08_LootMotionEditModeTests
     [Test]
     public void OverloadFeedbackExplainsWhyFlightIsBlocked()
     {
+        _state.Player.GetActiveShip().CargoCapacity = 2;
         string message = null;
         Bootstrapper.Instance.ServiceRegistry.Get<SimpleEventBus>()
             .Subscribe<SpaceLootFeedbackEvent2A>(e => message = e.Message);
@@ -246,6 +247,9 @@ public sealed class S08_08_LootMotionEditModeTests
             foreach (string id in new[] { "weapon-instance-1", "weapon-instance-2" })
                 ship.CargoEquipment.Add(new SystemNpcWeaponRuntimeState
                     { InstanceId = id, WeaponConfigId = _heavyWeapon.Id });
+            int goodsVolume = 5 * _astralite.CargoSize;
+            int weaponVolume = _heavyWeapon.CargoSize;
+            int installedGrabberVolume = ShipLoadoutRules.Component(ship, ShipComponentSlot.Grabber).RolledStats.CargoSize;
             cargo.Toggle();
             Transform panel = canvasHost.transform.Find("PlayerCargoPanel");
             Assert.That(panel, Is.Not.Null);
@@ -255,7 +259,8 @@ public sealed class S08_08_LootMotionEditModeTests
                 Is.EqualTo(template.Find("HeaderBackground").GetComponent<Image>().color));
             Transform cards = panel.Find("Viewport/Cards");
             Assert.That(cards.childCount, Is.EqualTo(3));
-            Assert.That(panel.Find("HeaderText").GetComponent<TMP_Text>().text, Is.EqualTo("ТРЮМ (33 / 100)"));
+            Assert.That(panel.Find("HeaderText").GetComponent<TMP_Text>().text,
+                Is.EqualTo($"ТРЮМ ({goodsVolume + 2 * weaponVolume + installedGrabberVolume} / 100)"));
             Assert.That(panel.Find("CargoSummary"), Is.Null);
             Assert.That(panel.Find("SelectedCargoVolume"), Is.Null);
             Assert.That(cards.Find("CargoCard_0/Count").GetComponent<TMP_Text>().text, Is.EqualTo("Кол-во 5"));
@@ -283,11 +288,12 @@ public sealed class S08_08_LootMotionEditModeTests
                 Is.EqualTo(Vector2.one));
             Assert.That(cards.Find("CargoCard_0/Icon").GetComponent<Image>().sprite, Is.SameAs(_astralite.Icon));
             Assert.That(cards.Find("CargoCard_0/Volume").GetComponent<TMP_Text>().text,
-                Is.EqualTo("5"));
+                Is.EqualTo(goodsVolume.ToString()));
             for (int i = 1; i <= 2; i++)
             {
                 Assert.That(cards.Find("CargoCard_" + i + "/Count").GetComponent<TMP_Text>().text, Is.EqualTo("Кол-во 1"));
-                Assert.That(cards.Find("CargoCard_" + i + "/Volume").GetComponent<TMP_Text>().text, Is.EqualTo("14"));
+                Assert.That(cards.Find("CargoCard_" + i + "/Volume").GetComponent<TMP_Text>().text,
+                    Is.EqualTo(weaponVolume.ToString()));
                 Assert.That(cards.Find("CargoCard_" + i + "/Icon").GetComponent<Image>().sprite,
                     Is.SameAs(_heavyWeapon.Icon));
             }
@@ -656,12 +662,16 @@ public sealed class S08_08_LootMotionEditModeTests
         int credits = _state.Player.Credits;
         int diamonds = _state.Player.Diamonds;
         ship.EquippedWeaponIds.Add("installed-weapon");
+        var installedGrabber = ShipLoadoutRules.Component(ship, ShipComponentSlot.Grabber);
+        int installedVolume = installedGrabber.RolledStats.CargoSize;
+        int loadedVolume = installedVolume + 5 * _astralite.CargoSize;
 
         Assert.That(_loot.TryDebugAddAstralite(out _), Is.True);
         Assert.That(_inventory.GetItemCount(_astralite.Id), Is.EqualTo(5));
-        Assert.That(_inventory.GetFreeCargo(), Is.EqualTo(-3));
+        Assert.That(_inventory.GetFreeCargo(), Is.EqualTo(ship.CargoCapacity - loadedVolume));
+        Assert.That(_inventory.GetFreeCargo(), Is.LessThan(0));
         Assert.That(notifications, Is.EqualTo(1));
-        Assert.That(reportedMass, Is.EqualTo(5));
+        Assert.That(reportedMass, Is.EqualTo(loadedVolume));
         ship.Cargo.entries.Add(new RuntimeCargoEntryData(_astralite.Id, 1)
             { MissionRuntimeId = "mission-1" });
         ship.CargoEquipment.Add(new SystemNpcWeaponRuntimeState { InstanceId = "cargo-weapon" });
@@ -669,9 +679,10 @@ public sealed class S08_08_LootMotionEditModeTests
         Assert.That(_loot.TryDebugClearPlayerCargo(out _), Is.True);
         Assert.That(_inventory.GetItems(), Is.Empty);
         Assert.That(ship.CargoEquipment, Is.Empty);
-        Assert.That(_inventory.GetFreeCargo(), Is.EqualTo(2));
+        Assert.That(ShipLoadoutRules.Component(ship, ShipComponentSlot.Grabber), Is.SameAs(installedGrabber));
+        Assert.That(_inventory.GetFreeCargo(), Is.EqualTo(ship.CargoCapacity - installedVolume));
         Assert.That(notifications, Is.EqualTo(2));
-        Assert.That(reportedMass, Is.Zero);
+        Assert.That(reportedMass, Is.EqualTo(installedVolume));
         Assert.That(ship.EquippedWeaponIds, Is.EqualTo(new[] { "installed-weapon" }));
         Assert.That(_state.Player.Credits, Is.EqualTo(credits));
         Assert.That(_state.Player.Diamonds, Is.EqualTo(diamonds));
@@ -720,8 +731,12 @@ public sealed class S08_08_LootMotionEditModeTests
     [Test]
     public void RemovingPlayerGrabberDoesNotChangeSharedConfigOrRangerGrabber()
     {
+        var rangerGrabber = ShipLoadoutRules.Component(_ranger, ShipComponentSlot.Grabber);
+        Assert.That(rangerGrabber.ComponentConfigId, Is.EqualTo(_grabber.Id));
+        string originalConfig = JsonUtility.ToJson(_grabber);
         Assert.That(_loot.TrySetPlayerGrabberEnabled(false, out _), Is.True);
-        Assert.That(_ally.Grabber, Is.SameAs(_grabber));
+        Assert.That(JsonUtility.ToJson(_grabber), Is.EqualTo(originalConfig));
+        Assert.That(ShipLoadoutRules.Component(_ranger, ShipComponentSlot.Grabber), Is.SameAs(rangerGrabber));
         BeginPull(true);
         _loot.TickCollection(0.25f);
         Assert.That(_loot.Find("loot-1").Position.x, Is.EqualTo(43.75f).Within(0.001f));

@@ -1,3 +1,4 @@
+using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
 
@@ -6,7 +7,7 @@ public sealed class S08_08_LootContentEditModeTests
     private const string Content = "Assets/_Project/Content/Configs/";
 
     [Test]
-    public void PlayerAndEveryRangerUseOneStandardGrabber()
+    public void StarterHasNoGrabberAndRangersUseGrabbersOfTheirLevel()
     {
         var grabber = AssetDatabase.LoadAssetAtPath<ShipEquipmentConfig>(
             Content + "Market/ShipEquipment/ship_grabber_industrial_L01_01.asset");
@@ -19,7 +20,11 @@ public sealed class S08_08_LootContentEditModeTests
             Content + "Game/newGameConfig_01.asset");
         Assert.That(newGame, Is.Not.Null);
         Assert.That(newGame.StarterShipConfig, Is.Not.Null);
-        Assert.That(newGame.StarterShipConfig.Grabber, Is.SameAs(grabber));
+        Assert.That(newGame.StarterShipConfig.Level, Is.Zero);
+        Assert.That(newGame.StarterShipConfig.Grabber, Is.Null);
+        Assert.That(newGame.StarterShipConfig.HullGroup.HullConfigs, Is.Not.Empty);
+        Assert.That(newGame.StarterShipConfig.HullGroup.HullConfigs.All(hull =>
+            (hull.AvailableComponentSlots & ShipComponentSlots.Grabber) == 0), Is.True);
 
         int rangerCount = 0;
         foreach (string guid in AssetDatabase.FindAssets("t:AllyConfig",
@@ -27,11 +32,16 @@ public sealed class S08_08_LootContentEditModeTests
         {
             var ranger = AssetDatabase.LoadAssetAtPath<AllyConfig>(
                 AssetDatabase.GUIDToAssetPath(guid));
-            if (ranger == null) continue;
+            if (ranger == null || ranger.Level == 0) continue;
             rangerCount++;
-            Assert.That(ranger.Grabber, Is.SameAs(grabber), ranger.name);
+            Assert.That(ranger.Grabber, Is.Not.Null, ranger.name);
+            var group = ranger.EquipmentGroup.SlotGroups.Single(slot => slot.Slot == ShipComponentSlot.Grabber);
+            Assert.That(group.Equipment, Is.Not.Empty, ranger.name);
+            Assert.That(group.Equipment.All(item => item != null && item.Slot == ShipComponentSlot.Grabber &&
+                item.Level == ranger.Level), Is.True, ranger.name);
+            if (ranger.Level == 1) Assert.That(group.Equipment, Does.Contain(grabber), ranger.name);
         }
-        Assert.That(rangerCount, Is.GreaterThanOrEqualTo(11));
+        Assert.That(rangerCount, Is.GreaterThanOrEqualTo(10));
     }
 
     [Test]
@@ -40,7 +50,7 @@ public sealed class S08_08_LootContentEditModeTests
         foreach (string itemName in new[] { "credits", "diamonds" })
         {
             var item = AssetDatabase.LoadAssetAtPath<ItemConfig>(
-                Content + "Items/item_" + itemName + "_01.asset");
+                Content + "Market/Items/item_" + itemName + "_01.asset");
             Assert.That(item, Is.Not.Null, itemName);
             Assert.That(item.Icon, Is.Not.Null, itemName);
             Assert.That(item.ItemCategory, Is.EqualTo(ItemCategory.Currency), itemName);

@@ -26,6 +26,7 @@ public class HangarScreenController : MonoBehaviour
     private IInventoryService _inventory;
     private IConfigService _config;
     private IGameSessionService _session;
+    private SimpleEventBus _events;
     private PlanetGovernmentMissionPresenter _government;
     private HangarPanelView2A _view;
     private int _slot;
@@ -41,6 +42,7 @@ public class HangarScreenController : MonoBehaviour
         _inventory = registry.Get<IInventoryService>();
         _config = registry.Get<IConfigService>();
         _session = registry.Get<IGameSessionService>();
+        _events = registry.Get<SimpleEventBus>();
         backButton?.onClick.AddListener(Close);
 
         var legacy = GetComponent<HangarPanelView2A>() ?? gameObject.AddComponent<HangarPanelView2A>();
@@ -69,10 +71,18 @@ public class HangarScreenController : MonoBehaviour
 
     private void OnEnable()
     {
+        _events?.Subscribe<ShipEquipmentChangedEvent>(OnShipEquipmentChanged);
         _view?.ResetCardSelections();
         _message = string.Empty;
         Refresh();
         AppLog.Info(DebugLogChannel.Hangar, typeof(HangarScreenController), "Shared repair/hangar panel opened");
+    }
+
+    private void OnDisable() => _events?.Unsubscribe<ShipEquipmentChangedEvent>(OnShipEquipmentChanged);
+
+    private void OnShipEquipmentChanged(ShipEquipmentChangedEvent evt)
+    {
+        if (isActiveAndEnabled && !_busy && _hangar.GetActiveShipState()?.ShipId == evt.ShipId) Refresh();
     }
 
     public void Open()

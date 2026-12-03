@@ -4,7 +4,6 @@ using System.Linq;
 
 public sealed partial class PlanetMarketService
 {
-    private static bool IsStationMarket(MarketRuntimeData market) => market?.PlanetId?.StartsWith("station:", StringComparison.Ordinal) == true;
     private MarketHullCatalogEntry HullRule(MarketProfileConfig profile, string id) =>
         (MarketHullCatalogEntry)profile?.GetLevel(MarketLevel)?.Hulls?.Find(x => x?.Hull != null && x.Hull.Id == id)
         ?? _config.HullCatalog?.FirstOrDefault(x => x?.Hull != null && x.Hull.Id == id);
@@ -31,10 +30,10 @@ public sealed partial class PlanetMarketService
             ?? HullRule(profile, hull.ConfigId)?.NewPrice ?? 0;
         return MarketEconomyRules.EquipmentSellPrice(price, hull.CurrentDurability, hull.MaximumDurability);
     }
-    private bool CanSellStoredHull(MarketRuntimeData market, string id)
+    private bool CanSellStoredHull(string id)
     {
         var ships = State.Player.PlayerShipState;
-        if (!IsStationMarket(market) || ships?.OwnedShips == null ||
+        if (ships?.OwnedShips == null ||
             ships.OwnedShips.Any(x => x?.InstalledHull?.InstanceId == id)) return false;
         var owned = new HashSet<string>(StringComparer.Ordinal);
         foreach (var ship in ships.OwnedShips)
@@ -55,7 +54,7 @@ public sealed partial class PlanetMarketService
         if (buy && GetHullConfig(hull.ConfigId).Level > MarketLevel) return false;
         int price = HullPrice(hull, buy);
         return price > 0 && (buy ? State.Player.Credits >= price && !market.PersonalHulls.Any(x => x?.InstanceId == id)
-            : CanSellStoredHull(market, id) && (long)State.Player.Credits + price <= int.MaxValue && !market.Hulls.Any(x => x?.Hull?.InstanceId == id));
+            : CanSellStoredHull(id) && (long)State.Player.Credits + price <= int.MaxValue && !market.Hulls.Any(x => x?.Hull?.InstanceId == id));
     }
     public bool TradeHull(string id, bool buy, string operationId, long expectedRevision, out string reason, bool warehouse = false)
     {
@@ -84,7 +83,7 @@ public sealed partial class PlanetMarketService
             else
             {
                 market.PersonalHulls.Remove(hull);
-                if (ValidHullRule(rule, MarketLevel)) market.Hulls.Add(new MarketHullListing { Hull = hull, NewPrice = rule.NewPrice,
+                market.Hulls.Add(new MarketHullListing { Hull = hull, NewPrice = rule.NewPrice,
                     ExpiresAtSeconds = NextOfferExpiry(market, profile) });
             }
             State.Player.Credits += buy ? -price : price;

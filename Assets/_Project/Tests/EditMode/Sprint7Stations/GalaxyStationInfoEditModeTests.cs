@@ -51,7 +51,7 @@ public sealed class GalaxyStationInfoEditModeTests
     public void StationLine_UsesTypeOnly(StationType type, string title)
     {
         Set(_type, "stationType", type); Display(_system, new StationRuntimeState { Level = 1 });
-        Assert.That(_text.text, Is.EqualTo("Станция: " + title));
+        Assert.That(_text.text, Is.EqualTo(title));
         Assert.That(_text.color, Is.EqualTo(Color.white));
     }
     [Test] public void UnbuiltAndFirstConstruction_AreGray_UntilConstructionCompletes()

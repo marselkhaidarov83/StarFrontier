@@ -324,24 +324,32 @@ public sealed class StationVisitEditModeTests
     }
     [Test] public void StationGovernment_DoesNotRequestNewOfferOrKeepPlanetIllustration()
     {
-        var host = new GameObject("Government");
+        var host = new GameObject("Government", typeof(RectTransform));
         var title = new GameObject("Title", typeof(RectTransform), typeof(TextMeshProUGUI));
-        var hero = new GameObject("PlanetHero", typeof(RectTransform));
+        var planetSprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0f, 0f, 1f, 1f), new Vector2(.5f, .5f));
         try
         {
+            host.GetComponent<RectTransform>().sizeDelta = new Vector2(1440f, 1600f);
+            Set(_station.StationTypeConfig, "missionIllustration", null);
             _visit.TryEnter("sys", out _);
             var presenter = host.AddComponent<PlanetGovernmentMissionPresenter>();
             var screen = host.AddComponent<MissionScreenController>();
             Set(presenter, "_session", _session); Set(presenter, "_systemConfig", _systemConfig);
-            Set(presenter, "_heroFrame", hero.GetComponent<RectTransform>()); Set(presenter, "_missionScreen", screen);
+            Set(presenter, "_missionScreen", screen);
             Set(presenter, "governmentOfferTitleText", title.GetComponent<TMP_Text>());
             title.GetComponent<TMP_Text>().text = "Stale planet offer";
+            Invoke(presenter, "CreateHeroImage");
+            var illustration = host.transform.Find("GovernmentMissionHero/MissionIllustration").GetComponent<Image>();
+            illustration.sprite = planetSprite;
+            illustration.enabled = true;
+
             // No government service is supplied: requesting/generating an offer would fail this test.
             Assert.DoesNotThrow(() => presenter.CheckOffer());
             Assert.That(title.GetComponent<TMP_Text>().text, Is.Empty);
-            Assert.That(hero.activeSelf, Is.False);
+            Assert.That(illustration.sprite, Is.Null);
+            Assert.That(illustration.enabled, Is.False);
         }
-        finally { UnityEngine.Object.DestroyImmediate(host); UnityEngine.Object.DestroyImmediate(title); UnityEngine.Object.DestroyImmediate(hero); }
+        finally { UnityEngine.Object.DestroyImmediate(host); UnityEngine.Object.DestroyImmediate(title); UnityEngine.Object.DestroyImmediate(planetSprite); }
     }
 
     [TestCase(false)] [TestCase(true)]
@@ -407,19 +415,20 @@ public sealed class StationVisitEditModeTests
             Assert.That(frame.gameObject.activeSelf, Is.True);
             Assert.That(illustration.sprite, Is.SameAs(sprite));
             Assert.That(illustration.preserveAspect, Is.True);
-            Assert.That(frame.anchoredPosition.y, Is.EqualTo(-194f));
+            Assert.That(frame.anchoredPosition.y, Is.EqualTo(-214f));
             Assert.That(frame.rect.height, Is.EqualTo(640f).Within(.01f));
             Assert.That(overlay.sprite, Is.Null); Assert.That(overlay.enabled, Is.False);
             float inset = (float)typeof(MissionScreenController).GetField("_listTopInset",
                 BindingFlags.Instance | BindingFlags.NonPublic).GetValue(screen);
-            Assert.That(inset, Is.EqualTo(834f).Within(.01f));
+            Assert.That(inset, Is.EqualTo(-frame.anchoredPosition.y + frame.rect.height).Within(.01f));
             host.GetComponent<RectTransform>().sizeDelta = new Vector2(900, 1600);
             Invoke(presenter, "UpdateHeroLayout");
             Assert.That(frame.rect.height, Is.EqualTo(400f).Within(.01f));
             Set(_station.StationTypeConfig, "missionIllustration", null);
             presenter.CheckOffer();
-            Assert.That(frame.gameObject.activeSelf, Is.False);
+            Assert.That(frame.rect.height, Is.EqualTo(300f).Within(.01f));
             Assert.That(illustration.sprite, Is.Null);
+            Assert.That(illustration.enabled, Is.False);
         }
         finally
         {

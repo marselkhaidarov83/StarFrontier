@@ -13,20 +13,23 @@ public sealed class MarketCardView2A : MonoBehaviour
 
     private Image _background, _icon, _sizeBadge, _header, _footer;
     private TMP_Text _name, _quantity, _price, _size, _placeholder;
-    private bool _equipment, _hasCondition;
+    private EquipmentCardIndicators2A _indicators;
+    private bool _equipment, _hasCondition, _showPrice;
     private bool HasFooter => _equipment || _hasCondition;
     private MarketCardData2A _item;
     private bool _selected;
     private Vector2 _lastSize;
-    public void Build(TMP_Text template, Action<string> select, Action<MarketCardData2A> showInfo)
+    public void Build(TMP_Text template, Action<string> select, Action<MarketCardData2A> showInfo,
+        bool showPrice = true, Func<string, bool> canShowInfo = null)
     {
+        _showPrice = showPrice;
         _background = gameObject.AddComponent<Image>(); _background.color = MissionPanelStyle2A.CardBackground;
         MissionPanelStyle2A.Frame(_background, MissionPanelStyle2A.CardAccent);
         var button = gameObject.AddComponent<Button>(); button.targetGraphic = _background;
         button.onClick.AddListener(() =>
         {
             if (_item == null) return;
-            if (_selected) showInfo?.Invoke(_item);
+            if (canShowInfo?.Invoke(_item.Key) ?? _selected) showInfo?.Invoke(_item);
             else select?.Invoke(_item.Key);
         });
         _header = ResearchPanelUi2A.Picture(transform, "CardHeader", new Color(
@@ -41,14 +44,17 @@ public sealed class MarketCardView2A : MonoBehaviour
         _name = ResearchPanelUi2A.Text(transform, template, "Name", ""); _name.alignment = TextAlignmentOptions.Center;
         _name.maxVisibleLines = 2; _name.overflowMode = TextOverflowModes.Ellipsis;
         _quantity = ResearchPanelUi2A.Text(transform, template, "Quantity", "");
+        _quantity.alignment = TextAlignmentOptions.Right;
         _footer = ResearchPanelUi2A.Picture(transform, "CardFooter", _header.color);
         _price = ResearchPanelUi2A.Text(_footer.transform, template, "UnitPrice", "");
         _sizeBadge = ResearchPanelUi2A.Picture(transform, "CargoSizeBadge", MissionPanelStyle2A.Workspace);
         _size = ResearchPanelUi2A.Text(_sizeBadge.transform, template, "CargoSize", "");
         ResearchPanelUi2A.Stretch(_size.rectTransform); _size.alignment = TextAlignmentOptions.Center;
+        _size.textWrappingMode = TextWrappingModes.NoWrap;
         foreach (var text in new[] { _name, _quantity, _price, _size, _placeholder })
         { text.fontSize = 30; text.fontSizeMax = 30; text.fontSizeMin = 26; }
         _name.fontSize = 34; _name.fontSizeMax = 34;
+        _indicators = new EquipmentCardIndicators2A(transform);
         gameObject.AddComponent<LayoutElement>().preferredHeight = 300;
     }
     public void Bind(MarketCardData2A item, bool selected)
@@ -57,13 +63,16 @@ public sealed class MarketCardView2A : MonoBehaviour
         _selected = selected;
         _equipment = item.Equipment || item.Component;
         _hasCondition = item.MaximumDurability > 0;
+        _indicators.Bind(_equipment ? item.Level : 0, item.CurrentDurability, _equipment ? item.MaximumDurability : 0);
         GetComponent<LayoutElement>().preferredHeight = HasFooter ? 380 : 300;
         float bottomBandHeight = HasFooter ? CardBandHeight : GoodsPriceRowHeight;
-        _icon.rectTransform.offsetMin = new Vector2(ImageHorizontalPadding, bottomBandHeight + ImageVerticalPadding);
-        _icon.rectTransform.offsetMax = new Vector2(-ImageHorizontalPadding, -TitleBandHeight - ImageVerticalPadding);
-        _footer.gameObject.SetActive(HasFooter);
+        _icon.rectTransform.offsetMin = new Vector2(ImageHorizontalPadding, bottomBandHeight + _indicators.BottomInset + ImageVerticalPadding);
+        _icon.rectTransform.offsetMax = new Vector2(-ImageHorizontalPadding, -TitleBandHeight - _indicators.TopInset - ImageVerticalPadding);
+        _indicators.PlaceStars(bottomBandHeight);
+        _footer.gameObject.SetActive(HasFooter && _showPrice);
         _price.transform.SetParent(HasFooter ? _footer.transform : transform, false);
-        _price.alignment = HasFooter ? TextAlignmentOptions.Center : TextAlignmentOptions.Right;
+        _price.gameObject.SetActive(_showPrice);
+        _price.alignment = HasFooter ? TextAlignmentOptions.Center : TextAlignmentOptions.Left;
         _icon.sprite = item.Icon; _icon.enabled = item.Icon != null;
         _placeholder.gameObject.SetActive(item.Icon == null);
         _placeholder.SetText(item.Icon == null ? (_equipment ? "ОБОРУДОВАНИЕ" : "ТОВАР") : "");
@@ -71,7 +80,8 @@ public sealed class MarketCardView2A : MonoBehaviour
         _name.color = Color.white;
         _quantity.gameObject.SetActive(!_equipment);
         _quantity.SetText(_equipment ? "" : item.Quantity + " ед.");
-        _price.SetText(item.Locked ? "Задание" : item.Price > 0 ? item.Price.ToString("N0") + " кр." : "—");
+        if (_showPrice)
+            _price.SetText(item.Locked ? "Задание" : item.Price > 0 ? item.Price.ToString("N0") + " кр." : "—");
         _sizeBadge.gameObject.SetActive(!item.Hull);
         _size.SetText(item.Hull ? string.Empty : item.CargoSize.ToString());
         _background.color = item.Level > 0
@@ -92,21 +102,21 @@ public sealed class MarketCardView2A : MonoBehaviour
     {
         var root = (RectTransform)transform; _lastSize = root.rect.size;
         float w = root.rect.width, h = root.rect.height; if (w <= 0 || h <= 0) return;
-        ResearchPanelUi2A.Place(_header.rectTransform, 0, 0, w, TitleBandHeight);
-        float badge = Mathf.Min(58, w * .2f);
-        // Keep the full title width; put the volume badge in the image corner.
+        float titleTop = _indicators.TopInset;
+        ResearchPanelUi2A.Place(_header.rectTransform, 0, 0, w, TitleBandHeight + titleTop);
+        float badge = Mathf.Min(58f, w * .2f);
         float titleMargin = 8;
-        ResearchPanelUi2A.Place(_name.rectTransform, titleMargin, 3, w - 2 * titleMargin, TitleBandHeight - 6);
-        ResearchPanelUi2A.Place(_sizeBadge.rectTransform, w - badge - 8, TitleBandHeight + 4, badge, 48);
+        ResearchPanelUi2A.Place(_name.rectTransform, titleMargin, titleTop + 3, w - 2 * titleMargin, TitleBandHeight - 6);
         float bodyCenter = h * .5f;
         ResearchPanelUi2A.Place(_placeholder.rectTransform, 12, bodyCenter - 24, w - 24, 48);
-        ResearchPanelUi2A.Place(_quantity.rectTransform, 12, h - (HasFooter ? 102 : GoodsPriceRowHeight), (w - 32) * .42f, 44);
+        float quantityWidth = Mathf.Max(0, (w - 32) * .36f);
+        float quantityX = w - quantityWidth - 12;
+        float badgeRight = _equipment ? w - 8 : quantityX - 4;
+        float bottomBandHeight = HasFooter ? CardBandHeight : GoodsPriceRowHeight;
+        ResearchPanelUi2A.Place(_sizeBadge.rectTransform, badgeRight - badge, h - (bottomBandHeight + 48f) / 2f, badge, 48);
+        ResearchPanelUi2A.Place(_quantity.rectTransform, quantityX, h - bottomBandHeight, quantityWidth, 44);
         ResearchPanelUi2A.Place(_footer.rectTransform, 0, h - CardBandHeight, w, CardBandHeight);
-        if (HasFooter) ResearchPanelUi2A.Place(_price.rectTransform, 8, 4, w - 16, 52);
-        else
-        {
-            float priceX = 20 + (w - 32) * .42f;
-            ResearchPanelUi2A.Place(_price.rectTransform, priceX, h - GoodsPriceRowHeight, w - priceX - 12, 44);
-        }
+        if (HasFooter) ResearchPanelUi2A.Place(_price.rectTransform, 8, 4, _item.Hull ? w - 16 : w - badge - 20, 52);
+        else ResearchPanelUi2A.Place(_price.rectTransform, 12, h - GoodsPriceRowHeight, badgeRight - badge - 16, 44);
     }
 }

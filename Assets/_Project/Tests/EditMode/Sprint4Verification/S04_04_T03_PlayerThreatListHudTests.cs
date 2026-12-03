@@ -1,5 +1,8 @@
 using NUnit.Framework;
 using System.IO;
+using System.Reflection;
+using UnityEditor;
+using UnityEngine;
 
 public sealed class S04_04_T03_PlayerThreatListHudTests
 {
@@ -162,29 +165,36 @@ public sealed class S04_04_T03_PlayerThreatListHudTests
     [Test]
     public void PlayerThreatListHud_ShowsEnemyNameWithoutDistanceNumbers()
     {
-        string text =
-            ReadProjectFile(
-                "Assets/_Project/Scripts/Presentation/HUD/SystemPlayerThreatListHud2A.cs");
+        var root = new GameObject("Threat row format test");
+        root.SetActive(false);
+        try
+        {
+            var hud = root.AddComponent<SystemPlayerThreatListHud2A>();
+            var buildRow = typeof(SystemPlayerThreatListHud2A).GetMethod(
+                "BuildThreatRowText", BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.That(buildRow, Is.Not.Null);
 
-        Assert.IsTrue(
-            text.Contains("displayName = threat.DisplayName.Trim();"),
-            "Threat rows must show the enemy display name.");
+            var threat = new SystemNpcRuntimeState
+            {
+                NpcType = SystemNpcType.Enemy,
+                DisplayName = "  Враг Дозорный  ",
+                CurrentTargetRuntimeNpcId = "ally"
+            };
+            Assert.That(buildRow.Invoke(hud, new object[] { threat }),
+                Is.EqualTo("<color=#FFFFFF>Дозорный</color>"));
 
-        Assert.IsTrue(
-            text.Contains("#FFFFFF"),
-            "Threat rows must show nearby enemies in white.");
+            threat.CurrentTargetRuntimeNpcId = null;
+            Assert.That(buildRow.Invoke(hud, new object[] { threat }),
+                Is.EqualTo("<color=#FF8585>Дозорный</color>"));
 
-        Assert.IsTrue(
-            text.Contains("#FF4A4A"),
-            "Threat rows must show enemies aiming at the player in red.");
-
-        Assert.IsTrue(
-            text.Contains("BuildEnemyStatusText"),
-            "Threat rows must show enemy hull/shield in parentheses.");
-
-        Assert.IsFalse(
-            text.Contains("Mathf.CeilToInt(distance)"),
-            "Threat rows must not show distance numbers like 49/60.");
+            threat.DisplayName = "Враг";
+            Assert.That(buildRow.Invoke(hud, new object[] { threat }),
+                Is.EqualTo("<color=#FF8585>Неизвестная цель</color>"));
+        }
+        finally
+        {
+            Object.DestroyImmediate(root);
+        }
     }
 
     [Test]
@@ -260,9 +270,13 @@ public sealed class S04_04_T03_PlayerThreatListHudTests
             prefabText.Contains("m_text: \"\\u0423\\u0413\\u0420\\u041E\\u0417\\u042B - 0\""),
             "Threat list HUD prefab must show Russian title text in the authored header.");
 
-        Assert.IsTrue(
-            prefabText.Contains("m_fontSize: 26"),
-            "Threat list row font must be large enough to read in play mode.");
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+            "Assets/_Project/Prefabs/Hud/PF_SystemHudBottomRoot.prefab");
+        var hud = new SerializedObject(prefab.GetComponent<SystemPlayerThreatListHud2A>());
+        var rowsText = hud.FindProperty("threatRowsText").objectReferenceValue;
+        Assert.That(rowsText, Is.Not.Null);
+        Assert.That(new SerializedObject(rowsText).FindProperty("m_fontSize").floatValue,
+            Is.GreaterThanOrEqualTo(26f), "Threat list row font must be large enough to read in play mode.");
 
         Assert.IsTrue(
             prefabText.Contains("weaponRangeMultiplier: 5"),

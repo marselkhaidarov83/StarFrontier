@@ -32,8 +32,8 @@ public sealed class S05_03_T08_NpcActivityVerificationTests
 
         Assert.That(
             behaviorText,
-            Does.Contain("HasUnlockedRoute"),
-            "NPC route traversal must use route availability checks.");
+            Does.Contain("if (!routeService.IsRouteUnlocked(route.Id))"),
+            "NPC route selection must reject routes that IRouteService reports as locked.");
 
         Assert.That(
             behaviorText,

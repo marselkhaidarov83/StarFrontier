@@ -11,6 +11,7 @@ public sealed partial class HangarPanelView2A
         public Button Button;
         public TMP_Text Title;
         public Image Icon;
+        public EquipmentCardIndicators2A Indicators;
         public bool SelectedByClick, Inventory;
         public string InfoKey, Info, EquipmentName;
         public (int Current, int Maximum) Durability;
@@ -24,12 +25,12 @@ public sealed partial class HangarPanelView2A
     private static readonly Color EmptySlotAccent = new Color(1f, .81f, .23f);
 
     private const float ChoiceCardHeight = 162;
+    private const float StackedChoiceCardHeight = 234;
     private const float InventoryInset = 16;
     private const float InventoryButtonHeight = 64;
-    private const float InventoryListTop = InventoryInset + InventoryButtonHeight + 8;
     private const float InventoryActionGap = 8;
-    private const float StackedInventoryHeight = InventoryListTop + ChoiceCardHeight + 8 +
-        InventoryActionGap + InventoryButtonHeight + InventoryInset;
+    private const float StackedInventoryHeight = 2 * InventoryInset + StackedChoiceCardHeight + 8 +
+        InventoryActionGap + InventoryButtonHeight;
     private const float ShipSummaryHeight = 78;
     private const float ModuleTop = 170;
     private const float HullHeight = 290;
@@ -38,9 +39,9 @@ public sealed partial class HangarPanelView2A
 
     private readonly List<LoadoutCard> _slots = new List<LoadoutCard>();
     private readonly List<LoadoutCard> _choices = new List<LoadoutCard>();
-    private RectTransform _diagram, _weaponGroup, _choiceContent;
+    private RectTransform _diagram, _weaponGroup, _choiceContent, _inventoryControlsDivider;
     private ScrollRect _loadoutScroll, _choicesScroll;
-    private float _choiceCardWidth;
+    private float _choiceCardWidth, _choiceCardHeight;
     private TMP_Text _loadoutTemplate, _summary, _status, _emptyChoices, _equipLabel;
     private TMP_Text _repairLabel, _fullRepairLabel, _inventoryRepairLabel, _storageLabel;
     private Button _cargoTab, _warehouseTab, _equip, _remove, _removeAll, _repair, _fullRepair, _inventoryRepair;
@@ -104,9 +105,12 @@ public sealed partial class HangarPanelView2A
         _warehouseTab.onClick.AddListener(() => selectStorage(true));
         _choicesScroll = ResearchPanelUi2A.Scroll(_right, "AvailableEquipment", _stacked, out _choiceContent);
         _emptyChoices = ResearchPanelUi2A.Text(_choiceContent, template, "Empty", "Нет подходящего оборудования");
-        Move(_emptyChoices, _choiceContent, _stacked ? ChoiceCardHeight : 76);
+        Move(_emptyChoices, _choiceContent, _stacked ? StackedChoiceCardHeight : 76);
         _equip = ResearchPanelUi2A.Button(_right, template, "Install", "Установить", out _equipLabel);
         _inventoryRepair = ResearchPanelUi2A.Button(_right, template, "RepairInventory", "Отремонтировать", out _inventoryRepairLabel);
+        if (_stacked)
+            _inventoryControlsDivider = ResearchPanelUi2A.Picture(_right, "InventoryControlsDivider",
+                new Color(.26f, .52f, .69f, .8f)).rectTransform;
         _equip.onClick.AddListener(() => equip());
         _inventoryRepair.onClick.AddListener(() => repairInventory?.Invoke());
 
@@ -129,7 +133,11 @@ public sealed partial class HangarPanelView2A
         icon.preserveAspect = true;
         ResearchPanelUi2A.Stretch(icon.rectTransform);
         icon.transform.SetAsFirstSibling();
-        var card = new LoadoutCard { Button = button, Title = title, Icon = icon, Inventory = inventory };
+        var card = new LoadoutCard
+        {
+            Button = button, Title = title, Icon = icon, Inventory = inventory,
+            Indicators = new EquipmentCardIndicators2A(button.transform)
+        };
         button.onClick.AddListener(() =>
         {
             if (!button.interactable || _modalCard != null) return;
@@ -236,6 +244,9 @@ public sealed partial class HangarPanelView2A
         card.Title.gameObject.SetActive(!string.IsNullOrEmpty(title));
         card.Icon.sprite = icon;
         card.Icon.enabled = icon != null;
+        card.Indicators.Bind(available ? level : 0, durability.Current, available ? durability.Maximum : 0);
+        card.Icon.rectTransform.offsetMin = new Vector2(0, card.Indicators.BottomInset);
+        card.Icon.rectTransform.offsetMax = new Vector2(0, -card.Indicators.TopInset);
         SetButton(card.Button, available, selected);
         if (available && level > 0)
             ((Image)card.Button.targetGraphic).color = Color.Lerp(
@@ -492,25 +503,37 @@ public sealed partial class HangarPanelView2A
     private void LayoutStackedInventory(float width, float height)
     {
         const float buttonGap = 12;
+        const float groupGap = 56;
+        const float dividerWidth = 2;
+        const float dividerInset = 10;
         float inner = Mathf.Max(0, width - 2 * InventoryInset);
-        float buttonWidth = Mathf.Max(0, (inner - buttonGap) * .5f);
-        float secondColumn = InventoryInset + buttonWidth + buttonGap;
-        ResearchPanelUi2A.Place((RectTransform)_cargoTab.transform, InventoryInset, InventoryInset, buttonWidth, InventoryButtonHeight);
-        ResearchPanelUi2A.Place((RectTransform)_warehouseTab.transform, secondColumn, InventoryInset, buttonWidth, InventoryButtonHeight);
-
         float actionsTop = Mathf.Max(0, height - InventoryButtonHeight - InventoryInset);
-        float rowHeight = Mathf.Max(0, actionsTop - InventoryListTop - InventoryActionGap);
-        ResearchPanelUi2A.Place((RectTransform)_choicesScroll.transform, InventoryInset, InventoryListTop, inner, rowHeight);
-        ResearchPanelUi2A.Place((RectTransform)_inventoryRepair.transform, InventoryInset, actionsTop, buttonWidth, InventoryButtonHeight);
-        ResearchPanelUi2A.Place((RectTransform)_equip.transform, secondColumn, actionsTop, buttonWidth, InventoryButtonHeight);
+        float tabWidth = Mathf.Min(220, inner * .17f);
+        float actionWidth = Mathf.Clamp((inner - 2 * tabWidth - 2 * buttonGap - groupGap) * .5f, 0, 440);
+        float equipLeft = width - InventoryInset - actionWidth;
+        float repairLeft = equipLeft - actionWidth - buttonGap;
+        float tabsRight = InventoryInset + 2 * tabWidth + buttonGap;
+        ResearchPanelUi2A.Place((RectTransform)_cargoTab.transform, InventoryInset, actionsTop, tabWidth, InventoryButtonHeight);
+        ResearchPanelUi2A.Place((RectTransform)_warehouseTab.transform, InventoryInset + tabWidth + buttonGap,
+            actionsTop, tabWidth, InventoryButtonHeight);
+        ResearchPanelUi2A.Place((RectTransform)_inventoryRepair.transform, repairLeft,
+            actionsTop, actionWidth, InventoryButtonHeight);
+        ResearchPanelUi2A.Place((RectTransform)_equip.transform, equipLeft, actionsTop, actionWidth, InventoryButtonHeight);
+        ResearchPanelUi2A.Place(_inventoryControlsDivider, (tabsRight + repairLeft - dividerWidth) * .5f,
+            actionsTop + dividerInset, dividerWidth, InventoryButtonHeight - 2 * dividerInset);
+
+        float rowHeight = Mathf.Max(0, actionsTop - InventoryInset - InventoryActionGap);
+        ResearchPanelUi2A.Place((RectTransform)_choicesScroll.transform, InventoryInset, InventoryInset, inner, rowHeight);
 
         var row = _choiceContent.GetComponent<HorizontalLayoutGroup>();
         _choiceContent.sizeDelta = new Vector2(_choiceContent.sizeDelta.x, rowHeight);
+        _choiceCardHeight = Mathf.Max(0, rowHeight - row.padding.vertical);
         float rowWidth = Mathf.Max(0, inner - row.padding.horizontal);
         int visibleCards = Mathf.Clamp(Mathf.FloorToInt((rowWidth + row.spacing) / (220 + row.spacing)), 1, 4);
         _choiceCardWidth = Mathf.Max(0, (rowWidth - (visibleCards - 1) * row.spacing) / visibleCards);
         var emptySize = _emptyChoices.GetComponent<LayoutElement>();
         emptySize.minWidth = emptySize.preferredWidth = rowWidth;
+        emptySize.minHeight = emptySize.preferredHeight = _choiceCardHeight;
         foreach (var card in _choices) LayoutChoiceCard(card);
     }
 
@@ -520,6 +543,7 @@ public sealed partial class HangarPanelView2A
         {
             var size = card.Button.GetComponent<LayoutElement>();
             size.minWidth = size.preferredWidth = _choiceCardWidth;
+            size.minHeight = size.preferredHeight = _choiceCardHeight;
             size.flexibleWidth = 0;
         }
     }

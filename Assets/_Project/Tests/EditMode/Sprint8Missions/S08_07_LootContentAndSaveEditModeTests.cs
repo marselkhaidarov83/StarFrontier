@@ -7,7 +7,7 @@ public sealed class S08_07_LootContentAndSaveEditModeTests
 {
     private const string AllyRoot = "Assets/_Project/Content/Configs/Population/Ally";
     private const string EnemyRoot = "Assets/_Project/Content/Configs/Population/Enemies";
-    private const string AstraliteRoot = "Assets/_Project/Content/Configs/Items/";
+    private const string AstraliteRoot = "Assets/_Project/Content/Configs/Market/Items/";
 
     [Test]
     public void EveryGeneratedNpcConfigHasItsOwnValidLootTable()
