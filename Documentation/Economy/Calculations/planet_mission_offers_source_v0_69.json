@@ -1,0 +1,88 @@
+{
+  "version": "v0.69",
+  "sourceRef": "fc3e964a4fe315a101c6e6f35a0f67fedc3ac71a",
+  "sources": [
+    {
+      "path": "Assets/_Project/Content/Configs/Mission/PlanetMissionOffer/planet_mission_offer_delivery_01.asset",
+      "sha": "bf40aa6867c9e040d0062729ec93ea1552a35807"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Mission/PlanetMissionOffer/planet_mission_offer_delivery_01.asset.meta",
+      "sha": "4b8428e6c92cd7b4ba177bb0041582a9fdb2cc3d"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Mission/PlanetMissionOffer/planet_mission_offer_recon_01.asset",
+      "sha": "ba437300aeabf84d73eda8cd27e72ce434b77760"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Mission/PlanetMissionOffer/planet_mission_offer_recon_01.asset.meta",
+      "sha": "2c82cc87d50b4427de7d371887bd561cb0fcf520"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Mission/PlanetMissionOffer/planet_mission_offer_route_improve_01.asset",
+      "sha": "7feca02d1a9910b4ad0b3be6f0c1cc841b2c4068"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Mission/PlanetMissionOffer/planet_mission_offer_route_improve_01.asset.meta",
+      "sha": "214fb75b0d92d5275cc9b894be7eab2c1c66455b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Mission/PlanetMissionOffer/planet_mission_offer_route_unlock_01.asset",
+      "sha": "10ffca610874011b6daada46c9a5c6199d358062"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Mission/PlanetMissionOffer/planet_mission_offer_route_unlock_01.asset.meta",
+      "sha": "61d8c9fca5e7be90287f4be88d6471280728945d"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Mission/MissionTemplates/mission_delivery_basic_01.asset",
+      "sha": "3e4b85cbbdb1359fe11e6d65673895cd117d43d4"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Mission/MissionTemplates/mission_delivery_basic_01.asset.meta",
+      "sha": "8a50b580f45f55fc598b297cc5abfca4ce344592"
+    }
+  ],
+  "offers": [
+    {
+      "id": "planet_mission_offer_delivery_01",
+      "guid": "81c599359afce49c7bb3bc69e5f43d75",
+      "type": "delivery",
+      "weight": 1,
+      "enabled": true,
+      "templateGuid": "cc1f9029f526b4fb6a17b98fdf008cf3"
+    },
+    {
+      "id": "planet_mission_offer_recon_01",
+      "guid": "0728edc1c504a45f7a5dae1147b136d7",
+      "type": "recon",
+      "weight": 1,
+      "enabled": true,
+      "templateGuid": "37d8d274dc80f40f188325ea7542bb94"
+    },
+    {
+      "id": "planet_mission_offer_route_improve_01",
+      "guid": "6e89684e4edf4f3d9f9e305f08150dd7",
+      "type": "route_improve",
+      "weight": 1,
+      "enabled": true,
+      "templateGuid": "d736467dbeb745f5a439d6d4f8bb1a78"
+    },
+    {
+      "id": "planet_mission_offer_route_unlock_01",
+      "guid": "2df66e90d9554ce2b77cc481c02b35f5",
+      "type": "route_unlock",
+      "weight": 1,
+      "enabled": true,
+      "templateGuid": "da8acb87f95e4a898c6e046db1307209"
+    }
+  ],
+  "delivery": {
+    "id": "mission_delivery_basic_01",
+    "guid": "cc1f9029f526b4fb6a17b98fdf008cf3",
+    "deflator": 50,
+    "durationDays": 0,
+    "minQuantity": 1,
+    "maxQuantity": 999
+  }
+}
