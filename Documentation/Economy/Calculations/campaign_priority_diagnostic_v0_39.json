@@ -1,0 +1,226 @@
+{
+  "source": "campaign_protected_sector_v0_37.js",
+  "sourceChanges": {
+    "gate": "if(opt.priority===\"progress\" && initialDay===null){if(phase!==\"map\")return false;let prev=systems.filter(x=>x.sector===sector-1);if(prev.filter(x=>x.ally&&x.status===\"peace\").length>=Math.ceil(.8*prev.length))return false;}",
+    "filter": "Only previous sector while required security is below 80%; all unresolved targets after primary clearance"
+  },
+  "opts": {
+    "days": 150,
+    "daily": false,
+    "cap": 5,
+    "profile": "all",
+    "share": 0.075,
+    "vip": false,
+    "aph": 0,
+    "reserve": 0.1,
+    "bonus": 0.25,
+    "researchC": 0.12,
+    "researchA": 0.18,
+    "startAstr": 9,
+    "pStart": 1,
+    "captureProb": 0.5,
+    "grace": 6,
+    "recoveryHours": 12,
+    "seed": 88421,
+    "realization": 0,
+    "saleTime": 6,
+    "mode": "candidate",
+    "survivors": true,
+    "q": 0.5,
+    "excludeApproach": true,
+    "localSeconds": 30,
+    "protectSector1": true,
+    "recoveryEligibility": 30
+  },
+  "scenarios": [
+    {
+      "id": "react6",
+      "priority": "react",
+      "grace": 6,
+      "captureProb": 0.5
+    },
+    {
+      "id": "progress6",
+      "priority": "progress",
+      "grace": 6,
+      "captureProb": 0.5
+    },
+    {
+      "id": "progress30",
+      "priority": "progress",
+      "grace": 30,
+      "captureProb": 0.5
+    },
+    {
+      "id": "progress60",
+      "priority": "progress",
+      "grace": 60,
+      "captureProb": 0.1
+    }
+  ],
+  "picked": [
+    {
+      "seed": 401,
+      "name": "holdout"
+    },
+    {
+      "seed": 402,
+      "name": "holdout"
+    },
+    {
+      "seed": 701,
+      "name": "independent"
+    },
+    {
+      "seed": 703,
+      "name": "independent"
+    }
+  ],
+  "rows": [
+    {
+      "id": "react6",
+      "vip": false,
+      "n": 4,
+      "win": 0,
+      "initial": 0,
+      "initialDay": null,
+      "winDay": null,
+      "winResearch": null,
+      "coverageAtWin": null,
+      "coverageEnd": 1.9868042689666985,
+      "cleared": 10,
+      "attacks": 876.5,
+      "captures": 245.5,
+      "unresolved": 6,
+      "warHours": 76.99166666666343,
+      "protectedAttacks": 0
+    },
+    {
+      "id": "react6",
+      "vip": true,
+      "n": 4,
+      "win": 0,
+      "initial": 0,
+      "initialDay": null,
+      "winDay": null,
+      "winResearch": null,
+      "coverageAtWin": null,
+      "coverageEnd": 2.6869455558842303,
+      "cleared": 10,
+      "attacks": 885,
+      "captures": 249,
+      "unresolved": 6.5,
+      "warHours": 78.10733986034825,
+      "protectedAttacks": 0
+    },
+    {
+      "id": "progress6",
+      "vip": false,
+      "n": 4,
+      "win": 0,
+      "initial": 4,
+      "initialDay": 93.51007523148148,
+      "winDay": null,
+      "winResearch": null,
+      "coverageAtWin": null,
+      "coverageEnd": 4.180879948934315,
+      "cleared": 46,
+      "attacks": 423,
+      "captures": 138,
+      "unresolved": 43,
+      "warHours": 42.14097500505949,
+      "protectedAttacks": 0
+    },
+    {
+      "id": "progress6",
+      "vip": true,
+      "n": 4,
+      "win": 0,
+      "initial": 4,
+      "initialDay": 57.76111689814815,
+      "winDay": null,
+      "winResearch": null,
+      "coverageAtWin": null,
+      "coverageEnd": 11.541973112671451,
+      "cleared": 46,
+      "attacks": 547,
+      "captures": 197.5,
+      "unresolved": 43.5,
+      "warHours": 69.25125354179278,
+      "protectedAttacks": 0
+    },
+    {
+      "id": "progress30",
+      "vip": false,
+      "n": 4,
+      "win": 0,
+      "initial": 4,
+      "initialDay": 93.51007523148148,
+      "winDay": null,
+      "winResearch": null,
+      "coverageAtWin": null,
+      "coverageEnd": 3.201322959318709,
+      "cleared": 46,
+      "attacks": 335.5,
+      "captures": 44,
+      "unresolved": 44,
+      "warHours": 35.28568230115175,
+      "protectedAttacks": 0
+    },
+    {
+      "id": "progress30",
+      "vip": true,
+      "n": 4,
+      "win": 0,
+      "initial": 4,
+      "initialDay": 56.76424189814816,
+      "winDay": null,
+      "winResearch": null,
+      "coverageAtWin": null,
+      "coverageEnd": 6.737286512743068,
+      "cleared": 46,
+      "attacks": 439,
+      "captures": 44,
+      "unresolved": 44,
+      "warHours": 57.721321594818946,
+      "protectedAttacks": 0
+    },
+    {
+      "id": "progress60",
+      "vip": false,
+      "n": 4,
+      "win": 0,
+      "initial": 4,
+      "initialDay": 91.87778356481482,
+      "winDay": null,
+      "winResearch": null,
+      "coverageAtWin": null,
+      "coverageEnd": 2.8050769877473494,
+      "cleared": 46,
+      "attacks": 362.5,
+      "captures": 20,
+      "unresolved": 14.5,
+      "warHours": 40.653411505767636,
+      "protectedAttacks": 0
+    },
+    {
+      "id": "progress60",
+      "vip": true,
+      "n": 4,
+      "win": 0,
+      "initial": 4,
+      "initialDay": 56.38403356481482,
+      "winDay": null,
+      "winResearch": null,
+      "coverageAtWin": null,
+      "coverageEnd": 5.5639399199763355,
+      "cleared": 46,
+      "attacks": 407.5,
+      "captures": 16,
+      "unresolved": 12.5,
+      "warHours": 66.65807301153566,
+      "protectedAttacks": 0
+    }
+  ],
+  "limits": "Diagnostic subset; assumed 9 astralites, duration/capture parameters not source-derived, no physical NPC simulation, aggregate reward settlement unchanged."
+}
