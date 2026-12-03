@@ -1,0 +1,1410 @@
+{
+  "scheduleSource": "Assets/_Project/Content/Configs/Combat/invasion_schedule_01.asset blob 9979102759fa8af5e07fcd9ddfbd3ea5f7ef7c31",
+  "sourceRules": [
+    "InvasionCaptureRules2A.cs 3f2ad5eac7306f1c408e6594462d8fe76dcd6c6f",
+    "StationInfrastructureRules.cs 7a4d3e691ac22dd419c02ac021a73fc338568563",
+    "InvasionService.cs 8586b2c6833889310e2c1277a053b93f56171146"
+  ],
+  "assumptions": "All attempts have eligible targets and no other start blockers; first attempt at 180s, every 180s; two concurrent; fixed active duration sensitivity only, no assumed capture probability; no offline time; completions before same-time attempt; at exactly end session a start is counted. Gate truth table conditions assuming nonempty IDs and valid NPC list.",
+  "rows": [
+    {
+      "minutes": 1,
+      "starts": 30,
+      "blocked": 0,
+      "finished": 29,
+      "activeAtEnd": 1,
+      "maxActive": 1,
+      "meanActive": 0.32222222222222224
+    },
+    {
+      "minutes": 3,
+      "starts": 30,
+      "blocked": 0,
+      "finished": 29,
+      "activeAtEnd": 1,
+      "maxActive": 1,
+      "meanActive": 0.9666666666666667
+    },
+    {
+      "minutes": 5,
+      "starts": 30,
+      "blocked": 0,
+      "finished": 28,
+      "activeAtEnd": 2,
+      "maxActive": 2,
+      "meanActive": 1.5888888888888888
+    },
+    {
+      "minutes": 6,
+      "starts": 30,
+      "blocked": 0,
+      "finished": 28,
+      "activeAtEnd": 2,
+      "maxActive": 2,
+      "meanActive": 1.9
+    },
+    {
+      "minutes": 9,
+      "starts": 20,
+      "blocked": 10,
+      "finished": 18,
+      "activeAtEnd": 2,
+      "maxActive": 2,
+      "meanActive": 1.9
+    },
+    {
+      "minutes": 12,
+      "starts": 16,
+      "blocked": 14,
+      "finished": 14,
+      "activeAtEnd": 2,
+      "maxActive": 2,
+      "meanActive": 1.9
+    },
+    {
+      "minutes": 15,
+      "starts": 12,
+      "blocked": 18,
+      "finished": 10,
+      "activeAtEnd": 2,
+      "maxActive": 2,
+      "meanActive": 1.9
+    },
+    {
+      "minutes": 20,
+      "starts": 10,
+      "blocked": 20,
+      "finished": 8,
+      "activeAtEnd": 2,
+      "maxActive": 2,
+      "meanActive": 1.8111111111111111
+    },
+    {
+      "minutes": 30,
+      "starts": 6,
+      "blocked": 24,
+      "finished": 4,
+      "activeAtEnd": 2,
+      "maxActive": 2,
+      "meanActive": 1.9
+    },
+    {
+      "minutes": 45,
+      "starts": 4,
+      "blocked": 26,
+      "finished": 2,
+      "activeAtEnd": 2,
+      "maxActive": 2,
+      "meanActive": 1.9
+    },
+    {
+      "minutes": 60,
+      "starts": 4,
+      "blocked": 26,
+      "finished": 2,
+      "activeAtEnd": 2,
+      "maxActive": 2,
+      "meanActive": 1.9
+    },
+    {
+      "minutes": 90,
+      "starts": 2,
+      "blocked": 28,
+      "finished": 0,
+      "activeAtEnd": 2,
+      "maxActive": 2,
+      "meanActive": 1.9
+    },
+    {
+      "minutes": "unresolved",
+      "starts": 2,
+      "blocked": 28,
+      "finished": 0,
+      "activeAtEnd": 2,
+      "maxActive": 2,
+      "meanActive": 1.9
+    }
+  ],
+  "rules": [
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": true
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": false,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": false,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": false,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": false,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": false,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": false,
+      "lastSystem": true,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": false,
+      "allowed": false
+    },
+    {
+      "playerPresent": true,
+      "enemy": true,
+      "military": true,
+      "otherAllySpace": true,
+      "stationBlocking": true,
+      "minDelay": true,
+      "lastSystem": true,
+      "allowed": false
+    }
+  ]
+}
