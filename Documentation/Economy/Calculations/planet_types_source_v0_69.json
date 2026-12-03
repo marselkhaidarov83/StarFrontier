@@ -1,0 +1,158 @@
+{
+  "version": "v0.69",
+  "sourceRef": "fc3e964a4fe315a101c6e6f35a0f67fedc3ac71a",
+  "sources": [
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/PlanetTypes/planet_type_dead_01.asset",
+      "sha": "48ea3ac60912024fba3e7e4f2b6c18a3bb9356cc"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/PlanetTypes/planet_type_dead_01.asset.meta",
+      "sha": "9644392c4afdd06fa3cc8a88ba9d7c8d2b951594"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/PlanetTypes/planet_type_frontier_01.asset",
+      "sha": "871aaa6f46448028f805b049f2be9f97212d51eb"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/PlanetTypes/planet_type_frontier_01.asset.meta",
+      "sha": "206da39f69b29c8fc7dfde56c282bfd7963ad72b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/PlanetTypes/planet_type_hub_01.asset",
+      "sha": "d1fe8e88c48f6ac09b5074ae88358263a855668a"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/PlanetTypes/planet_type_hub_01.asset.meta",
+      "sha": "b012f697496892f7d91dfe2608b2d6e2b216534f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/PlanetTypes/planet_type_industrial_01.asset",
+      "sha": "111e044f072b8d5c6bc382ac1d42f4bfbf15b58a"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/PlanetTypes/planet_type_industrial_01.asset.meta",
+      "sha": "6b9bbbd6cb3984285e8b5c293c44eac9589bc596"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/PlanetTypes/planet_type_mining_01.asset",
+      "sha": "1e030ce30ba1010b71f8c3412b4e0fe83f940a7f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/PlanetTypes/planet_type_mining_01.asset.meta",
+      "sha": "05f76cf22d501c03f3519da31df5b3bcfd4eeed9"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/PlanetTypes/planet_type_science_01.asset",
+      "sha": "acbe9308918e0a29386eb43cf11c3afc018f3bd3"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/PlanetTypes/planet_type_science_01.asset.meta",
+      "sha": "ccc52b6f7337b39c4f8876e7ab1a3816067830c9"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/MarketProfiles/mMarketProfile_frontier_01.asset.meta",
+      "sha": "4ee052f426f5c6a559e8e6193d49a2007cf26a6e"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/MarketProfiles/mMarketProfile_hub_01.asset.meta",
+      "sha": "e05c122ac5726b0e8e843bcee27d5b5faf2a8e3b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/MarketProfiles/mMarketProfile_industrial_01.asset.meta",
+      "sha": "8b7a36a4b89b2f8e4aaf4f12c9dc742e9df597ad"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/MarketProfiles/mMarketProfile_mining_01.asset.meta",
+      "sha": "ed301ae1f4e04aa09c3a08016b9d2e861924bab2"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Market/MarketProfiles/mMarketProfile_science_01.asset.meta",
+      "sha": "09d23f4b08c2b1cce17692f3eaf0a1b3fe5c4478"
+    }
+  ],
+  "types": [
+    {
+      "id": "planet_type_dead_01",
+      "guid": "88da382ec5c39e96f308ead9297fb2e7",
+      "inhabited": false,
+      "marketGuid": null,
+      "market": null,
+      "missionPoolGuid": null,
+      "hasMarket": false,
+      "hasMissions": false
+    },
+    {
+      "id": "planet_type_frontier_01",
+      "guid": "42f1790cda59797ac09a0a30c9f4f7c0",
+      "inhabited": true,
+      "marketGuid": "2dc1cc107807a4680943bbabd83cdd64",
+      "market": "mMarketProfile_frontier_01",
+      "missionPoolGuid": "3b0a9e61e3be4d7195bf7e07e9f91cad",
+      "hasMarket": false,
+      "hasMissions": false
+    },
+    {
+      "id": "planet_type_hub_01",
+      "guid": "4b027f8cd8a021bb6be42f0e93b49711",
+      "inhabited": true,
+      "marketGuid": "df2c09367dfcd4248ba5304d3f24c0e6",
+      "market": "mMarketProfile_hub_01",
+      "missionPoolGuid": "53aa874218404690b38be47582b6836e",
+      "hasMarket": false,
+      "hasMissions": false
+    },
+    {
+      "id": "planet_type_industrial_01",
+      "guid": "ab44d83399a7f3ba5ed1d6052f162d0a",
+      "inhabited": true,
+      "marketGuid": "214732c6b762140bab1525d3f60689c9",
+      "market": "mMarketProfile_industrial_01",
+      "missionPoolGuid": "c0f22f6e704b40aaaba4066b424b8873",
+      "hasMarket": false,
+      "hasMissions": false
+    },
+    {
+      "id": "planet_type_mining_01",
+      "guid": "65c07d8f1cdb44c669958a6ce6284b7b",
+      "inhabited": true,
+      "marketGuid": "ca5e830c7249349bcbb4a89787d29d1e",
+      "market": "mMarketProfile_mining_01",
+      "missionPoolGuid": "74417866307b4c0f8d35d4915655440e",
+      "hasMarket": false,
+      "hasMissions": false
+    },
+    {
+      "id": "planet_type_science_01",
+      "guid": "557c73b8d7ebbc467f64629138031848",
+      "inhabited": true,
+      "marketGuid": "2d5e02e7e8ac4568aea52b50f6a5ba72",
+      "market": "mMarketProfile_science_01",
+      "missionPoolGuid": "1e8107180903471987f224b484ddd871",
+      "hasMarket": false,
+      "hasMissions": false
+    }
+  ],
+  "markets": [
+    {
+      "id": "mMarketProfile_frontier_01",
+      "guid": "2dc1cc107807a4680943bbabd83cdd64"
+    },
+    {
+      "id": "mMarketProfile_hub_01",
+      "guid": "df2c09367dfcd4248ba5304d3f24c0e6"
+    },
+    {
+      "id": "mMarketProfile_industrial_01",
+      "guid": "214732c6b762140bab1525d3f60689c9"
+    },
+    {
+      "id": "mMarketProfile_mining_01",
+      "guid": "ca5e830c7249349bcbb4a89787d29d1e"
+    },
+    {
+      "id": "mMarketProfile_science_01",
+      "guid": "2d5e02e7e8ac4568aea52b50f6a5ba72"
+    }
+  ]
+}
