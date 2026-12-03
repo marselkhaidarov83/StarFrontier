@@ -1,0 +1,1561 @@
+{
+  "sourceRef": "e32156bfd85d92c2fbbd6f65c0ad7e0c524b911f",
+  "sourceBlobs": [
+    {
+      "path": "player_typical_profile_snapshot_v0_11.json",
+      "sha": "ce9611c0a4d4e7e501284dd5f448163ace5c70ee"
+    },
+    {
+      "path": "trio_calibration_examples_v0_12.json",
+      "sha": "16c754826572cdb95e3a9733643da342f51be4a6"
+    },
+    {
+      "path": "trio_calibration_examples_v0_12_holdout_1000.json",
+      "sha": "8aa805f87510b38b6ce37365e3d6e30eab2cb738"
+    },
+    {
+      "path": "trio_calibration_initial_examples_v0_12.json",
+      "sha": "d38fe13978e2d71c5861d1fed40b0430daf96b04"
+    },
+    {
+      "path": "trio_events_examples_v0_11.json",
+      "sha": "f273f015c97724c27ec7213ebf309999eeef2e9c"
+    },
+    {
+      "path": "campaign_inputs_snapshot_v0_13.json",
+      "sha": "eedb34522696c53637fd3c428f406e507c8f5b2b"
+    },
+    {
+      "path": "engine_speed_snapshot_v0_10.json",
+      "sha": "c3bb309e07d3c8d4015562abb98ef9cf9abc5791"
+    },
+    {
+      "path": "level_garrisons_snapshot_v0_7.json",
+      "sha": "2cb22bf90156554dfe0f85f2a2abdcee2901410c"
+    },
+    {
+      "path": "mixed_sortie_v0_14.js",
+      "sha": "8075e485cb761dff61b35630a91252f3d85f8f08"
+    },
+    {
+      "path": "trio_events_v0_11.js",
+      "sha": "767c8d81237899d761ee5a429fe9a08809c5bd27"
+    },
+    {
+      "path": "weapon_timeline_v0_9.js",
+      "sha": "5a0a0a35b10b7664f4d13c8039809ff3fbe5a983"
+    },
+    {
+      "path": "startup_astralite_exact_v0_24.json",
+      "sha": "73f7212a2135a83925b77d41cc6516cfef2acbe4"
+    }
+  ],
+  "candidate": {
+    "profile": {
+      "levels": [
+        {
+          "level": 1,
+          "npcWeapons": 1,
+          "npcWeaponPower": 25,
+          "enemyDamage": 22.5,
+          "enemyDefense": 338,
+          "enemyShield": 135,
+          "playerWeapons": 1,
+          "playerWeaponPower": 50,
+          "hullMin": 259,
+          "hullMax": 294,
+          "shieldMin": 236,
+          "shieldMax": 295,
+          "droidMin": 11,
+          "droidMax": 16
+        },
+        {
+          "level": 2,
+          "npcWeapons": 1,
+          "npcWeaponPower": 30,
+          "enemyDamage": 27,
+          "enemyDefense": 413,
+          "enemyShield": 165,
+          "playerWeapons": 1,
+          "playerWeaponPower": 54,
+          "hullMin": 350,
+          "hullMax": 397,
+          "shieldMin": 318,
+          "shieldMax": 398,
+          "droidMin": 14,
+          "droidMax": 19
+        }
+      ]
+    },
+    "typicalGroups": {
+      "silver": [
+        {
+          "id": "calculation_ally_ranger_L01_silver",
+          "weaponCount": 1,
+          "weapons": [
+            "weapon_common_laser_silver_L01_01"
+          ],
+          "status": "CALCULATION_LOADOUT_NOT_AN_EXISTING_GROUP_ASSET"
+        },
+        {
+          "id": "calculation_ally_ranger_L02_silver",
+          "weaponCount": 1,
+          "weapons": [
+            "weapon_common_laser_silver_L02_01"
+          ],
+          "status": "CALCULATION_LOADOUT_NOT_AN_EXISTING_GROUP_ASSET"
+        }
+      ]
+    },
+    "proposedGroups": [
+      {
+        "id": "weapon_group_enemy_infected_L01_04",
+        "weapons": [
+          "weapon_infected_tendril_silver_L01_01"
+        ],
+        "weaponCount": 1,
+        "included": true
+      },
+      {
+        "id": "weapon_group_enemy_infected_L01_02",
+        "weapons": [
+          "weapon_infected_acid_silver_L01_01"
+        ],
+        "weaponCount": 1,
+        "included": true
+      },
+      {
+        "id": "weapon_group_enemy_infected_L01_03",
+        "weapons": [
+          "weapon_infected_swarm_silver_L01_01"
+        ],
+        "weaponCount": 1,
+        "included": true
+      },
+      {
+        "id": "weapon_group_enemy_infected_L02_02",
+        "weapons": [
+          "weapon_infected_acid_silver_L02_01"
+        ],
+        "weaponCount": 1,
+        "included": true
+      },
+      {
+        "id": "weapon_group_enemy_infected_L02_01",
+        "weapons": [
+          "weapon_infected_spore_silver_L02_01"
+        ],
+        "weaponCount": 1,
+        "included": true
+      },
+      {
+        "id": "weapon_group_enemy_infected_L02_03",
+        "weapons": [
+          "weapon_infected_swarm_silver_L02_01"
+        ],
+        "weaponCount": 1,
+        "included": true
+      },
+      {
+        "id": "weapon_group_enemy_ancient_L02_02",
+        "weapons": [
+          "weapon_ancient_lance_silver_L02_01"
+        ],
+        "weaponCount": 1,
+        "included": true
+      },
+      {
+        "id": "weapon_group_enemy_ancient_L02_01",
+        "weapons": [
+          "weapon_ancient_plasma_silver_L02_01"
+        ],
+        "weaponCount": 1,
+        "included": true
+      },
+      {
+        "id": "weapon_group_enemy_ancient_L02_03",
+        "weapons": [
+          "weapon_ancient_singularity_silver_L02_01"
+        ],
+        "weaponCount": 1,
+        "included": true
+      },
+      {
+        "id": "weapon_group_enemy_ancient_L01_02",
+        "weapons": [
+          "weapon_ancient_lance_silver_L01_01"
+        ],
+        "weaponCount": 1,
+        "included": true
+      },
+      {
+        "id": "weapon_group_enemy_ancient_L01_04",
+        "weapons": [
+          "weapon_ancient_shard_volley_silver_L01_01"
+        ],
+        "weaponCount": 1,
+        "included": true
+      },
+      {
+        "id": "weapon_group_enemy_ancient_L01_03",
+        "weapons": [
+          "weapon_ancient_singularity_silver_L01_01"
+        ],
+        "weaponCount": 1,
+        "included": true
+      },
+      {
+        "id": "weapon_group_enemy_ai_L02_02",
+        "weapons": [
+          "weapon_ai_core_bolt_silver_L02_01"
+        ],
+        "weaponCount": 1,
+        "included": true
+      },
+      {
+        "id": "weapon_group_enemy_ai_L02_03",
+        "weapons": [
+          "weapon_ai_pulse_silver_L02_01"
+        ],
+        "weaponCount": 1,
+        "included": true
+      },
+      {
+        "id": "weapon_group_enemy_ai_L02_01",
+        "weapons": [
+          "weapon_ai_laser_silver_L02_01"
+        ],
+        "weaponCount": 1,
+        "included": true
+      },
+      {
+        "id": "weapon_group_enemy_ai_L01_04",
+        "weapons": [
+          "weapon_ai_swarm_missile_silver_L01_01"
+        ],
+        "weaponCount": 1,
+        "included": true
+      },
+      {
+        "id": "weapon_group_enemy_ai_L01_02",
+        "weapons": [
+          "weapon_ai_core_bolt_silver_L01_01"
+        ],
+        "weaponCount": 1,
+        "included": true
+      },
+      {
+        "id": "weapon_group_enemy_ai_L01_03",
+        "weapons": [
+          "weapon_ai_pulse_silver_L01_01"
+        ],
+        "weaponCount": 1,
+        "included": true
+      }
+    ]
+  },
+  "groups": [
+    {
+      "id": "weapon_group_enemy_infected_L01_04",
+      "weapons": [
+        "weapon_infected_tendril_silver_L01_01"
+      ],
+      "weaponCount": 1,
+      "included": true
+    },
+    {
+      "id": "weapon_group_enemy_infected_L01_02",
+      "weapons": [
+        "weapon_infected_acid_silver_L01_01"
+      ],
+      "weaponCount": 1,
+      "included": true
+    },
+    {
+      "id": "weapon_group_enemy_infected_L01_05",
+      "weapons": [
+        "weapon_infected_burst_silver_L01_01"
+      ],
+      "weaponCount": 1,
+      "included": false
+    },
+    {
+      "id": "weapon_group_enemy_infected_L01_03",
+      "weapons": [
+        "weapon_infected_swarm_silver_L01_01"
+      ],
+      "weaponCount": 1,
+      "included": true
+    },
+    {
+      "id": "weapon_group_enemy_infected_L01_01",
+      "weapons": [
+        "weapon_infected_spore_silver_L01_01"
+      ],
+      "weaponCount": 1,
+      "included": false
+    },
+    {
+      "id": "weapon_group_enemy_infected_L02_02",
+      "weapons": [
+        "weapon_infected_acid_silver_L02_01"
+      ],
+      "weaponCount": 1,
+      "included": true
+    },
+    {
+      "id": "weapon_group_enemy_infected_L02_04",
+      "weapons": [
+        "weapon_infected_tendril_silver_L02_01"
+      ],
+      "weaponCount": 1,
+      "included": false
+    },
+    {
+      "id": "weapon_group_enemy_infected_L02_01",
+      "weapons": [
+        "weapon_infected_spore_silver_L02_01"
+      ],
+      "weaponCount": 1,
+      "included": true
+    },
+    {
+      "id": "weapon_group_enemy_infected_L02_03",
+      "weapons": [
+        "weapon_infected_swarm_silver_L02_01"
+      ],
+      "weaponCount": 1,
+      "included": true
+    },
+    {
+      "id": "weapon_group_enemy_infected_L02_05",
+      "weapons": [
+        "weapon_infected_burst_silver_L02_01"
+      ],
+      "weaponCount": 1,
+      "included": false
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L02_04",
+      "weapons": [
+        "weapon_ancient_shard_volley_silver_L02_01"
+      ],
+      "weaponCount": 1,
+      "included": false
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L02_02",
+      "weapons": [
+        "weapon_ancient_lance_silver_L02_01"
+      ],
+      "weaponCount": 1,
+      "included": true
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L02_05",
+      "weapons": [
+        "weapon_ancient_orb_silver_L02_01"
+      ],
+      "weaponCount": 1,
+      "included": false
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L02_01",
+      "weapons": [
+        "weapon_ancient_plasma_silver_L02_01"
+      ],
+      "weaponCount": 1,
+      "included": true
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L02_03",
+      "weapons": [
+        "weapon_ancient_singularity_silver_L02_01"
+      ],
+      "weaponCount": 1,
+      "included": true
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L01_02",
+      "weapons": [
+        "weapon_ancient_lance_silver_L01_01"
+      ],
+      "weaponCount": 1,
+      "included": true
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L01_04",
+      "weapons": [
+        "weapon_ancient_shard_volley_silver_L01_01"
+      ],
+      "weaponCount": 1,
+      "included": true
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L01_03",
+      "weapons": [
+        "weapon_ancient_singularity_silver_L01_01"
+      ],
+      "weaponCount": 1,
+      "included": true
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L01_01",
+      "weapons": [
+        "weapon_ancient_plasma_silver_L01_01"
+      ],
+      "weaponCount": 1,
+      "included": false
+    },
+    {
+      "id": "weapon_group_enemy_ancient_L01_05",
+      "weapons": [
+        "weapon_ancient_orb_silver_L01_01"
+      ],
+      "weaponCount": 1,
+      "included": false
+    },
+    {
+      "id": "weapon_group_enemy_ai_L02_02",
+      "weapons": [
+        "weapon_ai_core_bolt_silver_L02_01"
+      ],
+      "weaponCount": 1,
+      "included": true
+    },
+    {
+      "id": "weapon_group_enemy_ai_L02_04",
+      "weapons": [
+        "weapon_ai_swarm_missile_silver_L02_01"
+      ],
+      "weaponCount": 1,
+      "included": false
+    },
+    {
+      "id": "weapon_group_enemy_ai_L02_03",
+      "weapons": [
+        "weapon_ai_pulse_silver_L02_01"
+      ],
+      "weaponCount": 1,
+      "included": true
+    },
+    {
+      "id": "weapon_group_enemy_ai_L02_01",
+      "weapons": [
+        "weapon_ai_laser_silver_L02_01"
+      ],
+      "weaponCount": 1,
+      "included": true
+    },
+    {
+      "id": "weapon_group_enemy_ai_L02_05",
+      "weapons": [
+        "weapon_ai_disruptor_silver_L02_01"
+      ],
+      "weaponCount": 1,
+      "included": false
+    },
+    {
+      "id": "weapon_group_enemy_ai_L01_04",
+      "weapons": [
+        "weapon_ai_swarm_missile_silver_L01_01"
+      ],
+      "weaponCount": 1,
+      "included": true
+    },
+    {
+      "id": "weapon_group_enemy_ai_L01_02",
+      "weapons": [
+        "weapon_ai_core_bolt_silver_L01_01"
+      ],
+      "weaponCount": 1,
+      "included": true
+    },
+    {
+      "id": "weapon_group_enemy_ai_L01_05",
+      "weapons": [
+        "weapon_ai_disruptor_silver_L01_01"
+      ],
+      "weaponCount": 1,
+      "included": false
+    },
+    {
+      "id": "weapon_group_enemy_ai_L01_01",
+      "weapons": [
+        "weapon_ai_laser_silver_L01_01"
+      ],
+      "weaponCount": 1,
+      "included": false
+    },
+    {
+      "id": "weapon_group_enemy_ai_L01_03",
+      "weapons": [
+        "weapon_ai_pulse_silver_L01_01"
+      ],
+      "weaponCount": 1,
+      "included": true
+    }
+  ],
+  "weaponRows": [
+    {
+      "level": 1,
+      "id": "weapon_common_laser_silver_L01_01",
+      "baseDamageMin": 10,
+      "baseDamageMax": 10,
+      "shotCount": 5,
+      "shotType": 0,
+      "effectiveHits": 5,
+      "nominalVolley": 50,
+      "target": 50,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION",
+      "rangeMin": 165,
+      "rangeMax": 184,
+      "lifeMin": 1,
+      "lifeMax": 1,
+      "visual": {
+        "sequence": 1,
+        "gap": 0.02,
+        "initial": 60,
+        "final": 220,
+        "arrival": 0.25,
+        "curve": 0.8,
+        "lane": 0.45,
+        "waveDuration": 0.8
+      }
+    },
+    {
+      "level": 1,
+      "id": "weapon_ai_swarm_missile_silver_L01_01",
+      "baseDamageMin": 25,
+      "baseDamageMax": 25,
+      "shotCount": 1,
+      "shotType": 2,
+      "effectiveHits": 1,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION",
+      "rangeMin": 190,
+      "rangeMax": 212,
+      "lifeMin": 4,
+      "lifeMax": 6,
+      "visual": {
+        "sequence": 1,
+        "gap": 0.02,
+        "initial": 60,
+        "final": 220,
+        "arrival": 0.25,
+        "curve": 0.8,
+        "lane": 0.45,
+        "waveDuration": 0.8,
+        "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_missile_ai_projectile.prefab",
+        "sha256": "aa3d76b0841d70d9357155134be6ad72c35b36b7c66088e01a01ef42aba43853"
+      }
+    },
+    {
+      "level": 1,
+      "id": "weapon_ai_pulse_silver_L01_01",
+      "baseDamageMin": 25,
+      "baseDamageMax": 25,
+      "shotCount": 1,
+      "shotType": 1,
+      "effectiveHits": 1,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION",
+      "rangeMin": 152,
+      "rangeMax": 170,
+      "lifeMin": 2,
+      "lifeMax": 4,
+      "visual": {
+        "sequence": 0.8,
+        "gap": 0.02,
+        "initial": 60,
+        "final": 220,
+        "arrival": 0.25,
+        "curve": 0.8,
+        "lane": 0.45,
+        "waveDuration": 0.8,
+        "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_pulse_ai_projectile.prefab",
+        "sha256": "79521c6936275394eac5c4d874f89900dc8f590c86f56eca3a6302394d688941"
+      }
+    },
+    {
+      "level": 1,
+      "id": "weapon_ancient_shard_volley_silver_L01_01",
+      "baseDamageMin": 25,
+      "baseDamageMax": 25,
+      "shotCount": 1,
+      "shotType": 1,
+      "effectiveHits": 1,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION",
+      "rangeMin": 216,
+      "rangeMax": 241,
+      "lifeMin": 1,
+      "lifeMax": 1,
+      "visual": {
+        "sequence": 0.8,
+        "gap": 0.02,
+        "initial": 60,
+        "final": 220,
+        "arrival": 0.25,
+        "curve": 0.8,
+        "lane": 0.45,
+        "waveDuration": 0.8,
+        "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_pulse_ancients_projectile.prefab",
+        "sha256": "8bbce85fe151f8e0680e7259cd0566fe0ad4d39e908ea498b25f0257c8654585"
+      }
+    },
+    {
+      "level": 1,
+      "id": "weapon_ancient_singularity_silver_L01_01",
+      "baseDamageMin": 25,
+      "baseDamageMax": 25,
+      "shotCount": 1,
+      "shotType": 4,
+      "effectiveHits": 1,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION",
+      "rangeMin": 50,
+      "rangeMax": 50,
+      "lifeMin": 6,
+      "lifeMax": 8,
+      "visual": {
+        "sequence": 1,
+        "gap": 0.02,
+        "initial": 60,
+        "final": 220,
+        "arrival": 0.25,
+        "curve": 0.8,
+        "lane": 0.45,
+        "waveDuration": 0.8,
+        "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_wave_ancients_projectile.prefab",
+        "sha256": "6d05b4ebadfef0da92177ddf8dbb3cb2325079c5e61f7c4137e3d964bdc34705"
+      }
+    },
+    {
+      "level": 1,
+      "id": "weapon_infected_tendril_silver_L01_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 5,
+      "shotType": 0,
+      "effectiveHits": 5,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION",
+      "rangeMin": 100,
+      "rangeMax": 113,
+      "lifeMin": 1,
+      "lifeMax": 1,
+      "visual": {
+        "sequence": 1,
+        "gap": 0.02,
+        "initial": 60,
+        "final": 220,
+        "arrival": 0.25,
+        "curve": 0.8,
+        "lane": 0.45,
+        "waveDuration": 0.8
+      }
+    },
+    {
+      "level": 1,
+      "id": "weapon_infected_swarm_silver_L01_01",
+      "baseDamageMin": 25,
+      "baseDamageMax": 25,
+      "shotCount": 1,
+      "shotType": 2,
+      "effectiveHits": 1,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION",
+      "rangeMin": 139,
+      "rangeMax": 155,
+      "lifeMin": 3,
+      "lifeMax": 5,
+      "visual": {
+        "sequence": 1,
+        "gap": 0.02,
+        "initial": 60,
+        "final": 220,
+        "arrival": 0.25,
+        "curve": 0.8,
+        "lane": 0.45,
+        "waveDuration": 0.8,
+        "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_missile_infected_projectile.prefab",
+        "sha256": "6c6f743f2ac4484e606172f68f577c389cb920a774bbd3d85186798f5974cf2d"
+      }
+    },
+    {
+      "level": 2,
+      "id": "weapon_common_laser_silver_L02_01",
+      "baseDamageMin": 8,
+      "baseDamageMax": 9,
+      "shotCount": 6,
+      "shotType": 0,
+      "effectiveHits": 6,
+      "nominalVolley": 51,
+      "target": 54,
+      "relativeError": 0.05555555555555555,
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION",
+      "rangeMin": 177,
+      "rangeMax": 197,
+      "lifeMin": 2,
+      "lifeMax": 2,
+      "visual": {
+        "sequence": 1,
+        "gap": 0.02,
+        "initial": 60,
+        "final": 220,
+        "arrival": 0.25,
+        "curve": 0.8,
+        "lane": 0.45,
+        "waveDuration": 0.8
+      }
+    },
+    {
+      "level": 1,
+      "id": "weapon_ai_core_bolt_silver_L01_01",
+      "baseDamageMin": 25,
+      "baseDamageMax": 25,
+      "shotCount": 1,
+      "shotType": 3,
+      "effectiveHits": 1,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION",
+      "rangeMin": 229,
+      "rangeMax": 255,
+      "lifeMin": 1,
+      "lifeMax": 3,
+      "visual": {
+        "sequence": 0.8,
+        "gap": 0.02,
+        "initial": 60,
+        "final": 220,
+        "arrival": 0.25,
+        "curve": 0.8,
+        "lane": 0.45,
+        "waveDuration": 0.8,
+        "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_heavy_ai_projectile.prefab",
+        "sha256": "542fdde9023535695aa9dda04c9ffac60c2eb4cb40c12e0ab507e616f2c25d1b"
+      }
+    },
+    {
+      "level": 2,
+      "id": "weapon_ai_pulse_silver_L02_01",
+      "baseDamageMin": 15,
+      "baseDamageMax": 15,
+      "shotCount": 2,
+      "shotType": 1,
+      "effectiveHits": 2,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION",
+      "rangeMin": 163,
+      "rangeMax": 182,
+      "lifeMin": 3,
+      "lifeMax": 5,
+      "visual": {
+        "sequence": 0.8,
+        "gap": 0.02,
+        "initial": 60,
+        "final": 220,
+        "arrival": 0.25,
+        "curve": 0.8,
+        "lane": 0.45,
+        "waveDuration": 0.8,
+        "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_pulse_ai_projectile.prefab",
+        "sha256": "79521c6936275394eac5c4d874f89900dc8f590c86f56eca3a6302394d688941"
+      }
+    },
+    {
+      "level": 2,
+      "id": "weapon_ai_core_bolt_silver_L02_01",
+      "baseDamageMin": 30,
+      "baseDamageMax": 30,
+      "shotCount": 2,
+      "shotType": 3,
+      "effectiveHits": 1,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION",
+      "rangeMin": 246,
+      "rangeMax": 273,
+      "lifeMin": 2,
+      "lifeMax": 4,
+      "visual": {
+        "sequence": 0.8,
+        "gap": 0.02,
+        "initial": 60,
+        "final": 220,
+        "arrival": 0.25,
+        "curve": 0.8,
+        "lane": 0.45,
+        "waveDuration": 0.8,
+        "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_heavy_ai_projectile.prefab",
+        "sha256": "542fdde9023535695aa9dda04c9ffac60c2eb4cb40c12e0ab507e616f2c25d1b"
+      }
+    },
+    {
+      "level": 1,
+      "id": "weapon_ancient_lance_silver_L01_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 5,
+      "shotType": 0,
+      "effectiveHits": 5,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION",
+      "rangeMin": 242,
+      "rangeMax": 269,
+      "lifeMin": 1,
+      "lifeMax": 1,
+      "visual": {
+        "sequence": 1,
+        "gap": 0.02,
+        "initial": 60,
+        "final": 220,
+        "arrival": 0.25,
+        "curve": 0.8,
+        "lane": 0.45,
+        "waveDuration": 0.8
+      }
+    },
+    {
+      "level": 2,
+      "id": "weapon_ancient_singularity_silver_L02_01",
+      "baseDamageMin": 30,
+      "baseDamageMax": 30,
+      "shotCount": 2,
+      "shotType": 4,
+      "effectiveHits": 1,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION",
+      "rangeMin": 54,
+      "rangeMax": 54,
+      "lifeMin": 7,
+      "lifeMax": 9,
+      "visual": {
+        "sequence": 1,
+        "gap": 0.02,
+        "initial": 60,
+        "final": 220,
+        "arrival": 0.25,
+        "curve": 0.8,
+        "lane": 0.45,
+        "waveDuration": 0.8,
+        "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_wave_ancients_projectile.prefab",
+        "sha256": "6d05b4ebadfef0da92177ddf8dbb3cb2325079c5e61f7c4137e3d964bdc34705"
+      }
+    },
+    {
+      "level": 2,
+      "id": "weapon_ancient_lance_silver_L02_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 6,
+      "shotType": 0,
+      "effectiveHits": 6,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION",
+      "rangeMin": 259,
+      "rangeMax": 288,
+      "lifeMin": 2,
+      "lifeMax": 2,
+      "visual": {
+        "sequence": 1,
+        "gap": 0.02,
+        "initial": 60,
+        "final": 220,
+        "arrival": 0.25,
+        "curve": 0.8,
+        "lane": 0.45,
+        "waveDuration": 0.8
+      }
+    },
+    {
+      "level": 1,
+      "id": "weapon_infected_acid_silver_L01_01",
+      "baseDamageMin": 25,
+      "baseDamageMax": 25,
+      "shotCount": 1,
+      "shotType": 3,
+      "effectiveHits": 1,
+      "nominalVolley": 25,
+      "target": 25,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L01_01.asset",
+      "numericalStatus": "ASSUMPTION",
+      "rangeMin": 113,
+      "rangeMax": 127,
+      "lifeMin": 3,
+      "lifeMax": 5,
+      "visual": {
+        "sequence": 0.8,
+        "gap": 0.02,
+        "initial": 60,
+        "final": 220,
+        "arrival": 0.25,
+        "curve": 0.8,
+        "lane": 0.45,
+        "waveDuration": 0.8,
+        "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_heavy_infected_projectile.prefab",
+        "sha256": "4397d3a3fe6e3e7765d380dc89f5a9ac861572548698daa388234cf3330e9c9c"
+      }
+    },
+    {
+      "level": 2,
+      "id": "weapon_infected_swarm_silver_L02_01",
+      "baseDamageMin": 15,
+      "baseDamageMax": 15,
+      "shotCount": 2,
+      "shotType": 2,
+      "effectiveHits": 2,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION",
+      "rangeMin": 149,
+      "rangeMax": 166,
+      "lifeMin": 4,
+      "lifeMax": 6,
+      "visual": {
+        "sequence": 1,
+        "gap": 0.02,
+        "initial": 60,
+        "final": 220,
+        "arrival": 0.25,
+        "curve": 0.8,
+        "lane": 0.45,
+        "waveDuration": 0.8,
+        "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_missile_infected_projectile.prefab",
+        "sha256": "6c6f743f2ac4484e606172f68f577c389cb920a774bbd3d85186798f5974cf2d"
+      }
+    },
+    {
+      "level": 2,
+      "id": "weapon_infected_acid_silver_L02_01",
+      "baseDamageMin": 30,
+      "baseDamageMax": 30,
+      "shotCount": 2,
+      "shotType": 3,
+      "effectiveHits": 1,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION",
+      "rangeMin": 121,
+      "rangeMax": 136,
+      "lifeMin": 4,
+      "lifeMax": 6,
+      "visual": {
+        "sequence": 0.8,
+        "gap": 0.02,
+        "initial": 60,
+        "final": 220,
+        "arrival": 0.25,
+        "curve": 0.8,
+        "lane": 0.45,
+        "waveDuration": 0.8,
+        "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_heavy_infected_projectile.prefab",
+        "sha256": "4397d3a3fe6e3e7765d380dc89f5a9ac861572548698daa388234cf3330e9c9c"
+      }
+    },
+    {
+      "level": 2,
+      "id": "weapon_ai_laser_silver_L02_01",
+      "baseDamageMin": 5,
+      "baseDamageMax": 5,
+      "shotCount": 6,
+      "shotType": 0,
+      "effectiveHits": 6,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION",
+      "rangeMin": 190,
+      "rangeMax": 212,
+      "lifeMin": 2,
+      "lifeMax": 2,
+      "visual": {
+        "sequence": 1,
+        "gap": 0.02,
+        "initial": 60,
+        "final": 220,
+        "arrival": 0.25,
+        "curve": 0.8,
+        "lane": 0.45,
+        "waveDuration": 0.8
+      }
+    },
+    {
+      "level": 2,
+      "id": "weapon_ancient_plasma_silver_L02_01",
+      "baseDamageMin": 30,
+      "baseDamageMax": 30,
+      "shotCount": 2,
+      "shotType": 3,
+      "effectiveHits": 1,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION",
+      "rangeMin": 163,
+      "rangeMax": 182,
+      "lifeMin": 6,
+      "lifeMax": 8,
+      "visual": {
+        "sequence": 0.8,
+        "gap": 0.02,
+        "initial": 60,
+        "final": 220,
+        "arrival": 0.25,
+        "curve": 0.8,
+        "lane": 0.45,
+        "waveDuration": 0.8,
+        "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_heavy_ancients_projectile.prefab",
+        "sha256": "522d3da2a09819e9c19e0e843f08c0bf9b283f15489171fecccdc7fe89029f0f"
+      }
+    },
+    {
+      "level": 2,
+      "id": "weapon_infected_spore_silver_L02_01",
+      "baseDamageMin": 30,
+      "baseDamageMax": 30,
+      "shotCount": 2,
+      "shotType": 4,
+      "effectiveHits": 1,
+      "nominalVolley": 30,
+      "target": 30,
+      "relativeError": 0,
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L02_01.asset",
+      "numericalStatus": "ASSUMPTION",
+      "rangeMin": 54,
+      "rangeMax": 54,
+      "lifeMin": 5,
+      "lifeMax": 7,
+      "visual": {
+        "sequence": 1,
+        "gap": 0.02,
+        "initial": 60,
+        "final": 220,
+        "arrival": 0.25,
+        "curve": 0.8,
+        "lane": 0.45,
+        "waveDuration": 0.8,
+        "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_wave_infected_projectile.prefab",
+        "sha256": "a25acb3f5f0d4554e7a7d6423b87fa67ca3bf1d9bcd98796941577010213d6f0"
+      }
+    }
+  ],
+  "campaign": {
+    "allies": [
+      {
+        "id": "ally_ranger_L02_01",
+        "path": "Assets/_Project/Content/Configs/Population/Ally/Ranger/ally_ranger_L02_01.asset",
+        "level": 2,
+        "role": 0,
+        "scenarios": [
+          {
+            "scenario": 0,
+            "path": "Assets/_Project/Content/Configs/Population/NpcBehaviourScenarios/Ally/Ranger/ally_behaviour_ranger_L02_normal.asset",
+            "weights": [
+              {
+                "behaviorType": 22,
+                "weight": 30
+              },
+              {
+                "behaviorType": 30,
+                "weight": 20
+              },
+              {
+                "behaviorType": 31,
+                "weight": 15
+              },
+              {
+                "behaviorType": 21,
+                "weight": 20
+              },
+              {
+                "behaviorType": 20,
+                "weight": 15
+              },
+              {
+                "behaviorType": 11,
+                "weight": 2
+              },
+              {
+                "behaviorType": 24,
+                "weight": 5
+              }
+            ]
+          },
+          {
+            "scenario": 10,
+            "path": "Assets/_Project/Content/Configs/Population/NpcBehaviourScenarios/Ally/Ranger/ally_behaviour_ranger_L02_enemy_invasion.asset",
+            "weights": [
+              {
+                "behaviorType": 10,
+                "weight": 55
+              },
+              {
+                "behaviorType": 21,
+                "weight": 15
+              },
+              {
+                "behaviorType": 22,
+                "weight": 15
+              },
+              {
+                "behaviorType": 30,
+                "weight": 15
+              },
+              {
+                "behaviorType": 11,
+                "weight": 2
+              },
+              {
+                "behaviorType": 20,
+                "weight": 1
+              }
+            ]
+          },
+          {
+            "scenario": 20,
+            "path": "Assets/_Project/Content/Configs/Population/NpcBehaviourScenarios/Ally/Ranger/ally_behaviour_ranger_L02_enemy_system_invasion.asset",
+            "weights": [
+              {
+                "behaviorType": 10,
+                "weight": 65
+              },
+              {
+                "behaviorType": 22,
+                "weight": 20
+              },
+              {
+                "behaviorType": 30,
+                "weight": 15
+              }
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "weapon_group_ally_ranger_L02_01",
+            "path": "Assets/_Project/Content/Configs/WeaponGroups/Ally/Ranger/weapon_group_ally_ranger_L02_01.asset",
+            "weaponCount": 1,
+            "weapons": [
+              "weapon_common_wave_cannon_silver_L02_01"
+            ],
+            "meanNominalVolley": 38,
+            "definition": "Single-target damage if every shot lands; not realized DPS or kill share"
+          },
+          {
+            "id": "weapon_group_ally_ranger_L02_02",
+            "path": "Assets/_Project/Content/Configs/WeaponGroups/Ally/Ranger/weapon_group_ally_ranger_L02_02.asset",
+            "weaponCount": 1,
+            "weapons": [
+              "weapon_common_missile_silver_L02_01"
+            ],
+            "meanNominalVolley": 59,
+            "definition": "Single-target damage if every shot lands; not realized DPS or kill share"
+          },
+          {
+            "id": "weapon_group_ally_ranger_L02_03",
+            "path": "Assets/_Project/Content/Configs/WeaponGroups/Ally/Ranger/weapon_group_ally_ranger_L02_03.asset",
+            "weaponCount": 1,
+            "weapons": [
+              "weapon_common_wave_cannon_silver_L02_01"
+            ],
+            "meanNominalVolley": 38,
+            "definition": "Single-target damage if every shot lands; not realized DPS or kill share"
+          },
+          {
+            "id": "weapon_group_ally_ranger_L02_04",
+            "path": "Assets/_Project/Content/Configs/WeaponGroups/Ally/Ranger/weapon_group_ally_ranger_L02_04.asset",
+            "weaponCount": 1,
+            "weapons": [
+              "weapon_common_plasma_silver_L02_01"
+            ],
+            "meanNominalVolley": 55.5,
+            "definition": "Single-target damage if every shot lands; not realized DPS or kill share"
+          },
+          {
+            "id": "weapon_group_ally_ranger_L02_05",
+            "path": "Assets/_Project/Content/Configs/WeaponGroups/Ally/Ranger/weapon_group_ally_ranger_L02_05.asset",
+            "weaponCount": 1,
+            "weapons": [
+              "weapon_common_missile_silver_L02_01"
+            ],
+            "meanNominalVolley": 59,
+            "definition": "Single-target damage if every shot lands; not realized DPS or kill share"
+          }
+        ],
+        "hulls": [
+          {
+            "id": "hull_ally_ranger_L02_01",
+            "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L02_01.asset",
+            "sourceHullMin": 128,
+            "sourceHullMax": 146,
+            "candidateFields": {
+              "MaximumHullMin": 357,
+              "MaximumHullMax": 405
+            },
+            "weaponSlots": 1,
+            "componentMask": 127,
+            "slots": [
+              {
+                "slot": 0,
+                "equipment": [
+                  "ship_engine_industrial_L02_01",
+                  "ship_engine_expedition_L02_01",
+                  "ship_engine_advanced_L02_01"
+                ]
+              },
+              {
+                "slot": 1,
+                "equipment": [
+                  "ship_tank_industrial_L02_01",
+                  "ship_tank_expedition_L02_01",
+                  "ship_tank_advanced_L02_01"
+                ]
+              },
+              {
+                "slot": 2,
+                "equipment": [
+                  "ship_radar_industrial_L02_01",
+                  "ship_radar_expedition_L02_01",
+                  "ship_radar_advanced_L02_01"
+                ]
+              },
+              {
+                "slot": 3,
+                "equipment": [
+                  "ship_scanner_industrial_L02_01",
+                  "ship_scanner_expedition_L02_01",
+                  "ship_scanner_advanced_L02_01"
+                ]
+              },
+              {
+                "slot": 4,
+                "equipment": [
+                  "ship_repair_droid_industrial_L02_01",
+                  "ship_repair_droid_expedition_L02_01",
+                  "ship_repair_droid_advanced_L02_01"
+                ]
+              },
+              {
+                "slot": 5,
+                "equipment": [
+                  "ship_grabber_industrial_L02_01",
+                  "ship_grabber_expedition_L02_01",
+                  "ship_grabber_advanced_L02_01"
+                ]
+              },
+              {
+                "slot": 6,
+                "equipment": [
+                  "ship_shield_industrial_L02_01",
+                  "ship_shield_expedition_L02_01",
+                  "ship_shield_advanced_L02_01"
+                ]
+              }
+            ]
+          }
+        ],
+        "healthCoverage": "CANDIDATE_PRESENT"
+      }
+    ]
+  },
+  "motion": [
+    {
+      "level": 1,
+      "npcSpeed": 120,
+      "playerExpeditionSpeed": 140,
+      "playerAdvancedSpeed": 160,
+      "thousandUnitStraightRouteSeconds": {
+        "npc": 8.333333333333334,
+        "expedition": 7.142857142857143,
+        "advanced": 6.25
+      },
+      "currentHullAcceleration": [
+        6,
+        6.5
+      ],
+      "hullTurnRadius": 300
+    },
+    {
+      "level": 2,
+      "npcSpeed": 114,
+      "playerExpeditionSpeed": 145,
+      "playerAdvancedSpeed": 166,
+      "thousandUnitStraightRouteSeconds": {
+        "npc": 8.771929824561404,
+        "expedition": 6.896551724137931,
+        "advanced": 6.024096385542169
+      },
+      "currentHullAcceleration": [
+        6.15,
+        6.65
+      ],
+      "hullTurnRadius": 300
+    }
+  ],
+  "population": [
+    {
+      "level": 1,
+      "ranks": [
+        1,
+        1,
+        1
+      ],
+      "capacity": [
+        0,
+        0,
+        3
+      ],
+      "sourcePopulation": [
+        {
+          "faction": "ai",
+          "level": 1,
+          "interval": 180,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L01_01",
+              "level": 1,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "faction": "ancients",
+          "level": 1,
+          "interval": 180,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L01_01",
+              "level": 1,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "faction": "infected",
+          "level": 1,
+          "interval": 180,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L01_01",
+              "level": 1,
+              "minimum": 2,
+              "maximum": 3,
+              "weight": 3
+            }
+          ]
+        }
+      ],
+      "period": 180,
+      "sampleCount": 1000,
+      "coverageMinimum": 2073,
+      "coverageOnlyMonotoneCandidate": 2100,
+      "candidateWithResearch": 2310,
+      "medianStressMinutes": 61.11666666666667,
+      "medianSorties": 55,
+      "medianKills": 92,
+      "meanRetreatNet": 181.90482032039256,
+      "meanServiceSeconds": 50.00394765699247,
+      "medianNetCreditsPerMinute": 481.64272160477094,
+      "maximumObservedReserve": 3336,
+      "maximumSessionOverrun": 0
+    },
+    {
+      "level": 2,
+      "ranks": [
+        1,
+        1,
+        2
+      ],
+      "capacity": [
+        0,
+        2,
+        2
+      ],
+      "sourcePopulation": [
+        {
+          "faction": "ai",
+          "level": 2,
+          "interval": 165,
+          "entries": [
+            {
+              "actorId": "enemy_ai_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ai_L01_01",
+              "level": 1,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "faction": "ancients",
+          "level": 2,
+          "interval": 165,
+          "entries": [
+            {
+              "actorId": "enemy_ancients_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_ancients_L01_01",
+              "level": 1,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "faction": "infected",
+          "level": 2,
+          "interval": 165,
+          "entries": [
+            {
+              "actorId": "enemy_infected_L02_01",
+              "level": 2,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 3
+            },
+            {
+              "actorId": "enemy_infected_L01_01",
+              "level": 1,
+              "minimum": 1,
+              "maximum": 2,
+              "weight": 2
+            }
+          ]
+        }
+      ],
+      "period": 165,
+      "sampleCount": 1000,
+      "coverageMinimum": 2927,
+      "coverageOnlyMonotoneCandidate": 3000,
+      "candidateWithResearch": 3300,
+      "medianStressMinutes": 67.63333333333334,
+      "medianSorties": 55,
+      "medianKills": 124,
+      "meanRetreatNet": 516.284003269716,
+      "meanServiceSeconds": 51.55766545151169,
+      "medianNetCreditsPerMinute": 853.3742621015348,
+      "maximumObservedReserve": 3194,
+      "maximumSessionOverrun": 0
+    }
+  ],
+  "drops": [
+    [
+      [
+        1,
+        2,
+        0.31
+      ],
+      [
+        2,
+        4,
+        0.41
+      ],
+      [
+        3,
+        6,
+        0.51
+      ],
+      [
+        4,
+        8,
+        0.61
+      ],
+      [
+        5,
+        10,
+        0.71
+      ]
+    ],
+    [
+      [
+        2,
+        3,
+        0.32
+      ],
+      [
+        4,
+        6,
+        0.42
+      ],
+      [
+        6,
+        9,
+        0.52
+      ],
+      [
+        8,
+        12,
+        0.62
+      ],
+      [
+        10,
+        15,
+        0.72
+      ]
+    ]
+  ]
+}
