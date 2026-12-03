@@ -1,0 +1,247 @@
+{
+  "source": "starter_threshold_budget_snapshot_v0_36.json",
+  "lossSource": "death_loss_snapshot_v0_8.json, L1 candidate, none, lossReduction 0",
+  "assumptions": "Full replacement using one free nonempty loss restoration, then credit purchase at historical candidate prices. No diamond redemption, no new income, no sales or credit loot, no emergency mobility substitution, no lost cargo, no fresh-target persistence, no timeout recovery. Death costs full repair in source plus 114 fuel, no loot, previous minerals retained. 5/10 attempts. Conditional diagnostic, not game forecast.",
+  "rows": [
+    {
+      "composition": "min",
+      "budget": 1000,
+      "n": 90,
+      "deaths": 7,
+      "points": [
+        {
+          "trips": 5,
+          "success": 0.6748935828792882,
+          "remaining": 0.00018231636543052026,
+          "absorbed": 0.3249241007552812
+        },
+        {
+          "trips": 10,
+          "success": 0.6749109837331708,
+          "remaining": 0,
+          "absorbed": 0.3250890162668292
+        }
+      ]
+    },
+    {
+      "composition": "min",
+      "budget": 2000,
+      "n": 90,
+      "deaths": 7,
+      "points": [
+        {
+          "trips": 5,
+          "success": 0.9269541522291136,
+          "remaining": 0.01003610727215888,
+          "absorbed": 0.06300974049872753
+        },
+        {
+          "trips": 10,
+          "success": 0.9300038517461914,
+          "remaining": 2.8639391972460056e-8,
+          "absorbed": 0.06999611961441665
+        }
+      ]
+    },
+    {
+      "composition": "min",
+      "budget": 3500,
+      "n": 90,
+      "deaths": 7,
+      "points": [
+        {
+          "trips": 5,
+          "success": 0.9681589072544863,
+          "remaining": 0.031007989989501602,
+          "absorbed": 0.0008331027560121197
+        },
+        {
+          "trips": 10,
+          "success": 0.9934956196374994,
+          "remaining": 0.000021347003850865008,
+          "absorbed": 0.006483033358649697
+        }
+      ]
+    },
+    {
+      "composition": "two_weak",
+      "budget": 1000,
+      "n": 90,
+      "deaths": 22,
+      "points": [
+        {
+          "trips": 5,
+          "success": 0.51289302208305,
+          "remaining": 0.000011194649851876914,
+          "absorbed": 0.4870957832670981
+        },
+        {
+          "trips": 10,
+          "success": 0.5128932612081833,
+          "remaining": 0,
+          "absorbed": 0.48710673879181665
+        }
+      ]
+    },
+    {
+      "composition": "two_weak",
+      "budget": 2000,
+      "n": 90,
+      "deaths": 22,
+      "points": [
+        {
+          "trips": 5,
+          "success": 0.8086074026314881,
+          "remaining": 0.004801384617169857,
+          "absorbed": 0.18659121275134202
+        },
+        {
+          "trips": 10,
+          "success": 0.809200509633228,
+          "remaining": 9.902009094849647e-11,
+          "absorbed": 0.19079949026775192
+        }
+      ]
+    },
+    {
+      "composition": "two_weak",
+      "budget": 3500,
+      "n": 90,
+      "deaths": 22,
+      "points": [
+        {
+          "trips": 5,
+          "success": 0.9204258747590944,
+          "remaining": 0.06234529639003974,
+          "absorbed": 0.01722882885086583
+        },
+        {
+          "trips": 10,
+          "success": 0.951246013750507,
+          "remaining": 0.0000026207272830826566,
+          "absorbed": 0.048751365522209926
+        }
+      ]
+    },
+    {
+      "composition": "two_strong",
+      "budget": 1000,
+      "n": 90,
+      "deaths": 20,
+      "points": [
+        {
+          "trips": 5,
+          "success": 0.5547938030562217,
+          "remaining": 0.000050909021425325066,
+          "absorbed": 0.4451552879223529
+        },
+        {
+          "trips": 10,
+          "success": 0.5547982299559014,
+          "remaining": 0,
+          "absorbed": 0.44520177004409855
+        }
+      ]
+    },
+    {
+      "composition": "two_strong",
+      "budget": 2000,
+      "n": 90,
+      "deaths": 20,
+      "points": [
+        {
+          "trips": 5,
+          "success": 0.8227150042631955,
+          "remaining": 0.006572101679717268,
+          "absorbed": 0.17071289405708717
+        },
+        {
+          "trips": 10,
+          "success": 0.8239477646140405,
+          "remaining": 3.0452551402605505e-9,
+          "absorbed": 0.17605223234070436
+        }
+      ]
+    },
+    {
+      "composition": "two_strong",
+      "budget": 3500,
+      "n": 90,
+      "deaths": 20,
+      "points": [
+        {
+          "trips": 5,
+          "success": 0.9208053845289248,
+          "remaining": 0.0653167171370599,
+          "absorbed": 0.013877898334015301
+        },
+        {
+          "trips": 10,
+          "success": 0.9542653619277677,
+          "remaining": 0.000008631622536407687,
+          "absorbed": 0.04572600644969592
+        }
+      ]
+    },
+    {
+      "composition": "max",
+      "budget": 1000,
+      "n": 90,
+      "deaths": 39,
+      "points": [
+        {
+          "trips": 5,
+          "success": 0.3798727320798472,
+          "remaining": 0.000004465257868997688,
+          "absorbed": 0.6201228026622838
+        },
+        {
+          "trips": 10,
+          "success": 0.3798728062417568,
+          "remaining": 0,
+          "absorbed": 0.6201271937582432
+        }
+      ]
+    },
+    {
+      "composition": "max",
+      "budget": 2000,
+      "n": 90,
+      "deaths": 39,
+      "points": [
+        {
+          "trips": 5,
+          "success": 0.6344898468256349,
+          "remaining": 0.002970922251956057,
+          "absorbed": 0.36253923092240903
+        },
+        {
+          "trips": 10,
+          "success": 0.6347478814816327,
+          "remaining": 1.670167205379499e-11,
+          "absorbed": 0.36525211850166556
+        }
+      ]
+    },
+    {
+      "composition": "max",
+      "budget": 3500,
+      "n": 90,
+      "deaths": 39,
+      "points": [
+        {
+          "trips": 5,
+          "success": 0.7963471210374077,
+          "remaining": 0.11670196510220884,
+          "absorbed": 0.08695091386038348
+        },
+        {
+          "trips": 10,
+          "success": 0.829665048012449,
+          "remaining": 9.171880758912918e-7,
+          "absorbed": 0.1703340347994751
+        }
+      ]
+    }
+  ]
+}
