@@ -1,0 +1,1429 @@
+{
+  "version": "v0.63",
+  "sourceRef": "ec73c059a600850e47dd094bb0dc8ae13ae2e9a4",
+  "assumptions": "Actual market profile rows and 12 item unlock/mass data, hull minimum cargo from current assets; exact marginal pricing formula from MarketEconomyRules.cs. 20 ordered combinations of five planet types at each level, producer-consumer only; not verified individual routes or planet-to-gate times. Same assumed 4-minute roundtrip including service and replenishment; steady-state producer full and consumer empty; initial stock sensitivity; conservative cap by production/demand per cycle; no NPC trades, no risks, empty return. Current fuel tariff 25 vs candidate 3; source/candidate fuel medians from stored route graph, not current travel preview. Current mission deflator 50, one paid delivery + empty return; target net rate 6% of prior candidate otherIncomeRates for comparison only. Price-spread grid checks whether target median can be reached with existing base prices. No runtime tests, no changes to assets.",
+  "hulls": [
+    {
+      "level": 1,
+      "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L01_01.asset",
+      "sha": "bce78a38ef40da14ca1fa6ca6f9468fc242fb6ec",
+      "min": 120,
+      "max": 128
+    },
+    {
+      "level": 2,
+      "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L02_01.asset",
+      "sha": "71c41f5215546311da8655e941bec065e9ee9389",
+      "min": 124,
+      "max": 132
+    },
+    {
+      "level": 3,
+      "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L03_01.asset",
+      "sha": "65bbf585f36614aa0c7aac5d75dfceed5d26915a",
+      "min": 128,
+      "max": 136
+    },
+    {
+      "level": 4,
+      "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L04_01.asset",
+      "sha": "0a5f4f69080c3910f5266afd3b3e62e41ce72845",
+      "min": 132,
+      "max": 140
+    },
+    {
+      "level": 5,
+      "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L05_01.asset",
+      "sha": "1c4a26ba39886856f5d354d3527b70e19fd73598",
+      "min": 136,
+      "max": 144
+    },
+    {
+      "level": 6,
+      "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L06_01.asset",
+      "sha": "fe9688ee13b87d06f92deb38a597dbf9e1bc5abd",
+      "min": 140,
+      "max": 148
+    },
+    {
+      "level": 7,
+      "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L07_01.asset",
+      "sha": "76cb2de20b727280fc58b279dd898a1a53a22c9d",
+      "min": 144,
+      "max": 152
+    },
+    {
+      "level": 8,
+      "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L08_01.asset",
+      "sha": "71ce1b9d086a0b327eeae3e363dd2e338f8185f2",
+      "min": 148,
+      "max": 156
+    },
+    {
+      "level": 9,
+      "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L09_01.asset",
+      "sha": "697e291a3d6371511459475caf89c676c96f0b74",
+      "min": 152,
+      "max": 160
+    },
+    {
+      "level": 10,
+      "path": "Assets/_Project/Content/Configs/Market/ShipHulls/hull_ally_ranger_L10_01.asset",
+      "sha": "8229ad005104e94babd5dd693fa19609aa620b0b",
+      "min": 156,
+      "max": 164
+    }
+  ],
+  "rows": [
+    {
+      "level": 1,
+      "sourceFuel": 2.5,
+      "candidateFuel": 12,
+      "target": 12.9,
+      "variants": [
+        {
+          "id": "current_inter",
+          "cycle": 4,
+          "fuel": 125,
+          "wallet": 2000,
+          "spread": 1,
+          "median": 63.25,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_science_01",
+            "net": 1384,
+            "rate": 346,
+            "qty": 24,
+            "buy": 855,
+            "sell": 2364,
+            "item": "item_industrial_parts_01"
+          },
+          "profitable": 12,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter",
+          "cycle": 4,
+          "fuel": 72,
+          "wallet": 2000,
+          "spread": 1,
+          "median": 76.5,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_science_01",
+            "net": 1437,
+            "rate": 359.25,
+            "qty": 24,
+            "buy": 855,
+            "sell": 2364,
+            "item": "item_industrial_parts_01"
+          },
+          "profitable": 12,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter_20k",
+          "cycle": 4,
+          "fuel": 72,
+          "wallet": 20000,
+          "spread": 1,
+          "median": 76.5,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_science_01",
+            "net": 1437,
+            "rate": 359.25,
+            "qty": 24,
+            "buy": 855,
+            "sell": 2364,
+            "item": "item_industrial_parts_01"
+          },
+          "profitable": 12,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_local_20k",
+          "cycle": 4,
+          "fuel": 0,
+          "wallet": 20000,
+          "spread": 1,
+          "median": 94.5,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_science_01",
+            "net": 1509,
+            "rate": 377.25,
+            "qty": 24,
+            "buy": 855,
+            "sell": 2364,
+            "item": "item_industrial_parts_01"
+          },
+          "profitable": 12,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter_initial_20k",
+          "cycle": 4,
+          "fuel": 72,
+          "wallet": 20000,
+          "spread": 1,
+          "initial": true,
+          "median": 37.5,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_science_01",
+            "net": 866,
+            "rate": 216.5,
+            "qty": 24,
+            "buy": 1090,
+            "sell": 2028,
+            "item": "item_industrial_parts_01"
+          },
+          "profitable": 12,
+          "pairs": 20
+        }
+      ],
+      "fit": {
+        "cycle": 4,
+        "fuel": 72,
+        "wallet": 20000,
+        "spread": 0.2,
+        "median": 10,
+        "best": {
+          "from": "mMarketProfile_industrial_01",
+          "to": "mMarketProfile_science_01",
+          "net": 458,
+          "rate": 114.5,
+          "qty": 24,
+          "buy": 823,
+          "sell": 1353,
+          "item": "item_industrial_parts_01"
+        },
+        "profitable": 12,
+        "pairs": 20
+      },
+      "delivery": {
+        "currentNet": 0,
+        "candidateFuelCurrentRewardNet": 528,
+        "targetReward": 124,
+        "deflator": 10.333333333333334,
+        "netRate": 13
+      }
+    },
+    {
+      "level": 2,
+      "sourceFuel": 8,
+      "candidateFuel": 19,
+      "target": 13.559999999999999,
+      "variants": [
+        {
+          "id": "current_inter",
+          "cycle": 4,
+          "fuel": 400,
+          "wallet": 2000,
+          "spread": 1,
+          "median": 175,
+          "best": {
+            "from": "mMarketProfile_hub_01",
+            "to": "mMarketProfile_science_01",
+            "net": 2462,
+            "rate": 615.5,
+            "qty": 17,
+            "buy": 1575,
+            "sell": 4437,
+            "item": "item_textiles_01"
+          },
+          "profitable": 13,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter",
+          "cycle": 4,
+          "fuel": 114,
+          "wallet": 2000,
+          "spread": 1,
+          "median": 246.5,
+          "best": {
+            "from": "mMarketProfile_hub_01",
+            "to": "mMarketProfile_science_01",
+            "net": 3223,
+            "rate": 805.75,
+            "qty": 20,
+            "buy": 1863,
+            "sell": 5200,
+            "item": "item_textiles_01"
+          },
+          "profitable": 13,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter_20k",
+          "cycle": 4,
+          "fuel": 114,
+          "wallet": 20000,
+          "spread": 1,
+          "median": 246.5,
+          "best": {
+            "from": "mMarketProfile_hub_01",
+            "to": "mMarketProfile_science_01",
+            "net": 3223,
+            "rate": 805.75,
+            "qty": 20,
+            "buy": 1863,
+            "sell": 5200,
+            "item": "item_textiles_01"
+          },
+          "profitable": 13,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_local_20k",
+          "cycle": 4,
+          "fuel": 0,
+          "wallet": 20000,
+          "spread": 1,
+          "median": 275,
+          "best": {
+            "from": "mMarketProfile_hub_01",
+            "to": "mMarketProfile_science_01",
+            "net": 3337,
+            "rate": 834.25,
+            "qty": 20,
+            "buy": 1863,
+            "sell": 5200,
+            "item": "item_textiles_01"
+          },
+          "profitable": 13,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter_initial_20k",
+          "cycle": 4,
+          "fuel": 114,
+          "wallet": 20000,
+          "spread": 1,
+          "initial": true,
+          "median": 146.75,
+          "best": {
+            "from": "mMarketProfile_hub_01",
+            "to": "mMarketProfile_science_01",
+            "net": 1994,
+            "rate": 498.5,
+            "qty": 20,
+            "buy": 2365,
+            "sell": 4473,
+            "item": "item_textiles_01"
+          },
+          "profitable": 13,
+          "pairs": 20
+        }
+      ],
+      "fit": {
+        "cycle": 4,
+        "fuel": 114,
+        "wallet": 20000,
+        "spread": 0,
+        "median": 23.5,
+        "best": {
+          "from": "mMarketProfile_hub_01",
+          "to": "mMarketProfile_science_01",
+          "net": 506,
+          "rate": 126.5,
+          "qty": 20,
+          "buy": 1800,
+          "sell": 2420,
+          "item": "item_textiles_01"
+        },
+        "profitable": 12,
+        "pairs": 20
+      },
+      "delivery": {
+        "currentNet": 0,
+        "candidateFuelCurrentRewardNet": 836,
+        "targetReward": 169,
+        "deflator": 8.894736842105264,
+        "netRate": 13.75
+      }
+    },
+    {
+      "level": 3,
+      "sourceFuel": 12,
+      "candidateFuel": 26,
+      "target": 24.419999999999998,
+      "variants": [
+        {
+          "id": "current_inter",
+          "cycle": 4,
+          "fuel": 600,
+          "wallet": 2000,
+          "spread": 1,
+          "median": 205.25,
+          "best": {
+            "from": "mMarketProfile_mining_01",
+            "to": "mMarketProfile_science_01",
+            "net": 1934,
+            "rate": 483.5,
+            "qty": 22,
+            "buy": 1388,
+            "sell": 3922,
+            "item": "item_chemicals_01"
+          },
+          "profitable": 12,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter",
+          "cycle": 4,
+          "fuel": 156,
+          "wallet": 2000,
+          "spread": 1,
+          "median": 316.25,
+          "best": {
+            "from": "mMarketProfile_hub_01",
+            "to": "mMarketProfile_science_01",
+            "net": 3203,
+            "rate": 800.75,
+            "qty": 19,
+            "buy": 1840,
+            "sell": 5199,
+            "item": "item_textiles_01"
+          },
+          "profitable": 13,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter_20k",
+          "cycle": 4,
+          "fuel": 156,
+          "wallet": 20000,
+          "spread": 1,
+          "median": 316.25,
+          "best": {
+            "from": "mMarketProfile_hub_01",
+            "to": "mMarketProfile_science_01",
+            "net": 3370,
+            "rate": 842.5,
+            "qty": 20,
+            "buy": 1940,
+            "sell": 5466,
+            "item": "item_textiles_01"
+          },
+          "profitable": 13,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_local_20k",
+          "cycle": 4,
+          "fuel": 0,
+          "wallet": 20000,
+          "spread": 1,
+          "median": 355.25,
+          "best": {
+            "from": "mMarketProfile_hub_01",
+            "to": "mMarketProfile_science_01",
+            "net": 3526,
+            "rate": 881.5,
+            "qty": 20,
+            "buy": 1940,
+            "sell": 5466,
+            "item": "item_textiles_01"
+          },
+          "profitable": 13,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter_initial_20k",
+          "cycle": 4,
+          "fuel": 156,
+          "wallet": 20000,
+          "spread": 1,
+          "initial": true,
+          "median": 184.5,
+          "best": {
+            "from": "mMarketProfile_hub_01",
+            "to": "mMarketProfile_science_01",
+            "net": 2072,
+            "rate": 518,
+            "qty": 20,
+            "buy": 2473,
+            "sell": 4701,
+            "item": "item_textiles_01"
+          },
+          "profitable": 13,
+          "pairs": 20
+        }
+      ],
+      "fit": {
+        "cycle": 4,
+        "fuel": 156,
+        "wallet": 20000,
+        "spread": 0,
+        "median": 26,
+        "best": {
+          "from": "mMarketProfile_hub_01",
+          "to": "mMarketProfile_science_01",
+          "net": 504,
+          "rate": 126,
+          "qty": 20,
+          "buy": 1880,
+          "sell": 2540,
+          "item": "item_textiles_01"
+        },
+        "profitable": 11,
+        "pairs": 20
+      },
+      "delivery": {
+        "currentNet": 0,
+        "candidateFuelCurrentRewardNet": 1144,
+        "targetReward": 254,
+        "deflator": 9.76923076923077,
+        "netRate": 24.5
+      }
+    },
+    {
+      "level": 4,
+      "sourceFuel": 17,
+      "candidateFuel": 33,
+      "target": 25.68,
+      "variants": [
+        {
+          "id": "current_inter",
+          "cycle": 4,
+          "fuel": 850,
+          "wallet": 2000,
+          "spread": 1,
+          "median": 232.75,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_frontier_01",
+            "net": 1283,
+            "rate": 320.75,
+            "qty": 7,
+            "buy": 1108,
+            "sell": 3241,
+            "item": "item_polymers_01"
+          },
+          "profitable": 11,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter",
+          "cycle": 4,
+          "fuel": 198,
+          "wallet": 2000,
+          "spread": 1,
+          "median": 482,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_frontier_01",
+            "net": 3121,
+            "rate": 780.25,
+            "qty": 11,
+            "buy": 1752,
+            "sell": 5071,
+            "item": "item_polymers_01"
+          },
+          "profitable": 13,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter_20k",
+          "cycle": 4,
+          "fuel": 198,
+          "wallet": 20000,
+          "spread": 1,
+          "median": 482,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_hub_01",
+            "net": 5702,
+            "rate": 1425.5,
+            "qty": 20,
+            "buy": 3230,
+            "sell": 9130,
+            "item": "item_polymers_01"
+          },
+          "profitable": 13,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_local_20k",
+          "cycle": 4,
+          "fuel": 0,
+          "wallet": 20000,
+          "spread": 1,
+          "median": 531.5,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_hub_01",
+            "net": 5900,
+            "rate": 1475,
+            "qty": 20,
+            "buy": 3230,
+            "sell": 9130,
+            "item": "item_polymers_01"
+          },
+          "profitable": 13,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter_initial_20k",
+          "cycle": 4,
+          "fuel": 198,
+          "wallet": 20000,
+          "spread": 1,
+          "initial": true,
+          "median": 269.5,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_hub_01",
+            "net": 3547,
+            "rate": 886.75,
+            "qty": 20,
+            "buy": 4113,
+            "sell": 7858,
+            "item": "item_polymers_01"
+          },
+          "profitable": 13,
+          "pairs": 20
+        }
+      ],
+      "fit": {
+        "cycle": 4,
+        "fuel": 198,
+        "wallet": 20000,
+        "spread": 0,
+        "median": 19.5,
+        "best": {
+          "from": "mMarketProfile_industrial_01",
+          "to": "mMarketProfile_hub_01",
+          "net": 902,
+          "rate": 225.5,
+          "qty": 20,
+          "buy": 3140,
+          "sell": 4240,
+          "item": "item_polymers_01"
+        },
+        "profitable": 11,
+        "pairs": 20
+      },
+      "delivery": {
+        "currentNet": 0,
+        "candidateFuelCurrentRewardNet": 1452,
+        "targetReward": 301,
+        "deflator": 9.121212121212121,
+        "netRate": 25.75
+      }
+    },
+    {
+      "level": 5,
+      "sourceFuel": 23,
+      "candidateFuel": 40,
+      "target": 30.599999999999998,
+      "variants": [
+        {
+          "id": "current_inter",
+          "cycle": 4,
+          "fuel": 1150,
+          "wallet": 2000,
+          "spread": 1,
+          "median": 97.5,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_frontier_01",
+            "net": 446,
+            "rate": 111.5,
+            "qty": 5,
+            "buy": 824,
+            "sell": 2420,
+            "item": "item_polymers_01"
+          },
+          "profitable": 16,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter",
+          "cycle": 4,
+          "fuel": 240,
+          "wallet": 2000,
+          "spread": 1,
+          "median": 598,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_frontier_01",
+            "net": 2916,
+            "rate": 729,
+            "qty": 10,
+            "buy": 1660,
+            "sell": 4816,
+            "item": "item_polymers_01"
+          },
+          "profitable": 17,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter_20k",
+          "cycle": 4,
+          "fuel": 240,
+          "wallet": 20000,
+          "spread": 1,
+          "median": 620,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_hub_01",
+            "net": 5932,
+            "rate": 1483,
+            "qty": 20,
+            "buy": 3369,
+            "sell": 9541,
+            "item": "item_polymers_01"
+          },
+          "profitable": 17,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_local_20k",
+          "cycle": 4,
+          "fuel": 0,
+          "wallet": 20000,
+          "spread": 1,
+          "median": 680,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_hub_01",
+            "net": 6172,
+            "rate": 1543,
+            "qty": 20,
+            "buy": 3369,
+            "sell": 9541,
+            "item": "item_polymers_01"
+          },
+          "profitable": 17,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter_initial_20k",
+          "cycle": 4,
+          "fuel": 240,
+          "wallet": 20000,
+          "spread": 1,
+          "initial": true,
+          "median": 357.5,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_hub_01",
+            "net": 3677,
+            "rate": 919.25,
+            "qty": 20,
+            "buy": 4294,
+            "sell": 8211,
+            "item": "item_polymers_01"
+          },
+          "profitable": 17,
+          "pairs": 20
+        }
+      ],
+      "fit": {
+        "cycle": 4,
+        "fuel": 240,
+        "wallet": 20000,
+        "spread": 0,
+        "median": 45.5,
+        "best": {
+          "from": "mMarketProfile_industrial_01",
+          "to": "mMarketProfile_hub_01",
+          "net": 900,
+          "rate": 225,
+          "qty": 20,
+          "buy": 3280,
+          "sell": 4420,
+          "item": "item_polymers_01"
+        },
+        "profitable": 16,
+        "pairs": 20
+      },
+      "delivery": {
+        "currentNet": 0,
+        "candidateFuelCurrentRewardNet": 1760,
+        "targetReward": 363,
+        "deflator": 9.075,
+        "netRate": 30.75
+      }
+    },
+    {
+      "level": 6,
+      "sourceFuel": 27,
+      "candidateFuel": 47,
+      "target": 32.1,
+      "variants": [
+        {
+          "id": "current_inter",
+          "cycle": 4,
+          "fuel": 1350,
+          "wallet": 2000,
+          "spread": 1,
+          "median": 0,
+          "best": {
+            "from": "mMarketProfile_frontier_01",
+            "to": "mMarketProfile_hub_01",
+            "net": 0,
+            "rate": 0,
+            "qty": 0,
+            "buy": 0,
+            "sell": 0,
+            "item": null
+          },
+          "profitable": 0,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter",
+          "cycle": 4,
+          "fuel": 282,
+          "wallet": 2000,
+          "spread": 1,
+          "median": 629.5,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_frontier_01",
+            "net": 2953,
+            "rate": 738.25,
+            "qty": 6,
+            "buy": 1673,
+            "sell": 4908,
+            "item": "item_electronics_01"
+          },
+          "profitable": 18,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter_20k",
+          "cycle": 4,
+          "fuel": 282,
+          "wallet": 20000,
+          "spread": 1,
+          "median": 838.625,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_frontier_01",
+            "net": 12174,
+            "rate": 3043.5,
+            "qty": 24,
+            "buy": 6852,
+            "sell": 19308,
+            "item": "item_electronics_01"
+          },
+          "profitable": 18,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_local_20k",
+          "cycle": 4,
+          "fuel": 0,
+          "wallet": 20000,
+          "spread": 1,
+          "median": 909.125,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_frontier_01",
+            "net": 12456,
+            "rate": 3114,
+            "qty": 24,
+            "buy": 6852,
+            "sell": 19308,
+            "item": "item_electronics_01"
+          },
+          "profitable": 18,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter_initial_20k",
+          "cycle": 4,
+          "fuel": 282,
+          "wallet": 20000,
+          "spread": 1,
+          "initial": true,
+          "median": 508.375,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_frontier_01",
+            "net": 7608,
+            "rate": 1902,
+            "qty": 24,
+            "buy": 8718,
+            "sell": 16608,
+            "item": "item_electronics_01"
+          },
+          "profitable": 18,
+          "pairs": 20
+        }
+      ],
+      "fit": {
+        "cycle": 4,
+        "fuel": 282,
+        "wallet": 20000,
+        "spread": 0,
+        "median": 96,
+        "best": {
+          "from": "mMarketProfile_industrial_01",
+          "to": "mMarketProfile_frontier_01",
+          "net": 2046,
+          "rate": 511.5,
+          "qty": 24,
+          "buy": 6648,
+          "sell": 8976,
+          "item": "item_electronics_01"
+        },
+        "profitable": 17,
+        "pairs": 20
+      },
+      "delivery": {
+        "currentNet": 0,
+        "candidateFuelCurrentRewardNet": 2068,
+        "targetReward": 411,
+        "deflator": 8.74468085106383,
+        "netRate": 32.25
+      }
+    },
+    {
+      "level": 7,
+      "sourceFuel": 33,
+      "candidateFuel": 54,
+      "target": 33.72,
+      "variants": [
+        {
+          "id": "current_inter",
+          "cycle": 4,
+          "fuel": 1650,
+          "wallet": 2000,
+          "spread": 1,
+          "median": 0,
+          "best": {
+            "from": "mMarketProfile_frontier_01",
+            "to": "mMarketProfile_hub_01",
+            "net": 0,
+            "rate": 0,
+            "qty": 0,
+            "buy": 0,
+            "sell": 0,
+            "item": null
+          },
+          "profitable": 0,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter",
+          "cycle": 4,
+          "fuel": 324,
+          "wallet": 2000,
+          "spread": 1,
+          "median": 653,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_frontier_01",
+            "net": 2779,
+            "rate": 694.75,
+            "qty": 9,
+            "buy": 1609,
+            "sell": 4712,
+            "item": "item_polymers_01"
+          },
+          "profitable": 18,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter_20k",
+          "cycle": 4,
+          "fuel": 324,
+          "wallet": 20000,
+          "spread": 1,
+          "median": 869.375,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_frontier_01",
+            "net": 12671,
+            "rate": 3167.75,
+            "qty": 24,
+            "buy": 7111,
+            "sell": 20106,
+            "item": "item_electronics_01"
+          },
+          "profitable": 18,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_local_20k",
+          "cycle": 4,
+          "fuel": 0,
+          "wallet": 20000,
+          "spread": 1,
+          "median": 950.375,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_frontier_01",
+            "net": 12995,
+            "rate": 3248.75,
+            "qty": 24,
+            "buy": 7111,
+            "sell": 20106,
+            "item": "item_electronics_01"
+          },
+          "profitable": 18,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter_initial_20k",
+          "cycle": 4,
+          "fuel": 324,
+          "wallet": 20000,
+          "spread": 1,
+          "initial": true,
+          "median": 527,
+          "best": {
+            "from": "mMarketProfile_industrial_01",
+            "to": "mMarketProfile_frontier_01",
+            "net": 7928,
+            "rate": 1982,
+            "qty": 24,
+            "buy": 9052,
+            "sell": 17304,
+            "item": "item_electronics_01"
+          },
+          "profitable": 18,
+          "pairs": 20
+        }
+      ],
+      "fit": {
+        "cycle": 4,
+        "fuel": 324,
+        "wallet": 20000,
+        "spread": 0,
+        "median": 94.5,
+        "best": {
+          "from": "mMarketProfile_industrial_01",
+          "to": "mMarketProfile_frontier_01",
+          "net": 2100,
+          "rate": 525,
+          "qty": 24,
+          "buy": 6912,
+          "sell": 9336,
+          "item": "item_electronics_01"
+        },
+        "profitable": 15,
+        "pairs": 20
+      },
+      "delivery": {
+        "currentNet": 0,
+        "candidateFuelCurrentRewardNet": 2376,
+        "targetReward": 459,
+        "deflator": 8.5,
+        "netRate": 33.75
+      }
+    },
+    {
+      "level": 8,
+      "sourceFuel": 37,
+      "candidateFuel": 61,
+      "target": 35.4,
+      "variants": [
+        {
+          "id": "current_inter",
+          "cycle": 4,
+          "fuel": 1850,
+          "wallet": 2000,
+          "spread": 1,
+          "median": 0,
+          "best": {
+            "from": "mMarketProfile_frontier_01",
+            "to": "mMarketProfile_hub_01",
+            "net": 0,
+            "rate": 0,
+            "qty": 0,
+            "buy": 0,
+            "sell": 0,
+            "item": null
+          },
+          "profitable": 0,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter",
+          "cycle": 4,
+          "fuel": 366,
+          "wallet": 2000,
+          "spread": 1,
+          "median": 639,
+          "best": {
+            "from": "mMarketProfile_science_01",
+            "to": "mMarketProfile_frontier_01",
+            "net": 2667,
+            "rate": 666.75,
+            "qty": 8,
+            "buy": 1580,
+            "sell": 4613,
+            "item": "item_tech_components_01"
+          },
+          "profitable": 19,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter_20k",
+          "cycle": 4,
+          "fuel": 366,
+          "wallet": 20000,
+          "spread": 1,
+          "median": 1858.875,
+          "best": {
+            "from": "mMarketProfile_hub_01",
+            "to": "mMarketProfile_science_01",
+            "net": 18902,
+            "rate": 4725.5,
+            "qty": 20,
+            "buy": 10326,
+            "sell": 29594,
+            "item": "item_luxury_goods_01"
+          },
+          "profitable": 19,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_local_20k",
+          "cycle": 4,
+          "fuel": 0,
+          "wallet": 20000,
+          "spread": 1,
+          "median": 1950.375,
+          "best": {
+            "from": "mMarketProfile_hub_01",
+            "to": "mMarketProfile_science_01",
+            "net": 19268,
+            "rate": 4817,
+            "qty": 20,
+            "buy": 10326,
+            "sell": 29594,
+            "item": "item_luxury_goods_01"
+          },
+          "profitable": 19,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter_initial_20k",
+          "cycle": 4,
+          "fuel": 366,
+          "wallet": 20000,
+          "spread": 1,
+          "initial": true,
+          "median": 1112.25,
+          "best": {
+            "from": "mMarketProfile_hub_01",
+            "to": "mMarketProfile_science_01",
+            "net": 11968,
+            "rate": 2992,
+            "qty": 20,
+            "buy": 13154,
+            "sell": 25488,
+            "item": "item_luxury_goods_01"
+          },
+          "profitable": 19,
+          "pairs": 20
+        }
+      ],
+      "fit": {
+        "cycle": 4,
+        "fuel": 366,
+        "wallet": 20000,
+        "spread": 0,
+        "median": 211,
+        "best": {
+          "from": "mMarketProfile_hub_01",
+          "to": "mMarketProfile_science_01",
+          "net": 3214,
+          "rate": 803.5,
+          "qty": 20,
+          "buy": 10100,
+          "sell": 13680,
+          "item": "item_luxury_goods_01"
+        },
+        "profitable": 17,
+        "pairs": 20
+      },
+      "delivery": {
+        "currentNet": 0,
+        "candidateFuelCurrentRewardNet": 2684,
+        "targetReward": 508,
+        "deflator": 8.327868852459016,
+        "netRate": 35.5
+      }
+    },
+    {
+      "level": 9,
+      "sourceFuel": 43,
+      "candidateFuel": 68,
+      "target": 37.199999999999996,
+      "variants": [
+        {
+          "id": "current_inter",
+          "cycle": 4,
+          "fuel": 2150,
+          "wallet": 2000,
+          "spread": 1,
+          "median": 0,
+          "best": {
+            "from": "mMarketProfile_frontier_01",
+            "to": "mMarketProfile_hub_01",
+            "net": 0,
+            "rate": 0,
+            "qty": 0,
+            "buy": 0,
+            "sell": 0,
+            "item": null
+          },
+          "profitable": 0,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter",
+          "cycle": 4,
+          "fuel": 408,
+          "wallet": 2000,
+          "spread": 1,
+          "median": 644.375,
+          "best": {
+            "from": "mMarketProfile_hub_01",
+            "to": "mMarketProfile_frontier_01",
+            "net": 2683,
+            "rate": 670.75,
+            "qty": 3,
+            "buy": 1575,
+            "sell": 4666,
+            "item": "item_luxury_goods_01"
+          },
+          "profitable": 19,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter_20k",
+          "cycle": 4,
+          "fuel": 408,
+          "wallet": 20000,
+          "spread": 1,
+          "median": 2164.75,
+          "best": {
+            "from": "mMarketProfile_hub_01",
+            "to": "mMarketProfile_science_01",
+            "net": 19593,
+            "rate": 4898.25,
+            "qty": 20,
+            "buy": 10703,
+            "sell": 30704,
+            "item": "item_luxury_goods_01"
+          },
+          "profitable": 19,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_local_20k",
+          "cycle": 4,
+          "fuel": 0,
+          "wallet": 20000,
+          "spread": 1,
+          "median": 2266.75,
+          "best": {
+            "from": "mMarketProfile_hub_01",
+            "to": "mMarketProfile_science_01",
+            "net": 20001,
+            "rate": 5000.25,
+            "qty": 20,
+            "buy": 10703,
+            "sell": 30704,
+            "item": "item_luxury_goods_01"
+          },
+          "profitable": 19,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter_initial_20k",
+          "cycle": 4,
+          "fuel": 408,
+          "wallet": 20000,
+          "spread": 1,
+          "initial": true,
+          "median": 1301.5,
+          "best": {
+            "from": "mMarketProfile_hub_01",
+            "to": "mMarketProfile_science_01",
+            "net": 12398,
+            "rate": 3099.5,
+            "qty": 20,
+            "buy": 13643,
+            "sell": 26449,
+            "item": "item_luxury_goods_01"
+          },
+          "profitable": 19,
+          "pairs": 20
+        }
+      ],
+      "fit": {
+        "cycle": 4,
+        "fuel": 408,
+        "wallet": 20000,
+        "spread": 0,
+        "median": 292.5,
+        "best": {
+          "from": "mMarketProfile_hub_01",
+          "to": "mMarketProfile_science_01",
+          "net": 3292,
+          "rate": 823,
+          "qty": 20,
+          "buy": 10480,
+          "sell": 14180,
+          "item": "item_luxury_goods_01"
+        },
+        "profitable": 18,
+        "pairs": 20
+      },
+      "delivery": {
+        "currentNet": 0,
+        "candidateFuelCurrentRewardNet": 2992,
+        "targetReward": 557,
+        "deflator": 8.191176470588236,
+        "netRate": 37.25
+      }
+    },
+    {
+      "level": 10,
+      "sourceFuel": 50,
+      "candidateFuel": 75,
+      "target": 39.42,
+      "variants": [
+        {
+          "id": "current_inter",
+          "cycle": 4,
+          "fuel": 2500,
+          "wallet": 2000,
+          "spread": 1,
+          "median": 0,
+          "best": {
+            "from": "mMarketProfile_frontier_01",
+            "to": "mMarketProfile_hub_01",
+            "net": 0,
+            "rate": 0,
+            "qty": 0,
+            "buy": 0,
+            "sell": 0,
+            "item": null
+          },
+          "profitable": 0,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter",
+          "cycle": 4,
+          "fuel": 450,
+          "wallet": 2000,
+          "spread": 1,
+          "median": 571.75,
+          "best": {
+            "from": "mMarketProfile_science_01",
+            "to": "mMarketProfile_frontier_01",
+            "net": 2421,
+            "rate": 605.25,
+            "qty": 7,
+            "buy": 1479,
+            "sell": 4350,
+            "item": "item_tech_components_01"
+          },
+          "profitable": 19,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter_20k",
+          "cycle": 4,
+          "fuel": 450,
+          "wallet": 20000,
+          "spread": 1,
+          "median": 2839.875,
+          "best": {
+            "from": "mMarketProfile_science_01",
+            "to": "mMarketProfile_mining_01",
+            "net": 28414,
+            "rate": 7103.5,
+            "qty": 16,
+            "buy": 15232,
+            "sell": 44096,
+            "item": "item_quantum_components_01"
+          },
+          "profitable": 19,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_local_20k",
+          "cycle": 4,
+          "fuel": 0,
+          "wallet": 20000,
+          "spread": 1,
+          "median": 2952.375,
+          "best": {
+            "from": "mMarketProfile_science_01",
+            "to": "mMarketProfile_mining_01",
+            "net": 28864,
+            "rate": 7216,
+            "qty": 16,
+            "buy": 15232,
+            "sell": 44096,
+            "item": "item_quantum_components_01"
+          },
+          "profitable": 19,
+          "pairs": 20
+        },
+        {
+          "id": "candidate_inter_initial_20k",
+          "cycle": 4,
+          "fuel": 450,
+          "wallet": 20000,
+          "spread": 1,
+          "initial": true,
+          "median": 1790,
+          "best": {
+            "from": "mMarketProfile_science_01",
+            "to": "mMarketProfile_mining_01",
+            "net": 18125,
+            "rate": 4531.25,
+            "qty": 16,
+            "buy": 19425,
+            "sell": 38000,
+            "item": "item_quantum_components_01"
+          },
+          "profitable": 19,
+          "pairs": 20
+        }
+      ],
+      "fit": {
+        "cycle": 4,
+        "fuel": 450,
+        "wallet": 20000,
+        "spread": 0,
+        "median": 391.5,
+        "best": {
+          "from": "mMarketProfile_science_01",
+          "to": "mMarketProfile_mining_01",
+          "net": 4846,
+          "rate": 1211.5,
+          "qty": 16,
+          "buy": 14992,
+          "sell": 20288,
+          "item": "item_quantum_components_01"
+        },
+        "profitable": 17,
+        "pairs": 20
+      },
+      "delivery": {
+        "currentNet": 0,
+        "candidateFuelCurrentRewardNet": 3300,
+        "targetReward": 608,
+        "deflator": 8.106666666666667,
+        "netRate": 39.5
+      }
+    }
+  ]
+}
