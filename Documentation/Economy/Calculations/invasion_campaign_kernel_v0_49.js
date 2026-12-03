@@ -58,7 +58,7 @@ function calculate(pop,health,combat,recap) {
   }
   return {outcome:'unresolved',ticks,initialEnemies,initialDefenders,enemyDead,casualties,station,stationDamage,destroyedAt,added};
  }
- for(let level=2;level<=10;level++)for(let type of types)for(let stationLevel=0;stationLevel<=Math.min(5,level);stationLevel++)for(let mode of (stationLevel===0?['current']:['current','scaled'])){
+ for(let level=2;level<=10;level++)for(let type of [...types,'balanced'])for(let stationLevel=0;stationLevel<=(type==='balanced'?0:Math.min(5,level));stationLevel++)for(let mode of (stationLevel===0?['current']:['current','scaled'])){
   let rate=.25,built=stationLevel>0,count={captured:0,defended:0,unresolved:0},rows=[],n=0;
   for(let [fi,faction] of ['ai','ancient','infected'].entries())for(let seed=0;seed<12;seed++){let x=run(level,type,built,faction,rate,41001+level*10000+fi*1000+seed,Math.max(1,stationLevel),mode);count[x.outcome]++;n++;rows.push(x);}
   let quant=(a,p)=>{a=a.slice().sort((x,y)=>x-y);return a.length?a[Math.ceil(a.length*p)-1]:null;};
