@@ -1,0 +1,111 @@
+{
+  "version": "v0.69",
+  "sourceRef": "fc3e964a4fe315a101c6e6f35a0f67fedc3ac71a",
+  "system": "s01_system_new_horizon_02",
+  "sources": [
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_new_horizon_dead01_01.asset",
+      "sha": "d28ba2b8df8a23709e86d61778b835f731a3062a"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_new_horizon_dead01_01.asset.meta",
+      "sha": "24ac7a5f3e6b9414cee888c3029804784776b728"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_new_horizon_frontier_01.asset",
+      "sha": "a5c85fd86cc30d0709a73c35cf077b1fe0f9edee"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_new_horizon_frontier_01.asset.meta",
+      "sha": "7f54db99db9380a425b0f1422ca72acd991d550f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_new_horizon_hub_01.asset",
+      "sha": "ac5ff8a4b00728580e2922f867468dfc27608c42"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_new_horizon_hub_01.asset.meta",
+      "sha": "89efb9a99f3059f70c66c1e2661ffe7c8445591f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_new_horizon_industrial_01.asset",
+      "sha": "3eec2cbb77488b6acc4389d7e22af06dc1599860"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_new_horizon_industrial_01.asset.meta",
+      "sha": "ef6992ec7ae82cfadf267a8bb1ec62897d01b281"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_new_horizon_mining_01.asset",
+      "sha": "fd386e03849a969027b0fa0ece358cc4f1cbe5d2"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_new_horizon_mining_01.asset.meta",
+      "sha": "2eaa28c09bc047f5301999c0da2a5072c65683ed"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_new_horizon_science_01.asset",
+      "sha": "e5f03ecde6fbec81c831a12e3a53e2a1034c0e37"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_new_horizon_science_01.asset.meta",
+      "sha": "d04b64afb252c70381bc8a3cd44030ac90727bf3"
+    }
+  ],
+  "planets": [
+    {
+      "id": "planet_new_horizon_dead01_01",
+      "guid": "7415eed3b014c4f08b34b4fad2668872",
+      "type": "planet_type_dead_01",
+      "inhabited": false,
+      "market": null,
+      "missionPoolGuid": null,
+      "orbitGuid": "3a68fa3a8b121417fb599cc37a7f7419"
+    },
+    {
+      "id": "planet_new_horizon_frontier_01",
+      "guid": "c5d9abc4c3c4b402691a56deae20bcd0",
+      "type": "planet_type_frontier_01",
+      "inhabited": true,
+      "market": "mMarketProfile_frontier_01",
+      "missionPoolGuid": "3b0a9e61e3be4d7195bf7e07e9f91cad",
+      "orbitGuid": "68882ee13d16448aa8484fd3c26d4429"
+    },
+    {
+      "id": "planet_new_horizon_hub_01",
+      "guid": "c7385874f543a4ac1bdf67d85fab0b32",
+      "type": "planet_type_hub_01",
+      "inhabited": true,
+      "market": "mMarketProfile_hub_01",
+      "missionPoolGuid": "53aa874218404690b38be47582b6836e",
+      "orbitGuid": "e61517859b4a9463db7f6a6a8c9754c0"
+    },
+    {
+      "id": "planet_new_horizon_industrial_01",
+      "guid": "73df0aa809b78450982fc823cbde080d",
+      "type": "planet_type_industrial_01",
+      "inhabited": true,
+      "market": "mMarketProfile_industrial_01",
+      "missionPoolGuid": "c0f22f6e704b40aaaba4066b424b8873",
+      "orbitGuid": "c92a56ddd88a84ea58ef4631ee41b4ca"
+    },
+    {
+      "id": "planet_new_horizon_mining_01",
+      "guid": "a4e68aad7e41646779526faef7a3064f",
+      "type": "planet_type_mining_01",
+      "inhabited": true,
+      "market": "mMarketProfile_mining_01",
+      "missionPoolGuid": "74417866307b4c0f8d35d4915655440e",
+      "orbitGuid": "ed2cee22eb54847ec9ff385a74f7b150"
+    },
+    {
+      "id": "planet_new_horizon_science_01",
+      "guid": "21962ce0748a542a9baa2d6b4aca0ca3",
+      "type": "planet_type_science_01",
+      "inhabited": true,
+      "market": "mMarketProfile_science_01",
+      "missionPoolGuid": "1e8107180903471987f224b484ddd871",
+      "orbitGuid": "d6efcdd859a5941a4a10abfe0c2e0273"
+    }
+  ]
+}
