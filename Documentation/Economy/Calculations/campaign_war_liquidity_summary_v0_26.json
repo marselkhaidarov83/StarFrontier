@@ -1,0 +1,320 @@
+{
+  "sourceRef": "b1d2c93a555ae4e91757ea721b618d5a1dfa2f49",
+  "inputs": [
+    "campaign_war_v0_25.js",
+    "retreat_sales_snapshot_v0_16.json",
+    "liberation_wallet_snapshot_v0_16.json",
+    "research_nodes_snapshot_v0_21.json",
+    "campaign_war_inputs_v0_25.json"
+  ],
+  "scenarioOptions": {
+    "days": 150,
+    "daily": false,
+    "cap": 5,
+    "profile": "all",
+    "share": 0.075,
+    "vip": false,
+    "aph": 0,
+    "reserve": 0.1,
+    "bonus": 0.25,
+    "researchC": 0.12,
+    "researchA": 0.18,
+    "startAstr": 9,
+    "pStart": 0.05,
+    "captureProb": 0.5,
+    "grace": 6,
+    "recoveryHours": 12,
+    "repeatReceipts": 0.5,
+    "seed": 88421
+  },
+  "scenarios": [
+    {
+      "id": "v25",
+      "legacy": true,
+      "travel": 0,
+      "realization": 1
+    },
+    {
+      "id": "transactions",
+      "travel": 0,
+      "realization": 1
+    },
+    {
+      "id": "travel6",
+      "travel": 6,
+      "realization": 1
+    },
+    {
+      "id": "travel6_sale50",
+      "travel": 6,
+      "realization": 0.5
+    },
+    {
+      "id": "travel12_sale25",
+      "travel": 12,
+      "realization": 0.25
+    }
+  ],
+  "selected": [
+    {
+      "name": "holdout",
+      "seed": 401
+    },
+    {
+      "name": "holdout",
+      "seed": 406
+    },
+    {
+      "name": "holdout",
+      "seed": 409
+    },
+    {
+      "name": "holdout",
+      "seed": 416
+    },
+    {
+      "name": "holdout",
+      "seed": 421
+    },
+    {
+      "name": "holdout",
+      "seed": 427
+    },
+    {
+      "name": "holdout",
+      "seed": 431
+    },
+    {
+      "name": "independent",
+      "seed": 701
+    },
+    {
+      "name": "independent",
+      "seed": 708
+    },
+    {
+      "name": "independent",
+      "seed": 712
+    },
+    {
+      "name": "independent",
+      "seed": 717
+    },
+    {
+      "name": "independent",
+      "seed": 724
+    },
+    {
+      "name": "independent",
+      "seed": 728
+    },
+    {
+      "name": "independent",
+      "seed": 733
+    },
+    {
+      "name": "independent",
+      "seed": 739
+    },
+    {
+      "name": "independent",
+      "seed": 744
+    },
+    {
+      "name": "independent",
+      "seed": 748
+    }
+  ],
+  "summary": [
+    {
+      "id": "v25",
+      "vip": false,
+      "n": 17,
+      "win": 17,
+      "day": 38.27061342592593,
+      "active": 39.99472222222222,
+      "research": 237,
+      "coverage": 0.7799940838535909,
+      "coverageEnd": 0.940301412090735,
+      "warHours": 4.0902777777777795,
+      "attacks": 34,
+      "warNet": 127702,
+      "restore": 4000,
+      "unsold": null,
+      "missions": null,
+      "trade": null,
+      "peaceBonus": null
+    },
+    {
+      "id": "v25",
+      "vip": true,
+      "n": 17,
+      "win": 17,
+      "day": 31.262781635802472,
+      "active": 32.30675925925926,
+      "research": 356,
+      "coverage": 1.158923261353552,
+      "coverageEnd": 1.158923261353552,
+      "warHours": 2.9580185185185184,
+      "attacks": 24,
+      "warNet": 128018,
+      "restore": 5900,
+      "unsold": null,
+      "missions": null,
+      "trade": null,
+      "peaceBonus": null
+    },
+    {
+      "id": "transactions",
+      "vip": false,
+      "n": 17,
+      "win": 17,
+      "day": 44.50251929012346,
+      "active": 46.060462962962966,
+      "research": 244,
+      "coverage": 0.7476537808846195,
+      "coverageEnd": 0.9575135059394996,
+      "warHours": 5.178277777777779,
+      "attacks": 39,
+      "warNet": 137562,
+      "restore": 3500,
+      "unsold": 0,
+      "missions": 64,
+      "trade": 59,
+      "peaceBonus": 0
+    },
+    {
+      "id": "transactions",
+      "vip": true,
+      "n": 17,
+      "win": 17,
+      "day": 31.258148148148152,
+      "active": 32.19555555555556,
+      "research": 349,
+      "coverage": 1.176405473992309,
+      "coverageEnd": 1.176405473992309,
+      "warHours": 2.649611111111111,
+      "attacks": 24,
+      "warNet": 120553,
+      "restore": 7000,
+      "unsold": 0,
+      "missions": 20,
+      "trade": 15,
+      "peaceBonus": 7732
+    },
+    {
+      "id": "travel6",
+      "vip": false,
+      "n": 17,
+      "win": 13,
+      "day": 45.02045910493827,
+      "active": 46.9910185185184,
+      "research": 240,
+      "coverage": 0.7785897775217574,
+      "coverageEnd": 0.9618377419003284,
+      "warHours": 7.851740740740743,
+      "attacks": 45,
+      "warNet": 172134,
+      "restore": 2300,
+      "unsold": 0,
+      "missions": 59,
+      "trade": 56,
+      "peaceBonus": 0
+    },
+    {
+      "id": "travel6",
+      "vip": true,
+      "n": 17,
+      "win": 17,
+      "day": 32.015555555555565,
+      "active": 33.37333333333334,
+      "research": 378,
+      "coverage": 1.168549454313338,
+      "coverageEnd": 1.168549454313338,
+      "warHours": 5.474814814814816,
+      "attacks": 27,
+      "warNet": 106269,
+      "restore": 8000,
+      "unsold": 0,
+      "missions": 19,
+      "trade": 15,
+      "peaceBonus": 7144
+    },
+    {
+      "id": "travel6_sale50",
+      "vip": false,
+      "n": 17,
+      "win": 12,
+      "day": 77.25601658950617,
+      "active": 78.64439814814813,
+      "research": 235,
+      "coverage": 0.7229951269636157,
+      "coverageEnd": 0.8195676542479489,
+      "warHours": 16.93420370370371,
+      "attacks": 79,
+      "warNet": -48290,
+      "restore": 3200,
+      "unsold": 589337,
+      "missions": 61,
+      "trade": 56,
+      "peaceBonus": 0
+    },
+    {
+      "id": "travel6_sale50",
+      "vip": true,
+      "n": 17,
+      "win": 16,
+      "day": 39.25940586419753,
+      "active": 41.22574074074075,
+      "research": 366.5,
+      "coverage": 1.0596398156653328,
+      "coverageEnd": 1.0579276361881333,
+      "warHours": 6.640555555555555,
+      "attacks": 34,
+      "warNet": -59508,
+      "restore": 6900,
+      "unsold": 228919,
+      "missions": 23,
+      "trade": 19,
+      "peaceBonus": 11728
+    },
+    {
+      "id": "travel12_sale25",
+      "vip": false,
+      "n": 17,
+      "win": 1,
+      "day": 99.51097608024692,
+      "active": 101.76342592592592,
+      "research": 255,
+      "coverage": 0.732557487817409,
+      "coverageEnd": 0.41433497843720324,
+      "warHours": 39.76525925925926,
+      "attacks": 137,
+      "warNet": -216736,
+      "restore": 4100,
+      "unsold": 1313532,
+      "missions": 55,
+      "trade": 51,
+      "peaceBonus": 0
+    },
+    {
+      "id": "travel12_sale25",
+      "vip": true,
+      "n": 17,
+      "win": 12,
+      "day": 55.76015432098765,
+      "active": 56.9937037037037,
+      "research": 354.5,
+      "coverage": 0.8971707586679329,
+      "coverageEnd": 1.0146346779592408,
+      "warHours": 18.201888888888895,
+      "attacks": 63,
+      "warNet": -327457,
+      "restore": 8500,
+      "unsold": 688642,
+      "missions": 47,
+      "trade": 43,
+      "peaceBonus": 47962
+    }
+  ]
+}
