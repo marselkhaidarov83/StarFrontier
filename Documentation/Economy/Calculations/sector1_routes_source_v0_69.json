@@ -1,0 +1,170 @@
+{
+  "version": "v0.69",
+  "sourceRef": "fc3e964a4fe315a101c6e6f35a0f67fedc3ac71a",
+  "sources": [
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_helios_gate_frontier_point_02.asset",
+      "sha": "f73a70430ad1f3f9ae15bb130694ae66a8de3576"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_helios_gate_frontier_point_02.asset.meta",
+      "sha": "0bbabaa41c2c8ecdd4ae4689382b6b9eae77be18"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_helios_gate_solaria_02.asset",
+      "sha": "9ae671af980173d1c09b546024572a1b7f74de33"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_helios_gate_solaria_02.asset.meta",
+      "sha": "22afd484b77a6488e949d7ff0724f8448ef4b4e5"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_helios_gate_vega_reach_02.asset",
+      "sha": "93f21c651124d21298077728d08db7097d72dc1c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_helios_gate_vega_reach_02.asset.meta",
+      "sha": "0faaadc4932d015ded8b2b73b6ac0467089f6726"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_new_horizon_frontier_point_02.asset",
+      "sha": "f6f57a63f2e6fb7655f81484f4a45c46cccf7573"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_new_horizon_frontier_point_02.asset.meta",
+      "sha": "47b029939a30da7d1c0d108f062ab7f4d02b87ad"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_new_horizon_solaria_02.asset",
+      "sha": "f7c7a19fa220ec2baba0aac4a70455a03bcbb4b1"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_new_horizon_solaria_02.asset.meta",
+      "sha": "05a78054dfd776cb221ec3d825d923a8c8f6f688"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_solaria_vega_reach_02.asset",
+      "sha": "aaff6b675c800f4bb136501057e6763ec44615e1"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_solaria_vega_reach_02.asset.meta",
+      "sha": "b6191a5821822de2a133bbbb03d881b68cf6494b"
+    }
+  ],
+  "routes": [
+    {
+      "id": "route_helios_gate_frontier_point_02",
+      "guid": "d8140bee0c8db44c08f3a5d883fcc0e9",
+      "from": "s01_system_helios_gate_02",
+      "to": "s01_system_frontier_point_02",
+      "locked": false,
+      "fuel": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "route_helios_gate_solaria_02",
+      "guid": "12d8214bc6ed648978b28d17aea4c62b",
+      "from": "s01_system_helios_gate_02",
+      "to": "s01_system_solaria_02",
+      "locked": false,
+      "fuel": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "route_helios_gate_vega_reach_02",
+      "guid": "7942f401b911941b7805fdcf48ba8797",
+      "from": "s01_system_helios_gate_02",
+      "to": "s01_system_vega_reach_02",
+      "locked": false,
+      "fuel": [
+        5,
+        4,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "route_new_horizon_frontier_point_02",
+      "guid": "e16d4f1b41e3940d09958d72de1396ea",
+      "from": "s01_system_new_horizon_02",
+      "to": "s01_system_frontier_point_02",
+      "locked": true,
+      "fuel": [
+        4,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "route_new_horizon_solaria_02",
+      "guid": "ccc2324b25d3443b6a99fdb03648eb65",
+      "from": "s01_system_new_horizon_02",
+      "to": "s01_system_solaria_02",
+      "locked": false,
+      "fuel": [
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "route_solaria_vega_reach_02",
+      "guid": "9d2ffb09fd4ca42e68d299c859c520ad",
+      "from": "s01_system_solaria_02",
+      "to": "s01_system_vega_reach_02",
+      "locked": true,
+      "fuel": [
+        5,
+        4,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}
