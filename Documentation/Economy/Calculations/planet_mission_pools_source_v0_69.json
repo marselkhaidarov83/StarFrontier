@@ -1,0 +1,98 @@
+{
+  "version": "v0.69",
+  "sourceRef": "fc3e964a4fe315a101c6e6f35a0f67fedc3ac71a",
+  "sources": [
+    {
+      "path": "Assets/_Project/Content/Configs/Mission/MissionPool/mission_pool_planet_frontier_01.asset",
+      "sha": "afc1ac46ff822143b32bedd25f7976300e04cd4c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Mission/MissionPool/mission_pool_planet_frontier_01.asset.meta",
+      "sha": "ca2f33dceca3acc957c2698abb2ade215489fc3b"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Mission/MissionPool/mission_pool_planet_hub_01.asset",
+      "sha": "077a77d624515403b59c116ac826eb621bdf1e74"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Mission/MissionPool/mission_pool_planet_hub_01.asset.meta",
+      "sha": "70379a03c21edf7e7bb5baea3b9f160230ab767c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Mission/MissionPool/mission_pool_planet_industrial_01.asset",
+      "sha": "2e2a72b9bea09dfd7ce2a856e02e599534d9cf76"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Mission/MissionPool/mission_pool_planet_industrial_01.asset.meta",
+      "sha": "a6423140b6cc1aeb893dc418d611eec935afbc4c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Mission/MissionPool/mission_pool_planet_mining_01.asset",
+      "sha": "0dcec05fbead29672b8b1357025c9526bfa9a41c"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Mission/MissionPool/mission_pool_planet_mining_01.asset.meta",
+      "sha": "0f7540db3cd9a406f7768f53be4a63d48edbc0f5"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Mission/MissionPool/mission_pool_planet_science_01.asset",
+      "sha": "415ec93b07f41d4b6cd6b84a8e67e0ab5db02788"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Mission/MissionPool/mission_pool_planet_science_01.asset.meta",
+      "sha": "853b3b134a6b7c1741e46fe34bad72590cda5d22"
+    }
+  ],
+  "pools": [
+    {
+      "id": "mission_pool_planet_frontier_01",
+      "guid": "3b0a9e61e3be4d7195bf7e07e9f91cad",
+      "offerGuids": [
+        "81c599359afce49c7bb3bc69e5f43d75",
+        "0728edc1c504a45f7a5dae1147b136d7",
+        "2df66e90d9554ce2b77cc481c02b35f5",
+        "6e89684e4edf4f3d9f9e305f08150dd7"
+      ]
+    },
+    {
+      "id": "mission_pool_planet_hub_01",
+      "guid": "53aa874218404690b38be47582b6836e",
+      "offerGuids": [
+        "81c599359afce49c7bb3bc69e5f43d75",
+        "0728edc1c504a45f7a5dae1147b136d7",
+        "2df66e90d9554ce2b77cc481c02b35f5",
+        "6e89684e4edf4f3d9f9e305f08150dd7"
+      ]
+    },
+    {
+      "id": "mission_pool_planet_industrial_01",
+      "guid": "c0f22f6e704b40aaaba4066b424b8873",
+      "offerGuids": [
+        "81c599359afce49c7bb3bc69e5f43d75",
+        "0728edc1c504a45f7a5dae1147b136d7",
+        "2df66e90d9554ce2b77cc481c02b35f5",
+        "6e89684e4edf4f3d9f9e305f08150dd7"
+      ]
+    },
+    {
+      "id": "mission_pool_planet_mining_01",
+      "guid": "74417866307b4c0f8d35d4915655440e",
+      "offerGuids": [
+        "81c599359afce49c7bb3bc69e5f43d75",
+        "0728edc1c504a45f7a5dae1147b136d7",
+        "2df66e90d9554ce2b77cc481c02b35f5",
+        "6e89684e4edf4f3d9f9e305f08150dd7"
+      ]
+    },
+    {
+      "id": "mission_pool_planet_science_01",
+      "guid": "1e8107180903471987f224b484ddd871",
+      "offerGuids": [
+        "81c599359afce49c7bb3bc69e5f43d75",
+        "0728edc1c504a45f7a5dae1147b136d7",
+        "2df66e90d9554ce2b77cc481c02b35f5",
+        "6e89684e4edf4f3d9f9e305f08150dd7"
+      ]
+    }
+  ]
+}
