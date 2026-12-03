@@ -1,0 +1,128 @@
+{
+  "version": "v0.69",
+  "sourceRef": "fc3e964a4fe315a101c6e6f35a0f67fedc3ac71a",
+  "system": "s01_system_vega_reach_02",
+  "sources": [
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_vega_reach_dead01_01.asset",
+      "sha": "1c47ff9557f9a54ef593163dbe3f9e1eef9b3329"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_vega_reach_dead01_01.asset.meta",
+      "sha": "866c0002e803306391a92e126f1e9bb82118077f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_vega_reach_dead02_01.asset",
+      "sha": "6af41e67d783a5bda29047a037cbd2b0245a1f60"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_vega_reach_dead02_01.asset.meta",
+      "sha": "c177962e51983914ace5e28474bd40b1fd173bb0"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_vega_reach_frontier_01.asset",
+      "sha": "a311847e2fc82a35acb05e1ebc464022f145bc85"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_vega_reach_frontier_01.asset.meta",
+      "sha": "510dae6717c2c240d7b8ae1c9573f595dfb69f4f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_vega_reach_hub_01.asset",
+      "sha": "2c94e2c2146aed43c77b0492389a96b262be4a08"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_vega_reach_hub_01.asset.meta",
+      "sha": "e0be9600f78154edc058551e5b98e4c8a68b8463"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_vega_reach_industrial_01.asset",
+      "sha": "77ad1198b021612ab0e37a63a0050cfa64c66722"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_vega_reach_industrial_01.asset.meta",
+      "sha": "106cd8c8fd97a0dc83c3ba534b9ee7669545d8eb"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_vega_reach_mining_01.asset",
+      "sha": "48126d2d9b08e8de0fb716082252f0c2a1a357ad"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_vega_reach_mining_01.asset.meta",
+      "sha": "a469593c2aa0bd0a94b5a5e96e5fcde58e5926d1"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_vega_reach_science_01.asset",
+      "sha": "1689d6d4e42fab8775694fd40d70304c34e960ae"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_vega_reach_science_01.asset.meta",
+      "sha": "72fe4eb4065ed6e0cdb30f4c8ecbf9d8aa9adda1"
+    }
+  ],
+  "planets": [
+    {
+      "id": "planet_vega_reach_dead01_01",
+      "guid": "18b7b31d84290474daae2f1bf5433180",
+      "type": "planet_type_dead_01",
+      "inhabited": false,
+      "market": null,
+      "missionPoolGuid": null,
+      "orbitGuid": "6db4936ebe7ff43d5bab00533fcc01e0"
+    },
+    {
+      "id": "planet_vega_reach_dead02_01",
+      "guid": "efa99a1acd55e4c77bf8f222dbb72c0f",
+      "type": "planet_type_dead_01",
+      "inhabited": false,
+      "market": null,
+      "missionPoolGuid": null,
+      "orbitGuid": "d6416b9b40f7c41eea0d925df19a26b6"
+    },
+    {
+      "id": "planet_vega_reach_frontier_01",
+      "guid": "8aea1a64b60664c36ad465a74261e3d0",
+      "type": "planet_type_frontier_01",
+      "inhabited": true,
+      "market": "mMarketProfile_frontier_01",
+      "missionPoolGuid": "3b0a9e61e3be4d7195bf7e07e9f91cad",
+      "orbitGuid": "f81a39538668a434fa5dbbf05299a594"
+    },
+    {
+      "id": "planet_vega_reach_hub_01",
+      "guid": "423c0ddb3b7b54502b375212eb0c093f",
+      "type": "planet_type_hub_01",
+      "inhabited": true,
+      "market": "mMarketProfile_hub_01",
+      "missionPoolGuid": "53aa874218404690b38be47582b6836e",
+      "orbitGuid": "e712573f6ec8d480da4800d31a89d906"
+    },
+    {
+      "id": "planet_vega_reach_industrial_01",
+      "guid": "f2287a4d9852b4a118c4b3c8d5b366bd",
+      "type": "planet_type_industrial_01",
+      "inhabited": true,
+      "market": "mMarketProfile_industrial_01",
+      "missionPoolGuid": "c0f22f6e704b40aaaba4066b424b8873",
+      "orbitGuid": "fe8a811a3987541e5a1ede835a7fec2c"
+    },
+    {
+      "id": "planet_vega_reach_mining_01",
+      "guid": "c31ce42de00ce47b1ad7458ddd4c3338",
+      "type": "planet_type_mining_01",
+      "inhabited": true,
+      "market": "mMarketProfile_mining_01",
+      "missionPoolGuid": "74417866307b4c0f8d35d4915655440e",
+      "orbitGuid": "577d9f155896648f6aa34a08b58b320b"
+    },
+    {
+      "id": "planet_vega_reach_science_01",
+      "guid": "51302fe3d957d40ae9c0035d780fd6b0",
+      "type": "planet_type_science_01",
+      "inhabited": true,
+      "market": "mMarketProfile_science_01",
+      "missionPoolGuid": "1e8107180903471987f224b484ddd871",
+      "orbitGuid": "6da5f03c7184348d2be2aefa38173a30"
+    }
+  ]
+}
