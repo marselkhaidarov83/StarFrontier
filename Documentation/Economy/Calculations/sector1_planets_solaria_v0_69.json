@@ -1,0 +1,128 @@
+{
+  "version": "v0.69",
+  "sourceRef": "fc3e964a4fe315a101c6e6f35a0f67fedc3ac71a",
+  "system": "s01_system_solaria_02",
+  "sources": [
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_solaria_dead01_01.asset",
+      "sha": "d87bc924e160e7928fb1b53245faaca0bc719f84"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_solaria_dead01_01.asset.meta",
+      "sha": "02558d1563f46e1e27e257c639f7f5ebacc6af23"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_solaria_dead02_01.asset",
+      "sha": "480b7f48f8f44d8a5d2f5a06feacd64f2fc21b33"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_solaria_dead02_01.asset.meta",
+      "sha": "d4a500860fbc9f76270276af77c9809d0d7c14ff"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_solaria_frontier_01.asset",
+      "sha": "2b5316823b6ab4e83f4208e7e7b63a3f3270088d"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_solaria_frontier_01.asset.meta",
+      "sha": "219ba429a77ab1e4198d5eb72b03cfc113a1d0e6"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_solaria_hub_01.asset",
+      "sha": "b390ac19e89e8d0557b5a90ce9234df7a16ccd43"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_solaria_hub_01.asset.meta",
+      "sha": "e5ca294ee61314ae5ffee634b6c2cc4bdec947d7"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_solaria_industrial_01.asset",
+      "sha": "1daf8956852d8136059b94a0de525e0792a0618a"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_solaria_industrial_01.asset.meta",
+      "sha": "a017390d850e1506d11cbe59d9a7cce6f17fd087"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_solaria_mining_01.asset",
+      "sha": "4e2f84046eb88f6834bd74fcd0055383d85a60a0"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_solaria_mining_01.asset.meta",
+      "sha": "1819559b3a314637102e0edd6ce319c33f4ebee7"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_solaria_science_01.asset",
+      "sha": "da4eb9a4644bcaa6e545409c3d34b63dbbf2711f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_solaria_science_01.asset.meta",
+      "sha": "6da5489df5d3eeb65f890b5898bb78c6c4692c55"
+    }
+  ],
+  "planets": [
+    {
+      "id": "planet_solaria_dead01_01",
+      "guid": "9f4f2e7189f8e4aaba831085216b8f5e",
+      "type": "planet_type_dead_01",
+      "inhabited": false,
+      "market": null,
+      "missionPoolGuid": null,
+      "orbitGuid": "c5acb89a206614f67b83b8e3b445efef"
+    },
+    {
+      "id": "planet_solaria_dead02_01",
+      "guid": "2ea61d86b5dbb4e27bb595d02b02195f",
+      "type": "planet_type_dead_01",
+      "inhabited": false,
+      "market": null,
+      "missionPoolGuid": null,
+      "orbitGuid": "0d32c90d6f6a94801a53b8cb177b0e30"
+    },
+    {
+      "id": "planet_solaria_frontier_01",
+      "guid": "11957f1f877b448b2be546e45aa10df1",
+      "type": "planet_type_frontier_01",
+      "inhabited": true,
+      "market": "mMarketProfile_frontier_01",
+      "missionPoolGuid": "3b0a9e61e3be4d7195bf7e07e9f91cad",
+      "orbitGuid": "f644d51650daf4b0e80083049ad4036d"
+    },
+    {
+      "id": "planet_solaria_hub_01",
+      "guid": "a660bb1e98566449493e40bfe8bbf8fa",
+      "type": "planet_type_hub_01",
+      "inhabited": true,
+      "market": "mMarketProfile_hub_01",
+      "missionPoolGuid": "53aa874218404690b38be47582b6836e",
+      "orbitGuid": "fbba76918b4f64be7b33547be6d0095f"
+    },
+    {
+      "id": "planet_solaria_industrial_01",
+      "guid": "5d375ce206af44128a0f4cbdf304b5a4",
+      "type": "planet_type_industrial_01",
+      "inhabited": true,
+      "market": "mMarketProfile_industrial_01",
+      "missionPoolGuid": "c0f22f6e704b40aaaba4066b424b8873",
+      "orbitGuid": "2c1586160d4464e0da92802656e9cc12"
+    },
+    {
+      "id": "planet_solaria_mining_01",
+      "guid": "d4c0846d14b4747ae9f07d4a6c5adfc9",
+      "type": "planet_type_mining_01",
+      "inhabited": true,
+      "market": "mMarketProfile_mining_01",
+      "missionPoolGuid": "74417866307b4c0f8d35d4915655440e",
+      "orbitGuid": "6297e6bf85baf49cd8c4530894990634"
+    },
+    {
+      "id": "planet_solaria_science_01",
+      "guid": "98f685346fdb0476a8804fef0b058976",
+      "type": "planet_type_science_01",
+      "inhabited": true,
+      "market": "mMarketProfile_science_01",
+      "missionPoolGuid": "1e8107180903471987f224b484ddd871",
+      "orbitGuid": "9cea50a854b814905b5b7015492df32b"
+    }
+  ]
+}
