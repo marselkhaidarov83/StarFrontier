@@ -1,0 +1,4640 @@
+{
+  "version": "v0.75",
+  "sourceRef": "927029b730d92d6e6ef19c96e2e94d393ac816b8",
+  "scope": "All 51 system filenames and 255 inhabited-type planet filenames exist, 50 route blobs verified unchanged. Planet GUID/type links exact only in S01; outside S01 associations inferred from filenames, NOT confirmed runtime market membership. Other 61 route assets excluded, not all known locked.",
+  "systems": [
+    {
+      "id": "s01_system_frontier_point_02",
+      "sector": 1,
+      "type": "ranger",
+      "source": {
+        "path": "s01_system_frontier_point_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b4f5a60f181b92acd44bc1b116d1a244cb338988",
+        "size": 1807,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/b4f5a60f181b92acd44bc1b116d1a244cb338988"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_frontier_point_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_frontier_point_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ab27446fb894a2071c7daacda0c2eca8684e2bf8",
+            "size": 1832,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/ab27446fb894a2071c7daacda0c2eca8684e2bf8"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_frontier_point_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_frontier_point_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2ba39cdf0f3d55edc4bc145546ab3bbc168f91cb",
+            "size": 1943,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/2ba39cdf0f3d55edc4bc145546ab3bbc168f91cb"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_frontier_point_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_frontier_point_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "dd66f1fce1530de79b7b0b0c22effb82142af2a0",
+            "size": 1815,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/dd66f1fce1530de79b7b0b0c22effb82142af2a0"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_frontier_point_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_frontier_point_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "aa1d519090a4c5e9392051e5bb09158e30d6c791",
+            "size": 1765,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/aa1d519090a4c5e9392051e5bb09158e30d6c791"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_frontier_point_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_frontier_point_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "df0af978789a52a2f875cd68dc9b1412a060c1b8",
+            "size": 1851,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/df0af978789a52a2f875cd68dc9b1412a060c1b8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s01_system_helios_gate_02",
+      "sector": 1,
+      "type": "military",
+      "source": {
+        "path": "s01_system_helios_gate_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ccadba3d69089194cdf3108ec3d2c59c570fe8ca",
+        "size": 1801,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/ccadba3d69089194cdf3108ec3d2c59c570fe8ca"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_helios_gate_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_helios_gate_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a23b27027a17f6cc216354fd62ae7e8f9a43fda4",
+            "size": 1729,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/a23b27027a17f6cc216354fd62ae7e8f9a43fda4"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_helios_gate_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_helios_gate_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "297b16c22c4ac43f9ee0e158b5a04ce7f8f6a662",
+            "size": 1881,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/297b16c22c4ac43f9ee0e158b5a04ce7f8f6a662"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_helios_gate_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_helios_gate_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cf21a19584083021239ed9db59ddf9bf5471fbba",
+            "size": 1701,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/cf21a19584083021239ed9db59ddf9bf5471fbba"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_helios_gate_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_helios_gate_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1bc0efe1f6ca2cc41bdcc379f5c258ec309337af",
+            "size": 1768,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/1bc0efe1f6ca2cc41bdcc379f5c258ec309337af"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_helios_gate_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_helios_gate_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "29023afe10e50bf4815a23c8c7a3a29b790b26ed",
+            "size": 1860,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/29023afe10e50bf4815a23c8c7a3a29b790b26ed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s01_system_new_horizon_02",
+      "sector": 1,
+      "type": "medical",
+      "source": {
+        "path": "s01_system_new_horizon_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "766811e0cb998970fc94af7a961ae0f68e9f6260",
+        "size": 1740,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/766811e0cb998970fc94af7a961ae0f68e9f6260"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_new_horizon_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_new_horizon_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a5c85fd86cc30d0709a73c35cf077b1fe0f9edee",
+            "size": 1733,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/a5c85fd86cc30d0709a73c35cf077b1fe0f9edee"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_new_horizon_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_new_horizon_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ac5ff8a4b00728580e2922f867468dfc27608c42",
+            "size": 1696,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/ac5ff8a4b00728580e2922f867468dfc27608c42"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_new_horizon_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_new_horizon_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3eec2cbb77488b6acc4389d7e22af06dc1599860",
+            "size": 1719,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/3eec2cbb77488b6acc4389d7e22af06dc1599860"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_new_horizon_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_new_horizon_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fd386e03849a969027b0fa0ece358cc4f1cbe5d2",
+            "size": 1755,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/fd386e03849a969027b0fa0ece358cc4f1cbe5d2"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_new_horizon_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_new_horizon_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e5f03ecde6fbec81c831a12e3a53e2a1034c0e37",
+            "size": 1770,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/e5f03ecde6fbec81c831a12e3a53e2a1034c0e37"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s01_system_solaria_02",
+      "sector": 1,
+      "type": "trade",
+      "source": {
+        "path": "s01_system_solaria_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f0336e6a02c1ed7d5428d9b8a613d0d519734200",
+        "size": 1875,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/f0336e6a02c1ed7d5428d9b8a613d0d519734200"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_solaria_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_solaria_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2b5316823b6ab4e83f4208e7e7b63a3f3270088d",
+            "size": 1509,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/2b5316823b6ab4e83f4208e7e7b63a3f3270088d"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_solaria_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_solaria_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b390ac19e89e8d0557b5a90ce9234df7a16ccd43",
+            "size": 1616,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/b390ac19e89e8d0557b5a90ce9234df7a16ccd43"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_solaria_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_solaria_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1daf8956852d8136059b94a0de525e0792a0618a",
+            "size": 1840,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/1daf8956852d8136059b94a0de525e0792a0618a"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_solaria_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_solaria_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4e2f84046eb88f6834bd74fcd0055383d85a60a0",
+            "size": 1725,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/4e2f84046eb88f6834bd74fcd0055383d85a60a0"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_solaria_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_solaria_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "da4eb9a4644bcaa6e545409c3d34b63dbbf2711f",
+            "size": 1917,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/da4eb9a4644bcaa6e545409c3d34b63dbbf2711f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s01_system_vega_reach_02",
+      "sector": 1,
+      "type": "science",
+      "source": {
+        "path": "s01_system_vega_reach_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2fec957c8120a21b21af2f05f6d8f0d7a18a88eb",
+        "size": 1774,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/2fec957c8120a21b21af2f05f6d8f0d7a18a88eb"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_vega_reach_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_vega_reach_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a311847e2fc82a35acb05e1ebc464022f145bc85",
+            "size": 1779,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/a311847e2fc82a35acb05e1ebc464022f145bc85"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_vega_reach_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_vega_reach_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2c94e2c2146aed43c77b0492389a96b262be4a08",
+            "size": 1559,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/2c94e2c2146aed43c77b0492389a96b262be4a08"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_vega_reach_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_vega_reach_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "77ad1198b021612ab0e37a63a0050cfa64c66722",
+            "size": 1756,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/77ad1198b021612ab0e37a63a0050cfa64c66722"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_vega_reach_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_vega_reach_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "48126d2d9b08e8de0fb716082252f0c2a1a357ad",
+            "size": 1760,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/48126d2d9b08e8de0fb716082252f0c2a1a357ad"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_vega_reach_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_vega_reach_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1689d6d4e42fab8775694fd40d70304c34e960ae",
+            "size": 1972,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/1689d6d4e42fab8775694fd40d70304c34e960ae"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02_system_ashen_crossing_02",
+      "sector": 2,
+      "type": "ranger",
+      "source": {
+        "path": "s02_system_ashen_crossing_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a061c42b70267d02c2410f70365198eb088f1eda",
+        "size": 1880,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/a061c42b70267d02c2410f70365198eb088f1eda"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_ashen_crossing_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_ashen_crossing_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "beb59caf13f65b18f7b69d61f018095d77cfec05",
+            "size": 1752,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/beb59caf13f65b18f7b69d61f018095d77cfec05"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_ashen_crossing_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_ashen_crossing_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "77d383297599f59298fc17a745a9986d67a664f0",
+            "size": 1685,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/77d383297599f59298fc17a745a9986d67a664f0"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_ashen_crossing_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_ashen_crossing_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4759b4e763039847ab2d928d1c76e17adf15c702",
+            "size": 1727,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/4759b4e763039847ab2d928d1c76e17adf15c702"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_ashen_crossing_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_ashen_crossing_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a16cbeff5fab8070e84a83114d6a06eb1246b2f8",
+            "size": 1652,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/a16cbeff5fab8070e84a83114d6a06eb1246b2f8"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_ashen_crossing_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_ashen_crossing_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cc25d081b14e516d63163b080268064ad67779c1",
+            "size": 1857,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/cc25d081b14e516d63163b080268064ad67779c1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02_system_broken_shield_02",
+      "sector": 2,
+      "type": "military",
+      "source": {
+        "path": "s02_system_broken_shield_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "0059e7e261de2e3e7432030c24547dc3856cef43",
+        "size": 1902,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/0059e7e261de2e3e7432030c24547dc3856cef43"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_broken_shield_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_broken_shield_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "442cf3ccd2f17315ff185f9a6587284b384b8706",
+            "size": 1655,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/442cf3ccd2f17315ff185f9a6587284b384b8706"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_broken_shield_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_broken_shield_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9000b6578e7c57c780524a239b3844abb73362a6",
+            "size": 1773,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/9000b6578e7c57c780524a239b3844abb73362a6"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_broken_shield_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_broken_shield_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f0f49498a682cc8a969362a25ccf6b5b851a0775",
+            "size": 1819,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/f0f49498a682cc8a969362a25ccf6b5b851a0775"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_broken_shield_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_broken_shield_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c07283bc3afeb74af85c2a603f62c9db73a4bef0",
+            "size": 1637,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/c07283bc3afeb74af85c2a603f62c9db73a4bef0"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_broken_shield_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_broken_shield_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5bc78c0fae2f9a797c845eea107743f6788a6bb8",
+            "size": 1649,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/5bc78c0fae2f9a797c845eea107743f6788a6bb8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02_system_dust_harbor_02",
+      "sector": 2,
+      "type": "trade",
+      "source": {
+        "path": "s02_system_dust_harbor_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "f172706daf69fa10ebf1156b6398ef67f221a099",
+        "size": 1981,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/f172706daf69fa10ebf1156b6398ef67f221a099"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_dust_harbor_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_dust_harbor_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e295e2c199211fdf663f9dda8b2eef56352d6c9c",
+            "size": 1777,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/e295e2c199211fdf663f9dda8b2eef56352d6c9c"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_dust_harbor_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_dust_harbor_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5acbf55fa93acc5ee30b57bebc78e1e3c34474f9",
+            "size": 1708,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/5acbf55fa93acc5ee30b57bebc78e1e3c34474f9"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_dust_harbor_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_dust_harbor_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "49112eb73a522258b6add84ff5d2f96e5fc5da6e",
+            "size": 1736,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/49112eb73a522258b6add84ff5d2f96e5fc5da6e"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_dust_harbor_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_dust_harbor_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5351d772a026b66a1d4e539fc7918f13838bb542",
+            "size": 1750,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/5351d772a026b66a1d4e539fc7918f13838bb542"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_dust_harbor_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_dust_harbor_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0d55470a5805cc895f05d785a61aa29fafd0d79a",
+            "size": 1793,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/0d55470a5805cc895f05d785a61aa29fafd0d79a"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02_system_ember_watch_02",
+      "sector": 2,
+      "type": "science",
+      "source": {
+        "path": "s02_system_ember_watch_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6ddcbe812087fbf3e9500bc6838372826e10abfb",
+        "size": 2053,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/6ddcbe812087fbf3e9500bc6838372826e10abfb"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_ember_watch_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_ember_watch_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1cc352e377077237186182d3b8190d2d3857e6f1",
+            "size": 1736,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/1cc352e377077237186182d3b8190d2d3857e6f1"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_ember_watch_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_ember_watch_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "98184eba93c8afbe4e0797e6fed7658ba5aa94eb",
+            "size": 1702,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/98184eba93c8afbe4e0797e6fed7658ba5aa94eb"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_ember_watch_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_ember_watch_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0879d5702497bf2954b0806960748fde2c85699f",
+            "size": 1752,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/0879d5702497bf2954b0806960748fde2c85699f"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_ember_watch_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_ember_watch_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d4cdb4c758d3acc60ffde53f93ae9c91b11ae279",
+            "size": 1675,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/d4cdb4c758d3acc60ffde53f93ae9c91b11ae279"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_ember_watch_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_ember_watch_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "02adcb97896f137d42aec705513b05f3d2327403",
+            "size": 1836,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/02adcb97896f137d42aec705513b05f3d2327403"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s02_system_iron_vale_02",
+      "sector": 2,
+      "type": "medical",
+      "source": {
+        "path": "s02_system_iron_vale_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c17cb67d1381a0c0cf5a0046726fe6a438c2fc9f",
+        "size": 1845,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/c17cb67d1381a0c0cf5a0046726fe6a438c2fc9f"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_iron_vale_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_iron_vale_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "078247e2e64f3432332e580ef0d650669e923abe",
+            "size": 1713,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/078247e2e64f3432332e580ef0d650669e923abe"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_iron_vale_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_iron_vale_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d8a14a9194dd5fba9728cd6f0a43a75821303b49",
+            "size": 1757,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/d8a14a9194dd5fba9728cd6f0a43a75821303b49"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_iron_vale_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_iron_vale_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "282bdd50eb3863e2772eef7fb72e9537c914274e",
+            "size": 1885,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/282bdd50eb3863e2772eef7fb72e9537c914274e"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_iron_vale_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_iron_vale_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fc7038824bf1acff047167acbe925b24e72639e8",
+            "size": 1647,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/fc7038824bf1acff047167acbe925b24e72639e8"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_iron_vale_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_iron_vale_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cf6060808e338cf82b7ed89a78d6bc3fbaf110d2",
+            "size": 1705,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/cf6060808e338cf82b7ed89a78d6bc3fbaf110d2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03_system_cargo_prime_02",
+      "sector": 3,
+      "type": "trade",
+      "source": {
+        "path": "s03_system_cargo_prime_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8b183afd5e0fd50dd6dba5c0580441f57e9d9e57",
+        "size": 2006,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/8b183afd5e0fd50dd6dba5c0580441f57e9d9e57"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_cargo_prime_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_cargo_prime_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "29efc95bd2632e6fb5405d4b86e52c611d0ab65a",
+            "size": 1719,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/29efc95bd2632e6fb5405d4b86e52c611d0ab65a"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_cargo_prime_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_cargo_prime_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c3ed35bf9a468c8a7fabffa321f2a4efbcea9560",
+            "size": 1774,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/c3ed35bf9a468c8a7fabffa321f2a4efbcea9560"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_cargo_prime_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_cargo_prime_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5d03a8556c457be39d8e300f943c79ba7e9d32b2",
+            "size": 1812,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/5d03a8556c457be39d8e300f943c79ba7e9d32b2"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_cargo_prime_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_cargo_prime_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7e60476daec9006e6caca56368dc8432c4de469a",
+            "size": 1622,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/7e60476daec9006e6caca56368dc8432c4de469a"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_cargo_prime_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_cargo_prime_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6454c2903a4f69ae4a88424280a1e9f6c9128592",
+            "size": 1670,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/6454c2903a4f69ae4a88424280a1e9f6c9128592"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03_system_meridian_02",
+      "sector": 3,
+      "type": "ranger",
+      "source": {
+        "path": "s03_system_meridian_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ea7d2bdff9362542b7b2ad529bf0e4a4a6f32498",
+        "size": 1842,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/ea7d2bdff9362542b7b2ad529bf0e4a4a6f32498"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_meridian_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_meridian_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3ccd34cb16e9b39e1528a88a66d53348953b9299",
+            "size": 1580,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/3ccd34cb16e9b39e1528a88a66d53348953b9299"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_meridian_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_meridian_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "56bfa18ad75a2ad3f53d6dcace09bf0efbc5a228",
+            "size": 1575,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/56bfa18ad75a2ad3f53d6dcace09bf0efbc5a228"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_meridian_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_meridian_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "619cb92bcd208c8c22f70ac2c9276e6e56ac5dba",
+            "size": 1628,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/619cb92bcd208c8c22f70ac2c9276e6e56ac5dba"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_meridian_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_meridian_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5bba74242e952a33132ff2fff93fc690a7931e1d",
+            "size": 1614,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/5bba74242e952a33132ff2fff93fc690a7931e1d"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_meridian_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_meridian_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b0226033db512ef435c8c458fbeadb2db6aca301",
+            "size": 1642,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/b0226033db512ef435c8c458fbeadb2db6aca301"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03_system_orion_trade_02",
+      "sector": 3,
+      "type": "science",
+      "source": {
+        "path": "s03_system_orion_trade_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9913c6ff2cd353588a61b0f8cd0ca3c7dd50021c",
+        "size": 1958,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/9913c6ff2cd353588a61b0f8cd0ca3c7dd50021c"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_orion_trade_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_orion_trade_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4ab811e87621a74920fbb0d37bfbf96fb1c5061d",
+            "size": 1675,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/4ab811e87621a74920fbb0d37bfbf96fb1c5061d"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_orion_trade_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_orion_trade_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "307ec9f294578bb64be0c82932d6a91271007da9",
+            "size": 1644,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/307ec9f294578bb64be0c82932d6a91271007da9"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_orion_trade_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_orion_trade_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "36b4ed7de2bbec70af8c438ec8c3c6e2be767a7d",
+            "size": 1729,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/36b4ed7de2bbec70af8c438ec8c3c6e2be767a7d"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_orion_trade_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_orion_trade_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9c7ff13ba761beea94f811df6035df766ca1968e",
+            "size": 1840,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/9c7ff13ba761beea94f811df6035df766ca1968e"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_orion_trade_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_orion_trade_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4a8b31e107194fb1a22ea26911d9f15978611856",
+            "size": 1865,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/4a8b31e107194fb1a22ea26911d9f15978611856"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03_system_port_helios_02",
+      "sector": 3,
+      "type": "medical",
+      "source": {
+        "path": "s03_system_port_helios_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "942c7ace847468d3da037debf8be45432d2b1133",
+        "size": 1945,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/942c7ace847468d3da037debf8be45432d2b1133"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_port_helios_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_port_helios_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9ee2521161265afb7b3e0dc04bb9a0ca8cb9dfb8",
+            "size": 1706,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/9ee2521161265afb7b3e0dc04bb9a0ca8cb9dfb8"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_port_helios_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_port_helios_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "19aa1d32e6bf05622da02515c5af92fa872b636c",
+            "size": 1676,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/19aa1d32e6bf05622da02515c5af92fa872b636c"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_port_helios_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_port_helios_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d97ae2ad3cd3f3f466375bdb86e98fcab103ed1c",
+            "size": 1844,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/d97ae2ad3cd3f3f466375bdb86e98fcab103ed1c"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_port_helios_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_port_helios_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d86a13a040b2021f70746c4f0fe5f841d340c3b0",
+            "size": 1694,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/d86a13a040b2021f70746c4f0fe5f841d340c3b0"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_port_helios_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_port_helios_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e24fecb94505e04e4189c22124c13414c4a2b48e",
+            "size": 1762,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/e24fecb94505e04e4189c22124c13414c4a2b48e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s03_system_silver_route_02",
+      "sector": 3,
+      "type": "military",
+      "source": {
+        "path": "s03_system_silver_route_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "736e8daa3731804b90f2a4e59ce06c31c731a5d4",
+        "size": 1923,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/736e8daa3731804b90f2a4e59ce06c31c731a5d4"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_silver_route_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_silver_route_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "62c56f35417e17794d0b1e069a29526b3b6b0bb9",
+            "size": 1717,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/62c56f35417e17794d0b1e069a29526b3b6b0bb9"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_silver_route_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_silver_route_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ce7fa7b1ca79b38f93a2344031090c2a4eb69cd2",
+            "size": 1578,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/ce7fa7b1ca79b38f93a2344031090c2a4eb69cd2"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_silver_route_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_silver_route_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "05913400182bd43b0af409226bce233b67c44055",
+            "size": 1714,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/05913400182bd43b0af409226bce233b67c44055"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_silver_route_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_silver_route_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d847d7caf299d6dc87726b8ebceb3442b720a9d6",
+            "size": 1743,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/d847d7caf299d6dc87726b8ebceb3442b720a9d6"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_silver_route_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_silver_route_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3c3db9d28ed090cdba09be6760c24a77a12bfe25",
+            "size": 1660,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/3c3db9d28ed090cdba09be6760c24a77a12bfe25"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04_system_deep_foundry_02",
+      "sector": 4,
+      "type": "medical",
+      "source": {
+        "path": "s04_system_deep_foundry_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e4e8ad918bebc226b1fabf0bcb9d95faecdc9e7f",
+        "size": 2104,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/e4e8ad918bebc226b1fabf0bcb9d95faecdc9e7f"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_deep_foundry_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_deep_foundry_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ca9b3fff823ffbc2cfb356ba5a349c6e5db0c033",
+            "size": 1694,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/ca9b3fff823ffbc2cfb356ba5a349c6e5db0c033"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_deep_foundry_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_deep_foundry_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "36a5bded9786903310c7fa360bc614bfe6090cbb",
+            "size": 1533,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/36a5bded9786903310c7fa360bc614bfe6090cbb"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_deep_foundry_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_deep_foundry_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9ad84bffad56afe3dc74c431e1b843edc0cba4a2",
+            "size": 1708,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/9ad84bffad56afe3dc74c431e1b843edc0cba4a2"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_deep_foundry_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_deep_foundry_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "251e25ff7b1348db9336d99533502532ba8fbbf9",
+            "size": 1660,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/251e25ff7b1348db9336d99533502532ba8fbbf9"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_deep_foundry_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_deep_foundry_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9f4e0e07a1dd47bd198301c8a9f2fab6b0ef2102",
+            "size": 1690,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/9f4e0e07a1dd47bd198301c8a9f2fab6b0ef2102"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04_system_forge_axis_02",
+      "sector": 4,
+      "type": "trade",
+      "source": {
+        "path": "s04_system_forge_axis_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d869f1c86f037ffbd90c6feeeb7190cfc8ef133d",
+        "size": 1932,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/d869f1c86f037ffbd90c6feeeb7190cfc8ef133d"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_forge_axis_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_forge_axis_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4e728b8e3d06f085fcbdce74496daaf76d2e6679",
+            "size": 1702,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/4e728b8e3d06f085fcbdce74496daaf76d2e6679"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_forge_axis_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_forge_axis_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "81f66e7088c34475297be7318f0927796e0230bd",
+            "size": 1631,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/81f66e7088c34475297be7318f0927796e0230bd"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_forge_axis_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_forge_axis_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8dd506c75985460b681938c1701a9d69dcb0911d",
+            "size": 1862,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/8dd506c75985460b681938c1701a9d69dcb0911d"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_forge_axis_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_forge_axis_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "521d96659555d961dbded91dcfa2a09adc03a8f2",
+            "size": 1796,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/521d96659555d961dbded91dcfa2a09adc03a8f2"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_forge_axis_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_forge_axis_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cb557af6b9ec5c0369e3ac3eb4a8d5ad6059c787",
+            "size": 1867,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/cb557af6b9ec5c0369e3ac3eb4a8d5ad6059c787"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04_system_iron_forge_02",
+      "sector": 4,
+      "type": "military",
+      "source": {
+        "path": "s04_system_iron_forge_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5f6fabfac009cfe0002dc904589b083813cb2038",
+        "size": 2003,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/5f6fabfac009cfe0002dc904589b083813cb2038"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_iron_forge_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_iron_forge_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "91783afcf65b6afb49a8bb071ede832c924a87af",
+            "size": 1559,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/91783afcf65b6afb49a8bb071ede832c924a87af"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_iron_forge_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_iron_forge_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8d31155717f28fc616dcd34920de9ebe36fa6711",
+            "size": 1691,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/8d31155717f28fc616dcd34920de9ebe36fa6711"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_iron_forge_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_iron_forge_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1ebfecbdb6c86e462b397a3831f8a01f5cb69cf5",
+            "size": 1762,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/1ebfecbdb6c86e462b397a3831f8a01f5cb69cf5"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_iron_forge_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_iron_forge_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ce08085078c3a63dbd1e4da5c74c8598a2de8160",
+            "size": 1688,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/ce08085078c3a63dbd1e4da5c74c8598a2de8160"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_iron_forge_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_iron_forge_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "94b0eb484ee9da3c0d5644b45b6d458f11bb62db",
+            "size": 1791,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/94b0eb484ee9da3c0d5644b45b6d458f11bb62db"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04_system_reactor_spine_02",
+      "sector": 4,
+      "type": "science",
+      "source": {
+        "path": "s04_system_reactor_spine_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "52d7db2893b9c69396ab720292ae32e653cb85b0",
+        "size": 2021,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/52d7db2893b9c69396ab720292ae32e653cb85b0"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_reactor_spine_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_reactor_spine_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e989b7984730677220ba5ee14644167cdc38049c",
+            "size": 1778,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/e989b7984730677220ba5ee14644167cdc38049c"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_reactor_spine_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_reactor_spine_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c493386cd00afc4a6d0a32bd4acbebfd7f3ed5a1",
+            "size": 1664,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/c493386cd00afc4a6d0a32bd4acbebfd7f3ed5a1"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_reactor_spine_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_reactor_spine_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2cddbf9904a675406be37e4c22c9067db0cc7c41",
+            "size": 1794,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/2cddbf9904a675406be37e4c22c9067db0cc7c41"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_reactor_spine_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_reactor_spine_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a5dbff464b693d63b57a3365bed6b03a0dfe02c0",
+            "size": 1707,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/a5dbff464b693d63b57a3365bed6b03a0dfe02c0"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_reactor_spine_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_reactor_spine_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7812b95329cd6097dcf4538141733496aa18ed07",
+            "size": 1799,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/7812b95329cd6097dcf4538141733496aa18ed07"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s04_system_titan_works_02",
+      "sector": 4,
+      "type": "ranger",
+      "source": {
+        "path": "s04_system_titan_works_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7ff7de2451b4ab58ad6ade57cf1a8d632e7a8c93",
+        "size": 1969,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/7ff7de2451b4ab58ad6ade57cf1a8d632e7a8c93"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_titan_works_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_titan_works_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9fd5ec7fb0223aa7a038a50548c49a6a12b2af36",
+            "size": 1834,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/9fd5ec7fb0223aa7a038a50548c49a6a12b2af36"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_titan_works_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_titan_works_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2b708b2108efe41b60b4e2058a9ec0d8e9fc2bfd",
+            "size": 1890,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/2b708b2108efe41b60b4e2058a9ec0d8e9fc2bfd"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_titan_works_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_titan_works_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "148cd50d66c54cdef30051fee27101564c0c2cd3",
+            "size": 1885,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/148cd50d66c54cdef30051fee27101564c0c2cd3"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_titan_works_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_titan_works_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5cbc5a6aa9e528cb80fac7532313bf826cdb8a7c",
+            "size": 1788,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/5cbc5a6aa9e528cb80fac7532313bf826cdb8a7c"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_titan_works_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_titan_works_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "93d2129cefaa610939b6fb45d2e96935299af0a2",
+            "size": 1831,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/93d2129cefaa610939b6fb45d2e96935299af0a2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05_system_black_dust_02",
+      "sector": 5,
+      "type": "trade",
+      "source": {
+        "path": "s05_system_black_dust_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1b15cbd0fee7a6c20b2a867ad7be7748b3429cad",
+        "size": 1942,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/1b15cbd0fee7a6c20b2a867ad7be7748b3429cad"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_black_dust_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_black_dust_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e22f71d2994281b12c71444532904ec67abe09f0",
+            "size": 1656,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/e22f71d2994281b12c71444532904ec67abe09f0"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_black_dust_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_black_dust_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "99de2e2b6be9987df04425b8cf2a66f29337a6ec",
+            "size": 1539,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/99de2e2b6be9987df04425b8cf2a66f29337a6ec"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_black_dust_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_black_dust_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "933b85779bd5654b98e0a9f4af302d69aa9cb327",
+            "size": 1529,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/933b85779bd5654b98e0a9f4af302d69aa9cb327"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_black_dust_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_black_dust_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "30946899c55bb9d4a32024c05b37f7862cfe55d1",
+            "size": 1750,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/30946899c55bb9d4a32024c05b37f7862cfe55d1"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_black_dust_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_black_dust_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "323a1eb714852957ffab185314a7d98eafd50771",
+            "size": 1666,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/323a1eb714852957ffab185314a7d98eafd50771"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05_system_grave_line_02",
+      "sector": 5,
+      "type": "military",
+      "source": {
+        "path": "s05_system_grave_line_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2609ea4730be08968f9daf7ca4bda126ce8f14ab",
+        "size": 1920,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/2609ea4730be08968f9daf7ca4bda126ce8f14ab"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_grave_line_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_grave_line_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9c3470bca126977ae38c941228891daa28f89ee8",
+            "size": 1885,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/9c3470bca126977ae38c941228891daa28f89ee8"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_grave_line_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_grave_line_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "972bdb74cafcc60ff0c772e408ca5f17c703ecec",
+            "size": 1650,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/972bdb74cafcc60ff0c772e408ca5f17c703ecec"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_grave_line_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_grave_line_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "662f5ea8bbd4dc5804796c7260d00240a3240bf1",
+            "size": 1663,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/662f5ea8bbd4dc5804796c7260d00240a3240bf1"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_grave_line_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_grave_line_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0d070f8d058c9585a15ded099a361fa309a838a0",
+            "size": 1750,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/0d070f8d058c9585a15ded099a361fa309a838a0"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_grave_line_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_grave_line_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6ec7cdb74f365a6c6f5023f6881a8a6749918d8f",
+            "size": 2003,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/6ec7cdb74f365a6c6f5023f6881a8a6749918d8f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05_system_hollow_reach_02",
+      "sector": 5,
+      "type": "medical",
+      "source": {
+        "path": "s05_system_hollow_reach_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7d9eb4028063fcc99150dea5206133f0e1a4ae5b",
+        "size": 2042,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/7d9eb4028063fcc99150dea5206133f0e1a4ae5b"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_hollow_reach_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_hollow_reach_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bd63ed72c73f1cf5b07fcfc827111e9c87a8b49d",
+            "size": 1608,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/bd63ed72c73f1cf5b07fcfc827111e9c87a8b49d"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_hollow_reach_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_hollow_reach_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "866a773a842340e71f203af764d0d6cdc7f15054",
+            "size": 1505,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/866a773a842340e71f203af764d0d6cdc7f15054"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_hollow_reach_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_hollow_reach_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c47a961a396fc70bf035d14a477428bbd0756579",
+            "size": 1706,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/c47a961a396fc70bf035d14a477428bbd0756579"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_hollow_reach_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_hollow_reach_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6e5cc2e9284ec35109389effa9e69273a05aed2c",
+            "size": 1696,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/6e5cc2e9284ec35109389effa9e69273a05aed2c"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_hollow_reach_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_hollow_reach_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "18b7c6ee438ffe9ef07f703cab1fa837edce5155",
+            "size": 1657,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/18b7c6ee438ffe9ef07f703cab1fa837edce5155"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05_system_lost_echo_02",
+      "sector": 5,
+      "type": "science",
+      "source": {
+        "path": "s05_system_lost_echo_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3121aa3ab5889d2d4db43344e6364a866df13815",
+        "size": 2121,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/3121aa3ab5889d2d4db43344e6364a866df13815"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_lost_echo_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_lost_echo_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ccb166f7f755fa6f555bf3b0bd30166b24bd5914",
+            "size": 1941,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/ccb166f7f755fa6f555bf3b0bd30166b24bd5914"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_lost_echo_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_lost_echo_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c9ceacef1df2329fea5cc668369f3815c78bb891",
+            "size": 1646,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/c9ceacef1df2329fea5cc668369f3815c78bb891"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_lost_echo_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_lost_echo_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "871792019d335e44e9bd7eb23d5e55afc4380a77",
+            "size": 1790,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/871792019d335e44e9bd7eb23d5e55afc4380a77"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_lost_echo_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_lost_echo_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "278254d050b3a8c70186ef8d4af3b1a40657233b",
+            "size": 1682,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/278254d050b3a8c70186ef8d4af3b1a40657233b"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_lost_echo_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_lost_echo_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "22a83d60943d43eba78c2f51aa42e178d1ea90aa",
+            "size": 1954,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/22a83d60943d43eba78c2f51aa42e178d1ea90aa"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05_system_silent_wake_02",
+      "sector": 5,
+      "type": "ranger",
+      "source": {
+        "path": "s05_system_silent_wake_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "c2980076b3b0d45d0badfb968762199eec12a83c",
+        "size": 2003,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/c2980076b3b0d45d0badfb968762199eec12a83c"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_silent_wake_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_silent_wake_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "69a0c5deda31cfbeedfd32664dca29dd373a85a4",
+            "size": 1646,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/69a0c5deda31cfbeedfd32664dca29dd373a85a4"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_silent_wake_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_silent_wake_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0fd88fe804a84f018b6d3962e435c1cd392a9804",
+            "size": 1651,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/0fd88fe804a84f018b6d3962e435c1cd392a9804"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_silent_wake_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_silent_wake_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "90d8def7ed8458a26c3e3f5cbf99bbee597769b2",
+            "size": 1756,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/90d8def7ed8458a26c3e3f5cbf99bbee597769b2"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_silent_wake_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_silent_wake_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9b1b901c057bc735ee3a6356426fb1b0b6baf180",
+            "size": 1744,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/9b1b901c057bc735ee3a6356426fb1b0b6baf180"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_silent_wake_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_silent_wake_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "575c95abf937ce7bf08c4d91a446a8732c7b8964",
+            "size": 1802,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/575c95abf937ce7bf08c4d91a446a8732c7b8964"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06_system_bastion_front_02",
+      "sector": 6,
+      "type": "trade",
+      "source": {
+        "path": "s06_system_bastion_front_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4e4704d7da072665e529ef3c9e65206ecc42e800",
+        "size": 2009,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/4e4704d7da072665e529ef3c9e65206ecc42e800"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_bastion_front_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_bastion_front_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e331ee8cabe63cd91149dffb65a50778e5dd686e",
+            "size": 1777,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/e331ee8cabe63cd91149dffb65a50778e5dd686e"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_bastion_front_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_bastion_front_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "49a236a9ddd816e8b10401bf93ffa56194ff05c9",
+            "size": 1823,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/49a236a9ddd816e8b10401bf93ffa56194ff05c9"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_bastion_front_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_bastion_front_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7c12b74ec34000e0cd06bd985a5537fc4a7eb25e",
+            "size": 1722,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/7c12b74ec34000e0cd06bd985a5537fc4a7eb25e"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_bastion_front_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_bastion_front_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3fe177751abccc52e10b33b2bb7a84ad61a74d0e",
+            "size": 1902,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/3fe177751abccc52e10b33b2bb7a84ad61a74d0e"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_bastion_front_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_bastion_front_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e15946ac818e676ca0ffc9ef31684cf6570061c6",
+            "size": 2003,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/e15946ac818e676ca0ffc9ef31684cf6570061c6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06_system_crimson_line_02",
+      "sector": 6,
+      "type": "military",
+      "source": {
+        "path": "s06_system_crimson_line_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dc8a13a03b2d0c6d3306ce09d7ed019b26118deb",
+        "size": 1981,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/dc8a13a03b2d0c6d3306ce09d7ed019b26118deb"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_crimson_line_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_crimson_line_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e5eddc6ff8c49186a24b44b22dfa069fabdf806a",
+            "size": 1602,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/e5eddc6ff8c49186a24b44b22dfa069fabdf806a"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_crimson_line_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_crimson_line_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "dbbd0df04e00bc52bcce68ef3a7b7b12961ca03e",
+            "size": 1732,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/dbbd0df04e00bc52bcce68ef3a7b7b12961ca03e"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_crimson_line_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_crimson_line_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d61cb6998879e6c3b93f68f736bc4455c1534834",
+            "size": 1751,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/d61cb6998879e6c3b93f68f736bc4455c1534834"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_crimson_line_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_crimson_line_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e0caa400ca156fd6a501ae79667612a6e238228e",
+            "size": 1653,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/e0caa400ca156fd6a501ae79667612a6e238228e"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_crimson_line_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_crimson_line_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ca08be44ff9bdf9cf82c2b8b5f636854648a5027",
+            "size": 1719,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/ca08be44ff9bdf9cf82c2b8b5f636854648a5027"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06_system_last_march_02",
+      "sector": 6,
+      "type": "medical",
+      "source": {
+        "path": "s06_system_last_march_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "acef04ce514f53fc9f3ba341f6d4bafcb3582375",
+        "size": 2194,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/acef04ce514f53fc9f3ba341f6d4bafcb3582375"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_last_march_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_last_march_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f61375c3f1f7dfa5e65a870e4db01b0f4b84232f",
+            "size": 1862,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/f61375c3f1f7dfa5e65a870e4db01b0f4b84232f"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_last_march_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_last_march_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a89c8e98172ae5ba04ba4ed7d64d90edbcd63fe3",
+            "size": 1765,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/a89c8e98172ae5ba04ba4ed7d64d90edbcd63fe3"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_last_march_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_last_march_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a1e0d760ce203c8f40d5d3a002f402514e08f409",
+            "size": 1792,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/a1e0d760ce203c8f40d5d3a002f402514e08f409"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_last_march_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_last_march_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "67ca0583cb23c400a224409c6c237d4c3dfe4673",
+            "size": 1718,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/67ca0583cb23c400a224409c6c237d4c3dfe4673"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_last_march_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_last_march_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1da584f728339294b3fb9274796531be18e492b3",
+            "size": 1723,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/1da584f728339294b3fb9274796531be18e492b3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06_system_siege_point_02",
+      "sector": 6,
+      "type": "science",
+      "source": {
+        "path": "s06_system_siege_point_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9968587e7ad90983f6b7e1fad51da0cf30726d48",
+        "size": 1882,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/9968587e7ad90983f6b7e1fad51da0cf30726d48"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_siege_point_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_siege_point_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "96a066d9fa617f670d78e1501fcf5a4164ae078f",
+            "size": 1568,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/96a066d9fa617f670d78e1501fcf5a4164ae078f"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_siege_point_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_siege_point_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "05a2fc489725938498f54973667a050a210116f3",
+            "size": 1756,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/05a2fc489725938498f54973667a050a210116f3"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_siege_point_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_siege_point_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a4eb760b96fda37ed15e9980264347b285341216",
+            "size": 1641,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/a4eb760b96fda37ed15e9980264347b285341216"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_siege_point_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_siege_point_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "994537213848a3ab891c2dc07fbb25d4b199d994",
+            "size": 1651,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/994537213848a3ab891c2dc07fbb25d4b199d994"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_siege_point_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_siege_point_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "563ab7ebf3b7e19f0f8b4c8bdb33f05b6659aecc",
+            "size": 1732,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/563ab7ebf3b7e19f0f8b4c8bdb33f05b6659aecc"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s06_system_vanguard_02",
+      "sector": 6,
+      "type": "ranger",
+      "source": {
+        "path": "s06_system_vanguard_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "55f441f2ed23d63bc6d0891999dbc63514f68a91",
+        "size": 1984,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/55f441f2ed23d63bc6d0891999dbc63514f68a91"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_vanguard_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_vanguard_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c7f54970afb29648be3e9d4319fff564fb36e725",
+            "size": 1815,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/c7f54970afb29648be3e9d4319fff564fb36e725"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_vanguard_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_vanguard_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "02864ae6f06baba4c599cbae07e7246640da25fe",
+            "size": 1743,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/02864ae6f06baba4c599cbae07e7246640da25fe"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_vanguard_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_vanguard_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e75571e9075792895052674ef794a3b8fcfeaa48",
+            "size": 1637,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/e75571e9075792895052674ef794a3b8fcfeaa48"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_vanguard_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_vanguard_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fbdd7e0c936f6bdf96151933b60b07b00cc2e2f1",
+            "size": 1699,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/fbdd7e0c936f6bdf96151933b60b07b00cc2e2f1"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_vanguard_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_vanguard_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3fd6438bc13cbc1ce2846adcc7f0184def30fcf5",
+            "size": 1791,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/3fd6438bc13cbc1ce2846adcc7f0184def30fcf5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07_system_eventide_lab_02",
+      "sector": 7,
+      "type": "medical",
+      "source": {
+        "path": "s07_system_eventide_lab_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ab299bae647524106ca4cf6e5ad818147d2f81e7",
+        "size": 2123,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/ab299bae647524106ca4cf6e5ad818147d2f81e7"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_eventide_lab_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_eventide_lab_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bf9a298a39ae7d404466c39b4d276795e7693be5",
+            "size": 1627,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/bf9a298a39ae7d404466c39b4d276795e7693be5"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_eventide_lab_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_eventide_lab_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cfa7a95b6d4dcecd7fada6ad5bc071b5c12d3525",
+            "size": 1716,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/cfa7a95b6d4dcecd7fada6ad5bc071b5c12d3525"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_eventide_lab_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_eventide_lab_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3fad014bfc1641e0eb34d562f2db921da83537bf",
+            "size": 1702,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/3fad014bfc1641e0eb34d562f2db921da83537bf"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_eventide_lab_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_eventide_lab_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "501f674e15436815281126239144efa28e752f59",
+            "size": 1708,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/501f674e15436815281126239144efa28e752f59"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_eventide_lab_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_eventide_lab_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "89a1401a860607af5d88cc37c3b9ec9f3a3c993f",
+            "size": 1880,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/89a1401a860607af5d88cc37c3b9ec9f3a3c993f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07_system_helix_core_02",
+      "sector": 7,
+      "type": "science",
+      "source": {
+        "path": "s07_system_helix_core_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "450b0791cf9ef452454d1b5a24ac5ec30b2ac43b",
+        "size": 2099,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/450b0791cf9ef452454d1b5a24ac5ec30b2ac43b"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_helix_core_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_helix_core_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "aad58ef4634ad2cf4625a850caf657e05f698018",
+            "size": 1734,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/aad58ef4634ad2cf4625a850caf657e05f698018"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_helix_core_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_helix_core_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8e4ed62ab07c8ce6a1e9fd301e3a84ebab0aa251",
+            "size": 1631,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/8e4ed62ab07c8ce6a1e9fd301e3a84ebab0aa251"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_helix_core_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_helix_core_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a65b6b513fab5bda0de8f9e2839582fa2359583c",
+            "size": 1621,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/a65b6b513fab5bda0de8f9e2839582fa2359583c"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_helix_core_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_helix_core_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f28271618fc9050584ce3dbab68a1204a1f70bfb",
+            "size": 1854,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/f28271618fc9050584ce3dbab68a1204a1f70bfb"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_helix_core_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_helix_core_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "10d5682c9ae40680436d4ba68af804b8ede899b9",
+            "size": 1885,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/10d5682c9ae40680436d4ba68af804b8ede899b9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07_system_nova_institute_02",
+      "sector": 7,
+      "type": "trade",
+      "source": {
+        "path": "s07_system_nova_institute_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "75e51d339e3e0886758bc73689c83b822740bc7d",
+        "size": 1903,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/75e51d339e3e0886758bc73689c83b822740bc7d"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_nova_institute_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_nova_institute_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "36ee8cccb8bf3cce7c1c8db2f026d08547765016",
+            "size": 1843,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/36ee8cccb8bf3cce7c1c8db2f026d08547765016"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_nova_institute_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_nova_institute_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4e9a64b03535540795dbd08735535095ec855cb6",
+            "size": 1635,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/4e9a64b03535540795dbd08735535095ec855cb6"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_nova_institute_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_nova_institute_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "97e0628aa27b6d9b08451a76b8fae729e594d62f",
+            "size": 1750,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/97e0628aa27b6d9b08451a76b8fae729e594d62f"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_nova_institute_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_nova_institute_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3a4dc5cb56c0a61573fa6807db34cfd070959ec6",
+            "size": 1769,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/3a4dc5cb56c0a61573fa6807db34cfd070959ec6"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_nova_institute_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_nova_institute_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fb957e10d2513cd71c8636e9d4742136ee312940",
+            "size": 1907,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/fb957e10d2513cd71c8636e9d4742136ee312940"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07_system_quantum_reach_02",
+      "sector": 7,
+      "type": "ranger",
+      "source": {
+        "path": "s07_system_quantum_reach_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fa5dc1c63478dd17b6956aae7938f9e49f6123df",
+        "size": 2008,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/fa5dc1c63478dd17b6956aae7938f9e49f6123df"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_quantum_reach_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_quantum_reach_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0adc43810b757413baadc4fad79f862cd791de8a",
+            "size": 1723,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/0adc43810b757413baadc4fad79f862cd791de8a"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_quantum_reach_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_quantum_reach_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "faebb02b079db21e7372fb2a7b92c5af8dbec088",
+            "size": 1808,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/faebb02b079db21e7372fb2a7b92c5af8dbec088"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_quantum_reach_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_quantum_reach_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "13909e51f3ea893006ff580aebd1443cce39ee08",
+            "size": 1720,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/13909e51f3ea893006ff580aebd1443cce39ee08"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_quantum_reach_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_quantum_reach_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "259da23be3b1e9319a161af6caf76bb30f72a2c0",
+            "size": 1602,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/259da23be3b1e9319a161af6caf76bb30f72a2c0"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_quantum_reach_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_quantum_reach_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "547ab492a5440efe88d211fba707afded4655477",
+            "size": 1717,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/547ab492a5440efe88d211fba707afded4655477"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s07_system_zenith_array_02",
+      "sector": 7,
+      "type": "military",
+      "source": {
+        "path": "s07_system_zenith_array_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3fa2a0cad9024c4b87dc5441df5f4cc4ca931a68",
+        "size": 1934,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/3fa2a0cad9024c4b87dc5441df5f4cc4ca931a68"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_zenith_array_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_zenith_array_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8901cada106e2c747fa1c16cf92d15f55609552f",
+            "size": 1655,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/8901cada106e2c747fa1c16cf92d15f55609552f"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_zenith_array_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_zenith_array_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "43b435e68c168025fa71c3de761cb198bfb0cc1b",
+            "size": 1585,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/43b435e68c168025fa71c3de761cb198bfb0cc1b"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_zenith_array_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_zenith_array_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f7e36b7eafce64edcf902687957afd8ad0639d21",
+            "size": 1727,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/f7e36b7eafce64edcf902687957afd8ad0639d21"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_zenith_array_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_zenith_array_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d4faec531adebdc7bdf0e8c8de4cd7501ef01f73",
+            "size": 1817,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/d4faec531adebdc7bdf0e8c8de4cd7501ef01f73"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_zenith_array_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_zenith_array_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "23f9b416edc90975a6d4c81a7a617e5dbee9c276",
+            "size": 1892,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/23f9b416edc90975a6d4c81a7a617e5dbee9c276"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s08_system_collapse_gate_02",
+      "sector": 8,
+      "type": "ranger",
+      "source": {
+        "path": "s08_system_collapse_gate_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a6dbb310e10c379feb00a2e723b359cef34abe51",
+        "size": 2057,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/a6dbb310e10c379feb00a2e723b359cef34abe51"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_collapse_gate_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_collapse_gate_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "07e5ee51cadd8de40b61926f4621f955b38e33f8",
+            "size": 1567,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/07e5ee51cadd8de40b61926f4621f955b38e33f8"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_collapse_gate_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_collapse_gate_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c94216bcf4ff61299e967805514665d1f45e6203",
+            "size": 1650,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/c94216bcf4ff61299e967805514665d1f45e6203"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_collapse_gate_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_collapse_gate_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "57b88976a7ce947be7a1d4ae3c61f16906c415e6",
+            "size": 1596,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/57b88976a7ce947be7a1d4ae3c61f16906c415e6"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_collapse_gate_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_collapse_gate_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1e916547b07440073328ea590377e9f1bf7977d2",
+            "size": 1610,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/1e916547b07440073328ea590377e9f1bf7977d2"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_collapse_gate_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_collapse_gate_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a32ef926721c71ba9da26d7f5c217af08df6afc9",
+            "size": 1663,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/a32ef926721c71ba9da26d7f5c217af08df6afc9"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s08_system_dread_horizon_02",
+      "sector": 8,
+      "type": "military",
+      "source": {
+        "path": "s08_system_dread_horizon_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d22450b1a8985b027568332b8d5a851ea53864fd",
+        "size": 1925,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/d22450b1a8985b027568332b8d5a851ea53864fd"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_dread_horizon_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_dread_horizon_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "57772de6fbb000cee82ca1696d5fd2d37c80d350",
+            "size": 1725,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/57772de6fbb000cee82ca1696d5fd2d37c80d350"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_dread_horizon_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_dread_horizon_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8d02bddf7803f8b929775e585c0bd61ae02b5497",
+            "size": 1907,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/8d02bddf7803f8b929775e585c0bd61ae02b5497"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_dread_horizon_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_dread_horizon_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e96b37a82d38d75e8dcc6db2dc44a8ec5c91d760",
+            "size": 1820,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/e96b37a82d38d75e8dcc6db2dc44a8ec5c91d760"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_dread_horizon_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_dread_horizon_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8b23301a735e83efa5aeeff250b9e512e37d110d",
+            "size": 1855,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/8b23301a735e83efa5aeeff250b9e512e37d110d"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_dread_horizon_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_dread_horizon_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bf1d4451a9cf13960b9b35be7230a0c591396213",
+            "size": 1951,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/bf1d4451a9cf13960b9b35be7230a0c591396213"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s08_system_fallen_crown_02",
+      "sector": 8,
+      "type": "medical",
+      "source": {
+        "path": "s08_system_fallen_crown_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6243b1818a0fca3011c516608a2d088a6e9d27ba",
+        "size": 1970,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/6243b1818a0fca3011c516608a2d088a6e9d27ba"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_fallen_crown_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_fallen_crown_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1901de8634221f1039172253f117547f3b2b2b77",
+            "size": 1640,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/1901de8634221f1039172253f117547f3b2b2b77"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_fallen_crown_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_fallen_crown_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ad7e6125ff385077ce713ccb390dbda3dd2356d4",
+            "size": 1676,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/ad7e6125ff385077ce713ccb390dbda3dd2356d4"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_fallen_crown_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_fallen_crown_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3465a4c7876c29840a7222a4aec23be161eeeba2",
+            "size": 1715,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/3465a4c7876c29840a7222a4aec23be161eeeba2"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_fallen_crown_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_fallen_crown_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4dac995abd5187f0827a7b4ab2b0a8d6cfb0934d",
+            "size": 1723,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/4dac995abd5187f0827a7b4ab2b0a8d6cfb0934d"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_fallen_crown_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_fallen_crown_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fc29a12ce0eaa1185cc4418a0e84ae9fa596bd72",
+            "size": 1805,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/fc29a12ce0eaa1185cc4418a0e84ae9fa596bd72"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s08_system_ruin_spiral_02",
+      "sector": 8,
+      "type": "science",
+      "source": {
+        "path": "s08_system_ruin_spiral_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "2b3035373bb07207a165bd1b1b8284bf32b59360",
+        "size": 2028,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/2b3035373bb07207a165bd1b1b8284bf32b59360"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_ruin_spiral_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_ruin_spiral_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e4e3a1ea38742a670ac6879c201f93c970df6b45",
+            "size": 1618,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/e4e3a1ea38742a670ac6879c201f93c970df6b45"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_ruin_spiral_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_ruin_spiral_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "689d6d504dcfb18a7f9579e244f953659b0ee0da",
+            "size": 1565,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/689d6d504dcfb18a7f9579e244f953659b0ee0da"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_ruin_spiral_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_ruin_spiral_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "900bea229029b4158d270c028ce79fc3db96c55a",
+            "size": 1585,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/900bea229029b4158d270c028ce79fc3db96c55a"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_ruin_spiral_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_ruin_spiral_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bbe33f04338b4f82900890fc27f0451a14e0f335",
+            "size": 1663,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/bbe33f04338b4f82900890fc27f0451a14e0f335"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_ruin_spiral_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_ruin_spiral_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b6c7d89d7a570202895108f4b043304cc64ea93d",
+            "size": 1766,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/b6c7d89d7a570202895108f4b043304cc64ea93d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s08_system_void_harbor_02",
+      "sector": 8,
+      "type": "trade",
+      "source": {
+        "path": "s08_system_void_harbor_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "92479919a8bb92c1865e2c904ec61891a9a9b412",
+        "size": 2052,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/92479919a8bb92c1865e2c904ec61891a9a9b412"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_void_harbor_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_void_harbor_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "da47dbdc8c1ac867a615ad39f0cdf9111feb13a9",
+            "size": 1704,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/da47dbdc8c1ac867a615ad39f0cdf9111feb13a9"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_void_harbor_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_void_harbor_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bbfbf8b471579350fa81a60cde3046ea47695eb9",
+            "size": 1732,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/bbfbf8b471579350fa81a60cde3046ea47695eb9"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_void_harbor_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_void_harbor_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f06d30c85dbdf305dcdfb1974b81cf9e514d2aa1",
+            "size": 1622,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/f06d30c85dbdf305dcdfb1974b81cf9e514d2aa1"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_void_harbor_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_void_harbor_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "534a47eb020f67af1a403f5a360f0d003050b07a",
+            "size": 1774,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/534a47eb020f67af1a403f5a360f0d003050b07a"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_void_harbor_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_void_harbor_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1028740c75f1622279de3bd2487f8b10acae3f79",
+            "size": 1804,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/1028740c75f1622279de3bd2487f8b10acae3f79"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s09_system_citadel_prime_02",
+      "sector": 9,
+      "type": "trade",
+      "source": {
+        "path": "s09_system_citadel_prime_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8cbe02b99cda192fa59b703bc74a5ea7e3f4447c",
+        "size": 1793,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/8cbe02b99cda192fa59b703bc74a5ea7e3f4447c"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_citadel_prime_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_citadel_prime_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9ff89f7d2f0b682b66284190d83db44500130573",
+            "size": 1941,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/9ff89f7d2f0b682b66284190d83db44500130573"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_citadel_prime_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_citadel_prime_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "47cfa74f0ec0d126894f7a6cccf22ecc5d66315a",
+            "size": 1674,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/47cfa74f0ec0d126894f7a6cccf22ecc5d66315a"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_citadel_prime_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_citadel_prime_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d7727667a9dfa2a0a45d4a9c157c665b66c34e0b",
+            "size": 1806,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/d7727667a9dfa2a0a45d4a9c157c665b66c34e0b"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_citadel_prime_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_citadel_prime_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2be7aac20909079bbcbdb89f7714a61cf9e162fd",
+            "size": 1789,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/2be7aac20909079bbcbdb89f7714a61cf9e162fd"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_citadel_prime_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_citadel_prime_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b17e5fc301a6ea27b4ff2752b26cfe90fbc7dd1c",
+            "size": 1874,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/b17e5fc301a6ea27b4ff2752b26cfe90fbc7dd1c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s09_system_elysium_reach_02",
+      "sector": 9,
+      "type": "science",
+      "source": {
+        "path": "s09_system_elysium_reach_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e45b34917204f8665d45bb7888307767c0f9aca5",
+        "size": 2113,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/e45b34917204f8665d45bb7888307767c0f9aca5"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_elysium_reach_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_elysium_reach_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5910b1173673e84ee6f6ec02ece2f473e0259b7c",
+            "size": 1740,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/5910b1173673e84ee6f6ec02ece2f473e0259b7c"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_elysium_reach_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_elysium_reach_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "587ae8db1c80a977e1770fe12865ca812b0cffd4",
+            "size": 1556,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/587ae8db1c80a977e1770fe12865ca812b0cffd4"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_elysium_reach_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_elysium_reach_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8ce056d866ae1ac6903f6357733e4bb763463a2b",
+            "size": 1743,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/8ce056d866ae1ac6903f6357733e4bb763463a2b"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_elysium_reach_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_elysium_reach_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f5dc5a88b106973f0823fed8dc9644aab5c63d35",
+            "size": 1673,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/f5dc5a88b106973f0823fed8dc9644aab5c63d35"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_elysium_reach_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_elysium_reach_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3ee8d9d0553e9e097ccea75bad648d1a1507dab5",
+            "size": 1826,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/3ee8d9d0553e9e097ccea75bad648d1a1507dab5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s09_system_final_stand_02",
+      "sector": 9,
+      "type": "military",
+      "source": {
+        "path": "s09_system_final_stand_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "95b208a17f5482de32d04013a52dd6998688aae0",
+        "size": 2137,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/95b208a17f5482de32d04013a52dd6998688aae0"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_final_stand_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_final_stand_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c201ee2e20007df5a7e26290736e77276b472d67",
+            "size": 1570,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/c201ee2e20007df5a7e26290736e77276b472d67"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_final_stand_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_final_stand_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5568a37c5c4595c220804bc69e92f15faf07121c",
+            "size": 1588,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/5568a37c5c4595c220804bc69e92f15faf07121c"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_final_stand_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_final_stand_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "def31834d8ec582a3e25a0b0cd49e95ab5b1b6a6",
+            "size": 1759,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/def31834d8ec582a3e25a0b0cd49e95ab5b1b6a6"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_final_stand_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_final_stand_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6db422e7717cf12dc15a4b176e523143917134c3",
+            "size": 1663,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/6db422e7717cf12dc15a4b176e523143917134c3"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_final_stand_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_final_stand_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7c08de58b4c01dde72048676ea69109fbcfadb7b",
+            "size": 1591,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/7c08de58b4c01dde72048676ea69109fbcfadb7b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s09_system_fortress_nova_02",
+      "sector": 9,
+      "type": "medical",
+      "source": {
+        "path": "s09_system_fortress_nova_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bb82c923eba2a2ae9f7a4fe49b5c1ccb6297e91d",
+        "size": 2044,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/bb82c923eba2a2ae9f7a4fe49b5c1ccb6297e91d"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_fortress_nova_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_fortress_nova_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "29466e075b97de7b5f19bd8abf70782bdec50101",
+            "size": 1819,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/29466e075b97de7b5f19bd8abf70782bdec50101"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_fortress_nova_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_fortress_nova_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "46e0ac4e2b6d011122184a5ae86fdaed57d4289d",
+            "size": 1686,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/46e0ac4e2b6d011122184a5ae86fdaed57d4289d"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_fortress_nova_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_fortress_nova_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "04b578bcd69fb699f2a2e97a8a0fcf14f4bfa356",
+            "size": 1887,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/04b578bcd69fb699f2a2e97a8a0fcf14f4bfa356"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_fortress_nova_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_fortress_nova_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3aacaac2dafd628264b30282950cb6f9bbb00c62",
+            "size": 1666,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/3aacaac2dafd628264b30282950cb6f9bbb00c62"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_fortress_nova_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_fortress_nova_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e1b184248b6a638c18647d136d53093ce44f2372",
+            "size": 1766,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/e1b184248b6a638c18647d136d53093ce44f2372"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s09_system_guardian_wall_02",
+      "sector": 9,
+      "type": "ranger",
+      "source": {
+        "path": "s09_system_guardian_wall_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "773c3d71c0c2b9191ec609a0dd1eead507669a80",
+        "size": 1900,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/773c3d71c0c2b9191ec609a0dd1eead507669a80"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_guardian_wall_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_guardian_wall_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "baa62ae013af90c0759fad34d11d0689b1d5aa99",
+            "size": 1700,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/baa62ae013af90c0759fad34d11d0689b1d5aa99"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_guardian_wall_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_guardian_wall_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0337698cde9d757f7ef681bc27cb119e30c35215",
+            "size": 1528,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/0337698cde9d757f7ef681bc27cb119e30c35215"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_guardian_wall_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_guardian_wall_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "56de31483ec6197147d2c6008dbd1c4dde796d73",
+            "size": 1634,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/56de31483ec6197147d2c6008dbd1c4dde796d73"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_guardian_wall_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_guardian_wall_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5bbfe8cf9f591481060ddc984bbdf0058e7bbe4b",
+            "size": 1629,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/5bbfe8cf9f591481060ddc984bbdf0058e7bbe4b"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_guardian_wall_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_guardian_wall_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "98ba8274ddda7ffee3780c68843c5dd00f321a7c",
+            "size": 1761,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/98ba8274ddda7ffee3780c68843c5dd00f321a7c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s10_system_abyss_gate_02",
+      "sector": 10,
+      "type": "ranger",
+      "source": {
+        "path": "s10_system_abyss_gate_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3b7278b4ea5eaa1d52467825ec3ac4b8250088aa",
+        "size": 2027,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/3b7278b4ea5eaa1d52467825ec3ac4b8250088aa"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_abyss_gate_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_abyss_gate_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2fa1efe50647e5098cea7bbe91de877c94e94798",
+            "size": 1713,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/2fa1efe50647e5098cea7bbe91de877c94e94798"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_abyss_gate_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_abyss_gate_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "087cc1d15542021a44c8abda5b402e6efe7a2916",
+            "size": 1578,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/087cc1d15542021a44c8abda5b402e6efe7a2916"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_abyss_gate_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_abyss_gate_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2ab0eb6df47a4530b41171da893cea972d3cd85c",
+            "size": 1697,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/2ab0eb6df47a4530b41171da893cea972d3cd85c"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_abyss_gate_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_abyss_gate_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1cfc7aa13b35c8c0c79c936971ccfe1a7a71b52f",
+            "size": 1741,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/1cfc7aa13b35c8c0c79c936971ccfe1a7a71b52f"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_abyss_gate_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_abyss_gate_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "aa247f22a98f4e4c78674bbb2e5c955b76d1726e",
+            "size": 1705,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/aa247f22a98f4e4c78674bbb2e5c955b76d1726e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s10_system_black_star_02",
+      "sector": 10,
+      "type": "military",
+      "source": {
+        "path": "s10_system_black_star_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ae332f9e929785eb585f10dba11ef06eb2fce734",
+        "size": 1967,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/ae332f9e929785eb585f10dba11ef06eb2fce734"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_black_star_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_black_star_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "907dac3f8ca62b2f29b60e558a51a8cbf18a86c3",
+            "size": 1577,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/907dac3f8ca62b2f29b60e558a51a8cbf18a86c3"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_black_star_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_black_star_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d4faf8ec4f6b0520d6bb0689f8a975698bb317fb",
+            "size": 1645,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/d4faf8ec4f6b0520d6bb0689f8a975698bb317fb"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_black_star_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_black_star_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "25eb0e476aef77acaa55ae1c67c74730900cf07e",
+            "size": 1797,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/25eb0e476aef77acaa55ae1c67c74730900cf07e"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_black_star_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_black_star_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d77d24f04714bd1e1b964e1cd92078c3531a3bf9",
+            "size": 1764,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/d77d24f04714bd1e1b964e1cd92078c3531a3bf9"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_black_star_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_black_star_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2eb1629f7c588660af23f4af01ed92bc84774fee",
+            "size": 1943,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/2eb1629f7c588660af23f4af01ed92bc84774fee"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s10_system_dark_pulse_02",
+      "sector": 10,
+      "type": "trade",
+      "source": {
+        "path": "s10_system_dark_pulse_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "834891ea3df3dcfb94b3adac6dd2b3e408850819",
+        "size": 2123,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/834891ea3df3dcfb94b3adac6dd2b3e408850819"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_dark_pulse_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_dark_pulse_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7a06be18c8601a0503efdfebbcd7c615f3d75d0a",
+            "size": 1828,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/7a06be18c8601a0503efdfebbcd7c615f3d75d0a"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_dark_pulse_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_dark_pulse_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6b328d155f8595d97f4e2ceab0443b205b066f94",
+            "size": 1660,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/6b328d155f8595d97f4e2ceab0443b205b066f94"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_dark_pulse_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_dark_pulse_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a9cfb3e9634d072210b48e01a8c2a64ff96d3602",
+            "size": 1772,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/a9cfb3e9634d072210b48e01a8c2a64ff96d3602"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_dark_pulse_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_dark_pulse_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a121269a1e97f4f93c87251417474f6e08982928",
+            "size": 1827,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/a121269a1e97f4f93c87251417474f6e08982928"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_dark_pulse_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_dark_pulse_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6d506c9eb301fef39f3e5b9d79e07d1bf23280d5",
+            "size": 1920,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/6d506c9eb301fef39f3e5b9d79e07d1bf23280d5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s10_system_eternal_maw_02",
+      "sector": 10,
+      "type": "medical",
+      "source": {
+        "path": "s10_system_eternal_maw_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "7a85b5080071f315169548f36f20b1c09c8651a1",
+        "size": 2028,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/7a85b5080071f315169548f36f20b1c09c8651a1"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_eternal_maw_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_eternal_maw_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7b7b2cef2e3c3dc6cb77c71355bbe7550f6fd6c3",
+            "size": 1650,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/7b7b2cef2e3c3dc6cb77c71355bbe7550f6fd6c3"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_eternal_maw_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_eternal_maw_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "89c52252d0a2b45bce1a28ffcc8fc17a3963a146",
+            "size": 1569,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/89c52252d0a2b45bce1a28ffcc8fc17a3963a146"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_eternal_maw_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_eternal_maw_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3100f6a7973fa9b45e52ffb55fbc09826123b833",
+            "size": 1536,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/3100f6a7973fa9b45e52ffb55fbc09826123b833"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_eternal_maw_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_eternal_maw_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c53727999df38fd5b6ee39d862de44c846c8a77d",
+            "size": 1707,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/c53727999df38fd5b6ee39d862de44c846c8a77d"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_eternal_maw_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_eternal_maw_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "40c3d283ba0a65eab1acc801bb3684a0ab31e9d3",
+            "size": 1804,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/40c3d283ba0a65eab1acc801bb3684a0ab31e9d3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s10_system_null_field_02",
+      "sector": 10,
+      "type": "science",
+      "source": {
+        "path": "s10_system_null_field_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5030b88fb7aef1e8c40b02fd5256259b050d4a1b",
+        "size": 1954,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/5030b88fb7aef1e8c40b02fd5256259b050d4a1b"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_null_field_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_null_field_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c31c69c3df3bb371b58f4c641257c90c037d3084",
+            "size": 1714,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/c31c69c3df3bb371b58f4c641257c90c037d3084"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_null_field_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_null_field_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "113bc04b7cd9c640387000f2b169f263ab68f196",
+            "size": 1772,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/113bc04b7cd9c640387000f2b169f263ab68f196"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_null_field_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_null_field_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "946f0da7d42fde3a04eb908447d45c17964e3cee",
+            "size": 1666,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/946f0da7d42fde3a04eb908447d45c17964e3cee"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_null_field_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_null_field_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ebd76b845fbbd8d7934296b2d61e42552b9f9760",
+            "size": 1770,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/ebd76b845fbbd8d7934296b2d61e42552b9f9760"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_null_field_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_null_field_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1348ea684df03f4957e65a3c1d4e9fef02b1a025",
+            "size": 1738,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/1348ea684df03f4957e65a3c1d4e9fef02b1a025"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s10_system_void_heart_02",
+      "sector": 10,
+      "type": null,
+      "source": {
+        "path": "s10_system_void_heart_02.asset",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "324ca7fb1292e836d1731b8484c7190d9607b0d5",
+        "size": 1922,
+        "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/324ca7fb1292e836d1731b8484c7190d9607b0d5"
+      },
+      "markets": [
+        {
+          "type": "frontier",
+          "id": "planet_void_heart_frontier_01",
+          "profile": "mMarketProfile_frontier_01",
+          "source": {
+            "path": "planet_void_heart_frontier_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b6ef3005ebd7915b3408f51e4f977bda53f95b70",
+            "size": 1716,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/b6ef3005ebd7915b3408f51e4f977bda53f95b70"
+          }
+        },
+        {
+          "type": "hub",
+          "id": "planet_void_heart_hub_01",
+          "profile": "mMarketProfile_hub_01",
+          "source": {
+            "path": "planet_void_heart_hub_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a53803798b06112d2e7eeaecf697a1c56d528dbf",
+            "size": 1681,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/a53803798b06112d2e7eeaecf697a1c56d528dbf"
+          }
+        },
+        {
+          "type": "industrial",
+          "id": "planet_void_heart_industrial_01",
+          "profile": "mMarketProfile_industrial_01",
+          "source": {
+            "path": "planet_void_heart_industrial_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "19474abd18346f81ebf055932e8416442c8d4a59",
+            "size": 1572,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/19474abd18346f81ebf055932e8416442c8d4a59"
+          }
+        },
+        {
+          "type": "mining",
+          "id": "planet_void_heart_mining_01",
+          "profile": "mMarketProfile_mining_01",
+          "source": {
+            "path": "planet_void_heart_mining_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "90dcf518207e93dca3c052c92ff9515f4e1c766f",
+            "size": 1767,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/90dcf518207e93dca3c052c92ff9515f4e1c766f"
+          }
+        },
+        {
+          "type": "science",
+          "id": "planet_void_heart_science_01",
+          "profile": "mMarketProfile_science_01",
+          "source": {
+            "path": "planet_void_heart_science_01.asset",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ed18ee8773096618bbba7bdb38e036d202ce6abf",
+            "size": 1891,
+            "url": "https://api.github.com/repos/marselkhaidarov83/StarFrontier/git/blobs/ed18ee8773096618bbba7bdb38e036d202ce6abf"
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "route_dust_harbor_solaria_02",
+      "from": "s01_system_solaria_02",
+      "to": "s02_system_dust_harbor_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_dust_harbor_solaria_02.asset",
+      "sha": "8976fc51a9287f1466aa6b0c065ebff6dfa37245",
+      "sourceFuel": 9,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 2,
+      "candidateFuel": 19
+    },
+    {
+      "id": "route_dust_harbor_ashen_crossing_02",
+      "from": "s02_system_dust_harbor_02",
+      "to": "s02_system_ashen_crossing_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_dust_harbor_ashen_crossing_02.asset",
+      "sha": "51279da01cb8d6f6dd02eb0a16c53b1037d4e0f9",
+      "sourceFuel": 7,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 2,
+      "candidateFuel": 19
+    },
+    {
+      "id": "route_dust_harbor_broken_shield_02",
+      "from": "s02_system_dust_harbor_02",
+      "to": "s02_system_broken_shield_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_dust_harbor_broken_shield_02.asset",
+      "sha": "87f581ef093f88b3e01092bff497f7f7261612e8",
+      "sourceFuel": 8,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 2,
+      "candidateFuel": 19
+    },
+    {
+      "id": "route_dust_harbor_ember_watch_02",
+      "from": "s02_system_dust_harbor_02",
+      "to": "s02_system_ember_watch_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_dust_harbor_ember_watch_02.asset",
+      "sha": "b22cf3139f793cdfe6d376ed685cc50f1a278b6a",
+      "sourceFuel": 8,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 2,
+      "candidateFuel": 19
+    },
+    {
+      "id": "route_ember_watch_iron_vale_02",
+      "from": "s02_system_ember_watch_02",
+      "to": "s02_system_iron_vale_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_ember_watch_iron_vale_02.asset",
+      "sha": "6f969be57aa9b874e71692da120f2baa76b0081d",
+      "sourceFuel": 6,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 2,
+      "candidateFuel": 19
+    },
+    {
+      "id": "route_cargo_prime_broken_shield_02",
+      "from": "s02_system_broken_shield_02",
+      "to": "s03_system_cargo_prime_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_cargo_prime_broken_shield_02.asset",
+      "sha": "f97aefb90aa954326a8f00d8b4a90ff005dafc7a",
+      "sourceFuel": 13,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 3,
+      "candidateFuel": 26
+    },
+    {
+      "id": "route_cargo_prime_meridian_02",
+      "from": "s03_system_cargo_prime_02",
+      "to": "s03_system_meridian_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_cargo_prime_meridian_02.asset",
+      "sha": "f744a36c630d490d8dd9d133102411d8cc09d9a8",
+      "sourceFuel": 12,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 3,
+      "candidateFuel": 26
+    },
+    {
+      "id": "route_port_helios_meridian_02",
+      "from": "s03_system_meridian_02",
+      "to": "s03_system_port_helios_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_port_helios_meridian_02.asset",
+      "sha": "6a897ffa292f1fb8e1d80374d7587039fc29d068",
+      "sourceFuel": 11,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 3,
+      "candidateFuel": 26
+    },
+    {
+      "id": "route_cargo_prime_orion_trade_02",
+      "from": "s03_system_cargo_prime_02",
+      "to": "s03_system_orion_trade_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_cargo_prime_orion_trade_02.asset",
+      "sha": "ffb3e835ab7cc30a4034b777db685800790303e5",
+      "sourceFuel": 12,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 3,
+      "candidateFuel": 26
+    },
+    {
+      "id": "route_silver_route_port_helios_02",
+      "from": "s03_system_port_helios_02",
+      "to": "s03_system_silver_route_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_silver_route_port_helios_02.asset",
+      "sha": "4defec6cbb6296817a9daa7078caccc4d872e0b5",
+      "sourceFuel": 15,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 3,
+      "candidateFuel": 26
+    },
+    {
+      "id": "route_reactor_spine_orion_trade_02",
+      "from": "s03_system_orion_trade_02",
+      "to": "s04_system_reactor_spine_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_reactor_spine_orion_trade_02.asset",
+      "sha": "ac61eaab4fdc24ac5576a80c1764d341ff1c2afe",
+      "sourceFuel": 17,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 4,
+      "candidateFuel": 33
+    },
+    {
+      "id": "route_deep_foundry_reactor_spine_02",
+      "from": "s04_system_reactor_spine_02",
+      "to": "s04_system_deep_foundry_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_deep_foundry_reactor_spine_02.asset",
+      "sha": "fad1d77bb25b90d0d8ff9df69386596b23abc6e4",
+      "sourceFuel": 16,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 4,
+      "candidateFuel": 33
+    },
+    {
+      "id": "route_deep_foundry_forge_axis_02",
+      "from": "s04_system_deep_foundry_02",
+      "to": "s04_system_forge_axis_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_deep_foundry_forge_axis_02.asset",
+      "sha": "8eef2e318afea5e1622a59f81919f6699403ef64",
+      "sourceFuel": 16,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 4,
+      "candidateFuel": 33
+    },
+    {
+      "id": "route_reactor_spine_iron_forge_02",
+      "from": "s04_system_reactor_spine_02",
+      "to": "s04_system_iron_forge_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_reactor_spine_iron_forge_02.asset",
+      "sha": "fdd89396b46629115dd43b17b670fbcc2cd68361",
+      "sourceFuel": 20,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 4,
+      "candidateFuel": 33
+    },
+    {
+      "id": "route_titan_works_iron_forge_02",
+      "from": "s04_system_iron_forge_02",
+      "to": "s04_system_titan_works_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_titan_works_iron_forge_02.asset",
+      "sha": "3b7d2b691d11a5a334d2eca5d2dbcb6362693b0c",
+      "sourceFuel": 19,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 4,
+      "candidateFuel": 33
+    },
+    {
+      "id": "route_grave_line_forge_axis_02",
+      "from": "s04_system_forge_axis_02",
+      "to": "s05_system_grave_line_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_grave_line_forge_axis_02.asset",
+      "sha": "5f4e87a01a0770b9f1bc943656f6d82b6febb762",
+      "sourceFuel": 22,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 5,
+      "candidateFuel": 40
+    },
+    {
+      "id": "route_black_dust_grave_line_02",
+      "from": "s05_system_grave_line_02",
+      "to": "s05_system_black_dust_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_black_dust_grave_line_02.asset",
+      "sha": "782539159b2b6914f216a878f84b19c7b89b049a",
+      "sourceFuel": 21,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 5,
+      "candidateFuel": 40
+    },
+    {
+      "id": "route_grave_line_hollow_reach_02",
+      "from": "s05_system_grave_line_02",
+      "to": "s05_system_hollow_reach_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_grave_line_hollow_reach_02.asset",
+      "sha": "0a6c5038a370c1e30783ca03ea884de477d6a2ec",
+      "sourceFuel": 23,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 5,
+      "candidateFuel": 40
+    },
+    {
+      "id": "route_lost_echo_hollow_reach_02",
+      "from": "s05_system_hollow_reach_02",
+      "to": "s05_system_lost_echo_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_lost_echo_hollow_reach_02.asset",
+      "sha": "c26ebebdb1f50c97c470067805c816cb788d6f1a",
+      "sourceFuel": 25,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 5,
+      "candidateFuel": 40
+    },
+    {
+      "id": "route_lost_echo_silent_wake_02",
+      "from": "s05_system_lost_echo_02",
+      "to": "s05_system_silent_wake_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_lost_echo_silent_wake_02.asset",
+      "sha": "7af3776abfe58884e9410f73bbe0a3f4bfbc9c7d",
+      "sourceFuel": 23,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 5,
+      "candidateFuel": 40
+    },
+    {
+      "id": "route_lost_echo_vanguard_02",
+      "from": "s05_system_lost_echo_02",
+      "to": "s06_system_vanguard_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_lost_echo_vanguard_02.asset",
+      "sha": "673da90dc94742924f9199052f24cc1e6a6a70ee",
+      "sourceFuel": 27,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 6,
+      "candidateFuel": 47
+    },
+    {
+      "id": "route_siege_point_vanguard_02",
+      "from": "s06_system_vanguard_02",
+      "to": "s06_system_siege_point_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_siege_point_vanguard_02.asset",
+      "sha": "73fd5eec7d478f3fabe756dd012924bfc14ac47e",
+      "sourceFuel": 27,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 6,
+      "candidateFuel": 47
+    },
+    {
+      "id": "route_siege_point_crimson_line_02",
+      "from": "s06_system_siege_point_02",
+      "to": "s06_system_crimson_line_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_siege_point_crimson_line_02.asset",
+      "sha": "74eb3ca3ba92ad2328e1ec038d19dc588ffdd999",
+      "sourceFuel": 26,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 6,
+      "candidateFuel": 47
+    },
+    {
+      "id": "route_bastion_front_crimson_line_02",
+      "from": "s06_system_crimson_line_02",
+      "to": "s06_system_bastion_front_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_bastion_front_crimson_line_02.asset",
+      "sha": "79f5a5afc143bcd5f39d01026c864b589434cfb6",
+      "sourceFuel": 29,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 6,
+      "candidateFuel": 47
+    },
+    {
+      "id": "route_last_march_vanguard_02",
+      "from": "s06_system_vanguard_02",
+      "to": "s06_system_last_march_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_last_march_vanguard_02.asset",
+      "sha": "5b36f77e3f7f067fa7d83a944e9ce259f769c4d7",
+      "sourceFuel": 30,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 6,
+      "candidateFuel": 47
+    },
+    {
+      "id": "route_bastion_front_eventide_lab_02",
+      "from": "s06_system_bastion_front_02",
+      "to": "s07_system_eventide_lab_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_bastion_front_eventide_lab_02.asset",
+      "sha": "31e6c6fb35d3f859175c10805ca88b54b79eef0e",
+      "sourceFuel": 35,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 7,
+      "candidateFuel": 54
+    },
+    {
+      "id": "route_helix_core_eventide_lab_02",
+      "from": "s07_system_eventide_lab_02",
+      "to": "s07_system_helix_core_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_helix_core_eventide_lab_02.asset",
+      "sha": "cf16e1d419478ee4b3625e752009018ac9c2c88e",
+      "sourceFuel": 31,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 7,
+      "candidateFuel": 54
+    },
+    {
+      "id": "route_nova_institute_eventide_lab_02",
+      "from": "s07_system_eventide_lab_02",
+      "to": "s07_system_nova_institute_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_nova_institute_eventide_lab_02.asset",
+      "sha": "69d9cb3c43bcf5d95812716b6e9db5b6e7d46a89",
+      "sourceFuel": 33,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 7,
+      "candidateFuel": 54
+    },
+    {
+      "id": "route_nova_institute_quantum_reach_02",
+      "from": "s07_system_nova_institute_02",
+      "to": "s07_system_quantum_reach_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_nova_institute_quantum_reach_02.asset",
+      "sha": "5a7b0f598b542226e9e9430fc30476525b4d67d3",
+      "sourceFuel": 31,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 7,
+      "candidateFuel": 54
+    },
+    {
+      "id": "route_zenith_array_quantum_reach_02",
+      "from": "s07_system_quantum_reach_02",
+      "to": "s07_system_zenith_array_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_zenith_array_quantum_reach_02.asset",
+      "sha": "b6b3ef40e00b364463474aa2bab65ac3a1679c13",
+      "sourceFuel": 35,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 7,
+      "candidateFuel": 54
+    },
+    {
+      "id": "route_nova_institute_ruin_spiral_02",
+      "from": "s07_system_nova_institute_02",
+      "to": "s08_system_ruin_spiral_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_nova_institute_ruin_spiral_02.asset",
+      "sha": "af01a0409657d006a3f1cca116adc6426ba00ce5",
+      "sourceFuel": 37,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 8,
+      "candidateFuel": 61
+    },
+    {
+      "id": "route_fallen_crown_ruin_spiral_02",
+      "from": "s08_system_ruin_spiral_02",
+      "to": "s08_system_fallen_crown_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_fallen_crown_ruin_spiral_02.asset",
+      "sha": "51fcb13b0449c36cb91d100269e00d208cbda5cf",
+      "sourceFuel": 40,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 8,
+      "candidateFuel": 61
+    },
+    {
+      "id": "route_dread_horizon_fallen_crown_02",
+      "from": "s08_system_fallen_crown_02",
+      "to": "s08_system_dread_horizon_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_dread_horizon_fallen_crown_02.asset",
+      "sha": "c1e7b9b19b2bd607f6485764cf735b772ed185df",
+      "sourceFuel": 37,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 8,
+      "candidateFuel": 61
+    },
+    {
+      "id": "route_dread_horizon_collapse_gate_02",
+      "from": "s08_system_dread_horizon_02",
+      "to": "s08_system_collapse_gate_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_dread_horizon_collapse_gate_02.asset",
+      "sha": "498e887cdf39b552bea915fa084ece518d6ce2fb",
+      "sourceFuel": 36,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 8,
+      "candidateFuel": 61
+    },
+    {
+      "id": "route_void_harbor_ruin_spiral_02",
+      "from": "s08_system_ruin_spiral_02",
+      "to": "s08_system_void_harbor_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_void_harbor_ruin_spiral_02.asset",
+      "sha": "5aed9da1fbee92c1b9ca0ccc24d984ff6c18310f",
+      "sourceFuel": 40,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 8,
+      "candidateFuel": 61
+    },
+    {
+      "id": "route_void_harbor_guardian_wall_02",
+      "from": "s08_system_void_harbor_02",
+      "to": "s09_system_guardian_wall_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_void_harbor_guardian_wall_02.asset",
+      "sha": "4b5d734baccd0042adbfd5bb2e02fc5a9969b7b8",
+      "sourceFuel": 43,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 9,
+      "candidateFuel": 68
+    },
+    {
+      "id": "route_guardian_wall_fortress_nova_02",
+      "from": "s09_system_guardian_wall_02",
+      "to": "s09_system_fortress_nova_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_guardian_wall_fortress_nova_02.asset",
+      "sha": "0a5e6c11d2498227b46ab7abee1f555c013b620c",
+      "sourceFuel": 41,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 9,
+      "candidateFuel": 68
+    },
+    {
+      "id": "route_final_stand_fortress_nova_02",
+      "from": "s09_system_fortress_nova_02",
+      "to": "s09_system_final_stand_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_final_stand_fortress_nova_02.asset",
+      "sha": "f1bfa1c0c639e6996298a95afa0f601c04077681",
+      "sourceFuel": 45,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 9,
+      "candidateFuel": 68
+    },
+    {
+      "id": "route_citadel_prime_final_stand_02",
+      "from": "s09_system_final_stand_02",
+      "to": "s09_system_citadel_prime_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_citadel_prime_final_stand_02.asset",
+      "sha": "25ed8ebf74e764299e1b46ab4e8db2a3d8fe0c66",
+      "sourceFuel": 44,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 9,
+      "candidateFuel": 68
+    },
+    {
+      "id": "route_citadel_prime_elysium_reach_02",
+      "from": "s09_system_citadel_prime_02",
+      "to": "s09_system_elysium_reach_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_citadel_prime_elysium_reach_02.asset",
+      "sha": "1778af6aa8c1d253e1d96636627e81dffbf73f75",
+      "sourceFuel": 43,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 9,
+      "candidateFuel": 68
+    },
+    {
+      "id": "route_guardian_wall_black_star_02",
+      "from": "s09_system_guardian_wall_02",
+      "to": "s10_system_black_star_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_guardian_wall_black_star_02.asset",
+      "sha": "c588674fe7a2869c6d936461bb2056a1833bc0ec",
+      "sourceFuel": 47,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 10,
+      "candidateFuel": 75
+    },
+    {
+      "id": "route_abyss_gate_black_star_02",
+      "from": "s10_system_black_star_02",
+      "to": "s10_system_abyss_gate_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_abyss_gate_black_star_02.asset",
+      "sha": "518bb94b7bccd2da64226de2d7c8889f54d3b4e6",
+      "sourceFuel": 50,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 10,
+      "candidateFuel": 75
+    },
+    {
+      "id": "route_dark_pulse_black_star_02",
+      "from": "s10_system_black_star_02",
+      "to": "s10_system_dark_pulse_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_dark_pulse_black_star_02.asset",
+      "sha": "82dda72cf05ea8b1d2d6d48c506df0261c93d17b",
+      "sourceFuel": 50,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 10,
+      "candidateFuel": 75
+    },
+    {
+      "id": "route_eternal_maw_dark_pulse_02",
+      "from": "s10_system_dark_pulse_02",
+      "to": "s10_system_eternal_maw_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_eternal_maw_dark_pulse_02.asset",
+      "sha": "6cbf1f2e9bb8564e8d6ebe4436a70b70d49646c6",
+      "sourceFuel": 50,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 10,
+      "candidateFuel": 75
+    },
+    {
+      "id": "route_eternal_maw_null_field_02",
+      "from": "s10_system_eternal_maw_02",
+      "to": "s10_system_null_field_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_eternal_maw_null_field_02.asset",
+      "sha": "c4a01486189880cac42f1bd54a045c0317397bee",
+      "sourceFuel": 50,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 10,
+      "candidateFuel": 75
+    },
+    {
+      "id": "route_null_field_void_heart_02",
+      "from": "s10_system_null_field_02",
+      "to": "s10_system_void_heart_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_null_field_void_heart_02.asset",
+      "sha": "f7b94c15286c2634463ad060aff4990ca82a4a0d",
+      "sourceFuel": 50,
+      "source": "v0.14 unlocked route snapshot + matching blob at v0.14 document commit and current ref",
+      "sector": 10,
+      "candidateFuel": 75
+    },
+    {
+      "id": "route_helios_gate_frontier_point_02",
+      "from": "s01_system_helios_gate_02",
+      "to": "s01_system_frontier_point_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_helios_gate_frontier_point_02.asset",
+      "sha": "f73a70430ad1f3f9ae15bb130694ae66a8de3576",
+      "sourceFuel": 2,
+      "source": "current RouteConfig read",
+      "sector": 1,
+      "candidateFuel": 12
+    },
+    {
+      "id": "route_helios_gate_solaria_02",
+      "from": "s01_system_helios_gate_02",
+      "to": "s01_system_solaria_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_helios_gate_solaria_02.asset",
+      "sha": "9ae671af980173d1c09b546024572a1b7f74de33",
+      "sourceFuel": 1,
+      "source": "current RouteConfig read",
+      "sector": 1,
+      "candidateFuel": 12
+    },
+    {
+      "id": "route_helios_gate_vega_reach_02",
+      "from": "s01_system_helios_gate_02",
+      "to": "s01_system_vega_reach_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_helios_gate_vega_reach_02.asset",
+      "sha": "93f21c651124d21298077728d08db7097d72dc1c",
+      "sourceFuel": 5,
+      "source": "current RouteConfig read",
+      "sector": 1,
+      "candidateFuel": 12
+    },
+    {
+      "id": "route_new_horizon_solaria_02",
+      "from": "s01_system_new_horizon_02",
+      "to": "s01_system_solaria_02",
+      "path": "Assets/_Project/Content/Configs/Galaxy/Routes/route_new_horizon_solaria_02.asset",
+      "sha": "f7c7a19fa220ec2baba0aac4a70455a03bcbb4b1",
+      "sourceFuel": 3,
+      "source": "current RouteConfig read",
+      "sector": 1,
+      "candidateFuel": 12
+    }
+  ],
+  "routeAssetCount": 111
+}
