@@ -1,0 +1,135 @@
+{
+  "source": "starter_loadout_sensitivity_v0_41.json",
+  "baseline": "starter_threshold_budget_snapshot_v0_36.json",
+  "method": "Binary search max integer net spend on purchase from 2000 credits such that P(>=9 astralites in <=5 sorties without death) remains >= baseline. q=.5; no replenishment, no restoration. Strictly model-specific break-even, not proposed price. null means worse even at zero spend. Does not account for long-term value, sales, market availability or initial reserve for station.",
+  "rows": [
+    {
+      "variant": "maxDefense",
+      "composition": "min",
+      "baseline": 0.8253923432134473,
+      "maxUpgradeNetSpend": 483,
+      "pAt500": 0.8228437047557333,
+      "pAt1000": 0.6762608125313453
+    },
+    {
+      "variant": "maxDefense",
+      "composition": "two_weak",
+      "baseline": 0.5868748776698045,
+      "maxUpgradeNetSpend": 667,
+      "pAt500": 0.6075240071479494,
+      "pAt1000": 0.5094543369609758
+    },
+    {
+      "variant": "maxDefense",
+      "composition": "two_strong",
+      "baseline": 0.6148080608543219,
+      "maxUpgradeNetSpend": 787,
+      "pAt500": 0.6597447788178219,
+      "pAt1000": 0.5663591419809859
+    },
+    {
+      "variant": "maxDefense",
+      "composition": "max",
+      "baseline": 0.37232020303270874,
+      "maxUpgradeNetSpend": 769,
+      "pAt500": 0.38962423040203875,
+      "pAt1000": 0.34601333304392573
+    },
+    {
+      "variant": "goldLaser",
+      "composition": "min",
+      "baseline": 0.8253923432134473,
+      "maxUpgradeNetSpend": null,
+      "pAt500": 0.7716739757835362,
+      "pAt1000": 0.6642259432555291
+    },
+    {
+      "variant": "goldLaser",
+      "composition": "two_weak",
+      "baseline": 0.5868748776698045,
+      "maxUpgradeNetSpend": 711,
+      "pAt500": 0.607098634506813,
+      "pAt1000": 0.5271259791062365
+    },
+    {
+      "variant": "goldLaser",
+      "composition": "two_strong",
+      "baseline": 0.6148080608543219,
+      "maxUpgradeNetSpend": 476,
+      "pAt500": 0.6124724528154162,
+      "pAt1000": 0.5277855388598032
+    },
+    {
+      "variant": "goldLaser",
+      "composition": "max",
+      "baseline": 0.37232020303270874,
+      "maxUpgradeNetSpend": 1104,
+      "pAt500": 0.4306096598082191,
+      "pAt1000": 0.38801589666269204
+    },
+    {
+      "variant": "both",
+      "composition": "min",
+      "baseline": 0.8253923432134473,
+      "maxUpgradeNetSpend": 442,
+      "pAt500": 0.817331674046393,
+      "pAt1000": 0.6897532834071186
+    },
+    {
+      "variant": "both",
+      "composition": "two_weak",
+      "baseline": 0.5868748776698045,
+      "maxUpgradeNetSpend": 869,
+      "pAt500": 0.650729278284929,
+      "pAt1000": 0.5488876484459186
+    },
+    {
+      "variant": "both",
+      "composition": "two_strong",
+      "baseline": 0.6148080608543219,
+      "maxUpgradeNetSpend": 727,
+      "pAt500": 0.6482666142295355,
+      "pAt1000": 0.5600589108685844
+    },
+    {
+      "variant": "both",
+      "composition": "max",
+      "baseline": 0.37232020303270874,
+      "maxUpgradeNetSpend": 1179,
+      "pAt500": 0.47416108265360957,
+      "pAt1000": 0.41524689272014165
+    },
+    {
+      "variant": "bothAdvanced",
+      "composition": "min",
+      "baseline": 0.8253923432134473,
+      "maxUpgradeNetSpend": 507,
+      "pAt500": 0.8269173619774769,
+      "pAt1000": 0.6976924238211709
+    },
+    {
+      "variant": "bothAdvanced",
+      "composition": "two_weak",
+      "baseline": 0.5868748776698045,
+      "maxUpgradeNetSpend": 916,
+      "pAt500": 0.652678072399509,
+      "pAt1000": 0.562805753428099
+    },
+    {
+      "variant": "bothAdvanced",
+      "composition": "two_strong",
+      "baseline": 0.6148080608543219,
+      "maxUpgradeNetSpend": 942,
+      "pAt500": 0.6975469125009807,
+      "pAt1000": 0.6016012705148989
+    },
+    {
+      "variant": "bothAdvanced",
+      "composition": "max",
+      "baseline": 0.37232020303270874,
+      "maxUpgradeNetSpend": 1243,
+      "pAt500": 0.5048098239980888,
+      "pAt1000": 0.43494163835898125
+    }
+  ]
+}
