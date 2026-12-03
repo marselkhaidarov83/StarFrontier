@@ -1,0 +1,213 @@
+{
+  "assumptions": "Each attempt independently has one early engaged L2 ranger with hypothetical probability p; otherwise solo. Solo q=.5; aided q=.3/.5. No deaths restored or fresh income. Exactly 5 attempts, 2000 credits. No inferred real arrival probability. Same underlying source outcomes.",
+  "rows": [
+    {
+      "composition": "min",
+      "q": 0.3,
+      "points": [
+        {
+          "p": 0,
+          "success": 0.8253923432131572
+        },
+        {
+          "p": 0.25,
+          "success": 0.8512559929708726
+        },
+        {
+          "p": 0.5,
+          "success": 0.873815668614923
+        },
+        {
+          "p": 0.75,
+          "success": 0.8930018268547576
+        },
+        {
+          "p": 1,
+          "success": 0.9091205236194134
+        }
+      ]
+    },
+    {
+      "composition": "min",
+      "q": 0.5,
+      "points": [
+        {
+          "p": 0,
+          "success": 0.8253923432131572
+        },
+        {
+          "p": 0.25,
+          "success": 0.8726093971024206
+        },
+        {
+          "p": 0.5,
+          "success": 0.9152146332486307
+        },
+        {
+          "p": 0.75,
+          "success": 0.9546467446336883
+        },
+        {
+          "p": 1,
+          "success": 0.9923015028718204
+        }
+      ]
+    },
+    {
+      "composition": "two_weak",
+      "q": 0.3,
+      "points": [
+        {
+          "p": 0,
+          "success": 0.5868748776697335
+        },
+        {
+          "p": 0.25,
+          "success": 0.6451925070686337
+        },
+        {
+          "p": 0.5,
+          "success": 0.7147284384950483
+        },
+        {
+          "p": 0.75,
+          "success": 0.7971021103066293
+        },
+        {
+          "p": 1,
+          "success": 0.894284203021361
+        }
+      ]
+    },
+    {
+      "composition": "two_weak",
+      "q": 0.5,
+      "points": [
+        {
+          "p": 0,
+          "success": 0.5868748776697335
+        },
+        {
+          "p": 0.25,
+          "success": 0.6769609413700834
+        },
+        {
+          "p": 0.5,
+          "success": 0.7736148153148392
+        },
+        {
+          "p": 0.75,
+          "success": 0.8777427178248971
+        },
+        {
+          "p": 1,
+          "success": 0.990439517800932
+        }
+      ]
+    },
+    {
+      "composition": "two_strong",
+      "q": 0.3,
+      "points": [
+        {
+          "p": 0,
+          "success": 0.6148080608539088
+        },
+        {
+          "p": 0.25,
+          "success": 0.6755845093116739
+        },
+        {
+          "p": 0.5,
+          "success": 0.745666386821759
+        },
+        {
+          "p": 0.75,
+          "success": 0.8264034966957261
+        },
+        {
+          "p": 1,
+          "success": 0.9199835301803836
+        }
+      ]
+    },
+    {
+      "composition": "two_strong",
+      "q": 0.5,
+      "points": [
+        {
+          "p": 0,
+          "success": 0.6148080608539088
+        },
+        {
+          "p": 0.25,
+          "success": 0.7064824724097585
+        },
+        {
+          "p": 0.5,
+          "success": 0.7999709014638284
+        },
+        {
+          "p": 0.75,
+          "success": 0.895482447615353
+        },
+        {
+          "p": 1,
+          "success": 0.9936059194342454
+        }
+      ]
+    },
+    {
+      "composition": "max",
+      "q": 0.3,
+      "points": [
+        {
+          "p": 0,
+          "success": 0.37232020303268165
+        },
+        {
+          "p": 0.25,
+          "success": 0.45559195432743055
+        },
+        {
+          "p": 0.5,
+          "success": 0.5639895133028215
+        },
+        {
+          "p": 0.75,
+          "success": 0.7050891011473649
+        },
+        {
+          "p": 1,
+          "success": 0.8882333862634925
+        }
+      ]
+    },
+    {
+      "composition": "max",
+      "q": 0.5,
+      "points": [
+        {
+          "p": 0,
+          "success": 0.37232020303268165
+        },
+        {
+          "p": 0.25,
+          "success": 0.4963474310292615
+        },
+        {
+          "p": 0.5,
+          "success": 0.6363926690350988
+        },
+        {
+          "p": 0.75,
+          "success": 0.7944324069705921
+        },
+        {
+          "p": 1,
+          "success": 0.9727197268938232
+        }
+      ]
+    }
+  ]
+}
