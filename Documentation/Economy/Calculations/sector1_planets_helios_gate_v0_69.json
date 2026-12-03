@@ -1,0 +1,111 @@
+{
+  "version": "v0.69",
+  "sourceRef": "fc3e964a4fe315a101c6e6f35a0f67fedc3ac71a",
+  "system": "s01_system_helios_gate_02",
+  "sources": [
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_helios_gate_dead01_01.asset",
+      "sha": "d59d8748eed210ed6e6f01d1f80146230a50a0eb"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_helios_gate_dead01_01.asset.meta",
+      "sha": "c71dc422151922e09c29fda7da1209b8e900b43f"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_helios_gate_frontier_01.asset",
+      "sha": "a23b27027a17f6cc216354fd62ae7e8f9a43fda4"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_helios_gate_frontier_01.asset.meta",
+      "sha": "8684347163bf70b5995ea5cf1bbe7ceb01d43e0a"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_helios_gate_hub_01.asset",
+      "sha": "297b16c22c4ac43f9ee0e158b5a04ce7f8f6a662"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_helios_gate_hub_01.asset.meta",
+      "sha": "3439244ca94568b23f27d2222cfc6e7fb0d65284"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_helios_gate_industrial_01.asset",
+      "sha": "cf21a19584083021239ed9db59ddf9bf5471fbba"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_helios_gate_industrial_01.asset.meta",
+      "sha": "d61f620fa4107d19ff4adc7ce6a82ffdecdcca08"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_helios_gate_mining_01.asset",
+      "sha": "1bc0efe1f6ca2cc41bdcc379f5c258ec309337af"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_helios_gate_mining_01.asset.meta",
+      "sha": "6a6b6e618a7f4930d410b2139e227ff407a707d9"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_helios_gate_science_01.asset",
+      "sha": "29023afe10e50bf4815a23c8c7a3a29b790b26ed"
+    },
+    {
+      "path": "Assets/_Project/Content/Configs/Galaxy/Planets/planet_helios_gate_science_01.asset.meta",
+      "sha": "b852e3a74ab4866e7a3e64f50240387f1143ecd5"
+    }
+  ],
+  "planets": [
+    {
+      "id": "planet_helios_gate_dead01_01",
+      "guid": "0fee0afd12d0148ac8b6c013eb92c9b9",
+      "type": "planet_type_dead_01",
+      "inhabited": false,
+      "market": null,
+      "missionPoolGuid": null,
+      "orbitGuid": "571dbe444eafc4e1296918ecdecf37a2"
+    },
+    {
+      "id": "planet_helios_gate_frontier_01",
+      "guid": "a39d0b5ab9ecb4b5491c6d935ac852ca",
+      "type": "planet_type_frontier_01",
+      "inhabited": true,
+      "market": "mMarketProfile_frontier_01",
+      "missionPoolGuid": "3b0a9e61e3be4d7195bf7e07e9f91cad",
+      "orbitGuid": "879be300b8ca84554994a3da31a83a4f"
+    },
+    {
+      "id": "planet_helios_gate_hub_01",
+      "guid": "ec4a7be48015344a484dd1e731a864bf",
+      "type": "planet_type_hub_01",
+      "inhabited": true,
+      "market": "mMarketProfile_hub_01",
+      "missionPoolGuid": "53aa874218404690b38be47582b6836e",
+      "orbitGuid": "90946a0e83dd44518a3024513df31c08"
+    },
+    {
+      "id": "planet_helios_gate_industrial_01",
+      "guid": "1522afdea6eab47e0b0a0e9014b345a5",
+      "type": "planet_type_industrial_01",
+      "inhabited": true,
+      "market": "mMarketProfile_industrial_01",
+      "missionPoolGuid": "c0f22f6e704b40aaaba4066b424b8873",
+      "orbitGuid": "4056aa2842a4646c2b29e912544af514"
+    },
+    {
+      "id": "planet_helios_gate_mining_01",
+      "guid": "c91c722b2f1f643669f17fa7fb1a6c64",
+      "type": "planet_type_mining_01",
+      "inhabited": true,
+      "market": "mMarketProfile_mining_01",
+      "missionPoolGuid": "74417866307b4c0f8d35d4915655440e",
+      "orbitGuid": "a007574dba1b54a818a19a468d0666d6"
+    },
+    {
+      "id": "planet_helios_gate_science_01",
+      "guid": "166f30acd033f4aa6aa6ea12a5682002",
+      "type": "planet_type_science_01",
+      "inhabited": true,
+      "market": "mMarketProfile_science_01",
+      "missionPoolGuid": "1e8107180903471987f224b484ddd871",
+      "orbitGuid": "139d304c7f92f4a34baa7955af03dbbb"
+    }
+  ]
+}
