@@ -1,0 +1,1169 @@
+{
+  "version": "v0.61",
+  "sourceRef": "125e5a8ff7ef281cd31b2fa217dbac2137c589d7",
+  "assumptions": "1000 Monte Carlo resamples per composition and conditional help probability; reused v0.36/v0.44 combat outcomes, not fresh simulated fights. Conditional delivery always available, 4 min per completed roundtrip, historical 600 gross/72 fuel, cash reserve pre-funded; not guaranteed actual mission supply. Cash-only replacement and ordinary repair, no diamonds assumed; first free restoration variant explicitly provisional. No free astralites/credits; no double counting mission fuel. Loan candidate is flagged rather than giving full combat capability; current game cannot be inferred. No credits from combat loot, no persistent target or inventory, no extra respawn time; 30/90 minute separate observations, not directly integrated in full campaign.",
+  "inputs": {
+    "lossP": [
+      0.4063359056456185,
+      0.3873281887087636,
+      0.20633590564561788
+    ],
+    "items": [
+      {
+        "kind": "silverWeapon",
+        "cost": 703
+      },
+      {
+        "kind": "engine",
+        "cost": 393
+      },
+      {
+        "kind": "tank",
+        "cost": 337
+      },
+      {
+        "kind": "shield",
+        "cost": 422
+      },
+      {
+        "kind": "grabber",
+        "cost": 225
+      },
+      {
+        "kind": "radar",
+        "cost": 56
+      },
+      {
+        "kind": "scanner",
+        "cost": 56
+      },
+      {
+        "kind": "droid",
+        "cost": 56
+      }
+    ],
+    "maxReplacement": 1125,
+    "repair": 571,
+    "delivery": {
+      "targetSystemId": "s01_system_helios_gate_02",
+      "fuel": 12,
+      "firstFuelGrantValueCredits": 114,
+      "grossCurrentFormulaCredits": 600,
+      "futureRoundTripFuelCredits": 72,
+      "netAfterFutureRoundTripFuel": 528,
+      "candidateOwnedEngineAndTankCredits": 730,
+      "fillOwnedTankCredits": 114,
+      "conservativeJobsToReplaceLoans": 2,
+      "levelOneOrdinaryRepairCredits": 571,
+      "conservativeJobsToReplaceAndRepair": 3
+    },
+    "configs": [
+      {
+        "id": "fatal_5",
+        "recovery": false,
+        "free": false,
+        "earn": false,
+        "limit": 5,
+        "time": 30,
+        "duel": false
+      },
+      {
+        "id": "recovery_5",
+        "recovery": true,
+        "free": false,
+        "earn": false,
+        "limit": 5,
+        "time": 30,
+        "duel": false
+      },
+      {
+        "id": "recovery_first_free_5",
+        "recovery": true,
+        "free": true,
+        "earn": false,
+        "limit": 5,
+        "time": 30,
+        "duel": false
+      },
+      {
+        "id": "paid_recovery_delivery_5",
+        "recovery": true,
+        "free": false,
+        "earn": true,
+        "limit": 5,
+        "time": 30,
+        "duel": true
+      },
+      {
+        "id": "paid_recovery_delivery_10",
+        "recovery": true,
+        "free": false,
+        "earn": true,
+        "limit": 10,
+        "time": 90,
+        "duel": true
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "fatal_5",
+      "comp": "min",
+      "p": 0,
+      "n": 1000,
+      "success": 826,
+      "stationAffordable": 640,
+      "medianMinutes": 2.1422222222222222,
+      "medianCash": 1448,
+      "medianJobs": 0,
+      "deaths": 148,
+      "loanCases": 0,
+      "fail": {
+        "death": 148,
+        "repair": 15,
+        "fuel": 3,
+        "attempts": 8
+      }
+    },
+    {
+      "id": "fatal_5",
+      "comp": "min",
+      "p": 0.5,
+      "n": 1000,
+      "success": 872,
+      "stationAffordable": 765,
+      "medianMinutes": 2.1966666666666663,
+      "medianCash": 1570,
+      "medianJobs": 0,
+      "deaths": 93,
+      "loanCases": 0,
+      "fail": {
+        "death": 93,
+        "attempts": 32,
+        "repair": 3
+      }
+    },
+    {
+      "id": "fatal_5",
+      "comp": "min",
+      "p": 1,
+      "n": 1000,
+      "success": 906,
+      "stationAffordable": 906,
+      "medianMinutes": 2.2713888888888887,
+      "medianCash": 1772,
+      "medianJobs": 0,
+      "deaths": 0,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 94
+      }
+    },
+    {
+      "id": "fatal_5",
+      "comp": "two_weak",
+      "p": 0,
+      "n": 1000,
+      "success": 577,
+      "stationAffordable": 479,
+      "medianMinutes": 1.2169444444444444,
+      "medianCash": 1420,
+      "medianJobs": 0,
+      "deaths": 414,
+      "loanCases": 0,
+      "fail": {
+        "death": 414,
+        "repair": 6,
+        "attempts": 1,
+        "fuel": 2
+      }
+    },
+    {
+      "id": "fatal_5",
+      "comp": "two_weak",
+      "p": 0.5,
+      "n": 1000,
+      "success": 707,
+      "stationAffordable": 638,
+      "medianMinutes": 2.196388888888889,
+      "medianCash": 1512,
+      "medianJobs": 0,
+      "deaths": 270,
+      "loanCases": 0,
+      "fail": {
+        "death": 270,
+        "attempts": 21,
+        "repair": 1,
+        "fuel": 1
+      }
+    },
+    {
+      "id": "fatal_5",
+      "comp": "two_weak",
+      "p": 1,
+      "n": 1000,
+      "success": 898,
+      "stationAffordable": 895,
+      "medianMinutes": 2.3526388888888885,
+      "medianCash": 1658,
+      "medianJobs": 0,
+      "deaths": 0,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 102
+      }
+    },
+    {
+      "id": "fatal_5",
+      "comp": "two_strong",
+      "p": 0,
+      "n": 1000,
+      "success": 612,
+      "stationAffordable": 511,
+      "medianMinutes": 1.2752777777777777,
+      "medianCash": 1447.5,
+      "medianJobs": 0,
+      "deaths": 373,
+      "loanCases": 0,
+      "fail": {
+        "death": 373,
+        "repair": 10,
+        "fuel": 3,
+        "attempts": 2
+      }
+    },
+    {
+      "id": "fatal_5",
+      "comp": "two_strong",
+      "p": 0.5,
+      "n": 1000,
+      "success": 732,
+      "stationAffordable": 679,
+      "medianMinutes": 2.1338888888888885,
+      "medianCash": 1658,
+      "medianJobs": 0,
+      "deaths": 243,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 24,
+        "death": 243,
+        "fuel": 1
+      }
+    },
+    {
+      "id": "fatal_5",
+      "comp": "two_strong",
+      "p": 1,
+      "n": 1000,
+      "success": 912,
+      "stationAffordable": 912,
+      "medianMinutes": 2.2255555555555553,
+      "medianCash": 1772,
+      "medianJobs": 0,
+      "deaths": 0,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 88
+      }
+    },
+    {
+      "id": "fatal_5",
+      "comp": "max",
+      "p": 0,
+      "n": 1000,
+      "success": 373,
+      "stationAffordable": 332,
+      "medianMinutes": 1.108611111111111,
+      "medianCash": 1557,
+      "medianJobs": 0,
+      "deaths": 626,
+      "loanCases": 0,
+      "fail": {
+        "death": 626,
+        "repair": 1
+      }
+    },
+    {
+      "id": "fatal_5",
+      "comp": "max",
+      "p": 0.5,
+      "n": 1000,
+      "success": 558,
+      "stationAffordable": 519,
+      "medianMinutes": 2.0797222222222222,
+      "medianCash": 1658,
+      "medianJobs": 0,
+      "deaths": 429,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 13,
+        "death": 429
+      }
+    },
+    {
+      "id": "fatal_5",
+      "comp": "max",
+      "p": 1,
+      "n": 1000,
+      "success": 891,
+      "stationAffordable": 876,
+      "medianMinutes": 2.192222222222222,
+      "medianCash": 1712,
+      "medianJobs": 0,
+      "deaths": 26,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 83,
+        "death": 26
+      }
+    },
+    {
+      "id": "recovery_5",
+      "comp": "min",
+      "p": 0,
+      "n": 1000,
+      "success": 912,
+      "stationAffordable": 650,
+      "medianMinutes": 2.17125,
+      "medianCash": 1364,
+      "medianJobs": 0,
+      "deaths": 165,
+      "loanCases": 0,
+      "fail": {
+        "fuel": 21,
+        "repair": 40,
+        "repair_or_replacement": 17,
+        "attempts": 10
+      }
+    },
+    {
+      "id": "recovery_5",
+      "comp": "min",
+      "p": 0.5,
+      "n": 1000,
+      "success": 929,
+      "stationAffordable": 774,
+      "medianMinutes": 2.221388888888889,
+      "medianCash": 1544,
+      "medianJobs": 0,
+      "deaths": 101,
+      "loanCases": 1,
+      "fail": {
+        "attempts": 48,
+        "repair_or_replacement": 6,
+        "repair": 10,
+        "fuel": 6,
+        "mobility_fallback_not_full_recovery": 1
+      }
+    },
+    {
+      "id": "recovery_5",
+      "comp": "min",
+      "p": 1,
+      "n": 1000,
+      "success": 906,
+      "stationAffordable": 906,
+      "medianMinutes": 2.2713888888888887,
+      "medianCash": 1772,
+      "medianJobs": 0,
+      "deaths": 0,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 94
+      }
+    },
+    {
+      "id": "recovery_5",
+      "comp": "two_weak",
+      "p": 0,
+      "n": 1000,
+      "success": 754,
+      "stationAffordable": 486,
+      "medianMinutes": 2.1548611111111113,
+      "medianCash": 1296,
+      "medianJobs": 0,
+      "deaths": 556,
+      "loanCases": 13,
+      "fail": {
+        "repair_or_replacement": 89,
+        "repair": 105,
+        "fuel": 38,
+        "mobility_fallback_not_full_recovery": 13,
+        "attempts": 1
+      }
+    },
+    {
+      "id": "recovery_5",
+      "comp": "two_weak",
+      "p": 0.5,
+      "n": 1000,
+      "success": 861,
+      "stationAffordable": 657,
+      "medianMinutes": 2.233888888888889,
+      "medianCash": 1442,
+      "medianJobs": 0,
+      "deaths": 330,
+      "loanCases": 5,
+      "fail": {
+        "attempts": 52,
+        "mobility_fallback_not_full_recovery": 5,
+        "repair": 25,
+        "repair_or_replacement": 36,
+        "fuel": 21
+      }
+    },
+    {
+      "id": "recovery_5",
+      "comp": "two_weak",
+      "p": 1,
+      "n": 1000,
+      "success": 898,
+      "stationAffordable": 895,
+      "medianMinutes": 2.3526388888888885,
+      "medianCash": 1658,
+      "medianJobs": 0,
+      "deaths": 0,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 102
+      }
+    },
+    {
+      "id": "recovery_5",
+      "comp": "two_strong",
+      "p": 0,
+      "n": 1000,
+      "success": 778,
+      "stationAffordable": 536,
+      "medianMinutes": 2.133888888888889,
+      "medianCash": 1340.5,
+      "medianJobs": 0,
+      "deaths": 495,
+      "loanCases": 17,
+      "fail": {
+        "repair": 86,
+        "repair_or_replacement": 82,
+        "fuel": 32,
+        "mobility_fallback_not_full_recovery": 17,
+        "attempts": 5
+      }
+    },
+    {
+      "id": "recovery_5",
+      "comp": "two_strong",
+      "p": 0.5,
+      "n": 1000,
+      "success": 880,
+      "stationAffordable": 713,
+      "medianMinutes": 2.1755555555555555,
+      "medianCash": 1531,
+      "medianJobs": 0,
+      "deaths": 283,
+      "loanCases": 3,
+      "fail": {
+        "attempts": 45,
+        "repair_or_replacement": 33,
+        "fuel": 15,
+        "repair": 24,
+        "mobility_fallback_not_full_recovery": 3
+      }
+    },
+    {
+      "id": "recovery_5",
+      "comp": "two_strong",
+      "p": 1,
+      "n": 1000,
+      "success": 912,
+      "stationAffordable": 912,
+      "medianMinutes": 2.2255555555555553,
+      "medianCash": 1772,
+      "medianJobs": 0,
+      "deaths": 0,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 88
+      }
+    },
+    {
+      "id": "recovery_5",
+      "comp": "max",
+      "p": 0,
+      "n": 1000,
+      "success": 586,
+      "stationAffordable": 353,
+      "medianMinutes": 2.0949999999999998,
+      "medianCash": 1208.5,
+      "medianJobs": 0,
+      "deaths": 1043,
+      "loanCases": 24,
+      "fail": {
+        "fuel": 52,
+        "repair_or_replacement": 247,
+        "repair": 91,
+        "mobility_fallback_not_full_recovery": 24
+      }
+    },
+    {
+      "id": "recovery_5",
+      "comp": "max",
+      "p": 0.5,
+      "n": 1000,
+      "success": 770,
+      "stationAffordable": 562,
+      "medianMinutes": 2.14,
+      "medianCash": 1443.5,
+      "medianJobs": 0,
+      "deaths": 598,
+      "loanCases": 9,
+      "fail": {
+        "attempts": 50,
+        "mobility_fallback_not_full_recovery": 9,
+        "repair_or_replacement": 97,
+        "fuel": 37,
+        "repair": 37
+      }
+    },
+    {
+      "id": "recovery_5",
+      "comp": "max",
+      "p": 1,
+      "n": 1000,
+      "success": 909,
+      "stationAffordable": 881,
+      "medianMinutes": 2.208611111111111,
+      "medianCash": 1687,
+      "medianJobs": 0,
+      "deaths": 27,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 89,
+        "repair_or_replacement": 1,
+        "fuel": 1
+      }
+    },
+    {
+      "id": "recovery_first_free_5",
+      "comp": "min",
+      "p": 0,
+      "n": 1000,
+      "success": 923,
+      "stationAffordable": 658,
+      "medianMinutes": 2.1755555555555555,
+      "medianCash": 1355,
+      "medianJobs": 0,
+      "deaths": 166,
+      "loanCases": 0,
+      "fail": {
+        "fuel": 17,
+        "repair": 37,
+        "repair_or_replacement": 10,
+        "attempts": 13
+      }
+    },
+    {
+      "id": "recovery_first_free_5",
+      "comp": "min",
+      "p": 0.5,
+      "n": 1000,
+      "success": 937,
+      "stationAffordable": 781,
+      "medianMinutes": 2.221388888888889,
+      "medianCash": 1544,
+      "medianJobs": 0,
+      "deaths": 101,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 50,
+        "fuel": 4,
+        "repair_or_replacement": 4,
+        "repair": 5
+      }
+    },
+    {
+      "id": "recovery_first_free_5",
+      "comp": "min",
+      "p": 1,
+      "n": 1000,
+      "success": 906,
+      "stationAffordable": 906,
+      "medianMinutes": 2.2713888888888887,
+      "medianCash": 1772,
+      "medianJobs": 0,
+      "deaths": 0,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 94
+      }
+    },
+    {
+      "id": "recovery_first_free_5",
+      "comp": "two_weak",
+      "p": 0,
+      "n": 1000,
+      "success": 814,
+      "stationAffordable": 500,
+      "medianMinutes": 2.1672222222222226,
+      "medianCash": 1205,
+      "medianJobs": 0,
+      "deaths": 586,
+      "loanCases": 9,
+      "fail": {
+        "repair_or_replacement": 76,
+        "fuel": 26,
+        "mobility_fallback_not_full_recovery": 9,
+        "repair": 74,
+        "attempts": 1
+      }
+    },
+    {
+      "id": "recovery_first_free_5",
+      "comp": "two_weak",
+      "p": 0.5,
+      "n": 1000,
+      "success": 883,
+      "stationAffordable": 674,
+      "medianMinutes": 2.242222222222222,
+      "medianCash": 1420,
+      "medianJobs": 0,
+      "deaths": 336,
+      "loanCases": 2,
+      "fail": {
+        "attempts": 61,
+        "mobility_fallback_not_full_recovery": 2,
+        "repair": 16,
+        "fuel": 15,
+        "repair_or_replacement": 23
+      }
+    },
+    {
+      "id": "recovery_first_free_5",
+      "comp": "two_weak",
+      "p": 1,
+      "n": 1000,
+      "success": 898,
+      "stationAffordable": 895,
+      "medianMinutes": 2.3526388888888885,
+      "medianCash": 1658,
+      "medianJobs": 0,
+      "deaths": 0,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 102
+      }
+    },
+    {
+      "id": "recovery_first_free_5",
+      "comp": "two_strong",
+      "p": 0,
+      "n": 1000,
+      "success": 812,
+      "stationAffordable": 551,
+      "medianMinutes": 2.141111111111111,
+      "medianCash": 1316,
+      "medianJobs": 0,
+      "deaths": 515,
+      "loanCases": 7,
+      "fail": {
+        "repair": 71,
+        "fuel": 26,
+        "repair_or_replacement": 76,
+        "mobility_fallback_not_full_recovery": 7,
+        "attempts": 8
+      }
+    },
+    {
+      "id": "recovery_first_free_5",
+      "comp": "two_strong",
+      "p": 0.5,
+      "n": 1000,
+      "success": 901,
+      "stationAffordable": 733,
+      "medianMinutes": 2.1797222222222223,
+      "medianCash": 1511,
+      "medianJobs": 0,
+      "deaths": 292,
+      "loanCases": 1,
+      "fail": {
+        "attempts": 53,
+        "repair_or_replacement": 22,
+        "fuel": 11,
+        "repair": 12,
+        "mobility_fallback_not_full_recovery": 1
+      }
+    },
+    {
+      "id": "recovery_first_free_5",
+      "comp": "two_strong",
+      "p": 1,
+      "n": 1000,
+      "success": 912,
+      "stationAffordable": 912,
+      "medianMinutes": 2.2255555555555553,
+      "medianCash": 1772,
+      "medianJobs": 0,
+      "deaths": 0,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 88
+      }
+    },
+    {
+      "id": "recovery_first_free_5",
+      "comp": "max",
+      "p": 0,
+      "n": 1000,
+      "success": 641,
+      "stationAffordable": 380,
+      "medianMinutes": 2.104722222222222,
+      "medianCash": 1126,
+      "medianJobs": 0,
+      "deaths": 1104,
+      "loanCases": 20,
+      "fail": {
+        "repair_or_replacement": 201,
+        "fuel": 54,
+        "repair": 84,
+        "mobility_fallback_not_full_recovery": 20
+      }
+    },
+    {
+      "id": "recovery_first_free_5",
+      "comp": "max",
+      "p": 0.5,
+      "n": 1000,
+      "success": 816,
+      "stationAffordable": 594,
+      "medianMinutes": 2.1630555555555553,
+      "medianCash": 1383.5,
+      "medianJobs": 0,
+      "deaths": 619,
+      "loanCases": 5,
+      "fail": {
+        "attempts": 69,
+        "mobility_fallback_not_full_recovery": 5,
+        "repair_or_replacement": 72,
+        "fuel": 18,
+        "repair": 20
+      }
+    },
+    {
+      "id": "recovery_first_free_5",
+      "comp": "max",
+      "p": 1,
+      "n": 1000,
+      "success": 910,
+      "stationAffordable": 887,
+      "medianMinutes": 2.2087499999999998,
+      "medianCash": 1687,
+      "medianJobs": 0,
+      "deaths": 27,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 89,
+        "repair_or_replacement": 1
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_5",
+      "comp": "min",
+      "p": 0,
+      "n": 1000,
+      "success": 921,
+      "stationAffordable": 921,
+      "medianMinutes": 12,
+      "medianCash": 1712,
+      "medianJobs": 1,
+      "deaths": 168,
+      "loanCases": 0,
+      "fail": {
+        "time": 49,
+        "attempts": 13,
+        "delivery_or_time": 17
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_5",
+      "comp": "min",
+      "p": 0.5,
+      "n": 1000,
+      "success": 923,
+      "stationAffordable": 923,
+      "medianMinutes": 9.618333333333332,
+      "medianCash": 1836,
+      "medianJobs": 1,
+      "deaths": 101,
+      "loanCases": 0,
+      "fail": {
+        "time": 28,
+        "attempts": 45,
+        "delivery_or_time": 4
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_5",
+      "comp": "min",
+      "p": 1,
+      "n": 1000,
+      "success": 906,
+      "stationAffordable": 906,
+      "medianMinutes": 9.11111111111111,
+      "medianCash": 1886,
+      "medianJobs": 0,
+      "deaths": 0,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 94
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_5",
+      "comp": "two_weak",
+      "p": 0,
+      "n": 1000,
+      "success": 844,
+      "stationAffordable": 844,
+      "medianMinutes": 12.555555555555555,
+      "medianCash": 1661,
+      "medianJobs": 1,
+      "deaths": 601,
+      "loanCases": 0,
+      "fail": {
+        "delivery_or_time": 65,
+        "time": 74,
+        "attempts": 17
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_5",
+      "comp": "two_weak",
+      "p": 0.5,
+      "n": 1000,
+      "success": 874,
+      "stationAffordable": 874,
+      "medianMinutes": 12.555555555555555,
+      "medianCash": 1772,
+      "medianJobs": 1,
+      "deaths": 336,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 52,
+        "delivery_or_time": 22,
+        "time": 52
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_5",
+      "comp": "two_weak",
+      "p": 1,
+      "n": 1000,
+      "success": 898,
+      "stationAffordable": 898,
+      "medianMinutes": 9.11111111111111,
+      "medianCash": 1886,
+      "medianJobs": 0,
+      "deaths": 0,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 102
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_5",
+      "comp": "two_strong",
+      "p": 0,
+      "n": 1000,
+      "success": 841,
+      "stationAffordable": 841,
+      "medianMinutes": 12,
+      "medianCash": 1729,
+      "medianJobs": 1,
+      "deaths": 530,
+      "loanCases": 0,
+      "fail": {
+        "delivery_or_time": 65,
+        "attempts": 22,
+        "time": 72
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_5",
+      "comp": "two_strong",
+      "p": 0.5,
+      "n": 1000,
+      "success": 880,
+      "stationAffordable": 880,
+      "medianMinutes": 9.11111111111111,
+      "medianCash": 1856,
+      "medianJobs": 0,
+      "deaths": 293,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 48,
+        "delivery_or_time": 23,
+        "time": 49
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_5",
+      "comp": "two_strong",
+      "p": 1,
+      "n": 1000,
+      "success": 912,
+      "stationAffordable": 912,
+      "medianMinutes": 9.11111111111111,
+      "medianCash": 1886,
+      "medianJobs": 0,
+      "deaths": 0,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 88
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_5",
+      "comp": "max",
+      "p": 0,
+      "n": 1000,
+      "success": 687,
+      "stationAffordable": 687,
+      "medianMinutes": 12.985555555555555,
+      "medianCash": 1731,
+      "medianJobs": 1,
+      "deaths": 1211,
+      "loanCases": 0,
+      "fail": {
+        "time": 125,
+        "delivery_or_time": 141,
+        "attempts": 47
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_5",
+      "comp": "max",
+      "p": 0.5,
+      "n": 1000,
+      "success": 800,
+      "stationAffordable": 800,
+      "medianMinutes": 12.555555555555555,
+      "medianCash": 1839,
+      "medianJobs": 1,
+      "deaths": 629,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 65,
+        "delivery_or_time": 44,
+        "time": 91
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_5",
+      "comp": "max",
+      "p": 1,
+      "n": 1000,
+      "success": 909,
+      "stationAffordable": 909,
+      "medianMinutes": 9.11111111111111,
+      "medianCash": 1886,
+      "medianJobs": 0,
+      "deaths": 27,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 87,
+        "time": 4
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_10",
+      "comp": "min",
+      "p": 0,
+      "n": 1000,
+      "success": 1000,
+      "stationAffordable": 1000,
+      "medianMinutes": 12,
+      "medianCash": 1722,
+      "medianJobs": 1,
+      "deaths": 173,
+      "loanCases": 0,
+      "fail": {}
+    },
+    {
+      "id": "paid_recovery_delivery_10",
+      "comp": "min",
+      "p": 0.5,
+      "n": 1000,
+      "success": 1000,
+      "stationAffordable": 1000,
+      "medianMinutes": 12,
+      "medianCash": 1836,
+      "medianJobs": 1,
+      "deaths": 106,
+      "loanCases": 0,
+      "fail": {}
+    },
+    {
+      "id": "paid_recovery_delivery_10",
+      "comp": "min",
+      "p": 1,
+      "n": 1000,
+      "success": 998,
+      "stationAffordable": 998,
+      "medianMinutes": 13.11111111111111,
+      "medianCash": 1886,
+      "medianJobs": 1,
+      "deaths": 0,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 2
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_10",
+      "comp": "two_weak",
+      "p": 0,
+      "n": 1000,
+      "success": 997,
+      "stationAffordable": 997,
+      "medianMinutes": 13.11111111111111,
+      "medianCash": 1676,
+      "medianJobs": 1,
+      "deaths": 669,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 2,
+        "delivery_or_time": 1
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_10",
+      "comp": "two_weak",
+      "p": 0.5,
+      "n": 1000,
+      "success": 998,
+      "stationAffordable": 998,
+      "medianMinutes": 13.113888888888889,
+      "medianCash": 1795,
+      "medianJobs": 1,
+      "deaths": 373,
+      "loanCases": 0,
+      "fail": {
+        "delivery_or_time": 1,
+        "attempts": 1
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_10",
+      "comp": "two_weak",
+      "p": 1,
+      "n": 1000,
+      "success": 997,
+      "stationAffordable": 997,
+      "medianMinutes": 16,
+      "medianCash": 1886,
+      "medianJobs": 1,
+      "deaths": 0,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 3
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_10",
+      "comp": "two_strong",
+      "p": 0,
+      "n": 1000,
+      "success": 994,
+      "stationAffordable": 994,
+      "medianMinutes": 13.11111111111111,
+      "medianCash": 1736,
+      "medianJobs": 1,
+      "deaths": 608,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 6
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_10",
+      "comp": "two_strong",
+      "p": 0.5,
+      "n": 1000,
+      "success": 996,
+      "stationAffordable": 996,
+      "medianMinutes": 12.555555555555555,
+      "medianCash": 1861,
+      "medianJobs": 1,
+      "deaths": 314,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 3,
+        "delivery_or_time": 1
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_10",
+      "comp": "two_strong",
+      "p": 1,
+      "n": 1000,
+      "success": 997,
+      "stationAffordable": 997,
+      "medianMinutes": 9.11111111111111,
+      "medianCash": 1886,
+      "medianJobs": 0,
+      "deaths": 0,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 3
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_10",
+      "comp": "max",
+      "p": 0,
+      "n": 1000,
+      "success": 968,
+      "stationAffordable": 968,
+      "medianMinutes": 17.825555555555553,
+      "medianCash": 1742,
+      "medianJobs": 2,
+      "deaths": 1535,
+      "loanCases": 0,
+      "fail": {
+        "delivery_or_time": 3,
+        "attempts": 29
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_10",
+      "comp": "max",
+      "p": 0.5,
+      "n": 1000,
+      "success": 989,
+      "stationAffordable": 989,
+      "medianMinutes": 16.555555555555557,
+      "medianCash": 1856,
+      "medianJobs": 1,
+      "deaths": 720,
+      "loanCases": 0,
+      "fail": {
+        "delivery_or_time": 3,
+        "attempts": 8
+      }
+    },
+    {
+      "id": "paid_recovery_delivery_10",
+      "comp": "max",
+      "p": 1,
+      "n": 1000,
+      "success": 996,
+      "stationAffordable": 996,
+      "medianMinutes": 12.555555555555555,
+      "medianCash": 1886,
+      "medianJobs": 1,
+      "deaths": 30,
+      "loanCases": 0,
+      "fail": {
+        "attempts": 4
+      }
+    }
+  ]
+}
