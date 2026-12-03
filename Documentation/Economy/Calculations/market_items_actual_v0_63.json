@@ -1,0 +1,125 @@
+{
+  "sourceRef": "ec73c059a600850e47dd094bb0dc8ae13ae2e9a4",
+  "rows": [
+    {
+      "id": "item_food_01",
+      "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+      "path": "Assets/_Project/Content/Configs/Market/Items/item_food_01.asset",
+      "sha": "1bd8eb64fa66eff884e0b4c815451187cc3f2a8f",
+      "unlock": 1,
+      "mass": 1,
+      "basePrice": 15,
+      "legal": 1
+    },
+    {
+      "id": "item_industrial_parts_01",
+      "guid": "1ad3f906422f1487db63326c84bb636d",
+      "path": "Assets/_Project/Content/Configs/Market/Items/item_industrial_parts_01.asset",
+      "sha": "20db53611f59097b1afc9fef08be53558baa4d50",
+      "unlock": 1,
+      "mass": 1,
+      "basePrice": 40,
+      "legal": 1
+    },
+    {
+      "id": "item_ore_01",
+      "guid": "428d2c88302a6432292246d686d3aa33",
+      "path": "Assets/_Project/Content/Configs/Market/Items/item_ore_01.asset",
+      "sha": "a8787aa6d83cf020183b57de681ad7dd390c3bcd",
+      "unlock": 1,
+      "mass": 2,
+      "basePrice": 40,
+      "legal": 1
+    },
+    {
+      "id": "item_textiles_01",
+      "guid": "b299a324f76a43e0851fab6a7b78415b",
+      "path": "Assets/_Project/Content/Configs/Market/Items/item_textiles_01.asset",
+      "sha": "5d7a567c4097836cca03986a90f96a693f385a3a",
+      "unlock": 2,
+      "mass": 2,
+      "basePrice": 100,
+      "legal": 1
+    },
+    {
+      "id": "item_chemicals_01",
+      "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+      "path": "Assets/_Project/Content/Configs/Market/Items/item_chemicals_01.asset",
+      "sha": "942ef435c62824ca5e9ff5809913746fba9f915b",
+      "unlock": 3,
+      "mass": 1,
+      "basePrice": 65,
+      "legal": 1
+    },
+    {
+      "id": "item_polymers_01",
+      "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+      "path": "Assets/_Project/Content/Configs/Market/Items/item_polymers_01.asset",
+      "sha": "358553b9b56f32c50f65bceefbaed26a0ddc9b75",
+      "unlock": 4,
+      "mass": 2,
+      "basePrice": 160,
+      "legal": 1
+    },
+    {
+      "id": "item_medicine_01",
+      "guid": "c18106c37564547fcaa292fec4fe5866",
+      "path": "Assets/_Project/Content/Configs/Market/Items/item_medicine_01.asset",
+      "sha": "46d4f0300e04597fd23cff758b962df40627ea3b",
+      "unlock": 5,
+      "mass": 1,
+      "basePrice": 100,
+      "legal": 1
+    },
+    {
+      "id": "item_electronics_01",
+      "guid": "a006717fb8e04459b994235b87140afa",
+      "path": "Assets/_Project/Content/Configs/Market/Items/item_electronics_01.asset",
+      "sha": "b771cebd0b8bfd4a1dee8a1a38d0b3930c6bc43d",
+      "unlock": 6,
+      "mass": 2,
+      "basePrice": 260,
+      "legal": 1
+    },
+    {
+      "id": "item_tech_components_01",
+      "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+      "path": "Assets/_Project/Content/Configs/Market/Items/item_tech_components_01.asset",
+      "sha": "7adf5c54e48d4dfb08443c8752cfbdb5d3786052",
+      "unlock": 7,
+      "mass": 1,
+      "basePrice": 170,
+      "legal": 1
+    },
+    {
+      "id": "item_luxury_goods_01",
+      "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+      "path": "Assets/_Project/Content/Configs/Market/Items/item_luxury_goods_01.asset",
+      "sha": "3183c7e2d71b64ad01bca054509ef0be8d21d6db",
+      "unlock": 8,
+      "mass": 2,
+      "basePrice": 440,
+      "legal": 1
+    },
+    {
+      "id": "item_biomaterials_01",
+      "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+      "path": "Assets/_Project/Content/Configs/Market/Items/item_biomaterials_01.asset",
+      "sha": "c9e531bd716739d581d3055c81f941f4ffc7938d",
+      "unlock": 9,
+      "mass": 1,
+      "basePrice": 290,
+      "legal": 1
+    },
+    {
+      "id": "item_quantum_components_01",
+      "guid": "57ffb1afd1a8485695757a44898b369a",
+      "path": "Assets/_Project/Content/Configs/Market/Items/item_quantum_components_01.asset",
+      "sha": "a0f37f8c58bf6b9f614d7d5cca7282905fcff1d6",
+      "unlock": 10,
+      "mass": 2,
+      "basePrice": 760,
+      "legal": 1
+    }
+  ]
+}
