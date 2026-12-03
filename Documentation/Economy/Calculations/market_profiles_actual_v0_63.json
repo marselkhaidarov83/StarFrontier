@@ -1,0 +1,5140 @@
+{
+  "profiles": [
+    {
+      "id": "mMarketProfile_frontier_01",
+      "path": "Assets/_Project/Content/Configs/Market/MarketProfiles/mMarketProfile_frontier_01.asset",
+      "sha": "43d35e0ad7f978e0d89060dbba3e2f5d2cad203b",
+      "rows": [
+        {
+          "level": 1,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 130,
+              "change": 4,
+              "cap": 200,
+              "basic": 15,
+              "max": 27
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 50,
+              "change": -4,
+              "cap": 200,
+              "basic": 46,
+              "max": 102
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 50,
+              "change": -5,
+              "cap": 200,
+              "basic": 46,
+              "max": 102
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 130,
+              "change": 3,
+              "cap": 200,
+              "basic": 95,
+              "max": 171
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 50,
+              "change": -5,
+              "cap": 200,
+              "basic": 75,
+              "max": 165
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 50,
+              "change": -4,
+              "cap": 200,
+              "basic": 184,
+              "max": 405
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 130,
+              "change": 8,
+              "cap": 200,
+              "basic": 85,
+              "max": 153
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 50,
+              "change": -6,
+              "cap": 200,
+              "basic": 299,
+              "max": 658
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 50,
+              "change": -4,
+              "cap": 200,
+              "basic": 196,
+              "max": 432
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 50,
+              "change": -3,
+              "cap": 200,
+              "basic": 506,
+              "max": 1114
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 130,
+              "change": 7,
+              "cap": 200,
+              "basic": 247,
+              "max": 445
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 50,
+              "change": -3,
+              "cap": 200,
+              "basic": 874,
+              "max": 1923
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 143,
+              "change": 4,
+              "cap": 220,
+              "basic": 15,
+              "max": 27
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 55,
+              "change": -4,
+              "cap": 220,
+              "basic": 49,
+              "max": 108
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 55,
+              "change": -5,
+              "cap": 220,
+              "basic": 49,
+              "max": 108
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 143,
+              "change": 3,
+              "cap": 220,
+              "basic": 100,
+              "max": 180
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 55,
+              "change": -5,
+              "cap": 220,
+              "basic": 79,
+              "max": 174
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 55,
+              "change": -4,
+              "cap": 220,
+              "basic": 194,
+              "max": 427
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 143,
+              "change": 8,
+              "cap": 220,
+              "basic": 90,
+              "max": 162
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 55,
+              "change": -6,
+              "cap": 220,
+              "basic": 314,
+              "max": 691
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 55,
+              "change": -4,
+              "cap": 220,
+              "basic": 206,
+              "max": 454
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 55,
+              "change": -3,
+              "cap": 220,
+              "basic": 532,
+              "max": 1171
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 143,
+              "change": 7,
+              "cap": 220,
+              "basic": 259,
+              "max": 467
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 55,
+              "change": -3,
+              "cap": 220,
+              "basic": 918,
+              "max": 2020
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 156,
+              "change": 4,
+              "cap": 240,
+              "basic": 16,
+              "max": 29
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 60,
+              "change": -4,
+              "cap": 240,
+              "basic": 51,
+              "max": 113
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 60,
+              "change": -5,
+              "cap": 240,
+              "basic": 51,
+              "max": 113
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 156,
+              "change": 3,
+              "cap": 240,
+              "basic": 105,
+              "max": 189
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 60,
+              "change": -5,
+              "cap": 240,
+              "basic": 83,
+              "max": 183
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 60,
+              "change": -4,
+              "cap": 240,
+              "basic": 203,
+              "max": 447
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 156,
+              "change": 8,
+              "cap": 240,
+              "basic": 94,
+              "max": 170
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 60,
+              "change": -6,
+              "cap": 240,
+              "basic": 329,
+              "max": 724
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 60,
+              "change": -4,
+              "cap": 240,
+              "basic": 216,
+              "max": 476
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 60,
+              "change": -3,
+              "cap": 240,
+              "basic": 557,
+              "max": 1226
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 156,
+              "change": 7,
+              "cap": 240,
+              "basic": 272,
+              "max": 490
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 60,
+              "change": -3,
+              "cap": 240,
+              "basic": 962,
+              "max": 2117
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 169,
+              "change": 4,
+              "cap": 260,
+              "basic": 17,
+              "max": 31
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 65,
+              "change": -4,
+              "cap": 260,
+              "basic": 53,
+              "max": 117
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 65,
+              "change": -5,
+              "cap": 260,
+              "basic": 53,
+              "max": 117
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 169,
+              "change": 3,
+              "cap": 260,
+              "basic": 110,
+              "max": 198
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 65,
+              "change": -5,
+              "cap": 260,
+              "basic": 86,
+              "max": 190
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 65,
+              "change": -4,
+              "cap": 260,
+              "basic": 212,
+              "max": 467
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 169,
+              "change": 8,
+              "cap": 260,
+              "basic": 98,
+              "max": 177
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 65,
+              "change": -6,
+              "cap": 260,
+              "basic": 344,
+              "max": 757
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 65,
+              "change": -4,
+              "cap": 260,
+              "basic": 225,
+              "max": 496
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 65,
+              "change": -3,
+              "cap": 260,
+              "basic": 582,
+              "max": 1281
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 169,
+              "change": 7,
+              "cap": 260,
+              "basic": 284,
+              "max": 512
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 65,
+              "change": -3,
+              "cap": 260,
+              "basic": 1006,
+              "max": 2214
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 182,
+              "change": 4,
+              "cap": 280,
+              "basic": 18,
+              "max": 33
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 70,
+              "change": -4,
+              "cap": 280,
+              "basic": 56,
+              "max": 124
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 70,
+              "change": -5,
+              "cap": 280,
+              "basic": 56,
+              "max": 124
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 182,
+              "change": 3,
+              "cap": 280,
+              "basic": 114,
+              "max": 206
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 70,
+              "change": -5,
+              "cap": 280,
+              "basic": 90,
+              "max": 199
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 70,
+              "change": -4,
+              "cap": 280,
+              "basic": 221,
+              "max": 487
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 182,
+              "change": 8,
+              "cap": 280,
+              "basic": 102,
+              "max": 184
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 70,
+              "change": -6,
+              "cap": 280,
+              "basic": 359,
+              "max": 790
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 70,
+              "change": -4,
+              "cap": 280,
+              "basic": 235,
+              "max": 517
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 70,
+              "change": -3,
+              "cap": 280,
+              "basic": 608,
+              "max": 1338
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 182,
+              "change": 7,
+              "cap": 280,
+              "basic": 296,
+              "max": 533
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 70,
+              "change": -3,
+              "cap": 280,
+              "basic": 1049,
+              "max": 2308
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 195,
+              "change": 4,
+              "cap": 300,
+              "basic": 18,
+              "max": 33
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 75,
+              "change": -4,
+              "cap": 300,
+              "basic": 58,
+              "max": 128
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 75,
+              "change": -5,
+              "cap": 300,
+              "basic": 58,
+              "max": 128
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 195,
+              "change": 3,
+              "cap": 300,
+              "basic": 119,
+              "max": 215
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 75,
+              "change": -5,
+              "cap": 300,
+              "basic": 94,
+              "max": 207
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 75,
+              "change": -4,
+              "cap": 300,
+              "basic": 230,
+              "max": 507
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 195,
+              "change": 8,
+              "cap": 300,
+              "basic": 107,
+              "max": 193
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 75,
+              "change": -6,
+              "cap": 300,
+              "basic": 374,
+              "max": 823
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 75,
+              "change": -4,
+              "cap": 300,
+              "basic": 245,
+              "max": 539
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 75,
+              "change": -3,
+              "cap": 300,
+              "basic": 633,
+              "max": 1393
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 195,
+              "change": 7,
+              "cap": 300,
+              "basic": 309,
+              "max": 557
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 75,
+              "change": -3,
+              "cap": 300,
+              "basic": 1093,
+              "max": 2405
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 208,
+              "change": 4,
+              "cap": 320,
+              "basic": 19,
+              "max": 35
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 80,
+              "change": -4,
+              "cap": 320,
+              "basic": 60,
+              "max": 132
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 80,
+              "change": -5,
+              "cap": 320,
+              "basic": 60,
+              "max": 132
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 208,
+              "change": 3,
+              "cap": 320,
+              "basic": 124,
+              "max": 224
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 80,
+              "change": -5,
+              "cap": 320,
+              "basic": 98,
+              "max": 216
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 80,
+              "change": -4,
+              "cap": 320,
+              "basic": 240,
+              "max": 528
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 208,
+              "change": 8,
+              "cap": 320,
+              "basic": 111,
+              "max": 200
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 80,
+              "change": -6,
+              "cap": 320,
+              "basic": 389,
+              "max": 856
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 80,
+              "change": -4,
+              "cap": 320,
+              "basic": 255,
+              "max": 561
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 80,
+              "change": -3,
+              "cap": 320,
+              "basic": 658,
+              "max": 1448
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 208,
+              "change": 7,
+              "cap": 320,
+              "basic": 321,
+              "max": 578
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 80,
+              "change": -3,
+              "cap": 320,
+              "basic": 1137,
+              "max": 2502
+            }
+          ]
+        },
+        {
+          "level": 8,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 221,
+              "change": 4,
+              "cap": 340,
+              "basic": 20,
+              "max": 36
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 85,
+              "change": -4,
+              "cap": 340,
+              "basic": 63,
+              "max": 139
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 85,
+              "change": -5,
+              "cap": 340,
+              "basic": 63,
+              "max": 139
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 221,
+              "change": 3,
+              "cap": 340,
+              "basic": 129,
+              "max": 233
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 85,
+              "change": -5,
+              "cap": 340,
+              "basic": 101,
+              "max": 223
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 85,
+              "change": -4,
+              "cap": 340,
+              "basic": 249,
+              "max": 548
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 221,
+              "change": 8,
+              "cap": 340,
+              "basic": 115,
+              "max": 207
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 85,
+              "change": -6,
+              "cap": 340,
+              "basic": 404,
+              "max": 889
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 85,
+              "change": -4,
+              "cap": 340,
+              "basic": 264,
+              "max": 581
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 85,
+              "change": -3,
+              "cap": 340,
+              "basic": 684,
+              "max": 1505
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 221,
+              "change": 7,
+              "cap": 340,
+              "basic": 333,
+              "max": 600
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 85,
+              "change": -3,
+              "cap": 340,
+              "basic": 1180,
+              "max": 2596
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 234,
+              "change": 4,
+              "cap": 360,
+              "basic": 20,
+              "max": 36
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 90,
+              "change": -4,
+              "cap": 360,
+              "basic": 65,
+              "max": 143
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 90,
+              "change": -5,
+              "cap": 360,
+              "basic": 65,
+              "max": 143
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 234,
+              "change": 3,
+              "cap": 360,
+              "basic": 133,
+              "max": 240
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 90,
+              "change": -5,
+              "cap": 360,
+              "basic": 105,
+              "max": 232
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 90,
+              "change": -4,
+              "cap": 360,
+              "basic": 258,
+              "max": 568
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 234,
+              "change": 8,
+              "cap": 360,
+              "basic": 119,
+              "max": 215
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 90,
+              "change": -6,
+              "cap": 360,
+              "basic": 419,
+              "max": 922
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 90,
+              "change": -4,
+              "cap": 360,
+              "basic": 274,
+              "max": 603
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 90,
+              "change": -3,
+              "cap": 360,
+              "basic": 709,
+              "max": 1560
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 234,
+              "change": 7,
+              "cap": 360,
+              "basic": 346,
+              "max": 623
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 90,
+              "change": -3,
+              "cap": 360,
+              "basic": 1224,
+              "max": 2693
+            }
+          ]
+        },
+        {
+          "level": 10,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 247,
+              "change": 4,
+              "cap": 380,
+              "basic": 21,
+              "max": 38
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 95,
+              "change": -4,
+              "cap": 380,
+              "basic": 67,
+              "max": 148
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 95,
+              "change": -5,
+              "cap": 380,
+              "basic": 67,
+              "max": 148
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 247,
+              "change": 3,
+              "cap": 380,
+              "basic": 138,
+              "max": 249
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 95,
+              "change": -5,
+              "cap": 380,
+              "basic": 109,
+              "max": 240
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 95,
+              "change": -4,
+              "cap": 380,
+              "basic": 267,
+              "max": 588
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 247,
+              "change": 8,
+              "cap": 380,
+              "basic": 124,
+              "max": 224
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 95,
+              "change": -6,
+              "cap": 380,
+              "basic": 434,
+              "max": 955
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 95,
+              "change": -4,
+              "cap": 380,
+              "basic": 284,
+              "max": 625
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 95,
+              "change": -3,
+              "cap": 380,
+              "basic": 734,
+              "max": 1615
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 247,
+              "change": 7,
+              "cap": 380,
+              "basic": 358,
+              "max": 645
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 95,
+              "change": -3,
+              "cap": 380,
+              "basic": 1268,
+              "max": 2790
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mMarketProfile_hub_01",
+      "path": "Assets/_Project/Content/Configs/Market/MarketProfiles/mMarketProfile_hub_01.asset",
+      "sha": "78f7a8c39debb652393044164dc6281f486c1d7a",
+      "rows": [
+        {
+          "level": 1,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 130,
+              "change": 10,
+              "cap": 200,
+              "basic": 13,
+              "max": 24
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 50,
+              "change": -5,
+              "cap": 200,
+              "basic": 46,
+              "max": 102
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 50,
+              "change": -5,
+              "cap": 200,
+              "basic": 46,
+              "max": 102
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 130,
+              "change": 8,
+              "cap": 200,
+              "basic": 85,
+              "max": 153
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 50,
+              "change": -4,
+              "cap": 200,
+              "basic": 75,
+              "max": 165
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 50,
+              "change": -5,
+              "cap": 200,
+              "basic": 184,
+              "max": 405
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 50,
+              "change": -6,
+              "cap": 200,
+              "basic": 115,
+              "max": 254
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 50,
+              "change": -5,
+              "cap": 200,
+              "basic": 299,
+              "max": 658
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 50,
+              "change": -5,
+              "cap": 200,
+              "basic": 196,
+              "max": 432
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 130,
+              "change": 6,
+              "cap": 200,
+              "basic": 374,
+              "max": 674
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 50,
+              "change": -4,
+              "cap": 200,
+              "basic": 334,
+              "max": 735
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 50,
+              "change": -3,
+              "cap": 200,
+              "basic": 874,
+              "max": 1923
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 143,
+              "change": 10,
+              "cap": 220,
+              "basic": 14,
+              "max": 26
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 55,
+              "change": -5,
+              "cap": 220,
+              "basic": 49,
+              "max": 108
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 55,
+              "change": -5,
+              "cap": 220,
+              "basic": 49,
+              "max": 108
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 143,
+              "change": 8,
+              "cap": 220,
+              "basic": 90,
+              "max": 162
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 55,
+              "change": -4,
+              "cap": 220,
+              "basic": 79,
+              "max": 174
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 55,
+              "change": -5,
+              "cap": 220,
+              "basic": 194,
+              "max": 427
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 55,
+              "change": -6,
+              "cap": 220,
+              "basic": 121,
+              "max": 267
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 55,
+              "change": -5,
+              "cap": 220,
+              "basic": 314,
+              "max": 691
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 55,
+              "change": -5,
+              "cap": 220,
+              "basic": 206,
+              "max": 454
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 143,
+              "change": 6,
+              "cap": 220,
+              "basic": 393,
+              "max": 708
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 55,
+              "change": -4,
+              "cap": 220,
+              "basic": 351,
+              "max": 773
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 55,
+              "change": -3,
+              "cap": 220,
+              "basic": 918,
+              "max": 2020
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 156,
+              "change": 10,
+              "cap": 240,
+              "basic": 15,
+              "max": 27
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 60,
+              "change": -5,
+              "cap": 240,
+              "basic": 51,
+              "max": 113
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 60,
+              "change": -5,
+              "cap": 240,
+              "basic": 51,
+              "max": 113
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 156,
+              "change": 8,
+              "cap": 240,
+              "basic": 94,
+              "max": 170
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 60,
+              "change": -4,
+              "cap": 240,
+              "basic": 83,
+              "max": 183
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 60,
+              "change": -5,
+              "cap": 240,
+              "basic": 203,
+              "max": 447
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 60,
+              "change": -6,
+              "cap": 240,
+              "basic": 127,
+              "max": 280
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 60,
+              "change": -5,
+              "cap": 240,
+              "basic": 329,
+              "max": 724
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 60,
+              "change": -5,
+              "cap": 240,
+              "basic": 216,
+              "max": 476
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 156,
+              "change": 6,
+              "cap": 240,
+              "basic": 412,
+              "max": 742
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 60,
+              "change": -4,
+              "cap": 240,
+              "basic": 367,
+              "max": 808
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 60,
+              "change": -3,
+              "cap": 240,
+              "basic": 962,
+              "max": 2117
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 169,
+              "change": 10,
+              "cap": 260,
+              "basic": 15,
+              "max": 27
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 65,
+              "change": -5,
+              "cap": 260,
+              "basic": 53,
+              "max": 117
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 65,
+              "change": -5,
+              "cap": 260,
+              "basic": 53,
+              "max": 117
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 169,
+              "change": 8,
+              "cap": 260,
+              "basic": 98,
+              "max": 177
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 65,
+              "change": -4,
+              "cap": 260,
+              "basic": 86,
+              "max": 190
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 65,
+              "change": -5,
+              "cap": 260,
+              "basic": 212,
+              "max": 467
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 65,
+              "change": -6,
+              "cap": 260,
+              "basic": 133,
+              "max": 293
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 65,
+              "change": -5,
+              "cap": 260,
+              "basic": 344,
+              "max": 757
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 65,
+              "change": -5,
+              "cap": 260,
+              "basic": 225,
+              "max": 496
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 169,
+              "change": 6,
+              "cap": 260,
+              "basic": 431,
+              "max": 776
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 65,
+              "change": -4,
+              "cap": 260,
+              "basic": 384,
+              "max": 845
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 65,
+              "change": -3,
+              "cap": 260,
+              "basic": 1006,
+              "max": 2214
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 182,
+              "change": 10,
+              "cap": 280,
+              "basic": 16,
+              "max": 29
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 70,
+              "change": -5,
+              "cap": 280,
+              "basic": 56,
+              "max": 124
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 70,
+              "change": -5,
+              "cap": 280,
+              "basic": 56,
+              "max": 124
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 182,
+              "change": 8,
+              "cap": 280,
+              "basic": 102,
+              "max": 184
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 70,
+              "change": -4,
+              "cap": 280,
+              "basic": 90,
+              "max": 199
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 70,
+              "change": -5,
+              "cap": 280,
+              "basic": 221,
+              "max": 487
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 70,
+              "change": -6,
+              "cap": 280,
+              "basic": 138,
+              "max": 304
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 70,
+              "change": -5,
+              "cap": 280,
+              "basic": 359,
+              "max": 790
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 70,
+              "change": -5,
+              "cap": 280,
+              "basic": 235,
+              "max": 517
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 182,
+              "change": 6,
+              "cap": 280,
+              "basic": 449,
+              "max": 809
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 70,
+              "change": -4,
+              "cap": 280,
+              "basic": 401,
+              "max": 883
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 70,
+              "change": -3,
+              "cap": 280,
+              "basic": 1049,
+              "max": 2308
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 195,
+              "change": 10,
+              "cap": 300,
+              "basic": 16,
+              "max": 29
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 75,
+              "change": -5,
+              "cap": 300,
+              "basic": 58,
+              "max": 128
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 75,
+              "change": -5,
+              "cap": 300,
+              "basic": 58,
+              "max": 128
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 195,
+              "change": 8,
+              "cap": 300,
+              "basic": 107,
+              "max": 193
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 75,
+              "change": -4,
+              "cap": 300,
+              "basic": 94,
+              "max": 207
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 75,
+              "change": -5,
+              "cap": 300,
+              "basic": 230,
+              "max": 507
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 75,
+              "change": -6,
+              "cap": 300,
+              "basic": 144,
+              "max": 317
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 75,
+              "change": -5,
+              "cap": 300,
+              "basic": 374,
+              "max": 823
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 75,
+              "change": -5,
+              "cap": 300,
+              "basic": 245,
+              "max": 539
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 195,
+              "change": 6,
+              "cap": 300,
+              "basic": 468,
+              "max": 843
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 75,
+              "change": -4,
+              "cap": 300,
+              "basic": 417,
+              "max": 918
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 75,
+              "change": -3,
+              "cap": 300,
+              "basic": 1093,
+              "max": 2405
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 208,
+              "change": 10,
+              "cap": 320,
+              "basic": 17,
+              "max": 31
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 80,
+              "change": -5,
+              "cap": 320,
+              "basic": 60,
+              "max": 132
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 80,
+              "change": -5,
+              "cap": 320,
+              "basic": 60,
+              "max": 132
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 208,
+              "change": 8,
+              "cap": 320,
+              "basic": 111,
+              "max": 200
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 80,
+              "change": -4,
+              "cap": 320,
+              "basic": 98,
+              "max": 216
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 80,
+              "change": -5,
+              "cap": 320,
+              "basic": 240,
+              "max": 528
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 80,
+              "change": -6,
+              "cap": 320,
+              "basic": 150,
+              "max": 330
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 80,
+              "change": -5,
+              "cap": 320,
+              "basic": 389,
+              "max": 856
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 80,
+              "change": -5,
+              "cap": 320,
+              "basic": 255,
+              "max": 561
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 208,
+              "change": 6,
+              "cap": 320,
+              "basic": 487,
+              "max": 877
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 80,
+              "change": -4,
+              "cap": 320,
+              "basic": 434,
+              "max": 955
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 80,
+              "change": -3,
+              "cap": 320,
+              "basic": 1137,
+              "max": 2502
+            }
+          ]
+        },
+        {
+          "level": 8,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 221,
+              "change": 10,
+              "cap": 340,
+              "basic": 18,
+              "max": 33
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 85,
+              "change": -5,
+              "cap": 340,
+              "basic": 63,
+              "max": 139
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 85,
+              "change": -5,
+              "cap": 340,
+              "basic": 63,
+              "max": 139
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 221,
+              "change": 8,
+              "cap": 340,
+              "basic": 115,
+              "max": 207
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 85,
+              "change": -4,
+              "cap": 340,
+              "basic": 101,
+              "max": 223
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 85,
+              "change": -5,
+              "cap": 340,
+              "basic": 249,
+              "max": 548
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 85,
+              "change": -6,
+              "cap": 340,
+              "basic": 156,
+              "max": 344
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 85,
+              "change": -5,
+              "cap": 340,
+              "basic": 404,
+              "max": 889
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 85,
+              "change": -5,
+              "cap": 340,
+              "basic": 264,
+              "max": 581
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 221,
+              "change": 6,
+              "cap": 340,
+              "basic": 505,
+              "max": 909
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 85,
+              "change": -4,
+              "cap": 340,
+              "basic": 451,
+              "max": 993
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 85,
+              "change": -3,
+              "cap": 340,
+              "basic": 1180,
+              "max": 2596
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 234,
+              "change": 10,
+              "cap": 360,
+              "basic": 18,
+              "max": 33
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 90,
+              "change": -5,
+              "cap": 360,
+              "basic": 65,
+              "max": 143
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 90,
+              "change": -5,
+              "cap": 360,
+              "basic": 65,
+              "max": 143
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 234,
+              "change": 8,
+              "cap": 360,
+              "basic": 119,
+              "max": 215
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 90,
+              "change": -4,
+              "cap": 360,
+              "basic": 105,
+              "max": 232
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 90,
+              "change": -5,
+              "cap": 360,
+              "basic": 258,
+              "max": 568
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 90,
+              "change": -6,
+              "cap": 360,
+              "basic": 161,
+              "max": 355
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 90,
+              "change": -5,
+              "cap": 360,
+              "basic": 419,
+              "max": 922
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 90,
+              "change": -5,
+              "cap": 360,
+              "basic": 274,
+              "max": 603
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 234,
+              "change": 6,
+              "cap": 360,
+              "basic": 524,
+              "max": 944
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 90,
+              "change": -4,
+              "cap": 360,
+              "basic": 467,
+              "max": 1028
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 90,
+              "change": -3,
+              "cap": 360,
+              "basic": 1224,
+              "max": 2693
+            }
+          ]
+        },
+        {
+          "level": 10,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 247,
+              "change": 10,
+              "cap": 380,
+              "basic": 19,
+              "max": 35
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 95,
+              "change": -5,
+              "cap": 380,
+              "basic": 67,
+              "max": 148
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 95,
+              "change": -5,
+              "cap": 380,
+              "basic": 67,
+              "max": 148
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 247,
+              "change": 8,
+              "cap": 380,
+              "basic": 124,
+              "max": 224
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 95,
+              "change": -4,
+              "cap": 380,
+              "basic": 109,
+              "max": 240
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 95,
+              "change": -5,
+              "cap": 380,
+              "basic": 267,
+              "max": 588
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 95,
+              "change": -6,
+              "cap": 380,
+              "basic": 167,
+              "max": 368
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 95,
+              "change": -5,
+              "cap": 380,
+              "basic": 434,
+              "max": 955
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 95,
+              "change": -5,
+              "cap": 380,
+              "basic": 284,
+              "max": 625
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 247,
+              "change": 6,
+              "cap": 380,
+              "basic": 543,
+              "max": 978
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 95,
+              "change": -4,
+              "cap": 380,
+              "basic": 484,
+              "max": 1065
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 95,
+              "change": -3,
+              "cap": 380,
+              "basic": 1268,
+              "max": 2790
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mMarketProfile_industrial_01",
+      "path": "Assets/_Project/Content/Configs/Market/MarketProfiles/mMarketProfile_industrial_01.asset",
+      "sha": "02130f74e8f1615e3e34bcf122098e8112321ef8",
+      "rows": [
+        {
+          "level": 1,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 50,
+              "change": -6,
+              "cap": 200,
+              "basic": 18,
+              "max": 40
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 130,
+              "change": 5,
+              "cap": 200,
+              "basic": 38,
+              "max": 69
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 130,
+              "change": 9,
+              "cap": 200,
+              "basic": 34,
+              "max": 62
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 130,
+              "change": 4,
+              "cap": 200,
+              "basic": 95,
+              "max": 171
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 130,
+              "change": 3,
+              "cap": 200,
+              "basic": 62,
+              "max": 112
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 130,
+              "change": 9,
+              "cap": 200,
+              "basic": 136,
+              "max": 245
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 50,
+              "change": -4,
+              "cap": 200,
+              "basic": 115,
+              "max": 254
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 130,
+              "change": 8,
+              "cap": 200,
+              "basic": 221,
+              "max": 398
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 130,
+              "change": 3,
+              "cap": 200,
+              "basic": 162,
+              "max": 292
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 50,
+              "change": -4,
+              "cap": 200,
+              "basic": 506,
+              "max": 1114
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 50,
+              "change": -4,
+              "cap": 200,
+              "basic": 334,
+              "max": 735
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 130,
+              "change": 2,
+              "cap": 200,
+              "basic": 722,
+              "max": 1300
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 55,
+              "change": -6,
+              "cap": 220,
+              "basic": 19,
+              "max": 42
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 143,
+              "change": 5,
+              "cap": 220,
+              "basic": 40,
+              "max": 72
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 143,
+              "change": 9,
+              "cap": 220,
+              "basic": 36,
+              "max": 65
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 143,
+              "change": 4,
+              "cap": 220,
+              "basic": 100,
+              "max": 180
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 143,
+              "change": 3,
+              "cap": 220,
+              "basic": 65,
+              "max": 117
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 143,
+              "change": 9,
+              "cap": 220,
+              "basic": 143,
+              "max": 258
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 55,
+              "change": -4,
+              "cap": 220,
+              "basic": 121,
+              "max": 267
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 143,
+              "change": 8,
+              "cap": 220,
+              "basic": 233,
+              "max": 420
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 143,
+              "change": 3,
+              "cap": 220,
+              "basic": 170,
+              "max": 306
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 55,
+              "change": -4,
+              "cap": 220,
+              "basic": 532,
+              "max": 1171
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 55,
+              "change": -4,
+              "cap": 220,
+              "basic": 351,
+              "max": 773
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 143,
+              "change": 2,
+              "cap": 220,
+              "basic": 759,
+              "max": 1367
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 60,
+              "change": -6,
+              "cap": 240,
+              "basic": 19,
+              "max": 42
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 156,
+              "change": 5,
+              "cap": 240,
+              "basic": 42,
+              "max": 76
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 156,
+              "change": 9,
+              "cap": 240,
+              "basic": 38,
+              "max": 69
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 156,
+              "change": 4,
+              "cap": 240,
+              "basic": 105,
+              "max": 189
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 156,
+              "change": 3,
+              "cap": 240,
+              "basic": 68,
+              "max": 123
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 156,
+              "change": 9,
+              "cap": 240,
+              "basic": 150,
+              "max": 270
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 60,
+              "change": -4,
+              "cap": 240,
+              "basic": 127,
+              "max": 280
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 156,
+              "change": 8,
+              "cap": 240,
+              "basic": 244,
+              "max": 440
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 156,
+              "change": 3,
+              "cap": 240,
+              "basic": 178,
+              "max": 321
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 60,
+              "change": -4,
+              "cap": 240,
+              "basic": 557,
+              "max": 1226
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 60,
+              "change": -4,
+              "cap": 240,
+              "basic": 367,
+              "max": 808
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 156,
+              "change": 2,
+              "cap": 240,
+              "basic": 795,
+              "max": 1431
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 65,
+              "change": -6,
+              "cap": 260,
+              "basic": 20,
+              "max": 44
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 169,
+              "change": 5,
+              "cap": 260,
+              "basic": 44,
+              "max": 80
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 169,
+              "change": 9,
+              "cap": 260,
+              "basic": 40,
+              "max": 72
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 169,
+              "change": 4,
+              "cap": 260,
+              "basic": 110,
+              "max": 198
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 169,
+              "change": 3,
+              "cap": 260,
+              "basic": 72,
+              "max": 130
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 169,
+              "change": 9,
+              "cap": 260,
+              "basic": 157,
+              "max": 283
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 65,
+              "change": -4,
+              "cap": 260,
+              "basic": 133,
+              "max": 293
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 169,
+              "change": 8,
+              "cap": 260,
+              "basic": 255,
+              "max": 459
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 169,
+              "change": 3,
+              "cap": 260,
+              "basic": 186,
+              "max": 335
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 65,
+              "change": -4,
+              "cap": 260,
+              "basic": 582,
+              "max": 1281
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 65,
+              "change": -4,
+              "cap": 260,
+              "basic": 384,
+              "max": 845
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 169,
+              "change": 2,
+              "cap": 260,
+              "basic": 831,
+              "max": 1496
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 70,
+              "change": -6,
+              "cap": 280,
+              "basic": 21,
+              "max": 47
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 182,
+              "change": 5,
+              "cap": 280,
+              "basic": 46,
+              "max": 83
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 182,
+              "change": 9,
+              "cap": 280,
+              "basic": 41,
+              "max": 74
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 182,
+              "change": 4,
+              "cap": 280,
+              "basic": 114,
+              "max": 206
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 182,
+              "change": 3,
+              "cap": 280,
+              "basic": 75,
+              "max": 135
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 182,
+              "change": 9,
+              "cap": 280,
+              "basic": 164,
+              "max": 296
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 70,
+              "change": -4,
+              "cap": 280,
+              "basic": 138,
+              "max": 304
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 182,
+              "change": 8,
+              "cap": 280,
+              "basic": 266,
+              "max": 479
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 182,
+              "change": 3,
+              "cap": 280,
+              "basic": 194,
+              "max": 350
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 70,
+              "change": -4,
+              "cap": 280,
+              "basic": 608,
+              "max": 1338
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 70,
+              "change": -4,
+              "cap": 280,
+              "basic": 401,
+              "max": 883
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 182,
+              "change": 2,
+              "cap": 280,
+              "basic": 867,
+              "max": 1561
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 75,
+              "change": -6,
+              "cap": 300,
+              "basic": 22,
+              "max": 49
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 195,
+              "change": 5,
+              "cap": 300,
+              "basic": 48,
+              "max": 87
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 195,
+              "change": 9,
+              "cap": 300,
+              "basic": 43,
+              "max": 78
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 195,
+              "change": 4,
+              "cap": 300,
+              "basic": 119,
+              "max": 215
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 195,
+              "change": 3,
+              "cap": 300,
+              "basic": 78,
+              "max": 141
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 195,
+              "change": 9,
+              "cap": 300,
+              "basic": 170,
+              "max": 306
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 75,
+              "change": -4,
+              "cap": 300,
+              "basic": 144,
+              "max": 317
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 195,
+              "change": 8,
+              "cap": 300,
+              "basic": 277,
+              "max": 499
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 195,
+              "change": 3,
+              "cap": 300,
+              "basic": 202,
+              "max": 364
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 75,
+              "change": -4,
+              "cap": 300,
+              "basic": 633,
+              "max": 1393
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 75,
+              "change": -4,
+              "cap": 300,
+              "basic": 417,
+              "max": 918
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 195,
+              "change": 2,
+              "cap": 300,
+              "basic": 903,
+              "max": 1626
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 80,
+              "change": -6,
+              "cap": 320,
+              "basic": 23,
+              "max": 51
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 208,
+              "change": 5,
+              "cap": 320,
+              "basic": 50,
+              "max": 90
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 208,
+              "change": 9,
+              "cap": 320,
+              "basic": 45,
+              "max": 81
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 208,
+              "change": 4,
+              "cap": 320,
+              "basic": 124,
+              "max": 224
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 208,
+              "change": 3,
+              "cap": 320,
+              "basic": 81,
+              "max": 146
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 208,
+              "change": 9,
+              "cap": 320,
+              "basic": 177,
+              "max": 319
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 80,
+              "change": -4,
+              "cap": 320,
+              "basic": 150,
+              "max": 330
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 208,
+              "change": 8,
+              "cap": 320,
+              "basic": 288,
+              "max": 519
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 208,
+              "change": 3,
+              "cap": 320,
+              "basic": 210,
+              "max": 378
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 80,
+              "change": -4,
+              "cap": 320,
+              "basic": 658,
+              "max": 1448
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 80,
+              "change": -4,
+              "cap": 320,
+              "basic": 434,
+              "max": 955
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 208,
+              "change": 2,
+              "cap": 320,
+              "basic": 939,
+              "max": 1691
+            }
+          ]
+        },
+        {
+          "level": 8,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 85,
+              "change": -6,
+              "cap": 340,
+              "basic": 24,
+              "max": 53
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 221,
+              "change": 5,
+              "cap": 340,
+              "basic": 52,
+              "max": 94
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 221,
+              "change": 9,
+              "cap": 340,
+              "basic": 46,
+              "max": 83
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 221,
+              "change": 4,
+              "cap": 340,
+              "basic": 129,
+              "max": 233
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 221,
+              "change": 3,
+              "cap": 340,
+              "basic": 84,
+              "max": 152
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 221,
+              "change": 9,
+              "cap": 340,
+              "basic": 184,
+              "max": 332
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 85,
+              "change": -4,
+              "cap": 340,
+              "basic": 156,
+              "max": 344
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 221,
+              "change": 8,
+              "cap": 340,
+              "basic": 299,
+              "max": 539
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 221,
+              "change": 3,
+              "cap": 340,
+              "basic": 219,
+              "max": 395
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 85,
+              "change": -4,
+              "cap": 340,
+              "basic": 684,
+              "max": 1505
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 85,
+              "change": -4,
+              "cap": 340,
+              "basic": 451,
+              "max": 993
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 221,
+              "change": 2,
+              "cap": 340,
+              "basic": 975,
+              "max": 1755
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 90,
+              "change": -6,
+              "cap": 360,
+              "basic": 25,
+              "max": 56
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 234,
+              "change": 5,
+              "cap": 360,
+              "basic": 54,
+              "max": 98
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 234,
+              "change": 9,
+              "cap": 360,
+              "basic": 48,
+              "max": 87
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 234,
+              "change": 4,
+              "cap": 360,
+              "basic": 133,
+              "max": 240
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 234,
+              "change": 3,
+              "cap": 360,
+              "basic": 87,
+              "max": 157
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 234,
+              "change": 9,
+              "cap": 360,
+              "basic": 191,
+              "max": 344
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 90,
+              "change": -4,
+              "cap": 360,
+              "basic": 161,
+              "max": 355
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 234,
+              "change": 8,
+              "cap": 360,
+              "basic": 310,
+              "max": 558
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 234,
+              "change": 3,
+              "cap": 360,
+              "basic": 227,
+              "max": 409
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 90,
+              "change": -4,
+              "cap": 360,
+              "basic": 709,
+              "max": 1560
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 90,
+              "change": -4,
+              "cap": 360,
+              "basic": 467,
+              "max": 1028
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 234,
+              "change": 2,
+              "cap": 360,
+              "basic": 1011,
+              "max": 1820
+            }
+          ]
+        },
+        {
+          "level": 10,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 95,
+              "change": -6,
+              "cap": 380,
+              "basic": 26,
+              "max": 58
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 247,
+              "change": 5,
+              "cap": 380,
+              "basic": 56,
+              "max": 101
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 247,
+              "change": 9,
+              "cap": 380,
+              "basic": 50,
+              "max": 90
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 247,
+              "change": 4,
+              "cap": 380,
+              "basic": 138,
+              "max": 249
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 247,
+              "change": 3,
+              "cap": 380,
+              "basic": 90,
+              "max": 162
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 247,
+              "change": 9,
+              "cap": 380,
+              "basic": 198,
+              "max": 357
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 95,
+              "change": -4,
+              "cap": 380,
+              "basic": 167,
+              "max": 368
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 247,
+              "change": 8,
+              "cap": 380,
+              "basic": 321,
+              "max": 578
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 247,
+              "change": 3,
+              "cap": 380,
+              "basic": 235,
+              "max": 423
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 95,
+              "change": -4,
+              "cap": 380,
+              "basic": 734,
+              "max": 1615
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 95,
+              "change": -4,
+              "cap": 380,
+              "basic": 484,
+              "max": 1065
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 247,
+              "change": 2,
+              "cap": 380,
+              "basic": 1047,
+              "max": 1885
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mMarketProfile_mining_01",
+      "path": "Assets/_Project/Content/Configs/Market/MarketProfiles/mMarketProfile_mining_01.asset",
+      "sha": "5324df456c3a00788c7f570797acea0028e94573",
+      "rows": [
+        {
+          "level": 1,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 50,
+              "change": -7,
+              "cap": 200,
+              "basic": 18,
+              "max": 40
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 130,
+              "change": 10,
+              "cap": 200,
+              "basic": 34,
+              "max": 62
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 130,
+              "change": 3,
+              "cap": 200,
+              "basic": 38,
+              "max": 69
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 50,
+              "change": -4,
+              "cap": 200,
+              "basic": 115,
+              "max": 254
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 130,
+              "change": 8,
+              "cap": 200,
+              "basic": 56,
+              "max": 101
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 130,
+              "change": 2,
+              "cap": 200,
+              "basic": 152,
+              "max": 274
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 50,
+              "change": -5,
+              "cap": 200,
+              "basic": 115,
+              "max": 254
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 50,
+              "change": -4,
+              "cap": 200,
+              "basic": 299,
+              "max": 658
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 50,
+              "change": -6,
+              "cap": 200,
+              "basic": 196,
+              "max": 432
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 50,
+              "change": -3,
+              "cap": 200,
+              "basic": 506,
+              "max": 1114
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 50,
+              "change": -3,
+              "cap": 200,
+              "basic": 334,
+              "max": 735
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 50,
+              "change": -4,
+              "cap": 200,
+              "basic": 874,
+              "max": 1923
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 55,
+              "change": -7,
+              "cap": 220,
+              "basic": 19,
+              "max": 42
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 143,
+              "change": 10,
+              "cap": 220,
+              "basic": 36,
+              "max": 65
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 143,
+              "change": 3,
+              "cap": 220,
+              "basic": 40,
+              "max": 72
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 55,
+              "change": -4,
+              "cap": 220,
+              "basic": 121,
+              "max": 267
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 143,
+              "change": 8,
+              "cap": 220,
+              "basic": 59,
+              "max": 107
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 143,
+              "change": 2,
+              "cap": 220,
+              "basic": 160,
+              "max": 288
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 55,
+              "change": -5,
+              "cap": 220,
+              "basic": 121,
+              "max": 267
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 55,
+              "change": -4,
+              "cap": 220,
+              "basic": 314,
+              "max": 691
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 55,
+              "change": -6,
+              "cap": 220,
+              "basic": 206,
+              "max": 454
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 55,
+              "change": -3,
+              "cap": 220,
+              "basic": 532,
+              "max": 1171
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 55,
+              "change": -3,
+              "cap": 220,
+              "basic": 351,
+              "max": 773
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 55,
+              "change": -4,
+              "cap": 220,
+              "basic": 918,
+              "max": 2020
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 60,
+              "change": -7,
+              "cap": 240,
+              "basic": 19,
+              "max": 42
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 156,
+              "change": 10,
+              "cap": 240,
+              "basic": 38,
+              "max": 69
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 156,
+              "change": 3,
+              "cap": 240,
+              "basic": 42,
+              "max": 76
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 60,
+              "change": -4,
+              "cap": 240,
+              "basic": 127,
+              "max": 280
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 156,
+              "change": 8,
+              "cap": 240,
+              "basic": 61,
+              "max": 110
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 156,
+              "change": 2,
+              "cap": 240,
+              "basic": 168,
+              "max": 303
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 60,
+              "change": -5,
+              "cap": 240,
+              "basic": 127,
+              "max": 280
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 60,
+              "change": -4,
+              "cap": 240,
+              "basic": 329,
+              "max": 724
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 60,
+              "change": -6,
+              "cap": 240,
+              "basic": 216,
+              "max": 476
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 60,
+              "change": -3,
+              "cap": 240,
+              "basic": 557,
+              "max": 1226
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 60,
+              "change": -3,
+              "cap": 240,
+              "basic": 367,
+              "max": 808
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 60,
+              "change": -4,
+              "cap": 240,
+              "basic": 962,
+              "max": 2117
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 65,
+              "change": -7,
+              "cap": 260,
+              "basic": 20,
+              "max": 44
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 169,
+              "change": 10,
+              "cap": 260,
+              "basic": 40,
+              "max": 72
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 169,
+              "change": 3,
+              "cap": 260,
+              "basic": 44,
+              "max": 80
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 65,
+              "change": -4,
+              "cap": 260,
+              "basic": 133,
+              "max": 293
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 169,
+              "change": 8,
+              "cap": 260,
+              "basic": 64,
+              "max": 116
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 169,
+              "change": 2,
+              "cap": 260,
+              "basic": 175,
+              "max": 315
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 65,
+              "change": -5,
+              "cap": 260,
+              "basic": 133,
+              "max": 293
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 65,
+              "change": -4,
+              "cap": 260,
+              "basic": 344,
+              "max": 757
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 65,
+              "change": -6,
+              "cap": 260,
+              "basic": 225,
+              "max": 496
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 65,
+              "change": -3,
+              "cap": 260,
+              "basic": 582,
+              "max": 1281
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 65,
+              "change": -3,
+              "cap": 260,
+              "basic": 384,
+              "max": 845
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 65,
+              "change": -4,
+              "cap": 260,
+              "basic": 1006,
+              "max": 2214
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 70,
+              "change": -7,
+              "cap": 280,
+              "basic": 21,
+              "max": 47
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 182,
+              "change": 10,
+              "cap": 280,
+              "basic": 41,
+              "max": 74
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 182,
+              "change": 3,
+              "cap": 280,
+              "basic": 46,
+              "max": 83
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 70,
+              "change": -4,
+              "cap": 280,
+              "basic": 138,
+              "max": 304
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 182,
+              "change": 8,
+              "cap": 280,
+              "basic": 67,
+              "max": 121
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 182,
+              "change": 2,
+              "cap": 280,
+              "basic": 183,
+              "max": 330
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 70,
+              "change": -5,
+              "cap": 280,
+              "basic": 138,
+              "max": 304
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 70,
+              "change": -4,
+              "cap": 280,
+              "basic": 359,
+              "max": 790
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 70,
+              "change": -6,
+              "cap": 280,
+              "basic": 235,
+              "max": 517
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 70,
+              "change": -3,
+              "cap": 280,
+              "basic": 608,
+              "max": 1338
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 70,
+              "change": -3,
+              "cap": 280,
+              "basic": 401,
+              "max": 883
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 70,
+              "change": -4,
+              "cap": 280,
+              "basic": 1049,
+              "max": 2308
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 75,
+              "change": -7,
+              "cap": 300,
+              "basic": 22,
+              "max": 49
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 195,
+              "change": 10,
+              "cap": 300,
+              "basic": 43,
+              "max": 78
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 195,
+              "change": 3,
+              "cap": 300,
+              "basic": 48,
+              "max": 87
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 75,
+              "change": -4,
+              "cap": 300,
+              "basic": 144,
+              "max": 317
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 195,
+              "change": 8,
+              "cap": 300,
+              "basic": 70,
+              "max": 126
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 195,
+              "change": 2,
+              "cap": 300,
+              "basic": 190,
+              "max": 342
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 75,
+              "change": -5,
+              "cap": 300,
+              "basic": 144,
+              "max": 317
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 75,
+              "change": -4,
+              "cap": 300,
+              "basic": 374,
+              "max": 823
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 75,
+              "change": -6,
+              "cap": 300,
+              "basic": 245,
+              "max": 539
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 75,
+              "change": -3,
+              "cap": 300,
+              "basic": 633,
+              "max": 1393
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 75,
+              "change": -3,
+              "cap": 300,
+              "basic": 417,
+              "max": 918
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 75,
+              "change": -4,
+              "cap": 300,
+              "basic": 1093,
+              "max": 2405
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 80,
+              "change": -7,
+              "cap": 320,
+              "basic": 23,
+              "max": 51
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 208,
+              "change": 10,
+              "cap": 320,
+              "basic": 45,
+              "max": 81
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 208,
+              "change": 3,
+              "cap": 320,
+              "basic": 50,
+              "max": 90
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 80,
+              "change": -4,
+              "cap": 320,
+              "basic": 150,
+              "max": 330
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 208,
+              "change": 8,
+              "cap": 320,
+              "basic": 72,
+              "max": 130
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 208,
+              "change": 2,
+              "cap": 320,
+              "basic": 198,
+              "max": 357
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 80,
+              "change": -5,
+              "cap": 320,
+              "basic": 150,
+              "max": 330
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 80,
+              "change": -4,
+              "cap": 320,
+              "basic": 389,
+              "max": 856
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 80,
+              "change": -6,
+              "cap": 320,
+              "basic": 255,
+              "max": 561
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 80,
+              "change": -3,
+              "cap": 320,
+              "basic": 658,
+              "max": 1448
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 80,
+              "change": -3,
+              "cap": 320,
+              "basic": 434,
+              "max": 955
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 80,
+              "change": -4,
+              "cap": 320,
+              "basic": 1137,
+              "max": 2502
+            }
+          ]
+        },
+        {
+          "level": 8,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 85,
+              "change": -7,
+              "cap": 340,
+              "basic": 24,
+              "max": 53
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 221,
+              "change": 10,
+              "cap": 340,
+              "basic": 46,
+              "max": 83
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 221,
+              "change": 3,
+              "cap": 340,
+              "basic": 52,
+              "max": 94
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 85,
+              "change": -4,
+              "cap": 340,
+              "basic": 156,
+              "max": 344
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 221,
+              "change": 8,
+              "cap": 340,
+              "basic": 75,
+              "max": 135
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 221,
+              "change": 2,
+              "cap": 340,
+              "basic": 206,
+              "max": 371
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 85,
+              "change": -5,
+              "cap": 340,
+              "basic": 156,
+              "max": 344
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 85,
+              "change": -4,
+              "cap": 340,
+              "basic": 404,
+              "max": 889
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 85,
+              "change": -6,
+              "cap": 340,
+              "basic": 264,
+              "max": 581
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 85,
+              "change": -3,
+              "cap": 340,
+              "basic": 684,
+              "max": 1505
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 85,
+              "change": -3,
+              "cap": 340,
+              "basic": 451,
+              "max": 993
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 85,
+              "change": -4,
+              "cap": 340,
+              "basic": 1180,
+              "max": 2596
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 90,
+              "change": -7,
+              "cap": 360,
+              "basic": 25,
+              "max": 56
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 234,
+              "change": 10,
+              "cap": 360,
+              "basic": 48,
+              "max": 87
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 234,
+              "change": 3,
+              "cap": 360,
+              "basic": 54,
+              "max": 98
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 90,
+              "change": -4,
+              "cap": 360,
+              "basic": 161,
+              "max": 355
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 234,
+              "change": 8,
+              "cap": 360,
+              "basic": 78,
+              "max": 141
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 234,
+              "change": 2,
+              "cap": 360,
+              "basic": 213,
+              "max": 384
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 90,
+              "change": -5,
+              "cap": 360,
+              "basic": 161,
+              "max": 355
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 90,
+              "change": -4,
+              "cap": 360,
+              "basic": 419,
+              "max": 922
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 90,
+              "change": -6,
+              "cap": 360,
+              "basic": 274,
+              "max": 603
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 90,
+              "change": -3,
+              "cap": 360,
+              "basic": 709,
+              "max": 1560
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 90,
+              "change": -3,
+              "cap": 360,
+              "basic": 467,
+              "max": 1028
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 90,
+              "change": -4,
+              "cap": 360,
+              "basic": 1224,
+              "max": 2693
+            }
+          ]
+        },
+        {
+          "level": 10,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 95,
+              "change": -7,
+              "cap": 380,
+              "basic": 26,
+              "max": 58
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 247,
+              "change": 10,
+              "cap": 380,
+              "basic": 50,
+              "max": 90
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 247,
+              "change": 3,
+              "cap": 380,
+              "basic": 56,
+              "max": 101
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 95,
+              "change": -4,
+              "cap": 380,
+              "basic": 167,
+              "max": 368
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 247,
+              "change": 8,
+              "cap": 380,
+              "basic": 81,
+              "max": 146
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 247,
+              "change": 2,
+              "cap": 380,
+              "basic": 221,
+              "max": 398
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 95,
+              "change": -5,
+              "cap": 380,
+              "basic": 167,
+              "max": 368
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 95,
+              "change": -4,
+              "cap": 380,
+              "basic": 434,
+              "max": 955
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 95,
+              "change": -6,
+              "cap": 380,
+              "basic": 284,
+              "max": 625
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 95,
+              "change": -3,
+              "cap": 380,
+              "basic": 734,
+              "max": 1615
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 95,
+              "change": -3,
+              "cap": 380,
+              "basic": 484,
+              "max": 1065
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 95,
+              "change": -4,
+              "cap": 380,
+              "basic": 1268,
+              "max": 2790
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mMarketProfile_science_01",
+      "path": "Assets/_Project/Content/Configs/Market/MarketProfiles/mMarketProfile_science_01.asset",
+      "sha": "435fa44c06de05e98db2075b103d9c792234306d",
+      "rows": [
+        {
+          "level": 1,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 50,
+              "change": -5,
+              "cap": 200,
+              "basic": 18,
+              "max": 40
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 50,
+              "change": -4,
+              "cap": 200,
+              "basic": 46,
+              "max": 102
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 50,
+              "change": -6,
+              "cap": 200,
+              "basic": 46,
+              "max": 102
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 50,
+              "change": -5,
+              "cap": 200,
+              "basic": 115,
+              "max": 254
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 50,
+              "change": -6,
+              "cap": 200,
+              "basic": 75,
+              "max": 165
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 50,
+              "change": -5,
+              "cap": 200,
+              "basic": 184,
+              "max": 405
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 130,
+              "change": 3,
+              "cap": 200,
+              "basic": 95,
+              "max": 171
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 130,
+              "change": 4,
+              "cap": 200,
+              "basic": 247,
+              "max": 445
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 130,
+              "change": 9,
+              "cap": 200,
+              "basic": 145,
+              "max": 261
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 50,
+              "change": -5,
+              "cap": 200,
+              "basic": 506,
+              "max": 1114
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 130,
+              "change": 3,
+              "cap": 200,
+              "basic": 276,
+              "max": 497
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 130,
+              "change": 7,
+              "cap": 200,
+              "basic": 646,
+              "max": 1163
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 55,
+              "change": -5,
+              "cap": 220,
+              "basic": 19,
+              "max": 42
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 55,
+              "change": -4,
+              "cap": 220,
+              "basic": 49,
+              "max": 108
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 55,
+              "change": -6,
+              "cap": 220,
+              "basic": 49,
+              "max": 108
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 55,
+              "change": -5,
+              "cap": 220,
+              "basic": 121,
+              "max": 267
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 55,
+              "change": -6,
+              "cap": 220,
+              "basic": 79,
+              "max": 174
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 55,
+              "change": -5,
+              "cap": 220,
+              "basic": 194,
+              "max": 427
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 143,
+              "change": 3,
+              "cap": 220,
+              "basic": 100,
+              "max": 180
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 143,
+              "change": 4,
+              "cap": 220,
+              "basic": 260,
+              "max": 468
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 143,
+              "change": 9,
+              "cap": 220,
+              "basic": 152,
+              "max": 274
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 55,
+              "change": -5,
+              "cap": 220,
+              "basic": 532,
+              "max": 1171
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 143,
+              "change": 3,
+              "cap": 220,
+              "basic": 290,
+              "max": 522
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 143,
+              "change": 7,
+              "cap": 220,
+              "basic": 679,
+              "max": 1223
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 60,
+              "change": -5,
+              "cap": 240,
+              "basic": 19,
+              "max": 42
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 60,
+              "change": -4,
+              "cap": 240,
+              "basic": 51,
+              "max": 113
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 60,
+              "change": -6,
+              "cap": 240,
+              "basic": 51,
+              "max": 113
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 60,
+              "change": -5,
+              "cap": 240,
+              "basic": 127,
+              "max": 280
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 60,
+              "change": -6,
+              "cap": 240,
+              "basic": 83,
+              "max": 183
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 60,
+              "change": -5,
+              "cap": 240,
+              "basic": 203,
+              "max": 447
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 156,
+              "change": 3,
+              "cap": 240,
+              "basic": 105,
+              "max": 189
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 156,
+              "change": 4,
+              "cap": 240,
+              "basic": 272,
+              "max": 490
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 156,
+              "change": 9,
+              "cap": 240,
+              "basic": 159,
+              "max": 287
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 60,
+              "change": -5,
+              "cap": 240,
+              "basic": 557,
+              "max": 1226
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 156,
+              "change": 3,
+              "cap": 240,
+              "basic": 304,
+              "max": 548
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 156,
+              "change": 7,
+              "cap": 240,
+              "basic": 711,
+              "max": 1280
+            }
+          ]
+        },
+        {
+          "level": 4,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 65,
+              "change": -5,
+              "cap": 260,
+              "basic": 20,
+              "max": 44
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 65,
+              "change": -4,
+              "cap": 260,
+              "basic": 53,
+              "max": 117
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 65,
+              "change": -6,
+              "cap": 260,
+              "basic": 53,
+              "max": 117
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 65,
+              "change": -5,
+              "cap": 260,
+              "basic": 133,
+              "max": 293
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 65,
+              "change": -6,
+              "cap": 260,
+              "basic": 86,
+              "max": 190
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 65,
+              "change": -5,
+              "cap": 260,
+              "basic": 212,
+              "max": 467
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 169,
+              "change": 3,
+              "cap": 260,
+              "basic": 110,
+              "max": 198
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 169,
+              "change": 4,
+              "cap": 260,
+              "basic": 285,
+              "max": 513
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 169,
+              "change": 9,
+              "cap": 260,
+              "basic": 167,
+              "max": 301
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 65,
+              "change": -5,
+              "cap": 260,
+              "basic": 582,
+              "max": 1281
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 169,
+              "change": 3,
+              "cap": 260,
+              "basic": 317,
+              "max": 571
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 169,
+              "change": 7,
+              "cap": 260,
+              "basic": 743,
+              "max": 1338
+            }
+          ]
+        },
+        {
+          "level": 5,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 70,
+              "change": -5,
+              "cap": 280,
+              "basic": 21,
+              "max": 47
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 70,
+              "change": -4,
+              "cap": 280,
+              "basic": 56,
+              "max": 124
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 70,
+              "change": -6,
+              "cap": 280,
+              "basic": 56,
+              "max": 124
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 70,
+              "change": -5,
+              "cap": 280,
+              "basic": 138,
+              "max": 304
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 70,
+              "change": -6,
+              "cap": 280,
+              "basic": 90,
+              "max": 199
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 70,
+              "change": -5,
+              "cap": 280,
+              "basic": 221,
+              "max": 487
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 182,
+              "change": 3,
+              "cap": 280,
+              "basic": 114,
+              "max": 206
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 182,
+              "change": 4,
+              "cap": 280,
+              "basic": 297,
+              "max": 535
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 182,
+              "change": 9,
+              "cap": 280,
+              "basic": 174,
+              "max": 314
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 70,
+              "change": -5,
+              "cap": 280,
+              "basic": 608,
+              "max": 1338
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 182,
+              "change": 3,
+              "cap": 280,
+              "basic": 331,
+              "max": 596
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 182,
+              "change": 7,
+              "cap": 280,
+              "basic": 776,
+              "max": 1397
+            }
+          ]
+        },
+        {
+          "level": 6,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 75,
+              "change": -5,
+              "cap": 300,
+              "basic": 22,
+              "max": 49
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 75,
+              "change": -4,
+              "cap": 300,
+              "basic": 58,
+              "max": 128
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 75,
+              "change": -6,
+              "cap": 300,
+              "basic": 58,
+              "max": 128
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 75,
+              "change": -5,
+              "cap": 300,
+              "basic": 144,
+              "max": 317
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 75,
+              "change": -6,
+              "cap": 300,
+              "basic": 94,
+              "max": 207
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 75,
+              "change": -5,
+              "cap": 300,
+              "basic": 230,
+              "max": 507
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 195,
+              "change": 3,
+              "cap": 300,
+              "basic": 119,
+              "max": 215
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 195,
+              "change": 4,
+              "cap": 300,
+              "basic": 309,
+              "max": 557
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 195,
+              "change": 9,
+              "cap": 300,
+              "basic": 181,
+              "max": 326
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 75,
+              "change": -5,
+              "cap": 300,
+              "basic": 633,
+              "max": 1393
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 195,
+              "change": 3,
+              "cap": 300,
+              "basic": 345,
+              "max": 621
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 195,
+              "change": 7,
+              "cap": 300,
+              "basic": 808,
+              "max": 1455
+            }
+          ]
+        },
+        {
+          "level": 7,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 80,
+              "change": -5,
+              "cap": 320,
+              "basic": 23,
+              "max": 51
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 80,
+              "change": -4,
+              "cap": 320,
+              "basic": 60,
+              "max": 132
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 80,
+              "change": -6,
+              "cap": 320,
+              "basic": 60,
+              "max": 132
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 80,
+              "change": -5,
+              "cap": 320,
+              "basic": 150,
+              "max": 330
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 80,
+              "change": -6,
+              "cap": 320,
+              "basic": 98,
+              "max": 216
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 80,
+              "change": -5,
+              "cap": 320,
+              "basic": 240,
+              "max": 528
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 208,
+              "change": 3,
+              "cap": 320,
+              "basic": 124,
+              "max": 224
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 208,
+              "change": 4,
+              "cap": 320,
+              "basic": 322,
+              "max": 580
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 208,
+              "change": 9,
+              "cap": 320,
+              "basic": 188,
+              "max": 339
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 80,
+              "change": -5,
+              "cap": 320,
+              "basic": 658,
+              "max": 1448
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 208,
+              "change": 3,
+              "cap": 320,
+              "basic": 359,
+              "max": 647
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 208,
+              "change": 7,
+              "cap": 320,
+              "basic": 840,
+              "max": 1512
+            }
+          ]
+        },
+        {
+          "level": 8,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 85,
+              "change": -5,
+              "cap": 340,
+              "basic": 24,
+              "max": 53
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 85,
+              "change": -4,
+              "cap": 340,
+              "basic": 63,
+              "max": 139
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 85,
+              "change": -6,
+              "cap": 340,
+              "basic": 63,
+              "max": 139
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 85,
+              "change": -5,
+              "cap": 340,
+              "basic": 156,
+              "max": 344
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 85,
+              "change": -6,
+              "cap": 340,
+              "basic": 101,
+              "max": 223
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 85,
+              "change": -5,
+              "cap": 340,
+              "basic": 249,
+              "max": 548
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 221,
+              "change": 3,
+              "cap": 340,
+              "basic": 129,
+              "max": 233
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 221,
+              "change": 4,
+              "cap": 340,
+              "basic": 334,
+              "max": 602
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 221,
+              "change": 9,
+              "cap": 340,
+              "basic": 196,
+              "max": 353
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 85,
+              "change": -5,
+              "cap": 340,
+              "basic": 684,
+              "max": 1505
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 221,
+              "change": 3,
+              "cap": 340,
+              "basic": 372,
+              "max": 670
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 221,
+              "change": 7,
+              "cap": 340,
+              "basic": 873,
+              "max": 1572
+            }
+          ]
+        },
+        {
+          "level": 9,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 90,
+              "change": -5,
+              "cap": 360,
+              "basic": 25,
+              "max": 56
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 90,
+              "change": -4,
+              "cap": 360,
+              "basic": 65,
+              "max": 143
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 90,
+              "change": -6,
+              "cap": 360,
+              "basic": 65,
+              "max": 143
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 90,
+              "change": -5,
+              "cap": 360,
+              "basic": 161,
+              "max": 355
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 90,
+              "change": -6,
+              "cap": 360,
+              "basic": 105,
+              "max": 232
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 90,
+              "change": -5,
+              "cap": 360,
+              "basic": 258,
+              "max": 568
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 234,
+              "change": 3,
+              "cap": 360,
+              "basic": 133,
+              "max": 240
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 234,
+              "change": 4,
+              "cap": 360,
+              "basic": 346,
+              "max": 623
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 234,
+              "change": 9,
+              "cap": 360,
+              "basic": 203,
+              "max": 366
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 90,
+              "change": -5,
+              "cap": 360,
+              "basic": 709,
+              "max": 1560
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 234,
+              "change": 3,
+              "cap": 360,
+              "basic": 386,
+              "max": 695
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 234,
+              "change": 7,
+              "cap": 360,
+              "basic": 905,
+              "max": 1629
+            }
+          ]
+        },
+        {
+          "level": 10,
+          "interval": 60,
+          "entries": [
+            {
+              "guid": "03007b53fda4544a8ad4c6fcfeaa20a7",
+              "quantity": 95,
+              "change": -5,
+              "cap": 380,
+              "basic": 26,
+              "max": 58
+            },
+            {
+              "guid": "428d2c88302a6432292246d686d3aa33",
+              "quantity": 95,
+              "change": -4,
+              "cap": 380,
+              "basic": 67,
+              "max": 148
+            },
+            {
+              "guid": "1ad3f906422f1487db63326c84bb636d",
+              "quantity": 95,
+              "change": -6,
+              "cap": 380,
+              "basic": 67,
+              "max": 148
+            },
+            {
+              "guid": "b299a324f76a43e0851fab6a7b78415b",
+              "quantity": 95,
+              "change": -5,
+              "cap": 380,
+              "basic": 167,
+              "max": 368
+            },
+            {
+              "guid": "78b1e22f389642d8b3aacddcc1cc80b0",
+              "quantity": 95,
+              "change": -6,
+              "cap": 380,
+              "basic": 109,
+              "max": 240
+            },
+            {
+              "guid": "d1cbb11fd6884632b0ba09c86e131cbe",
+              "quantity": 95,
+              "change": -5,
+              "cap": 380,
+              "basic": 267,
+              "max": 588
+            },
+            {
+              "guid": "c18106c37564547fcaa292fec4fe5866",
+              "quantity": 247,
+              "change": 3,
+              "cap": 380,
+              "basic": 138,
+              "max": 249
+            },
+            {
+              "guid": "a006717fb8e04459b994235b87140afa",
+              "quantity": 247,
+              "change": 4,
+              "cap": 380,
+              "basic": 359,
+              "max": 647
+            },
+            {
+              "guid": "d75f4106697cd44e2856cdf8c0ed902a",
+              "quantity": 247,
+              "change": 9,
+              "cap": 380,
+              "basic": 210,
+              "max": 378
+            },
+            {
+              "guid": "e2fd42c98c51f482fb98403b71f6d36c",
+              "quantity": 95,
+              "change": -5,
+              "cap": 380,
+              "basic": 734,
+              "max": 1615
+            },
+            {
+              "guid": "bb1e71b2c1c345bf84f6b018fa62c8cf",
+              "quantity": 247,
+              "change": 3,
+              "cap": 380,
+              "basic": 400,
+              "max": 720
+            },
+            {
+              "guid": "57ffb1afd1a8485695757a44898b369a",
+              "quantity": 247,
+              "change": 7,
+              "cap": 380,
+              "basic": 937,
+              "max": 1687
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sourceRef": "ec73c059a600850e47dd094bb0dc8ae13ae2e9a4"
+}
