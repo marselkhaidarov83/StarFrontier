@@ -21,9 +21,9 @@ function calculate(pop,health,combat,recap) {
    u.fights=a.role===10||(a.role===0&&r()<p/total);
    u.space=u.fights; allies.push(u); return u;
   }
-  for(let e of spawn.entries)for(let k=0;k<sample(r,e.min,e.max);k++)addAlly(e);
+  for(let e of spawn.entries){let n=sample(r,e.min,e.max);for(let k=0;k<n;k++)addAlly(e);}
   let mil=spawn.entries.find(e=>e.actorId.includes('military'));
-  if(built&&type==='military')addAlly(mil,true); // L1 conditional station complement 1, verified separately before use
+  if(built&&type==='military')addAlly(mil,true); // L1 station complement 1; station_military_spawn_L01.asset b555887118c32197383c5e28632573b19659791c
   for(let e of row.attack){let n=sample(r,e.min,e.max),s=stats[e.rank-1];for(let i=0;i<n;i++)enemies.push(unit(s,s.enemyDefense-s.enemyShield,s.enemyShield,s.enemyDamage/.9,-1));}
   const initialEnemies=enemies.length,initialDefenders=allies.filter(x=>x.space).length;
   function damage(u,d){let shield=Math.min(u.shield,d);u.shield-=shield;u.hp-=d-shield;}
@@ -35,7 +35,7 @@ function calculate(pop,health,combat,recap) {
    // Actual spawn condition: ordinary enemy replenishment forbidden while invasion active.
    // Ordinary allies continue to spawn during invasion; per-entry 1/period.
    if(t%spawn.onlineSeconds===0)for(let e of spawn.entries)if(allies.filter(x=>alive(x)&&!x.source&&x.role===all[e.actorId].role).length<e.max){addAlly(e);added++;}
-   if(type==='military'&&station>0&&t%180===0&&allies.filter(x=>alive(x)&&x.source).length<1){addAlly(mil,true);added++;}
+   if(type==='military'&&station>0&&t%170===0&&allies.filter(x=>alive(x)&&x.source).length<1){addAlly(mil,true);added++;}
    let ea=enemies.filter(alive),aa=allies.filter(alive),space=aa.filter(x=>x.space);
    if(!ea.length)return {outcome:'defended',ticks,initialEnemies,initialDefenders,enemyDead,casualties,station,stationDamage,destroyedAt,added};
    // At least one enemy, player absent, no military on any planet, no ally in space, no station.
