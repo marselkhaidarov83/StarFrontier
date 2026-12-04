@@ -1,0 +1,7605 @@
+{
+  "version": "v1.24",
+  "sourceRef": "708cb0c6bc5b6c78754e544db887e46f00df3b0b",
+  "sourceBlobs": {
+    "campaign_v1_17_primary_portfolio_reconciliation.json": "c4ea244ac1a454bf5e5e247dab653393fdab439e",
+    "campaign_v1_18_gear_realization_sensitivity.json": "bd83357b6d660ef3d0d4a32bad7484a57dbce161",
+    "research_nodes_snapshot_v0_21.json": "7b526521a83cc849610aa8caf1cb48a941c1a3ad",
+    "campaign_income_inputs_v0_78.json": "62c2206aa8e7530b3c541bd0290a1eccddd8d9f0",
+    "campaign_v1_04_science_first_station_policy.json": "3ec17c44aaa2086d8b6912f84906709030bd14f0",
+    "campaign_v1_23_item_level_repricing.json": "60e1aba5323b573ece42dc535075e53897cfe0f4"
+  },
+  "scope": "Frozen candidate design budget, not simulation or asset values. Close combat design input using v1.16/17 and v1.18 50% realization target; v1.23 partial reprice is validation evidence only (80/153 matches). Effective realized gear cash target is not an implemented price, pickup chance or drop multiplier. All sale rules and pickup 20% defense/50% liberation stay unchanged. No new combat loops.",
+  "assumptions": [
+    "150 active hours as reference planning envelope, not proof of actual play duration or required waiting; 30 min tutorial allowance is candidate, no separate tutorial income in ledger. 105 days intensive case separate, not equated with VIP.",
+    "70% of aspirational cap6 + full kit + all research portfolio excluding map cost; maps financed separately; start cash 2000 from historical diagnostic, not new starter rule.",
+    "Peace income mixedRecon v0.78 proxy, assumed available and sustainable; no new revenue or idle wait assigned. Times chosen to meet budget algebraically, not predicted player choices. No independent war recurrence, actual trade transaction chronology, or VIP chance modeling.",
+    "Research 72 credits per level and ceil(C/200) astralites, duration scale .08 from v1.04; base round to 5 min, effective minutes reproduce previous formula (minimum 5). 368 planned steps are dependency-valid design sequence, not completed by simulation. Actual source contains seven pregranted levels; retain exact source and flag conflict with prior start-rule discussion for later implementation.",
+    "Station funding is upper cash ceiling, not actual whole upgrade purchases. Reserve next kit+map; costs paid before optional stations; no claim exact liquidity at sortie level. VIP +15% on enemy gear only remains sensitivity, not new gameplay rule."
+  ],
+  "research": {
+    "nodes": 48,
+    "paidSteps": 460,
+    "plannedSteps": 368,
+    "coverage": 0.8,
+    "plannedCredits": 119664,
+    "plannedAstralites": 788,
+    "plannedEffectiveMinutes": 27373,
+    "fullCredits": 181728,
+    "fullAstralites": 1148,
+    "fullSteps": [
+      {
+        "id": 83,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 83,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 83,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 83,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 83,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 83,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 83,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 83,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 83,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 83,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 84,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 84,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 84,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 84,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 84,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 84,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 84,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 84,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 84,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 84,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 85,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 85,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 85,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 85,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 85,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 85,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 85,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 85,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 85,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 85,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 86,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 86,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 86,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 86,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 86,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 86,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 86,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 86,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 86,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 86,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 87,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 87,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 87,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 87,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 87,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 87,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 87,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 87,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 87,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 87,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 88,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 88,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 88,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 88,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 88,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 88,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 88,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 88,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 88,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 88,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 89,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 89,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 89,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 89,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 89,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 90,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 90,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 90,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 90,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 90,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 90,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 90,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 90,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 90,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 90,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 91,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 91,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 91,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 91,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 91,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 91,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 91,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 91,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 91,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 91,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 92,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 92,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 92,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 92,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 92,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 92,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 92,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 92,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 92,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 92,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 93,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 93,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 93,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 93,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 93,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 93,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 94,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 94,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 94,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 94,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 94,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 94,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 94,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 94,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 94,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 94,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 95,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 95,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 95,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 95,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 95,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 95,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 95,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 95,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 95,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 95,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 96,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 96,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 96,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 96,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 96,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 96,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 96,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 96,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 97,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 97,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 97,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 97,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 97,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 97,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 97,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 97,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 97,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 97,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 98,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 98,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 98,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 98,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 98,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 98,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 98,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 98,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 99,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 99,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 99,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 99,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 99,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 99,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 99,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 99,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 99,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 99,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 100,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 100,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 100,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 100,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 100,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 100,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 100,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 100,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 100,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 100,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 74,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 74,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 74,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 74,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 74,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 74,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 74,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 74,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 74,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 74,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 75,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 75,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 75,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 75,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 75,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 75,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 75,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 75,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 75,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 75,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 76,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 76,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 76,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 76,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 76,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 76,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 76,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 76,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 76,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 76,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 77,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 77,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 77,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 77,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 77,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 77,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 77,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 77,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 77,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 77,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 78,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 78,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 78,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 78,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 78,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 78,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 78,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 78,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 78,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 78,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 79,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 79,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 79,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 79,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 79,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 80,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 80,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 80,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 80,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 80,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 80,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 80,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 80,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 80,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 80,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 81,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 81,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 81,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 81,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 81,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 81,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 81,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 81,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 81,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 81,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 82,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 82,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 82,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 82,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 82,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 82,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 82,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 82,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 82,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 82,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 62,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 62,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 62,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 62,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 62,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 62,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 62,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 62,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 62,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 63,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 63,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 63,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 63,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 63,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 63,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 63,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 63,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 63,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 63,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 64,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 64,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 64,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 64,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 64,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 64,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 64,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 64,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 64,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 64,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 65,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 65,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 65,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 65,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 65,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 65,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 65,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 65,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 65,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 65,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 66,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 66,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 66,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 66,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 66,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 66,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 66,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 66,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 66,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 66,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 67,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 67,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 67,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 67,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 67,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 67,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 67,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 67,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 67,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 67,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 68,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 68,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 68,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 68,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 68,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 68,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 68,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 68,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 68,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 68,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 69,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 69,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 69,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 69,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 69,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 69,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 69,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 69,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 69,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 69,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 70,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 70,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 70,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 70,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 70,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 70,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 70,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 70,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 70,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 70,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 71,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 71,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 71,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 71,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 71,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 71,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 71,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 71,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 71,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 71,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 72,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 72,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 72,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 72,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 72,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 72,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 72,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 72,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 72,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 72,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 73,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 73,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 73,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 73,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 73,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 73,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 73,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 73,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 73,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 73,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 25,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 25,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 25,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 25,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 25,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 25,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 25,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 25,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 25,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 101,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 101,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 101,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 101,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 101,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 101,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 101,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 101,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 101,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 101,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 102,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 102,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 102,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 102,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 102,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 102,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 102,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 102,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 102,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 102,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 103,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 103,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 103,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 103,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 103,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 103,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 103,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 103,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 103,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 103,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 104,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 104,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 104,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 104,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 104,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 104,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 104,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 104,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 104,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 104,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 105,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 105,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 105,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 105,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 105,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 105,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 105,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 105,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 105,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 105,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 106,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 106,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 106,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 106,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 106,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 106,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 106,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 106,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 106,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 106,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 107,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 107,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 107,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 107,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 107,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 107,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 107,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 107,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 107,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 107,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      },
+      {
+        "id": 108,
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 108,
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5
+      },
+      {
+        "id": 108,
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20
+      },
+      {
+        "id": 108,
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50
+      },
+      {
+        "id": 108,
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100
+      },
+      {
+        "id": 108,
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175
+      },
+      {
+        "id": 108,
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275
+      },
+      {
+        "id": 108,
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410
+      },
+      {
+        "id": 108,
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585
+      },
+      {
+        "id": 108,
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800
+      }
+    ],
+    "plannedSequence": [
+      {
+        "sector": 1,
+        "id": 25,
+        "title": "Расширение рынка",
+        "branch": "trade",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 6
+      },
+      {
+        "sector": 1,
+        "id": 62,
+        "title": "Научные лаборатории",
+        "branch": "science",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 6
+      },
+      {
+        "sector": 1,
+        "id": 63,
+        "title": "Ускорение исследований",
+        "branch": "science",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 63,
+        "title": "Ускорение исследований",
+        "branch": "science",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 6
+      },
+      {
+        "sector": 1,
+        "id": 64,
+        "title": "Оптимизация затрат",
+        "branch": "science",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 65,
+        "title": "Прогноз вторжений",
+        "branch": "science",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 67,
+        "title": "Топливная геология",
+        "branch": "science",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 66,
+        "title": "Топливные зонды",
+        "branch": "science",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 70,
+        "title": "Исследование ИИ",
+        "branch": "science",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 71,
+        "title": "Исследование Древних",
+        "branch": "science",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 72,
+        "title": "Исследование Заражённых",
+        "branch": "science",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 73,
+        "title": "Утилизация трофеев",
+        "branch": "science",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 74,
+        "title": "Боевая подготовка",
+        "branch": "ranger_base",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 75,
+        "title": "Защитные системы",
+        "branch": "ranger_base",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 76,
+        "title": "Усиление корпусов",
+        "branch": "ranger_base",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 78,
+        "title": "Дальний дозор",
+        "branch": "ranger_base",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 81,
+        "title": "Укрепление станций",
+        "branch": "ranger_base",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 83,
+        "title": "Огневая мощь",
+        "branch": "military",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 86,
+        "title": "Усиление корпуса",
+        "branch": "military",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 88,
+        "title": "Усиление щитов",
+        "branch": "military",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 89,
+        "title": "Боевая разведка",
+        "branch": "military",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 92,
+        "title": "Военные трофеи",
+        "branch": "military",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 94,
+        "title": "Расширение предложений",
+        "branch": "missions",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 97,
+        "title": "Вознаграждение",
+        "branch": "missions",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 100,
+        "title": "Галактическая доска заданий",
+        "branch": "missions",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 101,
+        "title": "Межзвёздное снабжение",
+        "branch": "trade",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 102,
+        "title": "Складские резервы",
+        "branch": "trade",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 103,
+        "title": "Торговая аналитика",
+        "branch": "trade",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 104,
+        "title": "Топливное чудо",
+        "branch": "trade",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 105,
+        "title": "Ремонтное чудо",
+        "branch": "trade",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 106,
+        "title": "Обновление ассортимента",
+        "branch": "trade",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 107,
+        "title": "Рыночные резервы",
+        "branch": "trade",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 108,
+        "title": "Особые предложения",
+        "branch": "trade",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 1,
+        "id": 64,
+        "title": "Оптимизация затрат",
+        "branch": "science",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 6
+      },
+      {
+        "sector": 1,
+        "id": 65,
+        "title": "Прогноз вторжений",
+        "branch": "science",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 6
+      },
+      {
+        "sector": 1,
+        "id": 66,
+        "title": "Топливные зонды",
+        "branch": "science",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 6
+      },
+      {
+        "sector": 1,
+        "id": 68,
+        "title": "Форсированная добыча",
+        "branch": "science",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 25,
+        "title": "Расширение рынка",
+        "branch": "trade",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 19
+      },
+      {
+        "sector": 2,
+        "id": 62,
+        "title": "Научные лаборатории",
+        "branch": "science",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 19
+      },
+      {
+        "sector": 2,
+        "id": 63,
+        "title": "Ускорение исследований",
+        "branch": "science",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 19
+      },
+      {
+        "sector": 2,
+        "id": 69,
+        "title": "Топливные контейнеры",
+        "branch": "science",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 67,
+        "title": "Топливная геология",
+        "branch": "science",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 68,
+        "title": "Форсированная добыча",
+        "branch": "science",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 69,
+        "title": "Топливные контейнеры",
+        "branch": "science",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 70,
+        "title": "Исследование ИИ",
+        "branch": "science",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 71,
+        "title": "Исследование Древних",
+        "branch": "science",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 72,
+        "title": "Исследование Заражённых",
+        "branch": "science",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 73,
+        "title": "Утилизация трофеев",
+        "branch": "science",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 74,
+        "title": "Боевая подготовка",
+        "branch": "ranger_base",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 75,
+        "title": "Защитные системы",
+        "branch": "ranger_base",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 76,
+        "title": "Усиление корпусов",
+        "branch": "ranger_base",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 78,
+        "title": "Дальний дозор",
+        "branch": "ranger_base",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 79,
+        "title": "Оценка угроз",
+        "branch": "ranger_base",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 79,
+        "title": "Оценка угроз",
+        "branch": "ranger_base",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 81,
+        "title": "Укрепление станций",
+        "branch": "ranger_base",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 82,
+        "title": "Оборона инфраструктуры",
+        "branch": "ranger_base",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 82,
+        "title": "Оборона инфраструктуры",
+        "branch": "ranger_base",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 83,
+        "title": "Огневая мощь",
+        "branch": "military",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 84,
+        "title": "Дальнобойность",
+        "branch": "military",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 84,
+        "title": "Дальнобойность",
+        "branch": "military",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 86,
+        "title": "Усиление корпуса",
+        "branch": "military",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 88,
+        "title": "Усиление щитов",
+        "branch": "military",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 89,
+        "title": "Боевая разведка",
+        "branch": "military",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 92,
+        "title": "Военные трофеи",
+        "branch": "military",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 93,
+        "title": "Разнообразие миссий",
+        "branch": "missions",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 94,
+        "title": "Расширение предложений",
+        "branch": "missions",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 95,
+        "title": "Обновление миссий",
+        "branch": "missions",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 95,
+        "title": "Обновление миссий",
+        "branch": "missions",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 97,
+        "title": "Вознаграждение",
+        "branch": "missions",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 100,
+        "title": "Галактическая доска заданий",
+        "branch": "missions",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 101,
+        "title": "Межзвёздное снабжение",
+        "branch": "trade",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 102,
+        "title": "Складские резервы",
+        "branch": "trade",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 103,
+        "title": "Торговая аналитика",
+        "branch": "trade",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 2,
+        "id": 104,
+        "title": "Топливное чудо",
+        "branch": "trade",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 3,
+        "id": 25,
+        "title": "Расширение рынка",
+        "branch": "trade",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 44
+      },
+      {
+        "sector": 3,
+        "id": 62,
+        "title": "Научные лаборатории",
+        "branch": "science",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 44
+      },
+      {
+        "sector": 3,
+        "id": 63,
+        "title": "Ускорение исследований",
+        "branch": "science",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 44
+      },
+      {
+        "sector": 3,
+        "id": 105,
+        "title": "Ремонтное чудо",
+        "branch": "trade",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 3,
+        "id": 106,
+        "title": "Обновление ассортимента",
+        "branch": "trade",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 3,
+        "id": 107,
+        "title": "Рыночные резервы",
+        "branch": "trade",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 3,
+        "id": 108,
+        "title": "Особые предложения",
+        "branch": "trade",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 3,
+        "id": 64,
+        "title": "Оптимизация затрат",
+        "branch": "science",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 65,
+        "title": "Прогноз вторжений",
+        "branch": "science",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 66,
+        "title": "Топливные зонды",
+        "branch": "science",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 67,
+        "title": "Топливная геология",
+        "branch": "science",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 68,
+        "title": "Форсированная добыча",
+        "branch": "science",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 69,
+        "title": "Топливные контейнеры",
+        "branch": "science",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 70,
+        "title": "Исследование ИИ",
+        "branch": "science",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 71,
+        "title": "Исследование Древних",
+        "branch": "science",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 72,
+        "title": "Исследование Заражённых",
+        "branch": "science",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 73,
+        "title": "Утилизация трофеев",
+        "branch": "science",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 74,
+        "title": "Боевая подготовка",
+        "branch": "ranger_base",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 77,
+        "title": "Противовторженческая подготовка",
+        "branch": "ranger_base",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 3,
+        "id": 77,
+        "title": "Противовторженческая подготовка",
+        "branch": "ranger_base",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 3,
+        "id": 75,
+        "title": "Защитные системы",
+        "branch": "ranger_base",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 76,
+        "title": "Усиление корпусов",
+        "branch": "ranger_base",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 77,
+        "title": "Противовторженческая подготовка",
+        "branch": "ranger_base",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 78,
+        "title": "Дальний дозор",
+        "branch": "ranger_base",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 80,
+        "title": "Приоритет обороны",
+        "branch": "ranger_base",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 3,
+        "id": 80,
+        "title": "Приоритет обороны",
+        "branch": "ranger_base",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 3,
+        "id": 79,
+        "title": "Оценка угроз",
+        "branch": "ranger_base",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 80,
+        "title": "Приоритет обороны",
+        "branch": "ranger_base",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 81,
+        "title": "Укрепление станций",
+        "branch": "ranger_base",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 82,
+        "title": "Оборона инфраструктуры",
+        "branch": "ranger_base",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 83,
+        "title": "Огневая мощь",
+        "branch": "military",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 85,
+        "title": "Щитопробитие",
+        "branch": "military",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 3,
+        "id": 85,
+        "title": "Щитопробитие",
+        "branch": "military",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 3,
+        "id": 84,
+        "title": "Дальнобойность",
+        "branch": "military",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 85,
+        "title": "Щитопробитие",
+        "branch": "military",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 3,
+        "id": 86,
+        "title": "Усиление корпуса",
+        "branch": "military",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 17
+      },
+      {
+        "sector": 4,
+        "id": 25,
+        "title": "Расширение рынка",
+        "branch": "trade",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 80
+      },
+      {
+        "sector": 4,
+        "id": 62,
+        "title": "Научные лаборатории",
+        "branch": "science",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 80
+      },
+      {
+        "sector": 4,
+        "id": 63,
+        "title": "Ускорение исследований",
+        "branch": "science",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 80
+      },
+      {
+        "sector": 4,
+        "id": 87,
+        "title": "Аварийная броня",
+        "branch": "military",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 4,
+        "id": 87,
+        "title": "Аварийная броня",
+        "branch": "military",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 4,
+        "id": 87,
+        "title": "Аварийная броня",
+        "branch": "military",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 88,
+        "title": "Усиление щитов",
+        "branch": "military",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 89,
+        "title": "Боевая разведка",
+        "branch": "military",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 90,
+        "title": "Оборонительная доктрина",
+        "branch": "military",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 4,
+        "id": 91,
+        "title": "Штурмовая доктрина",
+        "branch": "military",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 4,
+        "id": 90,
+        "title": "Оборонительная доктрина",
+        "branch": "military",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 4,
+        "id": 91,
+        "title": "Штурмовая доктрина",
+        "branch": "military",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 4,
+        "id": 90,
+        "title": "Оборонительная доктрина",
+        "branch": "military",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 91,
+        "title": "Штурмовая доктрина",
+        "branch": "military",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 92,
+        "title": "Военные трофеи",
+        "branch": "military",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 93,
+        "title": "Разнообразие миссий",
+        "branch": "missions",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 94,
+        "title": "Расширение предложений",
+        "branch": "missions",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 95,
+        "title": "Обновление миссий",
+        "branch": "missions",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 96,
+        "title": "Параллельные миссии",
+        "branch": "missions",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 97,
+        "title": "Вознаграждение",
+        "branch": "missions",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 99,
+        "title": "Авансовая оплата",
+        "branch": "missions",
+        "level": 1,
+        "credits": 72,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 4,
+        "id": 99,
+        "title": "Авансовая оплата",
+        "branch": "missions",
+        "level": 2,
+        "credits": 144,
+        "astralites": 1,
+        "baseMinutes": 5,
+        "effectiveMinutes": 5
+      },
+      {
+        "sector": 4,
+        "id": 98,
+        "title": "География миссий",
+        "branch": "missions",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 99,
+        "title": "Авансовая оплата",
+        "branch": "missions",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 100,
+        "title": "Галактическая доска заданий",
+        "branch": "missions",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 101,
+        "title": "Межзвёздное снабжение",
+        "branch": "trade",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 102,
+        "title": "Складские резервы",
+        "branch": "trade",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 103,
+        "title": "Торговая аналитика",
+        "branch": "trade",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 104,
+        "title": "Топливное чудо",
+        "branch": "trade",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 105,
+        "title": "Ремонтное чудо",
+        "branch": "trade",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 106,
+        "title": "Обновление ассортимента",
+        "branch": "trade",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 107,
+        "title": "Рыночные резервы",
+        "branch": "trade",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 108,
+        "title": "Особые предложения",
+        "branch": "trade",
+        "level": 3,
+        "credits": 216,
+        "astralites": 2,
+        "baseMinutes": 20,
+        "effectiveMinutes": 16
+      },
+      {
+        "sector": 4,
+        "id": 64,
+        "title": "Оптимизация затрат",
+        "branch": "science",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 38
+      },
+      {
+        "sector": 4,
+        "id": 65,
+        "title": "Прогноз вторжений",
+        "branch": "science",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 38
+      },
+      {
+        "sector": 4,
+        "id": 66,
+        "title": "Топливные зонды",
+        "branch": "science",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 38
+      },
+      {
+        "sector": 4,
+        "id": 67,
+        "title": "Топливная геология",
+        "branch": "science",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 38
+      },
+      {
+        "sector": 5,
+        "id": 25,
+        "title": "Расширение рынка",
+        "branch": "trade",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 130
+      },
+      {
+        "sector": 5,
+        "id": 62,
+        "title": "Научные лаборатории",
+        "branch": "science",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 130
+      },
+      {
+        "sector": 5,
+        "id": 63,
+        "title": "Ускорение исследований",
+        "branch": "science",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 130
+      },
+      {
+        "sector": 5,
+        "id": 68,
+        "title": "Форсированная добыча",
+        "branch": "science",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 69,
+        "title": "Топливные контейнеры",
+        "branch": "science",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 70,
+        "title": "Исследование ИИ",
+        "branch": "science",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 71,
+        "title": "Исследование Древних",
+        "branch": "science",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 72,
+        "title": "Исследование Заражённых",
+        "branch": "science",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 73,
+        "title": "Утилизация трофеев",
+        "branch": "science",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 74,
+        "title": "Боевая подготовка",
+        "branch": "ranger_base",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 75,
+        "title": "Защитные системы",
+        "branch": "ranger_base",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 76,
+        "title": "Усиление корпусов",
+        "branch": "ranger_base",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 77,
+        "title": "Противовторженческая подготовка",
+        "branch": "ranger_base",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 78,
+        "title": "Дальний дозор",
+        "branch": "ranger_base",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 79,
+        "title": "Оценка угроз",
+        "branch": "ranger_base",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 80,
+        "title": "Приоритет обороны",
+        "branch": "ranger_base",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 81,
+        "title": "Укрепление станций",
+        "branch": "ranger_base",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 82,
+        "title": "Оборона инфраструктуры",
+        "branch": "ranger_base",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 83,
+        "title": "Огневая мощь",
+        "branch": "military",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 84,
+        "title": "Дальнобойность",
+        "branch": "military",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 85,
+        "title": "Щитопробитие",
+        "branch": "military",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 86,
+        "title": "Усиление корпуса",
+        "branch": "military",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 87,
+        "title": "Аварийная броня",
+        "branch": "military",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 88,
+        "title": "Усиление щитов",
+        "branch": "military",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 89,
+        "title": "Боевая разведка",
+        "branch": "military",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 90,
+        "title": "Оборонительная доктрина",
+        "branch": "military",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 91,
+        "title": "Штурмовая доктрина",
+        "branch": "military",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 92,
+        "title": "Военные трофеи",
+        "branch": "military",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 93,
+        "title": "Разнообразие миссий",
+        "branch": "missions",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 94,
+        "title": "Расширение предложений",
+        "branch": "missions",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 95,
+        "title": "Обновление миссий",
+        "branch": "missions",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 96,
+        "title": "Параллельные миссии",
+        "branch": "missions",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 97,
+        "title": "Вознаграждение",
+        "branch": "missions",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 98,
+        "title": "География миссий",
+        "branch": "missions",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 99,
+        "title": "Авансовая оплата",
+        "branch": "missions",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 100,
+        "title": "Галактическая доска заданий",
+        "branch": "missions",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 5,
+        "id": 101,
+        "title": "Межзвёздное снабжение",
+        "branch": "trade",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 36
+      },
+      {
+        "sector": 6,
+        "id": 25,
+        "title": "Расширение рынка",
+        "branch": "trade",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 192
+      },
+      {
+        "sector": 6,
+        "id": 62,
+        "title": "Научные лаборатории",
+        "branch": "science",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 192
+      },
+      {
+        "sector": 6,
+        "id": 63,
+        "title": "Ускорение исследований",
+        "branch": "science",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 192
+      },
+      {
+        "sector": 6,
+        "id": 102,
+        "title": "Складские резервы",
+        "branch": "trade",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 33
+      },
+      {
+        "sector": 6,
+        "id": 103,
+        "title": "Торговая аналитика",
+        "branch": "trade",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 33
+      },
+      {
+        "sector": 6,
+        "id": 104,
+        "title": "Топливное чудо",
+        "branch": "trade",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 33
+      },
+      {
+        "sector": 6,
+        "id": 105,
+        "title": "Ремонтное чудо",
+        "branch": "trade",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 33
+      },
+      {
+        "sector": 6,
+        "id": 106,
+        "title": "Обновление ассортимента",
+        "branch": "trade",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 33
+      },
+      {
+        "sector": 6,
+        "id": 107,
+        "title": "Рыночные резервы",
+        "branch": "trade",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 33
+      },
+      {
+        "sector": 6,
+        "id": 108,
+        "title": "Особые предложения",
+        "branch": "trade",
+        "level": 4,
+        "credits": 288,
+        "astralites": 2,
+        "baseMinutes": 50,
+        "effectiveMinutes": 33
+      },
+      {
+        "sector": 6,
+        "id": 64,
+        "title": "Оптимизация затрат",
+        "branch": "science",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 65,
+        "title": "Прогноз вторжений",
+        "branch": "science",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 66,
+        "title": "Топливные зонды",
+        "branch": "science",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 67,
+        "title": "Топливная геология",
+        "branch": "science",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 68,
+        "title": "Форсированная добыча",
+        "branch": "science",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 69,
+        "title": "Топливные контейнеры",
+        "branch": "science",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 70,
+        "title": "Исследование ИИ",
+        "branch": "science",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 71,
+        "title": "Исследование Древних",
+        "branch": "science",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 72,
+        "title": "Исследование Заражённых",
+        "branch": "science",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 73,
+        "title": "Утилизация трофеев",
+        "branch": "science",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 74,
+        "title": "Боевая подготовка",
+        "branch": "ranger_base",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 75,
+        "title": "Защитные системы",
+        "branch": "ranger_base",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 76,
+        "title": "Усиление корпусов",
+        "branch": "ranger_base",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 77,
+        "title": "Противовторженческая подготовка",
+        "branch": "ranger_base",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 78,
+        "title": "Дальний дозор",
+        "branch": "ranger_base",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 79,
+        "title": "Оценка угроз",
+        "branch": "ranger_base",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 80,
+        "title": "Приоритет обороны",
+        "branch": "ranger_base",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 81,
+        "title": "Укрепление станций",
+        "branch": "ranger_base",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 82,
+        "title": "Оборона инфраструктуры",
+        "branch": "ranger_base",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 83,
+        "title": "Огневая мощь",
+        "branch": "military",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 84,
+        "title": "Дальнобойность",
+        "branch": "military",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 85,
+        "title": "Щитопробитие",
+        "branch": "military",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 86,
+        "title": "Усиление корпуса",
+        "branch": "military",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 87,
+        "title": "Аварийная броня",
+        "branch": "military",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 88,
+        "title": "Усиление щитов",
+        "branch": "military",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 89,
+        "title": "Боевая разведка",
+        "branch": "military",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 6,
+        "id": 90,
+        "title": "Оборонительная доктрина",
+        "branch": "military",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 65
+      },
+      {
+        "sector": 7,
+        "id": 25,
+        "title": "Расширение рынка",
+        "branch": "trade",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 266
+      },
+      {
+        "sector": 7,
+        "id": 62,
+        "title": "Научные лаборатории",
+        "branch": "science",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 266
+      },
+      {
+        "sector": 7,
+        "id": 63,
+        "title": "Ускорение исследований",
+        "branch": "science",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 266
+      },
+      {
+        "sector": 7,
+        "id": 91,
+        "title": "Штурмовая доктрина",
+        "branch": "military",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 60
+      },
+      {
+        "sector": 7,
+        "id": 92,
+        "title": "Военные трофеи",
+        "branch": "military",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 60
+      },
+      {
+        "sector": 7,
+        "id": 93,
+        "title": "Разнообразие миссий",
+        "branch": "missions",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 60
+      },
+      {
+        "sector": 7,
+        "id": 94,
+        "title": "Расширение предложений",
+        "branch": "missions",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 60
+      },
+      {
+        "sector": 7,
+        "id": 95,
+        "title": "Обновление миссий",
+        "branch": "missions",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 60
+      },
+      {
+        "sector": 7,
+        "id": 96,
+        "title": "Параллельные миссии",
+        "branch": "missions",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 60
+      },
+      {
+        "sector": 7,
+        "id": 97,
+        "title": "Вознаграждение",
+        "branch": "missions",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 60
+      },
+      {
+        "sector": 7,
+        "id": 98,
+        "title": "География миссий",
+        "branch": "missions",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 60
+      },
+      {
+        "sector": 7,
+        "id": 99,
+        "title": "Авансовая оплата",
+        "branch": "missions",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 60
+      },
+      {
+        "sector": 7,
+        "id": 100,
+        "title": "Галактическая доска заданий",
+        "branch": "missions",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 60
+      },
+      {
+        "sector": 7,
+        "id": 101,
+        "title": "Межзвёздное снабжение",
+        "branch": "trade",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 60
+      },
+      {
+        "sector": 7,
+        "id": 102,
+        "title": "Складские резервы",
+        "branch": "trade",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 60
+      },
+      {
+        "sector": 7,
+        "id": 103,
+        "title": "Торговая аналитика",
+        "branch": "trade",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 60
+      },
+      {
+        "sector": 7,
+        "id": 104,
+        "title": "Топливное чудо",
+        "branch": "trade",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 60
+      },
+      {
+        "sector": 7,
+        "id": 105,
+        "title": "Ремонтное чудо",
+        "branch": "trade",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 60
+      },
+      {
+        "sector": 7,
+        "id": 106,
+        "title": "Обновление ассортимента",
+        "branch": "trade",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 60
+      },
+      {
+        "sector": 7,
+        "id": 107,
+        "title": "Рыночные резервы",
+        "branch": "trade",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 60
+      },
+      {
+        "sector": 7,
+        "id": 108,
+        "title": "Особые предложения",
+        "branch": "trade",
+        "level": 5,
+        "credits": 360,
+        "astralites": 2,
+        "baseMinutes": 100,
+        "effectiveMinutes": 60
+      },
+      {
+        "sector": 7,
+        "id": 64,
+        "title": "Оптимизация затрат",
+        "branch": "science",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 104
+      },
+      {
+        "sector": 7,
+        "id": 65,
+        "title": "Прогноз вторжений",
+        "branch": "science",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 104
+      },
+      {
+        "sector": 7,
+        "id": 66,
+        "title": "Топливные зонды",
+        "branch": "science",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 104
+      },
+      {
+        "sector": 7,
+        "id": 67,
+        "title": "Топливная геология",
+        "branch": "science",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 104
+      },
+      {
+        "sector": 7,
+        "id": 68,
+        "title": "Форсированная добыча",
+        "branch": "science",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 104
+      },
+      {
+        "sector": 7,
+        "id": 69,
+        "title": "Топливные контейнеры",
+        "branch": "science",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 104
+      },
+      {
+        "sector": 7,
+        "id": 70,
+        "title": "Исследование ИИ",
+        "branch": "science",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 104
+      },
+      {
+        "sector": 7,
+        "id": 71,
+        "title": "Исследование Древних",
+        "branch": "science",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 104
+      },
+      {
+        "sector": 7,
+        "id": 72,
+        "title": "Исследование Заражённых",
+        "branch": "science",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 104
+      },
+      {
+        "sector": 7,
+        "id": 73,
+        "title": "Утилизация трофеев",
+        "branch": "science",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 104
+      },
+      {
+        "sector": 7,
+        "id": 74,
+        "title": "Боевая подготовка",
+        "branch": "ranger_base",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 104
+      },
+      {
+        "sector": 7,
+        "id": 75,
+        "title": "Защитные системы",
+        "branch": "ranger_base",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 104
+      },
+      {
+        "sector": 7,
+        "id": 76,
+        "title": "Усиление корпусов",
+        "branch": "ranger_base",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 104
+      },
+      {
+        "sector": 7,
+        "id": 77,
+        "title": "Противовторженческая подготовка",
+        "branch": "ranger_base",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 104
+      },
+      {
+        "sector": 7,
+        "id": 78,
+        "title": "Дальний дозор",
+        "branch": "ranger_base",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 104
+      },
+      {
+        "sector": 7,
+        "id": 80,
+        "title": "Приоритет обороны",
+        "branch": "ranger_base",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 104
+      },
+      {
+        "sector": 8,
+        "id": 25,
+        "title": "Расширение рынка",
+        "branch": "trade",
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585,
+        "effectiveMinutes": 350
+      },
+      {
+        "sector": 8,
+        "id": 62,
+        "title": "Научные лаборатории",
+        "branch": "science",
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585,
+        "effectiveMinutes": 350
+      },
+      {
+        "sector": 8,
+        "id": 63,
+        "title": "Ускорение исследований",
+        "branch": "science",
+        "level": 9,
+        "credits": 648,
+        "astralites": 4,
+        "baseMinutes": 585,
+        "effectiveMinutes": 350
+      },
+      {
+        "sector": 8,
+        "id": 81,
+        "title": "Укрепление станций",
+        "branch": "ranger_base",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 82,
+        "title": "Оборона инфраструктуры",
+        "branch": "ranger_base",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 83,
+        "title": "Огневая мощь",
+        "branch": "military",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 84,
+        "title": "Дальнобойность",
+        "branch": "military",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 85,
+        "title": "Щитопробитие",
+        "branch": "military",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 86,
+        "title": "Усиление корпуса",
+        "branch": "military",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 87,
+        "title": "Аварийная броня",
+        "branch": "military",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 88,
+        "title": "Усиление щитов",
+        "branch": "military",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 90,
+        "title": "Оборонительная доктрина",
+        "branch": "military",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 91,
+        "title": "Штурмовая доктрина",
+        "branch": "military",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 92,
+        "title": "Военные трофеи",
+        "branch": "military",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 93,
+        "title": "Разнообразие миссий",
+        "branch": "missions",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 94,
+        "title": "Расширение предложений",
+        "branch": "missions",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 95,
+        "title": "Обновление миссий",
+        "branch": "missions",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 96,
+        "title": "Параллельные миссии",
+        "branch": "missions",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 97,
+        "title": "Вознаграждение",
+        "branch": "missions",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 98,
+        "title": "География миссий",
+        "branch": "missions",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 99,
+        "title": "Авансовая оплата",
+        "branch": "missions",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 100,
+        "title": "Галактическая доска заданий",
+        "branch": "missions",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 101,
+        "title": "Межзвёздное снабжение",
+        "branch": "trade",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 102,
+        "title": "Складские резервы",
+        "branch": "trade",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 103,
+        "title": "Торговая аналитика",
+        "branch": "trade",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 104,
+        "title": "Топливное чудо",
+        "branch": "trade",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 105,
+        "title": "Ремонтное чудо",
+        "branch": "trade",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 106,
+        "title": "Обновление ассортимента",
+        "branch": "trade",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 107,
+        "title": "Рыночные резервы",
+        "branch": "trade",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 108,
+        "title": "Особые предложения",
+        "branch": "trade",
+        "level": 6,
+        "credits": 432,
+        "astralites": 3,
+        "baseMinutes": 175,
+        "effectiveMinutes": 95
+      },
+      {
+        "sector": 8,
+        "id": 64,
+        "title": "Оптимизация затрат",
+        "branch": "science",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 151
+      },
+      {
+        "sector": 8,
+        "id": 65,
+        "title": "Прогноз вторжений",
+        "branch": "science",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 151
+      },
+      {
+        "sector": 8,
+        "id": 66,
+        "title": "Топливные зонды",
+        "branch": "science",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 151
+      },
+      {
+        "sector": 8,
+        "id": 67,
+        "title": "Топливная геология",
+        "branch": "science",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 151
+      },
+      {
+        "sector": 8,
+        "id": 68,
+        "title": "Форсированная добыча",
+        "branch": "science",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 151
+      },
+      {
+        "sector": 8,
+        "id": 69,
+        "title": "Топливные контейнеры",
+        "branch": "science",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 151
+      },
+      {
+        "sector": 9,
+        "id": 25,
+        "title": "Расширение рынка",
+        "branch": "trade",
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800,
+        "effectiveMinutes": 440
+      },
+      {
+        "sector": 9,
+        "id": 62,
+        "title": "Научные лаборатории",
+        "branch": "science",
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800,
+        "effectiveMinutes": 440
+      },
+      {
+        "sector": 9,
+        "id": 63,
+        "title": "Ускорение исследований",
+        "branch": "science",
+        "level": 10,
+        "credits": 720,
+        "astralites": 4,
+        "baseMinutes": 800,
+        "effectiveMinutes": 440
+      },
+      {
+        "sector": 9,
+        "id": 70,
+        "title": "Исследование ИИ",
+        "branch": "science",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 71,
+        "title": "Исследование Древних",
+        "branch": "science",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 72,
+        "title": "Исследование Заражённых",
+        "branch": "science",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 73,
+        "title": "Утилизация трофеев",
+        "branch": "science",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 74,
+        "title": "Боевая подготовка",
+        "branch": "ranger_base",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 75,
+        "title": "Защитные системы",
+        "branch": "ranger_base",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 76,
+        "title": "Усиление корпусов",
+        "branch": "ranger_base",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 77,
+        "title": "Противовторженческая подготовка",
+        "branch": "ranger_base",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 78,
+        "title": "Дальний дозор",
+        "branch": "ranger_base",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 80,
+        "title": "Приоритет обороны",
+        "branch": "ranger_base",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 81,
+        "title": "Укрепление станций",
+        "branch": "ranger_base",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 82,
+        "title": "Оборона инфраструктуры",
+        "branch": "ranger_base",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 83,
+        "title": "Огневая мощь",
+        "branch": "military",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 84,
+        "title": "Дальнобойность",
+        "branch": "military",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 85,
+        "title": "Щитопробитие",
+        "branch": "military",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 86,
+        "title": "Усиление корпуса",
+        "branch": "military",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 87,
+        "title": "Аварийная броня",
+        "branch": "military",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 88,
+        "title": "Усиление щитов",
+        "branch": "military",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 90,
+        "title": "Оборонительная доктрина",
+        "branch": "military",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 91,
+        "title": "Штурмовая доктрина",
+        "branch": "military",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 92,
+        "title": "Военные трофеи",
+        "branch": "military",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 93,
+        "title": "Разнообразие миссий",
+        "branch": "missions",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 94,
+        "title": "Расширение предложений",
+        "branch": "missions",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 95,
+        "title": "Обновление миссий",
+        "branch": "missions",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 96,
+        "title": "Параллельные миссии",
+        "branch": "missions",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 97,
+        "title": "Вознаграждение",
+        "branch": "missions",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 98,
+        "title": "География миссий",
+        "branch": "missions",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 99,
+        "title": "Авансовая оплата",
+        "branch": "missions",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 100,
+        "title": "Галактическая доска заданий",
+        "branch": "missions",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 101,
+        "title": "Межзвёздное снабжение",
+        "branch": "trade",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 102,
+        "title": "Складские резервы",
+        "branch": "trade",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 103,
+        "title": "Торговая аналитика",
+        "branch": "trade",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 104,
+        "title": "Топливное чудо",
+        "branch": "trade",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 9,
+        "id": 105,
+        "title": "Ремонтное чудо",
+        "branch": "trade",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 10,
+        "id": 106,
+        "title": "Обновление ассортимента",
+        "branch": "trade",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 10,
+        "id": 107,
+        "title": "Рыночные резервы",
+        "branch": "trade",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 10,
+        "id": 108,
+        "title": "Особые предложения",
+        "branch": "trade",
+        "level": 7,
+        "credits": 504,
+        "astralites": 3,
+        "baseMinutes": 275,
+        "effectiveMinutes": 137
+      },
+      {
+        "sector": 10,
+        "id": 64,
+        "title": "Оптимизация затрат",
+        "branch": "science",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 65,
+        "title": "Прогноз вторжений",
+        "branch": "science",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 66,
+        "title": "Топливные зонды",
+        "branch": "science",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 67,
+        "title": "Топливная геология",
+        "branch": "science",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 68,
+        "title": "Форсированная добыча",
+        "branch": "science",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 69,
+        "title": "Топливные контейнеры",
+        "branch": "science",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 70,
+        "title": "Исследование ИИ",
+        "branch": "science",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 71,
+        "title": "Исследование Древних",
+        "branch": "science",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 72,
+        "title": "Исследование Заражённых",
+        "branch": "science",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 73,
+        "title": "Утилизация трофеев",
+        "branch": "science",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 74,
+        "title": "Боевая подготовка",
+        "branch": "ranger_base",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 75,
+        "title": "Защитные системы",
+        "branch": "ranger_base",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 76,
+        "title": "Усиление корпусов",
+        "branch": "ranger_base",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 77,
+        "title": "Противовторженческая подготовка",
+        "branch": "ranger_base",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 78,
+        "title": "Дальний дозор",
+        "branch": "ranger_base",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 80,
+        "title": "Приоритет обороны",
+        "branch": "ranger_base",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 81,
+        "title": "Укрепление станций",
+        "branch": "ranger_base",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 82,
+        "title": "Оборона инфраструктуры",
+        "branch": "ranger_base",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 83,
+        "title": "Огневая мощь",
+        "branch": "military",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 84,
+        "title": "Дальнобойность",
+        "branch": "military",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 85,
+        "title": "Щитопробитие",
+        "branch": "military",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 86,
+        "title": "Усиление корпуса",
+        "branch": "military",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 87,
+        "title": "Аварийная броня",
+        "branch": "military",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 88,
+        "title": "Усиление щитов",
+        "branch": "military",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 90,
+        "title": "Оборонительная доктрина",
+        "branch": "military",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 91,
+        "title": "Штурмовая доктрина",
+        "branch": "military",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 92,
+        "title": "Военные трофеи",
+        "branch": "military",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 94,
+        "title": "Расширение предложений",
+        "branch": "missions",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 95,
+        "title": "Обновление миссий",
+        "branch": "missions",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 96,
+        "title": "Параллельные миссии",
+        "branch": "missions",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 97,
+        "title": "Вознаграждение",
+        "branch": "missions",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 98,
+        "title": "География миссий",
+        "branch": "missions",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 99,
+        "title": "Авансовая оплата",
+        "branch": "missions",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      },
+      {
+        "sector": 10,
+        "id": 100,
+        "title": "Галактическая доска заданий",
+        "branch": "missions",
+        "level": 8,
+        "credits": 576,
+        "astralites": 3,
+        "baseMinutes": 410,
+        "effectiveMinutes": 205
+      }
+    ]
+  },
+  "rows": [
+    {
+      "level": 1,
+      "kit": 0,
+      "stationReference": 5000,
+      "mapCredits": 0,
+      "mapAstralites": 0,
+      "primaryNet": 0,
+      "primaryVipNet": 0,
+      "primaryMinutes": 0,
+      "peaceRate": 15.36111111111111,
+      "researchSteps": 37,
+      "researchCredits": 3096,
+      "researchAstralites": 37,
+      "researchWorkMinutes": 191,
+      "marketResearchAtEnd": 2,
+      "peaceMinutes": 220.54960315625863,
+      "peaceNet": 3387.8869595947504,
+      "activeMinutes": 250.54960315625863,
+      "before": 2000,
+      "mandatoryBefore": 0,
+      "beforeFightShortfall": 0,
+      "researchFunded": 0,
+      "stationFunded": 0,
+      "after": 5387.886959594751,
+      "cumulativeDeferred": 8096,
+      "reserveNext": 7060
+    },
+    {
+      "level": 2,
+      "kit": 7060,
+      "stationReference": 15000,
+      "mapCredits": 0,
+      "mapAstralites": 0,
+      "primaryNet": 12805.212199827638,
+      "primaryVipNet": 14425.667609097196,
+      "primaryMinutes": 9.255555555555556,
+      "peaceRate": 14.516666666666666,
+      "researchSteps": 37,
+      "researchCredits": 5184,
+      "researchAstralites": 40,
+      "researchWorkMinutes": 227,
+      "marketResearchAtEnd": 3,
+      "peaceMinutes": 316.45422287414897,
+      "peaceNet": 4593.860468723062,
+      "activeMinutes": 325.7097784297045,
+      "before": 5387.886959594751,
+      "mandatoryBefore": 7060,
+      "beforeFightShortfall": 0,
+      "researchFunded": 0,
+      "stationFunded": 0,
+      "after": 15726.95962814545,
+      "cumulativeDeferred": 28280,
+      "reserveNext": 15951
+    },
+    {
+      "level": 3,
+      "kit": 13351,
+      "stationReference": 30000,
+      "mapCredits": 2600,
+      "mapAstralites": 13,
+      "primaryNet": 24279,
+      "primaryVipNet": 27747.749999999996,
+      "primaryMinutes": 15.366666666666667,
+      "peaceRate": 24.96944444444444,
+      "researchSteps": 36,
+      "researchCredits": 7056,
+      "researchAstralites": 62,
+      "researchWorkMinutes": 573,
+      "marketResearchAtEnd": 4,
+      "peaceMinutes": 432.4683604616513,
+      "peaceNet": 10798.494700527175,
+      "activeMinutes": 447.83502712831796,
+      "before": 15726.95962814545,
+      "mandatoryBefore": 15951,
+      "beforeFightShortfall": 0,
+      "researchFunded": 7056,
+      "stationFunded": 3482,
+      "after": 24315.454328672626,
+      "cumulativeDeferred": 54798,
+      "reserveNext": 24315
+    },
+    {
+      "level": 4,
+      "kit": 21415,
+      "stationReference": 50000,
+      "mapCredits": 2900,
+      "mapAstralites": 15,
+      "primaryNet": 41454.407490965124,
+      "primaryVipNet": 46062.92719970608,
+      "primaryMinutes": 17.405555555555555,
+      "peaceRate": 26.43611111111111,
+      "researchSteps": 37,
+      "researchCredits": 7848,
+      "researchAstralites": 66,
+      "researchWorkMinutes": 784,
+      "marketResearchAtEnd": 5,
+      "peaceMinutes": 576.9964420670119,
+      "peaceNet": 15253.542053199311,
+      "activeMinutes": 594.4019976225675,
+      "before": 24315.454328672626,
+      "mandatoryBefore": 24315,
+      "beforeFightShortfall": 0,
+      "researchFunded": 7848,
+      "stationFunded": 12309,
+      "after": 36551.403872837065,
+      "cumulativeDeferred": 92489,
+      "reserveNext": 36551
+    },
+    {
+      "level": 5,
+      "kit": 33251,
+      "stationReference": 75000,
+      "mapCredits": 3300,
+      "mapAstralites": 17,
+      "primaryNet": 62836.67388230017,
+      "primaryVipNet": 71989.32117310511,
+      "primaryMinutes": 26.272222222222222,
+      "peaceRate": 32.75,
+      "researchSteps": 37,
+      "researchCredits": 11088,
+      "researchAstralites": 77,
+      "researchWorkMinutes": 1614,
+      "marketResearchAtEnd": 6,
+      "peaceMinutes": 777.7209845682743,
+      "peaceNet": 25470.362244610984,
+      "activeMinutes": 803.9932067904965,
+      "before": 36551.403872837065,
+      "mandatoryBefore": 36551,
+      "beforeFightShortfall": 0,
+      "researchFunded": 11088,
+      "stationFunded": 28127,
+      "after": 49092.439999748225,
+      "cumulativeDeferred": 139362,
+      "reserveNext": 49092
+    },
+    {
+      "level": 6,
+      "kit": 45292,
+      "stationReference": 105000,
+      "mapCredits": 3800,
+      "mapAstralites": 19,
+      "primaryNet": 87240.29700528084,
+      "primaryVipNet": 95533.78502409102,
+      "primaryMinutes": 17.938888888888886,
+      "peaceRate": 32.702777777777776,
+      "researchSteps": 37,
+      "researchCredits": 13248,
+      "researchAstralites": 77,
+      "researchWorkMinutes": 2562,
+      "marketResearchAtEnd": 7,
+      "peaceMinutes": 999.1059906342066,
+      "peaceNet": 32673.54118815698,
+      "activeMinutes": 1017.0448795230955,
+      "before": 49092.439999748225,
+      "mandatoryBefore": 49092,
+      "beforeFightShortfall": 0,
+      "researchFunded": 13248,
+      "stationFunded": 41043,
+      "after": 65623.27819318604,
+      "cumulativeDeferred": 203319,
+      "reserveNext": 65623
+    },
+    {
+      "level": 7,
+      "kit": 61423,
+      "stationReference": 105000,
+      "mapCredits": 4200,
+      "mapAstralites": 21,
+      "primaryNet": 96603.89074940684,
+      "primaryVipNet": 106621.60330842911,
+      "primaryMinutes": 30.916666666666668,
+      "peaceRate": 37.09166666666667,
+      "researchSteps": 37,
+      "researchCredits": 15120,
+      "researchAstralites": 93,
+      "researchWorkMinutes": 3542,
+      "marketResearchAtEnd": 8,
+      "peaceMinutes": 1089.2757665262673,
+      "peaceNet": 40403.05364007013,
+      "activeMinutes": 1120.192433192934,
+      "before": 65623.27819318604,
+      "mandatoryBefore": 65623,
+      "beforeFightShortfall": 0,
+      "researchFunded": 15120,
+      "stationFunded": 39418,
+      "after": 82469.222582663,
+      "cumulativeDeferred": 268901,
+      "reserveNext": 82469
+    },
+    {
+      "level": 8,
+      "kit": 77769,
+      "stationReference": 105000,
+      "mapCredits": 4700,
+      "mapAstralites": 24,
+      "primaryNet": 106092.28597236163,
+      "primaryVipNet": 117710.65578688029,
+      "primaryMinutes": 59.18333333333333,
+      "peaceRate": 37.019444444444446,
+      "researchSteps": 36,
+      "researchCredits": 16632,
+      "researchAstralites": 111,
+      "researchWorkMinutes": 4521,
+      "marketResearchAtEnd": 9,
+      "peaceMinutes": 1178.7192958202972,
+      "peaceNet": 43635.533487214176,
+      "activeMinutes": 1237.9026291536306,
+      "before": 82469.222582663,
+      "mandatoryBefore": 82469,
+      "beforeFightShortfall": 0,
+      "researchFunded": 16632,
+      "stationFunded": 30095,
+      "after": 103001.04204223881,
+      "cumulativeDeferred": 343806,
+      "reserveNext": 103001
+    },
+    {
+      "level": 9,
+      "kit": 98001,
+      "stationReference": 105000,
+      "mapCredits": 5000,
+      "mapAstralites": 25,
+      "primaryNet": 117836.39536614734,
+      "primaryVipNet": 133300.07287458182,
+      "primaryMinutes": 87.30555555555556,
+      "peaceRate": 41.483333333333334,
+      "researchSteps": 37,
+      "researchCredits": 19296,
+      "researchAstralites": 114,
+      "researchWorkMinutes": 5978,
+      "marketResearchAtEnd": 10,
+      "peaceMinutes": 1293.3961379479774,
+      "peaceNet": 53654.383122541934,
+      "activeMinutes": 1380.701693503533,
+      "before": 103001.04204223881,
+      "mandatoryBefore": 103001,
+      "beforeFightShortfall": 0,
+      "researchFunded": 19296,
+      "stationFunded": 28053,
+      "after": 124141.82053092809,
+      "cumulativeDeferred": 420753,
+      "reserveNext": 124141
+    },
+    {
+      "level": 10,
+      "kit": 118641,
+      "stationReference": 105000,
+      "mapCredits": 5500,
+      "mapAstralites": 28,
+      "primaryNet": 129817.33733371046,
+      "primaryVipNet": 145608.98208445287,
+      "primaryMinutes": 83.77777777777779,
+      "peaceRate": 42.41666666666667,
+      "researchSteps": 37,
+      "researchCredits": 21096,
+      "researchAstralites": 111,
+      "researchWorkMinutes": 7381,
+      "marketResearchAtEnd": 10,
+      "peaceMinutes": 1737.890973721685,
+      "peaceNet": 73715.54213536148,
+      "activeMinutes": 1821.6687514994628,
+      "before": 124141.82053092809,
+      "mandatoryBefore": 124141,
+      "beforeFightShortfall": 0,
+      "researchFunded": 21096,
+      "stationFunded": 105000,
+      "after": 77437.70000000001,
+      "cumulativeDeferred": 420753,
+      "reserveNext": 0
+    }
+  ],
+  "totals": {
+    "portfolio": 1357931,
+    "kit": 476203,
+    "stations": 700000,
+    "researchFull": 181728,
+    "maps": 32000,
+    "activeMinutes": 9000.000000000002,
+    "primaryNet": 678965.5,
+    "peaceNet": 303586.2,
+    "totalNet": 982551.7,
+    "coverageExMaps": 0.7,
+    "primaryVipNet": 759000.7650603435,
+    "researchFunded": 111384,
+    "stationFunded": 287527,
+    "mandatoryBeforeShortfall": 0,
+    "endingCash": 77437.70000000001,
+    "deferred": 420753
+  },
+  "remaining": [
+    "Convert realized gear targets into feasible per-ID numeric asset candidates without violating all-collected sales or approved pickup rates; v1.23 mismatched cases not used as exact estimate.",
+    "Full integrated chronology of real income, repeat war and research; verify 368 steps and budget without forcing outcomes.",
+    "Consolidated asset field register and explicit implementation gaps."
+  ],
+  "progress": {
+    "baseline": 70,
+    "completedCombatDesign": 5,
+    "completedBudgetDesign": 10,
+    "remaining": 15,
+    "notes": "Combat and budget planning inputs frozen; actual research chronology and asset mapping not yet closed."
+  }
+}
