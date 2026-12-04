@@ -69,13 +69,16 @@ public sealed class SystemStationPanel2A : MonoBehaviour
         _style = _panel.transform.Find("RowsText")?.GetComponent<TMP_Text>();
         if (_header == null || _style == null) { Destroy(_panel); _panel = null; return; }
         _style.gameObject.SetActive(false);
+        StationPanelStyle2A.UsePopupFont(_header);
         _headerIcon = StationPanelStyle2A.HeaderIcon(_panelRect);
         var image = _panel.GetComponent<Image>(); _panelColor = image != null ? image.color : Color.clear;
         var close = _header.gameObject.GetComponent<Button>() ?? _header.gameObject.AddComponent<Button>();
         close.transition = Selectable.Transition.None; close.onClick = new Button.ButtonClickedEvent(); close.onClick.AddListener(Close);
         _content = StationPanelStyle2A.ScrollContent(_panelRect, _panelColor);
         _body = StationPanelStyle2A.Text(_content, _style, "StationDetails", string.Empty);
+        StationPanelStyle2A.StylePopupBody(_body);
         _notice = StationPanelStyle2A.Text(_content, _style, "StationNotice", string.Empty);
+        StationPanelStyle2A.StylePopupBody(_notice);
         _navigation = Group(_content, "StationNavigation"); _actions = Group(_content, "StationActions");
         _constructionButton = StationPanelStyle2A.ConstructionFooter(_panelRect, _style, _panelColor, () =>
         {

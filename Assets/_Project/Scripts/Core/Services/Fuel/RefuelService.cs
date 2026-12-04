@@ -38,8 +38,17 @@ public class RefuelService : IRefuelService, IStoredTankRefuelService
 
     /// <summary>
     /// Конструктор с явными зависимостями.
-    /// Нужен для автоматических тестов.
+    /// Используется для заправки установленного бака без доступа к складу.
     /// </summary>
+    public RefuelService(
+        IGameSessionService gameSessionService,
+        SimpleEventBus eventBus,
+        IRefuelCostProvider refuelCostProvider,
+        IRefuelAvailabilityProvider refuelAvailabilityProvider)
+        : this(gameSessionService, eventBus, refuelCostProvider, refuelAvailabilityProvider, null, null)
+    {
+    }
+
     public RefuelService(
         IGameSessionService gameSessionService,
         SimpleEventBus eventBus,

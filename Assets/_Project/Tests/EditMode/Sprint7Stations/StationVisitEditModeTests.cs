@@ -64,7 +64,7 @@ public sealed class StationVisitEditModeTests
         public void SetCurrentPosition(Vector3 position) { State.SetCurrentPosition(position); }
         public bool StartPlanetTakeoff() { TakeoffCalls++; BeforeTakeoff?.Invoke(); return TakeoffAvailable; }
         public void SetPlanetDestination(PlanetConfig config) { }
-        public void SetStationDestination(StationConfig config) { }
+        public void SetStationDestination(StationConfig config, bool startImmediately = true) { }
         public void SetMapPointDestination(Vector3 point) { }
         public void SetNpcDestination(string id) { }
         public void SetSystemExitDestination(RouteExitMapChangedEvent evt) { }

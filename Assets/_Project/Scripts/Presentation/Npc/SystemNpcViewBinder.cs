@@ -396,7 +396,7 @@ public sealed class SystemNpcViewBinder : CustomMonoBehaviour
                 return enemyConfig.HullGroup?.Resolve(npc.InstalledHull?.ConfigId)?.Icon;
         }
 
-        if (npc.NpcType == SystemNpcType.Ally)
+        if (npc.NpcType == SystemNpcType.Ally || npc.IsTraining)
         {
             AllyConfig allyConfig = _configService.GetAllyConfigById(npc.ConfigId);
 
@@ -434,7 +434,7 @@ public sealed class SystemNpcViewBinder : CustomMonoBehaviour
                 .GetEnemyWorldSize(enemyConfig, npc.InstalledHull);
         }
 
-        if (npc.NpcType == SystemNpcType.Ally)
+        if (npc.NpcType == SystemNpcType.Ally || npc.IsTraining)
         {
             AllyConfig allyConfig =
                 _configService.GetAllyConfigById(npc.ConfigId);

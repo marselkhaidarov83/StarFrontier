@@ -20,5 +20,6 @@ MonoBehaviour:
     \u0423\u0437\u0435\u043B\u00BB"
   icon: {fileID: 0}
   stationTypeConfig: {fileID: 11400000, guid: 32cb28c08884041bdab028556194b426, type: 2}
+  initialLevel: 1
   stationOrbit: {fileID: 11400000, guid: f62beb5b1d6774bc9a50d2cdc29eea8f, type: 2}
   orbitAngleDegrees: 315

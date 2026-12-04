@@ -127,6 +127,8 @@ public sealed class SystemTravelHudController :
     private ITravelService _galaxyTravelService;
     private IRefuelService _refuelService;
     private IGameSessionService _gameSessionService;
+    private StartingPathService _startingPath;
+    private TutorialButtonHint2A _rangerFlightHint;
     private int _lastExitLabelFuel = -1;
     private bool _lastExitLabelEnemyOwned;
 
@@ -154,6 +156,8 @@ public sealed class SystemTravelHudController :
     private void Start()
     {
         ResolveServices();
+        if (playPauseButton != null)
+            _rangerFlightHint = new TutorialButtonHint2A(playPauseButton, modeText, "Лететь", aboveButton: true);
 
         _isInitialized =
             true;
@@ -318,6 +322,7 @@ public sealed class SystemTravelHudController :
         _galaxyTravelService = registry.Get<ITravelService>();
         _refuelService = registry.Get<IRefuelService>();
         _gameSessionService = registry.Get<IGameSessionService>();
+        registry.TryGet(out _startingPath);
 
         _eventBus =
             registry.Get<SimpleEventBus>();
@@ -484,7 +489,10 @@ public sealed class SystemTravelHudController :
         if (_gameTimeService == null)
             return;
 
-        _gameTimeService.TogglePause();
+        if (_startingPath?.TryResumeRangerFlight() != true)
+            _gameTimeService.TogglePause();
+        else if (_startingPath.IsFlyingToRangerStation)
+            FindFirstObjectByType<SystemCameraController2A>()?.ReturnToShip();
 
         RefreshTime();
 
@@ -584,6 +592,8 @@ public sealed class SystemTravelHudController :
         if (_gameTimeService == null)
             return;
 
+        _rangerFlightHint?.SetVisible(_gameTimeService.IsPaused && _startingPath?.ShouldHighlightRangerFlight == true);
+
         SetTextSafe(
             dayText,
             BuildGameDateTimeText());
@@ -596,7 +606,7 @@ public sealed class SystemTravelHudController :
 
             SetTextSafe(
                 playPauseButtonText,
-                "Старт");
+                _startingPath?.ShouldHighlightRangerFlight == true ? "Лететь" : "Старт");
         }
         else
         {

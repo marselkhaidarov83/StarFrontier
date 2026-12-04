@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 public partial class MissionService : CustomService, IMissionService
 {
@@ -181,16 +182,17 @@ public partial class MissionService : CustomService, IMissionService
         if (mission.MissionType == MissionType.Delivery &&
             (mission.Objective.MissionCargoAmount <= 0 || mission.Objective.MissionCargoVolume <= 0 ||
              !_inventory.CanAddItem(mission.Objective.MissionCargoItemId, mission.Objective.MissionCargoAmount))) return "NotEnoughCargoSpace";
-        if (mission.MissionType == MissionType.Delivery &&
+        if (!string.IsNullOrEmpty(mission.SourceStationId) && !CanAcceptLocalStationDelivery(mission))
+            return "StationDeliveryUnavailable";
+        if (mission.MissionType == MissionType.Delivery && string.IsNullOrEmpty(mission.SourceStationId) &&
             !DeliveryMissionTargetSelector.BuildCandidates(_gameSessionService.State.Galaxy, _config.GetAllStarSystems(),
                 mission.SourceSystemId, route => _routes.IsRouteUnlocked(route.Id),
                 (from, to) => _travel.GetTravelCost(from, to))
                 .Any(t => t.System.Id == mission.TargetSystemId && t.Planet.Id == mission.TargetPlanetId))
             return "DeliveryDestinationUnavailable";
         if (mission.MissionType == MissionType.Recon &&
-            (!ReconMissionTargetSelector.IsEnemy(_gameSessionService.State.Galaxy, mission.TargetSystemId) ||
-             mission.Objective.ReconScanDistance <= 0 ||
-             string.IsNullOrWhiteSpace(mission.SourcePlanetId) || string.IsNullOrWhiteSpace(mission.SourceSystemId))) return "InvalidReconTargetOrIssuer";
+            (mission.Objective.ReconScanDistance <= 0 || string.IsNullOrWhiteSpace(mission.SourcePlanetId) ||
+             string.IsNullOrWhiteSpace(mission.SourceSystemId) || !CanAcceptReconTarget(mission))) return "InvalidReconTargetOrIssuer";
         if (mission.MissionType == MissionType.RouteSearch &&
             (!RouteMissionIsValid(mission) || mission.SourcePlanetId != _gameSessionService.State.Player.CurrentPlanetId ||
              mission.SourceSystemId != _gameSessionService.State.Player.CurrentSystemId ||
@@ -203,6 +205,29 @@ public partial class MissionService : CustomService, IMissionService
             Block.ArchivedMissions.Exists(m => m.MissionRuntimeId == mission.MissionRuntimeId) ||
             Block.RewardGrantedMissionIds.Contains(mission.MissionRuntimeId)) return "AlreadyProcessed";
         return "None";
+    }
+
+    private bool CanAcceptReconTarget(MissionInstanceData mission)
+    {
+        var state = _gameSessionService.State;
+        if (string.IsNullOrEmpty(mission.TrainingReconObjectId))
+            return ReconMissionTargetSelector.IsEnemy(state.Galaxy, mission.TargetSystemId);
+        return state.Player.StartingPath?.ReconId == mission.MissionRuntimeId &&
+            state.Player.CurrentSystemId == mission.SourceSystemId && mission.SourceSystemId == mission.TargetSystemId &&
+            state.Player.CurrentPlanetId == mission.SourcePlanetId;
+    }
+
+    private bool CanAcceptLocalStationDelivery(MissionInstanceData mission)
+    {
+        if (mission.MissionType != MissionType.Delivery || mission.TargetSystemId != mission.SourceSystemId)
+            return false;
+        var state = _gameSessionService.State;
+        var player = state.Player;
+        var source = _config.GetStarSystemConfigById(mission.SourceSystemId);
+        return player.CurrentSystemId == mission.SourceSystemId && player.CurrentStationId == mission.SourceStationId &&
+            source?.Station?.Id == mission.SourceStationId && StationLocationRules.IsInside(state, source) &&
+            !ReconMissionTargetSelector.IsEnemy(state.Galaxy, mission.TargetSystemId) &&
+            source.PlanetRefs?.Any(planet => planet?.Id == mission.TargetPlanetId && planet.IsInhabited) == true;
     }
 
     public bool CompleteMission(string missionRuntimeId)
@@ -501,7 +526,8 @@ public partial class MissionService : CustomService, IMissionService
             if (mission.MissionType == MissionType.Recon && mission.Objective != null)
             {
                 bool inside = mission.TargetSystemId == _gameSessionService.State.Player?.CurrentSystemId &&
-                    ReconMissionTargetSelector.IsEnemy(_gameSessionService.State.Galaxy, mission.TargetSystemId);
+                    (!string.IsNullOrEmpty(mission.TrainingReconObjectId) ||
+                     ReconMissionTargetSelector.IsEnemy(_gameSessionService.State.Galaxy, mission.TargetSystemId));
                 if (inside != mission.Objective.ReconIsInsideTarget)
                 {
                     Mutate("ReconObserved", () =>
@@ -540,14 +566,17 @@ public partial class MissionService : CustomService, IMissionService
         {
             if (mission?.MissionType != MissionType.Recon || !MissionLifecycleRules.IsActive(mission.Status) ||
                 mission.Objective == null || mission.TargetSystemId != player.CurrentSystemId ||
-                !ReconMissionTargetSelector.IsEnemy(_gameSessionService.State.Galaxy, mission.TargetSystemId) ||
                 mission.Objective.CurrentAmount >= mission.Objective.RequiredAmount) continue;
+            bool training = !string.IsNullOrEmpty(mission.TrainingReconObjectId);
+            if (!training && !ReconMissionTargetSelector.IsEnemy(_gameSessionService.State.Galaxy, mission.TargetSystemId)) continue;
             var objective = mission.Objective;
             objective.ReconObservedEnemyIds ??= new List<string>();
-            var enemies = _npcs.GetAliveNpcsInSystemByType(mission.TargetSystemId, SystemNpcType.Enemy);
-            var found = ReconMissionSurveyRules.FindNewNearbyEnemyIds(enemies, objective.ReconObservedEnemyIds,
-                _playerTarget.GetPlayerPosition(), objective.ReconScanDistance,
-                objective.RequiredAmount - objective.CurrentAmount);
+            var found = training
+                ? ScanTrainingObject(player, mission)
+                : ReconMissionSurveyRules.FindNewNearbyEnemyIds(
+                    _npcs.GetAliveNpcsInSystemByType(mission.TargetSystemId, SystemNpcType.Enemy),
+                    objective.ReconObservedEnemyIds, _playerTarget.GetPlayerPosition(), objective.ReconScanDistance,
+                    objective.RequiredAmount - objective.CurrentAmount);
             if (found.Count == 0) continue;
             Mutate("ReconEnemyScanned", () =>
             {
@@ -560,6 +589,22 @@ public partial class MissionService : CustomService, IMissionService
             PublishMissionChanged(mission);
             ReevaluateActiveMissions("ReconProximity");
         }
+    }
+
+    private List<string> ScanTrainingObject(PlayerState player, MissionInstanceData mission)
+    {
+        var found = new List<string>();
+        var scanner = ShipLoadoutRules.Component(player.GetActiveShip(), ShipComponentSlot.Scanner);
+        var config = _config.GetItemConfigById(scanner?.ComponentConfigId) as ShipEquipmentConfig;
+        float range = scanner?.CurrentDurability > 0
+            ? scanner.GetComponentStats(config)?.ScannerRange ?? 0f : 0f;
+        // The briefing gives coordinates; the short-range survey remains possible if the scanner is lost.
+        float distance = Mathf.Max(mission.Objective.ReconScanDistance, range);
+        if (_npcs.TryGetNpc(mission.TrainingReconObjectId, out var item) &&
+            item.IsTraining && !item.TrainingCombatant && item.IsAvailableForCombat() &&
+            Vector3.Distance(item.CurrentPosition, _playerTarget.GetPlayerPosition()) <= distance)
+            found.Add(item.RuntimeNpcId);
+        return found;
     }
 
     private bool ConditionsSatisfied(MissionInstanceData mission)

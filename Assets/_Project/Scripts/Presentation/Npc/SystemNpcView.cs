@@ -414,7 +414,7 @@ public sealed class SystemNpcView : CustomMonoBehaviour, IPointerClickHandler
                     ? SystemGameplayTargetType.Enemy
                     : SystemGameplayTargetType.Ally));
 
-        if (!npc.IsEnemy && !npc.IsPirate)
+        if (!npc.IsHostileToPlayer)
         {
             _playerAttackService?.ClearSelectedTargetIfNoAssignedWeapons();
             _systemTravelService?.SetNpcDestination(runtimeNpcId);

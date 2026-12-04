@@ -6,6 +6,8 @@ public static class MissionUiText
     public static string Title(MissionInstanceData mission, IConfigService config)
     {
         if (mission == null) return "Миссия";
+        if (mission.MissionRuntimeId?.StartsWith("starting_path_", StringComparison.Ordinal) == true)
+            return mission.Title ?? "Миссия";
         if (mission.MissionType == MissionType.Delivery &&
             !string.IsNullOrWhiteSpace(mission.TargetPlanetId) &&
             !string.IsNullOrWhiteSpace(mission.TargetSystemId))
@@ -30,6 +32,7 @@ public static class MissionUiText
                 return "Доставьте груз «" + item + "» (" + amount + " шт.) на планету " +
                        planet + " системы " + targetSystem + ". Груз займёт " + volume + " ед. в трюме.";
             case MissionType.Recon:
+                if (!string.IsNullOrEmpty(mission.TrainingReconObjectId)) return mission.Description;
                 return "Галактики ведёт войну, и ей нужна помощь. " +
                        "Просканируйте " + ShipCount(Math.Max(0, mission.Objective?.RequiredAmount ?? 0)) +
                        " в системе " + targetSystem + ".";
@@ -98,6 +101,8 @@ public static class MissionUiText
                 return "Летите на планету " + PlanetName(config, mission.TargetPlanetId) +
                        " системы " + SystemName(config, mission.TargetSystemId) + ".";
             case MissionType.Recon:
+                if (!string.IsNullOrEmpty(mission.TrainingReconObjectId))
+                    return "Приблизьтесь к неизвестному аппарату для сканирования.";
                 if (IsReconSurveying(mission, player))
                     return "Просканируйте " + ShipCount(Math.Max(0, mission.Objective.RequiredAmount)) +
                            ". Информация получена " +
@@ -136,6 +141,8 @@ public static class MissionUiText
                     : "Новые навигационные данные помогут нам всем открыть новый прямой маршрут в систему " +
                       targetSystem + ". Заберите свою награду";
             case MissionType.Recon:
+                if (!string.IsNullOrEmpty(mission.TrainingReconObjectId))
+                    return "Данные об аппарате получены. Передадим их учёным. Заберите награду.";
                 return "Новые разведданные помогут нам лучше подготовиться к освобождению системы " +
                        targetSystem + ". Заберите свою награду";
             case MissionType.Delivery:

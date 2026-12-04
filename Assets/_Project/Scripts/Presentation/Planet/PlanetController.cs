@@ -207,6 +207,8 @@ public class PlanetController : CustomMonoBehaviour
         _stationVisits = Bootstrapper.Instance.ServiceRegistry.Get<IStationVisitService>();
         if (backgroundImage != null) _planetBackgroundColor = backgroundImage.color;
         CreateResearchPanel();
+        StartingPathUi.CreateStationPanel(planetRoot, openHangarButton,
+            Bootstrapper.Instance.ServiceRegistry.Get<StartingPathService>());
         BindButtons();
         SubscribeToEvents();
     }

@@ -18,6 +18,8 @@ public sealed class GameTimePauseScopeService : CustomService, IGameTimePauseSco
 
     private bool _planetSelectedPauseState;
     private bool _pauseWasManuallyChangedInsidePlanetScope;
+    private bool _journalPauseActive;
+    private bool _pauseBeforeJournal;
 
     public GameTimePauseScopeService() : this(
         Bootstrapper.Instance.ServiceRegistry.Get<IGameTimeService>(),
@@ -28,6 +30,24 @@ public sealed class GameTimePauseScopeService : CustomService, IGameTimePauseSco
         _gameTimeService = time;
         _eventBus = events;
         SubscribeToEvents();
+    }
+
+    public void BeginJournalPause()
+    {
+        if (_journalPauseActive || _gameTimeService == null) return;
+        _pauseBeforeJournal = _gameTimeService is GameTimeService time
+            ? time.IsPauseRequested
+            : _gameTimeService.IsPaused;
+        _journalPauseActive = true;
+        SetPausedInternally(true);
+    }
+
+    public void EndJournalPause(bool restore)
+    {
+        if (!_journalPauseActive) return;
+        _journalPauseActive = false;
+        if (restore && _activeScope == PauseScope.None)
+            SetPausedInternally(_pauseBeforeJournal);
     }
 
     private void SubscribeToEvents()
@@ -87,7 +107,7 @@ public sealed class GameTimePauseScopeService : CustomService, IGameTimePauseSco
 
         if (!_hasSavedPauseState)
         {
-            _savedPauseState = _gameTimeService.IsPaused;
+            _savedPauseState = _journalPauseActive ? _pauseBeforeJournal : _gameTimeService.IsPaused;
             _hasSavedPauseState = true;
         }
 
@@ -120,7 +140,9 @@ public sealed class GameTimePauseScopeService : CustomService, IGameTimePauseSco
 
         bool pauseStateToRestore = GetPauseStateToRestore();
 
-        SetPausedInternally(pauseStateToRestore);
+        if (_journalPauseActive)
+            _pauseBeforeJournal = pauseStateToRestore;
+        SetPausedInternally(_journalPauseActive || pauseStateToRestore);
 
         ResetScopeState();
 

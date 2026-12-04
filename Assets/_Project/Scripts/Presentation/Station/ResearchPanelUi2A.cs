@@ -21,13 +21,26 @@ public static class ResearchPanelUi2A
     {
         var image = Rect(parent, name).gameObject.AddComponent<Image>(); image.color = color; image.raycastTarget = false; return image;
     }
+    public static Image Popup(Transform parent, string name)
+    {
+        var image = Picture(parent, name, new Color(.035f, .075f, .12f, .98f));
+        var frame = Resources.Load<Sprite>("UI/ui_modal_bg");
+        if (frame == null) return image;
+
+        image.sprite = frame;
+        image.type = Image.Type.Sliced;
+        image.pixelsPerUnitMultiplier = 6f;
+        image.color = new Color(.78f, .86f, 1f);
+        return image;
+    }
+
     public static TMP_Text Text(Transform parent, TMP_Text template, string name, string value)
     {
         var text = Rect(parent, name).gameObject.AddComponent<TextMeshProUGUI>();
         StationPanelStyle2A.CopyTypography(template, text);
         text.fontSize = 32; text.enableAutoSizing = true; text.fontSizeMin = 26; text.fontSizeMax = 32;
         text.fontStyle = FontStyles.Normal; text.color = Color.white; text.raycastTarget = false;
-        text.alignment = TextAlignmentOptions.Left; text.SetText(value);
+        text.SetText(value);
         UiReadability2A.Register(text); return text;
     }
     public static Button Button(Transform parent, TMP_Text template, string name, string label, out TMP_Text text)

@@ -58,9 +58,7 @@ internal sealed class EquipmentInfoWindow2A
         _infoPicture.gameObject.AddComponent<LayoutElement>().preferredHeight = 280;
         _infoText = ResearchPanelUi2A.Text(content, template, "EquipmentInfo", string.Empty);
         _infoText.gameObject.AddComponent<LayoutElement>();
-        _infoText.alignment = TextAlignmentOptions.Center;
-        _infoText.enableAutoSizing = false;
-        _infoText.textWrappingMode = TextWrappingModes.Normal;
+        StationPanelStyle2A.StylePopupBody(_infoText, fitText: false);
         _infoText.overflowMode = TextOverflowModes.Overflow;
 
         _infoDurabilityTrack = ResearchPanelUi2A.Picture(_infoWindow, "DurabilityTrack", MissionPanelStyle2A.Workspace);

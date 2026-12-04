@@ -619,6 +619,7 @@ public sealed class SystemNpcBehaviorService : CustomService, ISystemNpcBehavior
 
     public void AssignBehavior(SystemNpcRuntimeState npc, int currentTick)
     {
+        if (npc?.IsTraining == true) return;
         AssignBehavior(
             npc,
             currentTick,
@@ -763,6 +764,7 @@ public sealed class SystemNpcBehaviorService : CustomService, ISystemNpcBehavior
 
     private void TickActiveBehavior(SystemNpcRuntimeState npc, int currentTick)
     {
+        if (npc?.IsTraining == true) return;
         switch (npc.CurrentBehavior)
         {
             case SystemNpcBehaviorType.StayOnPlanetForDays:

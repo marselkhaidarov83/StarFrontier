@@ -6,7 +6,7 @@ public enum PlayerAnalyticsAction
     Refuel, Repair, MissionAccept, MissionComplete, MissionFail, MissionReward,
     CombatStarted, CombatVictory, CombatDefeat, PlayerDestroyed, GovernmentReward,
     FirstLaunch, LootCollect, ShipUpgrade, TargetSelection, CargoOverload,
-    FirstSessionStage, FirstSessionReport
+    FirstSessionStage, FirstSessionReport, StartingPathStepStarted, StartingPathStepCompleted
 }
 
 // Deliberately flat and closed: never serialize PlayerState, messages, names or SDK identifiers.

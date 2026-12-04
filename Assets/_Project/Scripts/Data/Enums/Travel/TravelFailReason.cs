@@ -11,5 +11,6 @@
         TargetSystemIsCurrent = 7,
         CargoOverloaded = 8,
         FuelTankNotInstalled = 9,
-        EngineNotInstalled = 10
+        EngineNotInstalled = 10,
+        StartingBaseRequired = 11
     }

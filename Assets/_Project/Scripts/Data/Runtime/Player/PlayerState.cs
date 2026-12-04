@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 [Serializable]
@@ -27,6 +28,9 @@ public class PlayerState
      */
     public int Diamonds =
         0;
+
+    public StartingPathState StartingPath;
+    public List<FlightJournalMessage> FlightJournal = new();
 
     public string CurrentSystemId;
 

@@ -1574,6 +1574,7 @@ public sealed class SystemNpcPopulationService : CustomService, ISystemNpcPopula
     {
         return system != null && IsEnemySystem(system) &&
             _gameSessionService.State?.Galaxy != null &&
+            _gameSessionService.State.Galaxy.Systems?.Exists(state => state?.SystemId == system.Id && state.ProtectedFromFactionWar) != true &&
             !_gameSessionService.State.Galaxy.HasActiveInvasionForTarget(system.Id);
     }
 

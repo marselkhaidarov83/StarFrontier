@@ -9,6 +9,12 @@ public sealed class DebugSettings : MonoBehaviour
     [Tooltip("Показывает или скрывает отладочный интерфейс в Android/iOS-сборке.")]
     public bool showDebugOverlayInMobileBuild = false;
 
+    [SerializeField, InspectorName("Показывать SF REC")]
+    [Tooltip("Показывает кнопку записи боя в Unity Editor и Development Build при включённом Mobile Test Mode.")]
+    private bool showCombatRecorder;
+
+    public bool ShowCombatRecorder => mobileTestMode && showCombatRecorder;
+
     [Header("Mobile Test")]
     [Tooltip("Общий выключатель всех настроек DebugSettings: интерфейса, тестовой новой игры, годмода, NPC и войны. При выключении игра использует обычные конфиги. Сохранения не перезаписываются.")]
     public bool mobileTestMode = false;

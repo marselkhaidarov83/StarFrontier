@@ -541,7 +541,7 @@ public sealed class SystemSpaceLootService : CustomService
     {
         arrived = false;
         SpaceLootRuntimeState loot = Find(lootId);
-        if (npc == null || loot == null || npc.CurrentSystemId != loot.SystemId ||
+        if (npc == null || loot == null || StartingPathService.IsTrainingTrophy(lootId) || npc.CurrentSystemId != loot.SystemId ||
             (!string.IsNullOrEmpty(loot.PullCollectorId) &&
              loot.PullCollectorId != npc.RuntimeNpcId))
             return false;
@@ -647,6 +647,8 @@ public sealed class SystemSpaceLootService : CustomService
             return false;
         }
         Remove(lootId);
+        if (Bootstrapper.Instance.ServiceRegistry.TryGet<StartingPathService>(out var path))
+            path.ObserveTrainingTrophy(lootId);
         if (_inventoryService.GetFreeCargo() < 0)
         {
             _travelService.CancelTravel();
@@ -662,7 +664,7 @@ public sealed class SystemSpaceLootService : CustomService
     {
         error = null;
         SpaceLootRuntimeState loot = Find(lootId);
-        if (npc == null || loot == null || npc.CurrentSystemId != loot.SystemId ||
+        if (npc == null || loot == null || StartingPathService.IsTrainingTrophy(lootId) || npc.CurrentSystemId != loot.SystemId ||
             (loot.PullCollectorId != null && loot.PullCollectorId != npc.RuntimeNpcId))
         {
             error = "Трофей недоступен";
@@ -795,7 +797,7 @@ public sealed class SystemSpaceLootService : CustomService
 
     public bool ApplyDamage(string lootId, int damage)
     {
-        if (damage <= 0 || string.IsNullOrWhiteSpace(lootId))
+        if (damage <= 0 || string.IsNullOrWhiteSpace(lootId) || StartingPathService.IsTrainingTrophy(lootId))
             return false;
 
         for (int i = 0; i < _loot.Count; i++)
@@ -884,7 +886,7 @@ public sealed class SystemSpaceLootService : CustomService
                 if (!collectorStillPursues)
                     drop.PullCollectorId = null;
             }
-            if (drop == null || drop.SystemId != systemId || IsPlayerNearby(drop) ||
+            if (drop == null || StartingPathService.IsTrainingTrophy(drop.LootId) || drop.SystemId != systemId || IsPlayerNearby(drop) ||
                 !string.IsNullOrEmpty(drop.PullCollectorId))
                 continue;
 

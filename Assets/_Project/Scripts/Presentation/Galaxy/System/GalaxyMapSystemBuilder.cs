@@ -1163,6 +1163,10 @@ public class GalaxyMapSystemBuilder : CustomMonoBehaviour
     {
         switch (result)
         {
+            case TravelFailReason.StartingBaseRequired:
+                ShowMessage(StartingPathUi.BaseRequired);
+                break;
+
             case TravelFailReason.EngineNotInstalled:
                 ShowMessage(ShipLoadoutRules.EngineNotInstalledMessage);
                 break;

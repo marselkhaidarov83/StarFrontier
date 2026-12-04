@@ -8,6 +8,14 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
 {
     private readonly IGameSessionService _session;
     private readonly IConfigService _config;
+    private static StartingPathService StartingPath
+    {
+        get
+        {
+            var registry = Bootstrapper.Instance?.ServiceRegistry;
+            return registry != null && registry.TryGet<StartingPathService>(out var path) ? path : null;
+        }
+    }
     private readonly IInventoryService _inventory;
     private readonly SimpleEventBus _events;
     private bool _committing;
@@ -153,6 +161,7 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
             _advancing = true;
             try { CatchUp(market, profile); }
             finally { _advancing = false; }
+            AddMissingTutorialUpgradeOffers(market, profile);
         }
         return market != null;
     }
@@ -181,7 +190,8 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
         if (entry == null) return 0;
         int stock = Stock(market, itemId)?.Quantity ?? 0;
         // Sale quote includes the incoming unit. The reverse trade uses the same marginal price.
-        return MarketEconomyRules.Price(entry, buy ? stock : (int)Math.Min(int.MaxValue, (long)stock + 1));
+        int price = MarketEconomyRules.Price(entry, buy ? stock : (int)Math.Min(int.MaxValue, (long)stock + 1));
+        return buy ? price : (int)Math.Min(int.MaxValue, StartingPath?.QuoteTutorialSale(itemId, 1, price) ?? price);
     }
     public long GetTotalPrice(string itemId, int quantity, bool buy)
     {
@@ -193,7 +203,8 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
         var entry = Entry(profile, id);
         var stock = Stock(market, id);
         if (entry == null || stock == null || quantity <= 0) return 0;
-        return MarketEconomyRules.TotalPrice(entry, stock.Quantity, quantity, buy);
+        long total = MarketEconomyRules.TotalPrice(entry, stock.Quantity, quantity, buy);
+        return buy ? total : StartingPath?.QuoteTutorialSale(id, quantity, total) ?? total;
     }
     public int GetMaximumTradeQuantity(string itemId, bool buy, bool warehouse = false)
     {
@@ -219,6 +230,8 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
         var stock = Stock(market, itemId);
         long total = Quote(market, profile, itemId, quantity, buy);
         if (price <= 0 || total > int.MaxValue || stock == null || Entry(profile, itemId) == null) return false;
+        if ((StartingPath?.ValidateTutorialTrade(itemId, quantity, total, buy, warehouse) ?? EconomyErrorCode.None) != EconomyErrorCode.None)
+            return false;
         return buy ? stock.Quantity >= quantity && State.Player.Credits >= total && (warehouse ? CanAddStorage(market, itemId, quantity) : _inventory.CanAddItem(itemId, quantity))
             : (warehouse ? market.PersonalStorage : Ship.Cargo).GetTradeableQuantity(itemId) >= quantity && (long)State.Player.Credits + total <= int.MaxValue && (long)stock.Quantity + quantity <= int.MaxValue;
     }
@@ -245,6 +258,8 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
         long total = Quote(market, profile, itemId, quantity, buy);
         if (price <= 0 || stock == null || Entry(profile, itemId) == null) return Fail(EconomyErrorCode.PriceNotFound);
         if (total > int.MaxValue || (!buy && ((long)State.Player.Credits + total > int.MaxValue || (long)stock.Quantity + quantity > int.MaxValue))) return Fail(EconomyErrorCode.ValueOverflow);
+        var tutorialError = StartingPath?.ValidateTutorialTrade(itemId, quantity, total, buy, warehouse) ?? EconomyErrorCode.None;
+        if (tutorialError != EconomyErrorCode.None) return Fail(tutorialError);
         if (buy && stock.Quantity < quantity) return Fail(EconomyErrorCode.NotEnoughMarketStock);
         if (buy && State.Player.Credits < total) return Fail(EconomyErrorCode.NotEnoughCredits);
         if (buy && !(warehouse ? CanAddStorage(market, itemId, quantity) : _inventory.CanAddItem(itemId, quantity))) return Fail(EconomyErrorCode.NotEnoughCargoSpace);
@@ -254,11 +269,13 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
         {
             var cargo = warehouse ? market.PersonalStorage : Ship.Cargo;
             bool changed;
+            SystemNpcWeaponRuntimeState purchasedComponent = null;
             if (component != null)
             {
                 Ship.CargoEquipment ??= new List<SystemNpcWeaponRuntimeState>();
                 var equipment = warehouse ? market.PersonalEquipment : Ship.CargoEquipment;
-                equipment.Add(SystemNpcWeaponRuntimeState.NewComponent(component, Guid.NewGuid().ToString("N")));
+                purchasedComponent = SystemNpcWeaponRuntimeState.NewComponent(component, Guid.NewGuid().ToString("N"));
+                equipment.Add(purchasedComponent);
                 changed = true;
             }
             else changed = buy ? (warehouse ? cargo.AddLootItem(itemId, quantity) : cargo.AddItem(itemId, quantity, Ship.CargoCapacity)) : cargo.RemoveItem(itemId, quantity);
@@ -268,6 +285,8 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
             market.Revision++;
             market.Receipts.Add(new MarketTransactionReceipt { OperationId = operationId, Intent = intent, TotalPrice = (int)total, Quantity = quantity });
             Log("TRADE", market, intent + " | Total=" + total + " | Operation=" + operationId);
+            StartingPath?.ObserveCommodityTrade(itemId, quantity, (int)total, buy, warehouse);
+            if (purchasedComponent != null) StartingPath?.ObserveEquipmentTrade(purchasedComponent, true, warehouse);
             Notify("market_trade");
             return EconomyOperationResult.Completed(buy ? -(int)total : (int)total, itemId, quantity);
         }
@@ -522,7 +541,8 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
         int basePrice = buy ? listing.NewPrice : EquipmentBasePrice(profile, equipment);
         int price = MarketEconomyRules.EquipmentSellPrice(basePrice, equipment.CurrentDurability, equipment.MaximumDurability);
         if (!HasEquipmentConfig(equipment) || price <= 0) return false;
-        if (buy && (State.Player.Credits < price || (!warehouse && !CanCarryEquipment(equipment))))
+        if (buy && (State.Player.Credits < price || (!warehouse &&
+            (!CanCarryEquipment(equipment) || StartingPath?.CanBuyTutorialUpgrade(price) == false))))
         { reason = "NotEnoughCreditsOrCargo"; return false; }
         if (!buy && ((long)State.Player.Credits + price > int.MaxValue || market.Equipment.Any(x => x?.Equipment?.InstanceId == instanceId))) return false;
         _committing = true;
@@ -544,6 +564,7 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
             market.Receipts.Add(new MarketTransactionReceipt { OperationId = operationId, Intent = intent, TotalPrice = price, Quantity = 1 });
             reason = string.Empty;
             Log("EQUIPMENT", market, intent + " | Total=" + price);
+            StartingPath?.ObserveEquipmentTrade(equipment, buy, warehouse);
             Notify("market_equipment");
             return true;
         }
@@ -568,7 +589,8 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
         if (buy && (IsEnemyEquipment(item) || !ValidEquipmentRule(EquipmentRule(profile, item), MarketLevel))) return false;
         int price = EquipmentPrice(item, buy);
         if (price <= 0) return false;
-        return buy ? State.Player.Credits >= price && (warehouse || CanCarryEquipment(item))
+        return buy ? State.Player.Credits >= price &&
+            (warehouse || (CanCarryEquipment(item) && StartingPath?.CanBuyTutorialUpgrade(price) != false))
             : EquipmentBasePrice(profile, item) > 0 && (long)State.Player.Credits + price <= int.MaxValue;
     }
     public bool CanTransfer(string id, bool equipment, bool toWarehouse, int quantity)

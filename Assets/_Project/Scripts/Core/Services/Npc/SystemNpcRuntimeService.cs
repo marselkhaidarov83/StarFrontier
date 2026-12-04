@@ -156,7 +156,7 @@ public sealed class SystemNpcRuntimeService : CustomService, ISystemNpcRuntimeSe
         if (!TryGetNpc(runtimeNpcId, out SystemNpcRuntimeState npc))
             return default;
 
-        if (!npc.IsAlive)
+        if (!npc.IsAlive || (npc.IsTraining && (!npc.TrainingCombatant || (!killedByPlayer && !damagedByPlayer))))
             return default;
 
         int hullBefore = npc.CurrentHull;
@@ -184,7 +184,7 @@ public sealed class SystemNpcRuntimeService : CustomService, ISystemNpcRuntimeSe
             _eventBus.Publish(new SystemNpcDeathConfirmedEvent2A(
                 npc.RuntimeNpcId, npc.NpcType, npc.CurrentSystemId));
 
-        if (Bootstrapper.Instance.ServiceRegistry.TryGet<SystemSpaceLootService>(out var spaceLoot))
+        if (!npc.IsTraining && Bootstrapper.Instance.ServiceRegistry.TryGet<SystemSpaceLootService>(out var spaceLoot))
             NpcLootProcessor.ProcessDamage(npc, hullBefore, shieldBefore, GetCurrentQuantTick(),
                 Bootstrapper.Instance.ServiceRegistry.Get<IConfigService>(), spaceLoot);
 
@@ -192,8 +192,10 @@ public sealed class SystemNpcRuntimeService : CustomService, ISystemNpcRuntimeSe
         {
             npc.WasDamagedByPlayer = true;
 
-            if (npc.IsPirate)
+            if (npc.IsPirate || npc.IsTraining)
                 npc.IsAggressiveToPlayer = true;
+            if (npc.IsTraining && npc.TrainingCombatant && npc.IsAlive)
+                npc.CurrentBehavior = SystemNpcBehaviorType.EngageEnemies;
         }
 
         _eventBus.Publish(new SystemNpcDamagedEvent(
@@ -264,7 +266,7 @@ public sealed class SystemNpcRuntimeService : CustomService, ISystemNpcRuntimeSe
     {
         npc.WasKilledByPlayer = killedByPlayer;
         npc.DestroyedAtTick = GetCurrentQuantTick();
-        npc.NextRespawnTick = ScheduleRespawn(npc);
+        npc.NextRespawnTick = npc.IsTraining ? 0 : ScheduleRespawn(npc);
 
         if (npc.IsEnemy && killedByPlayer && Bootstrapper.Instance.ServiceRegistry.TryGet<IMissionService>(out var missions))
             missions.RecordBattleKill(npc.RuntimeNpcId + ":" + npc.DestroyedAtTick, npc.CurrentSystemId);

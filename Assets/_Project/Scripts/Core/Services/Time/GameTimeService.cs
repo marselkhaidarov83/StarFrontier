@@ -53,6 +53,7 @@ public sealed class GameTimeService : CustomService, IGameTimeService
 
     public int CurrentQuantTick => State.CurrentQuantTick;
     public bool IsPaused => State.IsPaused;
+    internal bool IsPauseRequested => IsPaused || _pauseAfterCurrentTick;
     public float SimulationTimeSeconds => State.SimulationTimeSeconds;
     public float DelayTime => State.SecondsPerDayTimeout;
     public static float SecondsPerDay => GameTimeState.SecondsPerDay;

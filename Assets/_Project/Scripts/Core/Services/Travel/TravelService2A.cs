@@ -273,6 +273,8 @@ public sealed class TravelService2A :
         string fromSystemId,
         string toSystemId)
     {
+        if (StartingPathState.IsBeforeShipGrant(_gameSessionService.State?.Player))
+            return TravelFailReason.StartingBaseRequired;
         if (PlayerCargoOverload2A.IsOverloaded())
             return TravelFailReason.CargoOverloaded;
         if (string.IsNullOrWhiteSpace(

@@ -404,6 +404,7 @@ public class Bootstrapper : CustomMonoBehaviour
         RegisterService<IContinueGameService, ContinueGameService>();
         RegisterService<INewGameService, NewGameService>();
         RegisterService<IMissionService, MissionService>();
+        var startingPath = RegisterService<StartingPathService, StartingPathService>();
         var missionTracker = RegisterService<IMissionTracker, MissionTracker>();
         RegisterService<IPlanetGovernmentMissionService, PlanetGovernmentMissionService>();
 
@@ -417,6 +418,7 @@ public class Bootstrapper : CustomMonoBehaviour
         _tickService.Register(_playerControlService, TickOrder.PlayerControl);
         _tickService.Register(_shipMovementService, TickOrder.ShipMovement);
         _tickService.Register((ITickable)missionTracker, TickOrder.Targeting);
+        _tickService.Register(startingPath, TickOrder.Targeting);
         _tickService.Register(_interactionService, TickOrder.Interaction);
 
         RegisterService<IGameTimePauseScopeService, GameTimePauseScopeService>();

@@ -88,7 +88,8 @@ public sealed class EnemySpawnService :
         GalaxyRuntimeState galaxyState =
             GetGalaxyState();
 
-        if (galaxyState == null)
+        if (galaxyState == null || galaxyState.Systems?.Exists(state =>
+            state?.SystemId == targetSystem.Id && state.ProtectedFromFactionWar) == true)
             return false;
 
         InvasionState invasion = galaxyState.Invasions.Find(item =>
@@ -342,7 +343,8 @@ public sealed class EnemySpawnService :
         GalaxyRuntimeState galaxyState =
             GetGalaxyState();
 
-        if (galaxyState == null)
+        if (galaxyState == null || galaxyState.Systems?.Exists(state =>
+            state?.SystemId == targetSystem.Id && state.ProtectedFromFactionWar) == true)
             return false;
 
         InvasionState invasion = galaxyState.Invasions.Find(item =>

@@ -67,14 +67,16 @@ public static class GalaxyRuntimeStateFactory
                 if (systemConfig.Station != null && string.IsNullOrWhiteSpace(systemConfig.Station.Id))
                     throw new System.InvalidOperationException("Station ID is empty: " + systemConfig.Id);
 
+                bool protectedFromWar = !mobileTestMode && sectorConfig.ProtectedFromFactionWar;
                 bool isEnemyAtStart =
-                    mobileTestMode
+                    !protectedFromWar && (mobileTestMode
                         ? sectorIndex >= System.Math.Max(0, alliedSectorCount)
-                        : sectorConfig.IsEnemyAtStart;
+                        : sectorConfig.IsEnemyAtStart);
 
                 StarSystemRuntimeState systemState = new StarSystemRuntimeState
                 {
                     SystemId = systemConfig.Id,
+                    ProtectedFromFactionWar = protectedFromWar,
                     StationStateVersion = StationLifecycleRules.SchemaVersion,
                     Station = StationLifecycleRules.Create(systemConfig.Station),
                     IsDiscovered = !mobileTestMode || sectorState.IsUnlocked || systemConfig.IsStartSystem,

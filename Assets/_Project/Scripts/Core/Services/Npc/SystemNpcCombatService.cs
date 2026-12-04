@@ -68,7 +68,7 @@ public sealed partial class SystemNpcCombatService : CustomService, ISystemNpcCo
         SystemNpcRuntimeState shooter,
         GalaxyCombatTarget target)
     {
-        if (shooter == null)
+        if (shooter == null || shooter.IsTraining)
             return;
 
         if (target.TargetType != CombatTargetType.Player)
@@ -946,18 +946,32 @@ public sealed partial class SystemNpcCombatService : CustomService, ISystemNpcCo
         );
     }
 
+    private bool CanResolveTrainingAttack(string shooterId)
+    {
+        if (!StartingPathService.IsTrainingDroneId(shooterId)) return true;
+        return _runtimeService.TryGetNpc(shooterId, out var drone) && drone.IsAlive && drone.TrainingCombatant;
+    }
+
+    private CombatDamageResult2A ApplyNpcDamageToPlayer(int damage, string shooterId)
+    {
+        if (!StartingPathService.IsTrainingDroneId(shooterId)) return _playerTargetService.ApplyDamage(damage);
+        return CanResolveTrainingAttack(shooterId) && _playerTargetService is PlayerCombatTargetService player
+            ? player.ApplyDamage(damage, training: true) : default;
+    }
+
     private void ResolvePlayerProjectile(
         GalaxyNpcProjectileRuntimeState projectile,
         ref Vector3 hitPosition,
         ref bool didHit)
     {
-        if (!_playerTargetService.IsPlayerAvailableInSystem(projectile.SystemId))
+        if (!_playerTargetService.IsPlayerAvailableInSystem(projectile.SystemId) ||
+            !CanResolveTrainingAttack(projectile.ShooterNpcId))
             return;
 
         hitPosition = _playerTargetService.GetPlayerPosition();
 
         CombatDamageResult2A damageResult =
-            _playerTargetService.ApplyDamage(projectile.Damage);
+            ApplyNpcDamageToPlayer(projectile.Damage, projectile.ShooterNpcId);
 
         if (damageResult.AppliedDamage <= 0)
             return;
@@ -1108,7 +1122,7 @@ public sealed partial class SystemNpcCombatService : CustomService, ISystemNpcCo
         if (shooter.IsAlly)
             return FindNearestNpcTarget(shooter, SystemNpcType.Enemy);
 
-        if (shooter.IsPirate)
+        if (shooter.IsPirate || shooter.IsTraining)
         {
             if (shooter.IsAggressiveToPlayer)
             {
@@ -1911,7 +1925,7 @@ public sealed partial class SystemNpcCombatService : CustomService, ISystemNpcCo
             " | Progress01=" + wave.Progress01.ToString("F3"));
 
         CombatDamageResult2A damageResult =
-            _playerTargetService.ApplyDamage(wave.Damage);
+            ApplyNpcDamageToPlayer(wave.Damage, wave.ShooterNpcId);
 
         PublishDamagePopup(
             CombatTargetType.Player,
@@ -2841,8 +2855,9 @@ public sealed partial class SystemNpcCombatService : CustomService, ISystemNpcCo
         }
         if (beam.TargetType == CombatTargetType.Player)
         {
+            if (!CanResolveTrainingAttack(beam.ShooterNpcId)) return;
             CombatDamageResult2A damageResult =
-                _playerTargetService.ApplyDamage(damage);
+                ApplyNpcDamageToPlayer(damage, beam.ShooterNpcId);
 
             PublishDamagePopup(
                 CombatTargetType.Player,

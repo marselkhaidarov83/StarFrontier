@@ -19,6 +19,8 @@ public sealed class StationNodeView2A : CustomMonoBehaviour
     private IStationService _stationService;
     private IGameSessionService _stationSession;
     private GameObject _targetMarkerInstance;
+    private Color _normalLabelColor;
+    private bool _labelHighlighted;
 
     public void Initialize(
         StationConfig station,
@@ -67,8 +69,8 @@ public sealed class StationNodeView2A : CustomMonoBehaviour
         }
         if (label != null)
         {
-            label.text =
-                _station.DisplayName;
+            _normalLabelColor = label.color;
+            label.text = _station.DisplayName;
         }
     }
 
@@ -206,6 +208,20 @@ public sealed class StationNodeView2A : CustomMonoBehaviour
                     true);
         }
     }
+    private void LateUpdate()
+    {
+        if (label == null || _station == null) return;
+        var path = _stationSession?.State?.Player?.StartingPath;
+        bool guide = path?.Version == StartingPathState.CurrentVersion &&
+            (path.Step is StartingPathStep.FindRangerBase or StartingPathStep.ReturnToBase) &&
+            path.StationId == _station.Id;
+        if (guide)
+            label.color = Color.Lerp(_normalLabelColor, new Color(.36f, .9f, 1f), .7f + .3f * Mathf.Sin(Time.unscaledTime * 4f));
+        else if (_labelHighlighted)
+            label.color = _normalLabelColor;
+        _labelHighlighted = guide;
+    }
+
     private void OnStationState(StationStateChangedEvent evt) { ApplyRuntimeVisual(); }
     private void OnDestroy() { _stationEvents?.Unsubscribe<StationStateChangedEvent>(OnStationState); }
     private void ApplyRuntimeVisual()

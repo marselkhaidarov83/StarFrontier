@@ -33,6 +33,8 @@ public class GameSessionService : IGameSessionService
         InitializeShipLoadouts();
         InitializeStations(newGame: false);
         InitializeMissionSession();
+        if (Bootstrapper.Instance.ServiceRegistry.TryGet<StartingPathService>(out var startingPath))
+            startingPath.ReconcileFirstDelivery();
         ForcePauseOnSessionOpen();
         InitializeSystemTravelService();
         if (Bootstrapper.Instance.ServiceRegistry.TryGet<IStationVisitService>(out var visit)) visit.InitializeSession();

@@ -1,0 +1,94 @@
+using System;
+using System.Collections.Generic;
+
+public enum StartingPathStep
+{
+    None,
+    FindRangerBase,
+    AdaptLanguage,
+    RegisterCallSign,
+    ReceiveShip,
+    InstallWeapon,
+    FirstDeliveryCompleted,
+    WakeUp,
+    FlyToPoint,
+    ChangeCourse,
+    PanCamera,
+    ReturnCamera,
+    FirstDelivery,
+    BuyTradeCargo,
+    SecondDelivery,
+    SellTradeCargo,
+    AcceptRecon,
+    Recon,
+    AcceptTraining,
+    TrainingCombat,
+    CollectTrainingLoot,
+    ServiceShip,
+    SellTrainingLoot,
+    BuyUpgrade,
+    InstallUpgrade,
+    ReturnToBase,
+    GalaxyBriefing,
+    ClaimSectorMap,
+    FreeFlightBriefing,
+    Completed,
+    ThirdFlight
+}
+
+public enum StartingPathStoryCue
+{
+    Awakening = 1, FirstSignal, StationSighted, StationApproach, FirstContact, Translation,
+    ShipJournal, ShipGranted, FirstAssignment, FirstCargoLoaded, FirstPlanet, FirstPayment,
+    MarketAdvice, SecondAssignment, SecondCargoLoaded, FirstDeparture, GalaxyMap, FirstJump,
+    SecondPayment, TradeProfit, ReconBriefing, ReconObject, ReconReport, TrainingBriefing,
+    TrainingActivated, TrainingShieldDown, TrainingVictory, TrainingAbort, TrophyRecovered,
+    ServiceAdvice, UpgradeAdvice, UpgradeInstalled, ReturnBriefing, SectorBriefing, FreeFlight, AfterOpeningJournal,
+    FlightPracticeComplete
+}
+
+[Serializable]
+public sealed class StartingPathState
+{
+    public const int CurrentVersion = 1;
+    public const string JournalEntry = "31.12 — 23:59:59";
+    public const string JournalUnknownRoute = "Место отправления и назначения неизвестны.";
+
+    public int Version;
+    public bool StoryInitialized;
+    public List<StartingPathStoryCue> PendingStory = new();
+    public List<StartingPathStoryCue> SeenStory = new();
+    public int StoryPage;
+    public bool OpeningJournalOpened;
+    public bool RangerDeparturePending;
+    public StartingPathStep Step;
+    public string StationSystemId;
+    public string StationId;
+    public string WeaponInstanceId;
+    public string FirstDeliveryId;
+    public string SecondDeliveryId;
+    public string ReconId;
+    public int TradeQuantity;
+    public int TradeCost;
+    public int TradeRevenue;
+    public int FirstJumpFuel;
+    public string UpgradeInstanceId;
+    public string TrainingNpcId;
+    public SystemNpcRuntimeState TrainingObject;
+    public UnityEngine.Vector3 TrophyPosition;
+    public int CollectedTrophies;
+    public bool TrainingShieldDown;
+    public int TrainingAttempts;
+    public int TrainingHullBefore;
+    public int TrainingShieldBefore;
+    public bool SectorMapGranted;
+
+    public static bool IsFlightPractice(StartingPathStep step) => step is StartingPathStep.FlyToPoint or
+        StartingPathStep.ChangeCourse or StartingPathStep.ThirdFlight;
+
+    public static bool IsBeforeShipGrant(PlayerState player) =>
+        player?.StartingPath is { Version: CurrentVersion, Step: StartingPathStep.WakeUp or
+            StartingPathStep.FlyToPoint or StartingPathStep.ChangeCourse or StartingPathStep.ThirdFlight or StartingPathStep.PanCamera or
+            StartingPathStep.ReturnCamera or StartingPathStep.FindRangerBase or
+            StartingPathStep.AdaptLanguage or StartingPathStep.RegisterCallSign or StartingPathStep.ReceiveShip };
+}

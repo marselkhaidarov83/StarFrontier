@@ -263,6 +263,10 @@ public sealed class SystemTransitionController2 : CustomMonoBehaviour
     {
         switch (failReason)
         {
+            case TravelFailReason.StartingBaseRequired:
+                ShowMessage(StartingPathUi.BaseRequired, runner);
+                break;
+
             case TravelFailReason.EngineNotInstalled:
                 ShowMessage(ShipLoadoutRules.EngineNotInstalledMessage, runner);
                 break;

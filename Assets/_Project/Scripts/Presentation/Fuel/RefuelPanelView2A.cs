@@ -119,6 +119,7 @@ public sealed class RefuelPanelView2A : MonoBehaviour
         Stretch(_buttonLabel.rectTransform); _buttonLabel.alignment = TextAlignmentOptions.Center;
         _buttonLabel.enableAutoSizing = false; _buttonLabel.fontSize = 24;
         Warning = Text(_left, template, "RefuelWarning", string.Empty); Warning.color = new Color32(239, 183, 126, 255);
+        Warning.alignment = TextAlignmentOptions.TopJustified;
         RefreshLayout();
     }
 

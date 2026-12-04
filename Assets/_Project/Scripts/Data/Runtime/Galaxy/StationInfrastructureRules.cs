@@ -62,7 +62,7 @@ public static class StationInfrastructureRules
     }
 
     public static bool CanCapture(StarSystemRuntimeState system, bool hasMilitary) =>
-        system != null && !hasMilitary && (system.Station == null || system.Station.Level <= 0 || system.Station.IsDestroyed);
+        system != null && !system.ProtectedFromFactionWar && !hasMilitary && (system.Station == null || system.Station.Level <= 0 || system.Station.IsDestroyed);
 
     public static bool CanApplyEffects(StarSystemRuntimeState system) =>
         system?.Station != null && system.Station.IsOperational && !system.Station.ConfigMissing &&

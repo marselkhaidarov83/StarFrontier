@@ -10297,9 +10297,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: b1b0306d5654a4bac9245be25a4b7261, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 72847bb662414a34a2fca7a9bce10e71, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -10438,7 +10438,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: fa1f94410859e47509233af6e24bce73, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 49558aebfc9e4534a4ce9ff5742261b6, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -15390,9 +15390,11 @@ MonoBehaviour:
   _debugStop: 1
   systemMapHUDRoot: {fileID: 1614100114}
   systemMapRightBottomHUDRoot: {fileID: 1021507073}
+  tutorialTopHud: {fileID: 2118238605}
   openGalaxyButton: {fileID: 985385315}
   openSystemObjectsButton: {fileID: 2100160004}
-  missionButtonSprite: {fileID: 21300000, guid: 1b2cd40e552f4a94809e0a9a7d88e4c1, type: 3}
+  missionButtonSprite: {fileID: 21300000, guid: 2a7c2ce1267847b890b058fde75e4f40, type: 3}
+  flightJournalButtonSprite: {fileID: 21300000, guid: 6aa2fa58e0c34d4a861ca134ed949837, type: 3}
 --- !u!1 &1615452244
 GameObject:
   m_ObjectHideFlags: 0

@@ -150,7 +150,9 @@ public sealed class SystemNpcRuntimeState
     public bool IsEnemy => NpcType == SystemNpcType.Enemy;
     public bool IsAlly => NpcType == SystemNpcType.Ally;
     public bool IsPirate => NpcType == SystemNpcType.Pirate;
-    public bool IsHostileToPlayer => IsEnemy || IsPirate;
+    public bool IsTraining => NpcType == SystemNpcType.Training;
+    public bool TrainingCombatant;
+    public bool IsHostileToPlayer => IsEnemy || IsPirate || (IsTraining && TrainingCombatant);
 
     public bool IsInSystem(string systemId)
     {

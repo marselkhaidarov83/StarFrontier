@@ -6,26 +6,28 @@ public class SystemMapHUDController : CustomMonoBehaviour
     [Header("Screen Roots")]
     [SerializeField] private GameObject systemMapHUDRoot;
     [SerializeField] private GameObject systemMapRightBottomHUDRoot;
+    [SerializeField] private RectTransform tutorialTopHud;
 
     [Header("Objects")]
     [SerializeField] private Button openGalaxyButton;
     [SerializeField] private Button openSystemObjectsButton;
     [SerializeField] private Sprite missionButtonSprite;
+    [SerializeField] private Sprite flightJournalButtonSprite;
 
     private SimpleEventBus eventBus;
     private IGameStateMachine gameStateMachine;
-    private IConfigService configService;
     private IGameSessionService gameSessionService;
 
     private SystemMissionPanel2A _missionPanel;
+    private SystemFlightJournal2A _flightJournal;
     private SystemStationPanel2A _stationPanel;
 
     public void Initialize()
     {
         eventBus = Bootstrapper.Instance.ServiceRegistry.Get<SimpleEventBus>();
         gameStateMachine = Bootstrapper.Instance.ServiceRegistry.Get<IGameStateMachine>();
-        configService = Bootstrapper.Instance.ServiceRegistry.Get<IConfigService>();
         gameSessionService = Bootstrapper.Instance.ServiceRegistry.Get<IGameSessionService>();
+        var startingPath = Bootstrapper.Instance.ServiceRegistry.Get<StartingPathService>();
         SubscribeToEvents();
         BindButtons();
         if (openGalaxyButton != null)
@@ -34,10 +36,15 @@ public class SystemMapHUDController : CustomMonoBehaviour
             if (_missionPanel == null)
                 _missionPanel = gameObject.AddComponent<SystemMissionPanel2A>();
             _missionPanel.Initialize(openGalaxyButton, missionButtonSprite);
+            _flightJournal = GetComponent<SystemFlightJournal2A>() ?? gameObject.AddComponent<SystemFlightJournal2A>();
+            _flightJournal.Initialize(openGalaxyButton, flightJournalButtonSprite, systemMapHUDRoot,
+                gameSessionService, eventBus, startingPath,
+                Bootstrapper.Instance.ServiceRegistry.Get<IGameTimePauseScopeService>());
         }
         _stationPanel = GetComponent<SystemStationPanel2A>() ?? gameObject.AddComponent<SystemStationPanel2A>();
         _stationPanel.Initialize();
-        RefreshSunButtonIcon();
+        if (openGalaxyButton != null)
+            StartingPathUi.CreateFlightPrompt(systemMapHUDRoot, openGalaxyButton, startingPath, tutorialTopHud);
         SetSystemHudVisible(false);
 
         if (IsDebug())
@@ -99,7 +106,6 @@ public class SystemMapHUDController : CustomMonoBehaviour
 
     private void OnSystemEntered(StarSystemEnteredEvent evt)
     {
-        RefreshSunButtonIcon(evt.SystemId);
         SetSystemHudVisible(true);
 
         if (IsDebug())
@@ -110,7 +116,6 @@ public class SystemMapHUDController : CustomMonoBehaviour
 
     private void OnExitMapChanged(ExitMapChangedEvent evt)
     {
-        RefreshSunButtonIcon();
         SetSystemHudVisible(true);
     }
 
@@ -137,6 +142,8 @@ public class SystemMapHUDController : CustomMonoBehaviour
 
     private void SetSystemHudVisible(bool visible)
     {
+        if (!visible) _flightJournal?.Close();
+
         if (systemMapHUDRoot != null)
             systemMapHUDRoot.SetActive(visible);
 
@@ -164,26 +171,6 @@ public class SystemMapHUDController : CustomMonoBehaviour
         if (openSystemObjectsButton != null)
             openSystemObjectsButton.onClick.RemoveListener(OnOpenSystemObjectsClicked);
     }    
-
-    private void RefreshSunButtonIcon(string systemId = null)
-    {
-        if (openSystemObjectsButton == null || configService == null)
-            return;
-
-        if (string.IsNullOrWhiteSpace(systemId))
-            systemId = gameSessionService?.State?.Player?.CurrentSystemId;
-
-        StarSystemConfig system = configService.GetStarSystemConfigById(systemId);
-        Image image = openSystemObjectsButton.targetGraphic as Image;
-        if (image == null)
-            image = openSystemObjectsButton.GetComponent<Image>();
-        if (image == null)
-            return;
-
-        image.sprite = system?.Sun?.SunSprite;
-        image.preserveAspect = true;
-        image.enabled = image.sprite != null;
-    }
 
     private void OnOpenSystemObjectsClicked()
     {

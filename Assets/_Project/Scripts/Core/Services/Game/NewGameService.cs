@@ -133,6 +133,9 @@ public class NewGameService : CustomService, INewGameService
         PlayerPrefs.DeleteKey(SystemCameraConfig.LocalZoomPreferenceKey);
         PlayerPrefs.Save();
         _gameSessionService.StartNewSession(save);
+        if (save.Player.StartingPath != null)
+            PlayerAnalyticsSafe.Track(PlayerAnalyticsAction.StartingPathStepStarted, true,
+                contentId: save.Player.StartingPath.Step.ToString());
         if (Bootstrapper.Instance.ServiceRegistry.TryGet<SystemSpaceLootService>(
                 out SystemSpaceLootService spaceLootService))
             spaceLootService.Clear();

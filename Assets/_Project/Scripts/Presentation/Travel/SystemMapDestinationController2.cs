@@ -122,6 +122,7 @@ public sealed class SystemMapDestinationController2 : CustomMonoBehaviour
             _simpleEventBus.Subscribe<RouteExitMapChangedEvent>(OnRouteExitMapChanged);
             _simpleEventBus.Subscribe<PlanetSelectedEvent>(OnPlanetSelected);
             _simpleEventBus.Subscribe<StationSelectedEvent>(OnStationSelected);
+            _simpleEventBus.Subscribe<DestinationSelectedEvent>(OnStationDestinationSelected);
             _simpleEventBus.Subscribe<SystemTravelCancelledEvent>(OnTravelCancelled);
             _simpleEventBus.Subscribe<SystemTravelCompletedEvent>(OnTravelCompleted);
             _simpleEventBus.Subscribe<TargetChangedEvent2A>(OnTargetChanged);
@@ -138,6 +139,7 @@ public sealed class SystemMapDestinationController2 : CustomMonoBehaviour
             _simpleEventBus.Unsubscribe<RouteExitMapChangedEvent>(OnRouteExitMapChanged);
             _simpleEventBus.Unsubscribe<PlanetSelectedEvent>(OnPlanetSelected);
             _simpleEventBus.Unsubscribe<StationSelectedEvent>(OnStationSelected);
+            _simpleEventBus.Unsubscribe<DestinationSelectedEvent>(OnStationDestinationSelected);
             _simpleEventBus.Unsubscribe<SystemTravelCancelledEvent>(OnTravelCancelled);
             _simpleEventBus.Unsubscribe<SystemTravelCompletedEvent>(OnTravelCompleted);
             _simpleEventBus.Unsubscribe<TargetChangedEvent2A>(OnTargetChanged);
@@ -235,26 +237,27 @@ public sealed class SystemMapDestinationController2 : CustomMonoBehaviour
         _selectedPlanetData = null;
 
         StationConfig stationData = evt.Station;
-        if (Bootstrapper.Instance.ServiceRegistry.Get<IGameSessionService>().State?.Player?.CurrentStationId == stationData.Id)
+        var player = _gameSessionService?.State?.Player;
+        if (player?.CurrentStationId == stationData.Id)
             return;
 
-        _systemTravelService.SetStationDestination(
-            stationData);
-
-        Vector3 position =
-            new Vector3(
-                stationData.LocalOffset.x,
-                stationData.LocalOffset.y,
-                0f);
-
-        if (markerController != null)
-        {
-            markerController.ShowStationDestination(
-                position,
-                stationData);
-        }
+        var path = player?.StartingPath;
+        bool awaitingDeparture = path is { Version: StartingPathState.CurrentVersion,
+            Step: StartingPathStep.FindRangerBase, RangerDeparturePending: true } && path.StationId == stationData.Id;
+        if (!awaitingDeparture || _systemTravelService.State?.Destination?.StationId != stationData.Id)
+            _systemTravelService.SetStationDestination(stationData, startImmediately: !awaitingDeparture);
 
         LogCustom("Station selected: " + stationData.Id);
+    }
+
+    private void OnStationDestinationSelected(DestinationSelectedEvent evt)
+    {
+        if (evt.DestinationType != TravelDestinationType.Station) return;
+        var station = _systemTravelService?.State?.Destination?.StationData;
+        if (station == null) return;
+        _selectedPlanetView = null;
+        _selectedPlanetData = null;
+        markerController?.ShowStationDestination(station.LocalOffset, station);
     }
 
     private PlanetSelectableView2 FindPlanetView(string planetId)
@@ -283,6 +286,10 @@ public sealed class SystemMapDestinationController2 : CustomMonoBehaviour
     private void OnEmptyMapClicked(Vector3 mapPosition)
     {
         if (_systemTravelService == null)
+            return;
+
+        if (_gameSessionService?.State?.Player?.StartingPath is
+            { Version: StartingPathState.CurrentVersion, Step: StartingPathStep.WakeUp })
             return;
 
         _selectedPlanetView = null;

@@ -6,16 +6,22 @@ public class NewGameFactory
     private const string FallbackStarterShipConfigId = "ally_ranger_L01_01";
     private readonly IConfigService _configService;
 
-    public NewGameFactory()
+    public NewGameFactory() : this(Bootstrapper.Instance.ServiceRegistry.Get<IConfigService>()) { }
+
+    internal NewGameFactory(IConfigService configService)
     {
-        _configService = Bootstrapper.Instance.ServiceRegistry.Get<IConfigService>();
+        _configService = configService;
     }
 
     public GameRuntimeState CreateNewGame()
     {
+        var config = _configService.NewGameConfig;
+        bool startPath = !IsMobileTestMode && config.RangerShipReward != null && config.RangerWeaponReward != null &&
+            config.OpeningSystem?.Station?.StationType == StationType.RangerBase;
+        var startingSystem = startPath ? config.OpeningSystem : config.StartSystem;
         var save = new GameRuntimeState
         {
-            Player = CreatePlayerProfile(_configService.NewGameConfig),
+            Player = CreatePlayerProfile(config, startingSystem, startPath),
             Galaxy = GalaxyRuntimeStateFactory.CreateNewGalaxyRuntimeState(
                 _configService.GalaxyConfig,
                 false,
@@ -25,37 +31,57 @@ public class NewGameFactory
                 _configService.DebugSettings != null ? _configService.DebugSettings.mobileTestAlliedSectorCount : 0)
         };
 
+        if (startPath)
+        {
+            save.Galaxy.CurrentSystemId = startingSystem.Id;
+            foreach (var system in save.Galaxy.Systems)
+                system.IsVisited = system.SystemId == startingSystem.Id;
+        }
+
         return save;
     }
 
     private bool IsMobileTestMode =>
         _configService.DebugSettings != null && _configService.DebugSettings.mobileTestMode;
 
-    private PlayerState CreatePlayerProfile(NewGameConfig newGameConfig)
+    private PlayerState CreatePlayerProfile(NewGameConfig newGameConfig, StarSystemConfig startingSystem, bool startPath)
     {
         return new PlayerState
         {
             Credits = IsMobileTestMode
                 ? Mathf.Max(0, _configService.DebugSettings.mobileTestCredits)
-                : newGameConfig.StartCredit,
+                : startPath ? 0 : newGameConfig.StartCredit,
             Diamonds = IsMobileTestMode
                 ? Mathf.Max(0, _configService.DebugSettings.mobileTestDiamonds)
-                : Mathf.Max(0, newGameConfig.StartDiamonds),
-            CurrentSystemId = newGameConfig.StartSystem.Id,
+                : startPath ? 0 : Mathf.Max(0, newGameConfig.StartDiamonds),
+            CurrentSystemId = startingSystem.Id,
             SystemMapShipPosition = newGameConfig.StartShipPosition,
-            SystemMapShipDirection = GetStartShipDirection(newGameConfig),
-            PlayerShipState = CreateStarterShip(newGameConfig)
+            SystemMapShipDirection = GetStartShipDirection(startingSystem, newGameConfig.StartShipPosition),
+            StartingPath = startPath ? new StartingPathState
+            {
+                Version = StartingPathState.CurrentVersion,
+                Step = StartingPathStep.WakeUp,
+                StationSystemId = startingSystem.Id,
+                StationId = startingSystem.Station.Id
+            } : null,
+            PlayerShipState = CreateStarterShip(newGameConfig, startPath)
         };
     }
 
-    private ShipRuntimeState CreateStarterShip(NewGameConfig newGameConfig)
+    private ShipRuntimeState CreateStarterShip(NewGameConfig newGameConfig, bool startPath)
     {
-        AllyConfig starterShipConfig =
-            ResolveStarterShipConfig(newGameConfig);
+        var starterShipConfig = ResolveStarterShipConfig(newGameConfig);
+        int startFuel = IsMobileTestMode ? _configService.DebugSettings.mobileTestCurrentFuel : newGameConfig.StartFuel;
+        return CreateShip(starterShipConfig, "runtime_ship_001", startPath ? int.MaxValue : startFuel,
+            startPath ? newGameConfig.OpeningHullFraction : 1f, armShip: !startPath);
+    }
 
+    internal ShipRuntimeState CreateShip(AllyConfig starterShipConfig, string shipId, int startFuel,
+        float hullFraction, bool armShip)
+    {
         HullConfig starterHull = starterShipConfig?.HullGroup?.PickRandom();
         if (starterHull == null) throw new System.InvalidOperationException("Starter ship has no hull group.");
-        var installedHull = starterHull.CreateRuntimeState("installed-hull:runtime_ship_001");
+        var installedHull = starterHull.CreateRuntimeState("installed-hull:" + shipId);
         int hullCapacity = installedHull.MaximumDurability;
         int cargoCapacity = installedHull.CargoCapacity;
         int shieldCapacity = 0;
@@ -63,17 +89,17 @@ public class NewGameFactory
 
         var ship = new ShipRuntimeData
         {
-            ShipId = "runtime_ship_001",
+            ShipId = shipId,
             AllyConfigId = starterShipConfig != null
                 ? starterShipConfig.Id
                 : FallbackStarterShipConfigId,
             InstalledHull = installedHull,
-            CurrentHull = hullCapacity,
+            CurrentHull = Mathf.Clamp(Mathf.RoundToInt(hullCapacity * hullFraction), 1, hullCapacity),
             CurrentShield = shieldCapacity,
             CurrentEnergy = energyCapacity,
             CargoCapacity = cargoCapacity,
             HullCapacity = hullCapacity,
-            EquippedWeaponIds = CreateStarterWeaponIds(starterShipConfig),
+            EquippedWeaponIds = armShip ? CreateStarterWeaponIds(starterShipConfig) : new List<string>(),
             EquippedModuleIds = new List<string>()
         };
         ShipLoadoutRules.Initialize(ship, starterShipConfig, _configService.GetWeaponConfigById, starterHull);
@@ -82,7 +108,6 @@ public class NewGameFactory
         ship.FuelCapacity = !string.IsNullOrEmpty(tankId) && _configService.GetItemConfigById(tankId) is ShipEquipmentConfig tank
             ? tankItem.GetComponentStats(tank).FuelCapacity
             : 0;
-        int startFuel = IsMobileTestMode ? _configService.DebugSettings.mobileTestCurrentFuel : newGameConfig.StartFuel;
         ship.CurrentFuel = Mathf.Clamp(startFuel, 0, ship.FuelCapacity);
         var shieldItem = ShipLoadoutRules.Component(ship, ShipComponentSlot.ShieldGenerator);
         var shieldConfig = _configService.GetItemConfigById(shieldItem?.ComponentConfigId) as ShipEquipmentConfig;
@@ -110,26 +135,15 @@ public class NewGameFactory
         return _configService.GetAllyConfigById(FallbackStarterShipConfigId);
     }
 
-    private static Vector3 GetStartShipDirection(
-        NewGameConfig newGameConfig)
+    private static Vector3 GetStartShipDirection(StarSystemConfig system, Vector3 startingPosition)
     {
-        if (newGameConfig == null ||
-            newGameConfig.StartSystem == null ||
-            newGameConfig.StartSystem.Sun == null)
+        if (system?.Sun == null)
         {
             return Vector3.up;
         }
 
-        Vector2 shipPosition =
-            new Vector2(
-                newGameConfig.StartShipPosition.x,
-                newGameConfig.StartShipPosition.y);
-
-        Vector2 sunPosition =
-            newGameConfig
-                .StartSystem
-                .Sun
-                .LocalOffset;
+        Vector2 shipPosition = startingPosition;
+        Vector2 sunPosition = system.Sun.LocalOffset;
 
         Vector2 directionToSun =
             sunPosition -

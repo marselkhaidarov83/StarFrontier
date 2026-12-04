@@ -38,7 +38,7 @@ public sealed class SystemNpcSimulationSaveService : CustomService, ISystemNpcSi
             {
                 runtimeNpcs++;
 
-                if (npc == null)
+                if (npc == null || npc.IsTraining)
                 {
                     skippedInvalidNpcs++;
                     continue;
@@ -891,7 +891,7 @@ public sealed class SystemNpcSimulationSaveService : CustomService, ISystemNpcSi
             processedThisStep++;
             session.RuntimeNpcs++;
 
-            if (npc == null)
+            if (npc == null || npc.IsTraining)
             {
                 session.SkippedInvalidNpcs++;
                 continue;

@@ -13,8 +13,7 @@ public class GalaxyDiscoveryService : CustomService, IGalaxyDiscoveryService
 
     private void GalaxyRuntimeStateUpdate()
     {
-        if (_galaxyRuntimeState == null && Bootstrapper.Instance.ServiceRegistry.Get<IGameSessionService>().State != null)
-            _galaxyRuntimeState = Bootstrapper.Instance.ServiceRegistry.Get<IGameSessionService>().State.Galaxy;        
+        _galaxyRuntimeState = Bootstrapper.Instance.ServiceRegistry.Get<IGameSessionService>().State?.Galaxy;
     }
 
     public bool IsSystemDiscovered(string systemId)
@@ -67,7 +66,7 @@ public class GalaxyDiscoveryService : CustomService, IGalaxyDiscoveryService
             return null;
 
         return _galaxyRuntimeState.Systems.FirstOrDefault(
-            system => system.SystemId == systemId
+            system => system != null && system.SystemId == systemId
         );
     }
 }

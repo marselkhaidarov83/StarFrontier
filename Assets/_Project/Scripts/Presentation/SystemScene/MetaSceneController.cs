@@ -44,6 +44,10 @@ public class MetaSceneController : CustomMonoBehaviour
         missionScreenController?.Initialize();
         systemShipMarkerController2?.Initialize();
         systemCameraController2A?.Initialize();
+        var storyAnchor = systemMapHUDRoot != null ? systemMapHUDRoot : planetRoot;
+        var services = Bootstrapper.Instance.ServiceRegistry;
+        StartingPathStoryView.Create(storyAnchor, services.Get<StartingPathService>(),
+            systemCameraController2A, services.Get<IGameTimeService>());
         if (DeveloperModeGate.IsEnabled)
             SystemNpcStressSpawnDebugPanel2A.EnsureCreated();
 

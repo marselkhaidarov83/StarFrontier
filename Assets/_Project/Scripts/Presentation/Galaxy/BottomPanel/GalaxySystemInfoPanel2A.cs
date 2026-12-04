@@ -616,6 +616,10 @@ public class GalaxySystemInfoPanel2A : CustomMonoBehaviour
     {
         switch (reason)
         {
+            case TravelFailReason.StartingBaseRequired:
+                FindFirstObjectByType<GalaxyMapSystemBuilder>()?.ShowMessage(StartingPathUi.BaseRequired);
+                break;
+
             case TravelFailReason.EngineNotInstalled:
                 FindFirstObjectByType<GalaxyMapSystemBuilder>()?.ShowMessage(ShipLoadoutRules.EngineNotInstalledMessage);
                 break;

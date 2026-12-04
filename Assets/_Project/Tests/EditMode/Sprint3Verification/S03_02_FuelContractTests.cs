@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
@@ -150,33 +151,45 @@ public sealed class S03_02_FuelContractTests
     [Test]
     public void Refuel_RequestsSaveAfterStandaloneTransaction()
     {
-        Type serviceType =
-            SfTestReflection.RequireType("RefuelService");
+        var ship = new ShipRuntimeData { ShipId = "ship", CurrentFuel = 10, FuelCapacity = 50 };
+        var session = new RefuelSession();
+        session.State.Player.Credits = 100;
+        session.State.Player.PlayerShipState.ActiveShipId = ship.ShipId;
+        session.State.Player.PlayerShipState.OwnedShips.Add(ship);
 
-        MethodInfo refuel =
-            SfTestReflection.RequireMethod(
-                serviceType,
-                "Refuel",
-                1);
+        var bus = new SimpleEventBus();
+        var events = new List<string>();
+        int savedFuel = -1;
+        int savedCredits = -1;
+        bus.Subscribe<FuelChangedEvent>(_ => events.Add("fuel"));
+        bus.Subscribe<CreditsChangedEvent>(_ => events.Add("credits"));
+        bus.Subscribe<SaveNeedEvent>(_ =>
+        {
+            events.Add("save");
+            savedFuel = ship.CurrentFuel;
+            savedCredits = session.State.Player.Credits;
+        });
 
-        Assert.That(
-            SfTestReflection.MethodReferences(
-                refuel,
-                "FuelChangedEvent"),
-            Is.True);
+        var service = new RefuelService(session, bus, new RefuelCostProvider(() => 4), new RefuelAvailable());
 
-        Assert.That(
-            SfTestReflection.MethodReferences(
-                refuel,
-                "CreditsChangedEvent"),
-            Is.True);
+        Assert.That(service.Refuel(5).IsSuccess, Is.True);
+        Assert.That(events, Is.EqualTo(new[] { "fuel", "credits", "save" }));
+        Assert.That(savedFuel, Is.EqualTo(15));
+        Assert.That(savedCredits, Is.EqualTo(80));
+    }
 
-        Assert.That(
-            SfTestReflection.MethodReferences(
-                refuel,
-                "SaveNeedEvent"),
-            Is.True,
-            "Standalone refuel must request save after Fuel and Credits are updated.");
+    private sealed class RefuelSession : IGameSessionService
+    {
+        public GameRuntimeState State { get; private set; } = new GameRuntimeState();
+        public bool HasActiveSession => State != null;
+        public void StartNewSession(GameRuntimeState state) => State = state;
+        public void LoadSession(GameRuntimeState state) => State = state;
+        public void ClearSession() => State = null;
+    }
+
+    private sealed class RefuelAvailable : IRefuelAvailabilityProvider
+    {
+        public bool IsRefuelAvailable() => true;
     }
 
     private static void AssertMethod(

@@ -395,6 +395,9 @@ public sealed class GalaxyRoutePreviewBinder2A :
             case TravelFailReason.SystemsAreNotNeighbors:
                 return "Между системами нет доступного маршрута";
 
+            case TravelFailReason.StartingBaseRequired:
+                return StartingPathUi.BaseRequired;
+
             case TravelFailReason.EngineNotInstalled:
                 return ShipLoadoutRules.EngineNotInstalledMessage;
 

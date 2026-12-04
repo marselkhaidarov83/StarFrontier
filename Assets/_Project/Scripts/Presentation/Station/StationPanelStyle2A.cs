@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>Copies the live planet-list theme rather than maintaining a parallel palette/font.</summary>
+/// <summary>Shares the planet-list theme and popup typography.</summary>
 public static class StationPanelStyle2A
 {
     public const string AwaitingConstructionTextColor = "#AAB7C4";
@@ -73,12 +73,37 @@ public static class StationPanelStyle2A
     }
     public static void CopyTypography(TMP_Text source, TMP_Text target)
     {
-        if (source == null || target == null) return;
-        target.font = source.font; target.fontSharedMaterial = source.fontSharedMaterial;
-        target.fontSize = source.fontSize; target.fontStyle = source.fontStyle;
-        target.color = source.color; target.richText = true;
+        if (target == null) return;
+        UsePopupFont(target);
+        if (source != null)
+        {
+            target.fontSize = source.fontSize;
+            target.fontStyle = source.fontStyle;
+            target.color = source.color;
+        }
+        target.richText = true;
         target.textWrappingMode = TextWrappingModes.Normal;
-        target.alignment = TextAlignmentOptions.TopLeft;
+        target.alignment = TextAlignmentOptions.TopJustified;
+    }
+
+    public static void UsePopupFont(TMP_Text text)
+    {
+        var font = TMP_Settings.defaultFontAsset;
+        if (text == null || font == null) return;
+        text.font = font;
+        text.fontSharedMaterial = font.material;
+    }
+
+    public static void StylePopupBody(TMP_Text text, bool fitText = true)
+    {
+        UsePopupFont(text);
+        text.fontStyle = FontStyles.Normal;
+        text.fontSizeMin = 26f;
+        text.fontSize = text.fontSizeMax = 42f;
+        text.enableAutoSizing = fitText;
+        text.textWrappingMode = TextWrappingModes.Normal;
+        text.alignment = TextAlignmentOptions.TopJustified;
+        UiReadability2A.Register(text);
     }
     public static Button Button(Transform parent, TMP_Text template, Color panelColor, string label, UnityEngine.Events.UnityAction action, out TMP_Text text)
     {
@@ -90,6 +115,7 @@ public static class StationPanelStyle2A
         button.colors = colors;
         var size = go.GetComponent<LayoutElement>(); size.minHeight = 58; size.preferredHeight = 84;
         text = Text(go.transform, template, "StationActionText", label);
+        text.alignment = TextAlignmentOptions.Center;
         var rect = text.GetComponent<RectTransform>(); rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
         rect.offsetMin = new Vector2(10, 6); rect.offsetMax = new Vector2(-10, -6);
         var element = text.GetComponent<LayoutElement>(); element.ignoreLayout = true;

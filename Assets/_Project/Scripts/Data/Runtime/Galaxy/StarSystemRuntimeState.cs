@@ -4,6 +4,7 @@ using System;
 public class StarSystemRuntimeState
 {
     public string SystemId;
+    public bool ProtectedFromFactionWar;
     [NonSerialized] public Func<bool> HasLivingMilitary;
 
     // Version distinguishes legacy saves from an intentional level 0 or an intentionally empty slot.
@@ -33,6 +34,9 @@ public class StarSystemRuntimeState
 
     public void SetSystemStatus(StarSystemStatus newStatus)
     {
+        if (ProtectedFromFactionWar && (newStatus == StarSystemStatus.Threat || newStatus == StarSystemStatus.Invasion))
+            return;
+
         if (newStatus == StarSystemStatus.Captured &&
             !StationInfrastructureRules.CanCapture(this, HasLivingMilitary?.Invoke() == true)) return;
         SystemStatus = newStatus;
@@ -79,7 +83,7 @@ public class StarSystemRuntimeState
     bool forceDestroyed)
     {
         // Recovery cannot be attacked. Capture cancels recovery BEFORE applying its infrastructure damage.
-        if (Station?.Recovery != null) return;
+        if (ProtectedFromFactionWar || Station?.Recovery != null) return;
 
         if (Station != null)
         {
@@ -220,7 +224,7 @@ public class StarSystemRuntimeState
 
     public bool CanBeTargetedByInvasion()
     {
-        return SystemStatus == StarSystemStatus.Stable ||
-               SystemStatus == StarSystemStatus.RecoveryReady;
+        return !ProtectedFromFactionWar && (SystemStatus == StarSystemStatus.Stable ||
+               SystemStatus == StarSystemStatus.RecoveryReady);
     }
 }

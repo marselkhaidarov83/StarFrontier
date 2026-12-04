@@ -304,9 +304,7 @@ public sealed partial class HangarPanelView2A
         foreach (var text in new[] { _equipmentInfo, _equipmentStatus })
         {
             Move(text, content, 42);
-            text.alignment = TextAlignmentOptions.Center;
-            text.enableAutoSizing = false;
-            text.textWrappingMode = TextWrappingModes.Normal;
+            StationPanelStyle2A.StylePopupBody(text, fitText: false);
             text.overflowMode = TextOverflowModes.Overflow;
         }
 

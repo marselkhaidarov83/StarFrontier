@@ -91,7 +91,9 @@ public sealed class PlayerCombatTargetService : CustomService, IPlayerCombatTarg
         => _eventBus.Publish(new DamageDiagnosticEvent(requested, applied, reason));
 #endif
 
-    public CombatDamageResult2A ApplyDamage(int damage)
+    public CombatDamageResult2A ApplyDamage(int damage) => ApplyDamage(damage, training: false);
+
+    internal CombatDamageResult2A ApplyDamage(int damage, bool training)
     {
         LogPlayerDamage(
             "REQUEST | " +
@@ -184,6 +186,10 @@ public sealed class PlayerCombatTargetService : CustomService, IPlayerCombatTarg
 
             return default;
         }
+
+        if (training && Bootstrapper.Instance?.ServiceRegistry != null &&
+            Bootstrapper.Instance.ServiceRegistry.TryGet<StartingPathService>(out var path) &&
+            path.TryRecoverTrainingDefeat(activeShip, result.CurrentHull)) return default;
 
         activeShip.CurrentShield = result.CurrentShield;
         activeShip.CurrentHull = result.CurrentHull;

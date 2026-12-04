@@ -273,6 +273,8 @@ public sealed class PlayerAnalyticsService : IPlayerAnalytics
         switch (action)
         {
             case PlayerAnalyticsAction.SessionStarted: return "sf_session_started";
+            case PlayerAnalyticsAction.StartingPathStepStarted: return "sf_starting_path_step_started";
+            case PlayerAnalyticsAction.StartingPathStepCompleted: return "sf_starting_path_step_completed";
             case PlayerAnalyticsAction.NewGame: return "sf_new_game";
             case PlayerAnalyticsAction.ContinueGame: return "sf_continue_game";
             case PlayerAnalyticsAction.Travel: return "sf_travel_result";

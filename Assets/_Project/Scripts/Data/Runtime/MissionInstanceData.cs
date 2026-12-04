@@ -14,6 +14,8 @@ public class MissionInstanceData
         public MissionType MissionType;
 
         public string SourcePlanetId;
+    public string SourceStationId;
+    public string TrainingReconObjectId;
         public string SourceSystemId;
 
         public string TargetPlanetId;

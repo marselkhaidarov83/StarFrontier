@@ -4,6 +4,42 @@ using System.Linq;
 
 public sealed partial class PlanetMarketService
 {
+    private void AddMissingTutorialUpgradeOffers(MarketRuntimeData market, MarketProfileConfig profile)
+    {
+        var path = StartingPath;
+        if (path?.IsShoppingForUpgrade != true) return;
+        var offered = new HashSet<string>();
+        foreach (var listing in market.Equipment)
+            if (listing?.Allied == true && listing.ExpiresAtSeconds > market.ElapsedSeconds &&
+                listing.Equipment != null && path.CanBuyTutorialUpgrade(listing.NewPrice) &&
+                path.IsActualUpgrade(listing.Equipment) && CanCarryEquipment(listing.Equipment))
+                offered.Add(listing.Equipment.EquipmentConfigId);
+        if (offered.Count >= 3) return;
+        var rules = profile.GetLevel(MarketLevel)?.Equipment;
+        if (rules == null) return;
+        foreach (var rule in rules.Where(rule => rule?.Allied == true && ValidEquipmentRule(rule, MarketLevel))
+            .OrderBy(rule => rule.NewPrice).ThenBy(rule => rule.EquipmentId, StringComparer.Ordinal))
+        {
+            if (offered.Contains(rule.EquipmentId) || !path.CanBuyTutorialUpgrade(rule.NewPrice)) continue;
+            string id = OfferId(market, "starting_upgrade_" + rule.EquipmentId, 0);
+            if (market.Equipment.Any(listing => listing?.Equipment?.InstanceId == id) ||
+                Ship?.CargoEquipment?.Exists(item => item?.InstanceId == id) == true ||
+                Ship?.InstalledComponents?.Exists(item => item?.InstanceId == id) == true ||
+                Ship?.InstalledWeapons?.Exists(item => item?.InstanceId == id) == true) continue;
+
+            SystemNpcWeaponRuntimeState item = CreateMarketEquipment(rule, id);
+            if (!path.IsActualUpgrade(item) || !CanCarryEquipment(item)) continue;
+            market.Equipment.Add(new MarketEquipmentListing
+            {
+                Equipment = item, Allied = true, NewPrice = rule.NewPrice,
+                ExpiresAtSeconds = NextOfferExpiry(market, profile)
+            });
+            market.Revision++;
+            _equipmentDeadlines.Remove(market);
+            if (offered.Add(rule.EquipmentId) && offered.Count >= 3) break;
+        }
+    }
+
     private static double NextOfferExpiry(MarketRuntimeData market, MarketProfileConfig profile) =>
         market.ElapsedSeconds + Math.Max(0, Math.Max(1, profile.OfferRefreshIntervalSeconds) -
             market.OfferRefreshRemainder - market.EquipmentPendingSeconds);
@@ -55,22 +91,23 @@ public sealed partial class PlanetMarketService
         {
             var rule = PickWeighted(pool, random, candidate => candidate.Weight);
             string id = OfferId(market, group, i);
-            SystemNpcWeaponRuntimeState item;
-            if (rule.Component != null) item = SystemNpcWeaponRuntimeState.NewComponent(rule.Component, id);
-            else
-            {
-                var stats = rule.Weapon.RollRuntimeStats(ShipEquipmentConfig.StableSeed(id));
-                item = new SystemNpcWeaponRuntimeState
-                {
-                    InstanceId = id, WeaponConfigId = rule.Weapon.Id, RolledStats = stats, SlotIndex = -1,
-                    CurrentDurability = rule.Weapon.MaximumDurability, MaximumDurability = rule.Weapon.MaximumDurability
-                };
-            }
+            var item = CreateMarketEquipment(rule, id);
             market.Equipment.Add(new MarketEquipmentListing
             {
                 Equipment = item, NewPrice = rule.NewPrice, Allied = true, ExpiresAtSeconds = expiry
             });
         }
+    }
+
+    private static SystemNpcWeaponRuntimeState CreateMarketEquipment(MarketEquipmentRule rule, string id)
+    {
+        if (rule.Component != null) return SystemNpcWeaponRuntimeState.NewComponent(rule.Component, id);
+        return new SystemNpcWeaponRuntimeState
+        {
+            InstanceId = id, WeaponConfigId = rule.Weapon.Id,
+            RolledStats = rule.Weapon.RollRuntimeStats(ShipEquipmentConfig.StableSeed(id)), SlotIndex = -1,
+            CurrentDurability = rule.Weapon.MaximumDurability, MaximumDurability = rule.Weapon.MaximumDurability
+        };
     }
 
     private static string OfferId(MarketRuntimeData market, string group, int index) =>

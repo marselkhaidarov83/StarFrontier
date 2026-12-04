@@ -15,7 +15,8 @@ public enum SystemCameraMode2A
     CenteringOnTarget,
     FollowNpc,
     FollowLoot,
-    Combat
+    Combat,
+    FramingFlightPractice
 }
 
 public sealed class SystemCameraController2A : CustomMonoBehaviour
@@ -59,6 +60,15 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     private const float
         CenterOnTargetPositionTolerance =
             1f;
+    private const float PracticeShipViewportHeight = .07f;
+    private const float PracticeShipViewportY = .195f;
+    private const float PracticeFrameDuration = .9f;
+    private const float RangerStationViewportWidth = .20f;
+    private const float RangerStationViewportY = .24f;
+    private float _practiceFrameStartedAt;
+    private float _practiceStartZoom;
+    private float _practiceTargetZoom;
+    private Vector2 _practiceStartOffsetPerZoom;
 
     private float
         _defaultOrthographicSizeForCurrentSystem;
@@ -355,6 +365,10 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
                     UpdateFollowShip();
                     break;
 
+                case SystemCameraMode2A.FramingFlightPractice:
+                    UpdateFlightPracticeFrame();
+                    break;
+
                 case SystemCameraMode2A.ReturningToShip:
                     UpdateReturnToShip();
                     break;
@@ -504,6 +518,72 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         MoveCameraTo(new Vector3(position.x, position.y, targetCamera.transform.position.z));
     }
 
+    public void FocusFlightPractice()
+    {
+        if (targetCamera == null) return;
+        ReturnToShip();
+        var renderer = ResolvePlayerSprite();
+        float shipHeight = renderer != null ? renderer.bounds.size.y : 0f;
+        _practiceStartZoom = Mathf.Max(.01f, targetCamera.orthographicSize);
+        _practiceTargetZoom = shipHeight > 0f
+            ? shipHeight / (2f * PracticeShipViewportHeight)
+            : _practiceStartZoom * .20f;
+        _practiceStartOffsetPerZoom = (Vector2)(targetCamera.transform.position - GetShipTargetPosition()) /
+            _practiceStartZoom;
+        _practiceFrameStartedAt = Time.unscaledTime;
+        mode = SystemCameraMode2A.FramingFlightPractice;
+    }
+
+    private void UpdateFlightPracticeFrame()
+    {
+        float progress = Mathf.Clamp01((Time.unscaledTime - _practiceFrameStartedAt) / PracticeFrameDuration);
+        float blend = Mathf.SmoothStep(0f, 1f, progress);
+        float zoom = _practiceStartZoom * Mathf.Pow(_practiceTargetZoom / _practiceStartZoom, blend);
+        ApplyFramingZoom(zoom);
+
+        Vector2 startOffset = _practiceStartOffsetPerZoom * targetCamera.orthographicSize;
+        Vector3 ship = GetShipTargetPosition();
+        var from = new Vector3(ship.x + startOffset.x, ship.y + startOffset.y, targetCamera.transform.position.z);
+        MoveCameraTo(Vector3.Lerp(from, GetFollowShipCameraPosition(), blend));
+        if (progress >= 1f)
+            mode = SystemCameraMode2A.FollowShip;
+    }
+
+    private void ApplyFramingZoom(float zoom)
+    {
+        ResolveMapCameraController();
+        if (_mapCameraController != null)
+            _mapCameraController.SetZoomImmediate(zoom);
+        else
+            targetCamera.orthographicSize = Mathf.Clamp(zoom, .01f, MaxOrthographicSizeWithoutEmptySpace);
+    }
+
+    public bool FrameRangerStation()
+    {
+        var station = _systemTravelService?.State?.Destination?.StationData;
+        if (station == null || !CanCenterOnMovementTarget) return false;
+
+        ExitCombatMode();
+        float stationWidth = GetStationWorldSize(station);
+        var icon = station.EffectiveIcon;
+        if (icon != null)
+        {
+            Vector3 size = icon.bounds.size;
+            float longestSide = Mathf.Max(size.x, size.y);
+            if (longestSide > 0f) stationWidth *= size.x / longestSide;
+        }
+
+        float zoom = stationWidth / (2f * Mathf.Max(.01f, targetCamera.aspect) * RangerStationViewportWidth);
+        ApplyFramingZoom(zoom);
+        var position = _systemTravelService.GetCurrentDestinationPosition();
+        position.y += (.5f - RangerStationViewportY) * 2f * targetCamera.orthographicSize;
+        position.z = targetCamera.transform.position.z;
+        MoveCameraTo(position);
+        _cameraVelocity = Vector3.zero;
+        mode = SystemCameraMode2A.FreeLook;
+        return true;
+    }
+
     public void ReturnToShip()
     {
         ExitCombatMode();
@@ -600,16 +680,13 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             _systemTravelService
                 .GetCurrentDestinationPosition();
 
-        mode =
-            SystemCameraMode2A
-                .CenteringOnTarget;
-
         _cameraVelocity =
             Vector3.zero;
 
         _zoomVelocity =
             0f;
 
+        mode = SystemCameraMode2A.CenteringOnTarget;
 
         return true;
     }
@@ -620,8 +697,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         if (!_isSystemCameraActive)
             return;
 
-        if (mode ==
-            SystemCameraMode2A.ReturningToShip)
+        if (mode is SystemCameraMode2A.ReturningToShip or SystemCameraMode2A.FramingFlightPractice)
         {
             /*
              * При ручном зуме продолжаем следить за кораблём
@@ -706,6 +782,10 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             worldDelta * cameraConfig.DragSensitivity;
 
         MoveCameraTo(nextPosition);
+        if ((targetCamera.transform.position - currentPosition).sqrMagnitude > .0001f &&
+            Bootstrapper.Instance?.ServiceRegistry != null &&
+            Bootstrapper.Instance.ServiceRegistry.TryGet<StartingPathService>(out var startingPath))
+            startingPath.ObserveCameraPan();
     }
 
     public void ReclampCurrentPosition()
@@ -838,12 +918,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         _zoomInSince = -1f;
         _combatNear.Clear(); _combatSeen.Clear();
         _combatFramed.Clear(); _combatPreviousFramed.Clear(); _combatPreviousTime = -1f;
-        _combatPlayerSprite = shipTarget != null ? shipTarget.GetComponentInChildren<SpriteRenderer>() : null;
-        if (_combatPlayerSprite == null)
-        {
-            var playerView = FindFirstObjectByType<PlayerSystemMapShipView>();
-            if (playerView != null) _combatPlayerSprite = playerView.GetComponentInChildren<SpriteRenderer>();
-        }
+        _combatPlayerSprite = ResolvePlayerSprite();
         _combatBinder = FindFirstObjectByType<SystemNpcViewBinder>();
         _combatWeaponHud = FindFirstObjectByType<SystemPlayerWeaponListHud2A>(FindObjectsInactive.Include);
         _combatThreatHud = FindFirstObjectByType<SystemPlayerThreatListHud2A>(FindObjectsInactive.Include);
@@ -1208,15 +1283,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         Vector3 cameraPosition =
             targetCamera.transform.position;
 
-        Vector3 shipPosition =
-            GetShipTargetPosition();
-
-        Vector3 desiredPosition =
-            new Vector3(
-                shipPosition.x,
-                shipPosition.y,
-                cameraPosition.z
-            );
+        Vector3 desiredPosition = GetFollowShipCameraPosition();
 
         /*
          * Сначала ограничиваем желаемую позицию.
@@ -1361,15 +1428,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         Vector3 cameraPosition =
             targetCamera.transform.position;
 
-        Vector3 shipPosition =
-            GetShipTargetPosition();
-
-        Vector3 desiredPosition =
-            new Vector3(
-                shipPosition.x,
-                shipPosition.y,
-                cameraPosition.z
-            );
+        Vector3 desiredPosition = GetFollowShipCameraPosition();
 
         Vector3 clampedDesiredPosition =
             ClampCameraPosition(desiredPosition);
@@ -1391,6 +1450,9 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             MoveCameraTo(clampedDesiredPosition);
             mode = SystemCameraMode2A.FollowShip;
             _cameraVelocity = Vector3.zero;
+            if (Bootstrapper.Instance?.ServiceRegistry != null &&
+                Bootstrapper.Instance.ServiceRegistry.TryGet<StartingPathService>(out var startingPath))
+                startingPath.ObserveCameraFollowingShip();
         }
     }
 
@@ -1491,6 +1553,25 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             position,
             targetCamera.orthographicSize
         );
+    }
+
+    private Vector3 GetFollowShipCameraPosition()
+    {
+        Vector3 ship = GetShipTargetPosition();
+        var path = _gameSessionService?.State?.Player?.StartingPath;
+        bool practiceWrapUp = path is { Step: StartingPathStep.PanCamera, PendingStory: { Count: > 0 } } &&
+            path.PendingStory[0] is (StartingPathStoryCue.FlightPracticeComplete or StartingPathStoryCue.FirstSignal);
+        if (path is { Version: StartingPathState.CurrentVersion } &&
+            (StartingPathState.IsFlightPractice(path.Step) || practiceWrapUp))
+            ship.y += (.5f - PracticeShipViewportY) * 2f * targetCamera.orthographicSize;
+        return new Vector3(ship.x, ship.y, targetCamera.transform.position.z);
+    }
+
+    private SpriteRenderer ResolvePlayerSprite()
+    {
+        var renderer = shipTarget != null ? shipTarget.GetComponentInChildren<SpriteRenderer>() : null;
+        return renderer != null ? renderer :
+            FindFirstObjectByType<PlayerSystemMapShipView>()?.GetComponentInChildren<SpriteRenderer>();
     }
 
     private Vector3 GetShipTargetPosition()
@@ -1708,10 +1789,10 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             _configService
                 .NewGameConfig;
 
-        if (newGameConfig.StartSystem == null ||
-            newGameConfig.StartSystem.Sun == null ||
-            string.IsNullOrWhiteSpace(player.CurrentSystemId) ||
-            player.CurrentSystemId != newGameConfig.StartSystem.Id)
+        var startSystem = player.StartingPath?.Version == StartingPathState.CurrentVersion
+            ? newGameConfig.OpeningSystem : newGameConfig.StartSystem;
+        if (startSystem?.Sun == null || string.IsNullOrWhiteSpace(player.CurrentSystemId) ||
+            player.CurrentSystemId != startSystem.Id)
         {
             return false;
         }
@@ -1735,8 +1816,8 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
         Vector3 sunPosition =
             new Vector3(
-                newGameConfig.StartSystem.Sun.LocalOffset.x,
-                newGameConfig.StartSystem.Sun.LocalOffset.y,
+                startSystem.Sun.LocalOffset.x,
+                startSystem.Sun.LocalOffset.y,
                 shipPosition.z);
 
         float shipViewportY =
@@ -2381,11 +2462,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             foreach (var pair in _combatAttack.WeaponTargetNpcIdsBySlot)
                 frame.assignments.Add(new CaptureAssignment { slot = pair.Key, npc = pair.Value });
         if (_combatPlayerSprite == null)
-        {
-            _combatPlayerSprite = shipTarget != null ? shipTarget.GetComponentInChildren<SpriteRenderer>() : null;
-            if (_combatPlayerSprite == null)
-                _combatPlayerSprite = FindFirstObjectByType<PlayerSystemMapShipView>()?.GetComponentInChildren<SpriteRenderer>();
-        }
+            _combatPlayerSprite = ResolvePlayerSprite();
         if (_combatBinder == null) _combatBinder = FindFirstObjectByType<SystemNpcViewBinder>();
         var ship = _gameSessionService?.State?.Player?.PlayerShipState?.GetActiveShip();
         var player = new CaptureShip
@@ -2637,7 +2714,8 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
     private void RefreshCaptureUI()
     {
-        if (!Application.isPlaying || !_isInitialized || !_isSystemCameraActive || targetCamera == null)
+        if (!Application.isPlaying || !_isInitialized || !_isSystemCameraActive || targetCamera == null ||
+            _configService?.DebugSettings?.ShowCombatRecorder != true)
         {
             if (_captureCanvas != null) _captureCanvas.gameObject.SetActive(false);
             return;

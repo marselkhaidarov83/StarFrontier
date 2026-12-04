@@ -13,6 +13,8 @@ public class SectorConfig : BaseConfig
     [Tooltip("Переключатель IsUnlocked. Включает или выключает соответствующее правило или отображение.")]
     [SerializeField] public bool IsUnlocked = false;
 
+    [SerializeField] private bool protectedFromFactionWar;
+
     [Header("Enemy Start State")]
     [FormerlySerializedAs("isEnemyOwnedAtStart")]
     [Tooltip("Если включено, все системы этого сектора при новой игре стартуют как вражеские системы.")]
@@ -35,6 +37,7 @@ public class SectorConfig : BaseConfig
     public StarSystemConfig[] Systems => systems;
     public int Order => order;
     public bool IsEnemyAtStart => isEnemyAtStart;
+    public bool ProtectedFromFactionWar => protectedFromFactionWar;
     public Vector2 MapPosition => mapPosition;
     public Vector2 MapSize => mapSize;
 }

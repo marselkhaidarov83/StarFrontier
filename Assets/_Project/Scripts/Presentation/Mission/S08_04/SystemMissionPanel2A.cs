@@ -98,7 +98,7 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
     {
         GameObject clone = Instantiate(galaxyButton.gameObject, galaxyButton.transform.parent, false);
         clone.name = "OpenMissionsButton";
-        clone.transform.SetSiblingIndex(galaxyButton.transform.GetSiblingIndex() + 1);
+        clone.transform.SetAsLastSibling();
         _button = clone.GetComponent<Button>();
         _button.onClick = new Button.ButtonClickedEvent();
         _button.onClick.AddListener(Toggle);

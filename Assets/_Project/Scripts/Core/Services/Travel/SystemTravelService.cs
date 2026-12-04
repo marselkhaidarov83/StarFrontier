@@ -596,7 +596,7 @@ public sealed class SystemTravelService : CustomService, ISystemTravelService
         StartTravelAutomaticallyIfPossible();
     }
 
-    public void SetStationDestination(StationConfig stationData)
+    public void SetStationDestination(StationConfig stationData, bool startImmediately = true)
     {
         if (PlayerCargoOverload2A.RejectRouteIfOverloaded()) return;
         if (stationData == null)
@@ -623,7 +623,8 @@ public sealed class SystemTravelService : CustomService, ISystemTravelService
         LogCustom($"Station destination selected: {stationData.Id}");
         LogCustom("State = " + State);
 
-        StartTravelAutomaticallyIfPossible();
+        if (startImmediately)
+            StartTravelAutomaticallyIfPossible();
     }
 
     public bool StartPlanetTakeoff()

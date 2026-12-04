@@ -14,7 +14,7 @@ public interface ISystemTravelService
     bool StartPlanetTakeoff();
 
     void SetPlanetDestination(PlanetConfig planetData);
-    void SetStationDestination(StationConfig stationData);
+    void SetStationDestination(StationConfig stationData, bool startImmediately = true);
     void SetMapPointDestination(Vector3 mapPosition);
     void SetNpcDestination(string runtimeNpcId);
     void SetSystemExitDestination(RouteExitMapChangedEvent evt);

@@ -230,6 +230,7 @@ public sealed class StationConstructionPaymentPanel2A : MonoBehaviour
         var consume = form.AddComponent<Button>(); consume.transition = Selectable.Transition.None;
         _style = form.transform.Find("RowsText")?.GetComponent<TMP_Text>(); if (_style != null) _style.gameObject.SetActive(false);
         _header = form.transform.Find("HeaderText")?.GetComponent<TMP_Text>();
+        StationPanelStyle2A.UsePopupFont(_header);
         _header.color = Color.white; _header.raycastTarget = false;
         _header.rectTransform.anchorMin = Vector2.up; _header.rectTransform.anchorMax = Vector2.one;
         _header.rectTransform.pivot = new Vector2(.5f, 1); _header.rectTransform.sizeDelta = new Vector2(0, 48);
@@ -277,6 +278,8 @@ public sealed class StationConstructionPaymentPanel2A : MonoBehaviour
         _resources[1] = CreateResource(0, StationPaymentResource.Astralites, "Астралит");
         _resources[2] = CreateResource(1, StationPaymentResource.Diamonds, "Алмазы");
         _notice = NewText(_form, "PaymentNotice", "");
+        StationPanelStyle2A.StylePopupBody(_notice);
+        _notice.fontSizeMin = 14f;
         _confirm = StationPanelStyle2A.Button(_form, _style, DisabledFill, "Построить", ConfirmPayment, out _confirmText);
         _confirm.name = "BuildStation"; _confirm.transition = Selectable.Transition.None;
         _confirmText.alignment = TextAlignmentOptions.Center;

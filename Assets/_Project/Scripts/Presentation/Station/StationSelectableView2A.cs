@@ -14,6 +14,8 @@ public sealed class StationSelectableView2A :
     private SimpleEventBus _eventBus;
     private ITargetService2A _targetService;
 
+    public string StationId => station?.Id;
+
     public void Initialize(
         StationConfig stationConfig)
     {
@@ -23,8 +25,9 @@ public sealed class StationSelectableView2A :
         ResolveServices();
     }
 
-    public void OnPointerClick(
-        PointerEventData eventData)
+    public void OnPointerClick(PointerEventData eventData) => SelectStation(wasSelectedByPlayer: true);
+
+    public void SelectStation(bool wasSelectedByPlayer)
     {
         if (station == null)
         {
@@ -54,7 +57,7 @@ public sealed class StationSelectableView2A :
                         position.y),
                     true,
                     true,
-                    true,
+                    wasSelectedByPlayer,
                     out TargetSelectionFailReason2A failReason);
 
             if (!selected)
