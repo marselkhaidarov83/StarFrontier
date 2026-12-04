@@ -1,0 +1,155 @@
+{
+  "historicalRef": "70615a69b823efd1b912633f618cbabaca669a34",
+  "rows": [
+    {
+      "id": "weapon_ai_laser_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L08_01.asset",
+      "blob": "5dd5b4a632579b858b993f738d913d0d9bbfa6be",
+      "rangeMin": 268,
+      "rangeMax": 296,
+      "lifeMin": 8,
+      "lifeMax": 8,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ai_laser_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L09_01.asset",
+      "blob": "9d14787c54fc9783fd6d11a52ea9446f5aa04acc",
+      "rangeMin": 281,
+      "rangeMax": 310,
+      "lifeMin": 9,
+      "lifeMax": 9,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ai_laser_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L10_01.asset",
+      "blob": "811bc24ff4c23b072240c87d81307b50def937b4",
+      "rangeMin": 294,
+      "rangeMax": 324,
+      "lifeMin": 10,
+      "lifeMax": 10,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L05_01.asset",
+      "blob": "c0159ab2006f0c7201be0d5008c289be880ceaf9",
+      "rangeMin": 196,
+      "rangeMax": 218,
+      "lifeMin": 6,
+      "lifeMax": 8,
+      "prefab": "22de86af9ca3243ba9ec115588d0b1ad"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L06_01.asset",
+      "blob": "1deaa7378100377d8138f541e786af13590b4fe8",
+      "rangeMin": 207,
+      "rangeMax": 230,
+      "lifeMin": 7,
+      "lifeMax": 9,
+      "prefab": "22de86af9ca3243ba9ec115588d0b1ad"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L07_01.asset",
+      "blob": "dbe0920e2f5aae2b877108f95679d58e95edee05",
+      "rangeMin": 218,
+      "rangeMax": 242,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "22de86af9ca3243ba9ec115588d0b1ad"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L08_01.asset",
+      "blob": "cb35b28a6d542c82f4e80698c40892a311bb333b",
+      "rangeMin": 229,
+      "rangeMax": 254,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "22de86af9ca3243ba9ec115588d0b1ad"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L09_01.asset",
+      "blob": "95c4664142709d1be2aeb2de350eea7c2c94015f",
+      "rangeMin": 240,
+      "rangeMax": 266,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "22de86af9ca3243ba9ec115588d0b1ad"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L10_01.asset",
+      "blob": "6a938c5a7f8b285cd936ad246ca0d3ecdfc8fab2",
+      "rangeMin": 251,
+      "rangeMax": 278,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "22de86af9ca3243ba9ec115588d0b1ad"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L05_01.asset",
+      "blob": "8737a3da00a1ded70b05f764eb9491c0942fa843",
+      "rangeMin": 246,
+      "rangeMax": 272,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "d388713af1af34ddeb251dbcac778793"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L06_01.asset",
+      "blob": "82c82be672be0ab3fe966db3e808fbdeb68c112e",
+      "rangeMin": 260,
+      "rangeMax": 287,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "d388713af1af34ddeb251dbcac778793"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L07_01.asset",
+      "blob": "f1f481116c9a6ea405bf384008409d5b36ee29a5",
+      "rangeMin": 274,
+      "rangeMax": 302,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "d388713af1af34ddeb251dbcac778793"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L08_01.asset",
+      "blob": "ce584225758e94bfe40d1a038f6df3ee8fae10c6",
+      "rangeMin": 288,
+      "rangeMax": 317,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "d388713af1af34ddeb251dbcac778793"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L09_01.asset",
+      "blob": "9f9d9e81c73cfa5dd4c70c68d1327486055f8d2a",
+      "rangeMin": 302,
+      "rangeMax": 332,
+      "lifeMin": 12,
+      "lifeMax": 14,
+      "prefab": "d388713af1af34ddeb251dbcac778793"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L10_01.asset",
+      "blob": "a0f1991c3a001f102c3aab43ba62bbc3e382c4c3",
+      "rangeMin": 316,
+      "rangeMax": 347,
+      "lifeMin": 13,
+      "lifeMax": 15,
+      "prefab": "d388713af1af34ddeb251dbcac778793"
+    }
+  ]
+}
