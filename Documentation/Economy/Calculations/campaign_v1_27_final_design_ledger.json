@@ -1,0 +1,1523 @@
+{
+  "version": "v1.27",
+  "sourceRef": "e18c479a11a290214c5ad330b6eea5ccf2a0819c",
+  "sourceBlobs": {
+    "campaign_v1_24_frozen_production_budget.json": "32873a6c562ea1c24b26f8cfb1d46b3bb87c30d4",
+    "campaign_v1_25_funded_research_and_station_budget.json": "945e90d7c66d296059e27f49b99ce758593f4773",
+    "campaign_v1_16_all_systems_faction_matrix.json": "49138297051deea3185606c9830e16bfb0811574",
+    "campaign_war_inputs_v0_25.json": "516b35556b20c450ad6897a686633474bf19ccae",
+    "campaign_kit_resale_v0_80.json": "c56208740195af35a6e0b801a69fd7f0471bf5af"
+  },
+  "scope": "Final design ledger: preserve 70% and 150h targets, fund all required kit/maps/research, reserve maximum historical operating cost per single system plus kit peak consideration (max, sequential), station purchases in whole levels subject to credits and aggregate astralites and both forward reserves. Explicit L1 starter defense proxy replaces unfunded 42 astralites; no new grant. No actual gameplay replay.",
+  "limitations": [
+    "Seven L1 defense cycles are assumed accessible and yield mean 6 astralites each from historical defense proxy; no guarantee actual availability or success. All currencies pooled in this design ledger; no verified faction-specific resource availability.",
+    "Starter net uses historical gear/reward/cash proxy; 20% pickup remains unchanged. Peace proxy is not actual transactions; fixed duration allocation is a target, not observed behavior. Reserve max historical single-system operating cost is conservative for one system but not a proven multi-system cash guarantee.",
+    "Research payment chronology conditional, see v1.26; station changes here not replayed through calendar. No repeat war after starter, no runtime tests, no approved game config edits. Target gear realization not measured."
+  ],
+  "starter": {
+    "cycles": 7,
+    "perCycle": {
+      "t": 4,
+      "cost": 140,
+      "reward": 561,
+      "gear": 453,
+      "cash": 78,
+      "astr": 6
+    },
+    "minutes": 28,
+    "net": 6664,
+    "astralites": 42
+  },
+  "history": [
+    {
+      "level": 1,
+      "before": 2000,
+      "mandatory": 0,
+      "reserve": 1049,
+      "availableBeforeBattle": 2000,
+      "starterDefenseCycles": 7,
+      "starterNet": 6664,
+      "peaceMinutes": 579.1344486497214,
+      "peaceNet": 8896.148613980444,
+      "primaryNet": 0,
+      "primaryMinutes": 0,
+      "researchCredits": 3096,
+      "researchAstralites": 37,
+      "stationCredits": 1000,
+      "stationAstralites": 5,
+      "sciencePowerAtEnd": 1,
+      "stationPurchases": [
+        {
+          "sector": 1,
+          "type": "science",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        }
+      ],
+      "astraliteEarn": 42,
+      "astraliteAfter": 0,
+      "creditAfter": 13464.148613980444,
+      "requiredReserveNext": 8423,
+      "requiredAstraliteReserveNext": 0
+    },
+    {
+      "level": 2,
+      "before": 13464.148613980444,
+      "mandatory": 7060,
+      "reserve": 1363,
+      "availableBeforeBattle": 6404.148613980444,
+      "starterDefenseCycles": 0,
+      "starterNet": 0,
+      "peaceMinutes": 808.7374151057055,
+      "peaceNet": 11740.171475951158,
+      "primaryNet": 12805.212199827638,
+      "primaryMinutes": 9.255555555555556,
+      "researchCredits": 5184,
+      "researchAstralites": 40,
+      "stationCredits": 1000,
+      "stationAstralites": 5,
+      "sciencePowerAtEnd": 2,
+      "stationPurchases": [
+        {
+          "sector": 2,
+          "type": "science",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        }
+      ],
+      "astraliteEarn": 60.666666666666664,
+      "astraliteAfter": 15.666666666666664,
+      "creditAfter": 24765.532289759238,
+      "requiredReserveNext": 20259,
+      "requiredAstraliteReserveNext": 13
+    },
+    {
+      "level": 3,
+      "before": 24765.532289759238,
+      "mandatory": 15951,
+      "reserve": 4308,
+      "availableBeforeBattle": 8814.532289759238,
+      "starterDefenseCycles": 0,
+      "starterNet": 0,
+      "peaceMinutes": 352.8213094655973,
+      "peaceNet": 8809.752085517372,
+      "primaryNet": 24279,
+      "primaryMinutes": 15.366666666666667,
+      "researchCredits": 7056,
+      "researchAstralites": 62,
+      "stationCredits": 5000,
+      "stationAstralites": 25,
+      "sciencePowerAtEnd": 5,
+      "stationPurchases": [
+        {
+          "sector": 3,
+          "type": "science",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 2,
+          "type": "science",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 3,
+          "type": "science",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        }
+      ],
+      "astraliteEarn": 101.66666666666667,
+      "astraliteAfter": 17.333333333333336,
+      "creditAfter": 29847.284375276606,
+      "requiredReserveNext": 28602,
+      "requiredAstraliteReserveNext": 15
+    },
+    {
+      "level": 4,
+      "before": 29847.284375276606,
+      "mandatory": 24315,
+      "reserve": 4287,
+      "availableBeforeBattle": 5532.284375276606,
+      "starterDefenseCycles": 0,
+      "starterNet": 0,
+      "peaceMinutes": 369.95714999809053,
+      "peaceNet": 9780.22832369952,
+      "primaryNet": 41454.407490965124,
+      "primaryMinutes": 17.405555555555555,
+      "researchCredits": 7848,
+      "researchAstralites": 66,
+      "stationCredits": 3000,
+      "stationAstralites": 15,
+      "sciencePowerAtEnd": 7,
+      "stationPurchases": [
+        {
+          "sector": 4,
+          "type": "science",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 4,
+          "type": "science",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        }
+      ],
+      "astraliteEarn": 186.66666666666666,
+      "astraliteAfter": 108,
+      "creditAfter": 45918.92018994125,
+      "requiredReserveNext": 45727,
+      "requiredAstraliteReserveNext": 17
+    },
+    {
+      "level": 5,
+      "before": 45918.92018994125,
+      "mandatory": 36551,
+      "reserve": 9176,
+      "availableBeforeBattle": 9367.920189941251,
+      "starterDefenseCycles": 0,
+      "starterNet": 0,
+      "peaceMinutes": 457.18065598251576,
+      "peaceNet": 14972.66648342739,
+      "primaryNet": 62836.67388230017,
+      "primaryMinutes": 26.272222222222222,
+      "researchCredits": 11088,
+      "researchAstralites": 77,
+      "stationCredits": 16000,
+      "stationAstralites": 80,
+      "sciencePowerAtEnd": 13,
+      "stationPurchases": [
+        {
+          "sector": 5,
+          "type": "science",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 5,
+          "type": "science",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 3,
+          "type": "science",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 4,
+          "type": "science",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 5,
+          "type": "science",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 4,
+          "type": "science",
+          "level": 4,
+          "credits": 4000,
+          "astralites": 20
+        }
+      ],
+      "astraliteEarn": 255.66666666666666,
+      "astraliteAfter": 189.66666666666663,
+      "creditAfter": 60089.26055566882,
+      "requiredReserveNext": 59255,
+      "requiredAstraliteReserveNext": 19
+    },
+    {
+      "level": 6,
+      "before": 60089.26055566882,
+      "mandatory": 49092,
+      "reserve": 10163,
+      "availableBeforeBattle": 10997.260555668821,
+      "starterDefenseCycles": 0,
+      "starterNet": 0,
+      "peaceMinutes": 559.8433410652062,
+      "peaceNet": 18308.432373224092,
+      "primaryNet": 87240.29700528084,
+      "primaryMinutes": 17.938888888888886,
+      "researchCredits": 13248,
+      "researchAstralites": 77,
+      "stationCredits": 22000,
+      "stationAstralites": 110,
+      "sciencePowerAtEnd": 19,
+      "stationPurchases": [
+        {
+          "sector": 6,
+          "type": "science",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 6,
+          "type": "science",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 6,
+          "type": "science",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 5,
+          "type": "science",
+          "level": 4,
+          "credits": 4000,
+          "astralites": 20
+        },
+        {
+          "sector": 6,
+          "type": "science",
+          "level": 4,
+          "credits": 4000,
+          "astralites": 20
+        },
+        {
+          "sector": 5,
+          "type": "science",
+          "level": 5,
+          "credits": 5000,
+          "astralites": 25
+        },
+        {
+          "sector": 1,
+          "type": "military",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 2,
+          "type": "military",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 3,
+          "type": "military",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        }
+      ],
+      "astraliteEarn": 275.3333333333333,
+      "astraliteAfter": 258.99999999999994,
+      "creditAfter": 81297.98993417375,
+      "requiredReserveNext": 81176.45514190597,
+      "requiredAstraliteReserveNext": 21
+    },
+    {
+      "level": 7,
+      "before": 81297.98993417375,
+      "mandatory": 65623,
+      "reserve": 6804,
+      "availableBeforeBattle": 15674.989934173747,
+      "starterDefenseCycles": 0,
+      "starterNet": 0,
+      "peaceMinutes": 601.6576963862096,
+      "peaceNet": 22316.486721791825,
+      "primaryNet": 96603.89074940684,
+      "primaryMinutes": 30.916666666666668,
+      "researchCredits": 15120,
+      "researchAstralites": 93,
+      "stationCredits": 0,
+      "stationAstralites": 0,
+      "sciencePowerAtEnd": 19,
+      "stationPurchases": [],
+      "astraliteEarn": 480,
+      "astraliteAfter": 625,
+      "creditAfter": 119475.36740537241,
+      "requiredReserveNext": 119353.83261310463,
+      "requiredAstraliteReserveNext": 24
+    },
+    {
+      "level": 8,
+      "before": 119475.36740537241,
+      "mandatory": 82469,
+      "reserve": 26272,
+      "availableBeforeBattle": 37006.36740537241,
+      "starterDefenseCycles": 0,
+      "starterNet": 0,
+      "peaceMinutes": 666.5654167653743,
+      "peaceNet": 24675.88141453373,
+      "primaryNet": 106092.28597236163,
+      "primaryMinutes": 59.18333333333333,
+      "researchCredits": 16632,
+      "researchAstralites": 111,
+      "stationCredits": 0,
+      "stationAstralites": 0,
+      "sciencePowerAtEnd": 19,
+      "stationPurchases": [],
+      "astraliteEarn": 752.3333333333334,
+      "astraliteAfter": 1242.3333333333335,
+      "creditAfter": 151142.53479226778,
+      "requiredReserveNext": 151021,
+      "requiredAstraliteReserveNext": 25
+    },
+    {
+      "level": 9,
+      "before": 151142.53479226778,
+      "mandatory": 103001,
+      "reserve": 48020,
+      "availableBeforeBattle": 48141.534792267776,
+      "starterDefenseCycles": 0,
+      "starterNet": 0,
+      "peaceMinutes": 719.5629628945067,
+      "peaceNet": 29849.870244073783,
+      "primaryNet": 117836.39536614734,
+      "primaryMinutes": 87.30555555555556,
+      "researchCredits": 19296,
+      "researchAstralites": 114,
+      "stationCredits": 3000,
+      "stationAstralites": 15,
+      "sciencePowerAtEnd": 22,
+      "stationPurchases": [
+        {
+          "sector": 7,
+          "type": "science",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 8,
+          "type": "science",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 9,
+          "type": "science",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        }
+      ],
+      "astraliteEarn": 1253,
+      "astraliteAfter": 2341.3333333333335,
+      "creditAfter": 173531.8004024889,
+      "requiredReserveNext": 173177,
+      "requiredAstraliteReserveNext": 28
+    },
+    {
+      "level": 10,
+      "before": 173531.8004024889,
+      "mandatory": 124141,
+      "reserve": 49036,
+      "availableBeforeBattle": 49390.80040248891,
+      "starterDefenseCycles": 0,
+      "starterNet": 0,
+      "peaceMinutes": 3479.1173814648496,
+      "peaceNet": 147572.56226380073,
+      "primaryNet": 129817.33733371046,
+      "primaryMinutes": 83.77777777777779,
+      "researchCredits": 21096,
+      "researchAstralites": 111,
+      "stationCredits": 255000,
+      "stationAstralites": 1275,
+      "sciencePowerAtEnd": 45,
+      "stationPurchases": [
+        {
+          "sector": 10,
+          "type": "science",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 7,
+          "type": "science",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 8,
+          "type": "science",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 9,
+          "type": "science",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 10,
+          "type": "science",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 7,
+          "type": "science",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 8,
+          "type": "science",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 9,
+          "type": "science",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 10,
+          "type": "science",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 7,
+          "type": "science",
+          "level": 4,
+          "credits": 4000,
+          "astralites": 20
+        },
+        {
+          "sector": 8,
+          "type": "science",
+          "level": 4,
+          "credits": 4000,
+          "astralites": 20
+        },
+        {
+          "sector": 9,
+          "type": "science",
+          "level": 4,
+          "credits": 4000,
+          "astralites": 20
+        },
+        {
+          "sector": 10,
+          "type": "science",
+          "level": 4,
+          "credits": 4000,
+          "astralites": 20
+        },
+        {
+          "sector": 6,
+          "type": "science",
+          "level": 5,
+          "credits": 5000,
+          "astralites": 25
+        },
+        {
+          "sector": 7,
+          "type": "science",
+          "level": 5,
+          "credits": 5000,
+          "astralites": 25
+        },
+        {
+          "sector": 8,
+          "type": "science",
+          "level": 5,
+          "credits": 5000,
+          "astralites": 25
+        },
+        {
+          "sector": 9,
+          "type": "science",
+          "level": 5,
+          "credits": 5000,
+          "astralites": 25
+        },
+        {
+          "sector": 10,
+          "type": "science",
+          "level": 5,
+          "credits": 5000,
+          "astralites": 25
+        },
+        {
+          "sector": 6,
+          "type": "science",
+          "level": 6,
+          "credits": 6000,
+          "astralites": 30
+        },
+        {
+          "sector": 7,
+          "type": "science",
+          "level": 6,
+          "credits": 6000,
+          "astralites": 30
+        },
+        {
+          "sector": 8,
+          "type": "science",
+          "level": 6,
+          "credits": 6000,
+          "astralites": 30
+        },
+        {
+          "sector": 9,
+          "type": "science",
+          "level": 6,
+          "credits": 6000,
+          "astralites": 30
+        },
+        {
+          "sector": 10,
+          "type": "science",
+          "level": 6,
+          "credits": 6000,
+          "astralites": 30
+        },
+        {
+          "sector": 4,
+          "type": "military",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 5,
+          "type": "military",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 6,
+          "type": "military",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 7,
+          "type": "military",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 8,
+          "type": "military",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 9,
+          "type": "military",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 10,
+          "type": "military",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 1,
+          "type": "ranger",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 2,
+          "type": "ranger",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 3,
+          "type": "ranger",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 4,
+          "type": "ranger",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 5,
+          "type": "ranger",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 6,
+          "type": "ranger",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 7,
+          "type": "ranger",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 8,
+          "type": "ranger",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 9,
+          "type": "ranger",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 10,
+          "type": "ranger",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 1,
+          "type": "trade",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 2,
+          "type": "trade",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 3,
+          "type": "trade",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 4,
+          "type": "trade",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 5,
+          "type": "trade",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 6,
+          "type": "trade",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 7,
+          "type": "trade",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 8,
+          "type": "trade",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 9,
+          "type": "trade",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 10,
+          "type": "trade",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 1,
+          "type": "medical",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 2,
+          "type": "medical",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 3,
+          "type": "medical",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 4,
+          "type": "medical",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 5,
+          "type": "medical",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 6,
+          "type": "medical",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 7,
+          "type": "medical",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 8,
+          "type": "medical",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 9,
+          "type": "medical",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 10,
+          "type": "medical",
+          "level": 1,
+          "credits": 1000,
+          "astralites": 5
+        },
+        {
+          "sector": 2,
+          "type": "military",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 3,
+          "type": "military",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 4,
+          "type": "military",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 5,
+          "type": "military",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 6,
+          "type": "military",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 7,
+          "type": "military",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 8,
+          "type": "military",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 9,
+          "type": "military",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 10,
+          "type": "military",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 2,
+          "type": "ranger",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 3,
+          "type": "ranger",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 4,
+          "type": "ranger",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 5,
+          "type": "ranger",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 6,
+          "type": "ranger",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 7,
+          "type": "ranger",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 8,
+          "type": "ranger",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 9,
+          "type": "ranger",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 10,
+          "type": "ranger",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 2,
+          "type": "trade",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 3,
+          "type": "trade",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 4,
+          "type": "trade",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 5,
+          "type": "trade",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 6,
+          "type": "trade",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 7,
+          "type": "trade",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 8,
+          "type": "trade",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 9,
+          "type": "trade",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 10,
+          "type": "trade",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 2,
+          "type": "medical",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 3,
+          "type": "medical",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 4,
+          "type": "medical",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 5,
+          "type": "medical",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 6,
+          "type": "medical",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 7,
+          "type": "medical",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 8,
+          "type": "medical",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 9,
+          "type": "medical",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 10,
+          "type": "medical",
+          "level": 2,
+          "credits": 2000,
+          "astralites": 10
+        },
+        {
+          "sector": 3,
+          "type": "military",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 4,
+          "type": "military",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 5,
+          "type": "military",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 6,
+          "type": "military",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 7,
+          "type": "military",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 8,
+          "type": "military",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 9,
+          "type": "military",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 10,
+          "type": "military",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 3,
+          "type": "ranger",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 4,
+          "type": "ranger",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 5,
+          "type": "ranger",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 6,
+          "type": "ranger",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 7,
+          "type": "ranger",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 8,
+          "type": "ranger",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 9,
+          "type": "ranger",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 10,
+          "type": "ranger",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 3,
+          "type": "trade",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        },
+        {
+          "sector": 4,
+          "type": "trade",
+          "level": 3,
+          "credits": 3000,
+          "astralites": 15
+        }
+      ],
+      "astraliteEarn": 1359,
+      "astraliteAfter": 2286.3333333333335,
+      "creditAfter": 50684.70000000007,
+      "requiredReserveNext": 49036,
+      "requiredAstraliteReserveNext": 0
+    }
+  ],
+  "stations": [
+    {
+      "sector": 1,
+      "type": "science",
+      "level": 1
+    },
+    {
+      "sector": 1,
+      "type": "military",
+      "level": 1
+    },
+    {
+      "sector": 1,
+      "type": "ranger",
+      "level": 1
+    },
+    {
+      "sector": 1,
+      "type": "trade",
+      "level": 1
+    },
+    {
+      "sector": 1,
+      "type": "medical",
+      "level": 1
+    },
+    {
+      "sector": 2,
+      "type": "science",
+      "level": 2
+    },
+    {
+      "sector": 2,
+      "type": "military",
+      "level": 2
+    },
+    {
+      "sector": 2,
+      "type": "ranger",
+      "level": 2
+    },
+    {
+      "sector": 2,
+      "type": "trade",
+      "level": 2
+    },
+    {
+      "sector": 2,
+      "type": "medical",
+      "level": 2
+    },
+    {
+      "sector": 3,
+      "type": "science",
+      "level": 3
+    },
+    {
+      "sector": 3,
+      "type": "military",
+      "level": 3
+    },
+    {
+      "sector": 3,
+      "type": "ranger",
+      "level": 3
+    },
+    {
+      "sector": 3,
+      "type": "trade",
+      "level": 3
+    },
+    {
+      "sector": 3,
+      "type": "medical",
+      "level": 2
+    },
+    {
+      "sector": 4,
+      "type": "science",
+      "level": 4
+    },
+    {
+      "sector": 4,
+      "type": "military",
+      "level": 3
+    },
+    {
+      "sector": 4,
+      "type": "ranger",
+      "level": 3
+    },
+    {
+      "sector": 4,
+      "type": "trade",
+      "level": 3
+    },
+    {
+      "sector": 4,
+      "type": "medical",
+      "level": 2
+    },
+    {
+      "sector": 5,
+      "type": "science",
+      "level": 5
+    },
+    {
+      "sector": 5,
+      "type": "military",
+      "level": 3
+    },
+    {
+      "sector": 5,
+      "type": "ranger",
+      "level": 3
+    },
+    {
+      "sector": 5,
+      "type": "trade",
+      "level": 2
+    },
+    {
+      "sector": 5,
+      "type": "medical",
+      "level": 2
+    },
+    {
+      "sector": 6,
+      "type": "science",
+      "level": 6
+    },
+    {
+      "sector": 6,
+      "type": "military",
+      "level": 3
+    },
+    {
+      "sector": 6,
+      "type": "ranger",
+      "level": 3
+    },
+    {
+      "sector": 6,
+      "type": "trade",
+      "level": 2
+    },
+    {
+      "sector": 6,
+      "type": "medical",
+      "level": 2
+    },
+    {
+      "sector": 7,
+      "type": "science",
+      "level": 6
+    },
+    {
+      "sector": 7,
+      "type": "military",
+      "level": 3
+    },
+    {
+      "sector": 7,
+      "type": "ranger",
+      "level": 3
+    },
+    {
+      "sector": 7,
+      "type": "trade",
+      "level": 2
+    },
+    {
+      "sector": 7,
+      "type": "medical",
+      "level": 2
+    },
+    {
+      "sector": 8,
+      "type": "science",
+      "level": 6
+    },
+    {
+      "sector": 8,
+      "type": "military",
+      "level": 3
+    },
+    {
+      "sector": 8,
+      "type": "ranger",
+      "level": 3
+    },
+    {
+      "sector": 8,
+      "type": "trade",
+      "level": 2
+    },
+    {
+      "sector": 8,
+      "type": "medical",
+      "level": 2
+    },
+    {
+      "sector": 9,
+      "type": "science",
+      "level": 6
+    },
+    {
+      "sector": 9,
+      "type": "military",
+      "level": 3
+    },
+    {
+      "sector": 9,
+      "type": "ranger",
+      "level": 3
+    },
+    {
+      "sector": 9,
+      "type": "trade",
+      "level": 2
+    },
+    {
+      "sector": 9,
+      "type": "medical",
+      "level": 2
+    },
+    {
+      "sector": 10,
+      "type": "science",
+      "level": 6
+    },
+    {
+      "sector": 10,
+      "type": "military",
+      "level": 3
+    },
+    {
+      "sector": 10,
+      "type": "ranger",
+      "level": 3
+    },
+    {
+      "sector": 10,
+      "type": "trade",
+      "level": 2
+    },
+    {
+      "sector": 10,
+      "type": "medical",
+      "level": 2
+    }
+  ],
+  "totals": {
+    "activeHours": 150,
+    "net": 982551.7000000002,
+    "coverage": 0.7000000000000002,
+    "researchSteps": 368,
+    "researchCredits": 119664,
+    "researchAstralites": 788,
+    "stationCredits": 306000,
+    "stationAstralites": 1530,
+    "endingCash": 50684.70000000007,
+    "endingAstralites": 2286.3333333333335,
+    "astraliteShortfall": 0,
+    "minimumPreBattleReserve": 2000,
+    "vipEnemyUplift": 80035.26506034355,
+    "extraResearchCredits": 62064,
+    "extraResearchAstralites": 360
+  }
+}
