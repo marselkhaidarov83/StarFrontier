@@ -1,0 +1,118 @@
+{
+  "historicalRef": "70615a69b823efd1b912633f618cbabaca669a34",
+  "rows": [
+    {
+      "id": "weapon_common_laser_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L09_01.asset",
+      "blob": "49e01ee96d76e595e333e5583877fcd69e54f2cf",
+      "rangeMin": 261,
+      "rangeMax": 288,
+      "lifeMin": 9,
+      "lifeMax": 9,
+      "prefab": null
+    },
+    {
+      "id": "weapon_common_missile_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L09_01.asset",
+      "blob": "f8e94a1f7920b16f48237f5caf6d1fc58cba35ad",
+      "rangeMin": 302,
+      "rangeMax": 332,
+      "lifeMin": 12,
+      "lifeMax": 14,
+      "prefab": "28f12efcbfd6647aead263e7c312c118"
+    },
+    {
+      "id": "weapon_common_plasma_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L09_01.asset",
+      "blob": "8bea33035ba74e593a28090336e8ced5b056c330",
+      "rangeMin": 198,
+      "rangeMax": 221,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "b95df25f61bff4605a15bc220d987366"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L09_01.asset",
+      "blob": "2650ed01f638b1f822c294c17db9412d0176ae32",
+      "rangeMin": 219,
+      "rangeMax": 243,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "7414ea9256f1a4e0fb2d16f01be6dff4"
+    },
+    {
+      "id": "weapon_common_wave_cannon_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L09_01.asset",
+      "blob": "33c299f6ac547cd37bae1834132dc456e876e927",
+      "rangeMin": 82,
+      "rangeMax": 82,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "28979e031533441a0bce52584bde5e6f"
+    }
+  ],
+  "visuals": [
+    {
+      "sequence": 1,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_missile_ancients_projectile.prefab",
+      "sha256": "f123331afff2fc7bf6240a85943a7c30edc999684cbe1ad13a7921390effd479",
+      "guid": "6bab1f27fa6184d5ca8475f0c53caf34",
+      "metaBlob": "9eb7249b4922af360699fd162d59f2e865f62ed9"
+    },
+    {
+      "sequence": 0.8,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_heavy_ancients_projectile.prefab",
+      "sha256": "522d3da2a09819e9c19e0e843f08c0bf9b283f15489171fecccdc7fe89029f0f",
+      "guid": "dc48edbe93b6a4864a4e894691561535",
+      "metaBlob": "270063c40d6555f4280bd31d8dc87b27c942d0bb"
+    },
+    {
+      "sequence": 1,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_wave_ancients_projectile.prefab",
+      "sha256": "6d05b4ebadfef0da92177ddf8dbb3cb2325079c5e61f7c4137e3d964bdc34705",
+      "guid": "ce78b8b681168453894fee1cc4799b86",
+      "metaBlob": "af1a5ecbf3dfc9bf9f25ec05ae7612cefad045c6"
+    },
+    {
+      "sequence": 0.8,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_pulse_ancients_projectile.prefab",
+      "sha256": "8bbce85fe151f8e0680e7259cd0566fe0ad4d39e908ea498b25f0257c8654585",
+      "guid": "a6cef94b0bdef418cb260574f992c5b5",
+      "metaBlob": "ecf24458b2ac357fc9f1d27439668110b717ec6c"
+    }
+  ],
+  "grabber": {
+    "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_grabber_advanced_L09_01.asset",
+    "blob": "208cc43218a2827e5ca6091c9181f473ee6cdf8e",
+    "maximumRange": 440
+  }
+}
