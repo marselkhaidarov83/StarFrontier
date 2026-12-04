@@ -1,0 +1,155 @@
+{
+  "historicalRef": "70615a69b823efd1b912633f618cbabaca669a34",
+  "rows": [
+    {
+      "id": "weapon_infected_burst_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L03_01.asset",
+      "blob": "dbe17c6e311798fac6f65112e435b34680327498",
+      "rangeMin": 144,
+      "rangeMax": 161,
+      "lifeMin": 7,
+      "lifeMax": 9,
+      "prefab": "b9230f1c5e5c94953bc6da3212a54613"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L04_01.asset",
+      "blob": "1c4d248e35394d4c6d385b7a6dac5ad85bb6f148",
+      "rangeMin": 153,
+      "rangeMax": 171,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "b9230f1c5e5c94953bc6da3212a54613"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L05_01.asset",
+      "blob": "e224d2f00a4cded685d7063707240581f39cd441",
+      "rangeMin": 162,
+      "rangeMax": 181,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "b9230f1c5e5c94953bc6da3212a54613"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L06_01.asset",
+      "blob": "e92e4d4f518eb63faf7d437941c1bc3c94c3a089",
+      "rangeMin": 171,
+      "rangeMax": 191,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "b9230f1c5e5c94953bc6da3212a54613"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L07_01.asset",
+      "blob": "edd6fd11df420f646595cc4eedf5741dc1bb3113",
+      "rangeMin": 180,
+      "rangeMax": 201,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "b9230f1c5e5c94953bc6da3212a54613"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L03_01.asset",
+      "blob": "09ba214ddd57852ee218bd6937b56c346db478dd",
+      "rangeMin": 58,
+      "rangeMax": 58,
+      "lifeMin": 6,
+      "lifeMax": 8,
+      "prefab": "45bf6bc7bf5424f0885b67548ba91563"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L04_01.asset",
+      "blob": "30a0a832cad27cc44e288109b67eaa444f91fadb",
+      "rangeMin": 62,
+      "rangeMax": 62,
+      "lifeMin": 7,
+      "lifeMax": 9,
+      "prefab": "45bf6bc7bf5424f0885b67548ba91563"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L05_01.asset",
+      "blob": "d514d128e1f36d05ef93d761982b9448e7c1d002",
+      "rangeMin": 66,
+      "rangeMax": 66,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "45bf6bc7bf5424f0885b67548ba91563"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L06_01.asset",
+      "blob": "aa0b1ec3b3628939170b1df6de99748e8e8e4069",
+      "rangeMin": 70,
+      "rangeMax": 70,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "45bf6bc7bf5424f0885b67548ba91563"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L07_01.asset",
+      "blob": "2dc9a7d9448317a797e166a255fca3713e029b5a",
+      "rangeMin": 74,
+      "rangeMax": 74,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "45bf6bc7bf5424f0885b67548ba91563"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L03_01.asset",
+      "blob": "5e0c0a7623a89d601b0853886153a6cb7877a7af",
+      "rangeMin": 159,
+      "rangeMax": 177,
+      "lifeMin": 5,
+      "lifeMax": 7,
+      "prefab": "04690933b887a42d0a1ea9740d0d17c4"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L04_01.asset",
+      "blob": "3d706a811b5242d69f8c6aae1278418fe600a0cf",
+      "rangeMin": 169,
+      "rangeMax": 188,
+      "lifeMin": 6,
+      "lifeMax": 8,
+      "prefab": "04690933b887a42d0a1ea9740d0d17c4"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L05_01.asset",
+      "blob": "d259a6ee0ed724d574fd75067613276b9fbe2d79",
+      "rangeMin": 179,
+      "rangeMax": 199,
+      "lifeMin": 7,
+      "lifeMax": 9,
+      "prefab": "04690933b887a42d0a1ea9740d0d17c4"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L06_01.asset",
+      "blob": "785f7d56c3fc30383ff33155cd807b7d632a1209",
+      "rangeMin": 189,
+      "rangeMax": 210,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "04690933b887a42d0a1ea9740d0d17c4"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L07_01.asset",
+      "blob": "0485605dbc46667cdbeb8370c7b6926eb8bf7558",
+      "rangeMin": 199,
+      "rangeMax": 221,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "04690933b887a42d0a1ea9740d0d17c4"
+    }
+  ]
+}
