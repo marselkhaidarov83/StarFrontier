@@ -1,0 +1,2296 @@
+{
+  "version": "v0.92",
+  "campaigns": 132,
+  "failed": 49,
+  "split": [
+    {
+      "split": "fit",
+      "total": 24,
+      "failed": 6
+    },
+    {
+      "split": "audit",
+      "total": 24,
+      "failed": 8
+    },
+    {
+      "split": "holdout",
+      "total": 36,
+      "failed": 15
+    },
+    {
+      "split": "independent",
+      "total": 48,
+      "failed": 20
+    }
+  ],
+  "byLevel": [
+    {
+      "level": 2,
+      "attempt": 132,
+      "fail": 0,
+      "negativeSectorNet": 0,
+      "loss": 0,
+      "medianSectorNet": null,
+      "medianSeconds": null
+    },
+    {
+      "level": 3,
+      "attempt": 132,
+      "fail": 0,
+      "negativeSectorNet": 0,
+      "loss": 0,
+      "medianSectorNet": null,
+      "medianSeconds": null
+    },
+    {
+      "level": 4,
+      "attempt": 132,
+      "fail": 0,
+      "negativeSectorNet": 0,
+      "loss": 0,
+      "medianSectorNet": null,
+      "medianSeconds": null
+    },
+    {
+      "level": 5,
+      "attempt": 132,
+      "fail": 0,
+      "negativeSectorNet": 0,
+      "loss": 0,
+      "medianSectorNet": null,
+      "medianSeconds": null
+    },
+    {
+      "level": 6,
+      "attempt": 132,
+      "fail": 0,
+      "negativeSectorNet": 0,
+      "loss": 0,
+      "medianSectorNet": null,
+      "medianSeconds": null
+    },
+    {
+      "level": 7,
+      "attempt": 132,
+      "fail": 16,
+      "negativeSectorNet": 1,
+      "loss": 0,
+      "medianSectorNet": 21464.5,
+      "medianSeconds": 1840.5
+    },
+    {
+      "level": 8,
+      "attempt": 116,
+      "fail": 1,
+      "negativeSectorNet": 0,
+      "loss": 0,
+      "medianSectorNet": 43626,
+      "medianSeconds": 1412
+    },
+    {
+      "level": 9,
+      "attempt": 115,
+      "fail": 14,
+      "negativeSectorNet": 5,
+      "loss": 0,
+      "medianSectorNet": 27660,
+      "medianSeconds": 4063
+    },
+    {
+      "level": 10,
+      "attempt": 101,
+      "fail": 18,
+      "negativeSectorNet": 1,
+      "loss": 0,
+      "medianSectorNet": 109655,
+      "medianSeconds": 5460
+    }
+  ],
+  "bySite": [
+    {
+      "site": 26,
+      "system": "s07_system_helix_core_02",
+      "attempt": 132,
+      "fail": 4
+    },
+    {
+      "site": 27,
+      "system": "s07_system_nova_institute_02",
+      "attempt": 128,
+      "fail": 7
+    },
+    {
+      "site": 28,
+      "system": "s07_system_quantum_reach_02",
+      "attempt": 121,
+      "fail": 3
+    },
+    {
+      "site": 29,
+      "system": "s07_system_zenith_array_02",
+      "attempt": 118,
+      "fail": 2
+    },
+    {
+      "site": 31,
+      "system": "s08_system_fallen_crown_02",
+      "attempt": 116,
+      "fail": 1
+    },
+    {
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "attempt": 115,
+      "fail": 4
+    },
+    {
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "attempt": 111,
+      "fail": 1
+    },
+    {
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "attempt": 110,
+      "fail": 3
+    },
+    {
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "attempt": 107,
+      "fail": 3
+    },
+    {
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "attempt": 104,
+      "fail": 3
+    },
+    {
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "attempt": 101,
+      "fail": 3
+    },
+    {
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "attempt": 98,
+      "fail": 4
+    },
+    {
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "attempt": 94,
+      "fail": 2
+    },
+    {
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "attempt": 92,
+      "fail": 2
+    },
+    {
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "attempt": 90,
+      "fail": 7
+    }
+  ],
+  "retry": {
+    "solo": {
+      "medianOfSiteMedians": 76624,
+      "medianOfSiteP90": 112201,
+      "maxObservedSuccessfulCost": 247579,
+      "medianOfSiteSeconds": 1076.5,
+      "medianOfSiteHistoricalNet": 10765
+    },
+    "three-now": {
+      "medianOfSiteMedians": 18765.5,
+      "medianOfSiteP90": 41058,
+      "maxObservedSuccessfulCost": 74120,
+      "medianOfSiteSeconds": 566,
+      "medianOfSiteHistoricalNet": 185654
+    },
+    "three-late": {
+      "medianOfSiteMedians": 18308.5,
+      "medianOfSiteP90": 32051,
+      "maxObservedSuccessfulCost": 101118,
+      "medianOfSiteSeconds": 548.5,
+      "medianOfSiteHistoricalNet": 187812
+    }
+  },
+  "historical": [
+    {
+      "level": 7,
+      "site": 26,
+      "seed": 3,
+      "policy": "solo",
+      "period": 180,
+      "cleared": false,
+      "trips": 1,
+      "wonWithPersonal": 0,
+      "personal": 10,
+      "enemyKills": 10,
+      "paid": 0,
+      "enemyGear": 0,
+      "loot": 0,
+      "fuel": 324,
+      "repair": 0,
+      "loss": 0,
+      "seconds": 285,
+      "retreats": 0,
+      "deaths": 0,
+      "alliedDeaths": 0,
+      "respawn": 2,
+      "resources": [
+        0,
+        0,
+        0
+      ],
+      "initial": 9,
+      "retreatIncome": 0,
+      "retreatCosts": 0,
+      "remaining": 1
+    },
+    {
+      "level": 7,
+      "site": 28,
+      "seed": 43,
+      "policy": "solo",
+      "period": 180,
+      "cleared": false,
+      "trips": 1,
+      "wonWithPersonal": 0,
+      "personal": 10,
+      "enemyKills": 10,
+      "paid": 0,
+      "enemyGear": 0,
+      "loot": 0,
+      "fuel": 324,
+      "repair": 0,
+      "loss": 0,
+      "seconds": 285,
+      "retreats": 0,
+      "deaths": 0,
+      "alliedDeaths": 0,
+      "respawn": 2,
+      "resources": [
+        0,
+        0,
+        0
+      ],
+      "initial": 9,
+      "retreatIncome": 0,
+      "retreatCosts": 0,
+      "remaining": 1
+    },
+    {
+      "level": 9,
+      "site": 38,
+      "seed": 5,
+      "policy": "solo",
+      "period": 255,
+      "cleared": false,
+      "trips": 18,
+      "wonWithPersonal": 0,
+      "personal": 18,
+      "enemyKills": 18,
+      "paid": 0,
+      "enemyGear": 76829,
+      "loot": 79269,
+      "fuel": 7344,
+      "repair": 168851,
+      "loss": 0,
+      "seconds": 2069,
+      "retreats": 18,
+      "deaths": 0,
+      "alliedDeaths": 0,
+      "respawn": 8,
+      "resources": [
+        0,
+        449,
+        0
+      ],
+      "initial": 11,
+      "retreatIncome": 79269,
+      "retreatCosts": 176195,
+      "remaining": 1
+    }
+  ],
+  "rows": [
+    {
+      "seed": 3,
+      "split": "fit",
+      "site": 26,
+      "system": "s07_system_helix_core_02",
+      "level": 7,
+      "cleared": 26,
+      "failedSectorNet": 7829,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 971,
+      "stats": {
+        "solo": {
+          "n": 11,
+          "success": 11,
+          "medianCost": 25767,
+          "p90Cost": 56529,
+          "maxCost": 75159,
+          "medianSeconds": 614,
+          "medianHistoricalNet": 18342
+        },
+        "three-now": {
+          "n": 11,
+          "success": 7,
+          "medianCost": 3888,
+          "p90Cost": 20663,
+          "maxCost": 20663,
+          "medianSeconds": 209,
+          "medianHistoricalNet": 66112
+        },
+        "three-late": {
+          "n": 11,
+          "success": 10,
+          "medianCost": 3076,
+          "p90Cost": 13196,
+          "maxCost": 13342,
+          "medianSeconds": 264.5,
+          "medianHistoricalNet": 74031.5
+        }
+      }
+    },
+    {
+      "seed": 5,
+      "split": "fit",
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "cleared": 38,
+      "failedSectorNet": -10640,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 5360,
+      "stats": {
+        "solo": {
+          "n": 11,
+          "success": 11,
+          "medianCost": 94918,
+          "p90Cost": 108316,
+          "maxCost": 127754,
+          "medianSeconds": 1297,
+          "medianHistoricalNet": -3759
+        },
+        "three-now": {
+          "n": 11,
+          "success": 8,
+          "medianCost": 14988.5,
+          "p90Cost": 24845,
+          "maxCost": 24845,
+          "medianSeconds": 534,
+          "medianHistoricalNet": 168342
+        },
+        "three-late": {
+          "n": 11,
+          "success": 10,
+          "medianCost": 18308.5,
+          "p90Cost": 31605,
+          "maxCost": 35079,
+          "medianSeconds": 735.5,
+          "medianHistoricalNet": 185188
+        }
+      }
+    },
+    {
+      "seed": 9,
+      "split": "fit",
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "cleared": 35,
+      "failedSectorNet": 42302,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 614,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 72639.5,
+          "p90Cost": 112201,
+          "maxCost": 119870,
+          "medianSeconds": 1050.5,
+          "medianHistoricalNet": 12171
+        },
+        "three-now": {
+          "n": 12,
+          "success": 8,
+          "medianCost": 6594,
+          "p90Cost": 61290,
+          "maxCost": 61290,
+          "medianSeconds": 314,
+          "medianHistoricalNet": 137730.5
+        },
+        "three-late": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 26147,
+          "p90Cost": 40742,
+          "maxCost": 43908,
+          "medianSeconds": 449,
+          "medianHistoricalNet": 239706
+        }
+      }
+    },
+    {
+      "seed": 12,
+      "split": "fit",
+      "site": 26,
+      "system": "s07_system_helix_core_02",
+      "level": 7,
+      "cleared": 26,
+      "failedSectorNet": -10882,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 1490,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 25767,
+          "p90Cost": 56529,
+          "maxCost": 75159,
+          "medianSeconds": 614,
+          "medianHistoricalNet": 18342
+        },
+        "three-now": {
+          "n": 12,
+          "success": 8,
+          "medianCost": 2694.5,
+          "p90Cost": 20663,
+          "maxCost": 20663,
+          "medianSeconds": 182.5,
+          "medianHistoricalNet": 66028
+        },
+        "three-late": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 1467,
+          "p90Cost": 13196,
+          "maxCost": 13342,
+          "medianSeconds": 207,
+          "medianHistoricalNet": 72693
+        }
+      }
+    },
+    {
+      "seed": 15,
+      "split": "fit",
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "cleared": 44,
+      "failedSectorNet": 152090,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 5851,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 110680.5,
+          "p90Cost": 201215,
+          "maxCost": 215554,
+          "medianSeconds": 1210.5,
+          "medianHistoricalNet": 4022
+        },
+        "three-now": {
+          "n": 12,
+          "success": 7,
+          "medianCost": 30436,
+          "p90Cost": 50326,
+          "maxCost": 50326,
+          "medianSeconds": 2223,
+          "medianHistoricalNet": 381441
+        },
+        "three-late": {
+          "n": 12,
+          "success": 10,
+          "medianCost": 30258,
+          "p90Cost": 42508,
+          "maxCost": 61300,
+          "medianSeconds": 778,
+          "medianHistoricalNet": 295055
+        }
+      }
+    },
+    {
+      "seed": 20,
+      "split": "fit",
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "cleared": 45,
+      "failedSectorNet": 111358,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 7880,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 102965,
+          "p90Cost": 148478,
+          "maxCost": 163890,
+          "medianSeconds": 1225.5,
+          "medianHistoricalNet": 13233.5
+        },
+        "three-now": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 28412,
+          "p90Cost": 41058,
+          "maxCost": 44675,
+          "medianSeconds": 1305,
+          "medianHistoricalNet": 290046
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 28118,
+          "p90Cost": 49709,
+          "maxCost": 64873,
+          "medianSeconds": 546.5,
+          "medianHistoricalNet": 284431
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "split": "audit",
+      "site": 28,
+      "system": "s07_system_quantum_reach_02",
+      "level": 7,
+      "cleared": 28,
+      "failedSectorNet": 17555,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 2931,
+      "stats": {
+        "solo": {
+          "n": 11,
+          "success": 11,
+          "medianCost": 25781,
+          "p90Cost": 37394,
+          "maxCost": 43798,
+          "medianSeconds": 635,
+          "medianHistoricalNet": 10765
+        },
+        "three-now": {
+          "n": 11,
+          "success": 10,
+          "medianCost": 4477,
+          "p90Cost": 8595,
+          "maxCost": 9197,
+          "medianSeconds": 225,
+          "medianHistoricalNet": 72847
+        },
+        "three-late": {
+          "n": 11,
+          "success": 11,
+          "medianCost": 2578,
+          "p90Cost": 5708,
+          "maxCost": 6254,
+          "medianSeconds": 148,
+          "medianHistoricalNet": 53617
+        }
+      }
+    },
+    {
+      "seed": 49,
+      "split": "audit",
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "cleared": 40,
+      "failedSectorNet": 78455,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 783,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 124123,
+          "p90Cost": 192004,
+          "maxCost": 221773,
+          "medianSeconds": 1319,
+          "medianHistoricalNet": -7192
+        },
+        "three-now": {
+          "n": 12,
+          "success": 10,
+          "medianCost": 28241.5,
+          "p90Cost": 42869,
+          "maxCost": 69020,
+          "medianSeconds": 1249.5,
+          "medianHistoricalNet": 320847
+        },
+        "three-late": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 29319,
+          "p90Cost": 50503,
+          "maxCost": 58391,
+          "medianSeconds": 1736,
+          "medianHistoricalNet": 283851
+        }
+      }
+    },
+    {
+      "seed": 52,
+      "split": "audit",
+      "site": 28,
+      "system": "s07_system_quantum_reach_02",
+      "level": 7,
+      "cleared": 28,
+      "failedSectorNet": 71576,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 1866,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 25781,
+          "p90Cost": 37394,
+          "maxCost": 43798,
+          "medianSeconds": 635,
+          "medianHistoricalNet": 10765
+        },
+        "three-now": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 4041,
+          "p90Cost": 8595,
+          "maxCost": 9197,
+          "medianSeconds": 226,
+          "medianHistoricalNet": 71909
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 2350,
+          "p90Cost": 5708,
+          "maxCost": 6254,
+          "medianSeconds": 146,
+          "medianHistoricalNet": 52065.5
+        }
+      }
+    },
+    {
+      "seed": 53,
+      "split": "audit",
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "cleared": 35,
+      "failedSectorNet": -95058,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 2054,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 72639.5,
+          "p90Cost": 112201,
+          "maxCost": 119870,
+          "medianSeconds": 1050.5,
+          "medianHistoricalNet": 12171
+        },
+        "three-now": {
+          "n": 12,
+          "success": 8,
+          "medianCost": 6594,
+          "p90Cost": 61290,
+          "maxCost": 61290,
+          "medianSeconds": 314,
+          "medianHistoricalNet": 137730.5
+        },
+        "three-late": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 26147,
+          "p90Cost": 40742,
+          "maxCost": 43908,
+          "medianSeconds": 449,
+          "medianHistoricalNet": 239706
+        }
+      }
+    },
+    {
+      "seed": 54,
+      "split": "audit",
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "cleared": 44,
+      "failedSectorNet": 158959,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 6440,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 110680.5,
+          "p90Cost": 201215,
+          "maxCost": 215554,
+          "medianSeconds": 1210.5,
+          "medianHistoricalNet": 4022
+        },
+        "three-now": {
+          "n": 12,
+          "success": 7,
+          "medianCost": 30436,
+          "p90Cost": 50326,
+          "maxCost": 50326,
+          "medianSeconds": 2223,
+          "medianHistoricalNet": 381441
+        },
+        "three-late": {
+          "n": 12,
+          "success": 10,
+          "medianCost": 30258,
+          "p90Cost": 42508,
+          "maxCost": 61300,
+          "medianSeconds": 778,
+          "medianHistoricalNet": 295055
+        }
+      }
+    },
+    {
+      "seed": 56,
+      "split": "audit",
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "cleared": 36,
+      "failedSectorNet": 36690,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 2438,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 75833,
+          "p90Cost": 94512,
+          "maxCost": 115598,
+          "medianSeconds": 1076.5,
+          "medianHistoricalNet": 4102
+        },
+        "three-now": {
+          "n": 12,
+          "success": 7,
+          "medianCost": 11975,
+          "p90Cost": 24599,
+          "maxCost": 24599,
+          "medianSeconds": 399,
+          "medianHistoricalNet": 183062
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 19345,
+          "p90Cost": 24712,
+          "maxCost": 31786,
+          "medianSeconds": 1450,
+          "medianHistoricalNet": 196273
+        }
+      }
+    },
+    {
+      "seed": 59,
+      "split": "audit",
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "cleared": 45,
+      "failedSectorNet": 258723,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 7023,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 102965,
+          "p90Cost": 148478,
+          "maxCost": 163890,
+          "medianSeconds": 1225.5,
+          "medianHistoricalNet": 13233.5
+        },
+        "three-now": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 28412,
+          "p90Cost": 41058,
+          "maxCost": 44675,
+          "medianSeconds": 1305,
+          "medianHistoricalNet": 290046
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 28118,
+          "p90Cost": 49709,
+          "maxCost": 64873,
+          "medianSeconds": 546.5,
+          "medianHistoricalNet": 284431
+        }
+      }
+    },
+    {
+      "seed": 61,
+      "split": "audit",
+      "site": 28,
+      "system": "s07_system_quantum_reach_02",
+      "level": 7,
+      "cleared": 28,
+      "failedSectorNet": 51267,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 2185,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 25781,
+          "p90Cost": 37394,
+          "maxCost": 43798,
+          "medianSeconds": 635,
+          "medianHistoricalNet": 10765
+        },
+        "three-now": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 4041,
+          "p90Cost": 8595,
+          "maxCost": 9197,
+          "medianSeconds": 226,
+          "medianHistoricalNet": 71909
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 2350,
+          "p90Cost": 5708,
+          "maxCost": 6254,
+          "medianSeconds": 146,
+          "medianHistoricalNet": 52065.5
+        }
+      }
+    },
+    {
+      "seed": 403,
+      "split": "holdout",
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "cleared": 40,
+      "failedSectorNet": 41146,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 842,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 124123,
+          "p90Cost": 192004,
+          "maxCost": 221773,
+          "medianSeconds": 1319,
+          "medianHistoricalNet": -7192
+        },
+        "three-now": {
+          "n": 12,
+          "success": 10,
+          "medianCost": 28241.5,
+          "p90Cost": 42869,
+          "maxCost": 69020,
+          "medianSeconds": 1249.5,
+          "medianHistoricalNet": 320847
+        },
+        "three-late": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 29319,
+          "p90Cost": 50503,
+          "maxCost": 58391,
+          "medianSeconds": 1736,
+          "medianHistoricalNet": 283851
+        }
+      }
+    },
+    {
+      "seed": 404,
+      "split": "holdout",
+      "site": 27,
+      "system": "s07_system_nova_institute_02",
+      "level": 7,
+      "cleared": 27,
+      "failedSectorNet": 46786,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 2406,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 20046,
+          "p90Cost": 35914,
+          "maxCost": 46455,
+          "medianSeconds": 579.5,
+          "medianHistoricalNet": 18459
+        },
+        "three-now": {
+          "n": 12,
+          "success": 10,
+          "medianCost": 6494,
+          "p90Cost": 9752,
+          "maxCost": 16155,
+          "medianSeconds": 291.5,
+          "medianHistoricalNet": 74349
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 7388,
+          "p90Cost": 20095,
+          "maxCost": 20180,
+          "medianSeconds": 548.5,
+          "medianHistoricalNet": 68996.5
+        }
+      }
+    },
+    {
+      "seed": 410,
+      "split": "holdout",
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "cleared": 35,
+      "failedSectorNet": -62751,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 1999,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 72639.5,
+          "p90Cost": 112201,
+          "maxCost": 119870,
+          "medianSeconds": 1050.5,
+          "medianHistoricalNet": 12171
+        },
+        "three-now": {
+          "n": 12,
+          "success": 8,
+          "medianCost": 6594,
+          "p90Cost": 61290,
+          "maxCost": 61290,
+          "medianSeconds": 314,
+          "medianHistoricalNet": 137730.5
+        },
+        "three-late": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 26147,
+          "p90Cost": 40742,
+          "maxCost": 43908,
+          "medianSeconds": 449,
+          "medianHistoricalNet": 239706
+        }
+      }
+    },
+    {
+      "seed": 412,
+      "split": "holdout",
+      "site": 31,
+      "system": "s08_system_fallen_crown_02",
+      "level": 8,
+      "cleared": 31,
+      "failedSectorNet": 43626,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 1412,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 44706,
+          "p90Cost": 90669,
+          "maxCost": 91553,
+          "medianSeconds": 743.5,
+          "medianHistoricalNet": 7763.5
+        },
+        "three-now": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 9442,
+          "p90Cost": 26641,
+          "maxCost": 29537,
+          "medianSeconds": 330,
+          "medianHistoricalNet": 120827
+        },
+        "three-late": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 11192,
+          "p90Cost": 33079,
+          "maxCost": 39321,
+          "medianSeconds": 312,
+          "medianHistoricalNet": 110565
+        }
+      }
+    },
+    {
+      "seed": 413,
+      "split": "holdout",
+      "site": 27,
+      "system": "s07_system_nova_institute_02",
+      "level": 7,
+      "cleared": 27,
+      "failedSectorNet": 21428,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 1825,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 20046,
+          "p90Cost": 35914,
+          "maxCost": 46455,
+          "medianSeconds": 579.5,
+          "medianHistoricalNet": 18459
+        },
+        "three-now": {
+          "n": 12,
+          "success": 10,
+          "medianCost": 6494,
+          "p90Cost": 9752,
+          "maxCost": 16155,
+          "medianSeconds": 291.5,
+          "medianHistoricalNet": 74349
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 7388,
+          "p90Cost": 20095,
+          "maxCost": 20180,
+          "medianSeconds": 548.5,
+          "medianHistoricalNet": 68996.5
+        }
+      }
+    },
+    {
+      "seed": 414,
+      "split": "holdout",
+      "site": 26,
+      "system": "s07_system_helix_core_02",
+      "level": 7,
+      "cleared": 26,
+      "failedSectorNet": 6617,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 1165,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 25767,
+          "p90Cost": 56529,
+          "maxCost": 75159,
+          "medianSeconds": 614,
+          "medianHistoricalNet": 18342
+        },
+        "three-now": {
+          "n": 12,
+          "success": 8,
+          "medianCost": 2694.5,
+          "p90Cost": 20663,
+          "maxCost": 20663,
+          "medianSeconds": 182.5,
+          "medianHistoricalNet": 66028
+        },
+        "three-late": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 1467,
+          "p90Cost": 13196,
+          "maxCost": 13342,
+          "medianSeconds": 207,
+          "medianHistoricalNet": 72693
+        }
+      }
+    },
+    {
+      "seed": 417,
+      "split": "holdout",
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "cleared": 39,
+      "failedSectorNet": 49414,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 6172,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 76624,
+          "p90Cost": 105568,
+          "maxCost": 106457,
+          "medianSeconds": 1053.5,
+          "medianHistoricalNet": 3270.5
+        },
+        "three-now": {
+          "n": 12,
+          "success": 10,
+          "medianCost": 18765.5,
+          "p90Cost": 25679,
+          "maxCost": 32356,
+          "medianSeconds": 1104,
+          "medianHistoricalNet": 212462
+        },
+        "three-late": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 16036,
+          "p90Cost": 24368,
+          "maxCost": 41332,
+          "medianSeconds": 672,
+          "medianHistoricalNet": 187812
+        }
+      }
+    },
+    {
+      "seed": 419,
+      "split": "holdout",
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "cleared": 41,
+      "failedSectorNet": -110344,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 3361,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 115489,
+          "p90Cost": 173893,
+          "maxCost": 221354,
+          "medianSeconds": 1261,
+          "medianHistoricalNet": -1379
+        },
+        "three-now": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 30451,
+          "p90Cost": 54881,
+          "maxCost": 55426,
+          "medianSeconds": 1883,
+          "medianHistoricalNet": 326802.5
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 34571,
+          "p90Cost": 51849,
+          "maxCost": 70887,
+          "medianSeconds": 1017,
+          "medianHistoricalNet": 321957
+        }
+      }
+    },
+    {
+      "seed": 422,
+      "split": "holdout",
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "cleared": 37,
+      "failedSectorNet": 15447,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 4155,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 83481.5,
+          "p90Cost": 165535,
+          "maxCost": 176665,
+          "medianSeconds": 1151.5,
+          "medianHistoricalNet": 777.5
+        },
+        "three-now": {
+          "n": 12,
+          "success": 9,
+          "medianCost": 29032,
+          "p90Cost": 43401,
+          "maxCost": 43401,
+          "medianSeconds": 1338,
+          "medianHistoricalNet": 230009
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 16797,
+          "p90Cost": 32051,
+          "maxCost": 33375,
+          "medianSeconds": 544.5,
+          "medianHistoricalNet": 149789
+        }
+      }
+    },
+    {
+      "seed": 423,
+      "split": "holdout",
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "cleared": 41,
+      "failedSectorNet": 101824,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 1945,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 115489,
+          "p90Cost": 173893,
+          "maxCost": 221354,
+          "medianSeconds": 1261,
+          "medianHistoricalNet": -1379
+        },
+        "three-now": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 30451,
+          "p90Cost": 54881,
+          "maxCost": 55426,
+          "medianSeconds": 1883,
+          "medianHistoricalNet": 326802.5
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 34571,
+          "p90Cost": 51849,
+          "maxCost": 70887,
+          "medianSeconds": 1017,
+          "medianHistoricalNet": 321957
+        }
+      }
+    },
+    {
+      "seed": 425,
+      "split": "holdout",
+      "site": 27,
+      "system": "s07_system_nova_institute_02",
+      "level": 7,
+      "cleared": 27,
+      "failedSectorNet": 14855,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 1511,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 20046,
+          "p90Cost": 35914,
+          "maxCost": 46455,
+          "medianSeconds": 579.5,
+          "medianHistoricalNet": 18459
+        },
+        "three-now": {
+          "n": 12,
+          "success": 10,
+          "medianCost": 6494,
+          "p90Cost": 9752,
+          "maxCost": 16155,
+          "medianSeconds": 291.5,
+          "medianHistoricalNet": 74349
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 7388,
+          "p90Cost": 20095,
+          "maxCost": 20180,
+          "medianSeconds": 548.5,
+          "medianHistoricalNet": 68996.5
+        }
+      }
+    },
+    {
+      "seed": 430,
+      "split": "holdout",
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "cleared": 43,
+      "failedSectorNet": 255465,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 4302,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 133991.5,
+          "p90Cost": 205223,
+          "maxCost": 247579,
+          "medianSeconds": 1386,
+          "medianHistoricalNet": -16319.5
+        },
+        "three-now": {
+          "n": 12,
+          "success": 10,
+          "medianCost": 27690.5,
+          "p90Cost": 73390,
+          "maxCost": 74120,
+          "medianSeconds": 588.5,
+          "medianHistoricalNet": 339634
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 25927.5,
+          "p90Cost": 74511,
+          "maxCost": 101118,
+          "medianSeconds": 700,
+          "medianHistoricalNet": 363874
+        }
+      }
+    },
+    {
+      "seed": 433,
+      "split": "holdout",
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "cleared": 43,
+      "failedSectorNet": 53658,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 5069,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 133991.5,
+          "p90Cost": 205223,
+          "maxCost": 247579,
+          "medianSeconds": 1386,
+          "medianHistoricalNet": -16319.5
+        },
+        "three-now": {
+          "n": 12,
+          "success": 10,
+          "medianCost": 27690.5,
+          "p90Cost": 73390,
+          "maxCost": 74120,
+          "medianSeconds": 588.5,
+          "medianHistoricalNet": 339634
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 25927.5,
+          "p90Cost": 74511,
+          "maxCost": 101118,
+          "medianSeconds": 700,
+          "medianHistoricalNet": 363874
+        }
+      }
+    },
+    {
+      "seed": 435,
+      "split": "holdout",
+      "site": 26,
+      "system": "s07_system_helix_core_02",
+      "level": 7,
+      "cleared": 26,
+      "failedSectorNet": 18295,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 969,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 25767,
+          "p90Cost": 56529,
+          "maxCost": 75159,
+          "medianSeconds": 614,
+          "medianHistoricalNet": 18342
+        },
+        "three-now": {
+          "n": 12,
+          "success": 8,
+          "medianCost": 2694.5,
+          "p90Cost": 20663,
+          "maxCost": 20663,
+          "medianSeconds": 182.5,
+          "medianHistoricalNet": 66028
+        },
+        "three-late": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 1467,
+          "p90Cost": 13196,
+          "maxCost": 13342,
+          "medianSeconds": 207,
+          "medianHistoricalNet": 72693
+        }
+      }
+    },
+    {
+      "seed": 436,
+      "split": "holdout",
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "cleared": 41,
+      "failedSectorNet": 40594,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 3005,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 115489,
+          "p90Cost": 173893,
+          "maxCost": 221354,
+          "medianSeconds": 1261,
+          "medianHistoricalNet": -1379
+        },
+        "three-now": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 30451,
+          "p90Cost": 54881,
+          "maxCost": 55426,
+          "medianSeconds": 1883,
+          "medianHistoricalNet": 326802.5
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 34571,
+          "p90Cost": 51849,
+          "maxCost": 70887,
+          "medianSeconds": 1017,
+          "medianHistoricalNet": 321957
+        }
+      }
+    },
+    {
+      "seed": 702,
+      "split": "independent",
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "cleared": 45,
+      "failedSectorNet": 186422,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 7174,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 102965,
+          "p90Cost": 148478,
+          "maxCost": 163890,
+          "medianSeconds": 1225.5,
+          "medianHistoricalNet": 13233.5
+        },
+        "three-now": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 28412,
+          "p90Cost": 41058,
+          "maxCost": 44675,
+          "medianSeconds": 1305,
+          "medianHistoricalNet": 290046
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 28118,
+          "p90Cost": 49709,
+          "maxCost": 64873,
+          "medianSeconds": 546.5,
+          "medianHistoricalNet": 284431
+        }
+      }
+    },
+    {
+      "seed": 705,
+      "split": "independent",
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "cleared": 41,
+      "failedSectorNet": 107952,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 1698,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 115489,
+          "p90Cost": 173893,
+          "maxCost": 221354,
+          "medianSeconds": 1261,
+          "medianHistoricalNet": -1379
+        },
+        "three-now": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 30451,
+          "p90Cost": 54881,
+          "maxCost": 55426,
+          "medianSeconds": 1883,
+          "medianHistoricalNet": 326802.5
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 34571,
+          "p90Cost": 51849,
+          "maxCost": 70887,
+          "medianSeconds": 1017,
+          "medianHistoricalNet": 321957
+        }
+      }
+    },
+    {
+      "seed": 706,
+      "split": "independent",
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "cleared": 35,
+      "failedSectorNet": -61069,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 2028,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 72639.5,
+          "p90Cost": 112201,
+          "maxCost": 119870,
+          "medianSeconds": 1050.5,
+          "medianHistoricalNet": 12171
+        },
+        "three-now": {
+          "n": 12,
+          "success": 8,
+          "medianCost": 6594,
+          "p90Cost": 61290,
+          "maxCost": 61290,
+          "medianSeconds": 314,
+          "medianHistoricalNet": 137730.5
+        },
+        "three-late": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 26147,
+          "p90Cost": 40742,
+          "maxCost": 43908,
+          "medianSeconds": 449,
+          "medianHistoricalNet": 239706
+        }
+      }
+    },
+    {
+      "seed": 707,
+      "split": "independent",
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "cleared": 45,
+      "failedSectorNet": 142758,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 7381,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 102965,
+          "p90Cost": 148478,
+          "maxCost": 163890,
+          "medianSeconds": 1225.5,
+          "medianHistoricalNet": 13233.5
+        },
+        "three-now": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 28412,
+          "p90Cost": 41058,
+          "maxCost": 44675,
+          "medianSeconds": 1305,
+          "medianHistoricalNet": 290046
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 28118,
+          "p90Cost": 49709,
+          "maxCost": 64873,
+          "medianSeconds": 546.5,
+          "medianHistoricalNet": 284431
+        }
+      }
+    },
+    {
+      "seed": 710,
+      "split": "independent",
+      "site": 27,
+      "system": "s07_system_nova_institute_02",
+      "level": 7,
+      "cleared": 27,
+      "failedSectorNet": 21501,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 1856,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 20046,
+          "p90Cost": 35914,
+          "maxCost": 46455,
+          "medianSeconds": 579.5,
+          "medianHistoricalNet": 18459
+        },
+        "three-now": {
+          "n": 12,
+          "success": 10,
+          "medianCost": 6494,
+          "p90Cost": 9752,
+          "maxCost": 16155,
+          "medianSeconds": 291.5,
+          "medianHistoricalNet": 74349
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 7388,
+          "p90Cost": 20095,
+          "maxCost": 20180,
+          "medianSeconds": 548.5,
+          "medianHistoricalNet": 68996.5
+        }
+      }
+    },
+    {
+      "seed": 713,
+      "split": "independent",
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "cleared": 45,
+      "failedSectorNet": 170119,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 7508,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 102965,
+          "p90Cost": 148478,
+          "maxCost": 163890,
+          "medianSeconds": 1225.5,
+          "medianHistoricalNet": 13233.5
+        },
+        "three-now": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 28412,
+          "p90Cost": 41058,
+          "maxCost": 44675,
+          "medianSeconds": 1305,
+          "medianHistoricalNet": 290046
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 28118,
+          "p90Cost": 49709,
+          "maxCost": 64873,
+          "medianSeconds": 546.5,
+          "medianHistoricalNet": 284431
+        }
+      }
+    },
+    {
+      "seed": 714,
+      "split": "independent",
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "cleared": 38,
+      "failedSectorNet": 215545,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 4024,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 94918,
+          "p90Cost": 108316,
+          "maxCost": 127754,
+          "medianSeconds": 1297,
+          "medianHistoricalNet": -3759
+        },
+        "three-now": {
+          "n": 12,
+          "success": 9,
+          "medianCost": 19618,
+          "p90Cost": 30781,
+          "maxCost": 30781,
+          "medianSeconds": 566,
+          "medianHistoricalNet": 185654
+        },
+        "three-late": {
+          "n": 12,
+          "success": 10,
+          "medianCost": 18308.5,
+          "p90Cost": 31605,
+          "maxCost": 35079,
+          "medianSeconds": 735.5,
+          "medianHistoricalNet": 185188
+        }
+      }
+    },
+    {
+      "seed": 718,
+      "split": "independent",
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "cleared": 37,
+      "failedSectorNet": 29713,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 2831,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 83481.5,
+          "p90Cost": 165535,
+          "maxCost": 176665,
+          "medianSeconds": 1151.5,
+          "medianHistoricalNet": 777.5
+        },
+        "three-now": {
+          "n": 12,
+          "success": 9,
+          "medianCost": 29032,
+          "p90Cost": 43401,
+          "maxCost": 43401,
+          "medianSeconds": 1338,
+          "medianHistoricalNet": 230009
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 16797,
+          "p90Cost": 32051,
+          "maxCost": 33375,
+          "medianSeconds": 544.5,
+          "medianHistoricalNet": 149789
+        }
+      }
+    },
+    {
+      "seed": 719,
+      "split": "independent",
+      "site": 27,
+      "system": "s07_system_nova_institute_02",
+      "level": 7,
+      "cleared": 27,
+      "failedSectorNet": 32121,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 1633,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 20046,
+          "p90Cost": 35914,
+          "maxCost": 46455,
+          "medianSeconds": 579.5,
+          "medianHistoricalNet": 18459
+        },
+        "three-now": {
+          "n": 12,
+          "success": 10,
+          "medianCost": 6494,
+          "p90Cost": 9752,
+          "maxCost": 16155,
+          "medianSeconds": 291.5,
+          "medianHistoricalNet": 74349
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 7388,
+          "p90Cost": 20095,
+          "maxCost": 20180,
+          "medianSeconds": 548.5,
+          "medianHistoricalNet": 68996.5
+        }
+      }
+    },
+    {
+      "seed": 720,
+      "split": "independent",
+      "site": 29,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "cleared": 29,
+      "failedSectorNet": 38387,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 3175,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 20079.5,
+          "p90Cost": 36788,
+          "maxCost": 43218,
+          "medianSeconds": 539,
+          "medianHistoricalNet": 16793.5
+        },
+        "three-now": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 8104,
+          "p90Cost": 11283,
+          "maxCost": 16655,
+          "medianSeconds": 335,
+          "medianHistoricalNet": 73088
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 6421,
+          "p90Cost": 12175,
+          "maxCost": 22914,
+          "medianSeconds": 298.5,
+          "medianHistoricalNet": 65785.5
+        }
+      }
+    },
+    {
+      "seed": 722,
+      "split": "independent",
+      "site": 27,
+      "system": "s07_system_nova_institute_02",
+      "level": 7,
+      "cleared": 27,
+      "failedSectorNet": 37917,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 1774,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 20046,
+          "p90Cost": 35914,
+          "maxCost": 46455,
+          "medianSeconds": 579.5,
+          "medianHistoricalNet": 18459
+        },
+        "three-now": {
+          "n": 12,
+          "success": 10,
+          "medianCost": 6494,
+          "p90Cost": 9752,
+          "maxCost": 16155,
+          "medianSeconds": 291.5,
+          "medianHistoricalNet": 74349
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 7388,
+          "p90Cost": 20095,
+          "maxCost": 20180,
+          "medianSeconds": 548.5,
+          "medianHistoricalNet": 68996.5
+        }
+      }
+    },
+    {
+      "seed": 727,
+      "split": "independent",
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "cleared": 37,
+      "failedSectorNet": -35098,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 4102,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 83481.5,
+          "p90Cost": 165535,
+          "maxCost": 176665,
+          "medianSeconds": 1151.5,
+          "medianHistoricalNet": 777.5
+        },
+        "three-now": {
+          "n": 12,
+          "success": 9,
+          "medianCost": 29032,
+          "p90Cost": 43401,
+          "maxCost": 43401,
+          "medianSeconds": 1338,
+          "medianHistoricalNet": 230009
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 16797,
+          "p90Cost": 32051,
+          "maxCost": 33375,
+          "medianSeconds": 544.5,
+          "medianHistoricalNet": 149789
+        }
+      }
+    },
+    {
+      "seed": 731,
+      "split": "independent",
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "cleared": 39,
+      "failedSectorNet": 141853,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 5029,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 76624,
+          "p90Cost": 105568,
+          "maxCost": 106457,
+          "medianSeconds": 1053.5,
+          "medianHistoricalNet": 3270.5
+        },
+        "three-now": {
+          "n": 12,
+          "success": 10,
+          "medianCost": 18765.5,
+          "p90Cost": 25679,
+          "maxCost": 32356,
+          "medianSeconds": 1104,
+          "medianHistoricalNet": 212462
+        },
+        "three-late": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 16036,
+          "p90Cost": 24368,
+          "maxCost": 41332,
+          "medianSeconds": 672,
+          "medianHistoricalNet": 187812
+        }
+      }
+    },
+    {
+      "seed": 732,
+      "split": "independent",
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "cleared": 45,
+      "failedSectorNet": 213969,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 7561,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 102965,
+          "p90Cost": 148478,
+          "maxCost": 163890,
+          "medianSeconds": 1225.5,
+          "medianHistoricalNet": 13233.5
+        },
+        "three-now": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 28412,
+          "p90Cost": 41058,
+          "maxCost": 44675,
+          "medianSeconds": 1305,
+          "medianHistoricalNet": 290046
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 28118,
+          "p90Cost": 49709,
+          "maxCost": 64873,
+          "medianSeconds": 546.5,
+          "medianHistoricalNet": 284431
+        }
+      }
+    },
+    {
+      "seed": 736,
+      "split": "independent",
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "cleared": 40,
+      "failedSectorNet": 66885,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 620,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 124123,
+          "p90Cost": 192004,
+          "maxCost": 221773,
+          "medianSeconds": 1319,
+          "medianHistoricalNet": -7192
+        },
+        "three-now": {
+          "n": 12,
+          "success": 10,
+          "medianCost": 28241.5,
+          "p90Cost": 42869,
+          "maxCost": 69020,
+          "medianSeconds": 1249.5,
+          "medianHistoricalNet": 320847
+        },
+        "three-late": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 29319,
+          "p90Cost": 50503,
+          "maxCost": 58391,
+          "medianSeconds": 1736,
+          "medianHistoricalNet": 283851
+        }
+      }
+    },
+    {
+      "seed": 737,
+      "split": "independent",
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "cleared": 45,
+      "failedSectorNet": 36642,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 7813,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 102965,
+          "p90Cost": 148478,
+          "maxCost": 163890,
+          "medianSeconds": 1225.5,
+          "medianHistoricalNet": 13233.5
+        },
+        "three-now": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 28412,
+          "p90Cost": 41058,
+          "maxCost": 44675,
+          "medianSeconds": 1305,
+          "medianHistoricalNet": 290046
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 28118,
+          "p90Cost": 49709,
+          "maxCost": 64873,
+          "medianSeconds": 546.5,
+          "medianHistoricalNet": 284431
+        }
+      }
+    },
+    {
+      "seed": 738,
+      "split": "independent",
+      "site": 29,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "cleared": 29,
+      "failedSectorNet": 107747,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 2633,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 20079.5,
+          "p90Cost": 36788,
+          "maxCost": 43218,
+          "medianSeconds": 539,
+          "medianHistoricalNet": 16793.5
+        },
+        "three-now": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 8104,
+          "p90Cost": 11283,
+          "maxCost": 16655,
+          "medianSeconds": 335,
+          "medianHistoricalNet": 73088
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 6421,
+          "p90Cost": 12175,
+          "maxCost": 22914,
+          "medianSeconds": 298.5,
+          "medianHistoricalNet": 65785.5
+        }
+      }
+    },
+    {
+      "seed": 742,
+      "split": "independent",
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "cleared": 38,
+      "failedSectorNet": 25607,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 4877,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 94918,
+          "p90Cost": 108316,
+          "maxCost": 127754,
+          "medianSeconds": 1297,
+          "medianHistoricalNet": -3759
+        },
+        "three-now": {
+          "n": 12,
+          "success": 9,
+          "medianCost": 19618,
+          "p90Cost": 30781,
+          "maxCost": 30781,
+          "medianSeconds": 566,
+          "medianHistoricalNet": 185654
+        },
+        "three-late": {
+          "n": 12,
+          "success": 10,
+          "medianCost": 18308.5,
+          "p90Cost": 31605,
+          "maxCost": 35079,
+          "medianSeconds": 735.5,
+          "medianHistoricalNet": 185188
+        }
+      }
+    },
+    {
+      "seed": 743,
+      "split": "independent",
+      "site": 27,
+      "system": "s07_system_nova_institute_02",
+      "level": 7,
+      "cleared": 27,
+      "failedSectorNet": 16684,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 1927,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 20046,
+          "p90Cost": 35914,
+          "maxCost": 46455,
+          "medianSeconds": 579.5,
+          "medianHistoricalNet": 18459
+        },
+        "three-now": {
+          "n": 12,
+          "success": 10,
+          "medianCost": 6494,
+          "p90Cost": 9752,
+          "maxCost": 16155,
+          "medianSeconds": 291.5,
+          "medianHistoricalNet": 74349
+        },
+        "three-late": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 7388,
+          "p90Cost": 20095,
+          "maxCost": 20180,
+          "medianSeconds": 548.5,
+          "medianHistoricalNet": 68996.5
+        }
+      }
+    },
+    {
+      "seed": 746,
+      "split": "independent",
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "cleared": 39,
+      "failedSectorNet": 61145,
+      "failedSectorLoss": 0,
+      "failedSectorSeconds": 5772,
+      "stats": {
+        "solo": {
+          "n": 12,
+          "success": 12,
+          "medianCost": 76624,
+          "p90Cost": 105568,
+          "maxCost": 106457,
+          "medianSeconds": 1053.5,
+          "medianHistoricalNet": 3270.5
+        },
+        "three-now": {
+          "n": 12,
+          "success": 10,
+          "medianCost": 18765.5,
+          "p90Cost": 25679,
+          "maxCost": 32356,
+          "medianSeconds": 1104,
+          "medianHistoricalNet": 212462
+        },
+        "three-late": {
+          "n": 12,
+          "success": 11,
+          "medianCost": 16036,
+          "p90Cost": 24368,
+          "maxCost": 41332,
+          "medianSeconds": 672,
+          "medianHistoricalNet": 187812
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Conditional successful fresh-target donors from 12 historical v0.15 seeds; matching site and excluding identical seed; no guarantees of available allies, actual recovery, preserved enemy HP or campaign victory.",
+    "Historical donor receipts before v0.16 repricing; cost is gross fuel+repair+loss, not peak cash or incremental reserve.",
+    "Sector net includes earlier successful systems in the failed sector, not just failed sortie."
+  ],
+  "sourceBlobs": {
+    "retreat_sales_snapshot_v0_16.json": "9815c15e37d43964c874d78ec84c2745acdf2c70",
+    "liberation_interval_snapshot_v0_15.json": "243277d6f6ae17df64041f778b6a12062649aa3a",
+    "liberation_wallet_snapshot_v0_16.json": "f130e1f0262de00c39cdecc7a6f7aae5093ac3fd",
+    "route_graph_source_snapshot_v0_31.json": "2a06ad9a37073b96dee2e4b7e31a94e749150862"
+  }
+}
