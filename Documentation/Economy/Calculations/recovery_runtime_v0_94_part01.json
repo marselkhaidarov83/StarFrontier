@@ -1,0 +1,155 @@
+{
+  "historicalRef": "70615a69b823efd1b912633f618cbabaca669a34",
+  "rows": [
+    {
+      "id": "weapon_ai_core_bolt_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L05_01.asset",
+      "blob": "81d840b66d7b71d0d6583ae48e383d60a1e35f03",
+      "rangeMin": 297,
+      "rangeMax": 327,
+      "lifeMin": 5,
+      "lifeMax": 7,
+      "prefab": "e97a16b4fa99a4d019f47970ebb24f52"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L06_01.asset",
+      "blob": "41a37ac5f5841fdc7e9d086ac090657bf3769c11",
+      "rangeMin": 314,
+      "rangeMax": 345,
+      "lifeMin": 6,
+      "lifeMax": 8,
+      "prefab": "e97a16b4fa99a4d019f47970ebb24f52"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L07_01.asset",
+      "blob": "76fbd4d023087556c1b45a2755c9a86b95687d8d",
+      "rangeMin": 331,
+      "rangeMax": 363,
+      "lifeMin": 7,
+      "lifeMax": 9,
+      "prefab": "e97a16b4fa99a4d019f47970ebb24f52"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L08_01.asset",
+      "blob": "f4ff3e889eae27d0335b69c7b4025a27553691c2",
+      "rangeMin": 348,
+      "rangeMax": 381,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "e97a16b4fa99a4d019f47970ebb24f52"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L09_01.asset",
+      "blob": "f71f2e74e5140ab14cfb5f8118796725cb6f28f2",
+      "rangeMin": 365,
+      "rangeMax": 399,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "e97a16b4fa99a4d019f47970ebb24f52"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L10_01.asset",
+      "blob": "cf6b40ddbc50df303183c4808c27c7f9fc2571c5",
+      "rangeMin": 382,
+      "rangeMax": 417,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "e97a16b4fa99a4d019f47970ebb24f52"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L05_01.asset",
+      "blob": "56e6acd4a8f21b7bd994e71a25cc07135efdb554",
+      "rangeMin": 66,
+      "rangeMax": 66,
+      "lifeMin": 6,
+      "lifeMax": 8,
+      "prefab": "1032e87a32ec7412fb73ce80574f1371"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L06_01.asset",
+      "blob": "73a0aebf5ef66e63dc618d3458f34584b300846f",
+      "rangeMin": 70,
+      "rangeMax": 70,
+      "lifeMin": 7,
+      "lifeMax": 9,
+      "prefab": "1032e87a32ec7412fb73ce80574f1371"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L07_01.asset",
+      "blob": "7d1f475fe2d9ef3523d9f2a3a938d58e1e5d6131",
+      "rangeMin": 74,
+      "rangeMax": 74,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "1032e87a32ec7412fb73ce80574f1371"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L08_01.asset",
+      "blob": "38ee5292d45e1b52e13ac6861559d794f0e894e5",
+      "rangeMin": 78,
+      "rangeMax": 78,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "1032e87a32ec7412fb73ce80574f1371"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L09_01.asset",
+      "blob": "b9232004acd141e878005dc811b83a47103d05bb",
+      "rangeMin": 82,
+      "rangeMax": 82,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "1032e87a32ec7412fb73ce80574f1371"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L10_01.asset",
+      "blob": "67a18e649f64c7ede935f4392a5f1053d316962b",
+      "rangeMin": 86,
+      "rangeMax": 86,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "1032e87a32ec7412fb73ce80574f1371"
+    },
+    {
+      "id": "weapon_ai_laser_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L05_01.asset",
+      "blob": "759dfb368c53c95fd0ffb0e93719efb7248cf7a3",
+      "rangeMin": 229,
+      "rangeMax": 254,
+      "lifeMin": 5,
+      "lifeMax": 5,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ai_laser_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L06_01.asset",
+      "blob": "6b6f27a309cc1bab89d15492da9f4022b1fd6923",
+      "rangeMin": 242,
+      "rangeMax": 268,
+      "lifeMin": 6,
+      "lifeMax": 6,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ai_laser_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L07_01.asset",
+      "blob": "20e4a6d4dae064a2c16351125d265997f0a21685",
+      "rangeMin": 255,
+      "rangeMax": 282,
+      "lifeMin": 7,
+      "lifeMax": 7,
+      "prefab": null
+    }
+  ]
+}
