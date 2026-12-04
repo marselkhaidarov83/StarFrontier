@@ -1,0 +1,515 @@
+{
+  "version": "v1.29",
+  "sourceRef": "58b7746d7bcef9a33b61f28862de98df59860b64",
+  "sourceBlobs": {
+    "campaign_v1_24_frozen_production_budget.json": "32873a6c562ea1c24b26f8cfb1d46b3bb87c30d4",
+    "campaign_v1_27_final_design_ledger.json": "b1e192ecf0cfcd3cdb299b1628d7f190f1889868",
+    "research_nodes_snapshot_v0_21.json": "7b526521a83cc849610aa8caf1cb48a941c1a3ad",
+    "campaign_v1_28_consolidated_asset_candidates.json": "0759b6a49e00b97f03f468fd732d844c3edb294d"
+  },
+  "scope": "Final conditional calendar check aligned to v1.27 station trajectory and v1.28 base duration rounded to 5 minutes. Research starts after L1 tutorial + starter defense time, assuming science station then purchased; sector research resource envelopes assumed available on entry thereafter, not actual cash acquisition chronology. Same shared pool, manual online starts or VIP capped offline queue. 150 hours in both schedules; intensive 3x45 daily is a separate sensitivity, not a 105-day measured run.",
+  "results": [
+    {
+      "vip": false,
+      "intensive": false,
+      "full": false,
+      "activeHours": 150,
+      "lastDay": 147.85416666666666,
+      "done": 368,
+      "paidC": 119664,
+      "paidA": 788,
+      "marketAt": {
+        "2": 0.60625,
+        "3": 9.350787811562308,
+        "4": 24.37369959674374,
+        "5": 30.371746802391144,
+        "6": 36.63668122093038,
+        "7": 43.881020444958395,
+        "8": 54.62095581045172,
+        "9": 63.63261198362441,
+        "10": 75.64972551622219
+      },
+      "gates": [
+        {
+          "sector": 2,
+          "day": 9.338287811562306,
+          "market": 2,
+          "pass": true
+        },
+        {
+          "sector": 3,
+          "day": 24.343838485632627,
+          "market": 3,
+          "pass": true
+        },
+        {
+          "sector": 4,
+          "day": 30.34952458016892,
+          "market": 4,
+          "pass": true
+        },
+        {
+          "sector": 5,
+          "day": 36.59769312569229,
+          "market": 5,
+          "pass": true
+        },
+        {
+          "sector": 6,
+          "day": 43.8500909577789,
+          "market": 6,
+          "pass": true
+        },
+        {
+          "sector": 7,
+          "day": 54.584661950802584,
+          "market": 7,
+          "pass": true
+        },
+        {
+          "sector": 8,
+          "day": 63.58644970292266,
+          "market": 8,
+          "pass": true
+        },
+        {
+          "sector": 9,
+          "day": 75.59044189049119,
+          "market": 9,
+          "pass": true
+        },
+        {
+          "sector": 10,
+          "day": 90.58826725052596,
+          "market": 10,
+          "pass": true
+        }
+      ],
+      "passedGates": true,
+      "unstarted": 0,
+      "unfinished": 0,
+      "work": 27430,
+      "at368": 92.84627525252525,
+      "at460": null
+    },
+    {
+      "vip": true,
+      "intensive": false,
+      "full": false,
+      "activeHours": 149.99999999999957,
+      "lastDay": 147.85416666666666,
+      "done": 368,
+      "paidC": 119664,
+      "paidA": 788,
+      "marketAt": {
+        "2": 0.60625,
+        "3": 9.350787811562308,
+        "4": 24.37369959674374,
+        "5": 30.371746802391144,
+        "6": 36.636681220930384,
+        "7": 43.8810204449584,
+        "8": 54.6235508396915,
+        "9": 63.63776549239635,
+        "10": 75.67085124721635
+      },
+      "gates": [
+        {
+          "sector": 2,
+          "day": 9.338287811562306,
+          "market": 2,
+          "pass": true
+        },
+        {
+          "sector": 3,
+          "day": 24.343838485632627,
+          "market": 3,
+          "pass": true
+        },
+        {
+          "sector": 4,
+          "day": 30.34952458016892,
+          "market": 4,
+          "pass": true
+        },
+        {
+          "sector": 5,
+          "day": 36.59769312569229,
+          "market": 5,
+          "pass": true
+        },
+        {
+          "sector": 6,
+          "day": 43.85009095777892,
+          "market": 6,
+          "pass": true
+        },
+        {
+          "sector": 7,
+          "day": 54.5846619508026,
+          "market": 7,
+          "pass": true
+        },
+        {
+          "sector": 8,
+          "day": 63.58644970292266,
+          "market": 8,
+          "pass": true
+        },
+        {
+          "sector": 9,
+          "day": 75.5904418904912,
+          "market": 9,
+          "pass": true
+        },
+        {
+          "sector": 10,
+          "day": 90.58826725052597,
+          "market": 10,
+          "pass": true
+        }
+      ],
+      "passedGates": true,
+      "unstarted": 0,
+      "unfinished": 0,
+      "work": 27515,
+      "at368": 90.82134805860686,
+      "at460": null
+    },
+    {
+      "vip": false,
+      "intensive": true,
+      "full": false,
+      "activeHours": 149.99999999999983,
+      "lastDay": 66.61458333333333,
+      "done": 368,
+      "paidC": 119664,
+      "paidA": 788,
+      "marketAt": {
+        "2": 0.5958333333333333,
+        "3": 4.850787811562307,
+        "4": 10.873699596743737,
+        "5": 13.621746802391142,
+        "6": 16.626264554263713,
+        "7": 19.89143711162506,
+        "8": 24.38703768179673,
+        "9": 28.89960759765947,
+        "10": 34.420558849555505
+      },
+      "gates": [
+        {
+          "sector": 2,
+          "day": 4.8382878115623065,
+          "market": 2,
+          "pass": true
+        },
+        {
+          "sector": 3,
+          "day": 10.843838485632627,
+          "market": 3,
+          "pass": true
+        },
+        {
+          "sector": 4,
+          "day": 13.59952458016892,
+          "market": 4,
+          "pass": true
+        },
+        {
+          "sector": 5,
+          "day": 16.587276459025617,
+          "market": 5,
+          "pass": true
+        },
+        {
+          "sector": 6,
+          "day": 19.860507624445574,
+          "market": 6,
+          "pass": true
+        },
+        {
+          "sector": 7,
+          "day": 24.355495284135916,
+          "market": 7,
+          "pass": true
+        },
+        {
+          "sector": 8,
+          "day": 28.85728303625596,
+          "market": 8,
+          "pass": true
+        },
+        {
+          "sector": 9,
+          "day": 34.361275223824514,
+          "market": 9,
+          "pass": true
+        },
+        {
+          "sector": 10,
+          "day": 40.35910058385929,
+          "market": 10,
+          "pass": true
+        }
+      ],
+      "passedGates": true,
+      "unstarted": 0,
+      "unfinished": 0,
+      "work": 27414,
+      "at368": 42.589804292929294,
+      "at460": null
+    },
+    {
+      "vip": true,
+      "intensive": true,
+      "full": false,
+      "activeHours": 150.00000000000006,
+      "lastDay": 66.61458333333333,
+      "done": 368,
+      "paidC": 119664,
+      "paidA": 788,
+      "marketAt": {
+        "2": 0.5958333333333333,
+        "3": 4.850787811562307,
+        "4": 10.873699596743737,
+        "5": 13.621746802391142,
+        "6": 16.626264554263717,
+        "7": 19.891437111625063,
+        "8": 24.394384173024804,
+        "9": 28.90859882572965,
+        "10": 34.44168458054966
+      },
+      "gates": [
+        {
+          "sector": 2,
+          "day": 4.8382878115623065,
+          "market": 2,
+          "pass": true
+        },
+        {
+          "sector": 3,
+          "day": 10.843838485632627,
+          "market": 3,
+          "pass": true
+        },
+        {
+          "sector": 4,
+          "day": 13.59952458016892,
+          "market": 4,
+          "pass": true
+        },
+        {
+          "sector": 5,
+          "day": 16.58727645902562,
+          "market": 5,
+          "pass": true
+        },
+        {
+          "sector": 6,
+          "day": 19.860507624445574,
+          "market": 6,
+          "pass": true
+        },
+        {
+          "sector": 7,
+          "day": 24.35549528413592,
+          "market": 7,
+          "pass": true
+        },
+        {
+          "sector": 8,
+          "day": 28.85728303625597,
+          "market": 8,
+          "pass": true
+        },
+        {
+          "sector": 9,
+          "day": 34.361275223824514,
+          "market": 9,
+          "pass": true
+        },
+        {
+          "sector": 10,
+          "day": 40.35910058385928,
+          "market": 10,
+          "pass": true
+        }
+      ],
+      "passedGates": true,
+      "unstarted": 0,
+      "unfinished": 0,
+      "work": 27515,
+      "at368": 40.59218139194007,
+      "at460": null
+    },
+    {
+      "vip": true,
+      "intensive": false,
+      "full": true,
+      "activeHours": 149.99999999999963,
+      "lastDay": 147.85416666666666,
+      "done": 460,
+      "paidC": 181728,
+      "paidA": 1148,
+      "marketAt": {
+        "2": 0.60625,
+        "3": 9.350787811562308,
+        "4": 24.37369959674374,
+        "5": 30.371746802391144,
+        "6": 36.636681220930384,
+        "7": 43.8810204449584,
+        "8": 54.6235508396915,
+        "9": 63.63776549239635,
+        "10": 75.67085124721635
+      },
+      "gates": [
+        {
+          "sector": 2,
+          "day": 9.338287811562306,
+          "market": 2,
+          "pass": true
+        },
+        {
+          "sector": 3,
+          "day": 24.343838485632627,
+          "market": 3,
+          "pass": true
+        },
+        {
+          "sector": 4,
+          "day": 30.34952458016892,
+          "market": 4,
+          "pass": true
+        },
+        {
+          "sector": 5,
+          "day": 36.59769312569229,
+          "market": 5,
+          "pass": true
+        },
+        {
+          "sector": 6,
+          "day": 43.85009095777892,
+          "market": 6,
+          "pass": true
+        },
+        {
+          "sector": 7,
+          "day": 54.5846619508026,
+          "market": 7,
+          "pass": true
+        },
+        {
+          "sector": 8,
+          "day": 63.58644970292266,
+          "market": 8,
+          "pass": true
+        },
+        {
+          "sector": 9,
+          "day": 75.5904418904912,
+          "market": 9,
+          "pass": true
+        },
+        {
+          "sector": 10,
+          "day": 90.58826725052597,
+          "market": 10,
+          "pass": true
+        }
+      ],
+      "passedGates": true,
+      "unstarted": 0,
+      "unfinished": 0,
+      "work": 58261,
+      "at368": 90.83653113941494,
+      "at460": 91.79186573537439
+    },
+    {
+      "vip": true,
+      "intensive": true,
+      "full": true,
+      "activeHours": 150,
+      "lastDay": 66.61458333333333,
+      "done": 460,
+      "paidC": 181728,
+      "paidA": 1148,
+      "marketAt": {
+        "2": 0.5958333333333333,
+        "3": 4.850787811562307,
+        "4": 10.873699596743737,
+        "5": 13.621746802391142,
+        "6": 16.626264554263717,
+        "7": 19.891437111625063,
+        "8": 24.394384173024804,
+        "9": 28.90859882572965,
+        "10": 34.44168458054966
+      },
+      "gates": [
+        {
+          "sector": 2,
+          "day": 4.8382878115623065,
+          "market": 2,
+          "pass": true
+        },
+        {
+          "sector": 3,
+          "day": 10.843838485632627,
+          "market": 3,
+          "pass": true
+        },
+        {
+          "sector": 4,
+          "day": 13.59952458016892,
+          "market": 4,
+          "pass": true
+        },
+        {
+          "sector": 5,
+          "day": 16.58727645902562,
+          "market": 5,
+          "pass": true
+        },
+        {
+          "sector": 6,
+          "day": 19.860507624445574,
+          "market": 6,
+          "pass": true
+        },
+        {
+          "sector": 7,
+          "day": 24.35549528413592,
+          "market": 7,
+          "pass": true
+        },
+        {
+          "sector": 8,
+          "day": 28.85728303625597,
+          "market": 8,
+          "pass": true
+        },
+        {
+          "sector": 9,
+          "day": 34.361275223824514,
+          "market": 9,
+          "pass": true
+        },
+        {
+          "sector": 10,
+          "day": 40.35910058385928,
+          "market": 10,
+          "pass": true
+        }
+      ],
+      "passedGates": true,
+      "unstarted": 0,
+      "unfinished": 0,
+      "work": 58261,
+      "at368": 40.60736447274815,
+      "at460": 41.56269906870773
+    }
+  ],
+  "limitations": [
+    "No runtime claim: conditional sector resource envelopes, starter defense mean, station purchase order, actual peace transactions, recurrent war and candidate loot yields not verified. v1.28 asset candidates not applied.",
+    "Remaining asset scope: 61 untraced routes, nonreference hull prices, 5 additional market profiles, diamond payment/time options and mission reward implementation. Do not mark production complete."
+  ]
+}
