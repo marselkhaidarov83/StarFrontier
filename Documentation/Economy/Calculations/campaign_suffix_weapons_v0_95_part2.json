@@ -1,0 +1,105 @@
+{
+  "historicalRef": "70615a69b823efd1b912633f618cbabaca669a34",
+  "rows": [
+    {
+      "id": "weapon_ancient_shard_volley_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L03_01.asset",
+      "blob": "ed9ff8f39f6e3d718bd1d51ab9842d44baff5911",
+      "rangeMin": 248,
+      "rangeMax": 275,
+      "lifeMin": 3,
+      "lifeMax": 3,
+      "prefab": "a6cef94b0bdef418cb260574f992c5b5"
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L03_01.asset",
+      "blob": "461828fcc9314934330b2bd45e5ada47f7ef25db",
+      "rangeMin": 276,
+      "rangeMax": 307,
+      "lifeMin": 3,
+      "lifeMax": 3,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L03_01.asset",
+      "blob": "decb95252b16506faace1f7237ad377c6a106a46",
+      "rangeMin": 189,
+      "rangeMax": 210,
+      "lifeMin": 5,
+      "lifeMax": 7,
+      "prefab": "6bab1f27fa6184d5ca8475f0c53caf34"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L03_01.asset",
+      "blob": "ee624558944d7633ed897c24a1d8bdf5e1c002c4",
+      "rangeMin": 174,
+      "rangeMax": 194,
+      "lifeMin": 7,
+      "lifeMax": 9,
+      "prefab": "dc48edbe93b6a4864a4e894691561535"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L03_01.asset",
+      "blob": "3ba748a3f34b21071a63e31758f37f349c6331f0",
+      "rangeMin": 58,
+      "rangeMax": 58,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "ce78b8b681168453894fee1cc4799b86"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L04_01.asset",
+      "blob": "48df76c4e67ea79b5c8f300118e1e13ff8e61ed2",
+      "rangeMin": 185,
+      "rangeMax": 206,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "dc48edbe93b6a4864a4e894691561535"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L04_01.asset",
+      "blob": "ef249f019f5829c2362914b4d7a5b176704640e6",
+      "rangeMin": 62,
+      "rangeMax": 62,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "ce78b8b681168453894fee1cc4799b86"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L04_01.asset",
+      "blob": "30fe1078053b65bdc816b2517f2fddf6d002c39b",
+      "rangeMin": 201,
+      "rangeMax": 223,
+      "lifeMin": 6,
+      "lifeMax": 8,
+      "prefab": "6bab1f27fa6184d5ca8475f0c53caf34"
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L04_01.asset",
+      "blob": "277ab64d725697966d756c528d0e46bda46515c2",
+      "rangeMin": 293,
+      "rangeMax": 326,
+      "lifeMin": 4,
+      "lifeMax": 4,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L04_01.asset",
+      "blob": "02c37ae1011d2ec371cd1528d02727c34600338b",
+      "rangeMin": 264,
+      "rangeMax": 292,
+      "lifeMin": 4,
+      "lifeMax": 4,
+      "prefab": "a6cef94b0bdef418cb260574f992c5b5"
+    }
+  ]
+}
