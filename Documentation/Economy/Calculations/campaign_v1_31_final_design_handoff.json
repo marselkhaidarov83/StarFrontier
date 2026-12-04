@@ -1,0 +1,285 @@
+{
+  "version": "v1.31",
+  "sourceRef": "be7db798ff3551e8129b30b9d07c1c3ff24fa152",
+  "sourceBlobs": {
+    "campaign_v1_24_frozen_production_budget.json": "32873a6c562ea1c24b26f8cfb1d46b3bb87c30d4",
+    "campaign_v1_27_final_design_ledger.json": "b1e192ecf0cfcd3cdb299b1628d7f190f1889868",
+    "research_nodes_snapshot_v0_21.json": "7b526521a83cc849610aa8caf1cb48a941c1a3ad",
+    "campaign_v1_29_final_calendar_consistency.json": "d95493012002aaf970b1190655ed11da6867b9b7",
+    "campaign_v1_30_remaining_asset_candidates.json": "96d5fc2cc875ba56594f12168d5697a14e812778"
+  },
+  "scope": "Final design-model handoff, not CANONICAL_COMPLETE. 105-day schedule is a conditional calendar allocation: 100 active days in 105 calendar days, 3x30m, 5 planned days off. Same 150 active hours as reference; does not identify VIP with intensity. No new combat or economic recalibration.",
+  "intensiveSchedule": [
+    {
+      "vip": false,
+      "full": false,
+      "daysPlayed": 100,
+      "activeHours": 150.00000000000026,
+      "lastDay": 104.85416666666667,
+      "done": 368,
+      "paidC": 119664,
+      "paidA": 788,
+      "marketAt": {
+        "2": 0.60625,
+        "3": 7.350787811562307,
+        "4": 16.373699596743737,
+        "5": 21.371746802391144,
+        "6": 25.636681220930377,
+        "7": 30.881020444958395,
+        "8": 37.620955810451704,
+        "9": 45.63261198362438,
+        "10": 53.649725516222176
+      },
+      "gates": [
+        {
+          "sector": 2,
+          "day": 7.3382878115623065,
+          "market": 2,
+          "pass": true
+        },
+        {
+          "sector": 3,
+          "day": 16.343838485632627,
+          "market": 3,
+          "pass": true
+        },
+        {
+          "sector": 4,
+          "day": 21.34952458016892,
+          "market": 4,
+          "pass": true
+        },
+        {
+          "sector": 5,
+          "day": 25.597693125692285,
+          "market": 5,
+          "pass": true
+        },
+        {
+          "sector": 6,
+          "day": 30.850090957778907,
+          "market": 6,
+          "pass": true
+        },
+        {
+          "sector": 7,
+          "day": 37.584661950802584,
+          "market": 7,
+          "pass": true
+        },
+        {
+          "sector": 8,
+          "day": 45.58644970292263,
+          "market": 8,
+          "pass": true
+        },
+        {
+          "sector": 9,
+          "day": 53.59044189049117,
+          "market": 9,
+          "pass": true
+        },
+        {
+          "sector": 10,
+          "day": 63.58826725052594,
+          "market": 10,
+          "pass": true
+        }
+      ],
+      "passedGates": true,
+      "at368": 65.84627525252526,
+      "at460": null
+    },
+    {
+      "vip": true,
+      "full": false,
+      "daysPlayed": 100,
+      "activeHours": 150.0000000000003,
+      "lastDay": 104.85416666666667,
+      "done": 368,
+      "paidC": 119664,
+      "paidA": 788,
+      "marketAt": {
+        "2": 0.60625,
+        "3": 7.350787811562307,
+        "4": 16.373699596743737,
+        "5": 21.371746802391144,
+        "6": 25.636681220930377,
+        "7": 30.881020444958395,
+        "8": 37.62355083969147,
+        "9": 45.63776549239631,
+        "10": 53.67085124721632
+      },
+      "gates": [
+        {
+          "sector": 2,
+          "day": 7.3382878115623065,
+          "market": 2,
+          "pass": true
+        },
+        {
+          "sector": 3,
+          "day": 16.343838485632627,
+          "market": 3,
+          "pass": true
+        },
+        {
+          "sector": 4,
+          "day": 21.34952458016892,
+          "market": 4,
+          "pass": true
+        },
+        {
+          "sector": 5,
+          "day": 25.597693125692285,
+          "market": 5,
+          "pass": true
+        },
+        {
+          "sector": 6,
+          "day": 30.850090957778907,
+          "market": 6,
+          "pass": true
+        },
+        {
+          "sector": 7,
+          "day": 37.584661950802584,
+          "market": 7,
+          "pass": true
+        },
+        {
+          "sector": 8,
+          "day": 45.58644970292263,
+          "market": 8,
+          "pass": true
+        },
+        {
+          "sector": 9,
+          "day": 53.59044189049117,
+          "market": 9,
+          "pass": true
+        },
+        {
+          "sector": 10,
+          "day": 63.58826725052594,
+          "market": 10,
+          "pass": true
+        }
+      ],
+      "passedGates": true,
+      "at368": 63.82134805860682,
+      "at460": null
+    },
+    {
+      "vip": true,
+      "full": true,
+      "daysPlayed": 100,
+      "activeHours": 150.0000000000001,
+      "lastDay": 104.85416666666667,
+      "done": 460,
+      "paidC": 181728,
+      "paidA": 1148,
+      "marketAt": {
+        "2": 0.60625,
+        "3": 7.350787811562307,
+        "4": 16.373699596743737,
+        "5": 21.371746802391144,
+        "6": 25.636681220930377,
+        "7": 30.881020444958395,
+        "8": 37.62355083969147,
+        "9": 45.63776549239631,
+        "10": 53.67085124721632
+      },
+      "gates": [
+        {
+          "sector": 2,
+          "day": 7.3382878115623065,
+          "market": 2,
+          "pass": true
+        },
+        {
+          "sector": 3,
+          "day": 16.343838485632627,
+          "market": 3,
+          "pass": true
+        },
+        {
+          "sector": 4,
+          "day": 21.34952458016892,
+          "market": 4,
+          "pass": true
+        },
+        {
+          "sector": 5,
+          "day": 25.597693125692285,
+          "market": 5,
+          "pass": true
+        },
+        {
+          "sector": 6,
+          "day": 30.850090957778907,
+          "market": 6,
+          "pass": true
+        },
+        {
+          "sector": 7,
+          "day": 37.584661950802584,
+          "market": 7,
+          "pass": true
+        },
+        {
+          "sector": 8,
+          "day": 45.58644970292263,
+          "market": 8,
+          "pass": true
+        },
+        {
+          "sector": 9,
+          "day": 53.59044189049117,
+          "market": 9,
+          "pass": true
+        },
+        {
+          "sector": 10,
+          "day": 63.58826725052594,
+          "market": 10,
+          "pass": true
+        }
+      ],
+      "passedGates": true,
+      "at368": 63.83653113941491,
+      "at460": 64.79186573537461
+    }
+  ],
+  "budget": {
+    "referencePortfolio": 1357931,
+    "maps": 32000,
+    "nonVipNet": 982551.7000000002,
+    "nonVipCoverage": 0.7000000000000002,
+    "nonVipResearch": 368,
+    "nonVipResearchCredits": 119664,
+    "nonVipStationCredits": 306000,
+    "nonVipClosingCredits": 50684.70000000007,
+    "nonVipClosingAstralites": 2286.3333333333335,
+    "vipExpectedEnemyUplift": 80035.26506034355,
+    "vipSameScheduleNet": 1062586.9650603437,
+    "vipReferenceCoverage": 0.7589391250809826,
+    "vipFullResearchExtraCredits": 62064,
+    "vipFullResearchExtraAstralites": 360,
+    "vipAfterFullResearchCreditSensitivity": 68655.96506034362,
+    "vipAfterFullResearchAstraliteSensitivity": 1926.3333333333335
+  },
+  "candidateCoverage": {
+    "additionalMarketRows": 600,
+    "totalMarketRows": 1200,
+    "hullQuotes": 50,
+    "routeQuotes": 111,
+    "routeEndpointsConfirmed": 50
+  },
+  "limitations": [
+    "Income targets were solved algebraically, not predicted from the final per-ID prices/drop probabilities. No full chronological campaign, recurring war, per-faction astralite feasibility, actual transaction/mission availability, or actual VIP loot-quality benefit verified. Standard and intensive calendar feasibility assumes resource budgets available at stage entry.",
+    "61 route endpoints inferred from filenames, actual GUID validation required before changing assets; additional market/role hull values are explicit extrapolations. Upgrade fuel reduction 1 per level is numerical assumption; no change to assets.",
+    "Remaining implementation-sensitive parameters not invented: exact diamond payment/time options, station development/recovery duration, initial research levels (7 snapshot grants versus earlier user discussion), reward-by-level, win detection, shield repair, emergency mobility, VIP loot quality. These are separate application/QA tasks; no production completion claim.",
+    "Unity, Android, automated tests not executed. Excel not generated per user instruction."
+  ]
+}
