@@ -1,0 +1,145 @@
+{
+  "historicalRef": "70615a69b823efd1b912633f618cbabaca669a34",
+  "rows": [
+    {
+      "id": "weapon_ancient_shard_volley_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L05_01.asset",
+      "blob": "81e7ffc76335f1f85421eb302c52424b2a91abf1",
+      "rangeMin": 280,
+      "rangeMax": 309,
+      "lifeMin": 5,
+      "lifeMax": 5,
+      "prefab": "a6cef94b0bdef418cb260574f992c5b5"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L06_01.asset",
+      "blob": "6dd6a4a6a1dc84ac6f25bb41010927b8f2161553",
+      "rangeMin": 296,
+      "rangeMax": 326,
+      "lifeMin": 6,
+      "lifeMax": 6,
+      "prefab": "a6cef94b0bdef418cb260574f992c5b5"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L07_01.asset",
+      "blob": "48b609868275af2562a3ecd7cf2a05df2ced4b63",
+      "rangeMin": 312,
+      "rangeMax": 343,
+      "lifeMin": 7,
+      "lifeMax": 7,
+      "prefab": "a6cef94b0bdef418cb260574f992c5b5"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L08_01.asset",
+      "blob": "3ca21d6934144e011b3a1e8f67b3fe5957ab836a",
+      "rangeMin": 328,
+      "rangeMax": 360,
+      "lifeMin": 8,
+      "lifeMax": 8,
+      "prefab": "a6cef94b0bdef418cb260574f992c5b5"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L09_01.asset",
+      "blob": "010f8dcbf33e07994c76cedd3654168b51abe835",
+      "rangeMin": 344,
+      "rangeMax": 377,
+      "lifeMin": 9,
+      "lifeMax": 9,
+      "prefab": "a6cef94b0bdef418cb260574f992c5b5"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L05_01.asset",
+      "blob": "90afb0ab09066a61640c8b4ff55b0d74999643ab",
+      "rangeMin": 66,
+      "rangeMax": 66,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "ce78b8b681168453894fee1cc4799b86"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L06_01.asset",
+      "blob": "49d07d4d438f247de7863cf212b0c2c807575339",
+      "rangeMin": 70,
+      "rangeMax": 70,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "ce78b8b681168453894fee1cc4799b86"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L07_01.asset",
+      "blob": "2e457b04e44ee7d8508670b8ece42a7f3f1391aa",
+      "rangeMin": 74,
+      "rangeMax": 74,
+      "lifeMin": 12,
+      "lifeMax": 14,
+      "prefab": "ce78b8b681168453894fee1cc4799b86"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L08_01.asset",
+      "blob": "4b912936fc0c27c4b8af293e2d7beba0fa77e6f8",
+      "rangeMin": 78,
+      "rangeMax": 78,
+      "lifeMin": 13,
+      "lifeMax": 15,
+      "prefab": "ce78b8b681168453894fee1cc4799b86"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L09_01.asset",
+      "blob": "779c03026910d77a36aa81904c1ddb8d19f2b1ac",
+      "rangeMin": 82,
+      "rangeMax": 82,
+      "lifeMin": 14,
+      "lifeMax": 16,
+      "prefab": "ce78b8b681168453894fee1cc4799b86"
+    },
+    {
+      "id": "weapon_common_laser_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L08_01.asset",
+      "blob": "b00935d32b73be7b93b85a5f6c26e7278f884940",
+      "rangeMin": 249,
+      "rangeMax": 275,
+      "lifeMin": 8,
+      "lifeMax": 8,
+      "prefab": null
+    },
+    {
+      "id": "weapon_common_missile_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L08_01.asset",
+      "blob": "f0852bdc432ac195f929a166eb7b5303192498a6",
+      "rangeMin": 288,
+      "rangeMax": 317,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "28f12efcbfd6647aead263e7c312c118"
+    },
+    {
+      "id": "weapon_common_plasma_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L08_01.asset",
+      "blob": "ec8bd7fb79492ee2c73fe0d5688fecf750b51127",
+      "rangeMin": 189,
+      "rangeMax": 211,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "b95df25f61bff4605a15bc220d987366"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L08_01.asset",
+      "blob": "20e5fa284f056433a108681d6dee584ff128651c",
+      "rangeMin": 209,
+      "rangeMax": 232,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "7414ea9256f1a4e0fb2d16f01be6dff4"
+    }
+  ]
+}
