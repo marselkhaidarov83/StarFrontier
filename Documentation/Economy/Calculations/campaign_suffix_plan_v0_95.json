@@ -1,0 +1,4095 @@
+{
+  "version": "v0.95",
+  "historicalRef": "70615a69b823efd1b912633f618cbabaca669a34",
+  "sourceBlobs": {
+    "campaign_failed_paths_audit_v0_92.json": "fd6b866a94db88d821c7f5be30d3c08ac45ad33e",
+    "recovery_runtime_v0_94.json": "0d27eef9df56892ed3be693381939a0075956aa1",
+    "route_graph_source_snapshot_v0_31.json": "2a06ad9a37073b96dee2e4b7e31a94e749150862",
+    "player_typical_profile_snapshot_v0_11.json": "ce9611c0a4d4e7e501284dd5f448163ace5c70ee",
+    "level_garrisons_snapshot_v0_7.json": "2cb22bf90156554dfe0f85f2a2abdcee2901410c",
+    "campaign_recovery_all_v0_94_results.json": "31b554a53642f2af55cc92226f4ce0d234e2852b",
+    "retreat_sales_snapshot_v0_16.json": "9815c15e37d43964c874d78ec84c2745acdf2c70",
+    "liberation_wallet_snapshot_v0_16.json": "f130e1f0262de00c39cdecc7a6f7aae5093ac3fd"
+  },
+  "summary": {
+    "paths": 49,
+    "suffix": 448,
+    "terminal": [
+      20,
+      59,
+      702,
+      707,
+      713,
+      732,
+      737
+    ],
+    "sectorCompleted": 12,
+    "netBeforeMedian": 41146,
+    "netAfterMedian": 86942,
+    "netNegativeBefore": 7,
+    "netNegativeAfter": 4,
+    "medianDelta": 46109,
+    "missing": 20,
+    "available": 367
+  },
+  "missing": [
+    {
+      "id": "weapon_ai_core_bolt_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_ai_laser_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_ai_laser_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L03_01.asset"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L04_01.asset"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L04_01.asset"
+    }
+  ],
+  "rows": [
+    {
+      "seed": 3,
+      "split": "fit",
+      "level": 7,
+      "site": 26,
+      "system": "s07_system_helix_core_02",
+      "suffix": 19,
+      "netBefore": 7829,
+      "netAfter": 56560,
+      "delta": 48731,
+      "secondsBefore": 971,
+      "secondsAfter": 1006,
+      "peak": 324,
+      "firstSystemNet": 48407,
+      "prefixNet": 8153,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 5,
+      "split": "fit",
+      "level": 9,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "suffix": 7,
+      "netBefore": -10640,
+      "netAfter": 16625,
+      "delta": 27265,
+      "secondsBefore": 5360,
+      "secondsAfter": 5499,
+      "peak": 94051,
+      "firstSystemNet": -57689,
+      "prefixNet": 74314,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 9,
+      "split": "fit",
+      "level": 9,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "suffix": 10,
+      "netBefore": 42302,
+      "netAfter": 84829,
+      "delta": 42527,
+      "secondsBefore": 614,
+      "secondsAfter": 652,
+      "peak": 408,
+      "firstSystemNet": 84829,
+      "prefixNet": 0,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 12,
+      "split": "fit",
+      "level": 7,
+      "site": 26,
+      "system": "s07_system_helix_core_02",
+      "suffix": 19,
+      "netBefore": -10882,
+      "netAfter": 21080,
+      "delta": 31962,
+      "secondsBefore": 1490,
+      "secondsAfter": 1513,
+      "peak": 369,
+      "firstSystemNet": 31638,
+      "prefixNet": -10558,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 15,
+      "split": "fit",
+      "level": 10,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "suffix": 1,
+      "netBefore": 152090,
+      "netAfter": 251396,
+      "delta": 99306,
+      "secondsBefore": 5851,
+      "secondsAfter": 5892,
+      "peak": 13905,
+      "firstSystemNet": 134495,
+      "prefixNet": 116901,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 20,
+      "split": "fit",
+      "level": 10,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "suffix": 0,
+      "netBefore": 111358,
+      "netAfter": 211706,
+      "delta": 100348,
+      "secondsBefore": 7880,
+      "secondsAfter": 7938,
+      "peak": 3316,
+      "firstSystemNet": 138514,
+      "prefixNet": 73192,
+      "sectorCompleted": true
+    },
+    {
+      "seed": 43,
+      "split": "audit",
+      "level": 7,
+      "site": 28,
+      "system": "s07_system_quantum_reach_02",
+      "suffix": 17,
+      "netBefore": 17555,
+      "netAfter": 62618,
+      "delta": 45063,
+      "secondsBefore": 2931,
+      "secondsAfter": 2964,
+      "peak": 324,
+      "firstSystemNet": 44739,
+      "prefixNet": 17879,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 49,
+      "split": "audit",
+      "level": 10,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "suffix": 5,
+      "netBefore": 78455,
+      "netAfter": 156317,
+      "delta": 77862,
+      "secondsBefore": 783,
+      "secondsAfter": 824,
+      "peak": 813,
+      "firstSystemNet": 156317,
+      "prefixNet": 0,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 52,
+      "split": "audit",
+      "level": 7,
+      "site": 28,
+      "system": "s07_system_quantum_reach_02",
+      "suffix": 17,
+      "netBefore": 71576,
+      "netAfter": 119560,
+      "delta": 47984,
+      "secondsBefore": 1866,
+      "secondsAfter": 1900,
+      "peak": 387,
+      "firstSystemNet": 47660,
+      "prefixNet": 71900,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 53,
+      "split": "audit",
+      "level": 9,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "suffix": 10,
+      "netBefore": -95058,
+      "netAfter": -73770,
+      "delta": 21288,
+      "secondsBefore": 2054,
+      "secondsAfter": 2326,
+      "peak": 104694,
+      "firstSystemNet": -73770,
+      "prefixNet": 0,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 54,
+      "split": "audit",
+      "level": 10,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "suffix": 1,
+      "netBefore": 158959,
+      "netAfter": 280347,
+      "delta": 121388,
+      "secondsBefore": 6440,
+      "secondsAfter": 6506,
+      "peak": 15022,
+      "firstSystemNet": 148738,
+      "prefixNet": 131609,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 56,
+      "split": "audit",
+      "level": 9,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "suffix": 9,
+      "netBefore": 36690,
+      "netAfter": 54660,
+      "delta": 17970,
+      "secondsBefore": 2438,
+      "secondsAfter": 2469,
+      "peak": 4555,
+      "firstSystemNet": 58247,
+      "prefixNet": -3587,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 59,
+      "split": "audit",
+      "level": 10,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "suffix": 0,
+      "netBefore": 258723,
+      "netAfter": 357147,
+      "delta": 98424,
+      "secondsBefore": 7023,
+      "secondsAfter": 7065,
+      "peak": 450,
+      "firstSystemNet": 159061,
+      "prefixNet": 198086,
+      "sectorCompleted": true
+    },
+    {
+      "seed": 61,
+      "split": "audit",
+      "level": 7,
+      "site": 28,
+      "system": "s07_system_quantum_reach_02",
+      "suffix": 17,
+      "netBefore": 51267,
+      "netAfter": 96966,
+      "delta": 45699,
+      "secondsBefore": 2185,
+      "secondsAfter": 2227,
+      "peak": 1174,
+      "firstSystemNet": 45375,
+      "prefixNet": 51591,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 403,
+      "split": "holdout",
+      "level": 10,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "suffix": 5,
+      "netBefore": 41146,
+      "netAfter": 140379,
+      "delta": 99233,
+      "secondsBefore": 842,
+      "secondsAfter": 894,
+      "peak": 13934,
+      "firstSystemNet": 140379,
+      "prefixNet": 0,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 404,
+      "split": "holdout",
+      "level": 7,
+      "site": 27,
+      "system": "s07_system_nova_institute_02",
+      "suffix": 18,
+      "netBefore": 46786,
+      "netAfter": 82119,
+      "delta": 35333,
+      "secondsBefore": 2406,
+      "secondsAfter": 2438,
+      "peak": 1293,
+      "firstSystemNet": 60372,
+      "prefixNet": 21747,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 410,
+      "split": "holdout",
+      "level": 9,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "suffix": 10,
+      "netBefore": -62751,
+      "netAfter": -30175,
+      "delta": 32576,
+      "secondsBefore": 1999,
+      "secondsAfter": 2401,
+      "peak": 86444,
+      "firstSystemNet": -30175,
+      "prefixNet": 0,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 412,
+      "split": "holdout",
+      "level": 8,
+      "site": 31,
+      "system": "s08_system_fallen_crown_02",
+      "suffix": 14,
+      "netBefore": 43626,
+      "netAfter": 86942,
+      "delta": 43316,
+      "secondsBefore": 1412,
+      "secondsAfter": 1444,
+      "peak": 760,
+      "firstSystemNet": 62386,
+      "prefixNet": 24556,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 413,
+      "split": "holdout",
+      "level": 7,
+      "site": 27,
+      "system": "s07_system_nova_institute_02",
+      "suffix": 18,
+      "netBefore": 21428,
+      "netAfter": 61648,
+      "delta": 40220,
+      "secondsBefore": 1825,
+      "secondsAfter": 1864,
+      "peak": 628,
+      "firstSystemNet": 39896,
+      "prefixNet": 21752,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 414,
+      "split": "holdout",
+      "level": 7,
+      "site": 26,
+      "system": "s07_system_helix_core_02",
+      "suffix": 19,
+      "netBefore": 6617,
+      "netAfter": 42653,
+      "delta": 36036,
+      "secondsBefore": 1165,
+      "secondsAfter": 1195,
+      "peak": 1096,
+      "firstSystemNet": 35712,
+      "prefixNet": 6941,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 417,
+      "split": "holdout",
+      "level": 9,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "suffix": 6,
+      "netBefore": 49414,
+      "netAfter": 38716,
+      "delta": -10698,
+      "secondsBefore": 6172,
+      "secondsAfter": 6643,
+      "peak": 110776,
+      "firstSystemNet": -91037,
+      "prefixNet": 129753,
+      "sectorCompleted": true
+    },
+    {
+      "seed": 419,
+      "split": "holdout",
+      "level": 10,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "suffix": 4,
+      "netBefore": -110344,
+      "netAfter": -80809,
+      "delta": 29535,
+      "secondsBefore": 3361,
+      "secondsAfter": 3620,
+      "peak": 137334,
+      "firstSystemNet": -87773,
+      "prefixNet": 6964,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 422,
+      "split": "holdout",
+      "level": 9,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "suffix": 8,
+      "netBefore": 15447,
+      "netAfter": 31388,
+      "delta": 15941,
+      "secondsBefore": 4155,
+      "secondsAfter": 4499,
+      "peak": 87075,
+      "firstSystemNet": -61347,
+      "prefixNet": 92735,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 423,
+      "split": "holdout",
+      "level": 10,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "suffix": 4,
+      "netBefore": 101824,
+      "netAfter": 200690,
+      "delta": 98866,
+      "secondsBefore": 1945,
+      "secondsAfter": 1999,
+      "peak": 450,
+      "firstSystemNet": 155744,
+      "prefixNet": 44946,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 425,
+      "split": "holdout",
+      "level": 7,
+      "site": 27,
+      "system": "s07_system_nova_institute_02",
+      "suffix": 18,
+      "netBefore": 14855,
+      "netAfter": 64986,
+      "delta": 50131,
+      "secondsBefore": 1511,
+      "secondsAfter": 1550,
+      "peak": 324,
+      "firstSystemNet": 49807,
+      "prefixNet": 15179,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 430,
+      "split": "holdout",
+      "level": 10,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "suffix": 2,
+      "netBefore": 255465,
+      "netAfter": 341398,
+      "delta": 85933,
+      "secondsBefore": 4302,
+      "secondsAfter": 4348,
+      "peak": 450,
+      "firstSystemNet": 161533,
+      "prefixNet": 179865,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 433,
+      "split": "holdout",
+      "level": 10,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "suffix": 2,
+      "netBefore": 53658,
+      "netAfter": 168820,
+      "delta": 115162,
+      "secondsBefore": 5069,
+      "secondsAfter": 5115,
+      "peak": 450,
+      "firstSystemNet": 159166,
+      "prefixNet": 9654,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 435,
+      "split": "holdout",
+      "level": 7,
+      "site": 26,
+      "system": "s07_system_helix_core_02",
+      "suffix": 19,
+      "netBefore": 18295,
+      "netAfter": 66110,
+      "delta": 47815,
+      "secondsBefore": 969,
+      "secondsAfter": 1010,
+      "peak": 459,
+      "firstSystemNet": 47491,
+      "prefixNet": 18619,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 436,
+      "split": "holdout",
+      "level": 10,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "suffix": 4,
+      "netBefore": 40594,
+      "netAfter": 31654,
+      "delta": -8940,
+      "secondsBefore": 3005,
+      "secondsAfter": 3228,
+      "peak": 130594,
+      "firstSystemNet": -122398,
+      "prefixNet": 154052,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 702,
+      "split": "independent",
+      "level": 10,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "suffix": 0,
+      "netBefore": 186422,
+      "netAfter": 184217,
+      "delta": -2205,
+      "secondsBefore": 7174,
+      "secondsAfter": 7271,
+      "peak": 136681,
+      "firstSystemNet": -120308,
+      "prefixNet": 304525,
+      "sectorCompleted": true
+    },
+    {
+      "seed": 705,
+      "split": "independent",
+      "level": 10,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "suffix": 4,
+      "netBefore": 107952,
+      "netAfter": 177094,
+      "delta": 69142,
+      "secondsBefore": 1698,
+      "secondsAfter": 1737,
+      "peak": 8337,
+      "firstSystemNet": 127105,
+      "prefixNet": 49989,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 706,
+      "split": "independent",
+      "level": 9,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "suffix": 10,
+      "netBefore": -61069,
+      "netAfter": -66269,
+      "delta": -5200,
+      "secondsBefore": 2028,
+      "secondsAfter": 2237,
+      "peak": 84663,
+      "firstSystemNet": -66269,
+      "prefixNet": 0,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 707,
+      "split": "independent",
+      "level": 10,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "suffix": 0,
+      "netBefore": 142758,
+      "netAfter": 242752,
+      "delta": 99994,
+      "secondsBefore": 7381,
+      "secondsAfter": 7436,
+      "peak": 8337,
+      "firstSystemNet": 153994,
+      "prefixNet": 88758,
+      "sectorCompleted": true
+    },
+    {
+      "seed": 710,
+      "split": "independent",
+      "level": 7,
+      "site": 27,
+      "system": "s07_system_nova_institute_02",
+      "suffix": 18,
+      "netBefore": 21501,
+      "netAfter": 65969,
+      "delta": 44468,
+      "secondsBefore": 1856,
+      "secondsAfter": 1897,
+      "peak": 404,
+      "firstSystemNet": 44144,
+      "prefixNet": 21825,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 713,
+      "split": "independent",
+      "level": 10,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "suffix": 0,
+      "netBefore": 170119,
+      "netAfter": 258266,
+      "delta": 88147,
+      "secondsBefore": 7508,
+      "secondsAfter": 7549,
+      "peak": 450,
+      "firstSystemNet": 152895,
+      "prefixNet": 105371,
+      "sectorCompleted": true
+    },
+    {
+      "seed": 714,
+      "split": "independent",
+      "level": 9,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "suffix": 7,
+      "netBefore": 215545,
+      "netAfter": 268307,
+      "delta": 52762,
+      "secondsBefore": 4024,
+      "secondsAfter": 4066,
+      "peak": 7432,
+      "firstSystemNet": 91545,
+      "prefixNet": 176762,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 718,
+      "split": "independent",
+      "level": 9,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "suffix": 8,
+      "netBefore": 29713,
+      "netAfter": 105084,
+      "delta": 75371,
+      "secondsBefore": 2831,
+      "secondsAfter": 2871,
+      "peak": 9623,
+      "firstSystemNet": 89762,
+      "prefixNet": 15322,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 719,
+      "split": "independent",
+      "level": 7,
+      "site": 27,
+      "system": "s07_system_nova_institute_02",
+      "suffix": 18,
+      "netBefore": 32121,
+      "netAfter": 78230,
+      "delta": 46109,
+      "secondsBefore": 1633,
+      "secondsAfter": 1666,
+      "peak": 464,
+      "firstSystemNet": 45785,
+      "prefixNet": 32445,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 720,
+      "split": "independent",
+      "level": 7,
+      "site": 29,
+      "system": "s07_system_zenith_array_02",
+      "suffix": 16,
+      "netBefore": 38387,
+      "netAfter": 91495,
+      "delta": 53108,
+      "secondsBefore": 3175,
+      "secondsAfter": 3210,
+      "peak": 519,
+      "firstSystemNet": 52784,
+      "prefixNet": 38711,
+      "sectorCompleted": true
+    },
+    {
+      "seed": 722,
+      "split": "independent",
+      "level": 7,
+      "site": 27,
+      "system": "s07_system_nova_institute_02",
+      "suffix": 18,
+      "netBefore": 37917,
+      "netAfter": 80406,
+      "delta": 42489,
+      "secondsBefore": 1774,
+      "secondsAfter": 1806,
+      "peak": 324,
+      "firstSystemNet": 42165,
+      "prefixNet": 38241,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 727,
+      "split": "independent",
+      "level": 9,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "suffix": 8,
+      "netBefore": -35098,
+      "netAfter": 36624,
+      "delta": 71722,
+      "secondsBefore": 4102,
+      "secondsAfter": 4141,
+      "peak": 13402,
+      "firstSystemNet": 82412,
+      "prefixNet": -45788,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 731,
+      "split": "independent",
+      "level": 9,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "suffix": 6,
+      "netBefore": 141853,
+      "netAfter": 208494,
+      "delta": 66641,
+      "secondsBefore": 5029,
+      "secondsAfter": 5069,
+      "peak": 408,
+      "firstSystemNet": 109444,
+      "prefixNet": 99050,
+      "sectorCompleted": true
+    },
+    {
+      "seed": 732,
+      "split": "independent",
+      "level": 10,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "suffix": 0,
+      "netBefore": 213969,
+      "netAfter": 232254,
+      "delta": 18285,
+      "secondsBefore": 7561,
+      "secondsAfter": 7849,
+      "peak": 118061,
+      "firstSystemNet": -85819,
+      "prefixNet": 318073,
+      "sectorCompleted": true
+    },
+    {
+      "seed": 736,
+      "split": "independent",
+      "level": 10,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "suffix": 5,
+      "netBefore": 66885,
+      "netAfter": 159699,
+      "delta": 92814,
+      "secondsBefore": 620,
+      "secondsAfter": 665,
+      "peak": 450,
+      "firstSystemNet": 159699,
+      "prefixNet": 0,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 737,
+      "split": "independent",
+      "level": 10,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "suffix": 0,
+      "netBefore": 36642,
+      "netAfter": 104760,
+      "delta": 68118,
+      "secondsBefore": 7813,
+      "secondsAfter": 7851,
+      "peak": 14186,
+      "firstSystemNet": 144513,
+      "prefixNet": -39753,
+      "sectorCompleted": true
+    },
+    {
+      "seed": 738,
+      "split": "independent",
+      "level": 7,
+      "site": 29,
+      "system": "s07_system_zenith_array_02",
+      "suffix": 16,
+      "netBefore": 107747,
+      "netAfter": 144956,
+      "delta": 37209,
+      "secondsBefore": 2633,
+      "secondsAfter": 2659,
+      "peak": 429,
+      "firstSystemNet": 36885,
+      "prefixNet": 108071,
+      "sectorCompleted": true
+    },
+    {
+      "seed": 742,
+      "split": "independent",
+      "level": 9,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "suffix": 7,
+      "netBefore": 25607,
+      "netAfter": 57147,
+      "delta": 31540,
+      "secondsBefore": 4877,
+      "secondsAfter": 5265,
+      "peak": 91425,
+      "firstSystemNet": -50077,
+      "prefixNet": 107224,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 743,
+      "split": "independent",
+      "level": 7,
+      "site": 27,
+      "system": "s07_system_nova_institute_02",
+      "suffix": 18,
+      "netBefore": 16684,
+      "netAfter": 69716,
+      "delta": 53032,
+      "secondsBefore": 1927,
+      "secondsAfter": 1965,
+      "peak": 324,
+      "firstSystemNet": 52708,
+      "prefixNet": 17008,
+      "sectorCompleted": false
+    },
+    {
+      "seed": 746,
+      "split": "independent",
+      "level": 9,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "suffix": 6,
+      "netBefore": 61145,
+      "netAfter": 106885,
+      "delta": 45740,
+      "secondsBefore": 5772,
+      "secondsAfter": 5803,
+      "peak": 1759,
+      "firstSystemNet": 96362,
+      "prefixNet": 10523,
+      "sectorCompleted": true
+    }
+  ],
+  "suffix": [
+    {
+      "seed": 3,
+      "site": 27,
+      "system": "s07_system_nova_institute_02",
+      "level": 7,
+      "faction": "ai"
+    },
+    {
+      "seed": 3,
+      "site": 28,
+      "system": "s07_system_quantum_reach_02",
+      "level": 7,
+      "faction": "ancient"
+    },
+    {
+      "seed": 3,
+      "site": 29,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "faction": "infected"
+    },
+    {
+      "seed": 3,
+      "site": 30,
+      "system": "s08_system_ruin_spiral_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 3,
+      "site": 31,
+      "system": "s08_system_fallen_crown_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 3,
+      "site": 32,
+      "system": "s08_system_dread_horizon_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 3,
+      "site": 33,
+      "system": "s08_system_collapse_gate_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 3,
+      "site": 34,
+      "system": "s08_system_void_harbor_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 3,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 3,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 3,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 3,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 3,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 3,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 3,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 3,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 3,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 3,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 3,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 5,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 5,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 5,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 5,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 5,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 5,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 5,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 9,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 9,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 9,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 9,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 9,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 9,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 9,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 9,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 9,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 9,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 12,
+      "site": 27,
+      "system": "s07_system_nova_institute_02",
+      "level": 7,
+      "faction": "ai"
+    },
+    {
+      "seed": 12,
+      "site": 28,
+      "system": "s07_system_quantum_reach_02",
+      "level": 7,
+      "faction": "ancient"
+    },
+    {
+      "seed": 12,
+      "site": 29,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "faction": "infected"
+    },
+    {
+      "seed": 12,
+      "site": 30,
+      "system": "s08_system_ruin_spiral_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 12,
+      "site": 31,
+      "system": "s08_system_fallen_crown_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 12,
+      "site": 32,
+      "system": "s08_system_dread_horizon_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 12,
+      "site": 33,
+      "system": "s08_system_collapse_gate_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 12,
+      "site": 34,
+      "system": "s08_system_void_harbor_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 12,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 12,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 12,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 12,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 12,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 12,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 12,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 12,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 12,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 12,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 12,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 15,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 43,
+      "site": 29,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "faction": "ai"
+    },
+    {
+      "seed": 43,
+      "site": 30,
+      "system": "s08_system_ruin_spiral_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 43,
+      "site": 31,
+      "system": "s08_system_fallen_crown_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 43,
+      "site": 32,
+      "system": "s08_system_dread_horizon_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 43,
+      "site": 33,
+      "system": "s08_system_collapse_gate_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 43,
+      "site": 34,
+      "system": "s08_system_void_harbor_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 43,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 43,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 43,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 43,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 43,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 43,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 43,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 43,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 43,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 43,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 43,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 49,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 49,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 49,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 49,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 49,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 52,
+      "site": 29,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "faction": "ai"
+    },
+    {
+      "seed": 52,
+      "site": 30,
+      "system": "s08_system_ruin_spiral_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 52,
+      "site": 31,
+      "system": "s08_system_fallen_crown_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 52,
+      "site": 32,
+      "system": "s08_system_dread_horizon_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 52,
+      "site": 33,
+      "system": "s08_system_collapse_gate_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 52,
+      "site": 34,
+      "system": "s08_system_void_harbor_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 52,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 52,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 52,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 52,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 52,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 52,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 52,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 52,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 52,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 52,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 52,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 53,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 53,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 53,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 53,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 53,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 53,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 53,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 53,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 53,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 53,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 54,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 56,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 56,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 56,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 56,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 56,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 56,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 56,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 56,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 56,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 61,
+      "site": 29,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "faction": "ai"
+    },
+    {
+      "seed": 61,
+      "site": 30,
+      "system": "s08_system_ruin_spiral_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 61,
+      "site": 31,
+      "system": "s08_system_fallen_crown_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 61,
+      "site": 32,
+      "system": "s08_system_dread_horizon_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 61,
+      "site": 33,
+      "system": "s08_system_collapse_gate_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 61,
+      "site": 34,
+      "system": "s08_system_void_harbor_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 61,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 61,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 61,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 61,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 61,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 61,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 61,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 61,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 61,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 61,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 61,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 403,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 403,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 403,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 403,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 403,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 404,
+      "site": 28,
+      "system": "s07_system_quantum_reach_02",
+      "level": 7,
+      "faction": "ai"
+    },
+    {
+      "seed": 404,
+      "site": 29,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "faction": "ancient"
+    },
+    {
+      "seed": 404,
+      "site": 30,
+      "system": "s08_system_ruin_spiral_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 404,
+      "site": 31,
+      "system": "s08_system_fallen_crown_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 404,
+      "site": 32,
+      "system": "s08_system_dread_horizon_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 404,
+      "site": 33,
+      "system": "s08_system_collapse_gate_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 404,
+      "site": 34,
+      "system": "s08_system_void_harbor_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 404,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 404,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 404,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 404,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 404,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 404,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 404,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 404,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 404,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 404,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 404,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 410,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 410,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 410,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 410,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 410,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 410,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 410,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 410,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 410,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 410,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 412,
+      "site": 32,
+      "system": "s08_system_dread_horizon_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 412,
+      "site": 33,
+      "system": "s08_system_collapse_gate_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 412,
+      "site": 34,
+      "system": "s08_system_void_harbor_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 412,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 412,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 412,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 412,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 412,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 412,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 412,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 412,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 412,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 412,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 412,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 413,
+      "site": 28,
+      "system": "s07_system_quantum_reach_02",
+      "level": 7,
+      "faction": "ai"
+    },
+    {
+      "seed": 413,
+      "site": 29,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "faction": "ancient"
+    },
+    {
+      "seed": 413,
+      "site": 30,
+      "system": "s08_system_ruin_spiral_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 413,
+      "site": 31,
+      "system": "s08_system_fallen_crown_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 413,
+      "site": 32,
+      "system": "s08_system_dread_horizon_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 413,
+      "site": 33,
+      "system": "s08_system_collapse_gate_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 413,
+      "site": 34,
+      "system": "s08_system_void_harbor_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 413,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 413,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 413,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 413,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 413,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 413,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 413,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 413,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 413,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 413,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 413,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 414,
+      "site": 27,
+      "system": "s07_system_nova_institute_02",
+      "level": 7,
+      "faction": "ai"
+    },
+    {
+      "seed": 414,
+      "site": 28,
+      "system": "s07_system_quantum_reach_02",
+      "level": 7,
+      "faction": "ancient"
+    },
+    {
+      "seed": 414,
+      "site": 29,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "faction": "infected"
+    },
+    {
+      "seed": 414,
+      "site": 30,
+      "system": "s08_system_ruin_spiral_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 414,
+      "site": 31,
+      "system": "s08_system_fallen_crown_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 414,
+      "site": 32,
+      "system": "s08_system_dread_horizon_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 414,
+      "site": 33,
+      "system": "s08_system_collapse_gate_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 414,
+      "site": 34,
+      "system": "s08_system_void_harbor_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 414,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 414,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 414,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 414,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 414,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 414,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 414,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 414,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 414,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 414,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 414,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 417,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 417,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 417,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 417,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 417,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 417,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 419,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 419,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 419,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 419,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 422,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 422,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 422,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 422,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 422,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 422,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 422,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 422,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 423,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 423,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 423,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 423,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 425,
+      "site": 28,
+      "system": "s07_system_quantum_reach_02",
+      "level": 7,
+      "faction": "ai"
+    },
+    {
+      "seed": 425,
+      "site": 29,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "faction": "ancient"
+    },
+    {
+      "seed": 425,
+      "site": 30,
+      "system": "s08_system_ruin_spiral_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 425,
+      "site": 31,
+      "system": "s08_system_fallen_crown_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 425,
+      "site": 32,
+      "system": "s08_system_dread_horizon_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 425,
+      "site": 33,
+      "system": "s08_system_collapse_gate_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 425,
+      "site": 34,
+      "system": "s08_system_void_harbor_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 425,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 425,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 425,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 425,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 425,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 425,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 425,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 425,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 425,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 425,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 425,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 430,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 430,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 433,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 433,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 435,
+      "site": 27,
+      "system": "s07_system_nova_institute_02",
+      "level": 7,
+      "faction": "ai"
+    },
+    {
+      "seed": 435,
+      "site": 28,
+      "system": "s07_system_quantum_reach_02",
+      "level": 7,
+      "faction": "ancient"
+    },
+    {
+      "seed": 435,
+      "site": 29,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "faction": "infected"
+    },
+    {
+      "seed": 435,
+      "site": 30,
+      "system": "s08_system_ruin_spiral_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 435,
+      "site": 31,
+      "system": "s08_system_fallen_crown_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 435,
+      "site": 32,
+      "system": "s08_system_dread_horizon_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 435,
+      "site": 33,
+      "system": "s08_system_collapse_gate_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 435,
+      "site": 34,
+      "system": "s08_system_void_harbor_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 435,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 435,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 435,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 435,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 435,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 435,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 435,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 435,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 435,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 435,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 435,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 436,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 436,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 436,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 436,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 705,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 705,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 705,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 705,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 706,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 706,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 706,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 706,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 706,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 706,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 706,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 706,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 706,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 706,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 710,
+      "site": 28,
+      "system": "s07_system_quantum_reach_02",
+      "level": 7,
+      "faction": "ai"
+    },
+    {
+      "seed": 710,
+      "site": 29,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "faction": "ancient"
+    },
+    {
+      "seed": 710,
+      "site": 30,
+      "system": "s08_system_ruin_spiral_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 710,
+      "site": 31,
+      "system": "s08_system_fallen_crown_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 710,
+      "site": 32,
+      "system": "s08_system_dread_horizon_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 710,
+      "site": 33,
+      "system": "s08_system_collapse_gate_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 710,
+      "site": 34,
+      "system": "s08_system_void_harbor_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 710,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 710,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 710,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 710,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 710,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 710,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 710,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 710,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 710,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 710,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 710,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 714,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 714,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 714,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 714,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 714,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 714,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 714,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 718,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 718,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 718,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 718,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 718,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 718,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 718,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 718,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 719,
+      "site": 28,
+      "system": "s07_system_quantum_reach_02",
+      "level": 7,
+      "faction": "ai"
+    },
+    {
+      "seed": 719,
+      "site": 29,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "faction": "ancient"
+    },
+    {
+      "seed": 719,
+      "site": 30,
+      "system": "s08_system_ruin_spiral_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 719,
+      "site": 31,
+      "system": "s08_system_fallen_crown_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 719,
+      "site": 32,
+      "system": "s08_system_dread_horizon_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 719,
+      "site": 33,
+      "system": "s08_system_collapse_gate_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 719,
+      "site": 34,
+      "system": "s08_system_void_harbor_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 719,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 719,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 719,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 719,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 719,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 719,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 719,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 719,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 719,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 719,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 719,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 720,
+      "site": 30,
+      "system": "s08_system_ruin_spiral_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 720,
+      "site": 31,
+      "system": "s08_system_fallen_crown_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 720,
+      "site": 32,
+      "system": "s08_system_dread_horizon_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 720,
+      "site": 33,
+      "system": "s08_system_collapse_gate_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 720,
+      "site": 34,
+      "system": "s08_system_void_harbor_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 720,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 720,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 720,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 720,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 720,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 720,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 720,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 720,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 720,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 720,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 720,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 722,
+      "site": 28,
+      "system": "s07_system_quantum_reach_02",
+      "level": 7,
+      "faction": "ai"
+    },
+    {
+      "seed": 722,
+      "site": 29,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "faction": "ancient"
+    },
+    {
+      "seed": 722,
+      "site": 30,
+      "system": "s08_system_ruin_spiral_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 722,
+      "site": 31,
+      "system": "s08_system_fallen_crown_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 722,
+      "site": 32,
+      "system": "s08_system_dread_horizon_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 722,
+      "site": 33,
+      "system": "s08_system_collapse_gate_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 722,
+      "site": 34,
+      "system": "s08_system_void_harbor_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 722,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 722,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 722,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 722,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 722,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 722,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 722,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 722,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 722,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 722,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 722,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 727,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 727,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 727,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 727,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 727,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 727,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 727,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 727,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 731,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 731,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 731,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 731,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 731,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 731,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 736,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 736,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 736,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 736,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 736,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 738,
+      "site": 30,
+      "system": "s08_system_ruin_spiral_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 738,
+      "site": 31,
+      "system": "s08_system_fallen_crown_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 738,
+      "site": 32,
+      "system": "s08_system_dread_horizon_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 738,
+      "site": 33,
+      "system": "s08_system_collapse_gate_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 738,
+      "site": 34,
+      "system": "s08_system_void_harbor_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 738,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 738,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 738,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 738,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 738,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 738,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 738,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 738,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 738,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 738,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 738,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 742,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 742,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 742,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 742,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 742,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 742,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 742,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 743,
+      "site": 28,
+      "system": "s07_system_quantum_reach_02",
+      "level": 7,
+      "faction": "ai"
+    },
+    {
+      "seed": 743,
+      "site": 29,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "faction": "ancient"
+    },
+    {
+      "seed": 743,
+      "site": 30,
+      "system": "s08_system_ruin_spiral_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 743,
+      "site": 31,
+      "system": "s08_system_fallen_crown_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 743,
+      "site": 32,
+      "system": "s08_system_dread_horizon_02",
+      "level": 8,
+      "faction": "ancient"
+    },
+    {
+      "seed": 743,
+      "site": 33,
+      "system": "s08_system_collapse_gate_02",
+      "level": 8,
+      "faction": "infected"
+    },
+    {
+      "seed": 743,
+      "site": 34,
+      "system": "s08_system_void_harbor_02",
+      "level": 8,
+      "faction": "ai"
+    },
+    {
+      "seed": 743,
+      "site": 35,
+      "system": "s09_system_guardian_wall_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 743,
+      "site": 36,
+      "system": "s09_system_fortress_nova_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 743,
+      "site": 37,
+      "system": "s09_system_final_stand_02",
+      "level": 9,
+      "faction": "ai"
+    },
+    {
+      "seed": 743,
+      "site": 38,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "faction": "ancient"
+    },
+    {
+      "seed": 743,
+      "site": 39,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "faction": "infected"
+    },
+    {
+      "seed": 743,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 743,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 743,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 743,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 743,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 743,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 746,
+      "site": 40,
+      "system": "s10_system_black_star_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 746,
+      "site": 41,
+      "system": "s10_system_abyss_gate_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 746,
+      "site": 42,
+      "system": "s10_system_dark_pulse_02",
+      "level": 10,
+      "faction": "infected"
+    },
+    {
+      "seed": 746,
+      "site": 43,
+      "system": "s10_system_eternal_maw_02",
+      "level": 10,
+      "faction": "ai"
+    },
+    {
+      "seed": 746,
+      "site": 44,
+      "system": "s10_system_null_field_02",
+      "level": 10,
+      "faction": "ancient"
+    },
+    {
+      "seed": 746,
+      "site": 45,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "faction": "infected"
+    }
+  ],
+  "limitations": [
+    "Conditional replacement of old system net/time with v0.94 replay, only three old detailed system records checked previously; not a fully reconciled sector ledger. Do not treat netAfter as cash available before combat.",
+    "Seven terminal-site cases have no suffix left, but full campaign economic closure not yet established.",
+    "448 remaining primary system scenarios enumerated, not executed. Missing inputs conservative across all candidate groups."
+  ]
+}
