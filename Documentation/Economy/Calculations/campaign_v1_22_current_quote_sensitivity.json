@@ -6,7 +6,7 @@
     "v117": "c4ea244ac1a454bf5e5e247dab653393fdab439e",
     "loot": "a87faab243815c150014d6ccae119ad2415adef2"
   },
-  "method": "Conditional revaluation sensitivity, NOT exact replay. Enemy ratio extrema across known eligible item levels N-2..N assuming original sale quote has full durability, all old gear from matching item IDs; ally extrema conservatively span all levels <=N. Proxy uses ratio of unweighted mean new-to-old item prices at sector level, not actual observed loot composition. No change to pickup, loot rules, price or code; no campaign tests. Ally realization fraction measures retained cash value (could result from use of gear, lower durability, lower accessible loot, etc.); not approved implementation. All operating and nongear income held fixed.",
+  "method": "Conditional revaluation sensitivity, NOT exact replay. Enemy ratio extrema across known eligible item levels N-2..N assuming original sale quote has full durability, all old gear from matching item IDs; ally extrema conservatively span all levels <=N. Proxy uses ratio of unweighted mean current and prior item prices at sector level, not actual observed loot composition. No change to pickup, loot rules, price or code; no campaign tests. Ally realization fraction measures retained cash value (could result from use of gear, lower durability, lower accessible loot, etc.); not approved implementation. All operating and nongear income held fixed.",
   "rows": [
     {
       "level": 2,
@@ -21,7 +21,7 @@
       "enemyHigh": 9263.853727144866,
       "allyLow": 527.3809523809524,
       "allyHigh": 1476.6666666666667,
-      "enemyProxy": null,
+      "enemyProxy": 1717.496740547588,
       "allyProxy": 1476.6666666666667
     },
     {
@@ -37,7 +37,7 @@
       "enemyHigh": 29149.159663865546,
       "allyLow": 1029.7619047619048,
       "allyHigh": 2883.3333333333335,
-      "enemyProxy": null,
+      "enemyProxy": 5422.74622199062,
       "allyProxy": 2883.3333333333335
     },
     {
@@ -53,7 +53,7 @@
       "enemyHigh": 61443.277310924364,
       "allyLow": 7946.428571428572,
       "allyHigh": 22250,
-      "enemyProxy": null,
+      "enemyProxy": 11230.488624364021,
       "allyProxy": 22250
     },
     {
@@ -69,7 +69,7 @@
       "enemyHigh": 89830.25210084033,
       "allyLow": 2380.952380952381,
       "allyHigh": 6666.666666666667,
-      "enemyProxy": null,
+      "enemyProxy": 20511.94473759954,
       "allyProxy": 6666.666666666667
     },
     {
@@ -85,7 +85,7 @@
       "enemyHigh": 140388.45265588915,
       "allyLow": 24601.190476190473,
       "allyHigh": 68883.33333333333,
-      "enemyProxy": null,
+      "enemyProxy": 34190.69135223811,
       "allyProxy": 68883.33333333333
     },
     {
@@ -101,7 +101,7 @@
       "enemyHigh": 231122.80701754388,
       "allyLow": 23739.285714285714,
       "allyHigh": 66470,
-      "enemyProxy": null,
+      "enemyProxy": 57538.85350318471,
       "allyProxy": 66470
     },
     {
@@ -117,7 +117,7 @@
       "enemyHigh": 361886.18421052635,
       "allyLow": 50229.76190476191,
       "allyHigh": 140643.33333333334,
-      "enemyProxy": null,
+      "enemyProxy": 90182.61805140466,
       "allyProxy": 140643.33333333334
     },
     {
@@ -133,7 +133,7 @@
       "enemyHigh": 830594.0058479533,
       "allyLow": 115822.61904761904,
       "allyHigh": 324303.3333333333,
-      "enemyProxy": null,
+      "enemyProxy": 141556.28012887284,
       "allyProxy": 324303.3333333333
     },
     {
@@ -149,16 +149,16 @@
       "enemyHigh": 1184850.6151142356,
       "allyLow": 215215.4761904762,
       "allyHigh": 602603.3333333334,
-      "enemyProxy": null,
+      "enemyProxy": 244901.07282105926,
       "allyProxy": 602603.3333333334
     }
   ],
   "totals": {
     "portfolio": 1357931,
     "base": -129027.66666666651,
-    "enemyProxy": null,
+    "enemyProxy": 607252.1921812614,
     "allyProxy": 1236180,
-    "proxyCoverage": null,
+    "proxyCoverage": 1.2625122524742383,
     "enemyLow": 272924.23158619454,
     "enemyHigh": 2938528.607648923,
     "allyLow": 441492.85714285716,
@@ -168,22 +168,22 @@
     "targets": [
       {
         "target": 0.4,
-        "allyFractionAtFixedEnemy": null,
+        "allyFractionAtFixedEnemy": 0.05253917268149069,
         "allyFractionIfEnemyZero": 0.543771996526935
       },
       {
         "target": 0.5,
-        "allyFractionAtFixedEnemy": null,
+        "allyFractionAtFixedEnemy": 0.16238814289618433,
         "allyFractionIfEnemyZero": 0.6536209667416286
       },
       {
         "target": 0.6,
-        "allyFractionAtFixedEnemy": null,
+        "allyFractionAtFixedEnemy": 0.27223711311087795,
         "allyFractionIfEnemyZero": 0.7634699369563223
       },
       {
         "target": 0.7,
-        "allyFractionAtFixedEnemy": null,
+        "allyFractionAtFixedEnemy": 0.3820860833255716,
         "allyFractionIfEnemyZero": 0.8733189071710159
       }
     ]
