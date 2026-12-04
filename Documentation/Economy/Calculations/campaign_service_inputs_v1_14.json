@@ -1,0 +1,60 @@
+{
+  "version": "v1.14",
+  "historicalRef": "70615a69b823efd1b912633f618cbabaca669a34",
+  "grabbers": {
+    "1": {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_grabber_advanced_L01_01.asset",
+      "blob": "c66ab4f36cdb5f8782f48760b91ffebe9ed7a359",
+      "maximumRange": 120,
+      "minimumRange": 100,
+      "minimumStrength": 15,
+      "maximumStrength": 20
+    },
+    "2": {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_grabber_advanced_L02_01.asset",
+      "blob": "bb35fbca98d33520efcf11ba3c5d86018dbd3308",
+      "maximumRange": 160,
+      "minimumRange": 140,
+      "minimumStrength": 23,
+      "maximumStrength": 28
+    },
+    "3": {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_grabber_advanced_L03_01.asset",
+      "blob": "d495466806007c9c5d967e57d4fac6a9ea7b5cba",
+      "maximumRange": 200,
+      "minimumRange": 180,
+      "minimumStrength": 31,
+      "maximumStrength": 36
+    },
+    "4": {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_grabber_advanced_L04_01.asset",
+      "blob": "34478f11ffc6b67f0053fd0248fdb55b49ee41a7",
+      "maximumRange": 240,
+      "minimumRange": 220,
+      "minimumStrength": 39,
+      "maximumStrength": 44
+    },
+    "5": {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_grabber_advanced_L05_01.asset",
+      "blob": "0d7fb15b8fcbab0f1c9230b5b385b45e187a313d",
+      "maximumRange": 280,
+      "minimumRange": 260,
+      "minimumStrength": 47,
+      "maximumStrength": 52
+    },
+    "6": {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_grabber_advanced_L06_01.asset",
+      "blob": "fb38369a3a6a4f401928b38ed92271deaddf23b5",
+      "maximumRange": 320,
+      "minimumRange": 300,
+      "minimumStrength": 55,
+      "maximumStrength": 60
+    }
+  },
+  "landingAudit": {
+    "ref": "c34e5c571f02e230360f025b11f6ba11f40dc6be",
+    "path": "Assets/_Project/Scripts/Core/Services/Travel/PlanetLandingRules2A.cs",
+    "blob": "31d18b5fb157ddb2545b4c94e965a30fa35c9731",
+    "finding": "Captured blocks planet landing in normal mode. Invasion does not. Debug test bypass is excluded. Treat service before liberation as intersystem departure unless another service location is independently verified. Encounter resets on departure."
+  }
+}
