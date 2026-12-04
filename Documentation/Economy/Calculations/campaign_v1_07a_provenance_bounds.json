@@ -1,0 +1,758 @@
+{
+  "version": "v1.07a",
+  "sourceRef": "7042a9c68386fccac39f97fab69bf6af8b43e42f",
+  "sourceBlobs": {
+    "mixed_sortie_v0_14.js": "8075e485cb761dff61b35630a91252f3d85f8f08",
+    "weapon_timeline_v0_9.js": "5a0a0a35b10b7664f4d13c8039809ff3fbe5a983",
+    "full_loot_v0_3.js": "7aa6646f9908b41d927a2581b5cb1fc3477340f7",
+    "liberation_budget_v0_14.js": "355cd5c046fe710b4030a0af1db31749a5551155",
+    "trio_events_v0_11.js": "767c8d81237899d761ee5a429fe9a08809c5bd27",
+    "timed_loot_campaign_v0_5.js": "37b3363bf95d6de557f84bc16422a974f0c74f8d",
+    "engine_speed_snapshot_v0_10.json": "c3bb309e07d3c8d4015562abb98ef9cf9abc5791",
+    "level_garrisons_snapshot_v0_7.json": "2cb22bf90156554dfe0f85f2a2abdcee2901410c",
+    "retreat_price_fit_v0_6.json": "9afa42b69e7d5660d811449d6da482cf918fa39f",
+    "player_typical_profile_snapshot_v0_11.json": "ce9611c0a4d4e7e501284dd5f448163ace5c70ee",
+    "campaign_inputs_snapshot_v0_13.json": "eedb34522696c53637fd3c428f406e507c8f5b2b",
+    "loot_cargo_fit_v0_4.json": "f886833f01077daee3075c6aa389fa0c8a3ccd2b",
+    "recovery_runtime_v0_95.json": "2417ff1416882ea64dae1b1283ff654279cf97ea",
+    "integer_profile_snapshot_v0_2.json": "324d4dc12adf787e88db59cd8a6f1444c4ccb4ec",
+    "death_loss_v0_8.js": "0a9b29f36d0bf8ac466b508cdc6bf02b93abc890",
+    "loot_source_snapshot_v0_3.json": "a87faab243815c150014d6ccae119ad2415adef2",
+    "death_loss_inputs_v0_8.json": "21efeb32193b4e0612df9e6f36b3939078dbc662",
+    "atomic_time_budget_v0_5.json": "5f582d83e0777e2df21f9bd08c79faa3877e8a0f",
+    "campaign_suffix_replay_v0_95.js": "034d7695c6928f4033585bead4c4695ebf0590d2",
+    "ranger_runtime_extension_v1_05_L07_L08.json": "23fdd94e89b8d7546b74627c4ae346a2356f2426",
+    "ranger_runtime_extension_v1_05_L09_L10.json": "3c73a42c72e87cf376c8b216403032ced01f38dc"
+  },
+  "method": "Audit existing v1.06 event ledger, no new simulation. All 360 reprice IDs marked enemyOnly. Conditional enemy equipment = old enemyGear + all repricing delta, assuming enemyOnly assets exclusively dropped by enemy actors; not verified actor-by-actor. Residual includes ally gear and ordinary items from both sides; do not identify it as ally gear. Cash origin unclassified. Exclusion sensitivity is not a new game rule. Initial ranger bounds from system base spawn rules at the scenario level, not actual invasion population, not counting station or migration or respawn. No VIP adjustment. No Unity or game code/asset changes.",
+  "stats": [
+    {
+      "count": 1,
+      "systems": 12,
+      "trips": 101,
+      "engaged": 83,
+      "allyDeaths": 72,
+      "sales": 3755632,
+      "enemyEquipmentConditional": 1094732,
+      "unclassifiedSale": 2660900,
+      "cash": 42522,
+      "net": 2991052,
+      "netExcludingUnclassified": 330152,
+      "initialRangerMax": 61,
+      "systemsDeathsExceedInitialMax": 5
+    },
+    {
+      "count": 3,
+      "systems": 12,
+      "trips": 109,
+      "engaged": 259,
+      "allyDeaths": 45,
+      "sales": 2782290,
+      "enemyEquipmentConditional": 1416960,
+      "unclassifiedSale": 1365330,
+      "cash": 35858,
+      "net": 2621520,
+      "netExcludingUnclassified": 1256190,
+      "initialRangerMax": 61,
+      "systemsDeathsExceedInitialMax": 3
+    }
+  ],
+  "rows": [
+    {
+      "count": 1,
+      "seed": 43,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "trips": 9,
+      "engaged": 6,
+      "allyDeaths": 5,
+      "seconds": 968,
+      "combatSeconds": 464,
+      "serviceSeconds": 504,
+      "sales": 168752,
+      "oldEnemy": 41104,
+      "delta": 4048,
+      "enemyEquipmentConditional": 45152,
+      "unclassifiedSale": 123600,
+      "cash": 2995,
+      "net": 127892,
+      "netExcludingUnclassified": 4292,
+      "initialRangerMin": 2,
+      "initialRangerMax": 4,
+      "spawnRulePeriods": [
+        90
+      ],
+      "station": "Assets/_Project/Content/Configs/Galaxy/Stations/station_s07_military_zenith_array_01.asset",
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_military_01.asset"
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 404,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "trips": 3,
+      "engaged": 3,
+      "allyDeaths": 3,
+      "seconds": 351,
+      "combatSeconds": 173,
+      "serviceSeconds": 178,
+      "sales": 69645,
+      "oldEnemy": 13905,
+      "delta": 1280,
+      "enemyEquipmentConditional": 15185,
+      "unclassifiedSale": 54460,
+      "cash": 1726,
+      "net": 61745,
+      "netExcludingUnclassified": 7285,
+      "initialRangerMin": 2,
+      "initialRangerMax": 4,
+      "spawnRulePeriods": [
+        90
+      ],
+      "station": "Assets/_Project/Content/Configs/Galaxy/Stations/station_s07_military_zenith_array_01.asset",
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_military_01.asset"
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 720,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "trips": 1,
+      "engaged": 0,
+      "allyDeaths": 0,
+      "seconds": 295,
+      "combatSeconds": 217,
+      "serviceSeconds": 78,
+      "sales": 39555,
+      "oldEnemy": 35271,
+      "delta": 4284,
+      "enemyEquipmentConditional": 39555,
+      "unclassifiedSale": 0,
+      "cash": 360,
+      "net": 51091,
+      "netExcludingUnclassified": 51091,
+      "initialRangerMin": 2,
+      "initialRangerMax": 4,
+      "spawnRulePeriods": [
+        90
+      ],
+      "station": "Assets/_Project/Content/Configs/Galaxy/Stations/station_s07_military_zenith_array_01.asset",
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_military_01.asset"
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 412,
+      "system": "s08_system_dread_horizon_02",
+      "level": 8,
+      "trips": 5,
+      "engaged": 5,
+      "allyDeaths": 5,
+      "seconds": 635,
+      "combatSeconds": 328,
+      "serviceSeconds": 307,
+      "sales": 110445,
+      "oldEnemy": 34563,
+      "delta": 1682,
+      "enemyEquipmentConditional": 36245,
+      "unclassifiedSale": 74200,
+      "cash": 1553,
+      "net": 79093,
+      "netExcludingUnclassified": 4893,
+      "initialRangerMin": 3,
+      "initialRangerMax": 4,
+      "spawnRulePeriods": [
+        75
+      ],
+      "station": "Assets/_Project/Content/Configs/Galaxy/Stations/station_s08_military_dread_horizon_01.asset",
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_military_01.asset"
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 412,
+      "system": "s08_system_collapse_gate_02",
+      "level": 8,
+      "trips": 3,
+      "engaged": 3,
+      "allyDeaths": 3,
+      "seconds": 464,
+      "combatSeconds": 260,
+      "serviceSeconds": 204,
+      "sales": 139641,
+      "oldEnemy": 42905,
+      "delta": 1936,
+      "enemyEquipmentConditional": 44841,
+      "unclassifiedSale": 94800,
+      "cash": 3073,
+      "net": 124486,
+      "netExcludingUnclassified": 29686,
+      "initialRangerMin": 5,
+      "initialRangerMax": 8,
+      "spawnRulePeriods": [
+        75
+      ],
+      "station": "Assets/_Project/Content/Configs/Galaxy/Stations/station_s08_ranger_base_collapse_gate_01.asset",
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_ranger_01.asset"
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 412,
+      "system": "s08_system_fallen_crown_02",
+      "level": 8,
+      "trips": 2,
+      "engaged": 1,
+      "allyDeaths": 1,
+      "seconds": 542,
+      "combatSeconds": 387,
+      "serviceSeconds": 155,
+      "sales": 82486,
+      "oldEnemy": 67514,
+      "delta": 2172,
+      "enemyEquipmentConditional": 69686,
+      "unclassifiedSale": 12800,
+      "cash": 850,
+      "net": 85453,
+      "netExcludingUnclassified": 72653,
+      "initialRangerMin": 3,
+      "initialRangerMax": 4,
+      "spawnRulePeriods": [
+        75
+      ],
+      "station": "Assets/_Project/Content/Configs/Galaxy/Stations/station_s08_medical_fallen_crown_01.asset",
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_medical_01.asset"
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 417,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "trips": 17,
+      "engaged": 15,
+      "allyDeaths": 12,
+      "seconds": 2302,
+      "combatSeconds": 921,
+      "serviceSeconds": 985,
+      "sales": 531342,
+      "oldEnemy": 116527,
+      "delta": 32215,
+      "enemyEquipmentConditional": 148742,
+      "unclassifiedSale": 382600,
+      "cash": 5389,
+      "net": 399707,
+      "netExcludingUnclassified": 17107,
+      "initialRangerMin": 3,
+      "initialRangerMax": 5,
+      "spawnRulePeriods": [
+        60
+      ],
+      "station": "Assets/_Project/Content/Configs/Galaxy/Stations/station_s09_science_elysium_reach_01.asset",
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_science_01.asset"
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 5,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "trips": 25,
+      "engaged": 20,
+      "allyDeaths": 16,
+      "seconds": 3212,
+      "combatSeconds": 1345,
+      "serviceSeconds": 1419,
+      "sales": 739539,
+      "oldEnemy": 114392,
+      "delta": 24047,
+      "enemyEquipmentConditional": 138439,
+      "unclassifiedSale": 601100,
+      "cash": 9527,
+      "net": 543300,
+      "netExcludingUnclassified": -57800,
+      "initialRangerMin": 3,
+      "initialRangerMax": 5,
+      "spawnRulePeriods": [
+        60
+      ],
+      "station": "Assets/_Project/Content/Configs/Galaxy/Stations/station_s09_trade_citadel_prime_01.asset",
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_trade_01.asset"
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 731,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "trips": 2,
+      "engaged": 1,
+      "allyDeaths": 1,
+      "seconds": 616,
+      "combatSeconds": 440,
+      "serviceSeconds": 176,
+      "sales": 158257,
+      "oldEnemy": 82878,
+      "delta": 25659,
+      "enemyEquipmentConditional": 108537,
+      "unclassifiedSale": 49720,
+      "cash": 1901,
+      "net": 167342,
+      "netExcludingUnclassified": 117622,
+      "initialRangerMin": 3,
+      "initialRangerMax": 5,
+      "spawnRulePeriods": [
+        60
+      ],
+      "station": "Assets/_Project/Content/Configs/Galaxy/Stations/station_s09_science_elysium_reach_01.asset",
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_science_01.asset"
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 702,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "trips": 20,
+      "engaged": 17,
+      "allyDeaths": 17,
+      "seconds": 2484,
+      "combatSeconds": 1288,
+      "serviceSeconds": 1196,
+      "sales": 874654,
+      "oldEnemy": 122535,
+      "delta": 34439,
+      "enemyEquipmentConditional": 156974,
+      "unclassifiedSale": 717680,
+      "cash": 9719,
+      "net": 621210,
+      "netExcludingUnclassified": -96470,
+      "initialRangerMin": 4,
+      "initialRangerMax": 6,
+      "spawnRulePeriods": [
+        45
+      ],
+      "station": null,
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_balanced_01.asset"
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 430,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "trips": 11,
+      "engaged": 9,
+      "allyDeaths": 6,
+      "seconds": 1644,
+      "combatSeconds": 719,
+      "serviceSeconds": 683,
+      "sales": 520982,
+      "oldEnemy": 114796,
+      "delta": 24196,
+      "enemyEquipmentConditional": 138992,
+      "unclassifiedSale": 381990,
+      "cash": 3541,
+      "net": 412936,
+      "netExcludingUnclassified": 30946,
+      "initialRangerMin": 4,
+      "initialRangerMax": 6,
+      "spawnRulePeriods": [
+        45
+      ],
+      "station": null,
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_balanced_01.asset"
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 20,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "trips": 3,
+      "engaged": 3,
+      "allyDeaths": 3,
+      "seconds": 712,
+      "combatSeconds": 452,
+      "serviceSeconds": 260,
+      "sales": 320334,
+      "oldEnemy": 114561,
+      "delta": 37823,
+      "enemyEquipmentConditional": 152384,
+      "unclassifiedSale": 167950,
+      "cash": 1888,
+      "net": 316797,
+      "netExcludingUnclassified": 148847,
+      "initialRangerMin": 4,
+      "initialRangerMax": 6,
+      "spawnRulePeriods": [
+        45
+      ],
+      "station": null,
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_balanced_01.asset"
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 43,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "trips": 3,
+      "engaged": 5,
+      "allyDeaths": 2,
+      "seconds": 357,
+      "combatSeconds": 160,
+      "serviceSeconds": 197,
+      "sales": 47058,
+      "oldEnemy": 33240,
+      "delta": 3538,
+      "enemyEquipmentConditional": 36778,
+      "unclassifiedSale": 10280,
+      "cash": 2549,
+      "net": 38582,
+      "netExcludingUnclassified": 28302,
+      "initialRangerMin": 2,
+      "initialRangerMax": 4,
+      "spawnRulePeriods": [
+        90
+      ],
+      "station": "Assets/_Project/Content/Configs/Galaxy/Stations/station_s07_military_zenith_array_01.asset",
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_military_01.asset"
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 404,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "trips": 6,
+      "engaged": 15,
+      "allyDeaths": 2,
+      "seconds": 993,
+      "combatSeconds": 186,
+      "serviceSeconds": 318,
+      "sales": 39845,
+      "oldEnemy": 33474,
+      "delta": 5431,
+      "enemyEquipmentConditional": 38905,
+      "unclassifiedSale": 940,
+      "cash": 1067,
+      "net": 30983,
+      "netExcludingUnclassified": 30043,
+      "initialRangerMin": 2,
+      "initialRangerMax": 4,
+      "spawnRulePeriods": [
+        90
+      ],
+      "station": "Assets/_Project/Content/Configs/Galaxy/Stations/station_s07_military_zenith_array_01.asset",
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_military_01.asset"
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 720,
+      "system": "s07_system_zenith_array_02",
+      "level": 7,
+      "trips": 1,
+      "engaged": 0,
+      "allyDeaths": 0,
+      "seconds": 320,
+      "combatSeconds": 241,
+      "serviceSeconds": 79,
+      "sales": 41443,
+      "oldEnemy": 37161,
+      "delta": 4282,
+      "enemyEquipmentConditional": 41443,
+      "unclassifiedSale": 0,
+      "cash": 360,
+      "net": 52784,
+      "netExcludingUnclassified": 52784,
+      "initialRangerMin": 2,
+      "initialRangerMax": 4,
+      "spawnRulePeriods": [
+        90
+      ],
+      "station": "Assets/_Project/Content/Configs/Galaxy/Stations/station_s07_military_zenith_array_01.asset",
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_military_01.asset"
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 412,
+      "system": "s08_system_dread_horizon_02",
+      "level": 8,
+      "trips": 3,
+      "engaged": 7,
+      "allyDeaths": 4,
+      "seconds": 342,
+      "combatSeconds": 152,
+      "serviceSeconds": 190,
+      "sales": 99481,
+      "oldEnemy": 31184,
+      "delta": 837,
+      "enemyEquipmentConditional": 32021,
+      "unclassifiedSale": 67460,
+      "cash": 2102,
+      "net": 85291,
+      "netExcludingUnclassified": 17831,
+      "initialRangerMin": 3,
+      "initialRangerMax": 4,
+      "spawnRulePeriods": [
+        75
+      ],
+      "station": "Assets/_Project/Content/Configs/Galaxy/Stations/station_s08_military_dread_horizon_01.asset",
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_military_01.asset"
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 412,
+      "system": "s08_system_collapse_gate_02",
+      "level": 8,
+      "trips": 8,
+      "engaged": 19,
+      "allyDeaths": 3,
+      "seconds": 1557,
+      "combatSeconds": 300,
+      "serviceSeconds": 452,
+      "sales": 152925,
+      "oldEnemy": 72135,
+      "delta": 2400,
+      "enemyEquipmentConditional": 74535,
+      "unclassifiedSale": 78390,
+      "cash": 2080,
+      "net": 143101,
+      "netExcludingUnclassified": 64711,
+      "initialRangerMin": 5,
+      "initialRangerMax": 8,
+      "spawnRulePeriods": [
+        75
+      ],
+      "station": "Assets/_Project/Content/Configs/Galaxy/Stations/station_s08_ranger_base_collapse_gate_01.asset",
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_ranger_01.asset"
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 412,
+      "system": "s08_system_fallen_crown_02",
+      "level": 8,
+      "trips": 1,
+      "engaged": 3,
+      "allyDeaths": 3,
+      "seconds": 227,
+      "combatSeconds": 133,
+      "serviceSeconds": 94,
+      "sales": 96994,
+      "oldEnemy": 27800,
+      "delta": 954,
+      "enemyEquipmentConditional": 28754,
+      "unclassifiedSale": 68240,
+      "cash": 2615,
+      "net": 111543,
+      "netExcludingUnclassified": 43303,
+      "initialRangerMin": 3,
+      "initialRangerMax": 4,
+      "spawnRulePeriods": [
+        75
+      ],
+      "station": "Assets/_Project/Content/Configs/Galaxy/Stations/station_s08_medical_fallen_crown_01.asset",
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_medical_01.asset"
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 417,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "trips": 4,
+      "engaged": 11,
+      "allyDeaths": 6,
+      "seconds": 757,
+      "combatSeconds": 229,
+      "serviceSeconds": 310,
+      "sales": 297525,
+      "oldEnemy": 80184,
+      "delta": 27131,
+      "enemyEquipmentConditional": 107315,
+      "unclassifiedSale": 190210,
+      "cash": 4286,
+      "net": 282524,
+      "netExcludingUnclassified": 92314,
+      "initialRangerMin": 3,
+      "initialRangerMax": 5,
+      "spawnRulePeriods": [
+        60
+      ],
+      "station": "Assets/_Project/Content/Configs/Galaxy/Stations/station_s09_science_elysium_reach_01.asset",
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_science_01.asset"
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 5,
+      "system": "s09_system_citadel_prime_02",
+      "level": 9,
+      "trips": 51,
+      "engaged": 122,
+      "allyDeaths": 7,
+      "seconds": 12381,
+      "combatSeconds": 1785,
+      "serviceSeconds": 2773,
+      "sales": 597883,
+      "oldEnemy": 362383,
+      "delta": 112230,
+      "enemyEquipmentConditional": 474613,
+      "unclassifiedSale": 123270,
+      "cash": 8907,
+      "net": 528212,
+      "netExcludingUnclassified": 404942,
+      "initialRangerMin": 3,
+      "initialRangerMax": 5,
+      "spawnRulePeriods": [
+        60
+      ],
+      "station": "Assets/_Project/Content/Configs/Galaxy/Stations/station_s09_trade_citadel_prime_01.asset",
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_trade_01.asset"
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 731,
+      "system": "s09_system_elysium_reach_02",
+      "level": 9,
+      "trips": 2,
+      "engaged": 4,
+      "allyDeaths": 3,
+      "seconds": 434,
+      "combatSeconds": 273,
+      "serviceSeconds": 161,
+      "sales": 141333,
+      "oldEnemy": 32729,
+      "delta": 744,
+      "enemyEquipmentConditional": 33473,
+      "unclassifiedSale": 107860,
+      "cash": 2903,
+      "net": 145720,
+      "netExcludingUnclassified": 37860,
+      "initialRangerMin": 3,
+      "initialRangerMax": 5,
+      "spawnRulePeriods": [
+        60
+      ],
+      "station": "Assets/_Project/Content/Configs/Galaxy/Stations/station_s09_science_elysium_reach_01.asset",
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_science_01.asset"
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 702,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "trips": 3,
+      "engaged": 9,
+      "allyDeaths": 3,
+      "seconds": 622,
+      "combatSeconds": 182,
+      "serviceSeconds": 237,
+      "sales": 265729,
+      "oldEnemy": 74213,
+      "delta": 29076,
+      "enemyEquipmentConditional": 103289,
+      "unclassifiedSale": 162440,
+      "cash": 977,
+      "net": 253387,
+      "netExcludingUnclassified": 90947,
+      "initialRangerMin": 4,
+      "initialRangerMax": 6,
+      "spawnRulePeriods": [
+        45
+      ],
+      "station": null,
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_balanced_01.asset"
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 430,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "trips": 20,
+      "engaged": 46,
+      "allyDeaths": 9,
+      "seconds": 5252,
+      "combatSeconds": 838,
+      "serviceSeconds": 1186,
+      "sales": 690746,
+      "oldEnemy": 212393,
+      "delta": 77903,
+      "enemyEquipmentConditional": 290296,
+      "unclassifiedSale": 400450,
+      "cash": 6428,
+      "net": 635431,
+      "netExcludingUnclassified": 234981,
+      "initialRangerMin": 4,
+      "initialRangerMax": 6,
+      "spawnRulePeriods": [
+        45
+      ],
+      "station": null,
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_balanced_01.asset"
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 20,
+      "system": "s10_system_void_heart_02",
+      "level": 10,
+      "trips": 7,
+      "engaged": 18,
+      "allyDeaths": 3,
+      "seconds": 2023,
+      "combatSeconds": 464,
+      "serviceSeconds": 448,
+      "sales": 311328,
+      "oldEnemy": 113708,
+      "delta": 41830,
+      "enemyEquipmentConditional": 155538,
+      "unclassifiedSale": 155790,
+      "cash": 1584,
+      "net": 313962,
+      "netExcludingUnclassified": 158172,
+      "initialRangerMin": 4,
+      "initialRangerMax": 6,
+      "spawnRulePeriods": [
+        45
+      ],
+      "station": null,
+      "rulePaths": [
+        "Assets/_Project/Content/Configs/Population/AllySpawnRules/ally_spawn_balanced_01.asset"
+      ]
+    }
+  ]
+}
