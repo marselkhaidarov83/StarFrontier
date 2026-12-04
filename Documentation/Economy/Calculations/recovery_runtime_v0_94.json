@@ -1,0 +1,3728 @@
+{
+  "historicalRef": "70615a69b823efd1b912633f618cbabaca669a34",
+  "sourceBlobs": {
+    "recovery_runtime_v0_93_weapon_01.json": "88c3aa98c82d142b9c12b19029cf55fdf3228fab",
+    "recovery_runtime_v0_93_weapon_02.json": "8a037ba5e364656d13794653435cb0fb6b1878f8",
+    "recovery_runtime_v0_93_weapon_03.json": "df7d128acfbc3274ece270cc22cd613246edb123",
+    "recovery_runtime_v0_93_weapon_04.json": "f4b258625e0e45eb34f857a67ad6c0c49f52deb1",
+    "recovery_runtime_v0_93_weapon_05.json": "134ac9c3bb3ca8040d15cb81915ca3889f637ad6",
+    "recovery_runtime_v0_93_weapon_06.json": "a2a02b124a9295151b8c34542ff3b037969c3d56"
+  },
+  "rows": [
+    {
+      "id": "weapon_common_laser_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L05_01.asset",
+      "blob": "84277d7653465f8796cc0bcf81234258ab6a9c52",
+      "rangeMin": 213,
+      "rangeMax": 236,
+      "lifeMin": 5,
+      "lifeMax": 5,
+      "prefab": null
+    },
+    {
+      "id": "weapon_common_laser_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L06_01.asset",
+      "blob": "93b89aa3e721519eefdc337eb3b440439afc9931",
+      "rangeMin": 225,
+      "rangeMax": 249,
+      "lifeMin": 6,
+      "lifeMax": 6,
+      "prefab": null
+    },
+    {
+      "id": "weapon_common_laser_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L07_01.asset",
+      "blob": "d5dfa2143f7b23714b1a4ccdb38436dd3fb5ba6a",
+      "rangeMin": 237,
+      "rangeMax": 262,
+      "lifeMin": 7,
+      "lifeMax": 7,
+      "prefab": null
+    },
+    {
+      "id": "weapon_common_missile_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L05_01.asset",
+      "blob": "33d6dbaa3cc6010783bda94d1fd26fdc0e5b1fe1",
+      "rangeMin": 246,
+      "rangeMax": 272,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "28f12efcbfd6647aead263e7c312c118"
+    },
+    {
+      "id": "weapon_common_missile_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L06_01.asset",
+      "blob": "326fd3ad3063d6f0a379b63c383a98373166dc12",
+      "rangeMin": 260,
+      "rangeMax": 287,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "28f12efcbfd6647aead263e7c312c118"
+    },
+    {
+      "id": "weapon_common_missile_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L07_01.asset",
+      "blob": "3ac7c620c918b5146266c00968e2be0349590a3b",
+      "rangeMin": 274,
+      "rangeMax": 302,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "28f12efcbfd6647aead263e7c312c118"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L05_01.asset",
+      "blob": "3f5f3fef30c76264be947a7e13c1ea9d3c77e71e",
+      "rangeMin": 179,
+      "rangeMax": 199,
+      "lifeMin": 6,
+      "lifeMax": 8,
+      "prefab": "7414ea9256f1a4e0fb2d16f01be6dff4"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L06_01.asset",
+      "blob": "e7578b4216e6fd3dceff9aa5c23b64f9bbd0de23",
+      "rangeMin": 189,
+      "rangeMax": 210,
+      "lifeMin": 7,
+      "lifeMax": 9,
+      "prefab": "7414ea9256f1a4e0fb2d16f01be6dff4"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L07_01.asset",
+      "blob": "39642523acf270cde0cb5f4f732b282779fdc2db",
+      "rangeMin": 199,
+      "rangeMax": 221,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "7414ea9256f1a4e0fb2d16f01be6dff4"
+    },
+    {
+      "id": "weapon_common_plasma_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L07_01.asset",
+      "blob": "4bdee9fbcb4f351b4b860e0174be4e225f5ddcb9",
+      "rangeMin": 180,
+      "rangeMax": 201,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "b95df25f61bff4605a15bc220d987366"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L03_01.asset",
+      "blob": "bb4f066cd29eb52536624e5a8555cb2f4dd3cb38",
+      "rangeMin": 129,
+      "rangeMax": 145,
+      "lifeMin": 5,
+      "lifeMax": 7,
+      "prefab": "e040067878737458087d00f4605f2eb6"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L04_01.asset",
+      "blob": "629d778b280c0a32af84368948e36d6f0c9abb49",
+      "rangeMin": 137,
+      "rangeMax": 154,
+      "lifeMin": 6,
+      "lifeMax": 8,
+      "prefab": "e040067878737458087d00f4605f2eb6"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L05_01.asset",
+      "blob": "af41602af06bdfac3e564b526ea8b7d8a5e7e839",
+      "rangeMin": 145,
+      "rangeMax": 163,
+      "lifeMin": 7,
+      "lifeMax": 9,
+      "prefab": "e040067878737458087d00f4605f2eb6"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L06_01.asset",
+      "blob": "79e04cb68c6ff40669eaa591b24691d28e0a1275",
+      "rangeMin": 153,
+      "rangeMax": 172,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "e040067878737458087d00f4605f2eb6"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L07_01.asset",
+      "blob": "ad251c95a06896c931c3307be413aca6904b9029",
+      "rangeMin": 161,
+      "rangeMax": 181,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "e040067878737458087d00f4605f2eb6"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L03_01.asset",
+      "blob": "dbe17c6e311798fac6f65112e435b34680327498",
+      "rangeMin": 144,
+      "rangeMax": 161,
+      "lifeMin": 7,
+      "lifeMax": 9,
+      "prefab": "b9230f1c5e5c94953bc6da3212a54613"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L04_01.asset",
+      "blob": "1c4d248e35394d4c6d385b7a6dac5ad85bb6f148",
+      "rangeMin": 153,
+      "rangeMax": 171,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "b9230f1c5e5c94953bc6da3212a54613"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L05_01.asset",
+      "blob": "e224d2f00a4cded685d7063707240581f39cd441",
+      "rangeMin": 162,
+      "rangeMax": 181,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "b9230f1c5e5c94953bc6da3212a54613"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L06_01.asset",
+      "blob": "e92e4d4f518eb63faf7d437941c1bc3c94c3a089",
+      "rangeMin": 171,
+      "rangeMax": 191,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "b9230f1c5e5c94953bc6da3212a54613"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L07_01.asset",
+      "blob": "edd6fd11df420f646595cc4eedf5741dc1bb3113",
+      "rangeMin": 180,
+      "rangeMax": 201,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "b9230f1c5e5c94953bc6da3212a54613"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L03_01.asset",
+      "blob": "09ba214ddd57852ee218bd6937b56c346db478dd",
+      "rangeMin": 58,
+      "rangeMax": 58,
+      "lifeMin": 6,
+      "lifeMax": 8,
+      "prefab": "45bf6bc7bf5424f0885b67548ba91563"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L04_01.asset",
+      "blob": "30a0a832cad27cc44e288109b67eaa444f91fadb",
+      "rangeMin": 62,
+      "rangeMax": 62,
+      "lifeMin": 7,
+      "lifeMax": 9,
+      "prefab": "45bf6bc7bf5424f0885b67548ba91563"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L05_01.asset",
+      "blob": "d514d128e1f36d05ef93d761982b9448e7c1d002",
+      "rangeMin": 66,
+      "rangeMax": 66,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "45bf6bc7bf5424f0885b67548ba91563"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L06_01.asset",
+      "blob": "aa0b1ec3b3628939170b1df6de99748e8e8e4069",
+      "rangeMin": 70,
+      "rangeMax": 70,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "45bf6bc7bf5424f0885b67548ba91563"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L07_01.asset",
+      "blob": "2dc9a7d9448317a797e166a255fca3713e029b5a",
+      "rangeMin": 74,
+      "rangeMax": 74,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "45bf6bc7bf5424f0885b67548ba91563"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L03_01.asset",
+      "blob": "5e0c0a7623a89d601b0853886153a6cb7877a7af",
+      "rangeMin": 159,
+      "rangeMax": 177,
+      "lifeMin": 5,
+      "lifeMax": 7,
+      "prefab": "04690933b887a42d0a1ea9740d0d17c4"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L04_01.asset",
+      "blob": "3d706a811b5242d69f8c6aae1278418fe600a0cf",
+      "rangeMin": 169,
+      "rangeMax": 188,
+      "lifeMin": 6,
+      "lifeMax": 8,
+      "prefab": "04690933b887a42d0a1ea9740d0d17c4"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L05_01.asset",
+      "blob": "d259a6ee0ed724d574fd75067613276b9fbe2d79",
+      "rangeMin": 179,
+      "rangeMax": 199,
+      "lifeMin": 7,
+      "lifeMax": 9,
+      "prefab": "04690933b887a42d0a1ea9740d0d17c4"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L06_01.asset",
+      "blob": "785f7d56c3fc30383ff33155cd807b7d632a1209",
+      "rangeMin": 189,
+      "rangeMax": 210,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "04690933b887a42d0a1ea9740d0d17c4"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L07_01.asset",
+      "blob": "0485605dbc46667cdbeb8370c7b6926eb8bf7558",
+      "rangeMin": 199,
+      "rangeMax": 221,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "04690933b887a42d0a1ea9740d0d17c4"
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L03_01.asset",
+      "blob": "9c17f750c2d0bebe03704b013dde2281a04d89c2",
+      "rangeMin": 114,
+      "rangeMax": 129,
+      "lifeMin": 3,
+      "lifeMax": 3,
+      "prefab": null
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L04_01.asset",
+      "blob": "806bc25cc7e2bd05c039567b6ba0f570f37cf4d9",
+      "rangeMin": 121,
+      "rangeMax": 137,
+      "lifeMin": 4,
+      "lifeMax": 4,
+      "prefab": null
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L05_01.asset",
+      "blob": "9f36db857bfc3934693529dd2a14dfc5d5589a5d",
+      "rangeMin": 128,
+      "rangeMax": 145,
+      "lifeMin": 5,
+      "lifeMax": 5,
+      "prefab": null
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L06_01.asset",
+      "blob": "aba18e482622c815076f2b638a3acefde1c5de4f",
+      "rangeMin": 135,
+      "rangeMax": 153,
+      "lifeMin": 6,
+      "lifeMax": 6,
+      "prefab": null
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L07_01.asset",
+      "blob": "96b9978766d581eb386b40fe01aab7ff00359b36",
+      "rangeMin": 142,
+      "rangeMax": 161,
+      "lifeMin": 7,
+      "lifeMax": 7,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L05_01.asset",
+      "blob": "2196cbd78e07be229642822834aff95eeae62955",
+      "rangeMin": 310,
+      "rangeMax": 345,
+      "lifeMin": 5,
+      "lifeMax": 5,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L06_01.asset",
+      "blob": "09e30bf935bced93559948d49261d1d32362456e",
+      "rangeMin": 327,
+      "rangeMax": 364,
+      "lifeMin": 6,
+      "lifeMax": 6,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L07_01.asset",
+      "blob": "436ce115d4e7f642880ccae94b33f70df53fc7e5",
+      "rangeMin": 344,
+      "rangeMax": 383,
+      "lifeMin": 7,
+      "lifeMax": 7,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L08_01.asset",
+      "blob": "d4d85440d1baff252d28f8f0ddc10b3c58191925",
+      "rangeMin": 361,
+      "rangeMax": 402,
+      "lifeMin": 8,
+      "lifeMax": 8,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L09_01.asset",
+      "blob": "11abd20c137f139fb70f3ffe733e58a426ce0a7a",
+      "rangeMin": 378,
+      "rangeMax": 421,
+      "lifeMin": 9,
+      "lifeMax": 9,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L05_01.asset",
+      "blob": "9eb18cfecaeca78a940ca55ea7975c01f7286987",
+      "rangeMin": 213,
+      "rangeMax": 236,
+      "lifeMin": 7,
+      "lifeMax": 9,
+      "prefab": "6bab1f27fa6184d5ca8475f0c53caf34"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L06_01.asset",
+      "blob": "6151571ab0b887203e3860d23769beb24785ab70",
+      "rangeMin": 225,
+      "rangeMax": 249,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "6bab1f27fa6184d5ca8475f0c53caf34"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L07_01.asset",
+      "blob": "d52fb7ed90d91e5f03fd087fa3680545b24bf21c",
+      "rangeMin": 237,
+      "rangeMax": 262,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "6bab1f27fa6184d5ca8475f0c53caf34"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L08_01.asset",
+      "blob": "4fd6a3f2aee506ffaca5dd96fc077d22a400f346",
+      "rangeMin": 249,
+      "rangeMax": 275,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "6bab1f27fa6184d5ca8475f0c53caf34"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L09_01.asset",
+      "blob": "3f4168a96d53311750af2a5096cfceaaeae9f3bc",
+      "rangeMin": 261,
+      "rangeMax": 288,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "6bab1f27fa6184d5ca8475f0c53caf34"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L05_01.asset",
+      "blob": "6af934fd1a8c7523ec07778846cd36f456940f87",
+      "rangeMin": 196,
+      "rangeMax": 218,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "dc48edbe93b6a4864a4e894691561535"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L06_01.asset",
+      "blob": "6ddeb79cc395e811bba177e11f365074524ec7ae",
+      "rangeMin": 207,
+      "rangeMax": 230,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "dc48edbe93b6a4864a4e894691561535"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L07_01.asset",
+      "blob": "99c14ce17c18cf690f8dd2df6cee9cdaf9ee3424",
+      "rangeMin": 218,
+      "rangeMax": 242,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "dc48edbe93b6a4864a4e894691561535"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L08_01.asset",
+      "blob": "57da19f94e28fd8261baf5e8431b25b83c22dc4e",
+      "rangeMin": 229,
+      "rangeMax": 254,
+      "lifeMin": 12,
+      "lifeMax": 14,
+      "prefab": "dc48edbe93b6a4864a4e894691561535"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L09_01.asset",
+      "blob": "a04d79c000f6a3ebaf2ee61e4503c0a0e96667ff",
+      "rangeMin": 240,
+      "rangeMax": 266,
+      "lifeMin": 13,
+      "lifeMax": 15,
+      "prefab": "dc48edbe93b6a4864a4e894691561535"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L05_01.asset",
+      "blob": "81e7ffc76335f1f85421eb302c52424b2a91abf1",
+      "rangeMin": 280,
+      "rangeMax": 309,
+      "lifeMin": 5,
+      "lifeMax": 5,
+      "prefab": "a6cef94b0bdef418cb260574f992c5b5"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L06_01.asset",
+      "blob": "6dd6a4a6a1dc84ac6f25bb41010927b8f2161553",
+      "rangeMin": 296,
+      "rangeMax": 326,
+      "lifeMin": 6,
+      "lifeMax": 6,
+      "prefab": "a6cef94b0bdef418cb260574f992c5b5"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L07_01.asset",
+      "blob": "48b609868275af2562a3ecd7cf2a05df2ced4b63",
+      "rangeMin": 312,
+      "rangeMax": 343,
+      "lifeMin": 7,
+      "lifeMax": 7,
+      "prefab": "a6cef94b0bdef418cb260574f992c5b5"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L08_01.asset",
+      "blob": "3ca21d6934144e011b3a1e8f67b3fe5957ab836a",
+      "rangeMin": 328,
+      "rangeMax": 360,
+      "lifeMin": 8,
+      "lifeMax": 8,
+      "prefab": "a6cef94b0bdef418cb260574f992c5b5"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L09_01.asset",
+      "blob": "010f8dcbf33e07994c76cedd3654168b51abe835",
+      "rangeMin": 344,
+      "rangeMax": 377,
+      "lifeMin": 9,
+      "lifeMax": 9,
+      "prefab": "a6cef94b0bdef418cb260574f992c5b5"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L05_01.asset",
+      "blob": "90afb0ab09066a61640c8b4ff55b0d74999643ab",
+      "rangeMin": 66,
+      "rangeMax": 66,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "ce78b8b681168453894fee1cc4799b86"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L06_01.asset",
+      "blob": "49d07d4d438f247de7863cf212b0c2c807575339",
+      "rangeMin": 70,
+      "rangeMax": 70,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "ce78b8b681168453894fee1cc4799b86"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L07_01.asset",
+      "blob": "2e457b04e44ee7d8508670b8ece42a7f3f1391aa",
+      "rangeMin": 74,
+      "rangeMax": 74,
+      "lifeMin": 12,
+      "lifeMax": 14,
+      "prefab": "ce78b8b681168453894fee1cc4799b86"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L08_01.asset",
+      "blob": "4b912936fc0c27c4b8af293e2d7beba0fa77e6f8",
+      "rangeMin": 78,
+      "rangeMax": 78,
+      "lifeMin": 13,
+      "lifeMax": 15,
+      "prefab": "ce78b8b681168453894fee1cc4799b86"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L09_01.asset",
+      "blob": "779c03026910d77a36aa81904c1ddb8d19f2b1ac",
+      "rangeMin": 82,
+      "rangeMax": 82,
+      "lifeMin": 14,
+      "lifeMax": 16,
+      "prefab": "ce78b8b681168453894fee1cc4799b86"
+    },
+    {
+      "id": "weapon_common_laser_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L08_01.asset",
+      "blob": "b00935d32b73be7b93b85a5f6c26e7278f884940",
+      "rangeMin": 249,
+      "rangeMax": 275,
+      "lifeMin": 8,
+      "lifeMax": 8,
+      "prefab": null
+    },
+    {
+      "id": "weapon_common_missile_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L08_01.asset",
+      "blob": "f0852bdc432ac195f929a166eb7b5303192498a6",
+      "rangeMin": 288,
+      "rangeMax": 317,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "28f12efcbfd6647aead263e7c312c118"
+    },
+    {
+      "id": "weapon_common_plasma_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L08_01.asset",
+      "blob": "ec8bd7fb79492ee2c73fe0d5688fecf750b51127",
+      "rangeMin": 189,
+      "rangeMax": 211,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "b95df25f61bff4605a15bc220d987366"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L08_01.asset",
+      "blob": "20e5fa284f056433a108681d6dee584ff128651c",
+      "rangeMin": 209,
+      "rangeMax": 232,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "7414ea9256f1a4e0fb2d16f01be6dff4"
+    },
+    {
+      "id": "weapon_common_laser_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L09_01.asset",
+      "blob": "49e01ee96d76e595e333e5583877fcd69e54f2cf",
+      "rangeMin": 261,
+      "rangeMax": 288,
+      "lifeMin": 9,
+      "lifeMax": 9,
+      "prefab": null
+    },
+    {
+      "id": "weapon_common_missile_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L09_01.asset",
+      "blob": "f8e94a1f7920b16f48237f5caf6d1fc58cba35ad",
+      "rangeMin": 302,
+      "rangeMax": 332,
+      "lifeMin": 12,
+      "lifeMax": 14,
+      "prefab": "28f12efcbfd6647aead263e7c312c118"
+    },
+    {
+      "id": "weapon_common_plasma_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L09_01.asset",
+      "blob": "8bea33035ba74e593a28090336e8ced5b056c330",
+      "rangeMin": 198,
+      "rangeMax": 221,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "b95df25f61bff4605a15bc220d987366"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L09_01.asset",
+      "blob": "2650ed01f638b1f822c294c17db9412d0176ae32",
+      "rangeMin": 219,
+      "rangeMax": 243,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "7414ea9256f1a4e0fb2d16f01be6dff4"
+    },
+    {
+      "id": "weapon_common_wave_cannon_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L09_01.asset",
+      "blob": "33c299f6ac547cd37bae1834132dc456e876e927",
+      "rangeMin": 82,
+      "rangeMax": 82,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "28979e031533441a0bce52584bde5e6f"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L05_01.asset",
+      "blob": "81d840b66d7b71d0d6583ae48e383d60a1e35f03",
+      "rangeMin": 297,
+      "rangeMax": 327,
+      "lifeMin": 5,
+      "lifeMax": 7,
+      "prefab": "e97a16b4fa99a4d019f47970ebb24f52"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L06_01.asset",
+      "blob": "41a37ac5f5841fdc7e9d086ac090657bf3769c11",
+      "rangeMin": 314,
+      "rangeMax": 345,
+      "lifeMin": 6,
+      "lifeMax": 8,
+      "prefab": "e97a16b4fa99a4d019f47970ebb24f52"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L07_01.asset",
+      "blob": "76fbd4d023087556c1b45a2755c9a86b95687d8d",
+      "rangeMin": 331,
+      "rangeMax": 363,
+      "lifeMin": 7,
+      "lifeMax": 9,
+      "prefab": "e97a16b4fa99a4d019f47970ebb24f52"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L08_01.asset",
+      "blob": "f4ff3e889eae27d0335b69c7b4025a27553691c2",
+      "rangeMin": 348,
+      "rangeMax": 381,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "e97a16b4fa99a4d019f47970ebb24f52"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L09_01.asset",
+      "blob": "f71f2e74e5140ab14cfb5f8118796725cb6f28f2",
+      "rangeMin": 365,
+      "rangeMax": 399,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "e97a16b4fa99a4d019f47970ebb24f52"
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_core_bolt_silver_L10_01.asset",
+      "blob": "cf6b40ddbc50df303183c4808c27c7f9fc2571c5",
+      "rangeMin": 382,
+      "rangeMax": 417,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "e97a16b4fa99a4d019f47970ebb24f52"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L05_01.asset",
+      "blob": "56e6acd4a8f21b7bd994e71a25cc07135efdb554",
+      "rangeMin": 66,
+      "rangeMax": 66,
+      "lifeMin": 6,
+      "lifeMax": 8,
+      "prefab": "1032e87a32ec7412fb73ce80574f1371"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L06_01.asset",
+      "blob": "73a0aebf5ef66e63dc618d3458f34584b300846f",
+      "rangeMin": 70,
+      "rangeMax": 70,
+      "lifeMin": 7,
+      "lifeMax": 9,
+      "prefab": "1032e87a32ec7412fb73ce80574f1371"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L07_01.asset",
+      "blob": "7d1f475fe2d9ef3523d9f2a3a938d58e1e5d6131",
+      "rangeMin": 74,
+      "rangeMax": 74,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "1032e87a32ec7412fb73ce80574f1371"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L08_01.asset",
+      "blob": "38ee5292d45e1b52e13ac6861559d794f0e894e5",
+      "rangeMin": 78,
+      "rangeMax": 78,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "1032e87a32ec7412fb73ce80574f1371"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L09_01.asset",
+      "blob": "b9232004acd141e878005dc811b83a47103d05bb",
+      "rangeMin": 82,
+      "rangeMax": 82,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "1032e87a32ec7412fb73ce80574f1371"
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_disruptor_silver_L10_01.asset",
+      "blob": "67a18e649f64c7ede935f4392a5f1053d316962b",
+      "rangeMin": 86,
+      "rangeMax": 86,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "1032e87a32ec7412fb73ce80574f1371"
+    },
+    {
+      "id": "weapon_ai_laser_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L05_01.asset",
+      "blob": "759dfb368c53c95fd0ffb0e93719efb7248cf7a3",
+      "rangeMin": 229,
+      "rangeMax": 254,
+      "lifeMin": 5,
+      "lifeMax": 5,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ai_laser_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L06_01.asset",
+      "blob": "6b6f27a309cc1bab89d15492da9f4022b1fd6923",
+      "rangeMin": 242,
+      "rangeMax": 268,
+      "lifeMin": 6,
+      "lifeMax": 6,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ai_laser_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L07_01.asset",
+      "blob": "20e4a6d4dae064a2c16351125d265997f0a21685",
+      "rangeMin": 255,
+      "rangeMax": 282,
+      "lifeMin": 7,
+      "lifeMax": 7,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ai_laser_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L08_01.asset",
+      "blob": "5dd5b4a632579b858b993f738d913d0d9bbfa6be",
+      "rangeMin": 268,
+      "rangeMax": 296,
+      "lifeMin": 8,
+      "lifeMax": 8,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ai_laser_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L09_01.asset",
+      "blob": "9d14787c54fc9783fd6d11a52ea9446f5aa04acc",
+      "rangeMin": 281,
+      "rangeMax": 310,
+      "lifeMin": 9,
+      "lifeMax": 9,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ai_laser_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_laser_silver_L10_01.asset",
+      "blob": "811bc24ff4c23b072240c87d81307b50def937b4",
+      "rangeMin": 294,
+      "rangeMax": 324,
+      "lifeMin": 10,
+      "lifeMax": 10,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L05_01.asset",
+      "blob": "c0159ab2006f0c7201be0d5008c289be880ceaf9",
+      "rangeMin": 196,
+      "rangeMax": 218,
+      "lifeMin": 6,
+      "lifeMax": 8,
+      "prefab": "22de86af9ca3243ba9ec115588d0b1ad"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L06_01.asset",
+      "blob": "1deaa7378100377d8138f541e786af13590b4fe8",
+      "rangeMin": 207,
+      "rangeMax": 230,
+      "lifeMin": 7,
+      "lifeMax": 9,
+      "prefab": "22de86af9ca3243ba9ec115588d0b1ad"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L07_01.asset",
+      "blob": "dbe0920e2f5aae2b877108f95679d58e95edee05",
+      "rangeMin": 218,
+      "rangeMax": 242,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "22de86af9ca3243ba9ec115588d0b1ad"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L08_01.asset",
+      "blob": "cb35b28a6d542c82f4e80698c40892a311bb333b",
+      "rangeMin": 229,
+      "rangeMax": 254,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "22de86af9ca3243ba9ec115588d0b1ad"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L09_01.asset",
+      "blob": "95c4664142709d1be2aeb2de350eea7c2c94015f",
+      "rangeMin": 240,
+      "rangeMax": 266,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "22de86af9ca3243ba9ec115588d0b1ad"
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_pulse_silver_L10_01.asset",
+      "blob": "6a938c5a7f8b285cd936ad246ca0d3ecdfc8fab2",
+      "rangeMin": 251,
+      "rangeMax": 278,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "22de86af9ca3243ba9ec115588d0b1ad"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L05_01.asset",
+      "blob": "8737a3da00a1ded70b05f764eb9491c0942fa843",
+      "rangeMin": 246,
+      "rangeMax": 272,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "d388713af1af34ddeb251dbcac778793"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L06_01.asset",
+      "blob": "82c82be672be0ab3fe966db3e808fbdeb68c112e",
+      "rangeMin": 260,
+      "rangeMax": 287,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "d388713af1af34ddeb251dbcac778793"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L07_01.asset",
+      "blob": "f1f481116c9a6ea405bf384008409d5b36ee29a5",
+      "rangeMin": 274,
+      "rangeMax": 302,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "d388713af1af34ddeb251dbcac778793"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L08_01.asset",
+      "blob": "ce584225758e94bfe40d1a038f6df3ee8fae10c6",
+      "rangeMin": 288,
+      "rangeMax": 317,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "d388713af1af34ddeb251dbcac778793"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L09_01.asset",
+      "blob": "9f9d9e81c73cfa5dd4c70c68d1327486055f8d2a",
+      "rangeMin": 302,
+      "rangeMax": 332,
+      "lifeMin": 12,
+      "lifeMax": 14,
+      "prefab": "d388713af1af34ddeb251dbcac778793"
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/AI/weapon_ai_swarm_missile_silver_L10_01.asset",
+      "blob": "a0f1991c3a001f102c3aab43ba62bbc3e382c4c3",
+      "rangeMin": 316,
+      "rangeMax": 347,
+      "lifeMin": 13,
+      "lifeMax": 15,
+      "prefab": "d388713af1af34ddeb251dbcac778793"
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L10_01.asset",
+      "blob": "42109d3658c4549a700892aac420d737c8e0a270",
+      "rangeMin": 395,
+      "rangeMax": 440,
+      "lifeMin": 10,
+      "lifeMax": 10,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L10_01.asset",
+      "blob": "07c5f40fb5eaba82768523958eacd93ffb1034d2",
+      "rangeMin": 273,
+      "rangeMax": 301,
+      "lifeMin": 12,
+      "lifeMax": 14,
+      "prefab": "6bab1f27fa6184d5ca8475f0c53caf34"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L10_01.asset",
+      "blob": "e2738af3acfe2ff578bce12ef8940475c4e07877",
+      "rangeMin": 251,
+      "rangeMax": 278,
+      "lifeMin": 14,
+      "lifeMax": 16,
+      "prefab": "dc48edbe93b6a4864a4e894691561535"
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_shard_volley_silver_L10_01.asset",
+      "blob": "d92c8a4dbd351e94d294b0e6d285bce92a1150aa",
+      "rangeMin": 360,
+      "rangeMax": 394,
+      "lifeMin": 10,
+      "lifeMax": 10,
+      "prefab": "a6cef94b0bdef418cb260574f992c5b5"
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_singularity_silver_L10_01.asset",
+      "blob": "9a0de832be64349f4bcaab295d1811b9ff682edf",
+      "rangeMin": 86,
+      "rangeMax": 86,
+      "lifeMin": 15,
+      "lifeMax": 17,
+      "prefab": "ce78b8b681168453894fee1cc4799b86"
+    },
+    {
+      "id": "weapon_common_laser_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L10_01.asset",
+      "blob": "be72a9950709edc4a49f7d715f0deb6ebad60c13",
+      "rangeMin": 273,
+      "rangeMax": 301,
+      "lifeMin": 10,
+      "lifeMax": 10,
+      "prefab": null
+    },
+    {
+      "id": "weapon_common_missile_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L10_01.asset",
+      "blob": "b69b57ed636280c5d6de783404be7fe633af292d",
+      "rangeMin": 316,
+      "rangeMax": 347,
+      "lifeMin": 13,
+      "lifeMax": 15,
+      "prefab": "28f12efcbfd6647aead263e7c312c118"
+    },
+    {
+      "id": "weapon_common_plasma_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L10_01.asset",
+      "blob": "fbb8147d9827e1eedeb754f57e38dbbdb5a85a19",
+      "rangeMin": 207,
+      "rangeMax": 231,
+      "lifeMin": 12,
+      "lifeMax": 14,
+      "prefab": "b95df25f61bff4605a15bc220d987366"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L10_01.asset",
+      "blob": "b3edb8d950d77f0c8e0eac263e9afc87faa870c9",
+      "rangeMin": 229,
+      "rangeMax": 254,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "7414ea9256f1a4e0fb2d16f01be6dff4"
+    },
+    {
+      "id": "weapon_common_wave_cannon_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_wave_cannon_silver_L10_01.asset",
+      "blob": "9139133e2846b738bb0fd21d18ae404c44f0e796",
+      "rangeMin": 86,
+      "rangeMax": 86,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "28979e031533441a0bce52584bde5e6f"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L08_01.asset",
+      "blob": "8a45abab535b521de197ceb2b42fee5930a82878",
+      "rangeMin": 169,
+      "rangeMax": 190,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "e040067878737458087d00f4605f2eb6"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L09_01.asset",
+      "blob": "73a2becbf8769f2cfe9531d37a31a866f1a871b0",
+      "rangeMin": 177,
+      "rangeMax": 199,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "e040067878737458087d00f4605f2eb6"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L10_01.asset",
+      "blob": "90405412677905279801c446820bff0038e23d5d",
+      "rangeMin": 185,
+      "rangeMax": 208,
+      "lifeMin": 12,
+      "lifeMax": 14,
+      "prefab": "e040067878737458087d00f4605f2eb6"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L08_01.asset",
+      "blob": "ebaeaceb8727c4ee7b5f5929319f3a0494d23535",
+      "rangeMin": 189,
+      "rangeMax": 211,
+      "lifeMin": 12,
+      "lifeMax": 14,
+      "prefab": "b9230f1c5e5c94953bc6da3212a54613"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L09_01.asset",
+      "blob": "60954cf20748aeaa5bbc2a63f81753ba0b67bdab",
+      "rangeMin": 198,
+      "rangeMax": 221,
+      "lifeMin": 13,
+      "lifeMax": 15,
+      "prefab": "b9230f1c5e5c94953bc6da3212a54613"
+    },
+    {
+      "id": "weapon_infected_burst_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L10_01.asset",
+      "blob": "872a391b2fc4b91848503160a4319fdab1bedb3d",
+      "rangeMin": 207,
+      "rangeMax": 231,
+      "lifeMin": 14,
+      "lifeMax": 16,
+      "prefab": "b9230f1c5e5c94953bc6da3212a54613"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L08_01.asset",
+      "blob": "a70ceafce73d818e33d2e5000138c8652247a2d7",
+      "rangeMin": 78,
+      "rangeMax": 78,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "45bf6bc7bf5424f0885b67548ba91563"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L09_01.asset",
+      "blob": "5cde00ab85feb51d3d790e1143736f1c218a882f",
+      "rangeMin": 82,
+      "rangeMax": 82,
+      "lifeMin": 12,
+      "lifeMax": 14,
+      "prefab": "45bf6bc7bf5424f0885b67548ba91563"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L10_01.asset",
+      "blob": "4d8ddeaef2e4927a0f05dac2eed1a6b3ce1132c3",
+      "rangeMin": 86,
+      "rangeMax": 86,
+      "lifeMin": 13,
+      "lifeMax": 15,
+      "prefab": "45bf6bc7bf5424f0885b67548ba91563"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L08_01.asset",
+      "blob": "3e8b85b5c88bb60db57ee48c4b1cdb8f9bb5b885",
+      "rangeMin": 209,
+      "rangeMax": 232,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "04690933b887a42d0a1ea9740d0d17c4"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L09_01.asset",
+      "blob": "6dae339f4190597a73e403e18b39ea97562d3945",
+      "rangeMin": 219,
+      "rangeMax": 243,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "04690933b887a42d0a1ea9740d0d17c4"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L10_01.asset",
+      "blob": "a260f5d4dcb629086ace0008417a86dc4e4e010c",
+      "rangeMin": 229,
+      "rangeMax": 254,
+      "lifeMin": 12,
+      "lifeMax": 14,
+      "prefab": "04690933b887a42d0a1ea9740d0d17c4"
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L08_01.asset",
+      "blob": "a23338f3983064bac9399433c226d10251d0e7d6",
+      "rangeMin": 149,
+      "rangeMax": 169,
+      "lifeMin": 8,
+      "lifeMax": 8,
+      "prefab": null
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L09_01.asset",
+      "blob": "326a7903912d7e4b1d7c68b95eadc0930f4ad9b0",
+      "rangeMin": 156,
+      "rangeMax": 177,
+      "lifeMin": 9,
+      "lifeMax": 9,
+      "prefab": null
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L10_01.asset",
+      "blob": "7b57a636fdb1f030791cb352e0bd9d9f06d8a925",
+      "rangeMin": 163,
+      "rangeMax": 185,
+      "lifeMin": 10,
+      "lifeMax": 10,
+      "prefab": null
+    }
+  ],
+  "visuals": [
+    {
+      "sequence": 0.8,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_heavy_infected_projectile.prefab",
+      "sha256": "4397d3a3fe6e3e7765d380dc89f5a9ac861572548698daa388234cf3330e9c9c",
+      "guid": "e040067878737458087d00f4605f2eb6",
+      "metaBlob": "1475cdbb447c5a07233e4e03be80f6a454481a2a"
+    },
+    {
+      "sequence": 1,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_wave_infected_projectile.prefab",
+      "sha256": "a25acb3f5f0d4554e7a7d6423b87fa67ca3bf1d9bcd98796941577010213d6f0",
+      "guid": "45bf6bc7bf5424f0885b67548ba91563",
+      "metaBlob": "1b96b4af5b9295e83a3e8e1f633ea7b5832232a7"
+    },
+    {
+      "sequence": 0.8,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_pulse_infected_projectile.prefab",
+      "sha256": "7ae0c473969e7feb4f49afb99244f75de6dba49725bc21a09855d8be4751a6d6",
+      "guid": "b9230f1c5e5c94953bc6da3212a54613",
+      "metaBlob": "a474af42846ac9784ec4f8f7a82286ed0c9f4fbc"
+    },
+    {
+      "sequence": 1,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_missile_infected_projectile.prefab",
+      "sha256": "6c6f743f2ac4484e606172f68f577c389cb920a774bbd3d85186798f5974cf2d",
+      "guid": "04690933b887a42d0a1ea9740d0d17c4",
+      "metaBlob": "2cfaf66304ceded68242e5876d45afd66ea2d3d5"
+    },
+    {
+      "sequence": 1,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_missile_common_projectile.prefab",
+      "sha256": "37c77ad264ea500f7a61b5513ef5a53988d2a351d9fee501b19ec1696fbbbc0f",
+      "guid": "28f12efcbfd6647aead263e7c312c118",
+      "metaBlob": "8151790464b27d1df568820cf67ef28c252dcdd3"
+    },
+    {
+      "sequence": 1,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_wave_common_projectile.prefab",
+      "sha256": "c463800c9d7507a527fe01d91cf4bd31afc7b818700e290cc7a9b528f4c14704",
+      "guid": "28979e031533441a0bce52584bde5e6f",
+      "metaBlob": "70ef04c11977637e693719a1b509fc0f5cee821e"
+    },
+    {
+      "sequence": 0.8,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_pulse_common_projectile.prefab",
+      "sha256": "1c33db2b966a7bce3769ccf010f4a675568ce908cef6c2e9eef9e5356a95d59f",
+      "guid": "7414ea9256f1a4e0fb2d16f01be6dff4",
+      "metaBlob": "07428a22b877dbcf0aa427587e3f93e36af8ac82"
+    },
+    {
+      "sequence": 0.8,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_heavy_common_projectile.prefab",
+      "sha256": "7b4dad09230413c2d178fc5886279a9bef527464583d1058d290844ada84e5bc",
+      "guid": "b95df25f61bff4605a15bc220d987366",
+      "metaBlob": "b66e1758ea18b0c0439e4bc7658a115e88484637"
+    },
+    {
+      "sequence": 1,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_missile_ancients_projectile.prefab",
+      "sha256": "f123331afff2fc7bf6240a85943a7c30edc999684cbe1ad13a7921390effd479",
+      "guid": "6bab1f27fa6184d5ca8475f0c53caf34",
+      "metaBlob": "9eb7249b4922af360699fd162d59f2e865f62ed9"
+    },
+    {
+      "sequence": 0.8,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_heavy_ancients_projectile.prefab",
+      "sha256": "522d3da2a09819e9c19e0e843f08c0bf9b283f15489171fecccdc7fe89029f0f",
+      "guid": "dc48edbe93b6a4864a4e894691561535",
+      "metaBlob": "270063c40d6555f4280bd31d8dc87b27c942d0bb"
+    },
+    {
+      "sequence": 1,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_wave_ancients_projectile.prefab",
+      "sha256": "6d05b4ebadfef0da92177ddf8dbb3cb2325079c5e61f7c4137e3d964bdc34705",
+      "guid": "ce78b8b681168453894fee1cc4799b86",
+      "metaBlob": "af1a5ecbf3dfc9bf9f25ec05ae7612cefad045c6"
+    },
+    {
+      "sequence": 0.8,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_pulse_ancients_projectile.prefab",
+      "sha256": "8bbce85fe151f8e0680e7259cd0566fe0ad4d39e908ea498b25f0257c8654585",
+      "guid": "a6cef94b0bdef418cb260574f992c5b5",
+      "metaBlob": "ecf24458b2ac357fc9f1d27439668110b717ec6c"
+    },
+    {
+      "sequence": 0.8,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_heavy_ai_projectile.prefab",
+      "sha256": "542fdde9023535695aa9dda04c9ffac60c2eb4cb40c12e0ab507e616f2c25d1b",
+      "guid": "e97a16b4fa99a4d019f47970ebb24f52",
+      "metaBlob": "5c74f4948048f6e3e4e0c4ab93a44a994907a2f7"
+    },
+    {
+      "sequence": 1,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_wave_ai_projectile.prefab",
+      "sha256": "55e9898f66103015bbf954f262d04814f711afe2f8c4c131ee164940e9ce1f2b",
+      "guid": "1032e87a32ec7412fb73ce80574f1371",
+      "metaBlob": "4a012d8b5f04a2c07a39b6afca5290fa3d046d05"
+    },
+    {
+      "sequence": 0.8,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_pulse_ai_projectile.prefab",
+      "sha256": "79521c6936275394eac5c4d874f89900dc8f590c86f56eca3a6302394d688941",
+      "guid": "22de86af9ca3243ba9ec115588d0b1ad",
+      "metaBlob": "cf4a6ac8cd9b56bfdfea82177ede9fc19e8f1116"
+    },
+    {
+      "sequence": 1,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_missile_ai_projectile.prefab",
+      "sha256": "aa3d76b0841d70d9357155134be6ad72c35b36b7c66088e01a01ef42aba43853",
+      "guid": "d388713af1af34ddeb251dbcac778793",
+      "metaBlob": "a80b4c002d1b6eaeff01484d3aefbcc2d8989570"
+    }
+  ],
+  "grabbers": {
+    "7": {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_grabber_advanced_L07_01.asset",
+      "blob": "e726090563fc4c4fc99bcd7e8ea5f8fa2c1f69e4",
+      "maximumRange": 360
+    },
+    "8": {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_grabber_advanced_L08_01.asset",
+      "blob": "41fab7d6a7a7e0bb09273e91acb4f41212573903",
+      "maximumRange": 400
+    },
+    "9": {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_grabber_advanced_L09_01.asset",
+      "blob": "208cc43218a2827e5ca6091c9181f473ee6cdf8e",
+      "maximumRange": 440
+    },
+    "10": {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_grabber_advanced_L10_01.asset",
+      "blob": "2b7c23f2ec9591d2cbb2e831b6a1b76798b997d4",
+      "maximumRange": 480
+    }
+  },
+  "transition": {
+    "path": "Assets/_Project/Content/Configs/Population/NpcBehaviorScenarios/npc_behaviour_transition_matrix_2a.asset",
+    "blob": "c98b99a691a9c30fa125e3f4022458a45665f2cd",
+    "permitted": [
+      10,
+      22,
+      24,
+      25,
+      30
+    ]
+  },
+  "cases": [
+    {
+      "seed": 3,
+      "site": 26,
+      "level": 7,
+      "split": "fit",
+      "system": "s07_system_helix_core_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 5,
+      "site": 38,
+      "level": 9,
+      "split": "fit",
+      "system": "s09_system_citadel_prime_02",
+      "faction": "ancient"
+    },
+    {
+      "seed": 9,
+      "site": 35,
+      "level": 9,
+      "split": "fit",
+      "system": "s09_system_guardian_wall_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 12,
+      "site": 26,
+      "level": 7,
+      "split": "fit",
+      "system": "s07_system_helix_core_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 15,
+      "site": 44,
+      "level": 10,
+      "split": "fit",
+      "system": "s10_system_null_field_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 20,
+      "site": 45,
+      "level": 10,
+      "split": "fit",
+      "system": "s10_system_void_heart_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 43,
+      "site": 28,
+      "level": 7,
+      "split": "audit",
+      "system": "s07_system_quantum_reach_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 49,
+      "site": 40,
+      "level": 10,
+      "split": "audit",
+      "system": "s10_system_black_star_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 52,
+      "site": 28,
+      "level": 7,
+      "split": "audit",
+      "system": "s07_system_quantum_reach_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 53,
+      "site": 35,
+      "level": 9,
+      "split": "audit",
+      "system": "s09_system_guardian_wall_02",
+      "faction": "ancient"
+    },
+    {
+      "seed": 54,
+      "site": 44,
+      "level": 10,
+      "split": "audit",
+      "system": "s10_system_null_field_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 56,
+      "site": 36,
+      "level": 9,
+      "split": "audit",
+      "system": "s09_system_fortress_nova_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 59,
+      "site": 45,
+      "level": 10,
+      "split": "audit",
+      "system": "s10_system_void_heart_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 61,
+      "site": 28,
+      "level": 7,
+      "split": "audit",
+      "system": "s07_system_quantum_reach_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 403,
+      "site": 40,
+      "level": 10,
+      "split": "holdout",
+      "system": "s10_system_black_star_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 404,
+      "site": 27,
+      "level": 7,
+      "split": "holdout",
+      "system": "s07_system_nova_institute_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 410,
+      "site": 35,
+      "level": 9,
+      "split": "holdout",
+      "system": "s09_system_guardian_wall_02",
+      "faction": "ancient"
+    },
+    {
+      "seed": 412,
+      "site": 31,
+      "level": 8,
+      "split": "holdout",
+      "system": "s08_system_fallen_crown_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 413,
+      "site": 27,
+      "level": 7,
+      "split": "holdout",
+      "system": "s07_system_nova_institute_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 414,
+      "site": 26,
+      "level": 7,
+      "split": "holdout",
+      "system": "s07_system_helix_core_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 417,
+      "site": 39,
+      "level": 9,
+      "split": "holdout",
+      "system": "s09_system_elysium_reach_02",
+      "faction": "ai"
+    },
+    {
+      "seed": 419,
+      "site": 41,
+      "level": 10,
+      "split": "holdout",
+      "system": "s10_system_abyss_gate_02",
+      "faction": "ancient"
+    },
+    {
+      "seed": 422,
+      "site": 37,
+      "level": 9,
+      "split": "holdout",
+      "system": "s09_system_final_stand_02",
+      "faction": "ai"
+    },
+    {
+      "seed": 423,
+      "site": 41,
+      "level": 10,
+      "split": "holdout",
+      "system": "s10_system_abyss_gate_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 425,
+      "site": 27,
+      "level": 7,
+      "split": "holdout",
+      "system": "s07_system_nova_institute_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 430,
+      "site": 43,
+      "level": 10,
+      "split": "holdout",
+      "system": "s10_system_eternal_maw_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 433,
+      "site": 43,
+      "level": 10,
+      "split": "holdout",
+      "system": "s10_system_eternal_maw_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 435,
+      "site": 26,
+      "level": 7,
+      "split": "holdout",
+      "system": "s07_system_helix_core_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 436,
+      "site": 41,
+      "level": 10,
+      "split": "holdout",
+      "system": "s10_system_abyss_gate_02",
+      "faction": "ai"
+    },
+    {
+      "seed": 702,
+      "site": 45,
+      "level": 10,
+      "split": "independent",
+      "system": "s10_system_void_heart_02",
+      "faction": "ai"
+    },
+    {
+      "seed": 705,
+      "site": 41,
+      "level": 10,
+      "split": "independent",
+      "system": "s10_system_abyss_gate_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 706,
+      "site": 35,
+      "level": 9,
+      "split": "independent",
+      "system": "s09_system_guardian_wall_02",
+      "faction": "ai"
+    },
+    {
+      "seed": 707,
+      "site": 45,
+      "level": 10,
+      "split": "independent",
+      "system": "s10_system_void_heart_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 710,
+      "site": 27,
+      "level": 7,
+      "split": "independent",
+      "system": "s07_system_nova_institute_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 713,
+      "site": 45,
+      "level": 10,
+      "split": "independent",
+      "system": "s10_system_void_heart_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 714,
+      "site": 38,
+      "level": 9,
+      "split": "independent",
+      "system": "s09_system_citadel_prime_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 718,
+      "site": 37,
+      "level": 9,
+      "split": "independent",
+      "system": "s09_system_final_stand_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 719,
+      "site": 27,
+      "level": 7,
+      "split": "independent",
+      "system": "s07_system_nova_institute_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 720,
+      "site": 29,
+      "level": 7,
+      "split": "independent",
+      "system": "s07_system_zenith_array_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 722,
+      "site": 27,
+      "level": 7,
+      "split": "independent",
+      "system": "s07_system_nova_institute_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 727,
+      "site": 37,
+      "level": 9,
+      "split": "independent",
+      "system": "s09_system_final_stand_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 731,
+      "site": 39,
+      "level": 9,
+      "split": "independent",
+      "system": "s09_system_elysium_reach_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 732,
+      "site": 45,
+      "level": 10,
+      "split": "independent",
+      "system": "s10_system_void_heart_02",
+      "faction": "ai"
+    },
+    {
+      "seed": 736,
+      "site": 40,
+      "level": 10,
+      "split": "independent",
+      "system": "s10_system_black_star_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 737,
+      "site": 45,
+      "level": 10,
+      "split": "independent",
+      "system": "s10_system_void_heart_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 738,
+      "site": 29,
+      "level": 7,
+      "split": "independent",
+      "system": "s07_system_zenith_array_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 742,
+      "site": 38,
+      "level": 9,
+      "split": "independent",
+      "system": "s09_system_citadel_prime_02",
+      "faction": "ai"
+    },
+    {
+      "seed": 743,
+      "site": 27,
+      "level": 7,
+      "split": "independent",
+      "system": "s07_system_nova_institute_02",
+      "faction": "infected"
+    },
+    {
+      "seed": 746,
+      "site": 39,
+      "level": 9,
+      "split": "independent",
+      "system": "s09_system_elysium_reach_02",
+      "faction": "infected"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "enemy_equipment_ai_engine_L01_01",
+      "oldPrice": 524,
+      "newPrice": 828
+    },
+    {
+      "id": "enemy_equipment_ai_engine_L02_01",
+      "oldPrice": 1003,
+      "newPrice": 1665
+    },
+    {
+      "id": "enemy_equipment_ai_engine_L03_01",
+      "oldPrice": 1481,
+      "newPrice": 1666
+    },
+    {
+      "id": "enemy_equipment_ai_engine_L04_01",
+      "oldPrice": 1991,
+      "newPrice": 2907
+    },
+    {
+      "id": "enemy_equipment_ai_engine_L05_01",
+      "oldPrice": 2337,
+      "newPrice": 2908
+    },
+    {
+      "id": "enemy_equipment_ai_engine_L06_01",
+      "oldPrice": 3032,
+      "newPrice": 3032
+    },
+    {
+      "id": "enemy_equipment_ai_engine_L07_01",
+      "oldPrice": 3195,
+      "newPrice": 3195
+    },
+    {
+      "id": "enemy_equipment_ai_engine_L08_01",
+      "oldPrice": 3986,
+      "newPrice": 3986
+    },
+    {
+      "id": "enemy_equipment_ai_engine_L09_01",
+      "oldPrice": 4093,
+      "newPrice": 6631
+    },
+    {
+      "id": "enemy_equipment_ai_engine_L10_01",
+      "oldPrice": 5473,
+      "newPrice": 6632
+    },
+    {
+      "id": "enemy_equipment_ai_grabber_L01_01",
+      "oldPrice": 300,
+      "newPrice": 474
+    },
+    {
+      "id": "enemy_equipment_ai_grabber_L02_01",
+      "oldPrice": 573,
+      "newPrice": 951
+    },
+    {
+      "id": "enemy_equipment_ai_grabber_L03_01",
+      "oldPrice": 847,
+      "newPrice": 952
+    },
+    {
+      "id": "enemy_equipment_ai_grabber_L04_01",
+      "oldPrice": 1137,
+      "newPrice": 1660
+    },
+    {
+      "id": "enemy_equipment_ai_grabber_L05_01",
+      "oldPrice": 1335,
+      "newPrice": 1661
+    },
+    {
+      "id": "enemy_equipment_ai_grabber_L06_01",
+      "oldPrice": 1732,
+      "newPrice": 1732
+    },
+    {
+      "id": "enemy_equipment_ai_grabber_L07_01",
+      "oldPrice": 1825,
+      "newPrice": 1825
+    },
+    {
+      "id": "enemy_equipment_ai_grabber_L08_01",
+      "oldPrice": 2278,
+      "newPrice": 2278
+    },
+    {
+      "id": "enemy_equipment_ai_grabber_L09_01",
+      "oldPrice": 2339,
+      "newPrice": 3789
+    },
+    {
+      "id": "enemy_equipment_ai_grabber_L10_01",
+      "oldPrice": 3127,
+      "newPrice": 3790
+    },
+    {
+      "id": "enemy_equipment_ai_radar_L01_01",
+      "oldPrice": 75,
+      "newPrice": 119
+    },
+    {
+      "id": "enemy_equipment_ai_radar_L02_01",
+      "oldPrice": 143,
+      "newPrice": 237
+    },
+    {
+      "id": "enemy_equipment_ai_radar_L03_01",
+      "oldPrice": 212,
+      "newPrice": 238
+    },
+    {
+      "id": "enemy_equipment_ai_radar_L04_01",
+      "oldPrice": 284,
+      "newPrice": 415
+    },
+    {
+      "id": "enemy_equipment_ai_radar_L05_01",
+      "oldPrice": 334,
+      "newPrice": 416
+    },
+    {
+      "id": "enemy_equipment_ai_radar_L06_01",
+      "oldPrice": 433,
+      "newPrice": 433
+    },
+    {
+      "id": "enemy_equipment_ai_radar_L07_01",
+      "oldPrice": 456,
+      "newPrice": 456
+    },
+    {
+      "id": "enemy_equipment_ai_radar_L08_01",
+      "oldPrice": 569,
+      "newPrice": 569
+    },
+    {
+      "id": "enemy_equipment_ai_radar_L09_01",
+      "oldPrice": 585,
+      "newPrice": 948
+    },
+    {
+      "id": "enemy_equipment_ai_radar_L10_01",
+      "oldPrice": 782,
+      "newPrice": 949
+    },
+    {
+      "id": "enemy_equipment_ai_repair_droid_L01_01",
+      "oldPrice": 75,
+      "newPrice": 119
+    },
+    {
+      "id": "enemy_equipment_ai_repair_droid_L02_01",
+      "oldPrice": 143,
+      "newPrice": 237
+    },
+    {
+      "id": "enemy_equipment_ai_repair_droid_L03_01",
+      "oldPrice": 212,
+      "newPrice": 238
+    },
+    {
+      "id": "enemy_equipment_ai_repair_droid_L04_01",
+      "oldPrice": 284,
+      "newPrice": 415
+    },
+    {
+      "id": "enemy_equipment_ai_repair_droid_L05_01",
+      "oldPrice": 334,
+      "newPrice": 416
+    },
+    {
+      "id": "enemy_equipment_ai_repair_droid_L06_01",
+      "oldPrice": 433,
+      "newPrice": 433
+    },
+    {
+      "id": "enemy_equipment_ai_repair_droid_L07_01",
+      "oldPrice": 456,
+      "newPrice": 456
+    },
+    {
+      "id": "enemy_equipment_ai_repair_droid_L08_01",
+      "oldPrice": 569,
+      "newPrice": 569
+    },
+    {
+      "id": "enemy_equipment_ai_repair_droid_L09_01",
+      "oldPrice": 585,
+      "newPrice": 948
+    },
+    {
+      "id": "enemy_equipment_ai_repair_droid_L10_01",
+      "oldPrice": 782,
+      "newPrice": 949
+    },
+    {
+      "id": "enemy_equipment_ai_scanner_L01_01",
+      "oldPrice": 75,
+      "newPrice": 119
+    },
+    {
+      "id": "enemy_equipment_ai_scanner_L02_01",
+      "oldPrice": 143,
+      "newPrice": 237
+    },
+    {
+      "id": "enemy_equipment_ai_scanner_L03_01",
+      "oldPrice": 212,
+      "newPrice": 238
+    },
+    {
+      "id": "enemy_equipment_ai_scanner_L04_01",
+      "oldPrice": 284,
+      "newPrice": 415
+    },
+    {
+      "id": "enemy_equipment_ai_scanner_L05_01",
+      "oldPrice": 334,
+      "newPrice": 416
+    },
+    {
+      "id": "enemy_equipment_ai_scanner_L06_01",
+      "oldPrice": 433,
+      "newPrice": 433
+    },
+    {
+      "id": "enemy_equipment_ai_scanner_L07_01",
+      "oldPrice": 456,
+      "newPrice": 456
+    },
+    {
+      "id": "enemy_equipment_ai_scanner_L08_01",
+      "oldPrice": 569,
+      "newPrice": 569
+    },
+    {
+      "id": "enemy_equipment_ai_scanner_L09_01",
+      "oldPrice": 585,
+      "newPrice": 948
+    },
+    {
+      "id": "enemy_equipment_ai_scanner_L10_01",
+      "oldPrice": 782,
+      "newPrice": 949
+    },
+    {
+      "id": "enemy_equipment_ai_shield_L01_01",
+      "oldPrice": 562,
+      "newPrice": 888
+    },
+    {
+      "id": "enemy_equipment_ai_shield_L02_01",
+      "oldPrice": 1075,
+      "newPrice": 1785
+    },
+    {
+      "id": "enemy_equipment_ai_shield_L03_01",
+      "oldPrice": 1586,
+      "newPrice": 1786
+    },
+    {
+      "id": "enemy_equipment_ai_shield_L04_01",
+      "oldPrice": 2134,
+      "newPrice": 3116
+    },
+    {
+      "id": "enemy_equipment_ai_shield_L05_01",
+      "oldPrice": 2503,
+      "newPrice": 3117
+    },
+    {
+      "id": "enemy_equipment_ai_shield_L06_01",
+      "oldPrice": 3248,
+      "newPrice": 3248
+    },
+    {
+      "id": "enemy_equipment_ai_shield_L07_01",
+      "oldPrice": 3424,
+      "newPrice": 3424
+    },
+    {
+      "id": "enemy_equipment_ai_shield_L08_01",
+      "oldPrice": 4272,
+      "newPrice": 4272
+    },
+    {
+      "id": "enemy_equipment_ai_shield_L09_01",
+      "oldPrice": 4385,
+      "newPrice": 7104
+    },
+    {
+      "id": "enemy_equipment_ai_shield_L10_01",
+      "oldPrice": 5863,
+      "newPrice": 7105
+    },
+    {
+      "id": "enemy_equipment_ai_tank_L01_01",
+      "oldPrice": 449,
+      "newPrice": 709
+    },
+    {
+      "id": "enemy_equipment_ai_tank_L02_01",
+      "oldPrice": 860,
+      "newPrice": 1428
+    },
+    {
+      "id": "enemy_equipment_ai_tank_L03_01",
+      "oldPrice": 1270,
+      "newPrice": 1429
+    },
+    {
+      "id": "enemy_equipment_ai_tank_L04_01",
+      "oldPrice": 1706,
+      "newPrice": 2491
+    },
+    {
+      "id": "enemy_equipment_ai_tank_L05_01",
+      "oldPrice": 2003,
+      "newPrice": 2492
+    },
+    {
+      "id": "enemy_equipment_ai_tank_L06_01",
+      "oldPrice": 2599,
+      "newPrice": 2599
+    },
+    {
+      "id": "enemy_equipment_ai_tank_L07_01",
+      "oldPrice": 2738,
+      "newPrice": 2738
+    },
+    {
+      "id": "enemy_equipment_ai_tank_L08_01",
+      "oldPrice": 3417,
+      "newPrice": 3417
+    },
+    {
+      "id": "enemy_equipment_ai_tank_L09_01",
+      "oldPrice": 3508,
+      "newPrice": 5683
+    },
+    {
+      "id": "enemy_equipment_ai_tank_L10_01",
+      "oldPrice": 4691,
+      "newPrice": 5684
+    },
+    {
+      "id": "enemy_equipment_ancients_engine_L01_01",
+      "oldPrice": 524,
+      "newPrice": 828
+    },
+    {
+      "id": "enemy_equipment_ancients_engine_L02_01",
+      "oldPrice": 1003,
+      "newPrice": 1665
+    },
+    {
+      "id": "enemy_equipment_ancients_engine_L03_01",
+      "oldPrice": 1481,
+      "newPrice": 1666
+    },
+    {
+      "id": "enemy_equipment_ancients_engine_L04_01",
+      "oldPrice": 1991,
+      "newPrice": 2907
+    },
+    {
+      "id": "enemy_equipment_ancients_engine_L05_01",
+      "oldPrice": 2337,
+      "newPrice": 2908
+    },
+    {
+      "id": "enemy_equipment_ancients_engine_L06_01",
+      "oldPrice": 3032,
+      "newPrice": 3032
+    },
+    {
+      "id": "enemy_equipment_ancients_engine_L07_01",
+      "oldPrice": 3195,
+      "newPrice": 3195
+    },
+    {
+      "id": "enemy_equipment_ancients_engine_L08_01",
+      "oldPrice": 3986,
+      "newPrice": 3986
+    },
+    {
+      "id": "enemy_equipment_ancients_engine_L09_01",
+      "oldPrice": 4093,
+      "newPrice": 6631
+    },
+    {
+      "id": "enemy_equipment_ancients_engine_L10_01",
+      "oldPrice": 5473,
+      "newPrice": 6632
+    },
+    {
+      "id": "enemy_equipment_ancients_grabber_L01_01",
+      "oldPrice": 300,
+      "newPrice": 474
+    },
+    {
+      "id": "enemy_equipment_ancients_grabber_L02_01",
+      "oldPrice": 573,
+      "newPrice": 951
+    },
+    {
+      "id": "enemy_equipment_ancients_grabber_L03_01",
+      "oldPrice": 847,
+      "newPrice": 952
+    },
+    {
+      "id": "enemy_equipment_ancients_grabber_L04_01",
+      "oldPrice": 1137,
+      "newPrice": 1660
+    },
+    {
+      "id": "enemy_equipment_ancients_grabber_L05_01",
+      "oldPrice": 1335,
+      "newPrice": 1661
+    },
+    {
+      "id": "enemy_equipment_ancients_grabber_L06_01",
+      "oldPrice": 1732,
+      "newPrice": 1732
+    },
+    {
+      "id": "enemy_equipment_ancients_grabber_L07_01",
+      "oldPrice": 1825,
+      "newPrice": 1825
+    },
+    {
+      "id": "enemy_equipment_ancients_grabber_L08_01",
+      "oldPrice": 2278,
+      "newPrice": 2278
+    },
+    {
+      "id": "enemy_equipment_ancients_grabber_L09_01",
+      "oldPrice": 2339,
+      "newPrice": 3789
+    },
+    {
+      "id": "enemy_equipment_ancients_grabber_L10_01",
+      "oldPrice": 3127,
+      "newPrice": 3790
+    },
+    {
+      "id": "enemy_equipment_ancients_radar_L01_01",
+      "oldPrice": 75,
+      "newPrice": 119
+    },
+    {
+      "id": "enemy_equipment_ancients_radar_L02_01",
+      "oldPrice": 143,
+      "newPrice": 237
+    },
+    {
+      "id": "enemy_equipment_ancients_radar_L03_01",
+      "oldPrice": 212,
+      "newPrice": 238
+    },
+    {
+      "id": "enemy_equipment_ancients_radar_L04_01",
+      "oldPrice": 284,
+      "newPrice": 415
+    },
+    {
+      "id": "enemy_equipment_ancients_radar_L05_01",
+      "oldPrice": 334,
+      "newPrice": 416
+    },
+    {
+      "id": "enemy_equipment_ancients_radar_L06_01",
+      "oldPrice": 433,
+      "newPrice": 433
+    },
+    {
+      "id": "enemy_equipment_ancients_radar_L07_01",
+      "oldPrice": 456,
+      "newPrice": 456
+    },
+    {
+      "id": "enemy_equipment_ancients_radar_L08_01",
+      "oldPrice": 569,
+      "newPrice": 569
+    },
+    {
+      "id": "enemy_equipment_ancients_radar_L09_01",
+      "oldPrice": 585,
+      "newPrice": 948
+    },
+    {
+      "id": "enemy_equipment_ancients_radar_L10_01",
+      "oldPrice": 782,
+      "newPrice": 949
+    },
+    {
+      "id": "enemy_equipment_ancients_repair_droid_L01_01",
+      "oldPrice": 75,
+      "newPrice": 119
+    },
+    {
+      "id": "enemy_equipment_ancients_repair_droid_L02_01",
+      "oldPrice": 143,
+      "newPrice": 237
+    },
+    {
+      "id": "enemy_equipment_ancients_repair_droid_L03_01",
+      "oldPrice": 212,
+      "newPrice": 238
+    },
+    {
+      "id": "enemy_equipment_ancients_repair_droid_L04_01",
+      "oldPrice": 284,
+      "newPrice": 415
+    },
+    {
+      "id": "enemy_equipment_ancients_repair_droid_L05_01",
+      "oldPrice": 334,
+      "newPrice": 416
+    },
+    {
+      "id": "enemy_equipment_ancients_repair_droid_L06_01",
+      "oldPrice": 433,
+      "newPrice": 433
+    },
+    {
+      "id": "enemy_equipment_ancients_repair_droid_L07_01",
+      "oldPrice": 456,
+      "newPrice": 456
+    },
+    {
+      "id": "enemy_equipment_ancients_repair_droid_L08_01",
+      "oldPrice": 569,
+      "newPrice": 569
+    },
+    {
+      "id": "enemy_equipment_ancients_repair_droid_L09_01",
+      "oldPrice": 585,
+      "newPrice": 948
+    },
+    {
+      "id": "enemy_equipment_ancients_repair_droid_L10_01",
+      "oldPrice": 782,
+      "newPrice": 949
+    },
+    {
+      "id": "enemy_equipment_ancients_scanner_L01_01",
+      "oldPrice": 75,
+      "newPrice": 119
+    },
+    {
+      "id": "enemy_equipment_ancients_scanner_L02_01",
+      "oldPrice": 143,
+      "newPrice": 237
+    },
+    {
+      "id": "enemy_equipment_ancients_scanner_L03_01",
+      "oldPrice": 212,
+      "newPrice": 238
+    },
+    {
+      "id": "enemy_equipment_ancients_scanner_L04_01",
+      "oldPrice": 284,
+      "newPrice": 415
+    },
+    {
+      "id": "enemy_equipment_ancients_scanner_L05_01",
+      "oldPrice": 334,
+      "newPrice": 416
+    },
+    {
+      "id": "enemy_equipment_ancients_scanner_L06_01",
+      "oldPrice": 433,
+      "newPrice": 433
+    },
+    {
+      "id": "enemy_equipment_ancients_scanner_L07_01",
+      "oldPrice": 456,
+      "newPrice": 456
+    },
+    {
+      "id": "enemy_equipment_ancients_scanner_L08_01",
+      "oldPrice": 569,
+      "newPrice": 569
+    },
+    {
+      "id": "enemy_equipment_ancients_scanner_L09_01",
+      "oldPrice": 585,
+      "newPrice": 948
+    },
+    {
+      "id": "enemy_equipment_ancients_scanner_L10_01",
+      "oldPrice": 782,
+      "newPrice": 949
+    },
+    {
+      "id": "enemy_equipment_ancients_shield_L01_01",
+      "oldPrice": 562,
+      "newPrice": 888
+    },
+    {
+      "id": "enemy_equipment_ancients_shield_L02_01",
+      "oldPrice": 1075,
+      "newPrice": 1785
+    },
+    {
+      "id": "enemy_equipment_ancients_shield_L03_01",
+      "oldPrice": 1586,
+      "newPrice": 1786
+    },
+    {
+      "id": "enemy_equipment_ancients_shield_L04_01",
+      "oldPrice": 2134,
+      "newPrice": 3116
+    },
+    {
+      "id": "enemy_equipment_ancients_shield_L05_01",
+      "oldPrice": 2503,
+      "newPrice": 3117
+    },
+    {
+      "id": "enemy_equipment_ancients_shield_L06_01",
+      "oldPrice": 3248,
+      "newPrice": 3248
+    },
+    {
+      "id": "enemy_equipment_ancients_shield_L07_01",
+      "oldPrice": 3424,
+      "newPrice": 3424
+    },
+    {
+      "id": "enemy_equipment_ancients_shield_L08_01",
+      "oldPrice": 4272,
+      "newPrice": 4272
+    },
+    {
+      "id": "enemy_equipment_ancients_shield_L09_01",
+      "oldPrice": 4385,
+      "newPrice": 7104
+    },
+    {
+      "id": "enemy_equipment_ancients_shield_L10_01",
+      "oldPrice": 5863,
+      "newPrice": 7105
+    },
+    {
+      "id": "enemy_equipment_ancients_tank_L01_01",
+      "oldPrice": 449,
+      "newPrice": 709
+    },
+    {
+      "id": "enemy_equipment_ancients_tank_L02_01",
+      "oldPrice": 860,
+      "newPrice": 1428
+    },
+    {
+      "id": "enemy_equipment_ancients_tank_L03_01",
+      "oldPrice": 1270,
+      "newPrice": 1429
+    },
+    {
+      "id": "enemy_equipment_ancients_tank_L04_01",
+      "oldPrice": 1706,
+      "newPrice": 2491
+    },
+    {
+      "id": "enemy_equipment_ancients_tank_L05_01",
+      "oldPrice": 2003,
+      "newPrice": 2492
+    },
+    {
+      "id": "enemy_equipment_ancients_tank_L06_01",
+      "oldPrice": 2599,
+      "newPrice": 2599
+    },
+    {
+      "id": "enemy_equipment_ancients_tank_L07_01",
+      "oldPrice": 2738,
+      "newPrice": 2738
+    },
+    {
+      "id": "enemy_equipment_ancients_tank_L08_01",
+      "oldPrice": 3417,
+      "newPrice": 3417
+    },
+    {
+      "id": "enemy_equipment_ancients_tank_L09_01",
+      "oldPrice": 3508,
+      "newPrice": 5683
+    },
+    {
+      "id": "enemy_equipment_ancients_tank_L10_01",
+      "oldPrice": 4691,
+      "newPrice": 5684
+    },
+    {
+      "id": "enemy_equipment_infected_engine_L01_01",
+      "oldPrice": 524,
+      "newPrice": 828
+    },
+    {
+      "id": "enemy_equipment_infected_engine_L02_01",
+      "oldPrice": 1003,
+      "newPrice": 1665
+    },
+    {
+      "id": "enemy_equipment_infected_engine_L03_01",
+      "oldPrice": 1481,
+      "newPrice": 1666
+    },
+    {
+      "id": "enemy_equipment_infected_engine_L04_01",
+      "oldPrice": 1991,
+      "newPrice": 2907
+    },
+    {
+      "id": "enemy_equipment_infected_engine_L05_01",
+      "oldPrice": 2337,
+      "newPrice": 2908
+    },
+    {
+      "id": "enemy_equipment_infected_engine_L06_01",
+      "oldPrice": 3032,
+      "newPrice": 3032
+    },
+    {
+      "id": "enemy_equipment_infected_engine_L07_01",
+      "oldPrice": 3195,
+      "newPrice": 3195
+    },
+    {
+      "id": "enemy_equipment_infected_engine_L08_01",
+      "oldPrice": 3986,
+      "newPrice": 3986
+    },
+    {
+      "id": "enemy_equipment_infected_engine_L09_01",
+      "oldPrice": 4093,
+      "newPrice": 6631
+    },
+    {
+      "id": "enemy_equipment_infected_engine_L10_01",
+      "oldPrice": 5473,
+      "newPrice": 6632
+    },
+    {
+      "id": "enemy_equipment_infected_grabber_L01_01",
+      "oldPrice": 300,
+      "newPrice": 474
+    },
+    {
+      "id": "enemy_equipment_infected_grabber_L02_01",
+      "oldPrice": 573,
+      "newPrice": 951
+    },
+    {
+      "id": "enemy_equipment_infected_grabber_L03_01",
+      "oldPrice": 847,
+      "newPrice": 952
+    },
+    {
+      "id": "enemy_equipment_infected_grabber_L04_01",
+      "oldPrice": 1137,
+      "newPrice": 1660
+    },
+    {
+      "id": "enemy_equipment_infected_grabber_L05_01",
+      "oldPrice": 1335,
+      "newPrice": 1661
+    },
+    {
+      "id": "enemy_equipment_infected_grabber_L06_01",
+      "oldPrice": 1732,
+      "newPrice": 1732
+    },
+    {
+      "id": "enemy_equipment_infected_grabber_L07_01",
+      "oldPrice": 1825,
+      "newPrice": 1825
+    },
+    {
+      "id": "enemy_equipment_infected_grabber_L08_01",
+      "oldPrice": 2278,
+      "newPrice": 2278
+    },
+    {
+      "id": "enemy_equipment_infected_grabber_L09_01",
+      "oldPrice": 2339,
+      "newPrice": 3789
+    },
+    {
+      "id": "enemy_equipment_infected_grabber_L10_01",
+      "oldPrice": 3127,
+      "newPrice": 3790
+    },
+    {
+      "id": "enemy_equipment_infected_radar_L01_01",
+      "oldPrice": 75,
+      "newPrice": 119
+    },
+    {
+      "id": "enemy_equipment_infected_radar_L02_01",
+      "oldPrice": 143,
+      "newPrice": 237
+    },
+    {
+      "id": "enemy_equipment_infected_radar_L03_01",
+      "oldPrice": 212,
+      "newPrice": 238
+    },
+    {
+      "id": "enemy_equipment_infected_radar_L04_01",
+      "oldPrice": 284,
+      "newPrice": 415
+    },
+    {
+      "id": "enemy_equipment_infected_radar_L05_01",
+      "oldPrice": 334,
+      "newPrice": 416
+    },
+    {
+      "id": "enemy_equipment_infected_radar_L06_01",
+      "oldPrice": 433,
+      "newPrice": 433
+    },
+    {
+      "id": "enemy_equipment_infected_radar_L07_01",
+      "oldPrice": 456,
+      "newPrice": 456
+    },
+    {
+      "id": "enemy_equipment_infected_radar_L08_01",
+      "oldPrice": 569,
+      "newPrice": 569
+    },
+    {
+      "id": "enemy_equipment_infected_radar_L09_01",
+      "oldPrice": 585,
+      "newPrice": 948
+    },
+    {
+      "id": "enemy_equipment_infected_radar_L10_01",
+      "oldPrice": 782,
+      "newPrice": 949
+    },
+    {
+      "id": "enemy_equipment_infected_repair_droid_L01_01",
+      "oldPrice": 75,
+      "newPrice": 119
+    },
+    {
+      "id": "enemy_equipment_infected_repair_droid_L02_01",
+      "oldPrice": 143,
+      "newPrice": 237
+    },
+    {
+      "id": "enemy_equipment_infected_repair_droid_L03_01",
+      "oldPrice": 212,
+      "newPrice": 238
+    },
+    {
+      "id": "enemy_equipment_infected_repair_droid_L04_01",
+      "oldPrice": 284,
+      "newPrice": 415
+    },
+    {
+      "id": "enemy_equipment_infected_repair_droid_L05_01",
+      "oldPrice": 334,
+      "newPrice": 416
+    },
+    {
+      "id": "enemy_equipment_infected_repair_droid_L06_01",
+      "oldPrice": 433,
+      "newPrice": 433
+    },
+    {
+      "id": "enemy_equipment_infected_repair_droid_L07_01",
+      "oldPrice": 456,
+      "newPrice": 456
+    },
+    {
+      "id": "enemy_equipment_infected_repair_droid_L08_01",
+      "oldPrice": 569,
+      "newPrice": 569
+    },
+    {
+      "id": "enemy_equipment_infected_repair_droid_L09_01",
+      "oldPrice": 585,
+      "newPrice": 948
+    },
+    {
+      "id": "enemy_equipment_infected_repair_droid_L10_01",
+      "oldPrice": 782,
+      "newPrice": 949
+    },
+    {
+      "id": "enemy_equipment_infected_scanner_L01_01",
+      "oldPrice": 75,
+      "newPrice": 119
+    },
+    {
+      "id": "enemy_equipment_infected_scanner_L02_01",
+      "oldPrice": 143,
+      "newPrice": 237
+    },
+    {
+      "id": "enemy_equipment_infected_scanner_L03_01",
+      "oldPrice": 212,
+      "newPrice": 238
+    },
+    {
+      "id": "enemy_equipment_infected_scanner_L04_01",
+      "oldPrice": 284,
+      "newPrice": 415
+    },
+    {
+      "id": "enemy_equipment_infected_scanner_L05_01",
+      "oldPrice": 334,
+      "newPrice": 416
+    },
+    {
+      "id": "enemy_equipment_infected_scanner_L06_01",
+      "oldPrice": 433,
+      "newPrice": 433
+    },
+    {
+      "id": "enemy_equipment_infected_scanner_L07_01",
+      "oldPrice": 456,
+      "newPrice": 456
+    },
+    {
+      "id": "enemy_equipment_infected_scanner_L08_01",
+      "oldPrice": 569,
+      "newPrice": 569
+    },
+    {
+      "id": "enemy_equipment_infected_scanner_L09_01",
+      "oldPrice": 585,
+      "newPrice": 948
+    },
+    {
+      "id": "enemy_equipment_infected_scanner_L10_01",
+      "oldPrice": 782,
+      "newPrice": 949
+    },
+    {
+      "id": "enemy_equipment_infected_shield_L01_01",
+      "oldPrice": 562,
+      "newPrice": 888
+    },
+    {
+      "id": "enemy_equipment_infected_shield_L02_01",
+      "oldPrice": 1075,
+      "newPrice": 1785
+    },
+    {
+      "id": "enemy_equipment_infected_shield_L03_01",
+      "oldPrice": 1586,
+      "newPrice": 1786
+    },
+    {
+      "id": "enemy_equipment_infected_shield_L04_01",
+      "oldPrice": 2134,
+      "newPrice": 3116
+    },
+    {
+      "id": "enemy_equipment_infected_shield_L05_01",
+      "oldPrice": 2503,
+      "newPrice": 3117
+    },
+    {
+      "id": "enemy_equipment_infected_shield_L06_01",
+      "oldPrice": 3248,
+      "newPrice": 3248
+    },
+    {
+      "id": "enemy_equipment_infected_shield_L07_01",
+      "oldPrice": 3424,
+      "newPrice": 3424
+    },
+    {
+      "id": "enemy_equipment_infected_shield_L08_01",
+      "oldPrice": 4272,
+      "newPrice": 4272
+    },
+    {
+      "id": "enemy_equipment_infected_shield_L09_01",
+      "oldPrice": 4385,
+      "newPrice": 7104
+    },
+    {
+      "id": "enemy_equipment_infected_shield_L10_01",
+      "oldPrice": 5863,
+      "newPrice": 7105
+    },
+    {
+      "id": "enemy_equipment_infected_tank_L01_01",
+      "oldPrice": 449,
+      "newPrice": 709
+    },
+    {
+      "id": "enemy_equipment_infected_tank_L02_01",
+      "oldPrice": 860,
+      "newPrice": 1428
+    },
+    {
+      "id": "enemy_equipment_infected_tank_L03_01",
+      "oldPrice": 1270,
+      "newPrice": 1429
+    },
+    {
+      "id": "enemy_equipment_infected_tank_L04_01",
+      "oldPrice": 1706,
+      "newPrice": 2491
+    },
+    {
+      "id": "enemy_equipment_infected_tank_L05_01",
+      "oldPrice": 2003,
+      "newPrice": 2492
+    },
+    {
+      "id": "enemy_equipment_infected_tank_L06_01",
+      "oldPrice": 2599,
+      "newPrice": 2599
+    },
+    {
+      "id": "enemy_equipment_infected_tank_L07_01",
+      "oldPrice": 2738,
+      "newPrice": 2738
+    },
+    {
+      "id": "enemy_equipment_infected_tank_L08_01",
+      "oldPrice": 3417,
+      "newPrice": 3417
+    },
+    {
+      "id": "enemy_equipment_infected_tank_L09_01",
+      "oldPrice": 3508,
+      "newPrice": 5683
+    },
+    {
+      "id": "enemy_equipment_infected_tank_L10_01",
+      "oldPrice": 4691,
+      "newPrice": 5684
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L01_01",
+      "oldPrice": 940,
+      "newPrice": 1485
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L02_01",
+      "oldPrice": 1060,
+      "newPrice": 1760
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L03_01",
+      "oldPrice": 1180,
+      "newPrice": 1761
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L04_01",
+      "oldPrice": 1290,
+      "newPrice": 1883
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L05_01",
+      "oldPrice": 1410,
+      "newPrice": 1884
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L06_01",
+      "oldPrice": 1530,
+      "newPrice": 1885
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L07_01",
+      "oldPrice": 1650,
+      "newPrice": 1886
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L08_01",
+      "oldPrice": 1760,
+      "newPrice": 1887
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L09_01",
+      "oldPrice": 1880,
+      "newPrice": 3046
+    },
+    {
+      "id": "weapon_ai_core_bolt_silver_L10_01",
+      "oldPrice": 2000,
+      "newPrice": 3047
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L01_01",
+      "oldPrice": 940,
+      "newPrice": 1485
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L02_01",
+      "oldPrice": 1060,
+      "newPrice": 1760
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L03_01",
+      "oldPrice": 1180,
+      "newPrice": 1761
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L04_01",
+      "oldPrice": 1290,
+      "newPrice": 1883
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L05_01",
+      "oldPrice": 1410,
+      "newPrice": 1884
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L06_01",
+      "oldPrice": 1530,
+      "newPrice": 1885
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L07_01",
+      "oldPrice": 1650,
+      "newPrice": 1886
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L08_01",
+      "oldPrice": 1760,
+      "newPrice": 1887
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L09_01",
+      "oldPrice": 1880,
+      "newPrice": 3046
+    },
+    {
+      "id": "weapon_ai_disruptor_silver_L10_01",
+      "oldPrice": 2000,
+      "newPrice": 3047
+    },
+    {
+      "id": "weapon_ai_laser_silver_L01_01",
+      "oldPrice": 940,
+      "newPrice": 1485
+    },
+    {
+      "id": "weapon_ai_laser_silver_L02_01",
+      "oldPrice": 1060,
+      "newPrice": 1760
+    },
+    {
+      "id": "weapon_ai_laser_silver_L03_01",
+      "oldPrice": 1180,
+      "newPrice": 1761
+    },
+    {
+      "id": "weapon_ai_laser_silver_L04_01",
+      "oldPrice": 1290,
+      "newPrice": 1883
+    },
+    {
+      "id": "weapon_ai_laser_silver_L05_01",
+      "oldPrice": 1410,
+      "newPrice": 1884
+    },
+    {
+      "id": "weapon_ai_laser_silver_L06_01",
+      "oldPrice": 1530,
+      "newPrice": 1885
+    },
+    {
+      "id": "weapon_ai_laser_silver_L07_01",
+      "oldPrice": 1650,
+      "newPrice": 1886
+    },
+    {
+      "id": "weapon_ai_laser_silver_L08_01",
+      "oldPrice": 1760,
+      "newPrice": 1887
+    },
+    {
+      "id": "weapon_ai_laser_silver_L09_01",
+      "oldPrice": 1880,
+      "newPrice": 3046
+    },
+    {
+      "id": "weapon_ai_laser_silver_L10_01",
+      "oldPrice": 2000,
+      "newPrice": 3047
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L01_01",
+      "oldPrice": 940,
+      "newPrice": 1485
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L02_01",
+      "oldPrice": 1060,
+      "newPrice": 1760
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L03_01",
+      "oldPrice": 1180,
+      "newPrice": 1761
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L04_01",
+      "oldPrice": 1290,
+      "newPrice": 1883
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L05_01",
+      "oldPrice": 1410,
+      "newPrice": 1884
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L06_01",
+      "oldPrice": 1530,
+      "newPrice": 1885
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L07_01",
+      "oldPrice": 1650,
+      "newPrice": 1886
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L08_01",
+      "oldPrice": 1760,
+      "newPrice": 1887
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L09_01",
+      "oldPrice": 1880,
+      "newPrice": 3046
+    },
+    {
+      "id": "weapon_ai_pulse_silver_L10_01",
+      "oldPrice": 2000,
+      "newPrice": 3047
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L01_01",
+      "oldPrice": 940,
+      "newPrice": 1485
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L02_01",
+      "oldPrice": 1060,
+      "newPrice": 1760
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L03_01",
+      "oldPrice": 1180,
+      "newPrice": 1761
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L04_01",
+      "oldPrice": 1290,
+      "newPrice": 1883
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L05_01",
+      "oldPrice": 1410,
+      "newPrice": 1884
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L06_01",
+      "oldPrice": 1530,
+      "newPrice": 1885
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L07_01",
+      "oldPrice": 1650,
+      "newPrice": 1886
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L08_01",
+      "oldPrice": 1760,
+      "newPrice": 1887
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L09_01",
+      "oldPrice": 1880,
+      "newPrice": 3046
+    },
+    {
+      "id": "weapon_ai_swarm_missile_silver_L10_01",
+      "oldPrice": 2000,
+      "newPrice": 3047
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L01_01",
+      "oldPrice": 940,
+      "newPrice": 1485
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L02_01",
+      "oldPrice": 1060,
+      "newPrice": 1760
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L03_01",
+      "oldPrice": 1180,
+      "newPrice": 1761
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L04_01",
+      "oldPrice": 1290,
+      "newPrice": 1883
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L05_01",
+      "oldPrice": 1410,
+      "newPrice": 1884
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L06_01",
+      "oldPrice": 1530,
+      "newPrice": 1885
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L07_01",
+      "oldPrice": 1650,
+      "newPrice": 1886
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L08_01",
+      "oldPrice": 1760,
+      "newPrice": 1887
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L09_01",
+      "oldPrice": 1880,
+      "newPrice": 3046
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L10_01",
+      "oldPrice": 2000,
+      "newPrice": 3047
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L01_01",
+      "oldPrice": 940,
+      "newPrice": 1485
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L02_01",
+      "oldPrice": 1060,
+      "newPrice": 1760
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L03_01",
+      "oldPrice": 1180,
+      "newPrice": 1761
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L04_01",
+      "oldPrice": 1290,
+      "newPrice": 1883
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L05_01",
+      "oldPrice": 1410,
+      "newPrice": 1884
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L06_01",
+      "oldPrice": 1530,
+      "newPrice": 1885
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L07_01",
+      "oldPrice": 1650,
+      "newPrice": 1886
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L08_01",
+      "oldPrice": 1760,
+      "newPrice": 1887
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L09_01",
+      "oldPrice": 1880,
+      "newPrice": 3046
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L10_01",
+      "oldPrice": 2000,
+      "newPrice": 3047
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L01_01",
+      "oldPrice": 940,
+      "newPrice": 1485
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L02_01",
+      "oldPrice": 1060,
+      "newPrice": 1760
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L03_01",
+      "oldPrice": 1180,
+      "newPrice": 1761
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L04_01",
+      "oldPrice": 1290,
+      "newPrice": 1883
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L05_01",
+      "oldPrice": 1410,
+      "newPrice": 1884
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L06_01",
+      "oldPrice": 1530,
+      "newPrice": 1885
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L07_01",
+      "oldPrice": 1650,
+      "newPrice": 1886
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L08_01",
+      "oldPrice": 1760,
+      "newPrice": 1887
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L09_01",
+      "oldPrice": 1880,
+      "newPrice": 3046
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L10_01",
+      "oldPrice": 2000,
+      "newPrice": 3047
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L01_01",
+      "oldPrice": 940,
+      "newPrice": 1485
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L02_01",
+      "oldPrice": 1060,
+      "newPrice": 1760
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L03_01",
+      "oldPrice": 1180,
+      "newPrice": 1761
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L04_01",
+      "oldPrice": 1290,
+      "newPrice": 1883
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L05_01",
+      "oldPrice": 1410,
+      "newPrice": 1884
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L06_01",
+      "oldPrice": 1530,
+      "newPrice": 1885
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L07_01",
+      "oldPrice": 1650,
+      "newPrice": 1886
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L08_01",
+      "oldPrice": 1760,
+      "newPrice": 1887
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L09_01",
+      "oldPrice": 1880,
+      "newPrice": 3046
+    },
+    {
+      "id": "weapon_ancient_shard_volley_silver_L10_01",
+      "oldPrice": 2000,
+      "newPrice": 3047
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L01_01",
+      "oldPrice": 940,
+      "newPrice": 1485
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L02_01",
+      "oldPrice": 1060,
+      "newPrice": 1760
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L03_01",
+      "oldPrice": 1180,
+      "newPrice": 1761
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L04_01",
+      "oldPrice": 1290,
+      "newPrice": 1883
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L05_01",
+      "oldPrice": 1410,
+      "newPrice": 1884
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L06_01",
+      "oldPrice": 1530,
+      "newPrice": 1885
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L07_01",
+      "oldPrice": 1650,
+      "newPrice": 1886
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L08_01",
+      "oldPrice": 1760,
+      "newPrice": 1887
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L09_01",
+      "oldPrice": 1880,
+      "newPrice": 3046
+    },
+    {
+      "id": "weapon_ancient_singularity_silver_L10_01",
+      "oldPrice": 2000,
+      "newPrice": 3047
+    },
+    {
+      "id": "weapon_infected_acid_silver_L01_01",
+      "oldPrice": 940,
+      "newPrice": 1485
+    },
+    {
+      "id": "weapon_infected_acid_silver_L02_01",
+      "oldPrice": 1060,
+      "newPrice": 1760
+    },
+    {
+      "id": "weapon_infected_acid_silver_L03_01",
+      "oldPrice": 1180,
+      "newPrice": 1761
+    },
+    {
+      "id": "weapon_infected_acid_silver_L04_01",
+      "oldPrice": 1290,
+      "newPrice": 1883
+    },
+    {
+      "id": "weapon_infected_acid_silver_L05_01",
+      "oldPrice": 1410,
+      "newPrice": 1884
+    },
+    {
+      "id": "weapon_infected_acid_silver_L06_01",
+      "oldPrice": 1530,
+      "newPrice": 1885
+    },
+    {
+      "id": "weapon_infected_acid_silver_L07_01",
+      "oldPrice": 1650,
+      "newPrice": 1886
+    },
+    {
+      "id": "weapon_infected_acid_silver_L08_01",
+      "oldPrice": 1760,
+      "newPrice": 1887
+    },
+    {
+      "id": "weapon_infected_acid_silver_L09_01",
+      "oldPrice": 1880,
+      "newPrice": 3046
+    },
+    {
+      "id": "weapon_infected_acid_silver_L10_01",
+      "oldPrice": 2000,
+      "newPrice": 3047
+    },
+    {
+      "id": "weapon_infected_burst_silver_L01_01",
+      "oldPrice": 940,
+      "newPrice": 1485
+    },
+    {
+      "id": "weapon_infected_burst_silver_L02_01",
+      "oldPrice": 1060,
+      "newPrice": 1760
+    },
+    {
+      "id": "weapon_infected_burst_silver_L03_01",
+      "oldPrice": 1180,
+      "newPrice": 1761
+    },
+    {
+      "id": "weapon_infected_burst_silver_L04_01",
+      "oldPrice": 1290,
+      "newPrice": 1883
+    },
+    {
+      "id": "weapon_infected_burst_silver_L05_01",
+      "oldPrice": 1410,
+      "newPrice": 1884
+    },
+    {
+      "id": "weapon_infected_burst_silver_L06_01",
+      "oldPrice": 1530,
+      "newPrice": 1885
+    },
+    {
+      "id": "weapon_infected_burst_silver_L07_01",
+      "oldPrice": 1650,
+      "newPrice": 1886
+    },
+    {
+      "id": "weapon_infected_burst_silver_L08_01",
+      "oldPrice": 1760,
+      "newPrice": 1887
+    },
+    {
+      "id": "weapon_infected_burst_silver_L09_01",
+      "oldPrice": 1880,
+      "newPrice": 3046
+    },
+    {
+      "id": "weapon_infected_burst_silver_L10_01",
+      "oldPrice": 2000,
+      "newPrice": 3047
+    },
+    {
+      "id": "weapon_infected_spore_silver_L01_01",
+      "oldPrice": 940,
+      "newPrice": 1485
+    },
+    {
+      "id": "weapon_infected_spore_silver_L02_01",
+      "oldPrice": 1060,
+      "newPrice": 1760
+    },
+    {
+      "id": "weapon_infected_spore_silver_L03_01",
+      "oldPrice": 1180,
+      "newPrice": 1761
+    },
+    {
+      "id": "weapon_infected_spore_silver_L04_01",
+      "oldPrice": 1290,
+      "newPrice": 1883
+    },
+    {
+      "id": "weapon_infected_spore_silver_L05_01",
+      "oldPrice": 1410,
+      "newPrice": 1884
+    },
+    {
+      "id": "weapon_infected_spore_silver_L06_01",
+      "oldPrice": 1530,
+      "newPrice": 1885
+    },
+    {
+      "id": "weapon_infected_spore_silver_L07_01",
+      "oldPrice": 1650,
+      "newPrice": 1886
+    },
+    {
+      "id": "weapon_infected_spore_silver_L08_01",
+      "oldPrice": 1760,
+      "newPrice": 1887
+    },
+    {
+      "id": "weapon_infected_spore_silver_L09_01",
+      "oldPrice": 1880,
+      "newPrice": 3046
+    },
+    {
+      "id": "weapon_infected_spore_silver_L10_01",
+      "oldPrice": 2000,
+      "newPrice": 3047
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L01_01",
+      "oldPrice": 940,
+      "newPrice": 1485
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L02_01",
+      "oldPrice": 1060,
+      "newPrice": 1760
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L03_01",
+      "oldPrice": 1180,
+      "newPrice": 1761
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L04_01",
+      "oldPrice": 1290,
+      "newPrice": 1883
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L05_01",
+      "oldPrice": 1410,
+      "newPrice": 1884
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L06_01",
+      "oldPrice": 1530,
+      "newPrice": 1885
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L07_01",
+      "oldPrice": 1650,
+      "newPrice": 1886
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L08_01",
+      "oldPrice": 1760,
+      "newPrice": 1887
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L09_01",
+      "oldPrice": 1880,
+      "newPrice": 3046
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L10_01",
+      "oldPrice": 2000,
+      "newPrice": 3047
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L01_01",
+      "oldPrice": 940,
+      "newPrice": 1485
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L02_01",
+      "oldPrice": 1060,
+      "newPrice": 1760
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L03_01",
+      "oldPrice": 1180,
+      "newPrice": 1761
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L04_01",
+      "oldPrice": 1290,
+      "newPrice": 1883
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L05_01",
+      "oldPrice": 1410,
+      "newPrice": 1884
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L06_01",
+      "oldPrice": 1530,
+      "newPrice": 1885
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L07_01",
+      "oldPrice": 1650,
+      "newPrice": 1886
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L08_01",
+      "oldPrice": 1760,
+      "newPrice": 1887
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L09_01",
+      "oldPrice": 1880,
+      "newPrice": 3046
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L10_01",
+      "oldPrice": 2000,
+      "newPrice": 3047
+    }
+  ],
+  "periods": [
+    180,
+    165,
+    150,
+    150,
+    150,
+    165,
+    180,
+    210,
+    255,
+    300
+  ],
+  "version": "v0.94",
+  "parts": {
+    "recovery_runtime_v0_94_plan.json": "a30acb958e3b9ae6b45ad8da0a552feb9aec5ef8",
+    "recovery_runtime_v0_94_part01.json": "84989d919489d5043c5c88c04ea161002c1909b3",
+    "recovery_runtime_v0_94_part02.json": "8ed52f67e8879286a53beb3aeabb382d030194b5",
+    "recovery_runtime_v0_94_part03.json": "cbd37e03ff79cd33cf6535be303073b312c12bbe",
+    "recovery_runtime_v0_94_part04.json": "fcd0031c2eea28c7eb2d015071002596b8ee0f64"
+  }
+}
