@@ -1,0 +1,33 @@
+{
+  "version": "v1.19",
+  "sourceRef": "57921397ac598c8ee6a7317df629dd8e0aa3d9e1",
+  "previousCalculation": "908b40c79150c356b20d2d4422b37f4ff84b1b3a",
+  "sources": [
+    {
+      "path": "Assets/_Project/Scripts/Core/Services/Market/PlanetMarketService.cs",
+      "blob": "ab0bc7fe78dd02821d97a65180d1939e0d68790a",
+      "lines": "465–548",
+      "finding": "Profile current market-level entry takes precedence over global EquipmentCatalog. Positive NewPrice used; otherwise enemy origin OR enemy-only equipment gets 100*clamp(level,0,10). Allied component falls back to GetPrice(componentId,true); uncatalogued allied weapon gets 0. Both equipment buy and sell use EquipmentSellPrice. Enemy-origin equipment is not made available for repurchase."
+    },
+    {
+      "path": "Assets/_Project/Scripts/Data/Runtime/MarketEconomyRules.cs",
+      "blob": "e38b544c7954954bdfbe855cf8ab18ab129d7dee",
+      "finding": "No flat resale discount: if newPrice>0, round away from zero newPrice * clamped durability fraction, minimum 1 maximum newPrice."
+    },
+    {
+      "path": "Documentation/Economy/Calculations/full_loot_v0_3.js",
+      "blob": "7aa6646f9908b41d927a2581b5cb1fc3477340f7",
+      "finding": "Proposed enemy gear prices use fitted per-level budget instead of current catalog/fallback; other equipment quotes use historical snapshot. Thus v1.18 realization factors cannot be applied as existing runtime multipliers."
+    }
+  ],
+  "historicalSnapshot": {
+    "path": "Documentation/Economy/Calculations/loot_source_snapshot_v0_3.json",
+    "blob": "a87faab243815c150014d6ccae119ad2415adef2",
+    "enemyOnlyIDs": 360,
+    "withMarketQuote": 150,
+    "nonEnemyOnlyIDs": 360,
+    "nonEnemyWithMarketQuote": 159,
+    "limitation": "Historical snapshot only; not proof of exact current catalog availability or sold-item weighted coverage."
+  },
+  "conclusion": "First replay with actual or explicitly proposed per-ID market quotes and origin, preserving player-facing prices and approved pickup rates. Do not apply generic resale coefficient to all equipment: same quote is used for buying used gear and selling; would change market availability and trade incentives. Existing v1.18 remains sensitivity only. Full campaign calibration pending. No code, assets, Unity tests or Excel changed."
+}
