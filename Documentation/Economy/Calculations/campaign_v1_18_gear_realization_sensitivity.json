@@ -1,0 +1,585 @@
+{
+  "version": "v1.18",
+  "sourceRef": "57921397ac598c8ee6a7317df629dd8e0aa3d9e1",
+  "sourceBlobs": {
+    "v117": "c4ea244ac1a454bf5e5e247dab653393fdab439e",
+    "v116": "49138297051deea3185606c9830e16bfb0811574"
+  },
+  "method": "Postprocessing of frozen 138 primary-system alternative cases, no combat rerun. Reference portfolio from v1.17. 2000 deterministic draws of one alternative per system, not campaign simulations; intervals reflect only alternative-case mix. Level-specific factors are effective gear cash realization scenarios applied to enemy and ally gear, NOT pickup changes, NOT approved prices or drop chances. Retain all other income and operating costs. Diagnostic target 40/50/60% from primary liberation alone, leaving 30/20/10 percentage points respectively for all other activities to meet 70%. Cost weighting distributes early portfolio proportionally over L2–10 for allocation only, not purchase timing. VIP diagnostic +15% enemy gear expectation only; no allied uplift. No implementation or tests.",
+  "portfolio": 1357931,
+  "allyOnlyCoverage": 0.815322968054587,
+  "lateGearShare": 0.7084339878439941,
+  "candidates": [
+    {
+      "target": null,
+      "factors": [
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "detail": [
+        {
+          "level": 2,
+          "referenceCost": 25577.084297085985,
+          "enemyGear": 10977.666666666666,
+          "allyGear": 1476.6666666666667,
+          "nonGear": 549.0000000000011,
+          "factor": 0.25,
+          "net": 3662.583333333334,
+          "vipNet": 4074.2458333333343
+        },
+        {
+          "level": 3,
+          "referenceCost": 50262.56488499431,
+          "enemyGear": 23125,
+          "allyGear": 2883.3333333333335,
+          "nonGear": -1729.3333333333335,
+          "factor": 0.25,
+          "net": 4772.75,
+          "vipNet": 5639.937499999998
+        },
+        {
+          "level": 4,
+          "referenceCost": 82800.88282304603,
+          "enemyGear": 48745,
+          "allyGear": 22250,
+          "nonGear": -3293,
+          "factor": 0.25,
+          "net": 14455.75,
+          "vipNet": 16283.6875
+        },
+        {
+          "level": 5,
+          "referenceCost": 125509.74398204239,
+          "enemyGear": 71265.33333333333,
+          "allyGear": 6666.666666666667,
+          "nonGear": -3888.9999999999955,
+          "factor": 0.25,
+          "net": 15594.000000000004,
+          "vipNet": 18266.45
+        },
+        {
+          "level": 6,
+          "referenceCost": 174253.45209327503,
+          "enemyGear": 101313.66666666667,
+          "allyGear": 68883.33333333333,
+          "nonGear": -5641.333333333343,
+          "factor": 0.25,
+          "net": 36907.91666666666,
+          "vipNet": 40707.179166666654
+        },
+        {
+          "level": 7,
+          "referenceCost": 192956.26019827474,
+          "enemyGear": 150560,
+          "allyGear": 66470,
+          "nonGear": 334.66666666665697,
+          "factor": 0.25,
+          "net": 54592.16666666666,
+          "vipNet": 60238.16666666666
+        },
+        {
+          "level": 8,
+          "referenceCost": 211908.34632339567,
+          "enemyGear": 235743,
+          "allyGear": 140643.33333333334,
+          "nonGear": -17573.333333333343,
+          "factor": 0.25,
+          "net": 76523.25,
+          "vipNet": 85363.61249999999
+        },
+        {
+          "level": 9,
+          "referenceCost": 235365.98773312566,
+          "enemyGear": 541072.6666666666,
+          "allyGear": 324303.3333333333,
+          "nonGear": -47044.66666666657,
+          "factor": 0.25,
+          "net": 169299.33333333343,
+          "vipNet": 189589.5583333334
+        },
+        {
+          "level": 10,
+          "referenceCost": 259296.67766476006,
+          "enemyGear": 842725,
+          "allyGear": 602603.3333333334,
+          "nonGear": -50740.66666666663,
+          "factor": 0.25,
+          "net": 310591.41666666674,
+          "vipNet": 342193.6041666667
+        }
+      ],
+      "net": 686399.1666666669,
+      "coverage": 0.5054742594923209,
+      "vipCoverage": 0.5614102937974511,
+      "remainingTo70": 264152.5333333331,
+      "coverageP10": 0.4364941959495733,
+      "coverageP50": 0.5026417027080168,
+      "coverageP90": 0.5825179998100051,
+      "sampleMean": 0.506397737532319
+    },
+    {
+      "target": null,
+      "factors": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "detail": [
+        {
+          "level": 2,
+          "referenceCost": 25577.084297085985,
+          "enemyGear": 10977.666666666666,
+          "allyGear": 1476.6666666666667,
+          "nonGear": 549.0000000000011,
+          "factor": 1,
+          "net": 13003.333333333334,
+          "vipNet": 14649.983333333334
+        },
+        {
+          "level": 3,
+          "referenceCost": 50262.56488499431,
+          "enemyGear": 23125,
+          "allyGear": 2883.3333333333335,
+          "nonGear": -1729.3333333333335,
+          "factor": 1,
+          "net": 24279,
+          "vipNet": 27747.749999999996
+        },
+        {
+          "level": 4,
+          "referenceCost": 82800.88282304603,
+          "enemyGear": 48745,
+          "allyGear": 22250,
+          "nonGear": -3293,
+          "factor": 1,
+          "net": 67702,
+          "vipNet": 75013.75
+        },
+        {
+          "level": 5,
+          "referenceCost": 125509.74398204239,
+          "enemyGear": 71265.33333333333,
+          "allyGear": 6666.666666666667,
+          "nonGear": -3888.9999999999955,
+          "factor": 1,
+          "net": 74043,
+          "vipNet": 84732.79999999999
+        },
+        {
+          "level": 6,
+          "referenceCost": 174253.45209327503,
+          "enemyGear": 101313.66666666667,
+          "allyGear": 68883.33333333333,
+          "nonGear": -5641.333333333343,
+          "factor": 1,
+          "net": 164555.66666666666,
+          "vipNet": 179752.71666666665
+        },
+        {
+          "level": 7,
+          "referenceCost": 192956.26019827474,
+          "enemyGear": 150560,
+          "allyGear": 66470,
+          "nonGear": 334.66666666665697,
+          "factor": 1,
+          "net": 217364.66666666666,
+          "vipNet": 239948.66666666666
+        },
+        {
+          "level": 8,
+          "referenceCost": 211908.34632339567,
+          "enemyGear": 235743,
+          "allyGear": 140643.33333333334,
+          "nonGear": -17573.333333333343,
+          "factor": 1,
+          "net": 358813,
+          "vipNet": 394174.44999999995
+        },
+        {
+          "level": 9,
+          "referenceCost": 235365.98773312566,
+          "enemyGear": 541072.6666666666,
+          "allyGear": 324303.3333333333,
+          "nonGear": -47044.66666666657,
+          "factor": 1,
+          "net": 818331.3333333335,
+          "vipNet": 899492.2333333334
+        },
+        {
+          "level": 10,
+          "referenceCost": 259296.67766476006,
+          "enemyGear": 842725,
+          "allyGear": 602603.3333333334,
+          "nonGear": -50740.66666666663,
+          "factor": 1,
+          "net": 1394587.666666667,
+          "vipNet": 1520996.4166666665
+        }
+      ],
+      "net": 3132679.666666667,
+      "coverage": 2.3069505495247307,
+      "vipCoverage": 2.5306946867452518,
+      "remainingTo70": -2182127.966666667,
+      "coverageP10": 1.968646418706105,
+      "coverageP50": 2.2974569400065246,
+      "coverageP90": 2.6618296511383863,
+      "sampleMean": 2.3115333205442647
+    },
+    {
+      "target": 0.4,
+      "factors": [
+        0.7773867504350074,
+        0.8395139745208995,
+        0.512900248316338,
+        0.6941038032235405,
+        0.4426794489364875,
+        0.3540885472637112,
+        0.2718926347733798,
+        0.1631557401174944,
+        0.10686799267011116
+      ],
+      "detail": [
+        {
+          "level": 2,
+          "referenceCost": 25577.084297085985,
+          "enemyGear": 10977.666666666666,
+          "allyGear": 1476.6666666666667,
+          "nonGear": 549.0000000000011,
+          "factor": 0.7773867504350074,
+          "net": 10230.833718834394,
+          "vipNet": 11510.917611438199
+        },
+        {
+          "level": 3,
+          "referenceCost": 50262.56488499431,
+          "enemyGear": 23125,
+          "allyGear": 2883.3333333333335,
+          "nonGear": -1729.3333333333335,
+          "factor": 0.8395139745208995,
+          "net": 20105.025953997727,
+          "vipNet": 23017.090053117096
+        },
+        {
+          "level": 4,
+          "referenceCost": 82800.88282304603,
+          "enemyGear": 48745,
+          "allyGear": 22250,
+          "nonGear": -3293,
+          "factor": 0.512900248316338,
+          "net": 33120.35312921841,
+          "vipNet": 36870.551519845394
+        },
+        {
+          "level": 5,
+          "referenceCost": 125509.74398204239,
+          "enemyGear": 71265.33333333333,
+          "allyGear": 6666.666666666667,
+          "nonGear": -3888.9999999999955,
+          "factor": 0.6941038032235405,
+          "net": 50203.89759281697,
+          "vipNet": 57623.72842851596
+        },
+        {
+          "level": 6,
+          "referenceCost": 174253.45209327503,
+          "enemyGear": 101313.66666666667,
+          "allyGear": 68883.33333333333,
+          "nonGear": -5641.333333333343,
+          "factor": 0.4426794489364875,
+          "net": 69701.38083731002,
+          "vipNet": 76428.80255677026
+        },
+        {
+          "level": 7,
+          "referenceCost": 192956.26019827474,
+          "enemyGear": 150560,
+          "allyGear": 66470,
+          "nonGear": 334.66666666665697,
+          "factor": 0.3540885472637112,
+          "net": 77182.5040793099,
+          "vipNet": 85179.23983071354
+        },
+        {
+          "level": 8,
+          "referenceCost": 211908.34632339567,
+          "enemyGear": 235743,
+          "allyGear": 140643.33333333334,
+          "nonGear": -17573.333333333343,
+          "factor": 0.2718926347733798,
+          "net": 84763.33852935827,
+          "vipNet": 94377.85633926539
+        },
+        {
+          "level": 9,
+          "referenceCost": 235365.98773312566,
+          "enemyGear": 541072.6666666666,
+          "allyGear": 324303.3333333333,
+          "nonGear": -47044.66666666657,
+          "factor": 0.1631557401174944,
+          "net": 94146.39509325026,
+          "vipNet": 107388.2618013522
+        },
+        {
+          "level": 10,
+          "referenceCost": 259296.67766476006,
+          "enemyGear": 842725,
+          "allyGear": 602603.3333333334,
+          "nonGear": -50740.66666666663,
+          "factor": 0.10686799267011116,
+          "net": 103718.67106590403,
+          "vipNet": 117227.72043434193
+        }
+      ],
+      "net": 543172.4,
+      "coverage": 0.4,
+      "vipCoverage": 0.4489360420929782,
+      "remainingTo70": 407379.29999999993,
+      "coverageP10": 0.35935050635841315,
+      "coverageP50": 0.39960649241353324,
+      "coverageP90": 0.44315111474873403,
+      "sampleMean": 0.40043446587681963
+    },
+    {
+      "target": 0.5,
+      "factors": [
+        0.9840921927972301,
+        1,
+        0.630289562517996,
+        0.8562037915400627,
+        0.5457301264923247,
+        0.44357565351674966,
+        0.3285603337679502,
+        0.19053112408110914,
+        0.12492525043355343
+      ],
+      "detail": [
+        {
+          "level": 2,
+          "referenceCost": 25577.084297085985,
+          "enemyGear": 10977.666666666666,
+          "allyGear": 1476.6666666666667,
+          "nonGear": 549.0000000000011,
+          "factor": 0.9840921927972301,
+          "net": 12805.212199827638,
+          "vipNet": 14425.667609097196
+        },
+        {
+          "level": 3,
+          "referenceCost": 50262.56488499431,
+          "enemyGear": 23125,
+          "allyGear": 2883.3333333333335,
+          "nonGear": -1729.3333333333335,
+          "factor": 1,
+          "net": 24279,
+          "vipNet": 27747.749999999996
+        },
+        {
+          "level": 4,
+          "referenceCost": 82800.88282304603,
+          "enemyGear": 48745,
+          "allyGear": 22250,
+          "nonGear": -3293,
+          "factor": 0.630289562517996,
+          "net": 41454.407490965124,
+          "vipNet": 46062.92719970608
+        },
+        {
+          "level": 5,
+          "referenceCost": 125509.74398204239,
+          "enemyGear": 71265.33333333333,
+          "allyGear": 6666.666666666667,
+          "nonGear": -3888.9999999999955,
+          "factor": 0.8562037915400627,
+          "net": 62836.67388230017,
+          "vipNet": 71989.32117310511
+        },
+        {
+          "level": 6,
+          "referenceCost": 174253.45209327503,
+          "enemyGear": 101313.66666666667,
+          "allyGear": 68883.33333333333,
+          "nonGear": -5641.333333333343,
+          "factor": 0.5457301264923247,
+          "net": 87240.29700528084,
+          "vipNet": 95533.78502409102
+        },
+        {
+          "level": 7,
+          "referenceCost": 192956.26019827474,
+          "enemyGear": 150560,
+          "allyGear": 66470,
+          "nonGear": 334.66666666665697,
+          "factor": 0.44357565351674966,
+          "net": 96603.89074940684,
+          "vipNet": 106621.60330842911
+        },
+        {
+          "level": 8,
+          "referenceCost": 211908.34632339567,
+          "enemyGear": 235743,
+          "allyGear": 140643.33333333334,
+          "nonGear": -17573.333333333343,
+          "factor": 0.3285603337679502,
+          "net": 106092.28597236163,
+          "vipNet": 117710.65578688029
+        },
+        {
+          "level": 9,
+          "referenceCost": 235365.98773312566,
+          "enemyGear": 541072.6666666666,
+          "allyGear": 324303.3333333333,
+          "nonGear": -47044.66666666657,
+          "factor": 0.19053112408110914,
+          "net": 117836.39536614734,
+          "vipNet": 133300.07287458182
+        },
+        {
+          "level": 10,
+          "referenceCost": 259296.67766476006,
+          "enemyGear": 842725,
+          "allyGear": 602603.3333333334,
+          "nonGear": -50740.66666666663,
+          "factor": 0.12492525043355343,
+          "net": 129817.33733371046,
+          "vipNet": 145608.98208445287
+        }
+      ],
+      "net": 678965.5,
+      "coverage": 0.5,
+      "vipCoverage": 0.5589391250809824,
+      "remainingTo70": 271586.19999999995,
+      "coverageP10": 0.4532233390252422,
+      "coverageP50": 0.4996749747531019,
+      "coverageP90": 0.5500696256377368,
+      "sampleMean": 0.5005849163291137
+    },
+    {
+      "target": 0.6,
+      "factors": [
+        1,
+        1,
+        0.7557225269476553,
+        1,
+        0.6558419544744585,
+        0.5391945187591873,
+        0.3891109683860728,
+        0.2197823007006234,
+        0.14421981217575888
+      ],
+      "detail": [
+        {
+          "level": 2,
+          "referenceCost": 25577.084297085985,
+          "enemyGear": 10977.666666666666,
+          "allyGear": 1476.6666666666667,
+          "nonGear": 549.0000000000011,
+          "factor": 1,
+          "net": 13003.333333333334,
+          "vipNet": 14649.983333333334
+        },
+        {
+          "level": 3,
+          "referenceCost": 50262.56488499431,
+          "enemyGear": 23125,
+          "allyGear": 2883.3333333333335,
+          "nonGear": -1729.3333333333335,
+          "factor": 1,
+          "net": 24279,
+          "vipNet": 27747.749999999996
+        },
+        {
+          "level": 4,
+          "referenceCost": 82800.88282304603,
+          "enemyGear": 48745,
+          "allyGear": 22250,
+          "nonGear": -3293,
+          "factor": 0.7557225269476553,
+          "net": 50359.52080064879,
+          "vipNet": 55885.17498705831
+        },
+        {
+          "level": 5,
+          "referenceCost": 125509.74398204239,
+          "enemyGear": 71265.33333333333,
+          "allyGear": 6666.666666666667,
+          "nonGear": -3888.9999999999955,
+          "factor": 1,
+          "net": 74043,
+          "vipNet": 84732.79999999999
+        },
+        {
+          "level": 6,
+          "referenceCost": 174253.45209327503,
+          "enemyGear": 101313.66666666667,
+          "allyGear": 68883.33333333333,
+          "nonGear": -5641.333333333343,
+          "factor": 0.6558419544744585,
+          "net": 105980.99979235607,
+          "vipNet": 115947.86276660213
+        },
+        {
+          "level": 7,
+          "referenceCost": 192956.26019827474,
+          "enemyGear": 150560,
+          "allyGear": 66470,
+          "nonGear": 334.66666666665697,
+          "factor": 0.5391945187591873,
+          "net": 117356.05307297308,
+          "vipNet": 129533.22208463057
+        },
+        {
+          "level": 8,
+          "referenceCost": 211908.34632339567,
+          "enemyGear": 235743,
+          "allyGear": 140643.33333333334,
+          "nonGear": -17573.333333333343,
+          "factor": 0.3891109683860728,
+          "net": 128882.71731728318,
+          "vipNet": 142642.24537031888
+        },
+        {
+          "level": 9,
+          "referenceCost": 235365.98773312566,
+          "enemyGear": 541072.6666666666,
+          "allyGear": 324303.3333333333,
+          "nonGear": -47044.66666666657,
+          "factor": 0.2197823007006234,
+          "net": 143149.6615844361,
+          "vipNet": 160987.3909133693
+        },
+        {
+          "level": 10,
+          "referenceCost": 259296.67766476006,
+          "enemyGear": 842725,
+          "allyGear": 602603.3333333334,
+          "nonGear": -50740.66666666663,
+          "factor": 0.14421981217575888,
+          "net": 157704.31409896936,
+          "vipNet": 175934.96028134177
+        }
+      ],
+      "net": 814758.5999999999,
+      "coverage": 0.5999999999999999,
+      "vipCoverage": 0.6687095218657314,
+      "remainingTo70": 135793.1000000001,
+      "coverageP10": 0.5452484510949932,
+      "coverageP50": 0.599175776672034,
+      "coverageP90": 0.657422464311122,
+      "sampleMean": 0.6007315204107717
+    }
+  ],
+  "selectedForFurtherDiagnostic": "50% primary target only, not approved; 25% flat factor comparator; before any asset changes verify runtime sell quote and loot actor provenance; then chronological replay with other incomes and research."
+}
