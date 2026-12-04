@@ -1,0 +1,175 @@
+{
+  "historicalRef": "70615a69b823efd1b912633f618cbabaca669a34",
+  "rows": [
+    {
+      "id": "weapon_infected_burst_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_burst_silver_L10_01.asset",
+      "blob": "872a391b2fc4b91848503160a4319fdab1bedb3d",
+      "rangeMin": 207,
+      "rangeMax": 231,
+      "lifeMin": 14,
+      "lifeMax": 16,
+      "prefab": "b9230f1c5e5c94953bc6da3212a54613"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L08_01.asset",
+      "blob": "a70ceafce73d818e33d2e5000138c8652247a2d7",
+      "rangeMin": 78,
+      "rangeMax": 78,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "45bf6bc7bf5424f0885b67548ba91563"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L09_01.asset",
+      "blob": "5cde00ab85feb51d3d790e1143736f1c218a882f",
+      "rangeMin": 82,
+      "rangeMax": 82,
+      "lifeMin": 12,
+      "lifeMax": 14,
+      "prefab": "45bf6bc7bf5424f0885b67548ba91563"
+    },
+    {
+      "id": "weapon_infected_spore_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_spore_silver_L10_01.asset",
+      "blob": "4d8ddeaef2e4927a0f05dac2eed1a6b3ce1132c3",
+      "rangeMin": 86,
+      "rangeMax": 86,
+      "lifeMin": 13,
+      "lifeMax": 15,
+      "prefab": "45bf6bc7bf5424f0885b67548ba91563"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L08_01.asset",
+      "blob": "3e8b85b5c88bb60db57ee48c4b1cdb8f9bb5b885",
+      "rangeMin": 209,
+      "rangeMax": 232,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "04690933b887a42d0a1ea9740d0d17c4"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L09_01.asset",
+      "blob": "6dae339f4190597a73e403e18b39ea97562d3945",
+      "rangeMin": 219,
+      "rangeMax": 243,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "04690933b887a42d0a1ea9740d0d17c4"
+    },
+    {
+      "id": "weapon_infected_swarm_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_swarm_silver_L10_01.asset",
+      "blob": "a260f5d4dcb629086ace0008417a86dc4e4e010c",
+      "rangeMin": 229,
+      "rangeMax": 254,
+      "lifeMin": 12,
+      "lifeMax": 14,
+      "prefab": "04690933b887a42d0a1ea9740d0d17c4"
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L08_01.asset",
+      "blob": "a23338f3983064bac9399433c226d10251d0e7d6",
+      "rangeMin": 149,
+      "rangeMax": 169,
+      "lifeMin": 8,
+      "lifeMax": 8,
+      "prefab": null
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L09_01.asset",
+      "blob": "326a7903912d7e4b1d7c68b95eadc0930f4ad9b0",
+      "rangeMin": 156,
+      "rangeMax": 177,
+      "lifeMin": 9,
+      "lifeMax": 9,
+      "prefab": null
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L10_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L10_01.asset",
+      "blob": "7b57a636fdb1f030791cb352e0bd9d9f06d8a925",
+      "rangeMin": 163,
+      "rangeMax": 185,
+      "lifeMin": 10,
+      "lifeMax": 10,
+      "prefab": null
+    }
+  ],
+  "visuals": [
+    {
+      "sequence": 0.8,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_heavy_ai_projectile.prefab",
+      "sha256": "542fdde9023535695aa9dda04c9ffac60c2eb4cb40c12e0ab507e616f2c25d1b",
+      "guid": "e97a16b4fa99a4d019f47970ebb24f52",
+      "metaBlob": "5c74f4948048f6e3e4e0c4ab93a44a994907a2f7"
+    },
+    {
+      "sequence": 1,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_wave_ai_projectile.prefab",
+      "sha256": "55e9898f66103015bbf954f262d04814f711afe2f8c4c131ee164940e9ce1f2b",
+      "guid": "1032e87a32ec7412fb73ce80574f1371",
+      "metaBlob": "4a012d8b5f04a2c07a39b6afca5290fa3d046d05"
+    },
+    {
+      "sequence": 0.8,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_pulse_ai_projectile.prefab",
+      "sha256": "79521c6936275394eac5c4d874f89900dc8f590c86f56eca3a6302394d688941",
+      "guid": "22de86af9ca3243ba9ec115588d0b1ad",
+      "metaBlob": "cf4a6ac8cd9b56bfdfea82177ede9fc19e8f1116"
+    },
+    {
+      "sequence": 1,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_missile_ai_projectile.prefab",
+      "sha256": "aa3d76b0841d70d9357155134be6ad72c35b36b7c66088e01a01ef42aba43853",
+      "guid": "d388713af1af34ddeb251dbcac778793",
+      "metaBlob": "a80b4c002d1b6eaeff01484d3aefbcc2d8989570"
+    }
+  ],
+  "grabbers": {
+    "8": {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_grabber_advanced_L08_01.asset",
+      "blob": "41fab7d6a7a7e0bb09273e91acb4f41212573903",
+      "maximumRange": 400
+    },
+    "10": {
+      "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_grabber_advanced_L10_01.asset",
+      "blob": "2b7c23f2ec9591d2cbb2e831b6a1b76798b997d4",
+      "maximumRange": 480
+    }
+  }
+}
