@@ -1,0 +1,2582 @@
+{
+  "version": "v1.09",
+  "sourceRef": "3a691f6290b1070c571c6648a628e55b618a9c8b",
+  "sourceBlobs": {
+    "campaign_suffix_replay_v0_95.js": "034d7695c6928f4033585bead4c4695ebf0590d2",
+    "ranger_runtime_extension_v1_08_all.json": "1348bbcbf94ea881c98b9ec11bef1c0ad50b3533",
+    "campaign_v1_06_conditional_ranger_support.json": "b4410910a1eb2109e578b36ad2d1d03a5cd09ef4",
+    "campaign_v1_07a_provenance_bounds.json": "98e398321d4a1b0f4c9891340047eabc6d61d77d",
+    "death_loss_v0_8.js": "0a9b29f36d0bf8ac466b508cdc6bf02b93abc890",
+    "death_loss_inputs_v0_8.json": "21efeb32193b4e0612df9e6f36b3939078dbc662",
+    "mixed_sortie_v0_14.js": "8075e485cb761dff61b35630a91252f3d85f8f08",
+    "liberation_budget_v0_14.js": "355cd5c046fe710b4030a0af1db31749a5551155",
+    "trio_events_v0_11.js": "767c8d81237899d761ee5a429fe9a08809c5bd27",
+    "weapon_timeline_v0_9.js": "5a0a0a35b10b7664f4d13c8039809ff3fbe5a983",
+    "full_loot_v0_3.js": "7aa6646f9908b41d927a2581b5cb1fc3477340f7",
+    "timed_loot_campaign_v0_5.js": "37b3363bf95d6de557f84bc16422a974f0c74f8d",
+    "campaign_inputs_snapshot_v0_13.json": "eedb34522696c53637fd3c428f406e507c8f5b2b",
+    "player_typical_profile_snapshot_v0_11.json": "ce9611c0a4d4e7e501284dd5f448163ace5c70ee",
+    "engine_speed_snapshot_v0_10.json": "c3bb309e07d3c8d4015562abb98ef9cf9abc5791",
+    "level_garrisons_snapshot_v0_7.json": "2cb22bf90156554dfe0f85f2a2abdcee2901410c",
+    "loot_cargo_fit_v0_4.json": "f886833f01077daee3075c6aa389fa0c8a3ccd2b",
+    "retreat_price_fit_v0_6.json": "9afa42b69e7d5660d811449d6da482cf918fa39f",
+    "loot_source_snapshot_v0_3.json": "a87faab243815c150014d6ccae119ad2415adef2",
+    "integer_profile_snapshot_v0_2.json": "324d4dc12adf787e88db59cd8a6f1444c4ccb4ec",
+    "atomic_time_budget_v0_5.json": "5f582d83e0777e2df21f9bd08c79faa3877e8a0f",
+    "recovery_runtime_v0_95.json": "2417ff1416882ea64dae1b1283ff654279cf97ea",
+    "campaign_v1_08_replay_input_bundle.json": "1e7349e95d1508d4d79cdd292d10cba429398d2d"
+  },
+  "method": "Repeat v1.06 24 systems with same seeds, policy, combat and sale prices. Split sold items by source actor.enemy and kind. Seven aggregate fields per scenario match v1.06. Raw currency provenance not reconstructed. No VIP effect applied.",
+  "stats": [
+    {
+      "count": 1,
+      "systems": 12,
+      "sorties": 101,
+      "enemyGear": 1094732,
+      "allyGear": 2660900,
+      "enemyItems": 0,
+      "allyItems": 0,
+      "sales": 3755632,
+      "cash": 42522
+    },
+    {
+      "count": 3,
+      "systems": 12,
+      "sorties": 109,
+      "enemyGear": 1416960,
+      "allyGear": 1365330,
+      "enemyItems": 0,
+      "allyItems": 0,
+      "sales": 2782290,
+      "cash": 35858
+    }
+  ],
+  "rows": [
+    {
+      "count": 1,
+      "seed": 43,
+      "site": 29,
+      "level": 7,
+      "faction": "ai",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 4484,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 4484
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 4376,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 400,
+          "sales": 4376
+        },
+        {
+          "i": 2,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 39200,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 898,
+          "sales": 39200
+        },
+        {
+          "i": 3,
+          "breakdown": {
+            "enemyGear": 3032,
+            "allyGear": 19600,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 317,
+          "sales": 22632
+        },
+        {
+          "i": 4,
+          "breakdown": {
+            "enemyGear": 8033,
+            "allyGear": 29400,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 591,
+          "sales": 37433
+        },
+        {
+          "i": 5,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 22600,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 22600
+        },
+        {
+          "i": 6,
+          "breakdown": {
+            "enemyGear": 3711,
+            "allyGear": 12800,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 789,
+          "sales": 16511
+        },
+        {
+          "i": 7,
+          "breakdown": {
+            "enemyGear": 7595,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 7595
+        },
+        {
+          "i": 8,
+          "breakdown": {
+            "enemyGear": 13921,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 13921
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 404,
+      "site": 29,
+      "level": 7,
+      "faction": "ancient",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 4835,
+            "allyGear": 12080,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 352,
+          "sales": 16915
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 1886,
+            "allyGear": 12040,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 1171,
+          "sales": 13926
+        },
+        {
+          "i": 2,
+          "breakdown": {
+            "enemyGear": 8464,
+            "allyGear": 30340,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 203,
+          "sales": 38804
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 720,
+      "site": 29,
+      "level": 7,
+      "faction": "infected",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 39555,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 360,
+          "sales": 39555
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 412,
+      "site": 32,
+      "level": 8,
+      "faction": "ai",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 2774,
+            "allyGear": 27000,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 190,
+          "sales": 29774
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 15840,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 1363,
+          "sales": 15840
+        },
+        {
+          "i": 2,
+          "breakdown": {
+            "enemyGear": 18403,
+            "allyGear": 25600,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 44003
+        },
+        {
+          "i": 3,
+          "breakdown": {
+            "enemyGear": 7191,
+            "allyGear": 5760,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 12951
+        },
+        {
+          "i": 4,
+          "breakdown": {
+            "enemyGear": 7877,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 7877
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 412,
+      "site": 33,
+      "level": 8,
+      "faction": "ancient",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 29826,
+            "allyGear": 40720,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 495,
+          "sales": 70546
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 7760,
+            "allyGear": 26160,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 1502,
+          "sales": 33920
+        },
+        {
+          "i": 2,
+          "breakdown": {
+            "enemyGear": 7255,
+            "allyGear": 27920,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 1076,
+          "sales": 35175
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 412,
+      "site": 31,
+      "level": 8,
+      "faction": "infected",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 39837,
+            "allyGear": 12800,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 450,
+          "sales": 52637
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 29849,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 400,
+          "sales": 29849
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 417,
+      "site": 39,
+      "level": 9,
+      "faction": "ai",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 2342,
+            "allyGear": 55570,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 279,
+          "sales": 57912
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 85700,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 85700
+        },
+        {
+          "i": 2,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 22020,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 599,
+          "sales": 22020
+        },
+        {
+          "i": 3,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 16200,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 16200
+        },
+        {
+          "i": 4,
+          "breakdown": {
+            "enemyGear": 19569,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 880,
+          "sales": 19569
+        },
+        {
+          "i": 5,
+          "breakdown": {
+            "enemyGear": 6728,
+            "allyGear": 16900,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 674,
+          "sales": 23628
+        },
+        {
+          "i": 6,
+          "breakdown": {
+            "enemyGear": 5410,
+            "allyGear": 4700,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 10110
+        },
+        {
+          "i": 7,
+          "breakdown": {
+            "enemyGear": 21982,
+            "allyGear": 49330,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 480,
+          "sales": 71312
+        },
+        {
+          "i": 8,
+          "breakdown": {
+            "enemyGear": 1886,
+            "allyGear": 32400,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 556,
+          "sales": 34286
+        },
+        {
+          "i": 9,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 16200,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 108,
+          "sales": 16200
+        },
+        {
+          "i": 10,
+          "breakdown": {
+            "enemyGear": 12046,
+            "allyGear": 33130,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 115,
+          "sales": 45176
+        },
+        {
+          "i": 11,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 0
+        },
+        {
+          "i": 12,
+          "breakdown": {
+            "enemyGear": 15064,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 1218,
+          "sales": 15064
+        },
+        {
+          "i": 13,
+          "breakdown": {
+            "enemyGear": 37287,
+            "allyGear": 50450,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 87737
+        },
+        {
+          "i": 14,
+          "breakdown": {
+            "enemyGear": 16781,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 16781
+        },
+        {
+          "i": 15,
+          "breakdown": {
+            "enemyGear": 3774,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 480,
+          "sales": 3774
+        },
+        {
+          "i": 16,
+          "breakdown": {
+            "enemyGear": 5873,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 5873
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 5,
+      "site": 38,
+      "level": 9,
+      "faction": "ancient",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 6510,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 440,
+          "sales": 6510
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 16200,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 16200
+        },
+        {
+          "i": 2,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 50150,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 519,
+          "sales": 50150
+        },
+        {
+          "i": 3,
+          "breakdown": {
+            "enemyGear": 15348,
+            "allyGear": 50770,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 746,
+          "sales": 66118
+        },
+        {
+          "i": 4,
+          "breakdown": {
+            "enemyGear": 569,
+            "allyGear": 50270,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 1110,
+          "sales": 50839
+        },
+        {
+          "i": 5,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 21720,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 527,
+          "sales": 21720
+        },
+        {
+          "i": 6,
+          "breakdown": {
+            "enemyGear": 1138,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 1138
+        },
+        {
+          "i": 7,
+          "breakdown": {
+            "enemyGear": 3986,
+            "allyGear": 67320,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 254,
+          "sales": 71306
+        },
+        {
+          "i": 8,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 16200,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 16200
+        },
+        {
+          "i": 9,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 54040,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 54040
+        },
+        {
+          "i": 10,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 48600,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 142,
+          "sales": 48600
+        },
+        {
+          "i": 11,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 17170,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 718,
+          "sales": 17170
+        },
+        {
+          "i": 12,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 0
+        },
+        {
+          "i": 13,
+          "breakdown": {
+            "enemyGear": 569,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 480,
+          "sales": 569
+        },
+        {
+          "i": 14,
+          "breakdown": {
+            "enemyGear": 8731,
+            "allyGear": 32400,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 359,
+          "sales": 41131
+        },
+        {
+          "i": 15,
+          "breakdown": {
+            "enemyGear": 8729,
+            "allyGear": 33020,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 41749
+        },
+        {
+          "i": 16,
+          "breakdown": {
+            "enemyGear": 4942,
+            "allyGear": 700,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 359,
+          "sales": 5642
+        },
+        {
+          "i": 17,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 5520,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 1023,
+          "sales": 5520
+        },
+        {
+          "i": 18,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 65500,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 500,
+          "sales": 65500
+        },
+        {
+          "i": 19,
+          "breakdown": {
+            "enemyGear": 31929,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 480,
+          "sales": 31929
+        },
+        {
+          "i": 20,
+          "breakdown": {
+            "enemyGear": 20726,
+            "allyGear": 71520,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 1390,
+          "sales": 92246
+        },
+        {
+          "i": 21,
+          "breakdown": {
+            "enemyGear": 23442,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 480,
+          "sales": 23442
+        },
+        {
+          "i": 22,
+          "breakdown": {
+            "enemyGear": 6510,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 6510
+        },
+        {
+          "i": 23,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 0
+        },
+        {
+          "i": 24,
+          "breakdown": {
+            "enemyGear": 5310,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 5310
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 731,
+      "site": 39,
+      "level": 9,
+      "faction": "infected",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 56670,
+            "allyGear": 49720,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 1421,
+          "sales": 106390
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 51867,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 480,
+          "sales": 51867
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 702,
+      "site": 45,
+      "level": 10,
+      "faction": "ai",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 11098,
+            "allyGear": 23900,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 1110,
+          "sales": 34998
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 22330,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 164,
+          "sales": 22330
+        },
+        {
+          "i": 2,
+          "breakdown": {
+            "enemyGear": 18189,
+            "allyGear": 20750,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 115,
+          "sales": 38939
+        },
+        {
+          "i": 3,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 20000,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 20000
+        },
+        {
+          "i": 4,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 0
+        },
+        {
+          "i": 5,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 60000,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 1352,
+          "sales": 60000
+        },
+        {
+          "i": 6,
+          "breakdown": {
+            "enemyGear": 19434,
+            "allyGear": 24950,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 901,
+          "sales": 44384
+        },
+        {
+          "i": 7,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 40680,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 362,
+          "sales": 40680
+        },
+        {
+          "i": 8,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 41650,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 405,
+          "sales": 41650
+        },
+        {
+          "i": 9,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 102480,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 726,
+          "sales": 102480
+        },
+        {
+          "i": 10,
+          "breakdown": {
+            "enemyGear": 13664,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 480,
+          "sales": 13664
+        },
+        {
+          "i": 11,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 24650,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 459,
+          "sales": 24650
+        },
+        {
+          "i": 12,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 41430,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 41430
+        },
+        {
+          "i": 13,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 100000,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 710,
+          "sales": 100000
+        },
+        {
+          "i": 14,
+          "breakdown": {
+            "enemyGear": 9184,
+            "allyGear": 66230,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 911,
+          "sales": 75414
+        },
+        {
+          "i": 15,
+          "breakdown": {
+            "enemyGear": 3046,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 889,
+          "sales": 3046
+        },
+        {
+          "i": 16,
+          "breakdown": {
+            "enemyGear": 23134,
+            "allyGear": 46300,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 69434
+        },
+        {
+          "i": 17,
+          "breakdown": {
+            "enemyGear": 9677,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 9677
+        },
+        {
+          "i": 18,
+          "breakdown": {
+            "enemyGear": 3996,
+            "allyGear": 20000,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 729,
+          "sales": 23996
+        },
+        {
+          "i": 19,
+          "breakdown": {
+            "enemyGear": 45552,
+            "allyGear": 62330,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 406,
+          "sales": 107882
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 430,
+      "site": 45,
+      "level": 10,
+      "faction": "ancient",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 21250,
+            "allyGear": 23900,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 965,
+          "sales": 45150
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 11778,
+            "allyGear": 120680,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 302,
+          "sales": 132458
+        },
+        {
+          "i": 2,
+          "breakdown": {
+            "enemyGear": 3046,
+            "allyGear": 46270,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 520,
+          "sales": 49316
+        },
+        {
+          "i": 3,
+          "breakdown": {
+            "enemyGear": 12672,
+            "allyGear": 43900,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 56572
+        },
+        {
+          "i": 4,
+          "breakdown": {
+            "enemyGear": 14687,
+            "allyGear": 67240,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 754,
+          "sales": 81927
+        },
+        {
+          "i": 5,
+          "breakdown": {
+            "enemyGear": 1887,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 1887
+        },
+        {
+          "i": 6,
+          "breakdown": {
+            "enemyGear": 24091,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 520,
+          "sales": 24091
+        },
+        {
+          "i": 7,
+          "breakdown": {
+            "enemyGear": 14794,
+            "allyGear": 80000,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 94794
+        },
+        {
+          "i": 8,
+          "breakdown": {
+            "enemyGear": 15367,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 15367
+        },
+        {
+          "i": 9,
+          "breakdown": {
+            "enemyGear": 14686,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 14686
+        },
+        {
+          "i": 10,
+          "breakdown": {
+            "enemyGear": 4734,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 480,
+          "sales": 4734
+        }
+      ]
+    },
+    {
+      "count": 1,
+      "seed": 20,
+      "site": 45,
+      "level": 10,
+      "faction": "infected",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 64500,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 163,
+          "sales": 64500
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 72378,
+            "allyGear": 63450,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 1165,
+          "sales": 135828
+        },
+        {
+          "i": 2,
+          "breakdown": {
+            "enemyGear": 80006,
+            "allyGear": 40000,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 560,
+          "sales": 120006
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 43,
+      "site": 29,
+      "level": 7,
+      "faction": "ai",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 9143,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 360,
+          "sales": 9143
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 8100,
+            "allyGear": 10280,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 949,
+          "sales": 18380
+        },
+        {
+          "i": 2,
+          "breakdown": {
+            "enemyGear": 19535,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 1240,
+          "sales": 19535
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 404,
+      "site": 29,
+      "level": 7,
+      "faction": "ancient",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 15788,
+            "allyGear": 940,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 667,
+          "sales": 16728
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 18914,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 400,
+          "sales": 18914
+        },
+        {
+          "i": 2,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 0
+        },
+        {
+          "i": 3,
+          "breakdown": {
+            "enemyGear": 4203,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 4203
+        },
+        {
+          "i": 4,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 0
+        },
+        {
+          "i": 5,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 0
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 720,
+      "site": 29,
+      "level": 7,
+      "faction": "infected",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 41443,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 360,
+          "sales": 41443
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 412,
+      "site": 32,
+      "level": 8,
+      "faction": "ai",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 41080,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 659,
+          "sales": 41080
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 9833,
+            "allyGear": 26380,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 963,
+          "sales": 36213
+        },
+        {
+          "i": 2,
+          "breakdown": {
+            "enemyGear": 22188,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 480,
+          "sales": 22188
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 412,
+      "site": 33,
+      "level": 8,
+      "faction": "ancient",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 30796,
+            "allyGear": 78390,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 840,
+          "sales": 109186
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 18301,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 400,
+          "sales": 18301
+        },
+        {
+          "i": 2,
+          "breakdown": {
+            "enemyGear": 3417,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 3417
+        },
+        {
+          "i": 3,
+          "breakdown": {
+            "enemyGear": 12315,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 12315
+        },
+        {
+          "i": 4,
+          "breakdown": {
+            "enemyGear": 433,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 433
+        },
+        {
+          "i": 5,
+          "breakdown": {
+            "enemyGear": 3770,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 3770
+        },
+        {
+          "i": 6,
+          "breakdown": {
+            "enemyGear": 3617,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 400,
+          "sales": 3617
+        },
+        {
+          "i": 7,
+          "breakdown": {
+            "enemyGear": 1886,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 440,
+          "sales": 1886
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 412,
+      "site": 31,
+      "level": 8,
+      "faction": "infected",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 28754,
+            "allyGear": 68240,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 2615,
+          "sales": 96994
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 417,
+      "site": 39,
+      "level": 9,
+      "faction": "ai",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 15721,
+            "allyGear": 57140,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 845,
+          "sales": 72861
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 34631,
+            "allyGear": 100670,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 1891,
+          "sales": 135301
+        },
+        {
+          "i": 2,
+          "breakdown": {
+            "enemyGear": 53768,
+            "allyGear": 32400,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 1550,
+          "sales": 86168
+        },
+        {
+          "i": 3,
+          "breakdown": {
+            "enemyGear": 3195,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 3195
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 5,
+      "site": 38,
+      "level": 9,
+      "faction": "ancient",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 24098,
+            "allyGear": 36770,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 2458,
+          "sales": 60868
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 3046,
+            "allyGear": 20110,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 1083,
+          "sales": 23156
+        },
+        {
+          "i": 2,
+          "breakdown": {
+            "enemyGear": 10493,
+            "allyGear": 49570,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 1807,
+          "sales": 60063
+        },
+        {
+          "i": 3,
+          "breakdown": {
+            "enemyGear": 49667,
+            "allyGear": 16820,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 599,
+          "sales": 66487
+        },
+        {
+          "i": 4,
+          "breakdown": {
+            "enemyGear": 6621,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 6621
+        },
+        {
+          "i": 5,
+          "breakdown": {
+            "enemyGear": 5304,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 5304
+        },
+        {
+          "i": 6,
+          "breakdown": {
+            "enemyGear": 1138,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 1138
+        },
+        {
+          "i": 7,
+          "breakdown": {
+            "enemyGear": 20097,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 20097
+        },
+        {
+          "i": 8,
+          "breakdown": {
+            "enemyGear": 7104,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 520,
+          "sales": 7104
+        },
+        {
+          "i": 9,
+          "breakdown": {
+            "enemyGear": 13671,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 13671
+        },
+        {
+          "i": 10,
+          "breakdown": {
+            "enemyGear": 11841,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 11841
+        },
+        {
+          "i": 11,
+          "breakdown": {
+            "enemyGear": 2342,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 2342
+        },
+        {
+          "i": 12,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 0
+        },
+        {
+          "i": 13,
+          "breakdown": {
+            "enemyGear": 3424,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 3424
+        },
+        {
+          "i": 14,
+          "breakdown": {
+            "enemyGear": 6264,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 6264
+        },
+        {
+          "i": 15,
+          "breakdown": {
+            "enemyGear": 5695,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 5695
+        },
+        {
+          "i": 16,
+          "breakdown": {
+            "enemyGear": 1887,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 1887
+        },
+        {
+          "i": 17,
+          "breakdown": {
+            "enemyGear": 3774,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 3774
+        },
+        {
+          "i": 18,
+          "breakdown": {
+            "enemyGear": 26458,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 26458
+        },
+        {
+          "i": 19,
+          "breakdown": {
+            "enemyGear": 23412,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 23412
+        },
+        {
+          "i": 20,
+          "breakdown": {
+            "enemyGear": 26662,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 26662
+        },
+        {
+          "i": 21,
+          "breakdown": {
+            "enemyGear": 8052,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 8052
+        },
+        {
+          "i": 22,
+          "breakdown": {
+            "enemyGear": 6510,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 6510
+        },
+        {
+          "i": 23,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 0
+        },
+        {
+          "i": 24,
+          "breakdown": {
+            "enemyGear": 5310,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 5310
+        },
+        {
+          "i": 25,
+          "breakdown": {
+            "enemyGear": 1138,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 480,
+          "sales": 1138
+        },
+        {
+          "i": 26,
+          "breakdown": {
+            "enemyGear": 4165,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 4165
+        },
+        {
+          "i": 27,
+          "breakdown": {
+            "enemyGear": 5873,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 5873
+        },
+        {
+          "i": 28,
+          "breakdown": {
+            "enemyGear": 1138,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 480,
+          "sales": 1138
+        },
+        {
+          "i": 29,
+          "breakdown": {
+            "enemyGear": 9677,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 9677
+        },
+        {
+          "i": 30,
+          "breakdown": {
+            "enemyGear": 12927,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 12927
+        },
+        {
+          "i": 31,
+          "breakdown": {
+            "enemyGear": 15835,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 520,
+          "sales": 15835
+        },
+        {
+          "i": 32,
+          "breakdown": {
+            "enemyGear": 32345,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 32345
+        },
+        {
+          "i": 33,
+          "breakdown": {
+            "enemyGear": 9357,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 9357
+        },
+        {
+          "i": 34,
+          "breakdown": {
+            "enemyGear": 6967,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 6967
+        },
+        {
+          "i": 35,
+          "breakdown": {
+            "enemyGear": 6389,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 6389
+        },
+        {
+          "i": 36,
+          "breakdown": {
+            "enemyGear": 7972,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 7972
+        },
+        {
+          "i": 37,
+          "breakdown": {
+            "enemyGear": 9006,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 9006
+        },
+        {
+          "i": 38,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 0
+        },
+        {
+          "i": 39,
+          "breakdown": {
+            "enemyGear": 4734,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 4734
+        },
+        {
+          "i": 40,
+          "breakdown": {
+            "enemyGear": 13939,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 13939
+        },
+        {
+          "i": 41,
+          "breakdown": {
+            "enemyGear": 7783,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 7783
+        },
+        {
+          "i": 42,
+          "breakdown": {
+            "enemyGear": 3789,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 3789
+        },
+        {
+          "i": 43,
+          "breakdown": {
+            "enemyGear": 14210,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 520,
+          "sales": 14210
+        },
+        {
+          "i": 44,
+          "breakdown": {
+            "enemyGear": 5537,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 440,
+          "sales": 5537
+        },
+        {
+          "i": 45,
+          "breakdown": {
+            "enemyGear": 0,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 0
+        },
+        {
+          "i": 46,
+          "breakdown": {
+            "enemyGear": 912,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 912
+        },
+        {
+          "i": 47,
+          "breakdown": {
+            "enemyGear": 6442,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 6442
+        },
+        {
+          "i": 48,
+          "breakdown": {
+            "enemyGear": 9576,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 9576
+        },
+        {
+          "i": 49,
+          "breakdown": {
+            "enemyGear": 1887,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 1887
+        },
+        {
+          "i": 50,
+          "breakdown": {
+            "enemyGear": 10145,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 10145
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 731,
+      "site": 39,
+      "level": 9,
+      "faction": "infected",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 28918,
+            "allyGear": 107860,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 2903,
+          "sales": 136778
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 4555,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 4555
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 702,
+      "site": 45,
+      "level": 10,
+      "faction": "ai",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 30883,
+            "allyGear": 162440,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 977,
+          "sales": 193323
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 63675,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 63675
+        },
+        {
+          "i": 2,
+          "breakdown": {
+            "enemyGear": 8731,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 8731
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 430,
+      "site": 45,
+      "level": 10,
+      "faction": "ancient",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 23797,
+            "allyGear": 123900,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 474,
+          "sales": 147697
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 23355,
+            "allyGear": 83980,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 924,
+          "sales": 107335
+        },
+        {
+          "i": 2,
+          "breakdown": {
+            "enemyGear": 8052,
+            "allyGear": 47020,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 556,
+          "sales": 55072
+        },
+        {
+          "i": 3,
+          "breakdown": {
+            "enemyGear": 75881,
+            "allyGear": 145550,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 2434,
+          "sales": 221431
+        },
+        {
+          "i": 4,
+          "breakdown": {
+            "enemyGear": 13671,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 13671
+        },
+        {
+          "i": 5,
+          "breakdown": {
+            "enemyGear": 3046,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 3046
+        },
+        {
+          "i": 6,
+          "breakdown": {
+            "enemyGear": 16312,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 16312
+        },
+        {
+          "i": 7,
+          "breakdown": {
+            "enemyGear": 19631,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 19631
+        },
+        {
+          "i": 8,
+          "breakdown": {
+            "enemyGear": 10422,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 10422
+        },
+        {
+          "i": 9,
+          "breakdown": {
+            "enemyGear": 14686,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 14686
+        },
+        {
+          "i": 10,
+          "breakdown": {
+            "enemyGear": 4734,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 480,
+          "sales": 4734
+        },
+        {
+          "i": 11,
+          "breakdown": {
+            "enemyGear": 569,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 569
+        },
+        {
+          "i": 12,
+          "breakdown": {
+            "enemyGear": 4272,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 4272
+        },
+        {
+          "i": 13,
+          "breakdown": {
+            "enemyGear": 1887,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 480,
+          "sales": 1887
+        },
+        {
+          "i": 14,
+          "breakdown": {
+            "enemyGear": 19827,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 19827
+        },
+        {
+          "i": 15,
+          "breakdown": {
+            "enemyGear": 11775,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 11775
+        },
+        {
+          "i": 16,
+          "breakdown": {
+            "enemyGear": 6835,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 6835
+        },
+        {
+          "i": 17,
+          "breakdown": {
+            "enemyGear": 12184,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 520,
+          "sales": 12184
+        },
+        {
+          "i": 18,
+          "breakdown": {
+            "enemyGear": 7582,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 560,
+          "sales": 7582
+        },
+        {
+          "i": 19,
+          "breakdown": {
+            "enemyGear": 11778,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 11778
+        }
+      ]
+    },
+    {
+      "count": 3,
+      "seed": 20,
+      "site": 45,
+      "level": 10,
+      "faction": "infected",
+      "events": [
+        {
+          "i": 0,
+          "breakdown": {
+            "enemyGear": 61119,
+            "allyGear": 155790,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 1024,
+          "sales": 216909
+        },
+        {
+          "i": 1,
+          "breakdown": {
+            "enemyGear": 36139,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 36139
+        },
+        {
+          "i": 2,
+          "breakdown": {
+            "enemyGear": 7579,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 7579
+        },
+        {
+          "i": 3,
+          "breakdown": {
+            "enemyGear": 7783,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 7783
+        },
+        {
+          "i": 4,
+          "breakdown": {
+            "enemyGear": 3996,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 3996
+        },
+        {
+          "i": 5,
+          "breakdown": {
+            "enemyGear": 14418,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 0,
+          "sales": 14418
+        },
+        {
+          "i": 6,
+          "breakdown": {
+            "enemyGear": 24504,
+            "allyGear": 0,
+            "enemyItems": 0,
+            "allyItems": 0
+          },
+          "cash": 560,
+          "sales": 24504
+        }
+      ]
+    }
+  ]
+}
