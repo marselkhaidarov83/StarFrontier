@@ -1,0 +1,97 @@
+{
+  "version": "v1.12",
+  "sourceRef": "006e67a9519e6fc7c9f588384ef45ed8bedfa37d",
+  "sourceBlob": "6dd67e4ebf99430f24dda537ced8bdafcb4c373f",
+  "missionCode": {
+    "path": "Assets/_Project/Scripts/Core/Services/Mission/MissionService.Gameplay.cs",
+    "blob": "a54890651a1c1fca38d226f452e837b1db02d6c8",
+    "findings": "Personal kills tracked uniquely per encounter. ResolveBattle requires victory, current system and positive total personal kills; not necessarily one kill in last tactical sortie if encounter persists. Actual intersystem departure before victory fails mission. Do not equate every retreat with departure; model must distinguish them. Current actual reward config is a single deflator, so per-level values are diagnostic requirements only, not directly compatible with current asset."
+  },
+  "method": "For each level pool 9 correlated diagnostic scenarios; candidate per paid kill = ceil(total fuel+repair / total paid kills / 50)*50. Same trajectories, no behavioral response; no death costs in this sample. Compare coverage; no approved config changes. VIP sale base enemy gear only, raw cash excluded; VIP bonus on eligible mission rewards separate. Do not apply a VIP multiplier before overall campaign calibration.",
+  "levels": [
+    {
+      "level": 7,
+      "scenarios": 9,
+      "paid": 37,
+      "cost": 81546,
+      "candidate": 2250,
+      "perSystemRequiredMedian": 11079,
+      "max": 23798,
+      "currentReward": 42550,
+      "totalWait": 504,
+      "seconds": 3924,
+      "allCleared": true
+    },
+    {
+      "level": 8,
+      "scenarios": 9,
+      "paid": 25,
+      "cost": 160070,
+      "candidate": 6450,
+      "perSystemRequiredMedian": 13954,
+      "max": 43894,
+      "currentReward": 51250,
+      "totalWait": 2415,
+      "seconds": 7266,
+      "allCleared": true
+    },
+    {
+      "level": 9,
+      "scenarios": 9,
+      "paid": 9,
+      "cost": 309843,
+      "candidate": 34450,
+      "perSystemRequiredMedian": 21587,
+      "max": 80878,
+      "currentReward": 20700,
+      "totalWait": 24123,
+      "seconds": 40716,
+      "allCleared": true
+    },
+    {
+      "level": 10,
+      "scenarios": 9,
+      "paid": 9,
+      "cost": 259836,
+      "candidate": 28900,
+      "perSystemRequiredMedian": 17519,
+      "max": 65943,
+      "currentReward": 37800,
+      "totalWait": 13626,
+      "seconds": 23691,
+      "allCleared": true
+    }
+  ],
+  "scenarios": [
+    {
+      "mode": "min",
+      "newReward": 268650,
+      "cost": 284748,
+      "coverage": 0.9434658013401324,
+      "net": 2882115,
+      "netPerMinute": 6838.298797848782,
+      "systemsCovered": 6,
+      "waitShare": 0.5300142360012654
+    },
+    {
+      "mode": "mid",
+      "newReward": 270900,
+      "cost": 269239,
+      "coverage": 1.0061692399689495,
+      "net": 2939049,
+      "netPerMinute": 7085.460462873674,
+      "systemsCovered": 6,
+      "waitShare": 0.5379299260687882
+    },
+    {
+      "mode": "max",
+      "newReward": 275100,
+      "cost": 257308,
+      "coverage": 1.0691467035614906,
+      "net": 2932399,
+      "netPerMinute": 6921.204515951379,
+      "systemsCovered": 6,
+      "waitShare": 0.5458872585657527
+    }
+  ]
+}
