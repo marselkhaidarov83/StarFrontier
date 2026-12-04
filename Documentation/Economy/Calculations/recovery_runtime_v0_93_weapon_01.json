@@ -1,0 +1,155 @@
+{
+  "historicalRef": "70615a69b823efd1b912633f618cbabaca669a34",
+  "rows": [
+    {
+      "id": "weapon_common_laser_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L05_01.asset",
+      "blob": "84277d7653465f8796cc0bcf81234258ab6a9c52",
+      "rangeMin": 213,
+      "rangeMax": 236,
+      "lifeMin": 5,
+      "lifeMax": 5,
+      "prefab": null
+    },
+    {
+      "id": "weapon_common_laser_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L06_01.asset",
+      "blob": "93b89aa3e721519eefdc337eb3b440439afc9931",
+      "rangeMin": 225,
+      "rangeMax": 249,
+      "lifeMin": 6,
+      "lifeMax": 6,
+      "prefab": null
+    },
+    {
+      "id": "weapon_common_laser_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_laser_silver_L07_01.asset",
+      "blob": "d5dfa2143f7b23714b1a4ccdb38436dd3fb5ba6a",
+      "rangeMin": 237,
+      "rangeMax": 262,
+      "lifeMin": 7,
+      "lifeMax": 7,
+      "prefab": null
+    },
+    {
+      "id": "weapon_common_missile_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L05_01.asset",
+      "blob": "33d6dbaa3cc6010783bda94d1fd26fdc0e5b1fe1",
+      "rangeMin": 246,
+      "rangeMax": 272,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "28f12efcbfd6647aead263e7c312c118"
+    },
+    {
+      "id": "weapon_common_missile_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L06_01.asset",
+      "blob": "326fd3ad3063d6f0a379b63c383a98373166dc12",
+      "rangeMin": 260,
+      "rangeMax": 287,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "28f12efcbfd6647aead263e7c312c118"
+    },
+    {
+      "id": "weapon_common_missile_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_missile_silver_L07_01.asset",
+      "blob": "3ac7c620c918b5146266c00968e2be0349590a3b",
+      "rangeMin": 274,
+      "rangeMax": 302,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "28f12efcbfd6647aead263e7c312c118"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L05_01.asset",
+      "blob": "3f5f3fef30c76264be947a7e13c1ea9d3c77e71e",
+      "rangeMin": 179,
+      "rangeMax": 199,
+      "lifeMin": 6,
+      "lifeMax": 8,
+      "prefab": "7414ea9256f1a4e0fb2d16f01be6dff4"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L06_01.asset",
+      "blob": "e7578b4216e6fd3dceff9aa5c23b64f9bbd0de23",
+      "rangeMin": 189,
+      "rangeMax": 210,
+      "lifeMin": 7,
+      "lifeMax": 9,
+      "prefab": "7414ea9256f1a4e0fb2d16f01be6dff4"
+    },
+    {
+      "id": "weapon_common_pulse_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_pulse_silver_L07_01.asset",
+      "blob": "39642523acf270cde0cb5f4f732b282779fdc2db",
+      "rangeMin": 199,
+      "rangeMax": 221,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "7414ea9256f1a4e0fb2d16f01be6dff4"
+    },
+    {
+      "id": "weapon_common_plasma_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Common/weapon_common_plasma_silver_L07_01.asset",
+      "blob": "4bdee9fbcb4f351b4b860e0174be4e225f5ddcb9",
+      "rangeMin": 180,
+      "rangeMax": 201,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "b95df25f61bff4605a15bc220d987366"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L03_01.asset",
+      "blob": "bb4f066cd29eb52536624e5a8555cb2f4dd3cb38",
+      "rangeMin": 129,
+      "rangeMax": 145,
+      "lifeMin": 5,
+      "lifeMax": 7,
+      "prefab": "e040067878737458087d00f4605f2eb6"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L04_01.asset",
+      "blob": "629d778b280c0a32af84368948e36d6f0c9abb49",
+      "rangeMin": 137,
+      "rangeMax": 154,
+      "lifeMin": 6,
+      "lifeMax": 8,
+      "prefab": "e040067878737458087d00f4605f2eb6"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L05_01.asset",
+      "blob": "af41602af06bdfac3e564b526ea8b7d8a5e7e839",
+      "rangeMin": 145,
+      "rangeMax": 163,
+      "lifeMin": 7,
+      "lifeMax": 9,
+      "prefab": "e040067878737458087d00f4605f2eb6"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L06_01.asset",
+      "blob": "79e04cb68c6ff40669eaa591b24691d28e0a1275",
+      "rangeMin": 153,
+      "rangeMax": 172,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "e040067878737458087d00f4605f2eb6"
+    },
+    {
+      "id": "weapon_infected_acid_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_acid_silver_L07_01.asset",
+      "blob": "ad251c95a06896c931c3307be413aca6904b9029",
+      "rangeMin": 161,
+      "rangeMax": 181,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "e040067878737458087d00f4605f2eb6"
+    }
+  ]
+}
