@@ -1,0 +1,155 @@
+{
+  "historicalRef": "70615a69b823efd1b912633f618cbabaca669a34",
+  "rows": [
+    {
+      "id": "weapon_ancient_lance_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L05_01.asset",
+      "blob": "2196cbd78e07be229642822834aff95eeae62955",
+      "rangeMin": 310,
+      "rangeMax": 345,
+      "lifeMin": 5,
+      "lifeMax": 5,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L06_01.asset",
+      "blob": "09e30bf935bced93559948d49261d1d32362456e",
+      "rangeMin": 327,
+      "rangeMax": 364,
+      "lifeMin": 6,
+      "lifeMax": 6,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L07_01.asset",
+      "blob": "436ce115d4e7f642880ccae94b33f70df53fc7e5",
+      "rangeMin": 344,
+      "rangeMax": 383,
+      "lifeMin": 7,
+      "lifeMax": 7,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L08_01.asset",
+      "blob": "d4d85440d1baff252d28f8f0ddc10b3c58191925",
+      "rangeMin": 361,
+      "rangeMax": 402,
+      "lifeMin": 8,
+      "lifeMax": 8,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ancient_lance_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_lance_silver_L09_01.asset",
+      "blob": "11abd20c137f139fb70f3ffe733e58a426ce0a7a",
+      "rangeMin": 378,
+      "rangeMax": 421,
+      "lifeMin": 9,
+      "lifeMax": 9,
+      "prefab": null
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L05_01.asset",
+      "blob": "9eb18cfecaeca78a940ca55ea7975c01f7286987",
+      "rangeMin": 213,
+      "rangeMax": 236,
+      "lifeMin": 7,
+      "lifeMax": 9,
+      "prefab": "6bab1f27fa6184d5ca8475f0c53caf34"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L06_01.asset",
+      "blob": "6151571ab0b887203e3860d23769beb24785ab70",
+      "rangeMin": 225,
+      "rangeMax": 249,
+      "lifeMin": 8,
+      "lifeMax": 10,
+      "prefab": "6bab1f27fa6184d5ca8475f0c53caf34"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L07_01.asset",
+      "blob": "d52fb7ed90d91e5f03fd087fa3680545b24bf21c",
+      "rangeMin": 237,
+      "rangeMax": 262,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "6bab1f27fa6184d5ca8475f0c53caf34"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L08_01.asset",
+      "blob": "4fd6a3f2aee506ffaca5dd96fc077d22a400f346",
+      "rangeMin": 249,
+      "rangeMax": 275,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "6bab1f27fa6184d5ca8475f0c53caf34"
+    },
+    {
+      "id": "weapon_ancient_orb_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_orb_silver_L09_01.asset",
+      "blob": "3f4168a96d53311750af2a5096cfceaaeae9f3bc",
+      "rangeMin": 261,
+      "rangeMax": 288,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "6bab1f27fa6184d5ca8475f0c53caf34"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L05_01.asset",
+      "blob": "6af934fd1a8c7523ec07778846cd36f456940f87",
+      "rangeMin": 196,
+      "rangeMax": 218,
+      "lifeMin": 9,
+      "lifeMax": 11,
+      "prefab": "dc48edbe93b6a4864a4e894691561535"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L06_01.asset",
+      "blob": "6ddeb79cc395e811bba177e11f365074524ec7ae",
+      "rangeMin": 207,
+      "rangeMax": 230,
+      "lifeMin": 10,
+      "lifeMax": 12,
+      "prefab": "dc48edbe93b6a4864a4e894691561535"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L07_01.asset",
+      "blob": "99c14ce17c18cf690f8dd2df6cee9cdaf9ee3424",
+      "rangeMin": 218,
+      "rangeMax": 242,
+      "lifeMin": 11,
+      "lifeMax": 13,
+      "prefab": "dc48edbe93b6a4864a4e894691561535"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L08_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L08_01.asset",
+      "blob": "57da19f94e28fd8261baf5e8431b25b83c22dc4e",
+      "rangeMin": 229,
+      "rangeMax": 254,
+      "lifeMin": 12,
+      "lifeMax": 14,
+      "prefab": "dc48edbe93b6a4864a4e894691561535"
+    },
+    {
+      "id": "weapon_ancient_plasma_silver_L09_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Ancients/weapon_ancient_plasma_silver_L09_01.asset",
+      "blob": "a04d79c000f6a3ebaf2ee61e4503c0a0e96667ff",
+      "rangeMin": 240,
+      "rangeMax": 266,
+      "lifeMin": 13,
+      "lifeMax": 15,
+      "prefab": "dc48edbe93b6a4864a4e894691561535"
+    }
+  ]
+}
