@@ -1,0 +1,185 @@
+{
+  "historicalRef": "70615a69b823efd1b912633f618cbabaca669a34",
+  "rows": [
+    {
+      "id": "weapon_infected_tendril_silver_L03_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L03_01.asset",
+      "blob": "9c17f750c2d0bebe03704b013dde2281a04d89c2",
+      "rangeMin": 114,
+      "rangeMax": 129,
+      "lifeMin": 3,
+      "lifeMax": 3,
+      "prefab": null
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L04_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L04_01.asset",
+      "blob": "806bc25cc7e2bd05c039567b6ba0f570f37cf4d9",
+      "rangeMin": 121,
+      "rangeMax": 137,
+      "lifeMin": 4,
+      "lifeMax": 4,
+      "prefab": null
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L05_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L05_01.asset",
+      "blob": "9f36db857bfc3934693529dd2a14dfc5d5589a5d",
+      "rangeMin": 128,
+      "rangeMax": 145,
+      "lifeMin": 5,
+      "lifeMax": 5,
+      "prefab": null
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L06_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L06_01.asset",
+      "blob": "aba18e482622c815076f2b638a3acefde1c5de4f",
+      "rangeMin": 135,
+      "rangeMax": 153,
+      "lifeMin": 6,
+      "lifeMax": 6,
+      "prefab": null
+    },
+    {
+      "id": "weapon_infected_tendril_silver_L07_01",
+      "path": "Assets/_Project/Content/Configs/Weapons/Infected/weapon_infected_tendril_silver_L07_01.asset",
+      "blob": "96b9978766d581eb386b40fe01aab7ff00359b36",
+      "rangeMin": 142,
+      "rangeMax": 161,
+      "lifeMin": 7,
+      "lifeMax": 7,
+      "prefab": null
+    }
+  ],
+  "visuals": [
+    {
+      "sequence": 0.8,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_heavy_infected_projectile.prefab",
+      "sha256": "4397d3a3fe6e3e7765d380dc89f5a9ac861572548698daa388234cf3330e9c9c",
+      "guid": "e040067878737458087d00f4605f2eb6",
+      "metaBlob": "1475cdbb447c5a07233e4e03be80f6a454481a2a"
+    },
+    {
+      "sequence": 1,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_wave_infected_projectile.prefab",
+      "sha256": "a25acb3f5f0d4554e7a7d6423b87fa67ca3bf1d9bcd98796941577010213d6f0",
+      "guid": "45bf6bc7bf5424f0885b67548ba91563",
+      "metaBlob": "1b96b4af5b9295e83a3e8e1f633ea7b5832232a7"
+    },
+    {
+      "sequence": 0.8,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_pulse_infected_projectile.prefab",
+      "sha256": "7ae0c473969e7feb4f49afb99244f75de6dba49725bc21a09855d8be4751a6d6",
+      "guid": "b9230f1c5e5c94953bc6da3212a54613",
+      "metaBlob": "a474af42846ac9784ec4f8f7a82286ed0c9f4fbc"
+    },
+    {
+      "sequence": 1,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_missile_infected_projectile.prefab",
+      "sha256": "6c6f743f2ac4484e606172f68f577c389cb920a774bbd3d85186798f5974cf2d",
+      "guid": "04690933b887a42d0a1ea9740d0d17c4",
+      "metaBlob": "2cfaf66304ceded68242e5876d45afd66ea2d3d5"
+    },
+    {
+      "sequence": 1,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_missile_common_projectile.prefab",
+      "sha256": "37c77ad264ea500f7a61b5513ef5a53988d2a351d9fee501b19ec1696fbbbc0f",
+      "guid": "28f12efcbfd6647aead263e7c312c118",
+      "metaBlob": "8151790464b27d1df568820cf67ef28c252dcdd3"
+    },
+    {
+      "sequence": 1,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_wave_common_projectile.prefab",
+      "sha256": "c463800c9d7507a527fe01d91cf4bd31afc7b818700e290cc7a9b528f4c14704",
+      "guid": "28979e031533441a0bce52584bde5e6f",
+      "metaBlob": "70ef04c11977637e693719a1b509fc0f5cee821e"
+    },
+    {
+      "sequence": 0.8,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_pulse_common_projectile.prefab",
+      "sha256": "1c33db2b966a7bce3769ccf010f4a675568ce908cef6c2e9eef9e5356a95d59f",
+      "guid": "7414ea9256f1a4e0fb2d16f01be6dff4",
+      "metaBlob": "07428a22b877dbcf0aa427587e3f93e36af8ac82"
+    },
+    {
+      "sequence": 0.8,
+      "gap": 0.02,
+      "initial": 60,
+      "final": 220,
+      "arrival": 0.25,
+      "curve": 0.8,
+      "lane": 0.45,
+      "waveDuration": 0.8,
+      "path": "Assets/_Project/Prefabs/Weapon/PF_weapon_heavy_common_projectile.prefab",
+      "sha256": "7b4dad09230413c2d178fc5886279a9bef527464583d1058d290844ada84e5bc",
+      "guid": "b95df25f61bff4605a15bc220d987366",
+      "metaBlob": "b66e1758ea18b0c0439e4bc7658a115e88484637"
+    }
+  ],
+  "grabber": {
+    "path": "Assets/_Project/Content/Configs/Market/ShipEquipment/ship_grabber_advanced_L07_01.asset",
+    "blob": "e726090563fc4c4fc99bcd7e8ea5f8fa2c1f69e4",
+    "maximumRange": 360
+  },
+  "transition": {
+    "path": "Assets/_Project/Content/Configs/Population/NpcBehaviorScenarios/npc_behaviour_transition_matrix_2a.asset",
+    "blob": "c98b99a691a9c30fa125e3f4022458a45665f2cd",
+    "permitted": [
+      10,
+      22,
+      24,
+      25,
+      30
+    ]
+  }
+}
