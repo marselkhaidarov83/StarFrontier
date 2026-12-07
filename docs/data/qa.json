@@ -6,7 +6,43 @@
       "date": "2026-10-21",
       "sha": "5f4e19b788fcae8660b5f82702d831bb5e426f7a",
       "summary": "590/590 EditMode PASSED; Android smoke и UA подтверждены владельцем для спринтов 1–6.",
-      "limitations": "Performance/soak не подтверждён. Отдельный автоматический PlayMode прогон не подтверждён. Новые QA-записи не импортированы."
+      "limitations": "Performance/soak не подтверждён. Отдельный автоматический PlayMode прогон не подтверждён."
+    },
+    {
+      "id": "SF-DOC-QA-S07-06-20261030",
+      "date": "2026-10-30",
+      "summary": "2A-S07-06. В отдельном .NET/NUnit-прогоне ядра аналитики пройдено 27 из 27 тестов.",
+      "limitations": "Unity Test Runner, Android, доставка событий и пользовательская приёмка этим прогоном не подтверждены.",
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Docs/Analytics/S07-06_IMPLEMENTATION.md"
+    },
+    {
+      "id": "SF-DOC-QA-S08-06-20261102",
+      "date": "2026-11-02",
+      "summary": "2A-S08-06. В Editor.log подтверждены отдельные события первого игрового опыта и итоговый отчёт.",
+      "limitations": "Полный перечень событий, Android и проверка на итоговом SHA не подтверждены.",
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/S08_06_Work_End_2026-11-02.md"
+    },
+    {
+      "id": "SF-DOC-QA-S08-08-20261030",
+      "date": "2026-10-30",
+      "summary": "2A-S08-08. По результатам ручной проверки владельца внесены исправления.",
+      "limitations": "Повторная проверка после последних правок, итоговый UA, точный проверенный SHA и Android не подтверждены.",
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/S08_08_Work_End_2026-10-30.md"
+    },
+    {
+      "id": "SF-DOC-QA-S09-01-20261203",
+      "date": "2026-12-03",
+      "summary": "2A-S09-01. Владелец сообщил об успешной проверке декабрьских правок.",
+      "limitations": "Набор тестов, отчёт и SHA проверенной версии не указаны. В документе указан IMPLEMENTED_UNVERIFIED.",
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/S09_01_Work_Time_2026-11-11.md"
+    },
+    {
+      "id": "SF-DOC-QA-S11-09-20261204",
+      "date": "2026-12-04",
+      "sha": "7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb",
+      "summary": "2A-S11-09. Стартовый путь E01–E08 описан в карте реализации, код доступен в рабочей ветке.",
+      "limitations": "SHA указывает на код. После добавления E03–E08 компиляция, автоматические тесты, Play Mode и Android не запускались. Итоговый UA не подтверждён.",
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/SF_07_STARTING_PLAYER_PATH_2026-12-04.md"
     }
   ]
 }

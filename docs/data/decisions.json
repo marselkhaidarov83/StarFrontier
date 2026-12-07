@@ -10,6 +10,24 @@
       "id": "SF-DEC-0076",
       "date": "2026-10-22",
       "summary": "Исторический план двух платных выпусков и последующих доработок; 500 часов, резерв 100 часов. Не подтверждает выполнение."
+    },
+    {
+      "id": "SF-DOC-DEC-20261102-S08-06",
+      "date": "2026-11-02",
+      "summary": "2A-S08-06. Прогон на тестовом Android перенесён на проверку для CANONICAL_COMPLETE.",
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/S08_06_Work_End_2026-11-02.md"
+    },
+    {
+      "id": "SF-DOC-DEC-20261104-STATION-PAYMENT",
+      "date": "2026-11-04",
+      "summary": "Для оплаты строительства станции засчитывается общее количество астралитов всех видов.",
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/SF_04_ANY_ASTRALITE_PAYMENT_2026-11-04.md"
+    },
+    {
+      "id": "SF-DOC-DEC-20261204-RELEASE-ORDER",
+      "date": "2026-12-04",
+      "summary": "Согласована очередь 21 подэтапа объединённого выпуска в пяти пакетах. После публикации запланированы доработки полного прохождения.",
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/SF_02_CALENDAR_REPLAN_2026-12-04.md"
     }
   ]
 }

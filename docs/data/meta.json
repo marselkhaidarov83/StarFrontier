@@ -5,16 +5,21 @@
   "importDate": "2026-12-07",
   "baselineDate": "2026-10-22",
   "historicalEvidenceDate": "2026-10-21",
-  "statusCoverage": "Спринты 1–6 подтверждены на 21.10.2026. Спринты 7–12: статусы и новые сроки не импортированы из старого сайта.",
-  "migration": "Исходники и данные опубликованного Control Center v30 (b3e205c1) недоступны. Это новый сайт с документальным базовым планом, не копия прежнего сайта.",
+  "statusCoverage": "Формальные подтверждения S01–S06 взяты из базового среза. Для S07–S12 показаны сведения, найденные в документации. Пропуски в статусах и UA означают, что подтверждение отсутствует в источниках этого импорта.",
+  "migration": "Календарь и подтверждения восстановлены по проектной документации. История до пересчёта сохранена в базовом плане. Пустая дата означает, что у строки нет даты в календаре от 04.12.2026.",
   "forecast": {
     "date": "2026-12-04",
-    "source": "Предыдущий расчёт в рабочем чате; не подтверждён публикацией",
+    "source": "Пересчёт календаря от 04.12.2026",
     "openPrereleaseSubstages": 21,
     "estimatedHours": 197.5,
     "estimatedReady": "2027-02-05",
     "estimatedPublication": "2027-02-10",
-    "note": "Агрегированный прогноз; построчные сроки и состав не восстановлены. Не заменяет базовый календарь."
+    "note": "Расчёт при 25 ч в неделю и полном исходном остатке по оценкам пересчёта. Пауза 01–10.01.2027. Дата публикации зависит от модерации.",
+    "sourceUrl": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/SF_02_CALENDAR_REPLAN_2026-12-04.md",
+    "followupSubstages": 14,
+    "followupHours": 146,
+    "followupReady": "2027-03-24",
+    "totalHours": 343.5
   },
   "reserveHours": 100,
   "releaseGroups": [
@@ -45,5 +50,39 @@
     "SF_02A_PRODUCTION_BREAKDOWN_PLAN_v6.1_2026.10.22",
     "SF_04_DECISION_LOG_RELEASE_PLAN_v6.1_2026.10.22",
     "SF_06_QA_REGISTER_v6_2026.10.21"
+  ],
+  "documentLinks": [
+    {
+      "title": "Календарь от 04.12.2026",
+      "url": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/SF_02_CALENDAR_REPLAN_2026-12-04.md"
+    },
+    {
+      "title": "Рабочее время 2A-S09-01",
+      "url": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/S09_01_Work_Time_2026-11-11.md"
+    },
+    {
+      "title": "Рабочее время 2A-S08-06",
+      "url": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/S08_06_Work_End_2026-11-02.md"
+    },
+    {
+      "title": "Рабочее время 2A-S08-08",
+      "url": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/S08_08_Work_End_2026-10-30.md"
+    },
+    {
+      "title": "Рабочее время по балансу",
+      "url": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Economy/SF_ECONOMY_WORK_TIME.md"
+    },
+    {
+      "title": "Решение по астралитам",
+      "url": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/SF_04_ANY_ASTRALITE_PAYMENT_2026-11-04.md"
+    },
+    {
+      "title": "Стартовый путь игрока",
+      "url": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/SF_07_STARTING_PLAYER_PATH_2026-12-04.md"
+    },
+    {
+      "title": "Аналитика",
+      "url": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Docs/Analytics/S07-06_IMPLEMENTATION.md"
+    }
   ]
 }

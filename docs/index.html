@@ -7,8 +7,8 @@
 <div id="error" role="alert"></div><section id="maincontent" hidden>
 <div class="panel notice" id="notice"></div><div id="metrics" class="metrics"></div>
 <div class="panel"><h2>Подтверждённое завершение задач</h2><div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div><p id="coverage" class="muted"></p></div>
-<div class="groupcards" id="groups"></div>
-<div class="panel"><h2>Подэтапы и атомарные задачи</h2><div class="controls"><label>Поиск<input id="search" placeholder="ID или название" type="search"></label><label>Релизная группа<select id="group"><option value="">Все группы</option></select></label><label>Спринт<select id="sprint"><option value="">Все спринты</option></select></label><label>Статус<select id="status"><option value="">Все статусы</option><option value="UNKNOWN">Не подтверждён</option><option>CANONICAL_COMPLETE</option><option>VERIFIED_WORKING</option><option>IMPLEMENTED_UNVERIFIED</option><option>IN_PROGRESS</option><option>NOT_STARTED</option><option>BLOCKED</option><option>N/A</option></select></label><label>Сортировка<select id="sort"><option value="due">По сроку</option><option value="id">По ID</option><option value="hours">По бюджету</option></select></label></div><p class="muted" id="count"></p><div class="scroll"><table><thead><tr><th>ID / подэтап</th><th>Группа</th><th>Статус</th><th>UA</th><th>План, ч</th><th>Факт, ч</th><th>Базовый срок</th><th>Текущий срок</th><th>Задачи</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<section class="panel"><h2>Очередь по календарю от 04.12.2026</h2><div class="groupcards" id="packages"></div></section><div class="groupcards" id="groups"></div>
+<div class="panel"><h2>Подэтапы и атомарные задачи</h2><div class="controls"><label>Поиск<input id="search" placeholder="ID или название" type="search"></label><label>Пакет календаря<select id="package"><option value="">Все пакеты</option></select></label><label>Группа базового плана<select id="group"><option value="">Все группы</option></select></label><label>Спринт<select id="sprint"><option value="">Все спринты</option></select></label><label>Статус<select id="status"><option value="">Все статусы</option><option value="UNKNOWN">Не подтверждён</option><option>CANONICAL_COMPLETE</option><option>VERIFIED_WORKING</option><option>IMPLEMENTED_UNVERIFIED</option><option>IN_PROGRESS</option><option>NOT_STARTED</option><option>BLOCKED</option><option>N/A</option></select></label><label>Сортировка<select id="sort"><option value="current">По очереди выпуска</option><option value="due">По сроку</option><option value="id">По ID</option><option value="hours">По бюджету</option></select></label></div><p class="muted" id="count"></p><div class="scroll"><table><thead><tr><th>ID / подэтап</th><th>Пакет календаря</th><th>Статус</th><th>UA</th><th>Базовый план, ч</th><th>Прогноз остатка, ч</th><th>Учтено, ч</th><th>Базовый срок</th><th>Прогноз работ</th><th>Задачи</th></tr></thead><tbody id="rows"></tbody></table></div></div>
 <div class="split"><section class="panel"><h2>Последний расчёт календаря</h2><div id="forecast"></div></section><section class="panel"><h2>Фактические трудозатраты</h2><div id="logs"></div></section><section class="panel"><h2>Решения</h2><div id="decisions"></div></section><section class="panel"><h2>QA и приёмка</h2><div id="qa"></div></section></div><footer id="sources"></footer>
 </section></main>
 <script>
@@ -18,41 +18,58 @@ const fmt=x=>x==null?'—':Number(x).toLocaleString('ru-RU',{maximumFractionDigi
 const date=x=>x?x.split('-').reverse().join('.'):'—';
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=String(text);if(cls)e.className=cls;return e};
 const append=(e,...children)=>{e.append(...children);return e};
+const sourceLink=(url,label='Источник')=>{const link=el('a',label);link.href=url;return link};
 let D=null;
 const status=x=>x||'Не подтверждён';
 const sum=(a,f)=>a.reduce((n,x)=>n+(f(x)||0),0);
 const completed=x=>x.status==='CANONICAL_COMPLETE';
 const factFor=id=>{const a=D.logs.entries.filter(x=>x.substage===id);return a.length?sum(a,x=>x.hours):null};
 function renderRows(){
- const q=$('search').value.toLocaleLowerCase('ru').trim(),g=$('group').value,sp=$('sprint').value,st=$('status').value,sort=$('sort').value;
- const a=D.schedule.substages.filter(x=>(g===''||String(x.group)===g)&&(sp===''||x.id.slice(0,6)===sp)&&(st===''||(x.status||'UNKNOWN')===st)&&(!q||(x.id+' '+x.title).toLocaleLowerCase('ru').includes(q)||D.tasks.tasks.some(t=>t.substage===x.id&&(t.id+' '+(t.title||'')).toLocaleLowerCase('ru').includes(q))));
- a.sort((x,y)=>sort==='id'?x.id.localeCompare(y.id):sort==='hours'?(y.plannedHours||0)-(x.plannedHours||0):((x.currentDue||x.baselineDue||'9999').localeCompare(y.currentDue||y.baselineDue||'9999')||x.id.localeCompare(y.id)));
+ const q=$('search').value.toLocaleLowerCase('ru').trim(),g=$('group').value,sp=$('sprint').value,st=$('status').value,sort=$('sort').value,pkg=$('package').value;
+ const a=D.schedule.substages.filter(x=>(pkg===''||x.currentPackage===pkg)&&(g===''||String(x.group)===g)&&(sp===''||x.id.slice(0,6)===sp)&&(st===''||(x.status||'UNKNOWN')===st)&&(!q||(x.id+' '+x.title).toLocaleLowerCase('ru').includes(q)||D.tasks.tasks.some(t=>t.substage===x.id&&(t.id+' '+(t.title||'')).toLocaleLowerCase('ru').includes(q))));
+ a.sort((x,y)=>sort==='current'?((x.currentOrder??Infinity)-(y.currentOrder??Infinity)||x.id.localeCompare(y.id)):sort==='id'?x.id.localeCompare(y.id):sort==='hours'?(y.plannedHours||0)-(x.plannedHours||0):((x.currentDue||x.baselineDue||'9999').localeCompare(y.currentDue||y.baselineDue||'9999')||x.id.localeCompare(y.id)));
  $('count').textContent='Показано '+a.length+' из '+D.schedule.substages.length+' подэтапов';
  const body=$('rows');body.replaceChildren();
  for(const x of a){
   const ts=D.tasks.tasks.filter(t=>t.substage===x.id),tr=el('tr');
-  append(tr,append(el('td'),el('strong',x.id),el('div',x.title)),el('td',D.meta.releaseGroups.find(z=>z.id===x.group)?.title||'—'),append(el('td'),el('span',status(x.status),'tag '+(completed(x)?'done':x.status?'':'unknown'))),el('td',x.ua||'—'),el('td',fmt(x.plannedHours),'num'),el('td',fmt(factFor(x.id)),'num'),el('td',date(x.baselineDue),'num'),el('td',date(x.currentDue),'num'));
-  const de=el('details'),ul=el('ul');append(de,el('summary',ts.filter(completed).length+'/'+ts.length+' подтверждено'));
-  for(const t of ts){const li=el('li');append(li,el('strong',t.id+' · '+status(t.status)),el('div',(t.title||'Название не импортировано')+' · '+fmt(t.plannedHours)+' ч'));ul.append(li)}de.append(ul);tr.append(append(el('td'),de));body.append(tr)
+  append(tr,append(el('td'),el('strong',x.id),el('div',x.title)),el('td',x.currentPackage||'—'),append(el('td'),el('span',status(x.status),'tag '+(completed(x)?'done':x.status?'':'unknown'))),el('td',x.ua||'—'),el('td',fmt(x.plannedHours),'num'),el('td',fmt(x.remainingHours),'num'),el('td',fmt(factFor(x.id)),'num'),el('td',date(x.baselineDue),'num'),el('td',x.currentDue?date(x.currentStart)+' – '+date(x.currentDue):'—','num'));
+  const de=el('details'),ul=el('ul');append(de,el('summary',ts.length?ts.filter(completed).length+'/'+ts.length+' подтверждено':'Задачи отсутствуют в источнике'));
+  for(const t of ts){const li=el('li');append(li,el('strong',t.id+' · '+status(t.status)),el('div',(t.title||'Название не импортировано')+' · '+fmt(t.plannedHours)+' ч'));ul.append(li)}de.append(ul);const evidence=D.qa.entries.find(q=>q.id===x.evidence);if(evidence?.source)de.append(sourceLink(evidence.source,'Подтверждение'));tr.append(append(el('td'),de));body.append(tr)
  }
 }
 function render(){
  const m=D.meta,ts=D.tasks.tasks,ss=D.schedule.substages,done=ts.filter(completed).length,unknown=ts.filter(t=>!t.status).length;
  $('stamp').textContent='Импорт '+date(m.importDate)+' · базовый план '+date(m.baselineDate);
- $('notice').replaceChildren(el('strong','Миграция: неполный актуальный срез'),el('p',m.migration),el('p',m.statusCoverage+' Базовые сроки — исторический план, не текущие обязательства.'));
- const metrics=[['Подэтапы',ss.length],['Задачи',ts.length],['Подтверждено',done],['Статус не подтверждён',unknown],['Базовый план S07–S12, ч',fmt(sum(ss,x=>x.plannedHours))],['Факт, ч',D.logs.entries.length?fmt(sum(D.logs.entries,x=>x.hours)):'Нет данных']];
+ $('notice').replaceChildren(el('strong','Покрытие проектных данных'),el('p',m.migration),el('p',m.statusCoverage+' Базовые сроки — исторический план, не текущие обязательства.'));
+ const metrics=[['Подэтапы',ss.length],['Задачи',ts.length],['Подтверждено',done],['Статус не подтверждён',unknown],['Базовый план S07–S12, ч',fmt(sum(ss,x=>x.plannedHours))],['Учтено по журналам, ч',D.logs.entries.length?fmt(sum(D.logs.entries,x=>x.hours)):'Нет данных']];
  $('metrics').replaceChildren(...metrics.map(([k,v])=>append(el('div',null,'metric'),el('strong',v),el('span',k))));
  const pct=ts.length?100*done/ts.length:0;$('progress').firstElementChild.style.width=pct+'%';$('progress').setAttribute('aria-valuenow',pct.toFixed(1));$('coverage').textContent=fmt(pct)+'% — нижняя граница подтверждённого завершения импортированных задач; это не оценка актуальной готовности проекта.';
  $('groups').replaceChildren(...m.releaseGroups.map(g=>{const rows=ss.filter(x=>x.group===g.id);return append(el('article',null,'panel'),el('h3',g.title),el('b',rows.length+' подэтапов'),el('p',g.id?fmt(sum(rows,x=>x.plannedHours))+' ч · базовый срок '+date(g.baselineDue):'Подтверждено: '+rows.filter(completed).length),el('small','Статус не подтверждён: '+rows.filter(x=>!x.status).length))}));
- const previousGroup=$('group').value,previousSprint=$('sprint').value;
+ const byPackage=new Map();
+ for(const x of ss.filter(x=>x.currentOrder).sort((a,b)=>a.currentOrder-b.currentOrder)){
+  if(!byPackage.has(x.currentPackage))byPackage.set(x.currentPackage,[]);
+  byPackage.get(x.currentPackage).push(x);
+ }
+ $('packages').replaceChildren(...Array.from(byPackage,([title,rows])=>append(el('article',null,'panel'),el('h3',title),el('b',rows.length+' подэтапов'),el('p',fmt(sum(rows,x=>x.remainingHours))+' ч · завершение '+date(rows[rows.length-1].currentDue)))));
+ const previousGroup=$('group').value,previousSprint=$('sprint').value,previousPackage=$('package').value;
+ $('package').replaceChildren(new Option('Все пакеты',''),...Array.from(byPackage.keys(),name=>new Option(name,name)));
+ $('package').value=previousPackage;
  $('group').replaceChildren(new Option('Все группы',''),...m.releaseGroups.map(x=>new Option(x.title,String(x.id))));
  $('sprint').replaceChildren(new Option('Все спринты',''),...[...new Set(ss.map(x=>x.id.slice(0,6)))].sort().map(x=>new Option(x,x)));
  $('group').value=previousGroup;$('sprint').value=previousSprint;
- const f=m.forecast;$('forecast').replaceChildren(el('p',f.source),el('strong',f.openPrereleaseSubstages+' подэтап · '+fmt(f.estimatedHours)+' ч'),el('p','Прогноз готовности '+date(f.estimatedReady)+' · публикации '+date(f.estimatedPublication)),el('small',f.note+' Резерв исходного плана: '+fmt(m.reserveHours)+' ч.'));
- $('logs').replaceChildren(...(D.logs.entries.length?D.logs.entries.map(x=>el('p',date(x.date)+' · '+x.substage+' · '+fmt(x.hours)+' ч')):[el('p','Журнал факта не импортирован. Пустое значение не означает нулевые трудозатраты.')]));
- $('decisions').replaceChildren(...D.decisions.entries.map(x=>append(el('div'),el('strong',x.id+' · '+date(x.date)),el('p',x.summary))));
- $('qa').replaceChildren(...D.qa.entries.map(x=>append(el('div'),el('strong',x.id),el('p',x.summary),el('small',x.limitations))));
- $('sources').textContent='Источники: '+m.sources.join(' · ');renderRows();
+ const f=m.forecast;
+ $('forecast').replaceChildren(
+  append(el('p'),sourceLink(f.sourceUrl,f.source)),
+  el('strong','Объединённый выпуск · '+f.openPrereleaseSubstages+' подэтап · '+fmt(f.estimatedHours)+' ч'),
+  el('p','Работы до '+date(f.estimatedReady)+' · прогноз публикации '+date(f.estimatedPublication)),
+  el('p','Полное прохождение · '+f.followupSubstages+' подэтапов · '+fmt(f.followupHours)+' ч · до '+date(f.followupReady)),
+  el('p','Всего '+fmt(f.totalHours)+' ч. Резерв '+fmt(m.reserveHours)+' ч учитывается отдельно.'),
+  el('small',f.note));
+ $('logs').replaceChildren(el('p',D.logs.coverage,'muted'),...D.logs.entries.map(x=>append(el('div'),el('p',date(x.date)+' · '+(x.substage||'Баланс экономики и боя')+' · '+fmt(x.hours)+' ч'),append(el('small'),sourceLink(x.source,x.kind)))));
+ $('decisions').replaceChildren(...D.decisions.entries.map(x=>append(el('div'),el('strong',x.id+' · '+date(x.date)),el('p',x.summary),...(x.source?[sourceLink(x.source)]:[]))));
+ $('qa').replaceChildren(...D.qa.entries.map(x=>append(el('div'),el('strong',x.id),el('p',x.summary),el('small',x.limitations),...(x.source?[append(el('p'),sourceLink(x.source))]:[]))));
+ $('sources').replaceChildren(el('p','Исторические источники: '+m.sources.join(' · ')),append(el('ul'),...m.documentLinks.map(x=>append(el('li'),sourceLink(x.url,x.title)))));
+ renderRows();
 }
 async function load(){
  $('error').textContent='';$('refresh').disabled=true;
@@ -60,6 +77,6 @@ async function load(){
  catch(e){$('error').textContent='Не удалось загрузить данные. '+e.message+'; предыдущий отображённый срез может быть устаревшим.'}
  finally{$('refresh').disabled=false}
 }
-for(const id of ['search','group','sprint','status','sort'])$(id).addEventListener('input',()=>{if(D)renderRows()});
+for(const id of ['search','package','group','sprint','status','sort'])$(id).addEventListener('input',()=>{if(D)renderRows()});
 $('refresh').addEventListener('click',load);load();
 </script></body></html>

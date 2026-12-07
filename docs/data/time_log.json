@@ -1,5 +1,123 @@
 {
   "schemaVersion": 1,
-  "entries": [],
-  "coverage": "История фактических трудозатрат старого сайта не импортирована; отсутствие записей не означает нулевой факт."
+  "entries": [
+    {
+      "id": "SF-DOC-TIME-S08-08-1",
+      "date": "2026-10-29",
+      "substage": "2A-S08-08",
+      "hours": 0.5619444444444445,
+      "durationSeconds": 2023,
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/S08_08_Work_End_2026-10-30.md",
+      "kind": "Интервал восстановлен по отметкам чата, включая возможное ожидание"
+    },
+    {
+      "id": "SF-DOC-TIME-S08-06-1",
+      "date": "2026-10-30",
+      "substage": "2A-S08-06",
+      "hours": 0.44027777777777777,
+      "durationSeconds": 1585,
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/S08_06_Work_End_2026-11-02.md",
+      "kind": "Интервал восстановлен по отметкам чата, включая возможное ожидание"
+    },
+    {
+      "id": "SF-DOC-TIME-S08-08-2",
+      "date": "2026-10-30",
+      "substage": "2A-S08-08",
+      "hours": 2.5016666666666665,
+      "durationSeconds": 9006,
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/S08_08_Work_End_2026-10-30.md",
+      "kind": "Интервал восстановлен по отметкам чата, включая возможное ожидание"
+    },
+    {
+      "id": "SF-DOC-TIME-S08-06-2",
+      "date": "2026-11-02",
+      "substage": "2A-S08-06",
+      "hours": 0.09444444444444444,
+      "durationSeconds": 340,
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/S08_06_Work_End_2026-11-02.md",
+      "kind": "Интервал восстановлен по отметкам чата, включая возможное ожидание"
+    },
+    {
+      "id": "SF-DOC-TIME-S09-01-1",
+      "date": "2026-11-09",
+      "substage": "2A-S09-01",
+      "hours": 2.6666666666666665,
+      "durationSeconds": 9600,
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/S09_01_Work_Time_2026-11-11.md",
+      "kind": "Интервал указан владельцем"
+    },
+    {
+      "id": "SF-DOC-TIME-S09-01-2",
+      "date": "2026-11-10",
+      "substage": "2A-S09-01",
+      "hours": 4.5,
+      "durationSeconds": 16200,
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/S09_01_Work_Time_2026-11-11.md",
+      "kind": "Интервал указан владельцем"
+    },
+    {
+      "id": "SF-DOC-TIME-S09-01-3",
+      "date": "2026-11-11",
+      "substage": "2A-S09-01",
+      "hours": 0.5,
+      "durationSeconds": 1800,
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/S09_01_Work_Time_2026-11-11.md",
+      "kind": "Интервал указан владельцем"
+    },
+    {
+      "id": "SF-DOC-TIME-S09-01-4",
+      "date": "2026-11-11",
+      "substage": "2A-S09-01",
+      "hours": 0.5,
+      "durationSeconds": 1800,
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/S09_01_Work_Time_2026-11-11.md",
+      "kind": "Интервал указан владельцем"
+    },
+    {
+      "id": "SF-DOC-TIME-S09-01-5",
+      "date": "2026-11-12",
+      "substage": "2A-S09-01",
+      "hours": 3,
+      "durationSeconds": 10800,
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/S09_01_Work_Time_2026-11-11.md",
+      "kind": "Интервал указан владельцем"
+    },
+    {
+      "id": "SF-DOC-TIME-S09-01-6",
+      "date": "2026-11-13",
+      "substage": "2A-S09-01",
+      "hours": 0.8333333333333334,
+      "durationSeconds": 3000,
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/S09_01_Work_Time_2026-11-11.md",
+      "kind": "Интервал указан владельцем"
+    },
+    {
+      "id": "SF-DOC-TIME-ECONOMY-1",
+      "date": "2026-11-24",
+      "substage": null,
+      "hours": 0.9166666666666666,
+      "durationSeconds": 3300,
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Economy/SF_ECONOMY_WORK_TIME.md",
+      "kind": "Интервал указан владельцем"
+    },
+    {
+      "id": "SF-DOC-TIME-ECONOMY-2",
+      "date": "2026-11-24",
+      "substage": null,
+      "hours": 1.9166666666666667,
+      "durationSeconds": 6900,
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Economy/SF_ECONOMY_WORK_TIME.md",
+      "kind": "Интервал указан владельцем"
+    },
+    {
+      "id": "SF-DOC-TIME-S09-01-7",
+      "date": "2026-12-03",
+      "substage": "2A-S09-01",
+      "hours": 2.4166666666666665,
+      "durationSeconds": 8700,
+      "source": "https://github.com/marselkhaidarov83/StarFrontier/blob/7e3c79432005cd9dbcc9440f6c4e5964dcb06bcb/Documentation/Stage2A/S09_01_Work_Time_2026-11-11.md",
+      "kind": "Интервал восстановлен по отметкам чата, включая возможное ожидание"
+    }
+  ],
+  "coverage": "В журнале показаны только интервалы из перечисленных источников. Баланс экономики и боя учтён в журнале без привязки к конкретному подэтапу."
 }
