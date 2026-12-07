@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>STAR FRONTIER · Control Center</title>
+<style>
+:root{color-scheme:dark;--bg:#08111e;--panel:#101d2d;--line:#25394f;--muted:#a3b5ca;--ink:#eef5ff;--cyan:#76dcf4;--green:#73dab0;--amber:#f6cb83}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#19334b 0,transparent 50%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1450px;padding:32px 24px;margin:auto}header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}h1{font-size:clamp(28px,5vw,45px);line-height:1.05;margin:6px 0 12px;letter-spacing:-.04em}h2{font-size:20px;margin:0 0 14px}p{margin:8px 0}a{color:var(--cyan)}small,.muted{color:var(--muted)}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;font-weight:700}.panel,.metric{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0}.metric strong{display:block;font-size:29px;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.metric span{color:var(--muted);font-size:13px}.notice{border-left:3px solid var(--amber);margin:18px 0}.groupcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin:18px 0}.groupcards h3{margin:0 0 8px;font-size:16px}.groupcards b{font-size:22px}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0;align-items:end}label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px}input,select,button{background:#0b1524;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}input{min-width:220px}button{cursor:pointer}button:hover,button:focus{border-color:var(--cyan)}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:880px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;color:var(--muted);font-weight:600}td.num{white-space:nowrap;font-variant-numeric:tabular-nums}.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:3px 6px;max-width:180px;overflow-wrap:anywhere}.done{color:var(--green)}.unknown{color:var(--amber)}details summary{cursor:pointer;color:var(--cyan)}details ul{margin:10px 0;padding-left:18px}details li{margin:8px 0;color:var(--muted)}.progress{height:8px;background:#263648;border-radius:20px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:var(--green)}footer{margin-top:22px;color:var(--muted);font-size:13px}.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:18px}#error{white-space:pre-wrap;color:var(--amber)}@media(max-width:600px){main{padding:20px 12px}.panel{padding:12px}input{min-width:0;width:100%}label{flex:1;min-width:120px}} 
+</style></head>
+<body><main><header><div><div class="eyebrow">STAR FRONTIER / STAGE 2A</div><h1>Control Center</h1><p class="muted" id="stamp">Загрузка данных…</p></div><div><button id="refresh" type="button">Обновить данные</button> <a href="https://github.com/marselkhaidarov83/StarFrontier/commits/control-center/docs/">История GitHub</a></div></header>
+<div id="error" role="alert"></div><section id="maincontent" hidden>
+<div class="panel notice" id="notice"></div><div id="metrics" class="metrics"></div>
+<div class="panel"><h2>Подтверждённое завершение задач</h2><div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div><p id="coverage" class="muted"></p></div>
+<div class="groupcards" id="groups"></div>
+<div class="panel"><h2>Подэтапы и атомарные задачи</h2><div class="controls"><label>Поиск<input id="search" placeholder="ID или название" type="search"></label><label>Релизная группа<select id="group"><option value="">Все группы</option></select></label><label>Спринт<select id="sprint"><option value="">Все спринты</option></select></label><label>Статус<select id="status"><option value="">Все статусы</option><option value="UNKNOWN">Не подтверждён</option><option>CANONICAL_COMPLETE</option><option>VERIFIED_WORKING</option><option>IMPLEMENTED_UNVERIFIED</option><option>IN_PROGRESS</option><option>NOT_STARTED</option><option>BLOCKED</option><option>N/A</option></select></label><label>Сортировка<select id="sort"><option value="due">По сроку</option><option value="id">По ID</option><option value="hours">По бюджету</option></select></label></div><p class="muted" id="count"></p><div class="scroll"><table><thead><tr><th>ID / подэтап</th><th>Группа</th><th>Статус</th><th>UA</th><th>План, ч</th><th>Факт, ч</th><th>Базовый срок</th><th>Текущий срок</th><th>Задачи</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<div class="split"><section class="panel"><h2>Последний расчёт календаря</h2><div id="forecast"></div></section><section class="panel"><h2>Фактические трудозатраты</h2><div id="logs"></div></section><section class="panel"><h2>Решения</h2><div id="decisions"></div></section><section class="panel"><h2>QA и приёмка</h2><div id="qa"></div></section></div><footer id="sources"></footer>
+</section></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=x=>x==null?'—':Number(x).toLocaleString('ru-RU',{maximumFractionDigits:2});
+const date=x=>x?x.split('-').reverse().join('.'):'—';
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=String(text);if(cls)e.className=cls;return e};
+const append=(e,...children)=>{e.append(...children);return e};
+let D=null;
+const status=x=>x||'Не подтверждён';
+const sum=(a,f)=>a.reduce((n,x)=>n+(f(x)||0),0);
+const completed=x=>x.status==='CANONICAL_COMPLETE';
+const factFor=id=>{const a=D.logs.entries.filter(x=>x.substage===id);return a.length?sum(a,x=>x.hours):null};
+function renderRows(){
+ const q=$('search').value.toLocaleLowerCase('ru').trim(),g=$('group').value,sp=$('sprint').value,st=$('status').value,sort=$('sort').value;
+ const a=D.schedule.substages.filter(x=>(g===''||String(x.group)===g)&&(sp===''||x.id.slice(0,6)===sp)&&(st===''||(x.status||'UNKNOWN')===st)&&(!q||(x.id+' '+x.title).toLocaleLowerCase('ru').includes(q)||D.tasks.tasks.some(t=>t.substage===x.id&&(t.id+' '+(t.title||'')).toLocaleLowerCase('ru').includes(q))));
+ a.sort((x,y)=>sort==='id'?x.id.localeCompare(y.id):sort==='hours'?(y.plannedHours||0)-(x.plannedHours||0):((x.currentDue||x.baselineDue||'9999').localeCompare(y.currentDue||y.baselineDue||'9999')||x.id.localeCompare(y.id)));
+ $('count').textContent='Показано '+a.length+' из '+D.schedule.substages.length+' подэтапов';
+ const body=$('rows');body.replaceChildren();
+ for(const x of a){
+  const ts=D.tasks.tasks.filter(t=>t.substage===x.id),tr=el('tr');
+  append(tr,append(el('td'),el('strong',x.id),el('div',x.title)),el('td',D.meta.releaseGroups.find(z=>z.id===x.group)?.title||'—'),append(el('td'),el('span',status(x.status),'tag '+(completed(x)?'done':x.status?'':'unknown'))),el('td',x.ua||'—'),el('td',fmt(x.plannedHours),'num'),el('td',fmt(factFor(x.id)),'num'),el('td',date(x.baselineDue),'num'),el('td',date(x.currentDue),'num'));
+  const de=el('details'),ul=el('ul');append(de,el('summary',ts.filter(completed).length+'/'+ts.length+' подтверждено'));
+  for(const t of ts){const li=el('li');append(li,el('strong',t.id+' · '+status(t.status)),el('div',(t.title||'Название не импортировано')+' · '+fmt(t.plannedHours)+' ч'));ul.append(li)}de.append(ul);tr.append(append(el('td'),de));body.append(tr)
+ }
+}
+function render(){
+ const m=D.meta,ts=D.tasks.tasks,ss=D.schedule.substages,done=ts.filter(completed).length,unknown=ts.filter(t=>!t.status).length;
+ $('stamp').textContent='Импорт '+date(m.importDate)+' · базовый план '+date(m.baselineDate);
+ $('notice').replaceChildren(el('strong','Миграция: неполный актуальный срез'),el('p',m.migration),el('p',m.statusCoverage+' Базовые сроки — исторический план, не текущие обязательства.'));
+ const metrics=[['Подэтапы',ss.length],['Задачи',ts.length],['Подтверждено',done],['Статус не подтверждён',unknown],['Базовый план S07–S12, ч',fmt(sum(ss,x=>x.plannedHours))],['Факт, ч',D.logs.entries.length?fmt(sum(D.logs.entries,x=>x.hours)):'Нет данных']];
+ $('metrics').replaceChildren(...metrics.map(([k,v])=>append(el('div',null,'metric'),el('strong',v),el('span',k))));
+ const pct=ts.length?100*done/ts.length:0;$('progress').firstElementChild.style.width=pct+'%';$('progress').setAttribute('aria-valuenow',pct.toFixed(1));$('coverage').textContent=fmt(pct)+'% — нижняя граница подтверждённого завершения импортированных задач; это не оценка актуальной готовности проекта.';
+ $('groups').replaceChildren(...m.releaseGroups.map(g=>{const rows=ss.filter(x=>x.group===g.id);return append(el('article',null,'panel'),el('h3',g.title),el('b',rows.length+' подэтапов'),el('p',g.id?fmt(sum(rows,x=>x.plannedHours))+' ч · базовый срок '+date(g.baselineDue):'Подтверждено: '+rows.filter(completed).length),el('small','Статус не подтверждён: '+rows.filter(x=>!x.status).length))}));
+ const previousGroup=$('group').value,previousSprint=$('sprint').value;
+ $('group').replaceChildren(new Option('Все группы',''),...m.releaseGroups.map(x=>new Option(x.title,String(x.id))));
+ $('sprint').replaceChildren(new Option('Все спринты',''),...[...new Set(ss.map(x=>x.id.slice(0,6)))].sort().map(x=>new Option(x,x)));
+ $('group').value=previousGroup;$('sprint').value=previousSprint;
+ const f=m.forecast;$('forecast').replaceChildren(el('p',f.source),el('strong',f.openPrereleaseSubstages+' подэтап · '+fmt(f.estimatedHours)+' ч'),el('p','Прогноз готовности '+date(f.estimatedReady)+' · публикации '+date(f.estimatedPublication)),el('small',f.note+' Резерв исходного плана: '+fmt(m.reserveHours)+' ч.'));
+ $('logs').replaceChildren(...(D.logs.entries.length?D.logs.entries.map(x=>el('p',date(x.date)+' · '+x.substage+' · '+fmt(x.hours)+' ч')):[el('p','Журнал факта не импортирован. Пустое значение не означает нулевые трудозатраты.')]));
+ $('decisions').replaceChildren(...D.decisions.entries.map(x=>append(el('div'),el('strong',x.id+' · '+date(x.date)),el('p',x.summary))));
+ $('qa').replaceChildren(...D.qa.entries.map(x=>append(el('div'),el('strong',x.id),el('p',x.summary),el('small',x.limitations))));
+ $('sources').textContent='Источники: '+m.sources.join(' · ');renderRows();
+}
+async function load(){
+ $('error').textContent='';$('refresh').disabled=true;
+ try{const names=['meta','schedule','tasks','time_log','decisions','qa'];const a=await Promise.all(names.map(async n=>{const r=await fetch('./data/'+n+'.json',{cache:'no-store'});if(!r.ok)throw Error(n+': HTTP '+r.status);return r.json()}));D={meta:a[0],schedule:a[1],tasks:a[2],logs:a[3],decisions:a[4],qa:a[5]};render();$('maincontent').hidden=false}
+ catch(e){$('error').textContent='Не удалось загрузить данные. '+e.message+'; предыдущий отображённый срез может быть устаревшим.'}
+ finally{$('refresh').disabled=false}
+}
+for(const id of ['search','group','sprint','status','sort'])$(id).addEventListener('input',()=>{if(D)renderRows()});
+$('refresh').addEventListener('click',load);load();
+</script></body></html>

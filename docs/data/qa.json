@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "SF-QA-S01-S06-CANONICAL-20261021",
+      "date": "2026-10-21",
+      "sha": "5f4e19b788fcae8660b5f82702d831bb5e426f7a",
+      "summary": "590/590 EditMode PASSED; Android smoke и UA подтверждены владельцем для спринтов 1–6.",
+      "limitations": "Performance/soak не подтверждён. Отдельный автоматический PlayMode прогон не подтверждён. Новые QA-записи не импортированы."
+    }
+  ]
+}

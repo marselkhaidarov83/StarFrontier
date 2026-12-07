@@ -1,0 +1,5189 @@
+{
+  "schemaVersion": 1,
+  "tasks": [
+    {
+      "id": "2A-S01-01-T01",
+      "substage": "2A-S01-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-01-T02",
+      "substage": "2A-S01-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-01-T03",
+      "substage": "2A-S01-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-01-T04",
+      "substage": "2A-S01-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-01-T05",
+      "substage": "2A-S01-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-01-T06",
+      "substage": "2A-S01-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-01-T07",
+      "substage": "2A-S01-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-01-T08",
+      "substage": "2A-S01-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-01-T09",
+      "substage": "2A-S01-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-01-T10",
+      "substage": "2A-S01-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-01-T11",
+      "substage": "2A-S01-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-01-T12",
+      "substage": "2A-S01-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-02-T01",
+      "substage": "2A-S01-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-02-T02",
+      "substage": "2A-S01-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-02-T03",
+      "substage": "2A-S01-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-02-T04",
+      "substage": "2A-S01-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-02-T05",
+      "substage": "2A-S01-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-02-T06",
+      "substage": "2A-S01-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-02-T07",
+      "substage": "2A-S01-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-02-T08",
+      "substage": "2A-S01-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-02-T09",
+      "substage": "2A-S01-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-02-T10",
+      "substage": "2A-S01-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-02-T11",
+      "substage": "2A-S01-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-02-T12",
+      "substage": "2A-S01-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-03-T01",
+      "substage": "2A-S01-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-03-T02",
+      "substage": "2A-S01-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-03-T03",
+      "substage": "2A-S01-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-03-T04",
+      "substage": "2A-S01-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-03-T05",
+      "substage": "2A-S01-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-03-T06",
+      "substage": "2A-S01-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-03-T07",
+      "substage": "2A-S01-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-03-T08",
+      "substage": "2A-S01-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-03-T09",
+      "substage": "2A-S01-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-03-T10",
+      "substage": "2A-S01-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-03-T11",
+      "substage": "2A-S01-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-03-T12",
+      "substage": "2A-S01-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-03-T13",
+      "substage": "2A-S01-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-03-T14",
+      "substage": "2A-S01-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-04-T01",
+      "substage": "2A-S01-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-04-T02",
+      "substage": "2A-S01-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-04-T03",
+      "substage": "2A-S01-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-04-T04",
+      "substage": "2A-S01-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-04-T05",
+      "substage": "2A-S01-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-04-T06",
+      "substage": "2A-S01-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-04-T07",
+      "substage": "2A-S01-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-04-T08",
+      "substage": "2A-S01-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-04-T09",
+      "substage": "2A-S01-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-04-T10",
+      "substage": "2A-S01-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-04-T11",
+      "substage": "2A-S01-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-04-T12",
+      "substage": "2A-S01-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-05-T01",
+      "substage": "2A-S01-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-05-T02",
+      "substage": "2A-S01-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-05-T03",
+      "substage": "2A-S01-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-05-T04",
+      "substage": "2A-S01-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-05-T05",
+      "substage": "2A-S01-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-05-T06",
+      "substage": "2A-S01-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-05-T07",
+      "substage": "2A-S01-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-05-T08",
+      "substage": "2A-S01-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-05-T09",
+      "substage": "2A-S01-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-05-T10",
+      "substage": "2A-S01-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-05-T11",
+      "substage": "2A-S01-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S01-05-T12",
+      "substage": "2A-S01-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-01-T01",
+      "substage": "2A-S02-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-01-T02",
+      "substage": "2A-S02-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-01-T03",
+      "substage": "2A-S02-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-01-T04",
+      "substage": "2A-S02-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-01-T05",
+      "substage": "2A-S02-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-01-T06",
+      "substage": "2A-S02-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-01-T07",
+      "substage": "2A-S02-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-01-T08",
+      "substage": "2A-S02-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-01-T09",
+      "substage": "2A-S02-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-01-T10",
+      "substage": "2A-S02-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-01-T11",
+      "substage": "2A-S02-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-01-T12",
+      "substage": "2A-S02-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-01-T13",
+      "substage": "2A-S02-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-02-T01",
+      "substage": "2A-S02-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-02-T02",
+      "substage": "2A-S02-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-02-T03",
+      "substage": "2A-S02-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-02-T04",
+      "substage": "2A-S02-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-02-T05",
+      "substage": "2A-S02-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-02-T06",
+      "substage": "2A-S02-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-02-T07",
+      "substage": "2A-S02-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-02-T08",
+      "substage": "2A-S02-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-02-T09",
+      "substage": "2A-S02-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-02-T10",
+      "substage": "2A-S02-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-02-T11",
+      "substage": "2A-S02-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-02-T12",
+      "substage": "2A-S02-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-02-T13",
+      "substage": "2A-S02-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-02-T14",
+      "substage": "2A-S02-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-03-T01",
+      "substage": "2A-S02-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-03-T02",
+      "substage": "2A-S02-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-03-T03",
+      "substage": "2A-S02-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-03-T04",
+      "substage": "2A-S02-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-03-T05",
+      "substage": "2A-S02-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-03-T06",
+      "substage": "2A-S02-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-03-T07",
+      "substage": "2A-S02-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-03-T08",
+      "substage": "2A-S02-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-03-T09",
+      "substage": "2A-S02-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-03-T10",
+      "substage": "2A-S02-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-03-T11",
+      "substage": "2A-S02-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-03-T12",
+      "substage": "2A-S02-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-03-T13",
+      "substage": "2A-S02-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-03-T14",
+      "substage": "2A-S02-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-03-T15",
+      "substage": "2A-S02-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-03-P01",
+      "substage": "2A-S02-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-03-P02",
+      "substage": "2A-S02-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-04-T01",
+      "substage": "2A-S02-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-04-T02",
+      "substage": "2A-S02-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-04-T03",
+      "substage": "2A-S02-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-04-T04",
+      "substage": "2A-S02-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-04-T05",
+      "substage": "2A-S02-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-04-T06",
+      "substage": "2A-S02-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-04-T07",
+      "substage": "2A-S02-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-04-T08",
+      "substage": "2A-S02-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-04-T09",
+      "substage": "2A-S02-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-04-T10",
+      "substage": "2A-S02-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-04-T11",
+      "substage": "2A-S02-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-04-T12",
+      "substage": "2A-S02-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-04-T13",
+      "substage": "2A-S02-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-04-T14",
+      "substage": "2A-S02-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-04-T15",
+      "substage": "2A-S02-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-04-T16",
+      "substage": "2A-S02-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-04-T17",
+      "substage": "2A-S02-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-04-T18",
+      "substage": "2A-S02-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-05-T01",
+      "substage": "2A-S02-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-05-T02",
+      "substage": "2A-S02-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-05-T03",
+      "substage": "2A-S02-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-05-T04",
+      "substage": "2A-S02-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-05-T05",
+      "substage": "2A-S02-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-05-T06",
+      "substage": "2A-S02-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-05-T07",
+      "substage": "2A-S02-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-05-T08",
+      "substage": "2A-S02-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-05-T09",
+      "substage": "2A-S02-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-05-T10",
+      "substage": "2A-S02-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-05-T11",
+      "substage": "2A-S02-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S02-05-T12",
+      "substage": "2A-S02-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T01",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T02",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T03",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T04",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T05",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T06",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T07",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T08",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T09",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T10",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T11",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T12",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T13",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T14",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T15",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T16",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T17",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T18",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T19",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T20",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-01-T21",
+      "substage": "2A-S03-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-02-T01",
+      "substage": "2A-S03-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-02-T02",
+      "substage": "2A-S03-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-02-T03",
+      "substage": "2A-S03-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-02-T04",
+      "substage": "2A-S03-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-02-T05",
+      "substage": "2A-S03-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-02-T06",
+      "substage": "2A-S03-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-02-T07",
+      "substage": "2A-S03-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-02-T08",
+      "substage": "2A-S03-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-02-T09",
+      "substage": "2A-S03-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-02-T10",
+      "substage": "2A-S03-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-02-T11",
+      "substage": "2A-S03-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-02-T12",
+      "substage": "2A-S03-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-02-T13",
+      "substage": "2A-S03-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-02-T14",
+      "substage": "2A-S03-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-02-T15",
+      "substage": "2A-S03-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-02-T16",
+      "substage": "2A-S03-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-02-T17",
+      "substage": "2A-S03-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-02-T18",
+      "substage": "2A-S03-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-03-T01",
+      "substage": "2A-S03-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-03-T02",
+      "substage": "2A-S03-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-03-T03",
+      "substage": "2A-S03-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-03-T04",
+      "substage": "2A-S03-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-03-T05",
+      "substage": "2A-S03-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-03-T06",
+      "substage": "2A-S03-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-03-T07",
+      "substage": "2A-S03-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-03-T08",
+      "substage": "2A-S03-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-03-T09",
+      "substage": "2A-S03-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-03-T10",
+      "substage": "2A-S03-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-03-T11",
+      "substage": "2A-S03-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-03-T12",
+      "substage": "2A-S03-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-03-T13",
+      "substage": "2A-S03-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-03-T14",
+      "substage": "2A-S03-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-04-T01",
+      "substage": "2A-S03-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-04-T02",
+      "substage": "2A-S03-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-04-T03",
+      "substage": "2A-S03-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-04-T04",
+      "substage": "2A-S03-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-04-T05",
+      "substage": "2A-S03-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-04-T06",
+      "substage": "2A-S03-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-04-T07",
+      "substage": "2A-S03-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-04-T08",
+      "substage": "2A-S03-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-04-T09",
+      "substage": "2A-S03-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-04-T10",
+      "substage": "2A-S03-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-04-T11",
+      "substage": "2A-S03-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-04-T12",
+      "substage": "2A-S03-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-04-T13",
+      "substage": "2A-S03-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-04-T14",
+      "substage": "2A-S03-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-04-T15",
+      "substage": "2A-S03-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-04-T16",
+      "substage": "2A-S03-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-04-T17",
+      "substage": "2A-S03-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-04-T18",
+      "substage": "2A-S03-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T01",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T02",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T03",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T04",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T05",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T06",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T07",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T08",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T09",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T10",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T11",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T12",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T13",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T14",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T15",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T16",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T17",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T18",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T19",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T20",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S03-05-T21",
+      "substage": "2A-S03-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-01-T01",
+      "substage": "2A-S04-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-01-T02",
+      "substage": "2A-S04-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-01-T03",
+      "substage": "2A-S04-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-01-T04",
+      "substage": "2A-S04-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-01-T05",
+      "substage": "2A-S04-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-01-T06",
+      "substage": "2A-S04-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-01-T07",
+      "substage": "2A-S04-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-01-T08",
+      "substage": "2A-S04-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-02-T01",
+      "substage": "2A-S04-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-02-T02",
+      "substage": "2A-S04-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-02-T03",
+      "substage": "2A-S04-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-02-T04",
+      "substage": "2A-S04-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-02-T05",
+      "substage": "2A-S04-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-02-T06",
+      "substage": "2A-S04-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-02-T07",
+      "substage": "2A-S04-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-02-T08",
+      "substage": "2A-S04-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-03-T01",
+      "substage": "2A-S04-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-03-T02",
+      "substage": "2A-S04-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-03-T03",
+      "substage": "2A-S04-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-03-T04",
+      "substage": "2A-S04-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-03-T05",
+      "substage": "2A-S04-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-03-T06",
+      "substage": "2A-S04-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-03-T07",
+      "substage": "2A-S04-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-03-T08",
+      "substage": "2A-S04-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-03-T09",
+      "substage": "2A-S04-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-03-T10",
+      "substage": "2A-S04-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-03-T11",
+      "substage": "2A-S04-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-03-T12",
+      "substage": "2A-S04-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-03-T13",
+      "substage": "2A-S04-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-04-T01",
+      "substage": "2A-S04-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-04-T02",
+      "substage": "2A-S04-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-04-T03",
+      "substage": "2A-S04-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-04-T04",
+      "substage": "2A-S04-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-04-T05",
+      "substage": "2A-S04-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-04-T06",
+      "substage": "2A-S04-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-04-T07",
+      "substage": "2A-S04-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-04-T08",
+      "substage": "2A-S04-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-05-T01",
+      "substage": "2A-S04-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-05-T02",
+      "substage": "2A-S04-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-05-T03",
+      "substage": "2A-S04-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-05-T04",
+      "substage": "2A-S04-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-05-T05",
+      "substage": "2A-S04-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-05-T06",
+      "substage": "2A-S04-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-05-T07",
+      "substage": "2A-S04-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S04-05-T08",
+      "substage": "2A-S04-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-01-T01",
+      "substage": "2A-S05-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-01-T02",
+      "substage": "2A-S05-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-01-T03",
+      "substage": "2A-S05-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-01-T04",
+      "substage": "2A-S05-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-01-T05",
+      "substage": "2A-S05-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-01-T06",
+      "substage": "2A-S05-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-01-T07",
+      "substage": "2A-S05-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-01-T08",
+      "substage": "2A-S05-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-01-P01",
+      "substage": "2A-S05-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-01-P02",
+      "substage": "2A-S05-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-02-T01",
+      "substage": "2A-S05-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-02-T02",
+      "substage": "2A-S05-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-02-T03",
+      "substage": "2A-S05-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-02-T04",
+      "substage": "2A-S05-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-02-T05",
+      "substage": "2A-S05-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-02-T06",
+      "substage": "2A-S05-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-02-T07",
+      "substage": "2A-S05-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-02-T08",
+      "substage": "2A-S05-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-02-P01",
+      "substage": "2A-S05-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-02-P02",
+      "substage": "2A-S05-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-03-T01",
+      "substage": "2A-S05-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-03-T02",
+      "substage": "2A-S05-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-03-T03",
+      "substage": "2A-S05-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-03-T04",
+      "substage": "2A-S05-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-03-T05",
+      "substage": "2A-S05-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-03-T06",
+      "substage": "2A-S05-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-03-T07",
+      "substage": "2A-S05-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-03-T08",
+      "substage": "2A-S05-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-04-T01",
+      "substage": "2A-S05-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-04-T02",
+      "substage": "2A-S05-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-04-T03",
+      "substage": "2A-S05-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-04-T04",
+      "substage": "2A-S05-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-04-T05",
+      "substage": "2A-S05-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-04-T06",
+      "substage": "2A-S05-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-04-T07",
+      "substage": "2A-S05-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-04-T08",
+      "substage": "2A-S05-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-04-T09",
+      "substage": "2A-S05-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-05-T01",
+      "substage": "2A-S05-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-05-T02",
+      "substage": "2A-S05-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-05-T03",
+      "substage": "2A-S05-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-05-T04",
+      "substage": "2A-S05-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-05-T05",
+      "substage": "2A-S05-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-05-T06",
+      "substage": "2A-S05-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-05-T07",
+      "substage": "2A-S05-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S05-05-T08",
+      "substage": "2A-S05-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-01-T01",
+      "substage": "2A-S06-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-01-T02",
+      "substage": "2A-S06-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-01-T03",
+      "substage": "2A-S06-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-01-T04",
+      "substage": "2A-S06-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-01-T05",
+      "substage": "2A-S06-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-01-T06",
+      "substage": "2A-S06-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-01-T07",
+      "substage": "2A-S06-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-01-T08",
+      "substage": "2A-S06-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-01-P01",
+      "substage": "2A-S06-01",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-02-T01",
+      "substage": "2A-S06-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-02-T02",
+      "substage": "2A-S06-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-02-T03",
+      "substage": "2A-S06-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-02-T04",
+      "substage": "2A-S06-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-02-T05",
+      "substage": "2A-S06-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-02-T06",
+      "substage": "2A-S06-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-02-T07",
+      "substage": "2A-S06-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-02-T08",
+      "substage": "2A-S06-02",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-03-T01",
+      "substage": "2A-S06-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-03-T02",
+      "substage": "2A-S06-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-03-T03",
+      "substage": "2A-S06-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-03-T04",
+      "substage": "2A-S06-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-03-T05",
+      "substage": "2A-S06-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-03-T06",
+      "substage": "2A-S06-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-03-T07",
+      "substage": "2A-S06-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-03-T08",
+      "substage": "2A-S06-03",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-04-T01",
+      "substage": "2A-S06-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-04-T02",
+      "substage": "2A-S06-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-04-T03",
+      "substage": "2A-S06-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-04-T04",
+      "substage": "2A-S06-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-04-T05",
+      "substage": "2A-S06-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-04-T06",
+      "substage": "2A-S06-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-04-T07",
+      "substage": "2A-S06-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-04-T08",
+      "substage": "2A-S06-04",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-05-T01",
+      "substage": "2A-S06-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-05-T02",
+      "substage": "2A-S06-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-05-T03",
+      "substage": "2A-S06-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-05-T04",
+      "substage": "2A-S06-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-05-T05",
+      "substage": "2A-S06-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-05-T06",
+      "substage": "2A-S06-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-05-T07",
+      "substage": "2A-S06-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S06-05-T08",
+      "substage": "2A-S06-05",
+      "title": null,
+      "plannedHours": null,
+      "status": "CANONICAL_COMPLETE",
+      "ua": "PASSED",
+      "evidence": "SF-QA-S01-S06-CANONICAL-20261021"
+    },
+    {
+      "id": "2A-S07-06-T01",
+      "substage": "2A-S07-06",
+      "title": "Определить словарь событий: действие, результат, причина отказа, стадия прохождения и контекст экономики.",
+      "plannedHours": 1.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-06-T02",
+      "substage": "2A-S07-06",
+      "title": "Выбрать приёмник аналитики и подключить отправку реальных событий из Android-сборки.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-06-T03",
+      "substage": "2A-S07-06",
+      "title": "Передавать анонимный идентификатор установки, сессию, версию сборки и версию баланса; отделять тестовые данные.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-06-T04",
+      "substage": "2A-S07-06",
+      "title": "Реализовать ограниченную очередь событий без сети, повторную доставку и защиту от дублирования.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-06-T05",
+      "substage": "2A-S07-06",
+      "title": "Проверить путь события от игры до отчёта, настройки сбора данных и отсутствие личных данных в параметрах.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-01-T01",
+      "substage": "2A-S08-01",
+      "title": "Согласовать существующие состояния и генерацию миссий с новым набором из пяти типов, сохранив совместимость старых записей.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-01-T02",
+      "substage": "2A-S08-01",
+      "title": "Исправить принятие миссии: убрать лишний спавн пиратов и гарантировать восстановление режима сохранения при ошибке.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-01-T03",
+      "substage": "2A-S08-01",
+      "title": "Реализовать однозначные переходы завершения, провала, отмены и истечения срока.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-01-T04",
+      "substage": "2A-S08-01",
+      "title": "Проверить и довести сохранение миссий и выданных наград; добавить пересчёт новых условий после загрузки.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-02-T01",
+      "substage": "2A-S08-02",
+      "title": "Доработать существующую доставку: фактический груз, его потеря и корректная сдача на целевой планете.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-02-T02",
+      "substage": "2A-S08-02",
+      "title": "Доработать существующую разведку: доступность цели и надёжное подтверждение обнаружения.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-02-T03",
+      "substage": "2A-S08-02",
+      "title": "Реализовать защиту объекта или системы: период защиты, угрозы, условия успеха и провала.",
+      "plannedHours": 4,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-02-T04",
+      "substage": "2A-S08-02",
+      "title": "Реализовать освобождение: связь с владельцем системы и корректное завершение при участии игрока или союзных NPC.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-02-T05",
+      "substage": "2A-S08-02",
+      "title": "Реализовать миссию поиска маршрута: выдать цель, принять обнаружение перехода и завершить задание.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-03-T01",
+      "substage": "2A-S08-03",
+      "title": "Расширить существующий RewardService: настройки наград и надёжная защита от повторной выдачи после загрузки.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-03-T02",
+      "substage": "2A-S08-03",
+      "title": "Связать результаты миссий с уже существующими изменениями безопасности и снабжения; влияние новых уровней станций проверить в расширенной версии.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-03-T03",
+      "substage": "2A-S08-03",
+      "title": "Подготовить шаблоны миссий всех пяти типов, включая тексты целей и вариантов завершения.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-06-T01",
+      "substage": "2A-S08-06",
+      "title": "Записывать первый вылет, переход, бой, принятие и завершение миссии, сбор лута и улучшение.",
+      "plannedHours": 1.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-06-T02",
+      "substage": "2A-S08-06",
+      "title": "Записывать неудачные попытки и их причины: нет ресурсов, нет захвата, перегруз, недоступный маршрут или цель.",
+      "plannedHours": 1.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-06-T03",
+      "substage": "2A-S08-06",
+      "title": "Собрать отчёт о стадиях первой сессии, времени между ними и последней наблюдаемой стадии игрока.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-07-T01",
+      "substage": "2A-S08-07",
+      "title": "Ввести сохраняемый экземпляр оборудования: уникальный ID, конфиг, уровень, качество, параметры и степень износа.",
+      "plannedHours": 4,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-07-T02",
+      "substage": "2A-S08-07",
+      "title": "Добавить сохраняемые груз и экземпляры оборудования NPC, чтобы реальная часть трофеев имела источник в состоянии корабля.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-07-T03",
+      "substage": "2A-S08-07",
+      "title": "Формировать реальную часть трофеев из груза и установленного оборудования уничтоженного корабля.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-07-T04",
+      "substage": "2A-S08-07",
+      "title": "Добавлять случайную часть лута по таблицам, включая товары, материалы, оборудование, кредиты и алмазы.",
+      "plannedHours": 3.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-07-T05",
+      "substage": "2A-S08-07",
+      "title": "Генерировать трофеи один раз на уничтожение; исключить повторное выпадение при загрузке и повторных событиях.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-07-T06",
+      "substage": "2A-S08-07",
+      "title": "Подключить тот же расчёт лута к боям NPC и боям вне текущей системы игрока.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-08-T01",
+      "substage": "2A-S08-08",
+      "title": "Добавить выбор трофея и команду сбора с подлётом корабля к выбранному объекту.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-08-T02",
+      "substage": "2A-S08-08",
+      "title": "Проверять наличие и работоспособность захвата перед сбором; показывать понятную причину отказа.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-08-T03",
+      "substage": "2A-S08-08",
+      "title": "Реализовать однократное зачисление подобранных кредитов и алмазов в кошелёк; согласовать их учёт отдельно от предметов трюма.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-08-T04",
+      "substage": "2A-S08-08",
+      "title": "Разрешить сбор всего выбранного лута сверх вместимости и блокировать движение и переходы перегруженного корабля.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-08-T05",
+      "substage": "2A-S08-08",
+      "title": "Разрешить выбрасывание выбранных предметов; снимать блокировку движения после устранения перегруза.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-08-T06",
+      "substage": "2A-S08-08",
+      "title": "Разрешить рейнджерам собирать лут; разрешать конкурирующим сборщикам забрать конкретный трофей только один раз.",
+      "plannedHours": 4,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-08-T07",
+      "substage": "2A-S08-08",
+      "title": "Разрешить всем типам кораблей уничтожать лут; корректно отменять сбор уничтоженной цели.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-08-T08",
+      "substage": "2A-S08-08",
+      "title": "Сохранять лут до сбора или уничтожения: уход из системы, выгрузка сцены и перезапуск не удаляют объекты.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-09-T01",
+      "substage": "2A-S08-09",
+      "title": "Определить правила поиска переходов: доступные точки, условия обнаружения и ограничения платных секторов.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-09-T02",
+      "substage": "2A-S08-09",
+      "title": "Подключить находку перехода к RouteService.UnlockRoute и сохранению; использовать существующий поиск пути.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-09-T03",
+      "substage": "2A-S08-09",
+      "title": "Показывать открытый путь на карте; проверить выигрыш маршрута, расход топлива и невозможность обхода платного доступа.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-07-T01",
+      "substage": "2A-S09-07",
+      "title": "Скорректировать имеющиеся таблицы кораблей/оружия и дополнить недостающее оборудование и ресурсы.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-07-T02",
+      "substage": "2A-S09-07",
+      "title": "Доработать текущие генераторы и валидаторы под новые поля; проверить ID, диапазоны и повторный импорт.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-07-T03",
+      "substage": "2A-S09-07",
+      "title": "Подготовить для пяти типов станций таблицы десяти уровней и проверить значения; применение эффектов проверить после разработки станций в расширенной версии.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-07-T04",
+      "substage": "2A-S09-07",
+      "title": "Сформировать конфиги исследований и доступности покупок по этапам прохождения.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-07-T05",
+      "substage": "2A-S09-07",
+      "title": "Сформировать таблицы случайного лута, редкости, износа трофеев и выпадения алмазов.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-08-T01",
+      "substage": "2A-S09-08",
+      "title": "Определить целевые сроки бесплатной части, ключевых улучшений, покупки кораблей и полного прохождения.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-08-T02",
+      "substage": "2A-S09-08",
+      "title": "Построить расчёт доходов и расходов: торговля, миссии, лут, ремонт, износ, станции и исследования.",
+      "plannedHours": 4,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-08-T03",
+      "substage": "2A-S09-08",
+      "title": "Проверить устойчивость экономики и устранить циклы бесконечного дохода, безвыходного обнищания и чрезмерного фарма.",
+      "plannedHours": 4,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-08-T04",
+      "substage": "2A-S09-08",
+      "title": "Подобрать первые параметры наград, цен и трофеев; оценить ценность покупки доступа к секторам 3–10.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-09-T01",
+      "substage": "2A-S09-09",
+      "title": "Доработать кошелёк двух валют и контроль оснований начисления алмазов из лута.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-09-T02",
+      "substage": "2A-S09-09",
+      "title": "Определить конкретные покупки с альтернативой «кредиты или алмазы» и настроить цены после расчёта экономики.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-09-T03",
+      "substage": "2A-S09-09",
+      "title": "Реализовать оплату выбранной валютой без двойного списания; алмазы оплачивают карту, но не платный доступ.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-09-T04",
+      "substage": "2A-S09-09",
+      "title": "Согласовать стартовые балансы и отделить от релиза тестовые начисления валют; проверить миграцию старых сохранений.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-07-T01",
+      "substage": "2A-S11-07",
+      "title": "Настроить приложение и единственный постоянный товар доступа к секторам 3–10; проверить готовность подключения монетизации.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-07-T02",
+      "substage": "2A-S11-07",
+      "title": "Определить хранение и проверку постоянного права доступа, восстановление покупки и допустимый офлайн-режим.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-07-T03",
+      "substage": "2A-S11-07",
+      "title": "Подключить актуальный RuStore Pay SDK и получение товара с его текущей ценой.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-07-T04",
+      "substage": "2A-S11-07",
+      "title": "Реализовать покупку, подтверждение результата и выдачу постоянного права доступа без повторной выдачи.",
+      "plannedHours": 4,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-07-T05",
+      "substage": "2A-S11-07",
+      "title": "Восстанавливать приобретённый доступ и обрабатывать прерывание оплаты, ожидание, отмену, ошибки и повторный вход.",
+      "plannedHours": 4,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-07-T06",
+      "substage": "2A-S11-07",
+      "title": "Применить платный допуск ко всем входам в сектора 3–10; сохранить требования безопасности и покупки карты.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-07-T07",
+      "substage": "2A-S11-07",
+      "title": "Проверить покупку и восстановление на Android через поддерживаемые магазином сценарии тестирования.",
+      "plannedHours": 5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-08-T01",
+      "substage": "2A-S11-08",
+      "title": "Записывать доступность предложения, показ цены, открытие покупки и фактический запуск оплаты.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-08-T02",
+      "substage": "2A-S11-08",
+      "title": "Разделять подтверждённую оплату, выданный доступ, отмену, ожидание и ошибку.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-08-T03",
+      "substage": "2A-S11-08",
+      "title": "Собрать отчёт по прохождению, валютам, износу, луту и развитию с фильтрами сборки и баланса.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-08-T04",
+      "substage": "2A-S11-08",
+      "title": "Собрать воронку покупки и возвратов в игру, показывая последнюю стадию и наблюдаемую причину отказа.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-08-T05",
+      "substage": "2A-S11-08",
+      "title": "Добавить необязательный краткий отзыв о препятствии к покупке; отделять ответы игроков от аналитических предположений.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-09-T01",
+      "substage": "2A-S11-09",
+      "title": "Описать сокращённый стартовый путь: вылет, доставка, переход, разведка, бой, лут, ремонт корпуса и первое улучшение через покупку/установку доступного оборудования.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-09-T02",
+      "substage": "2A-S11-09",
+      "title": "Настроить старт через NewGameConfig/NewGameFactory: систему, корабль, топливо, оружие и захват для учебного пути.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-09-T03",
+      "substage": "2A-S11-09",
+      "title": "Добавить сохраняемый прогресс обучения, переключаемый подтверждёнными игровыми действиями, а не нажатием «Далее».",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-09-T04",
+      "substage": "2A-S11-09",
+      "title": "Показывать текущую цель, подсветку нужного действия и короткую подсказку; завершать вводный путь переходом к свободной игре.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-09-T05",
+      "substage": "2A-S11-09",
+      "title": "Обработать прерывание пути: смерть, потеря груза, исчезновение цели и возвращение после загрузки.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-09-T06",
+      "substage": "2A-S11-09",
+      "title": "Записывать начало, завершение и затруднения каждого учебного шага через общую аналитику.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-09-T07",
+      "substage": "2A-S11-09",
+      "title": "Пройти обучение на телефоне с новой игры и после перезапусков; исправить блокирующие переходы между шагами.",
+      "plannedHours": 3.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-01-T01",
+      "substage": "2A-S12-01",
+      "title": "Проверить сохранение и загрузку миссий, лута, валют, учебного пути и оплаченного доступа в декабрьской версии.",
+      "plannedHours": 2,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-01-T02",
+      "substage": "2A-S12-01",
+      "title": "Проверить аварийное завершение, резервное сохранение и восстановление без потери оплаченного доступа.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-01-T03",
+      "substage": "2A-S12-01",
+      "title": "Пройти регрессию декабрьского состава: полёт, бой, покупка, миссия, сбор лута, ремонт корпуса и обучение.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-01-T04",
+      "substage": "2A-S12-01",
+      "title": "Исправить блокирующие дефекты декабрьского состава и повторить затронутые проверки.",
+      "plannedHours": 2,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-02-T01",
+      "substage": "2A-S12-02",
+      "title": "Определить минимальное устройство, допустимые FPS, память, длительность загрузки и сценарии нагрузки.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-02-T02",
+      "substage": "2A-S12-02",
+      "title": "Измерить систему, карту, массовый бой и накопление постоянного лута на целевых устройствах.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-02-T03",
+      "substage": "2A-S12-02",
+      "title": "Расширить текущие пулы и выгрузку представлений на лут, сохраняя постоянные данные объектов.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-02-T04",
+      "substage": "2A-S12-02",
+      "title": "Уменьшить выделения памяти, тяжёлые пересчёты и графическую нагрузку по результатам измерений.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-02-T05",
+      "substage": "2A-S12-02",
+      "title": "Провести длительный прогон, проверить рост памяти, нагрев и повторные переходы; сохранить результаты измерений.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-04-T01",
+      "substage": "2A-S12-04",
+      "title": "Подготовить воспроизводимую подписанную Android-сборку с версией и совместимыми сохранениями.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-04-T02",
+      "substage": "2A-S12-04",
+      "title": "Подготовить иконку магазина, скриншоты, описание, сведения о данных и условиях единственной покупки.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-04-T03",
+      "substage": "2A-S12-04",
+      "title": "Проверить установку, обновление, восстановление доступа и работу основных функций без сети.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-04-T04",
+      "substage": "2A-S12-04",
+      "title": "Подготовить загрузку версии и материалы для модерации; обработать замечания в пределах первого цикла.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-05-T01",
+      "substage": "2A-S12-05",
+      "title": "Проверить отключение тестовых начислений, обхода платного доступа и отладочных команд в релизе.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-05-T02",
+      "substage": "2A-S12-05",
+      "title": "Настроить отчёт об ошибках с версией и достаточным контекстом для воспроизведения.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-05-T03",
+      "substage": "2A-S12-05",
+      "title": "Выполнить применимые автоматические проверки на итоговой версии и сохранить точный SHA, сборку и результаты.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-05-T04",
+      "substage": "2A-S12-05",
+      "title": "Зафиксировать технические доказательства итоговой версии в SF_03/SF_06/SF_07; это отличается от ведения записей спринта.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-05-T05",
+      "substage": "2A-S12-05",
+      "title": "Сопроводить спринт 12: карточки запуска/закрытия, интеграция ветки, обновление записей и пересчёт оставшихся часов.",
+      "plannedHours": 9.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-06-T01",
+      "substage": "2A-S12-06",
+      "title": "Составить маршрут личной приёмки: обучение, пять базовых миссий, лут, карта сектора, покупка доступа и его восстановление.",
+      "plannedHours": 1,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-06-T02",
+      "substage": "2A-S12-06",
+      "title": "Провести личную приёмку декабрьской версии на телефоне и записать замечания.",
+      "plannedHours": 2,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-06-T03",
+      "substage": "2A-S12-06",
+      "title": "Исправить блокирующие замечания и повторно пройти затронутые действия.",
+      "plannedHours": 2,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-06-T04",
+      "substage": "2A-S12-06",
+      "title": "Принять решение о публикации и проверить доступность версии в RuStore после выпуска.",
+      "plannedHours": 1,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-01-T01",
+      "substage": "2A-S07-01",
+      "title": "Согласовать новые решения владельца с каноном, трассировкой и декомпозицией; сохранить связь с прежними задачами.",
+      "plannedHours": 11,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-01-T02",
+      "substage": "2A-S07-01",
+      "title": "Добавить сохраняемые уровень и операции станции к существующим StationConfig и состоянию инфраструктуры.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-01-T03",
+      "substage": "2A-S07-01",
+      "title": "Сделать единый цикл изменения станции, работающий без открытой сцены и публикующий события для остальных систем.",
+      "plannedHours": 4,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-01-T04",
+      "substage": "2A-S07-01",
+      "title": "Проверять правило «одна станция на систему» при создании мира, загрузке и изменениях инфраструктуры.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-01-T05",
+      "substage": "2A-S07-01",
+      "title": "Подготовить миграцию старых сохранений и обработку отсутствующего или изменённого конфига станции.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-02-T01",
+      "substage": "2A-S07-02",
+      "title": "Подключить влияние военной станции на защиту, пополнение и характеристики военных кораблей.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-02-T02",
+      "substage": "2A-S07-02",
+      "title": "Подключить влияние базы рейнджеров на помощь, патрулирование и характеристики рейнджеров.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-02-T03",
+      "substage": "2A-S07-02",
+      "title": "Подключить торговую станцию к ценам, снабжению и восстановлению экономики.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-02-T04",
+      "substage": "2A-S07-02",
+      "title": "Подключить научную станцию к скорости исследований и развитию технологий мира.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-02-T05",
+      "substage": "2A-S07-02",
+      "title": "Подключить существующий медицинский тип станции к эффектам здоровья; обработку болезней завершить в S10-02.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-03-T01",
+      "substage": "2A-S07-03",
+      "title": "Настроить десять уровней станций: требования, стоимость, время и эффекты каждого перехода.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-03-T02",
+      "substage": "2A-S07-03",
+      "title": "Сделать оплату улучшения одной операцией: проверка ресурсов, списание и запуск без повторного списания.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-03-T03",
+      "substage": "2A-S07-03",
+      "title": "Связать повреждение и разрушение с отключением эффектов станции без повторного начисления бонусов.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-03-T04",
+      "substage": "2A-S07-03",
+      "title": "Восстанавливать разрушенную станцию с сохранением достигнутого уровня и корректным возвратом её влияния.",
+      "plannedHours": 2,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-04-T01",
+      "substage": "2A-S07-04",
+      "title": "Собрать карточку станции с типом, уровнем, состоянием и действующими эффектами.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-04-T02",
+      "substage": "2A-S07-04",
+      "title": "Показывать следующий уровень, стоимость, длительность и причину недоступности улучшения.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-04-T03",
+      "substage": "2A-S07-04",
+      "title": "Сделать подтверждение улучшения и восстановления с защитой от повторного нажатия и устаревшего состояния.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-05-T01",
+      "substage": "2A-S07-05",
+      "title": "Добавить команды создания, улучшения, повреждения, разрушения и восстановления станции.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-05-T02",
+      "substage": "2A-S07-05",
+      "title": "Проверить жизненный цикл станции, миграцию и однократное применение эффектов автоматическими сценариями.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-05-T03",
+      "substage": "2A-S07-05",
+      "title": "Проверить станции в Play Mode и Android: интерфейс, сохранение, выход из системы и повторный вход.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-05-T04",
+      "substage": "2A-S07-05",
+      "title": "Сопроводить спринт 7: карточки запуска/закрытия, интеграция ветки, обновление записей и пересчёт оставшихся часов.",
+      "plannedHours": 8.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-07-T01",
+      "substage": "2A-S07-07",
+      "title": "Сверить имеющиеся конфиги, изображения, эффекты, звуки и тексты; отметить используемое, отсутствующее и требующее переделки.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-07-T02",
+      "substage": "2A-S07-07",
+      "title": "Составить матрицу контента для десяти секторов: корабли, станции, оборудование, миссии, события и боссы.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-07-T03",
+      "substage": "2A-S07-07",
+      "title": "Определить точное количество недостающих ассетов и критерии их приёмки; пересчитать отмеченные бюджетные оценки.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S07-07-T04",
+      "substage": "2A-S07-07",
+      "title": "Подготовить проверки идентификаторов, ссылок, обязательных полей и подключения ассетов к игре.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-04-T01",
+      "substage": "2A-S08-04",
+      "title": "Расширить имеющийся журнал миссий данными пяти типов заданий, сроками и состояниями.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-04-T02",
+      "substage": "2A-S08-04",
+      "title": "Связать выбранную миссию с картой, переходами и указанием следующего действия.",
+      "plannedHours": 2,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-04-T03",
+      "substage": "2A-S08-04",
+      "title": "Добавить понятные уведомления об успехе, провале, недоступной цели и изменении задания после загрузки.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-05-T01",
+      "substage": "2A-S08-05",
+      "title": "Добавить команды выдачи, продвижения, завершения и провала каждого из пяти типов миссий.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-05-T02",
+      "substage": "2A-S08-05",
+      "title": "Проверить автоматическими сценариями переходы состояний, повторные события и однократную награду.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-05-T03",
+      "substage": "2A-S08-05",
+      "title": "Пройти каждый тип миссии в игре с сохранением, загрузкой и изменением состояния целевой системы.",
+      "plannedHours": 2,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-05-T04",
+      "substage": "2A-S08-05",
+      "title": "Проверить генерацию и сбор лута при одновременных действиях игрока и NPC, включая повторную загрузку.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S08-05-T05",
+      "substage": "2A-S08-05",
+      "title": "Сопроводить спринт 8: карточки запуска/закрытия, интеграция ветки, обновление записей и пересчёт оставшихся часов.",
+      "plannedHours": 8.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-01-T01",
+      "substage": "2A-S09-01",
+      "title": "Расширить рыночное состояние: остатки, ассортимент и изменение цен по состоянию системы.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-01-T02",
+      "substage": "2A-S09-01",
+      "title": "Связать снабжение и цены с торговцами, войной и станциями, используя существующий рынок.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-01-T03",
+      "substage": "2A-S09-01",
+      "title": "Согласовать существующие пути покупки и продажи, проверив сохранение и однократное списание.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-01-T04",
+      "substage": "2A-S09-01",
+      "title": "Учитывать индивидуальное состояние оборудования при продаже; исключить продажу одного экземпляра повторно.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-01-T05",
+      "substage": "2A-S09-01",
+      "title": "Вынести стоимость ремонта корпуса, заправки и базовых услуг из жёстких значений в балансные настройки.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-02-T01",
+      "substage": "2A-S09-02",
+      "title": "Описать уровни и категории исследований, требования, стоимость и результат каждого открытия.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-02-T02",
+      "substage": "2A-S09-02",
+      "title": "Реализовать запуск, ход и завершение исследования через научную инфраструктуру.",
+      "plannedHours": 4,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-02-T03",
+      "substage": "2A-S09-02",
+      "title": "Применять технологические результаты к игроку и соответствующим системам мира и NPC, без повторного начисления.",
+      "plannedHours": 4,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-02-T04",
+      "substage": "2A-S09-02",
+      "title": "Учесть войну и потерю научной инфраструктуры; рассчитывать прогресс вне игры в пределах принятого лимита 12 часов.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-02-T05",
+      "substage": "2A-S09-02",
+      "title": "Сохранять завершённые открытия и однозначно применять их при покупке корабля, генерации NPC и загрузке.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-03-T01",
+      "substage": "2A-S09-03",
+      "title": "Проверить уже созданные пять назначений кораблей; согласовать характеристики и доступность покупки.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-03-T02",
+      "substage": "2A-S09-03",
+      "title": "Добавить приобретение корабля к существующей смене активного корабля и сохранению ангара.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-03-T03",
+      "substage": "2A-S09-03",
+      "title": "Расширить существующую установку/снятие оборудования на индивидуальные экземпляры, место и износ.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-03-T04",
+      "substage": "2A-S09-03",
+      "title": "Довести готовые уровни 1–10 и шкалу качества оружия; дополнить отсутствующие Base/Epic и параметры размера.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-04-T01",
+      "substage": "2A-S09-04",
+      "title": "Показывать сравнение оборудования с учётом уровня, качества, размера, характеристик и износа.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-04-T02",
+      "substage": "2A-S09-04",
+      "title": "Собрать экран исследований с требованиями, стоимостью, прогрессом и объяснением открываемых возможностей.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-04-T03",
+      "substage": "2A-S09-04",
+      "title": "Унифицировать подтверждение покупок и услуг, показ балансов и объяснение недоступности действия.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-05-T01",
+      "substage": "2A-S09-05",
+      "title": "Добавить команды изменения валют, выдачи оборудования, открытия исследований и выбора уровня развития.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-05-T02",
+      "substage": "2A-S09-05",
+      "title": "Проверить сделки, смену корабля, экипировку и исследования на повторное списание и повторное применение эффектов.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-05-T03",
+      "substage": "2A-S09-05",
+      "title": "Подготовить воспроизводимые сценарии развития торговца, бойца и исследователя для последующих расчётов баланса.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-05-T04",
+      "substage": "2A-S09-05",
+      "title": "Сопроводить спринт 9: карточки запуска/закрытия, интеграция ветки, обновление записей и пересчёт оставшихся часов.",
+      "plannedHours": 8.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-06-T01",
+      "substage": "2A-S09-06",
+      "title": "Применять износ по настраиваемым правилам к оборудованию игрока и NPC в обычной и фоновой симуляции.",
+      "plannedHours": 4,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-06-T02",
+      "substage": "2A-S09-06",
+      "title": "Отключать полностью изношенное оборудование, сохраняя возможность его установки и последующего ремонта.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-06-T03",
+      "substage": "2A-S09-06",
+      "title": "Расширить ремонт на индивидуальные модули и оружие: цена, оплата, восстановление состояния и сохранение.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-06-T04",
+      "substage": "2A-S09-06",
+      "title": "Доработать обслуживание NPC: реакция на износ и ремонт с учётом доступной инфраструктуры.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S09-06-T05",
+      "substage": "2A-S09-06",
+      "title": "Проверить износ захвата, отключение оборудования и восстановление работоспособности без потери экземпляра.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-07-T01",
+      "substage": "2A-S12-07",
+      "title": "Проверить миграцию сохранений на станции, исследования, индивидуальное оборудование и износ.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-07-T02",
+      "substage": "2A-S12-07",
+      "title": "Пройти регрессию новых станций, рынка, исследований, оборудования и ремонта с проверкой связей с покупкой и старым сохранением.",
+      "plannedHours": 2,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-07-T03",
+      "substage": "2A-S12-07",
+      "title": "Исправить блокирующие дефекты расширенной версии и повторить затронутые сценарии.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-07-T04",
+      "substage": "2A-S12-07",
+      "title": "Зафиксировать результаты повторной проверки на точной версии сборки.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-08-T01",
+      "substage": "2A-S12-08",
+      "title": "Составить маршрут личной приёмки расширенной версии: станции, развитие, исследования, износ, миссии, лут и оплаченный доступ.",
+      "plannedHours": 1,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-08-T02",
+      "substage": "2A-S12-08",
+      "title": "Провести личную приёмку на телефоне и записать замечания.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-08-T03",
+      "substage": "2A-S12-08",
+      "title": "Исправить блокирующие замечания и повторно проверить затронутые действия.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-08-T04",
+      "substage": "2A-S12-08",
+      "title": "Подготовить обновление для RuStore и проверить его доступность после публикации.",
+      "plannedHours": 1,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-01-T01",
+      "substage": "2A-S10-01",
+      "title": "Расширить сохраняемую модель событий: причина, область, сила, длительность и условия завершения.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-01-T02",
+      "substage": "2A-S10-01",
+      "title": "Реализовать генерацию и эскалацию событий из реального состояния войны, экономики и инфраструктуры.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-01-T03",
+      "substage": "2A-S10-01",
+      "title": "Расширить существующие военные события на ленту новостей с хранением истории и защитой от повторов.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-01-T04",
+      "substage": "2A-S10-01",
+      "title": "Пересчитывать события после отсутствия игрока в пределах 12 часов, сохраняя причинно-следственные связи.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-02-T01",
+      "substage": "2A-S10-02",
+      "title": "Реализовать появление и распространение болезней с сохраняемыми последствиями для систем и NPC.",
+      "plannedHours": 4,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-02-T02",
+      "substage": "2A-S10-02",
+      "title": "Подключить медицинские станции и медицинские корабли к уменьшению заражения и восстановлению.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-02-T03",
+      "substage": "2A-S10-02",
+      "title": "Реализовать экономические и инфраструктурные кризисы с понятными способами выхода.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-02-T04",
+      "substage": "2A-S10-02",
+      "title": "Проверить сочетание войны, болезней и разрушенной инфраструктуры, сохраняя возможность восстановления мира.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-03-T01",
+      "substage": "2A-S10-03",
+      "title": "Собрать ленту новостей с переходом к затронутой системе и объяснением последствий события.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-03-T02",
+      "substage": "2A-S10-03",
+      "title": "Показывать угрозы и кризисы на карте, выделяя действительно критичные предупреждения.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-03-T03",
+      "substage": "2A-S10-03",
+      "title": "Показывать сводку изменений после возвращения в игру без повторного применения последствий.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-04-T01",
+      "substage": "2A-S10-04",
+      "title": "Добавить команды запуска, завершения и настройки тяжести кризиса, болезни и угрозы.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-04-T02",
+      "substage": "2A-S10-04",
+      "title": "Проверить каскадные последствия событий и корректное снятие эффектов после завершения.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-04-T03",
+      "substage": "2A-S10-04",
+      "title": "Пройти многосистемный сценарий войны и восстановления с сохранением и фоновым пересчётом.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-04-T04",
+      "substage": "2A-S10-04",
+      "title": "Сопроводить спринт 10: карточки запуска/закрытия, интеграция ветки, обновление записей и пересчёт оставшихся часов.",
+      "plannedHours": 7.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-05-T01",
+      "substage": "2A-S10-05",
+      "title": "Расширить существующее освобождение системы на автономные победы союзников в удалённых системах.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-05-T02",
+      "substage": "2A-S10-05",
+      "title": "Согласовать выбор целей, перемещение и участие союзных сил в освобождении.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-05-T03",
+      "substage": "2A-S10-05",
+      "title": "Связать освобождение с инфраструктурой, доступностью миссий, новостями и безопасностью секторов.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-05-T04",
+      "substage": "2A-S10-05",
+      "title": "Проверить освобождение, повторный захват и восстановление без двойных наград и ошибочного авторства игрока.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-06-T01",
+      "substage": "2A-S10-06",
+      "title": "Определить состав супербоссов, условия появления, уникальные механики и связь с финальными угрозами.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-06-T02",
+      "substage": "2A-S10-06",
+      "title": "Подготовить общую основу босса: фазы, особые действия, сохранение состояния и восстановление после загрузки.",
+      "plannedHours": 4,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-06-T03",
+      "substage": "2A-S10-06",
+      "title": "Реализовать и настроить индивидуальное поведение запланированного набора супербоссов.",
+      "plannedHours": 11.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-06-T04",
+      "substage": "2A-S10-06",
+      "title": "Настроить финальные столкновения, награды и защиту от повторной выдачи трофеев босса.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-06-T05",
+      "substage": "2A-S10-06",
+      "title": "Проверить все фазы и способы завершения боёв, включая гибель игрока, уход и повторный вход.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-07-T01",
+      "substage": "2A-S10-07",
+      "title": "Проверить и дополнить уже созданные 51 систему и 10 секторов, не генерируя галактику заново.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-07-T02",
+      "substage": "2A-S10-07",
+      "title": "Настроить различия ранней, средней и поздней игры: состав противников, событий, миссий и развития.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-07-T03",
+      "substage": "2A-S10-07",
+      "title": "Реализовать сохраняемые условия победы и завершения основного прохождения, включая влияние автономных NPC.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S10-07-T04",
+      "substage": "2A-S10-07",
+      "title": "Подготовить финальный экран, тексты результата и согласованное поведение игры после победы.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-01-T01",
+      "substage": "2A-S11-01",
+      "title": "Объединить переходы между системой, галактикой, миссиями, станциями, рынком и исследованиями.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-01-T02",
+      "substage": "2A-S11-01",
+      "title": "Унифицировать окна, кнопки, валюты, подтверждения и возврат к предыдущему действию.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-01-T03",
+      "substage": "2A-S11-01",
+      "title": "Проверить интерфейс после загрузки, сворачивания приложения и изменения состояния мира.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-02-T01",
+      "substage": "2A-S11-02",
+      "title": "Объяснить постепенное открытие секторов, покупку карты и отдельную покупку доступа к продолжению.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-02-T02",
+      "substage": "2A-S11-02",
+      "title": "Проверить размеры текста, нажатия, перекрытия и размещение важных элементов на экране телефона.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-02-T03",
+      "substage": "2A-S11-02",
+      "title": "Показывать причины недоступности действий и ограничить повторяющиеся некритичные уведомления.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-03-T01",
+      "substage": "2A-S11-03",
+      "title": "Доработать различимость пяти типов кораблей по изображениям и силуэтам, сохранив принятое правило статусной панели.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-03-T02",
+      "substage": "2A-S11-03",
+      "title": "Согласовать эффекты попаданий, уничтожения, трофеи и захват, чтобы они не скрывали цели боя.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-03-T03",
+      "substage": "2A-S11-03",
+      "title": "Проверить различимость доступных, закрытых и захваченных областей и новых переходов на карте.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-04-T01",
+      "substage": "2A-S11-04",
+      "title": "Доработать фоны, планеты и визуальные различия регионов, используя утверждённое визуальное направление.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-04-T02",
+      "substage": "2A-S11-04",
+      "title": "Подключить звуки действий, боя, интерфейса и фонового окружения с настройками громкости.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-04-T03",
+      "substage": "2A-S11-04",
+      "title": "Доработать визуальные признаки жизни систем: трафик, работа станции и последствия кризисов.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-05-T01",
+      "substage": "2A-S11-05",
+      "title": "Собрать обзор состояния систем, NPC, событий, исследований и экономики с фильтрами.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-05-T02",
+      "substage": "2A-S11-05",
+      "title": "Показывать причины изменения состояния, включая сбор или уничтожение лута и освобождение системы.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-05-T03",
+      "substage": "2A-S11-05",
+      "title": "Добавить воспроизводимые снимки проблемной ситуации и ограничить диагностический интерфейс отладочными сборками.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-05-T04",
+      "substage": "2A-S11-05",
+      "title": "Сопроводить спринт 11: карточки запуска/закрытия, интеграция ветки, обновление записей и пересчёт оставшихся часов.",
+      "plannedHours": 7.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-06-T01",
+      "substage": "2A-S11-06",
+      "title": "Проверить существующий образ рейнджера и поправить только выявленные несоответствия визуальному направлению.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-06-T02",
+      "substage": "2A-S11-06",
+      "title": "Проверить существующий образ военного корабля и исправить выявленные недостатки.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-06-T03",
+      "substage": "2A-S11-06",
+      "title": "Проверить существующий образ научного корабля и исправить выявленные недостатки.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-06-T04",
+      "substage": "2A-S11-06",
+      "title": "Проверить существующий образ торгового корабля и исправить выявленные недостатки.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-06-T05",
+      "substage": "2A-S11-06",
+      "title": "Проверить существующий образ медицинского корабля и исправить выявленные недостатки.",
+      "plannedHours": 0.75,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-06-T06",
+      "substage": "2A-S11-06",
+      "title": "Доработать существующую графику пяти типов станций под состояния развития и повреждения.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-06-T07",
+      "substage": "2A-S11-06",
+      "title": "Подготовить графику финальных угроз и супербоссов с читаемыми признаками фаз и атак.",
+      "plannedHours": 4.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-06-T08",
+      "substage": "2A-S11-06",
+      "title": "Добавить только отсутствующие иконки по реестру; использовать принятые существующие изображения.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-06-T09",
+      "substage": "2A-S11-06",
+      "title": "Подготовить визуальные объекты лута и эффект захвата, сохранив различимость категорий.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-06-T10",
+      "substage": "2A-S11-06",
+      "title": "Подключить принятые ассеты к конфигам, объектам и интерфейсам; проверить реальные ссылки и обновить арт-реестр.",
+      "plannedHours": 2.25,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S11-06-T11",
+      "substage": "2A-S11-06",
+      "title": "Проверить текущие настройки текстур и исправить измеренные проблемы памяти и качества Android.",
+      "plannedHours": 1.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-03-T01",
+      "substage": "2A-S12-03",
+      "title": "Проверить прохождение первых двух секторов и понятность предложения продолжения в личной приёмке.",
+      "plannedHours": 2.5,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-03-T02",
+      "substage": "2A-S12-03",
+      "title": "Проверить развитие в секторах 3–9: доход, покупки, исследования, износ, ремонт и силу угроз.",
+      "plannedHours": 4,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-03-T03",
+      "substage": "2A-S12-03",
+      "title": "Проверить десятый сектор, финальных боссов и достижимость завершения основного прохождения.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    },
+    {
+      "id": "2A-S12-03-T04",
+      "substage": "2A-S12-03",
+      "title": "Скорректировать параметры по результатам прохождения и повторно проверить изменённые экономические циклы.",
+      "plannedHours": 3,
+      "status": null,
+      "ua": null,
+      "evidence": null
+    }
+  ]
+}

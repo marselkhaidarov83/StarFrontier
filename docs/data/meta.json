@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "project": "STAR FRONTIER",
+  "stage": "2A",
+  "importDate": "2026-12-07",
+  "baselineDate": "2026-10-22",
+  "historicalEvidenceDate": "2026-10-21",
+  "statusCoverage": "Спринты 1–6 подтверждены на 21.10.2026. Спринты 7–12: статусы и новые сроки не импортированы из старого сайта.",
+  "migration": "Исходники и данные опубликованного Control Center v30 (b3e205c1) недоступны. Это новый сайт с документальным базовым планом, не копия прежнего сайта.",
+  "forecast": {
+    "date": "2026-12-04",
+    "source": "Предыдущий расчёт в рабочем чате; не подтверждён публикацией",
+    "openPrereleaseSubstages": 21,
+    "estimatedHours": 197.5,
+    "estimatedReady": "2027-02-05",
+    "estimatedPublication": "2027-02-10",
+    "note": "Агрегированный прогноз; построчные сроки и состав не восстановлены. Не заменяет базовый календарь."
+  },
+  "reserveHours": 100,
+  "releaseGroups": [
+    {
+      "id": 0,
+      "title": "Подтверждённая история S01–S06",
+      "baselineDue": null
+    },
+    {
+      "id": 1,
+      "title": "Первый платный выпуск",
+      "baselineDue": "2026-12-30"
+    },
+    {
+      "id": 2,
+      "title": "Расширенный выпуск",
+      "baselineDue": "2027-02-22"
+    },
+    {
+      "id": 3,
+      "title": "Последующие доработки",
+      "baselineDue": "2027-04-02"
+    }
+  ],
+  "sources": [
+    "SF_03_CURRENT_STATUS_v6_2026.10.21",
+    "SF_02_STAGE_TRACEABILITY_PLAN_v6.1_2026.10.22",
+    "SF_02A_PRODUCTION_BREAKDOWN_PLAN_v6.1_2026.10.22",
+    "SF_04_DECISION_LOG_RELEASE_PLAN_v6.1_2026.10.22",
+    "SF_06_QA_REGISTER_v6_2026.10.21"
+  ]
+}
