@@ -17,9 +17,12 @@ public class MarketScreenController : CustomMonoBehaviour
     private int _purchaseQuantity = 1, _saleQuantity = 1, _purchaseMaximum, _saleMaximum;
     private IGameSessionService _session;
     private IConfigService _config;
+    private StartingPathService _startingPath;
     private SimpleEventBus _events;
     private MarketPanelView2A _view;
     private bool _initialized, _subscribed, _busy, _dirty, _warehouse;
+    private bool _tutorialMarketActive, _tutorialQuantityChosen;
+    private bool _tutorialSaleActive;
     private MarketKindFilter2A _kind = MarketKindFilter2A.All;
     private string _category = "all", _leftKey, _rightKey, _location;
     private GameRuntimeState _boundState;
@@ -37,19 +40,21 @@ public class MarketScreenController : CustomMonoBehaviour
         var registry = Bootstrapper.Instance.ServiceRegistry;
         _market = registry.Get<IPlanetMarketService>(); _session = registry.Get<IGameSessionService>();
         _config = registry.Get<IConfigService>(); _events = registry.Get<SimpleEventBus>();
+        _startingPath = registry.Get<StartingPathService>();
         MarketScreenRules2A.CollectAlliedWeaponTypes(_config.EquipmentCatalog, _alliedWeaponTypes);
         TMP_Text template = cargoText != null ? cargoText : GetComponentInChildren<TMP_Text>(true);
         if (template == null && marketItemRowPrefab != null) template = marketItemRowPrefab.GetComponentInChildren<TMP_Text>(true);
         if (template == null && transform.parent != null) template = transform.parent.GetComponentInChildren<TMP_Text>(true);
         _view = GetComponent<MarketPanelView2A>() ?? gameObject.AddComponent<MarketPanelView2A>();
-        _view.Build(template, kind => { _kind = kind; _category = "all"; Refresh(); _view.ResetCategoryScroll(); _view.ResetScrolls(); },
-            category => { _category = category; Refresh(); _view.ResetScrolls(); }, warehouse => { _warehouse = warehouse; _saleQuantity = 1; _rightKey = null; Refresh(); _view.ResetScrolls(); },
-            key => { if (_leftKey != key) _purchaseQuantity = 1; _leftKey = key; Refresh(); }, key => { if (_rightKey != key) _saleQuantity = 1; _rightKey = key; Refresh(); },
+        _view.Build(template, SelectKind,
+            category => { _category = category; Refresh(); RememberTutorialPurchaseSelection(); _view.ResetScrolls(); },
+            warehouse => { _warehouse = warehouse; _saleQuantity = 1; _rightKey = null; Refresh(); _view.ResetScrolls(); },
+            SelectOffer, SelectOwnedItem,
             () => Execute(true), () => Execute(false), Transfer, ChangePurchaseQuantity, MaxPurchaseQuantity, ChangeSaleQuantity, MaxSaleQuantity, MinPurchaseQuantity, MinSaleQuantity);
         _initialized = true; Subscribe(); RequestRefresh();
     }
     private void OnEnable() { if (_initialized) { Subscribe(); RequestRefresh(); } }
-    private void OnDisable() { Unsubscribe(); _boundState = null; _boundMarket = null; }
+    private void OnDisable() { Unsubscribe(); _boundState = null; _boundMarket = null; _tutorialMarketActive = _tutorialSaleActive = false; }
     private void OnDestroy() { _initialized = false; Unsubscribe(); }
     private void Subscribe()
     {
@@ -75,14 +80,47 @@ public class MarketScreenController : CustomMonoBehaviour
     }
     private void RequestRefresh() { if (!_busy && Visible) _dirty = true; }
     private void LateUpdate() { if (_dirty && Visible && !_busy) Refresh(); }
+
+    private void SelectKind(MarketKindFilter2A kind)
+    {
+        _kind = kind;
+        _category = "all";
+        _startingPath?.ObserveTutorialGoodsFilter(kind == MarketKindFilter2A.Goods);
+        Refresh();
+        RememberTutorialPurchaseSelection();
+        _view.ResetCategoryScroll();
+        _view.ResetScrolls();
+    }
+
     public void Refresh()
     {
         if (!Visible || _busy) return;
         _dirty = false;
+        bool tutorialMarket = _startingPath?.ShouldHighlightTutorialMarket == true;
+        bool tutorialSale = _startingPath?.ShouldGuideTradeSale == true;
         var state = _session.State; var player = state?.Player;
         string location = player == null ? "" : player.CurrentSystemId + "|" + player.CurrentPlanetId + "|" + player.CurrentStationId;
-        if (_location != location || !ReferenceEquals(_boundState, state))
+        bool newContext = _location != location || !ReferenceEquals(_boundState, state);
+        if (newContext)
         { _purchaseQuantity = _saleQuantity = 1; _leftKey = _rightKey = null; _warehouse = false; _location = location; }
+        bool restoreSale = tutorialSale && (!_tutorialSaleActive || newContext);
+        if (restoreSale)
+        {
+            _kind = MarketKindFilter2A.Goods;
+            _category = "all";
+            _warehouse = false;
+        }
+        _tutorialSaleActive = tutorialSale;
+        bool restoreTutorial = tutorialMarket && (!_tutorialMarketActive || newContext);
+        if (restoreTutorial)
+        {
+            _kind = _startingPath.ShouldRestoreTutorialGoodsFilter ? MarketKindFilter2A.Goods : MarketKindFilter2A.All;
+            _category = "all";
+            _leftKey = null;
+            _purchaseQuantity = 1;
+            _tutorialQuantityChosen = false;
+        }
+        _tutorialMarketActive = tutorialMarket;
         _boundState = state; _boundMarket = _market.CurrentMarket;
         bool station = !string.IsNullOrEmpty(player?.CurrentStationId);
         var stationConfig = StationLocationRules.GetDockedStation(
@@ -95,6 +133,18 @@ public class MarketScreenController : CustomMonoBehaviour
         _left.Clear(); _right.Clear();
         foreach (var item in _offers) if (item.Matches(_kind, _category)) _left.Add(item);
         foreach (var item in _owned) if (item.Matches(_kind, _category)) _right.Add(item);
+        if (restoreTutorial && _startingPath.ShouldRestoreTutorialFoodSelection)
+        {
+            _leftKey = _left.Find(item => item.Id == _startingPath.TutorialCommodityId)?.Key;
+            int savedQuantity = _startingPath.TutorialMarketPurchaseQuantity;
+            _tutorialQuantityChosen = savedQuantity > 0;
+            _purchaseQuantity = Math.Max(1, savedQuantity);
+        }
+        if (restoreSale && _startingPath.TutorialTradeSaleQuantity > 0)
+        {
+            _rightKey = _right.Find(item => item.Id == _startingPath.TutorialCommodityId)?.Key;
+            _saleQuantity = _startingPath.TutorialTradeSaleQuantity;
+        }
         if (Find(_left, _leftKey) == null) _leftKey = null;
         if (Find(_right, _rightKey) == null) _rightKey = null;
         _view.SetFilters(_kind, _categories, _category, _warehouse, station);
@@ -103,6 +153,8 @@ public class MarketScreenController : CustomMonoBehaviour
         _purchaseMaximum = buy == null ? 0 : buy.Equipment ? 1 : _market.GetMaximumTradeQuantity(buy.Id, true, _warehouse);
         // The right selector serves both sale and storage transfer; it must not depend on market demand or wallet headroom.
         _saleMaximum = sell == null ? 0 : sell.Equipment ? 1 : Math.Max(0, sell.TradeableQuantity >= 0 ? sell.TradeableQuantity : sell.Quantity);
+        if (tutorialSale && !_warehouse && sell?.Id == _startingPath.TutorialCommodityId)
+            _saleMaximum = Math.Min(_saleMaximum, _startingPath.TutorialTradeLotSize);
         _purchaseQuantity = buy != null && (buy.Equipment || buy.Component) ? 1 : ClampQuantity(_purchaseQuantity, _purchaseMaximum);
         _saleQuantity = sell != null && sell.Equipment ? 1 : ClampQuantity(_saleQuantity, _saleMaximum);
         long totalPrice = buy == null ? 0 : buy.Equipment ? buy.Price : _market.GetTotalPrice(buy.Id, _purchaseQuantity, true);
@@ -115,7 +167,16 @@ public class MarketScreenController : CustomMonoBehaviour
         string sellInfo = sell?.Locked == true ? "Миссионный груз" : "";
         _view.SetPurchase(buy != null && !buy.Equipment && !buy.Component, _purchaseQuantity, _purchaseMaximum, totalPrice);
         _view.SetSale(sell != null && !sell.Equipment, _saleQuantity, _saleMaximum, salePrice);
-        _view.SetActions(buyInfo, sellInfo, canBuy, canSell, canTransfer);
+        bool tutorialFoodSelected = tutorialMarket && buy?.Id == _startingPath.TutorialCommodityId;
+        bool choosingTutorialQuantity = tutorialFoodSelected && !_tutorialQuantityChosen && _purchaseMaximum > 1;
+        bool mayBuy = !tutorialFoodSelected || (_kind == MarketKindFilter2A.Goods && !choosingTutorialQuantity);
+        _view.SetActions(buyInfo, sellInfo, canBuy && mayBuy, canSell, canTransfer);
+        if (tutorialSale)
+            _view.RefreshTutorialSale(_kind, _startingPath.TutorialCommodityId, _right, sell?.Id, _warehouse,
+                _category != "all");
+        else
+            _view.RefreshTutorialPurchase(tutorialMarket, _kind, tutorialMarket ? _startingPath.TutorialCommodityId : null,
+                _left, buy?.Id, choosingTutorialQuantity);
         _revision = _boundMarket?.Revision ?? -1;
     }
     private static bool IsVisibleMarketGoods(ItemConfig item) =>
@@ -127,6 +188,16 @@ public class MarketScreenController : CustomMonoBehaviour
         _offers.Clear(); if (_boundMarket == null) return;
         foreach (var entry in _market.GetItems())
             if (IsVisibleMarketGoods(entry?.ItemConfig)) _offers.Add(Goods(entry.ItemConfig, entry.Quantity, true));
+        if (_tutorialMarketActive)
+        {
+            int foodIndex = _offers.FindIndex(item => item.Id == _startingPath.TutorialCommodityId);
+            if (foodIndex > 0)
+            {
+                var food = _offers[foodIndex];
+                _offers.RemoveAt(foodIndex);
+                _offers.Insert(0, food);
+            }
+        }
         foreach (var listing in _boundMarket.Equipment)
             if (listing?.Equipment != null && listing.Allied && listing.ExpiresAtSeconds > _boundMarket.ElapsedSeconds)
                 _offers.Add(Equipment(listing.Equipment, true));
@@ -214,38 +285,88 @@ public class MarketScreenController : CustomMonoBehaviour
     private static MarketCardData2A Find(List<MarketCardData2A> items, string key) => key == null ? null : items.Find(x => x.Key == key);
     private bool HasCurrentContext() => ReferenceEquals(_boundState, _session.State) && ReferenceEquals(_boundMarket, _market.CurrentMarket);
     private static int ClampQuantity(long quantity, int maximum) => maximum <= 0 ? 0 : (int)Math.Max(1, Math.Min(maximum, quantity));
+
+    private void RememberTutorialPurchaseSelection()
+    {
+        if (!_tutorialMarketActive) return;
+        bool selected = Find(_left, _leftKey)?.Id == _startingPath.TutorialCommodityId;
+        _startingPath.ObserveTutorialFoodSelection(selected, selected && _tutorialQuantityChosen ? _purchaseQuantity : 0);
+    }
+
+    private void SelectOffer(string key)
+    {
+        if (_leftKey != key)
+        {
+            _purchaseQuantity = 1;
+            _tutorialQuantityChosen = false;
+        }
+        _leftKey = key;
+        Refresh();
+        RememberTutorialPurchaseSelection();
+    }
+
     private void ChangePurchaseQuantity(int delta)
     {
         if (_busy || Find(_left, _leftKey)?.Equipment != false) return;
-        _purchaseQuantity = ClampQuantity((long)_purchaseQuantity + delta, _purchaseMaximum);
+        int next = ClampQuantity((long)_purchaseQuantity + delta, _purchaseMaximum);
+        if (next != _purchaseQuantity) _tutorialQuantityChosen = true;
+        _purchaseQuantity = next;
         Refresh();
+        RememberTutorialPurchaseSelection();
     }
     private void MaxPurchaseQuantity()
     {
         if (_busy || Find(_left, _leftKey)?.Equipment != false) return;
+        if (_purchaseMaximum != _purchaseQuantity) _tutorialQuantityChosen = true;
         _purchaseQuantity = _purchaseMaximum; Refresh();
+        RememberTutorialPurchaseSelection();
     }
     private void ChangeSaleQuantity(int delta)
     {
         if (_busy || Find(_right, _rightKey)?.Equipment != false) return;
         _saleQuantity = ClampQuantity((long)_saleQuantity + delta, _saleMaximum);
         Refresh();
+        RememberTutorialSale();
     }
     private void MaxSaleQuantity()
     {
         if (_busy || Find(_right, _rightKey)?.Equipment != false) return;
         _saleQuantity = _saleMaximum; Refresh();
+        RememberTutorialSale();
     }
     private void MinPurchaseQuantity()
     {
         if (_busy || Find(_left, _leftKey)?.Equipment != false) return;
         _purchaseQuantity = ClampQuantity(1, _purchaseMaximum); Refresh();
+        RememberTutorialPurchaseSelection();
     }
     private void MinSaleQuantity()
     {
         if (_busy || Find(_right, _rightKey)?.Equipment != false) return;
         _saleQuantity = ClampQuantity(1, _saleMaximum); Refresh();
+        RememberTutorialSale();
     }
+
+    private void SelectOwnedItem(string key)
+    {
+        if (_rightKey != key)
+        {
+            var item = Find(_right, key);
+            _saleQuantity = _tutorialSaleActive && !_warehouse && item?.Id == _startingPath.TutorialCommodityId
+                ? _startingPath.TutorialTradeLotSize : 1;
+        }
+        _rightKey = key;
+        Refresh();
+        RememberTutorialSale();
+    }
+
+    private void RememberTutorialSale()
+    {
+        if (_tutorialSaleActive)
+            _startingPath.ObserveTutorialTradeSaleQuantity(!_warehouse &&
+                Find(_right, _rightKey)?.Id == _startingPath.TutorialCommodityId ? _saleQuantity : 0);
+    }
+
     private void Execute(bool buy)
     {
         if (_busy || !Visible) return;

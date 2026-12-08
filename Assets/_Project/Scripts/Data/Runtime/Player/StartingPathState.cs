@@ -33,7 +33,12 @@ public enum StartingPathStep
     ClaimSectorMap,
     FreeFlightBriefing,
     Completed,
-    ThirdFlight
+    ThirdFlight,
+    ReturnToReception,
+    RefuelForFirstJump,
+    OpenTradeGalaxyMap,
+    TradeJump,
+    TradeEpisodeComplete
 }
 
 public enum StartingPathStoryCue
@@ -44,7 +49,7 @@ public enum StartingPathStoryCue
     SecondPayment, TradeProfit, ReconBriefing, ReconObject, ReconReport, TrainingBriefing,
     TrainingActivated, TrainingShieldDown, TrainingVictory, TrainingAbort, TrophyRecovered,
     ServiceAdvice, UpgradeAdvice, UpgradeInstalled, ReturnBriefing, SectorBriefing, FreeFlight, AfterOpeningJournal,
-    FlightPracticeComplete
+    FlightPracticeComplete, ShipEquipped, FirstMissionList, TradeFuelAdvice, TradePlanets, TradeEpisodeEnding
 }
 
 [Serializable]
@@ -61,14 +66,34 @@ public sealed class StartingPathState
     public int StoryPage;
     public bool OpeningJournalOpened;
     public bool RangerDeparturePending;
+    public bool StartingAllowancePending;
     public StartingPathStep Step;
     public string StationSystemId;
     public string StationId;
     public string WeaponInstanceId;
+    public bool AwaitingFirstHangarOpen;
+    public int TutorialHangarSlot;
+    public bool TutorialHangarWarehouse;
+    public string TutorialHangarEquipmentId;
     public string FirstDeliveryId;
+    public bool FirstDeliveryBoardOpened;
+    public bool DepartedStartingStation;
+    public bool FirstDeliverySelectedInSpace;
     public string SecondDeliveryId;
     public string ReconId;
     public int TradeQuantity;
+    public string TradeCommodityId;
+    public bool TutorialMarketOpened;
+    public bool TutorialMarketGoodsSelected;
+    public bool TutorialMarketFoodSelected;
+    public int TutorialMarketPurchaseQuantity;
+    public bool TutorialRefuelOpened;
+    public int TutorialRefuelTarget;
+    public bool TutorialGalaxyMapOpen;
+    public bool TutorialTradeSystemSelected;
+    public bool TutorialTradePlanetListOpened;
+    public bool TutorialTradeMarketOpened;
+    public int TutorialTradeSaleQuantity;
     public int TradeCost;
     public int TradeRevenue;
     public int FirstJumpFuel;
@@ -85,6 +110,10 @@ public sealed class StartingPathState
 
     public static bool IsFlightPractice(StartingPathStep step) => step is StartingPathStep.FlyToPoint or
         StartingPathStep.ChangeCourse or StartingPathStep.ThirdFlight;
+
+    public static bool IsLanguageUnadapted(StartingPathStep step) => IsFlightPractice(step) ||
+        step is StartingPathStep.WakeUp or StartingPathStep.PanCamera or StartingPathStep.ReturnCamera or
+            StartingPathStep.FindRangerBase or StartingPathStep.AdaptLanguage;
 
     public static bool IsBeforeShipGrant(PlayerState player) =>
         player?.StartingPath is { Version: CurrentVersion, Step: StartingPathStep.WakeUp or

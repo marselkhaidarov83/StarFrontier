@@ -147,6 +147,8 @@ public sealed class SystemTravelHudController :
     private bool _buttonsSubscribed;
     private bool _eventsSubscribed;
 
+    internal TMP_Text ModeText => modeText;
+
     public bool UsesMovementRuntimeState =>
         usesMovementRuntimeState;
 

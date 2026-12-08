@@ -31,6 +31,8 @@ public sealed class PlanetSelectableView2 :
     private IPlayerAttackService
         _playerAttackService;
 
+    private StartingPathService _startingPath;
+
     public void Initialize(
         PlanetConfig planet)
     {
@@ -47,6 +49,8 @@ public sealed class PlanetSelectableView2 :
         Bootstrapper.Instance
             .ServiceRegistry
             .TryGet(out _playerAttackService);
+
+        Bootstrapper.Instance.ServiceRegistry.TryGet(out _startingPath);
 
         _planet =
             planet;
@@ -71,6 +75,8 @@ public sealed class PlanetSelectableView2 :
     public void OnPointerClick(
         PointerEventData eventData)
     {
+        if (_startingPath?.AreSystemObjectsLocked == true) return;
+
         if (_planet == null)
         {
             AppLog.Warning(DebugLogChannel.PlanetUi,

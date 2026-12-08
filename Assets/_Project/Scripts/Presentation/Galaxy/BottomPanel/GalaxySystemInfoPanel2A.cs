@@ -30,6 +30,8 @@ public class GalaxySystemInfoPanel2A : CustomMonoBehaviour
     private SimpleEventBus _eventBus;
     private IGameStateMachine _gameStateMachine;
     private ISystemTravelService _systemTravelService;
+    private StartingPathService _startingPath;
+    private TutorialTargetArrow2A _tradeFlyHint;
 
     private string _targetSystemId;
     private string _nextSystemId;
@@ -48,6 +50,7 @@ public class GalaxySystemInfoPanel2A : CustomMonoBehaviour
         _eventBus = Bootstrapper.Instance.ServiceRegistry.Get<SimpleEventBus>();
         _gameStateMachine = Bootstrapper.Instance.ServiceRegistry.Get<IGameStateMachine>();
         _systemTravelService = Bootstrapper.Instance.ServiceRegistry.Get<ISystemTravelService>();
+        Bootstrapper.Instance.ServiceRegistry.TryGet(out _startingPath);
 
         SubscribeToEvents();
         SetupFlyButton();
@@ -93,6 +96,7 @@ public class GalaxySystemInfoPanel2A : CustomMonoBehaviour
 
     private void OnGalaxyMapSystemSelected(GalaxyMapSystemSelectedEvent eventData)
     {
+        _startingPath?.ObserveTutorialTradeSystemSelected(eventData.TargetSystemId == _startingPath.TutorialTradeSystemId);
         StarSystemConfig targetSystemConfig =
             FindSystemConfig(eventData.TargetSystemId);
 
@@ -111,8 +115,25 @@ public class GalaxySystemInfoPanel2A : CustomMonoBehaviour
 
     private void OnGalaxyMapSelectionCleared(GalaxyMapSelectionClearedEvent eventData)
     {
+        _startingPath?.ObserveTutorialTradeSystemSelected(false);
         Hide();
     }
+
+    private void LateUpdate()
+    {
+        if (flyButton == null) return;
+        bool show = _startingPath?.ShouldGuideTradeGalaxy == true &&
+            _targetSystemId == _startingPath.TutorialTradeSystemId && flyButton.interactable;
+        if (show && flyButton.GetComponentInParent<Canvas>()?.rootCanvas.transform is RectTransform layer)
+        {
+            _tradeFlyHint ??= new TutorialTargetArrow2A(layer, targetSystemText);
+            _tradeFlyHint.PointTo(flyButton, layer, null, "Запустите перелет", Vector2.down);
+            _tradeFlyHint.RefreshPosition();
+        }
+        else _tradeFlyHint?.PointTo(null, null, null, null, Vector2.zero);
+    }
+
+    private void OnDisable() => _tradeFlyHint?.PointTo(null, null, null, null, Vector2.zero);
 
     private void ShowSelectedSystem(
         StarSystemConfig targetSystemConfig,
@@ -553,6 +574,14 @@ public class GalaxySystemInfoPanel2A : CustomMonoBehaviour
         if (result != TravelFailReason.None)
         {
             LogTravelFailReason(result);
+            return;
+        }
+
+        if (_startingPath?.ShouldGuideTradeGalaxy == true &&
+            _targetSystemId == _startingPath.TutorialTradeSystemId && _nextSystemId == _targetSystemId)
+        {
+            LoadingSceneContext.SetSystemTravel(_gameSessionService.State);
+            _gameStateMachine.Enter(new SystemState(_nextSystemId));
             return;
         }
 

@@ -176,7 +176,7 @@ public class ContinueGameService : CustomService, IContinueGameService
                 total,
                 stage);
 
-            _gameStateMachine.Enter(new SystemState());
+            EnterSavedScreen();
 
             LogLoadingStep(
                 "EnterSystemState.After",
@@ -408,7 +408,7 @@ public class ContinueGameService : CustomService, IContinueGameService
                 total,
                 stage);
 
-            _gameStateMachine.Enter(new SystemState());
+            EnterSavedScreen();
 
             LogLoadingStep(
                 "EnterSystemState.After",
@@ -422,6 +422,15 @@ public class ContinueGameService : CustomService, IContinueGameService
             stage);
 
         completed?.Invoke(true);
+    }
+
+    private void EnterSavedScreen()
+    {
+        if (Bootstrapper.Instance.ServiceRegistry.TryGet<StartingPathService>(out var startingPath) &&
+            startingPath.ShouldRestoreTutorialGalaxyMap)
+            _gameStateMachine.Enter(new GalaxyState());
+        else
+            _gameStateMachine.Enter(new SystemState());
     }
 
     private void ProcessOfflineStations(GameRuntimeState save)

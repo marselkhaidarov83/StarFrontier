@@ -191,7 +191,10 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
         int stock = Stock(market, itemId)?.Quantity ?? 0;
         // Sale quote includes the incoming unit. The reverse trade uses the same marginal price.
         int price = MarketEconomyRules.Price(entry, buy ? stock : (int)Math.Min(int.MaxValue, (long)stock + 1));
-        return buy ? price : (int)Math.Min(int.MaxValue, StartingPath?.QuoteTutorialSale(itemId, 1, price) ?? price);
+        var path = StartingPath;
+        long quotedPrice = buy ? path?.QuoteTutorialPurchase(itemId, 1, price) ?? price
+            : path?.QuoteTutorialSale(itemId, 1, price) ?? price;
+        return (int)Math.Min(int.MaxValue, quotedPrice);
     }
     public long GetTotalPrice(string itemId, int quantity, bool buy)
     {
@@ -204,7 +207,9 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
         var stock = Stock(market, id);
         if (entry == null || stock == null || quantity <= 0) return 0;
         long total = MarketEconomyRules.TotalPrice(entry, stock.Quantity, quantity, buy);
-        return buy ? total : StartingPath?.QuoteTutorialSale(id, quantity, total) ?? total;
+        var path = StartingPath;
+        return buy ? path?.QuoteTutorialPurchase(id, quantity, total) ?? total
+            : path?.QuoteTutorialSale(id, quantity, total) ?? total;
     }
     public int GetMaximumTradeQuantity(string itemId, bool buy, bool warehouse = false)
     {

@@ -47,12 +47,54 @@ public sealed class SystemObjectsListHud2A :
     private IRouteService _routeService;
     private ITravelService _travelService;
     private IRefuelService _refuelService;
+    private StartingPathService _startingPath;
+    private RectTransform _tradePlanetRow;
+    private TutorialTargetArrow2A _tradePlanetHint;
     private bool _isBound;
     private bool _displayedSystemCaptured;
     private string _displayedStationTime = string.Empty;
     private float _nextStationTimeRefresh;
 
     public bool IsBound => _isBound;
+    public bool IsOpen => panelRoot != null && panelRoot.activeInHierarchy;
+
+    private void LateUpdate()
+    {
+        if (!IsOpen || rowsText == null || _startingPath?.ShouldGuideTradePlanets != true)
+        {
+            _tradePlanetHint?.PointToRect(null, null, null, null, Vector2.zero);
+            return;
+        }
+
+        int planetIndex = _planets.FindIndex(planet => planet.Id == _startingPath.TutorialTradePlanetId);
+        if (planetIndex < 0 || rowsText.canvas?.rootCanvas.transform is not RectTransform layer) return;
+        if (rowsText.havePropertiesChanged) rowsText.ForceMeshUpdate();
+        string linkId = PlanetPrefix + planetIndex;
+        var info = rowsText.textInfo;
+        for (int i = 0; i < info.linkCount; i++)
+        {
+            var link = info.linkInfo[i];
+            if (link.GetLinkID() != linkId || link.linkTextLength == 0) continue;
+
+            var first = info.characterInfo[link.linkTextfirstCharacterIndex];
+            var last = info.characterInfo[link.linkTextfirstCharacterIndex + link.linkTextLength - 1];
+            var line = info.lineInfo[first.lineNumber];
+            if (_tradePlanetRow == null)
+            {
+                _tradePlanetRow = ResearchPanelUi2A.Rect(rowsText.transform, "TutorialTradePlanetRow");
+                _tradePlanetHint = new TutorialTargetArrow2A(layer, rowsText);
+            }
+            float left = first.origin;
+            float right = last.lineNumber == first.lineNumber ? last.xAdvance : line.lineExtents.max.x;
+            _tradePlanetRow.localPosition = new Vector2((left + right) * .5f, (line.ascender + line.descender) * .5f);
+            _tradePlanetRow.sizeDelta = new Vector2(right - left, line.ascender - line.descender);
+            _tradePlanetHint.PointToRect(_tradePlanetRow, layer, panelRect,
+                "Выберите планету «" + _startingPath.TradeDestinationName + "»", Vector2.down);
+            _tradePlanetHint.RefreshPosition();
+            return;
+        }
+        _tradePlanetHint?.PointToRect(null, null, null, null, Vector2.zero);
+    }
 
     private void Awake()
     {
@@ -113,6 +155,7 @@ public sealed class SystemObjectsListHud2A :
         context.TryGet(out _gameSessionService);
         context.TryGet(out _targetService);
         context.TryGet(out _orbitalMotionService);
+        context.TryGet(out _startingPath);
 
         if (headerClickRelay != null)
             headerClickRelay.SetReceiver(this);
@@ -132,6 +175,8 @@ public sealed class SystemObjectsListHud2A :
         _eventBus.Subscribe<StationStateChangedEvent>(OnStationStateChanged);
         _isBound = true;
         HidePanel();
+        if (_startingPath?.ShouldRestoreTradePlanetList == true)
+            ShowPanel();
     }
 
     public void Unbind()
@@ -175,6 +220,7 @@ public sealed class SystemObjectsListHud2A :
         if (systemTitleClickRelay != null &&
             source == systemTitleClickRelay.gameObject)
         {
+            if (_startingPath?.AreSystemObjectsLocked == true) return;
             _eventBus?.Publish(new SystemObjectsPanelRequestedEvent2A());
             return;
         }
@@ -189,6 +235,7 @@ public sealed class SystemObjectsListHud2A :
     private void OnPanelRequested(
         SystemObjectsPanelRequestedEvent2A evt)
     {
+        if (_startingPath?.AreSystemObjectsLocked == true) return;
         TogglePanel();
     }
 
@@ -223,7 +270,10 @@ public sealed class SystemObjectsListHud2A :
         RefreshRows();
 
         if (panelRoot != null)
+        {
             panelRoot.SetActive(true);
+            _startingPath?.ObserveTradePlanetListOpened();
+        }
         else
         {
             AppLog.Warning(
@@ -234,6 +284,7 @@ public sealed class SystemObjectsListHud2A :
 
     private void HidePanel()
     {
+        _tradePlanetHint?.PointToRect(null, null, null, null, Vector2.zero);
         if (panelRoot != null)
             panelRoot.SetActive(false);
     }
@@ -410,15 +461,24 @@ public sealed class SystemObjectsListHud2A :
                 rows++;
             }
 
+            int fuelCost = _travelService.GetTravelCost(system.Id, targetSystem.Id);
+            string label = targetSystem.DisplayName + " - " + fuelCost + " топлива";
+            if (_startingPath?.IsInterSystemTravelLocked == true)
+            {
+                AppendMutedLine(label);
+                _builder.AppendLine();
+                rows++;
+                continue;
+            }
+
             int index = _routes.Count;
 
             _routes.Add(route);
             _exitTargets.Add(targetSystem);
 
-            int fuelCost = _travelService.GetTravelCost(system.Id, targetSystem.Id);
             AppendLink(
                 ExitPrefix + index,
-                targetSystem.DisplayName + " - " + fuelCost + " топлива",
+                label,
                 SystemExitTargetColor2A.GetColor(
                     currentFuel >= fuelCost,
                     SystemExitTargetColor2A.IsEnemySystem(_gameSessionService?.State?.Galaxy, targetSystem.Id)));
@@ -517,7 +577,7 @@ public sealed class SystemObjectsListHud2A :
         if (!TryGetIndex(linkId, PlanetPrefix, out int index))
             return false;
 
-        if (index < 0 || index >= _planets.Count)
+        if (_startingPath?.AreSystemObjectsLocked == true || index < 0 || index >= _planets.Count)
             return true;
 
         PlanetConfig planet = _planets[index];
@@ -530,6 +590,9 @@ public sealed class SystemObjectsListHud2A :
 
         if (_eventBus != null)
             _eventBus.Publish(new PlanetSelectedEvent(planet));
+
+        if (_startingPath?.Step == StartingPathStep.SellTradeCargo && planet.Id == _startingPath.TutorialTradePlanetId)
+            Bootstrapper.Instance.ServiceRegistry.Get<IGameTimeService>().SetPaused(false);
 
         return true;
     }
@@ -560,6 +623,9 @@ public sealed class SystemObjectsListHud2A :
     {
         if (!TryGetIndex(linkId, ExitPrefix, out int index))
             return false;
+
+        if (_startingPath?.IsInterSystemTravelLocked == true)
+            return true;
 
         if (index < 0 || index >= _exitTargets.Count)
             return true;

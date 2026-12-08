@@ -68,6 +68,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     private float _practiceFrameStartedAt;
     private float _practiceStartZoom;
     private float _practiceTargetZoom;
+    private bool _restoreRangerStationZoom;
     private Vector2 _practiceStartOffsetPerZoom;
 
     private float
@@ -283,30 +284,30 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
         ResolveMapCameraController();
 
-        ApplyCameraSizeForCurrentSystem();
+        UpdateDefaultCameraSizeForCurrentSystem();
 
         bool restoredZoom = _mapCameraController != null &&
             _mapCameraController.TryRestoreRememberedZoom();
+        if (!restoredZoom && cameraConfig != null)
+            SetZoomImmediate(_defaultOrthographicSizeForCurrentSystem);
+        var path = _gameSessionService?.State?.Player?.StartingPath;
+        if (!_isInitialized)
+            _restoreRangerStationZoom = restoredZoom &&
+                path is { Version: StartingPathState.CurrentVersion, RangerDeparturePending: true };
+
+        if (!restoredZoom && path is { Version: StartingPathState.CurrentVersion } &&
+            (StartingPathState.IsFlightPractice(path.Step) ||
+                path.Step is StartingPathStep.PanCamera or StartingPathStep.ReturnCamera))
+        {
+            ApplyFramingZoom(GetFlightPracticeZoom(targetCamera.orthographicSize));
+            _mapCameraController?.RememberZoom(targetCamera.orthographicSize);
+            restoredZoom = true;
+        }
         bool startFrameApplied = !restoredZoom && TryApplyNewGameStartFrame();
 
         if (!startFrameApplied)
         {
-            Vector3 shipPosition =
-                GetShipTargetPosition();
-
-            Vector3 initialCameraPosition =
-                new Vector3(
-                    shipPosition.x,
-                    shipPosition.y,
-                    targetCamera.transform.position.z
-                );
-
-            /*
-             * Корабль центрируется только настолько,
-             * насколько позволяют заданные размеры карты.
-             */
-            MoveCameraTo(initialCameraPosition);
-
+            MoveCameraTo(GetFollowShipCameraPosition());
             mode = SystemCameraMode2A.FollowShip;
         }
 
@@ -522,16 +523,21 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     {
         if (targetCamera == null) return;
         ReturnToShip();
-        var renderer = ResolvePlayerSprite();
-        float shipHeight = renderer != null ? renderer.bounds.size.y : 0f;
         _practiceStartZoom = Mathf.Max(.01f, targetCamera.orthographicSize);
-        _practiceTargetZoom = shipHeight > 0f
-            ? shipHeight / (2f * PracticeShipViewportHeight)
-            : _practiceStartZoom * .20f;
+        _practiceTargetZoom = GetFlightPracticeZoom(_practiceStartZoom);
+        _mapCameraController?.RememberZoom(_practiceTargetZoom);
+        _mapCameraController?.FlushZoomPreference();
         _practiceStartOffsetPerZoom = (Vector2)(targetCamera.transform.position - GetShipTargetPosition()) /
             _practiceStartZoom;
         _practiceFrameStartedAt = Time.unscaledTime;
         mode = SystemCameraMode2A.FramingFlightPractice;
+    }
+
+    private float GetFlightPracticeZoom(float currentZoom)
+    {
+        var renderer = ResolvePlayerSprite();
+        float shipHeight = renderer != null ? renderer.bounds.size.y : 0f;
+        return shipHeight > 0f ? shipHeight / (2f * PracticeShipViewportHeight) : currentZoom * .20f;
     }
 
     private void UpdateFlightPracticeFrame()
@@ -573,8 +579,12 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             if (longestSide > 0f) stationWidth *= size.x / longestSide;
         }
 
-        float zoom = stationWidth / (2f * Mathf.Max(.01f, targetCamera.aspect) * RangerStationViewportWidth);
+        float zoom = _restoreRangerStationZoom ? targetCamera.orthographicSize :
+            stationWidth / (2f * Mathf.Max(.01f, targetCamera.aspect) * RangerStationViewportWidth);
+        _restoreRangerStationZoom = false;
         ApplyFramingZoom(zoom);
+        _mapCameraController?.RememberZoom(targetCamera.orthographicSize);
+        _mapCameraController?.FlushZoomPreference();
         var position = _systemTravelService.GetCurrentDestinationPosition();
         position.y += (.5f - RangerStationViewportY) * 2f * targetCamera.orthographicSize;
         position.z = targetCamera.transform.position.z;
@@ -1679,6 +1689,11 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         {
             _selectedCameraNpcId = null;
             ExitCombatMode();
+            if (_isSystemCameraActive && targetCamera != null)
+            {
+                ResolveMapCameraController();
+                _mapCameraController?.RememberZoom(targetCamera.orthographicSize);
+            }
             _mapCameraController?.FlushZoomPreference();
             _followedNpcId = null; _followedLootId = null;
             _isSystemCameraActive = false; mode = SystemCameraMode2A.FreeLook;
@@ -1729,7 +1744,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         _zoomVelocity = 0f;
     }
 
-    private void ApplyCameraSizeForCurrentSystem()
+    private void UpdateDefaultCameraSizeForCurrentSystem()
     {
         if (targetCamera == null)
             return;
@@ -1760,10 +1775,6 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
 
         _defaultOrthographicSizeForCurrentSystem =
             ClampOrthographicSize(desiredSize);
-
-        SetZoomImmediate(
-            _defaultOrthographicSizeForCurrentSystem
-        );
     }
 
     private bool TryApplyNewGameStartFrame()

@@ -44,7 +44,7 @@ public class MapCameraController : MonoBehaviour
     private float targetZoom;
     private float zoomVelocity;
     private bool zoomPreferenceDirty;
-    private float lastManualZoomTime;
+    private float lastZoomPreferenceChange;
     private const float ZoomSaveDelay = 0.25f;
 
     private Vector3 dragOriginWorld;
@@ -139,18 +139,25 @@ public class MapCameraController : MonoBehaviour
         zoomPreferenceDirty = false;
     }
 
-    // Only deliberate system-map zoom changes replace the local preference.
-    // Automatic framing and clamping must not overwrite it.
     private void SetManualZoom(float value)
     {
         if (systemCameraController != null && systemCameraController.IsCombatMode) return;
         float next = ClampZoom(value);
         if (Mathf.Approximately(targetZoom, next)) return;
         targetZoom = next;
-        if (!IsSystemCameraControllingPosition()) return;
-        PlayerPrefs.SetFloat(SystemCameraConfig.LocalZoomPreferenceKey, next);
+        if (IsSystemCameraControllingPosition())
+            RememberZoom(next);
+    }
+
+    internal void RememberZoom(float value)
+    {
+        float zoom = ClampZoom(value);
+        if (Mathf.Approximately(PlayerPrefs.GetFloat(SystemCameraConfig.LocalZoomPreferenceKey, 0f), zoom))
+            return;
+
+        PlayerPrefs.SetFloat(SystemCameraConfig.LocalZoomPreferenceKey, zoom);
         zoomPreferenceDirty = true;
-        lastManualZoomTime = Time.unscaledTime;
+        lastZoomPreferenceChange = Time.unscaledTime;
     }
 
     public bool TryRestoreRememberedZoom()
@@ -224,7 +231,7 @@ public class MapCameraController : MonoBehaviour
                 ApplyZoom();
             }
 
-            if (zoomPreferenceDirty && Time.unscaledTime - lastManualZoomTime >= ZoomSaveDelay)
+            if (zoomPreferenceDirty && Time.unscaledTime - lastZoomPreferenceChange >= ZoomSaveDelay)
                 FlushZoomPreference();
 
             zoomMs =

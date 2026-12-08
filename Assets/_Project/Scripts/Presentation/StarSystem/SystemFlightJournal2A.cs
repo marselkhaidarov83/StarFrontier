@@ -34,7 +34,7 @@ public sealed partial class SystemFlightJournal2A : MonoBehaviour
         image.preserveAspect = true;
         var rootCanvas = hudRoot.GetComponentInParent<Canvas>(true)?.rootCanvas;
         var template = rootCanvas?.GetComponentInChildren<TMP_Text>(true);
-        _openingHint = new TutorialButtonHint2A(_button, template, "Бортовой журнал");
+        _openingHint = new TutorialButtonHint2A(_button, template, "Бортовой журнал", roundBackdrop: true);
         RefreshHighlight();
         CreatePanel(rootCanvas != null ? rootCanvas.transform : hudRoot.transform, template);
         _events.Subscribe<SystemObjectsPanelRequestedEvent2A>(OnObjectsRequested);

@@ -105,6 +105,13 @@ public static class StationPanelStyle2A
         text.alignment = TextAlignmentOptions.TopJustified;
         UiReadability2A.Register(text);
     }
+
+    internal static void StyleStoryButtonLabel(TMP_Text text)
+    {
+        text.fontSizeMin = 36f;
+        text.fontSize = text.fontSizeMax = 48f;
+    }
+
     public static Button Button(Transform parent, TMP_Text template, Color panelColor, string label, UnityEngine.Events.UnityAction action, out TMP_Text text)
     {
         var go = new GameObject("StationAction", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button), typeof(LayoutElement));

@@ -24,11 +24,92 @@ public sealed class MarketPanelView2A : MonoBehaviour
     private Sprite _lastHero;
     private bool _equipmentVisible;
     private EquipmentInfoWindow2A _equipmentInfo;
+    private TutorialTargetArrow2A _tutorialPurchaseHint;
     private bool _infoOwned;
     public Image Header { get; private set; }
     public bool IsReady => _screen != null && Header != null && _buy != null && _sell != null;
     public int MarketCardPoolCount => _marketCards.Count;
     public int OwnedCardPoolCount => _ownedCards.Count;
+
+    public void RefreshTutorialPurchase(bool active, MarketKindFilter2A kind, string foodId,
+        IReadOnlyList<MarketCardData2A> offers, string selectedId, bool choosingQuantity)
+    {
+        Button target = null;
+        RectTransform viewport = null;
+        string label = null;
+        if (active && kind != MarketKindFilter2A.Goods)
+        {
+            target = _kindButtons[(int)MarketKindFilter2A.Goods];
+            viewport = _kinds.viewport;
+            label = "Отфильтруйте товары";
+        }
+        else if (active && selectedId != foodId)
+        {
+            for (int i = 0; i < offers.Count; i++)
+            {
+                if (offers[i].Id != foodId) continue;
+                target = _marketCards[i].GetComponent<Button>();
+                viewport = _marketScroll.viewport;
+                label = "Выберите продовольствие";
+                break;
+            }
+        }
+        else if (active && choosingQuantity)
+        {
+            target = _plus;
+            label = "Выберите кол-во товара, но не больше, чем есть места в трюме";
+        }
+        else if (active && _buy.interactable)
+        {
+            target = _buy;
+            label = "Купите товары";
+        }
+
+        if (target != null) _tutorialPurchaseHint ??= new TutorialTargetArrow2A(_screen, _template);
+        _tutorialPurchaseHint?.PointTo(target, _screen, viewport, label, Vector2.down,
+            horizontalOffset: target == _buy ? .26f : 0f);
+        _tutorialPurchaseHint?.RefreshPosition();
+    }
+
+    public void RefreshTutorialSale(MarketKindFilter2A kind, string foodId, List<MarketCardData2A> owned,
+        string selectedId, bool warehouse, bool categoryFiltered)
+    {
+        Button target;
+        RectTransform viewport = null;
+        string label;
+        if (warehouse)
+        {
+            target = _cargo;
+            label = "Откройте трюм";
+        }
+        else if (kind != MarketKindFilter2A.Goods)
+        {
+            target = _kindButtons[(int)MarketKindFilter2A.Goods];
+            viewport = _kinds.viewport;
+            label = "Выберите товары";
+        }
+        else if (selectedId != foodId)
+        {
+            int index = owned.FindIndex(item => item.Id == foodId);
+            target = index >= 0 ? _ownedCards[index].GetComponent<Button>() : null;
+            viewport = _ownedScroll.viewport;
+            label = "Выберите продовольствие";
+            if (target == null && categoryFiltered && _categoryButtons.Count > 0)
+            {
+                target = _categoryButtons[0];
+                viewport = _categories.viewport;
+                label = "Покажите все товары";
+            }
+        }
+        else
+        {
+            target = _sell.interactable ? _sell : null;
+            label = "Продайте продовольствие";
+        }
+        if (target != null) _tutorialPurchaseHint ??= new TutorialTargetArrow2A(_screen, _template);
+        _tutorialPurchaseHint?.PointTo(target, _screen, viewport, label, Vector2.down);
+        _tutorialPurchaseHint?.RefreshPosition();
+    }
 
     public void Build(TMP_Text template, Action<MarketKindFilter2A> kind, Action<string> category,
         Action<bool> storage, Action<string> leftSelect, Action<string> rightSelect, Action buy, Action sell, Action transfer, Action<int> quantityChanged = null, Action purchaseMax = null, Action<int> saleQuantityChanged = null, Action saleMax = null, Action purchaseMin = null, Action saleMin = null)
@@ -290,7 +371,10 @@ public sealed class MarketPanelView2A : MonoBehaviour
     private static void SetButton(Button button, bool enabled)
     { button.interactable = enabled; MissionPanelStyle2A.Action(button, enabled); }
     private void LateUpdate()
-    { if (IsReady && (_lastSize != ((RectTransform)transform).rect.size || _lastHero != Header.sprite)) Layout(); }
+    {
+        if (IsReady && (_lastSize != ((RectTransform)transform).rect.size || _lastHero != Header.sprite)) Layout();
+        _tutorialPurchaseHint?.RefreshPosition();
+    }
     private void Layout()
     {
         if (!IsReady) return;

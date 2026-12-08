@@ -85,6 +85,8 @@ public sealed class SystemExitNodeView2A :
     private Vector2 _sunCenter;
     private float _nextFuelRefreshTime;
     private Renderer _fuelTextRenderer;
+    private StartingPathService _startingPath;
+    private Color _exitColor;
 
     private SystemTransitionController2
         _systemTransitionController;
@@ -173,6 +175,7 @@ public sealed class SystemExitNodeView2A :
 
         if (systemExitImage != null)
         {
+            _exitColor = systemExitImage.color;
             /*
              * Назначение systemExitSprite пока
              * остаётся отключённым,
@@ -277,6 +280,7 @@ public sealed class SystemExitNodeView2A :
         PointerEventData eventData)
     {
         ResolveRuntimeDependencies();
+        if (_startingPath?.IsInterSystemTravelLocked == true) return;
         ResolveSelectableView();
 
         _simpleEventBus?.Publish(
@@ -410,6 +414,15 @@ public sealed class SystemExitNodeView2A :
     {
         if (_endpointConfig == null)
             return;
+
+        if (systemExitImage != null)
+        {
+            Color color = _startingPath?.IsInterSystemTravelLocked == true
+                ? _exitColor * new Color(.70f, .66f, .61f, .82f)
+                : _exitColor;
+            if (systemExitImage.color != color)
+                systemExitImage.color = color;
+        }
 
         if (Time.unscaledTime >= _nextFuelRefreshTime)
         {
@@ -570,6 +583,8 @@ public sealed class SystemExitNodeView2A :
             registry.TryGet(out _refuelService);
         if (_gameSessionService == null)
             registry.TryGet(out _gameSessionService);
+        if (_startingPath == null)
+            registry.TryGet(out _startingPath);
 
         if (_simpleEventBus == null)
         {

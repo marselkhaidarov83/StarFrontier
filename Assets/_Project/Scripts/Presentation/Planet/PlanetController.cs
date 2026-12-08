@@ -61,6 +61,24 @@ public class PlanetController : CustomMonoBehaviour
     private IGameTimeService _gameTimeService;
     private IConfigService _configService;
     private IStationVisitService _stationVisits;
+    private StartingPathService _startingPath;
+    private TutorialButtonHint2A _hangarHint;
+    private TutorialButtonHint2A _receptionHint;
+    private TutorialButtonHint2A _marketHint;
+    private TutorialButtonHint2A _refuelHint;
+    private TutorialButtonHint2A _takeoffHint;
+    private const float StationTutorialBackdropScale = 1.18f;
+    private static readonly Color LockedStationActionColor = new(.55f, .55f, .55f, .75f);
+    private bool IsDockedAtStation => !string.IsNullOrEmpty(gameSessionService?.State?.Player?.CurrentStationId);
+    private bool StationActionsLocked => IsDockedAtStation && _startingPath?.AreSystemMapActionsLocked == true;
+    private bool StationServicesLocked => IsDockedAtStation && TutorialInProgress;
+    private bool CanOpenMarket => !StationServicesLocked && (IsDockedAtStation || _startingPath?.IsPlanetMarketLocked != true);
+    private bool CanOpenRefuel => !StationServicesLocked && (IsDockedAtStation || _startingPath?.IsPlanetRefuelLocked != true);
+    private bool CanOpenHangar => !StationActionsLocked || _startingPath.ShouldHighlightHangar ||
+        _startingPath.Step == StartingPathStep.ReturnToReception;
+    private bool CanOpenMissions => !StationActionsLocked || _startingPath.ShouldHighlightReception;
+    private bool TutorialInProgress =>
+        _startingPath?.Step is not (null or StartingPathStep.None or StartingPathStep.Completed);
     private Color _planetBackgroundColor = Color.white;
     // private ITravelService _travelService;
     // private GalaxyGraphModel _galaxyGraph;
@@ -92,11 +110,14 @@ public class PlanetController : CustomMonoBehaviour
         var icon = ResearchPanelUi2A.Rect(rect, "Atom").gameObject.AddComponent<ResearchButtonIcon2A>();
         ResearchPanelUi2A.Stretch(icon.rectTransform); icon.color = MissionPanelStyle2A.ActionAccent; icon.raycastTarget = false; icon.FilledBackground = true;
         _researchButton = rect.gameObject.AddComponent<Button>(); _researchButton.targetGraphic = icon;
+        ConfigureLockedButtonColor(_researchButton);
         _researchButton.onClick.AddListener(() => OpenStationResearch()); _researchButton.gameObject.SetActive(false);
         ResearchPanelUi2A.Place(rect, 16, 210, 104, 104);
     }
     public bool OpenStationResearch()
     {
+        if (TutorialInProgress) return false;
+
         if (_researchBlock != null)
             StationResearchPanelView2A.AttachToLocation(_researchBlock.GetComponent<RectTransform>(), planetRoot.transform,
                 governmentBlock != null ? governmentBlock.transform : null, backgroundImage != null ? backgroundImage.transform : null);
@@ -111,6 +132,7 @@ public class PlanetController : CustomMonoBehaviour
     private void RefreshResearchAvailability()
     {
         if (_researchButton == null) return;
+        _researchButton.interactable = !TutorialInProgress;
         var player = gameSessionService.State?.Player;
         var system = player != null ? configService.GetStarSystemConfigById(player.CurrentSystemId) : null;
         _researchButton.gameObject.SetActive(system?.Station != null &&
@@ -125,6 +147,7 @@ public class PlanetController : CustomMonoBehaviour
     // actual illustration (or the stacked hangar's side-menu band).
     private void LateUpdate()
     {
+        RefreshStationButtons();
         if (openSystemButton == null || planetRoot == null || !planetRoot.activeInHierarchy) return;
         var root = planetRoot.transform as RectTransform;
         var source = openSystemButton.transform as RectTransform;
@@ -205,10 +228,33 @@ public class PlanetController : CustomMonoBehaviour
         _gameTimeService = Bootstrapper.Instance.ServiceRegistry.Get<IGameTimeService>();
 
         _stationVisits = Bootstrapper.Instance.ServiceRegistry.Get<IStationVisitService>();
+        _startingPath = Bootstrapper.Instance.ServiceRegistry.Get<StartingPathService>();
+        if (openHangarButton != null)
+            _hangarHint = new TutorialButtonHint2A(openHangarButton,
+                openHangarButton.GetComponentInChildren<TMPro.TMP_Text>(true), "Ангар",
+                roundBackdrop: true, backdropScale: StationTutorialBackdropScale);
+        if (openGovernmentButton != null)
+            _receptionHint = new TutorialButtonHint2A(openGovernmentButton,
+                openGovernmentButton.GetComponentInChildren<TMPro.TMP_Text>(true), "Миссии",
+                roundBackdrop: true, backdropScale: StationTutorialBackdropScale);
+        ConfigureLockedButtonColor(openSystemButton);
+        if (openSystemButton != null)
+            _takeoffHint = new TutorialButtonHint2A(openSystemButton, null, "Взлетайте с планеты", roundBackdrop: true,
+                backdropScale: StationTutorialBackdropScale, sideLabelWidth: 420f);
+        ConfigureLockedButtonColor(refuelButton);
+        ConfigureLockedButtonColor(openMarketButton);
+        if (openMarketButton != null)
+            _marketHint = new TutorialButtonHint2A(openMarketButton, null, "Рынок", roundBackdrop: true,
+                backdropScale: StationTutorialBackdropScale);
+        if (refuelButton != null)
+            _refuelHint = new TutorialButtonHint2A(refuelButton, null, "Заправка", roundBackdrop: true,
+                backdropScale: StationTutorialBackdropScale);
+        ConfigureLockedButtonColor(openHangarButton);
+        ConfigureLockedButtonColor(openGovernmentButton);
+        RefreshStationButtons();
         if (backgroundImage != null) _planetBackgroundColor = backgroundImage.color;
         CreateResearchPanel();
-        StartingPathUi.CreateStationPanel(planetRoot, openHangarButton,
-            Bootstrapper.Instance.ServiceRegistry.Get<StartingPathService>());
+        StartingPathUi.CreateStationPanel(planetRoot, openHangarButton, _startingPath);
         BindButtons();
         SubscribeToEvents();
     }
@@ -257,13 +303,10 @@ public class PlanetController : CustomMonoBehaviour
 
     private void OnOpenSystemClicked()
     {
-        if (!string.IsNullOrEmpty(gameSessionService.State.Player.CurrentStationId))
+        if (IsDockedAtStation)
         {
-            bool success = _stationVisits.TryTakeOff(out string reason);
-            if (!success && reason == StationVisitService.EngineNotInstalled)
-                ShowMissingEngine();
-            AppLog.Info(DebugLogChannel.StationInterface, typeof(PlanetController),
-                "Station takeoff | Success=" + success + " | Reason=" + reason);
+            if (!StationServicesLocked || (_startingPath.CanLaunchFirstDelivery && _startingPath.CurrentStory.Cue == default))
+                TakeOffFromStation();
             return;
         }
         if (string.IsNullOrWhiteSpace(gameSessionService.State.Player.CurrentPlanetId))
@@ -271,6 +314,7 @@ public class PlanetController : CustomMonoBehaviour
             PlayerAnalyticsSafe.Track(PlayerAnalyticsAction.FirstLaunch, false, "CurrentPlanetMissing");
             return;
         }
+        if (_startingPath?.IsTutorialPlanetTakeoffLocked == true) return;
 
         if (ShipLoadoutRules.IsComponentMissing(gameSessionService.State.Player.GetActiveShip(), ShipComponentSlot.Engine))
         {
@@ -306,12 +350,29 @@ public class PlanetController : CustomMonoBehaviour
 
     public void TakeOffFromPlanet() => OnOpenSystemClicked();
 
+    public void TakeOffFromMission(string missionId)
+    {
+        if (StationServicesLocked && !_startingPath.IsFirstDelivery(missionId)) return;
+        TakeOffFromPlanet();
+    }
+
+    private void TakeOffFromStation()
+    {
+        bool success = _stationVisits.TryTakeOff(out string reason);
+        if (!success && reason == StationVisitService.EngineNotInstalled)
+            ShowMissingEngine();
+        AppLog.Info(DebugLogChannel.StationInterface, typeof(PlanetController),
+            "Station takeoff | Success=" + success + " | Reason=" + reason);
+    }
+
     private void ShowMissingEngine() =>
         FindFirstObjectByType<SystemTransitionController2>(FindObjectsInactive.Include)
             ?.ShowMessage(ShipLoadoutRules.EngineNotInstalledMessage, this);
 
     private void OnOpenHangarClicked()
     {
+        if (!CanOpenHangar) return;
+
         HideResearch();
         if (planetRoot != null)
             planetRoot.SetActive(true);
@@ -332,10 +393,22 @@ public class PlanetController : CustomMonoBehaviour
                 "Open Hangar clicked");
     }
 
+    public void RestoreTutorialHangar()
+    {
+        if (hangarBlock != null && _startingPath.ShouldRestoreTutorialHangar)
+            OnOpenHangarClicked();
+    }
+
+    public void RestoreTutorialRefuel()
+    {
+        if (fuelBlock != null && _startingPath.ShouldRestoreTutorialRefuel)
+            OnRefuelClicked();
+    }
+
     public bool OpenMarket()
     {
         var player = gameSessionService?.State?.Player;
-        if (player == null || marketBlock == null ||
+        if (player == null || marketBlock == null || !CanOpenMarket ||
             (string.IsNullOrEmpty(player.CurrentPlanetId) && string.IsNullOrEmpty(player.CurrentStationId))) return false;
         OnOpenMarketClicked();
         return true;
@@ -343,6 +416,8 @@ public class PlanetController : CustomMonoBehaviour
 
     private void OnOpenMarketClicked()
     {
+        if (!CanOpenMarket) return;
+
         HideResearch();
         if (planetRoot != null)
             planetRoot.SetActive(true);
@@ -356,6 +431,8 @@ public class PlanetController : CustomMonoBehaviour
             fuelBlock.SetActive(false);
 
         eventBus.Publish(new MarketEnteredEvent());
+        if (marketBlock != null && marketBlock.activeInHierarchy)
+            _startingPath?.ObserveTutorialMarketOpened();
 
         if (IsDebug())
             AppLog.Info(DebugLogChannel.PlanetUi,
@@ -363,8 +440,48 @@ public class PlanetController : CustomMonoBehaviour
                 "Open Market clicked");
     }
 
+    private void RefreshStationButtons()
+    {
+        if (_startingPath == null) return;
+
+        bool servicesAvailable = !StationServicesLocked;
+        bool launchFirstDelivery = _startingPath.CanLaunchFirstDelivery;
+        if (openSystemButton != null)
+            openSystemButton.interactable = (servicesAvailable || launchFirstDelivery) && !_startingPath.IsTutorialPlanetTakeoffLocked;
+        if (refuelButton != null) refuelButton.interactable = CanOpenRefuel;
+        if (openMarketButton != null) openMarketButton.interactable = CanOpenMarket;
+        if (openHangarButton != null) openHangarButton.interactable = CanOpenHangar;
+        if (openGovernmentButton != null) openGovernmentButton.interactable = CanOpenMissions;
+        if (_researchButton != null) _researchButton.interactable = !TutorialInProgress;
+
+        _hangarHint?.SetVisible(openHangarButton.gameObject.activeInHierarchy &&
+            (hangarBlock == null || !hangarBlock.activeInHierarchy) && _startingPath.ShouldHighlightHangar);
+        _receptionHint?.SetVisible(openGovernmentButton.gameObject.activeInHierarchy &&
+            _startingPath.ShouldHighlightReception);
+        _marketHint?.SetVisible(openMarketButton.gameObject.activeInHierarchy &&
+            marketBlock?.activeInHierarchy != true && (_startingPath.ShouldHighlightTutorialMarket || _startingPath.ShouldGuideTradeSale));
+        _refuelHint?.SetVisible(refuelButton.gameObject.activeInHierarchy &&
+            fuelBlock?.activeInHierarchy != true && _startingPath.ShouldHighlightTutorialRefuel);
+        bool launchTutorialPlanet = _startingPath.ShouldHighlightTutorialPlanetTakeoff;
+        bool showTakeoffHint = (launchTutorialPlanet || (launchFirstDelivery && _startingPath.CurrentStory.Cue == default)) &&
+            openSystemButton != null && openSystemButton.isActiveAndEnabled && openSystemButton.interactable;
+        _takeoffHint?.SetVisible(showTakeoffHint,
+            launchTutorialPlanet ? "Взлетайте с планеты" : "Взлетайте со станции");
+    }
+
+    private static void ConfigureLockedButtonColor(Button button)
+    {
+        if (button == null) return;
+        var colors = button.colors;
+        colors.disabledColor = LockedStationActionColor;
+        button.colors = colors;
+    }
+
     private void OnOpenGovernmentClicked()
     {
+        if (!CanOpenMissions) return;
+
+        _startingPath.ObserveStartingReceptionOpened();
         PlanetGovernmentEntered();
 
         if (IsDebug())
@@ -375,6 +492,8 @@ public class PlanetController : CustomMonoBehaviour
 
     private void OnRefuelClicked()
     {
+        if (!CanOpenRefuel) return;
+
         HideResearch();
         if (planetRoot != null)
             planetRoot.SetActive(true);
@@ -570,6 +689,7 @@ public class PlanetController : CustomMonoBehaviour
         SetButtonActiveIfAlive(openGovernmentButton, true);
         SetButtonActiveIfAlive(openHangarButton, true);
         SetButtonActiveIfAlive(refuelButton, true);
+        RefreshStationButtons();
         PlanetGovernmentEntered();
         RefreshResearchAvailability();
         AppLog.Info(DebugLogChannel.StationInterface, typeof(PlanetController),

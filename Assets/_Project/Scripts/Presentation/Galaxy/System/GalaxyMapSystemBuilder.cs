@@ -704,6 +704,12 @@ public class GalaxyMapSystemBuilder : CustomMonoBehaviour
         );
     }
 
+    internal bool RestoreTutorialTradeSelection(StartingPathService path) =>
+        path.TutorialTradeSystemSelected && SelectSystem(path.TutorialTradeSystemId, openCurrentSystem: false);
+
+    internal StarSystemNodeView2A FindTutorialSystem(string systemId) =>
+        systemNodes == null ? null : System.Array.Find(systemNodes, node => node != null && node.SystemId == systemId);
+
     private void OnSystemClicked(
         string targetSystemId
     )

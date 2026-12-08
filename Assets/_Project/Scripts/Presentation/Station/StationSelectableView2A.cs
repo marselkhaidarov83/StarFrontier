@@ -16,6 +16,18 @@ public sealed class StationSelectableView2A :
 
     public string StationId => station?.Id;
 
+    internal static bool TrySelectStation(string stationId)
+    {
+        foreach (var view in FindObjectsByType<StationSelectableView2A>(FindObjectsSortMode.None))
+        {
+            if (view.StationId != stationId) continue;
+
+            view.SelectStation(wasSelectedByPlayer: false);
+            return true;
+        }
+        return false;
+    }
+
     public void Initialize(
         StationConfig stationConfig)
     {

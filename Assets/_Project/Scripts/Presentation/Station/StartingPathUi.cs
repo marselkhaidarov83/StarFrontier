@@ -13,15 +13,20 @@ public sealed class StartingPathUi : MonoBehaviour
     private RectTransform _root;
     private RectTransform _topHud;
     private RectTransform _panelRect;
+    private Button _flightPromptButton;
+    private RawImage _translator;
+    private Image _offeredShip;
     private TMP_Text _message;
     private TMP_Text _actionLabel;
     private Button _action;
+    private Button _acceptTranslator;
     private TMP_InputField _callSign;
     private bool _inStation;
     private StartingPathStep _displayedStep;
     private bool _deliveryActive;
     private bool _landedAction;
     private bool _rangerApproach;
+    private bool _restoreRangerRoute;
     private string _laterMessage;
     private string _sizedMessage;
     private Vector2 _sizedArea;
@@ -63,9 +68,28 @@ public sealed class StartingPathUi : MonoBehaviour
         StationPanelStyle2A.StylePopupBody(_message);
         if (inStation)
         {
+            _translator = ResearchPanelUi2A.Rect(_panelRect, "Translator").gameObject.AddComponent<RawImage>();
+            _translator.raycastTarget = false;
+            _translator.gameObject.SetActive(false);
+            _offeredShip = ResearchPanelUi2A.Picture(_panelRect, "OfferedShip", Color.white);
+            _offeredShip.preserveAspect = true;
+            _offeredShip.gameObject.SetActive(false);
             _action = ResearchPanelUi2A.Button(_panelRect, template, "Confirm", string.Empty, out _actionLabel);
+            StationPanelStyle2A.StyleStoryButtonLabel(_actionLabel);
             _action.onClick.AddListener(Confirm);
+            _acceptTranslator = ResearchPanelUi2A.Button(_panelRect, template, "AcceptTranslator",
+                "Согласиться", out var acceptLabel);
+            StationPanelStyle2A.StyleStoryButtonLabel(acceptLabel);
+            _acceptTranslator.onClick.AddListener(Confirm);
             _callSign = BuildCallSign(_panelRect, template);
+        }
+        else
+        {
+            _flightPromptButton = _panel.AddComponent<Button>();
+            _flightPromptButton.targetGraphic = background;
+            _flightPromptButton.transition = Selectable.Transition.None;
+            _flightPromptButton.enabled = false;
+            _flightPromptButton.onClick.AddListener(RestoreRangerRoute);
         }
         Refresh();
         FitPanel();
@@ -118,7 +142,8 @@ public sealed class StartingPathUi : MonoBehaviour
 
         const float gap = 14f;
         bool centered = _inStation && (!_path.IsLaterStep || _landedAction);
-        bool showAction = _action != null && _action.gameObject.activeSelf;
+        var actionButton = _displayedStep == StartingPathStep.AdaptLanguage ? _acceptTranslator : _action;
+        bool showAction = actionButton != null && actionButton.gameObject.activeSelf;
         bool showInput = _callSign != null && _callSign.gameObject.activeSelf;
         bool topFlightPrompt = IsTopFlightPrompt();
         float width = _sizedArea.x * (topFlightPrompt ? .76f : centered ? .70f : .86f);
@@ -126,7 +151,21 @@ public sealed class StartingPathUi : MonoBehaviour
         float contentWidth = width - 2f * padding;
         float maxHeight = _sizedArea.y * .60f;
         float controlHeight = Mathf.Min(76f, maxHeight * .24f);
-        float reservedHeight = 2f * padding + (showInput ? controlHeight + gap : 0f) +
+        float imageWidth = width - 16f;
+        bool showTranslator = _translator != null && _translator.gameObject.activeSelf;
+        bool showShip = _offeredShip != null && _offeredShip.gameObject.activeSelf;
+        float imageHeight = showTranslator
+            ? Mathf.Min(imageWidth * _translator.texture.height / _translator.texture.width, maxHeight * .50f) : 0f;
+        float shipWidth = 0f;
+        if (showShip)
+        {
+            var spriteRect = _offeredShip.sprite.rect;
+            float aspect = spriteRect.width / spriteRect.height;
+            imageHeight = Mathf.Min(imageWidth / aspect, maxHeight * .36f);
+            shipWidth = imageHeight * aspect;
+        }
+        float imageSpace = imageHeight > 0f ? imageHeight + gap : 0f;
+        float reservedHeight = 2f * padding + imageSpace + (showInput ? controlHeight + gap : 0f) +
             (showAction ? controlHeight + gap : 0f);
         float textHeight = Mathf.Clamp(Mathf.Ceil(_message.GetPreferredValues(_sizedMessage, contentWidth, 0f).y),
             1f, Mathf.Max(1f, maxHeight - reservedHeight));
@@ -137,15 +176,24 @@ public sealed class StartingPathUi : MonoBehaviour
         _panelRect.pivot = new Vector2(.5f, centered ? .5f : 1f);
         _panelRect.anchoredPosition = Vector2.zero;
         _panelRect.sizeDelta = new Vector2(width, textHeight + reservedHeight);
-        ResearchPanelUi2A.Place(_message.rectTransform, padding, padding, contentWidth, textHeight);
-        float top = padding + textHeight + gap;
+        if (showTranslator)
+        {
+            ResearchPanelUi2A.Place(_translator.rectTransform, 8f, padding, imageWidth, imageHeight);
+            float visibleHeight = imageHeight / imageWidth * _translator.texture.width / _translator.texture.height;
+            _translator.uvRect = new Rect(0f, (1f - visibleHeight) * .5f, 1f, visibleHeight);
+        }
+        if (showShip)
+            ResearchPanelUi2A.Place(_offeredShip.rectTransform, (width - shipWidth) * .5f, padding, shipWidth, imageHeight);
+        float messageTop = padding + imageSpace;
+        ResearchPanelUi2A.Place(_message.rectTransform, padding, messageTop, contentWidth, textHeight);
+        float top = messageTop + textHeight + gap;
         if (showInput)
         {
             ResearchPanelUi2A.Place((RectTransform)_callSign.transform, padding, top, contentWidth, controlHeight);
             top += controlHeight + gap;
         }
         if (showAction)
-            ResearchPanelUi2A.Place((RectTransform)_action.transform, padding, top, contentWidth, controlHeight);
+            ResearchPanelUi2A.Place((RectTransform)actionButton.transform, padding, top, contentWidth, controlHeight);
     }
 
     private void PositionPracticePrompt()
@@ -157,7 +205,26 @@ public sealed class StartingPathUi : MonoBehaviour
     }
 
     private bool IsTopFlightPrompt() =>
-        !_inStation && (_rangerApproach || StartingPathState.IsFlightPractice(_displayedStep));
+        !_inStation && (_restoreRangerRoute || _rangerApproach || _displayedStep == StartingPathStep.FirstDelivery ||
+            StartingPathState.IsFlightPractice(_displayedStep));
+
+    private void RestoreRangerRoute()
+    {
+        if (!_path.ShouldRestoreRangerRoute) return;
+
+        var camera = FindFirstObjectByType<SystemCameraController2A>();
+        if (_path.ShouldHighlightRangerFlight)
+        {
+            if (!_path.PrepareRangerDeparture()) return;
+
+            camera?.FrameRangerStation();
+            StationSelectableView2A.TrySelectStation(_path.RangerStationId);
+        }
+        else if (StationSelectableView2A.TrySelectStation(_path.RangerStationId) && _path.IsFlyingToRangerStation)
+        {
+            camera?.ReturnToShip();
+        }
+    }
 
     private void Refresh()
     {
@@ -167,24 +234,44 @@ public sealed class StartingPathUi : MonoBehaviour
         bool later = _path.IsLaterStep;
         bool landedAction = later && _path.HasLandedAction;
         bool rangerApproach = !_inStation && _path.IsFlyingToRangerStation;
+        bool restoreRangerRoute = !_inStation && _path.ShouldRestoreRangerRoute;
         bool visible = _inStation
-            ? later || (atBase && (step == StartingPathStep.AdaptLanguage || step == StartingPathStep.RegisterCallSign ||
-                step == StartingPathStep.ReceiveShip || step == StartingPathStep.InstallWeapon ||
-                (step == StartingPathStep.FirstDelivery && !deliveryActive)))
-            : !atBase && step is not (StartingPathStep.None or StartingPathStep.WakeUp or StartingPathStep.Completed) &&
-                _path.CurrentStory.Cue is not (StartingPathStoryCue.FlightPracticeComplete or StartingPathStoryCue.FirstSignal or
-                    StartingPathStoryCue.StationSighted) && !_path.ShouldHighlightRangerFlight;
+            ? later || (atBase && step is (StartingPathStep.AdaptLanguage or StartingPathStep.RegisterCallSign or
+                StartingPathStep.ReceiveShip))
+            : !atBase && (later || rangerApproach || restoreRangerRoute || StartingPathState.IsFlightPractice(step) ||
+                    step is StartingPathStep.PanCamera or StartingPathStep.ReturnCamera or
+                        StartingPathStep.InstallWeapon ||
+                    (step == StartingPathStep.FirstDelivery && !_path.ShouldGuideFirstDeliveryInSpace));
+        visible = visible && _path.CurrentStory.Cue == default && step != StartingPathStep.SellTradeCargo &&
+            !(_inStation && (_path.ShouldHighlightTutorialMarket || _path.ShouldHighlightTutorialRefuel));
         if (_panel.activeSelf != visible) _panel.SetActive(visible);
         if (!visible) { _displayedStep = StartingPathStep.None; return; }
         string currentMessage = later ? LaterMessage(step) : null;
         if (step == _displayedStep && deliveryActive == _deliveryActive &&
-            landedAction == _landedAction && currentMessage == _laterMessage && rangerApproach == _rangerApproach) return;
+            landedAction == _landedAction && currentMessage == _laterMessage && rangerApproach == _rangerApproach &&
+            restoreRangerRoute == _restoreRangerRoute) return;
         _displayedStep = step;
         _deliveryActive = deliveryActive;
         _landedAction = landedAction;
         _rangerApproach = rangerApproach;
+        _restoreRangerRoute = restoreRangerRoute;
         _laterMessage = currentMessage;
         _sizedMessage = null;
+        if (_flightPromptButton != null)
+        {
+            _flightPromptButton.enabled = restoreRangerRoute;
+            _flightPromptButton.targetGraphic.raycastTarget = restoreRangerRoute;
+        }
+        if (_translator != null)
+        {
+            bool showTranslator = step == StartingPathStep.AdaptLanguage;
+            if (showTranslator && _translator.texture == null)
+                _translator.texture = Resources.Load<Texture2D>("UI/starting_path_translator");
+            _translator.gameObject.SetActive(showTranslator && _translator.texture != null);
+            _acceptTranslator.gameObject.SetActive(showTranslator);
+            _offeredShip.sprite = step == StartingPathStep.ReceiveShip ? _path.OfferedRangerShipImage : null;
+            _offeredShip.gameObject.SetActive(_offeredShip.sprite != null);
+        }
 
         if (later)
         {
@@ -209,48 +296,44 @@ public sealed class StartingPathUi : MonoBehaviour
                 StartingPathStep.ThirdFlight => "Ха ха. Не дрейфь. Получается...",
                 StartingPathStep.PanCamera => "Перетащите карту пальцем, чтобы сдвинуть камеру.",
                 StartingPathStep.ReturnCamera => "Нажмите кнопку возврата камеры к кораблю.",
+                StartingPathStep.FindRangerBase when restoreRangerRoute => "Летите на станцию",
                 StartingPathStep.FindRangerBase when rangerApproach => RangerApproachMessage,
                 StartingPathStep.InstallWeapon => "Установите выданное орудие из трюма в ангаре.",
                 StartingPathStep.FirstDelivery => deliveryActive
                     ? "Доставьте груз на планету «" + _path.FirstDeliveryPlanetName + "». Сдайте его в разделе миссий."
                     : "Вернитесь на Пост Первопроходцев за первым поручением.",
-                _ => "Выберите «Пост Первопроходцев» и состыкуйтесь с базой."
+                _ => string.Empty
             });
             return;
         }
 
         _panel.transform.parent.SetAsLastSibling();
-        _panel.GetComponent<Image>().raycastTarget = step != StartingPathStep.InstallWeapon;
+        _panel.GetComponent<Image>().raycastTarget = true;
         _callSign.gameObject.SetActive(step == StartingPathStep.RegisterCallSign);
-        _action.gameObject.SetActive(step != StartingPathStep.InstallWeapon);
+        _action.gameObject.SetActive(step != StartingPathStep.AdaptLanguage);
         _message.SetText(step switch
         {
-            StartingPathStep.AdaptLanguage => "Речь незнакома. Представитель базы предлагает устройство языковой адаптации.",
+            StartingPathStep.AdaptLanguage => "Речь незнакома. Представитель базы предлагает устройство языковой адаптации.\n\n" +
+                "Что это такое? Переводчик? Надеюсь, они знают, что делают…",
             StartingPathStep.RegisterCallSign => "Теперь я понимаю их. Для регистрации нужен позывной.",
             StartingPathStep.ReceiveShip => "Старый корабль повреждён. База предлагает замену и стартовое снаряжение.",
-            StartingPathStep.FirstDelivery => "Доставьте запасные части на планету «" + _path.FirstDeliveryPlanetName +
-                "». Награда: " + _path.FirstDeliveryCredits + " кр.",
-            _ => "Откройте ангар. Выберите орудие в трюме и установите его в свободный слот."
+            _ => string.Empty
         });
         _actionLabel.SetText(step switch
         {
-            StartingPathStep.AdaptLanguage => "Согласиться",
-            StartingPathStep.RegisterCallSign => "Зарегистрировать",
-            StartingPathStep.FirstDelivery => "Принять поручение",
-            _ => "Получить корабль"
+            StartingPathStep.RegisterCallSign => "Представиться",
+            StartingPathStep.ReceiveShip => "Согласиться на обмен",
+            _ => string.Empty
         });
     }
 
     private string LaterMessage(StartingPathStep step) => step switch
     {
         StartingPathStep.BuyTradeCargo => "Первые заработанные кредиты. Откройте рынок на планете «" +
-            _path.TradeOriginName + "» и купите «" + _path.CommodityName + "». Оставьте место для попутного груза.",
-        StartingPathStep.SecondDelivery => _path.HasActiveSecondDelivery
-            ? "Доставьте попутный груз на «" + _path.TradeDestinationName + "». Для перехода через карту нужно " +
-                _path.JumpFuelRequired + " ед. топлива. Уже израсходовано на учебный переход: " + _path.JumpFuelSpent + "."
-            : "Примите «Попутный груз» на планете «" + _path.TradeOriginName + "». Продайте руду после сдачи груза.",
-        StartingPathStep.SellTradeCargo => "На рынке планеты «" + _path.TradeDestinationName + "» продайте купленную руду. " +
-            "Учебная сделка учитывает вашу цену покупки.",
+            _path.TradeOriginName + "» и купите «" + _path.CommodityName + "».",
+        StartingPathStep.RefuelForFirstJump => "Заправьте корабль на планете «" + _path.TradeOriginName + "».",
+        StartingPathStep.SellTradeCargo => "Продайте товар «" + _path.CommodityName + "» на рынке планеты «" +
+            _path.TradeDestinationName + "» в системе «" + _path.TradeSystemName + "».",
         StartingPathStep.AcceptRecon => "Выручка " + _path.TradeRevenue + " кр. Прибыль " + _path.TradeProfit +
             " кр. до затрат на топливо. В системе «" + _path.TradeSystemName + "» замечен необычный сигнал.",
         StartingPathStep.Recon => _path.ReconScanned
@@ -281,7 +364,6 @@ public sealed class StartingPathUi : MonoBehaviour
 
     private static string LaterButton(StartingPathStep step) => step switch
     {
-        StartingPathStep.SecondDelivery => "Принять попутный груз",
         StartingPathStep.AcceptRecon or StartingPathStep.Recon => "Принять разведку",
         StartingPathStep.AcceptTraining => "Начать тренировку",
         StartingPathStep.GalaxyBriefing => "Продолжить",
@@ -309,10 +391,6 @@ public sealed class StartingPathUi : MonoBehaviour
                 break;
             case StartingPathStep.ReceiveShip:
                 if (!_path.ReceiveShip()) _message.SetText("Не удалось выдать корабль. Проверьте конфигурацию стартового комплекта.");
-                break;
-            case StartingPathStep.FirstDelivery:
-                if (!_path.TryAcceptFirstDelivery())
-                    _message.SetText("Поручение недоступно. Проверьте место в трюме и список активных миссий.");
                 break;
         }
         Refresh();

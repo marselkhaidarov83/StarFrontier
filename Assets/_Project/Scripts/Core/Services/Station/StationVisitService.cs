@@ -102,6 +102,12 @@ public sealed class StationVisitService : IStationVisitService
             reason = "TakeoffRouteUnavailable"; Log("TAKEOFF_FAILED", system.Station.Id); return false;
         }
         reason = string.Empty;
+        if (player.StartingPath is { Version: StartingPathState.CurrentVersion, DepartedStartingStation: false } path &&
+            systemId == path.StationSystemId && system.Station.Id == path.StationId)
+        {
+            path.DepartedStartingStation = true;
+            _events?.PublishSafely(new StartingStationDepartedEvent(), _ => { });
+        }
         var time = _time?.Invoke();
         if (time?.IsPaused == true) time.StepOneDay();
         _events?.PublishSafely(new SaveNeedEvent("station_takeoff"), _ => { });

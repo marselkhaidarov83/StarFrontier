@@ -35,6 +35,11 @@ public class GalaxySceneController : CustomMonoBehaviour
     private SimpleEventBus eventBus;
     private bool isInitialized;
     private bool isSubscribed;
+    private StartingPathService _path;
+    private Canvas _tutorialCanvas;
+    private RectTransform _tutorialSystemTarget;
+    private TutorialTargetArrow2A _tutorialSystemHint;
+    private StarSystemNodeView2A _tutorialSystemNode;
 
     private void Start()
     {
@@ -88,6 +93,12 @@ public class GalaxySceneController : CustomMonoBehaviour
          * чем будет восстановлен выбор.
          */
         galaxySystemInfoPanel2A?.Initialize();
+
+        Bootstrapper.Instance.ServiceRegistry.TryGet(out _path);
+        _tutorialCanvas = galaxyMapScreenRoot2?.GetComponentInParent<Canvas>(true)?.rootCanvas ??
+            FindFirstObjectByType<Canvas>();
+        if (_tutorialCanvas != null)
+            StartingPathStoryView.Create(_tutorialCanvas.gameObject, _path, null, null);
 
         SubscribeToEvents();
 
@@ -152,15 +163,48 @@ public class GalaxySceneController : CustomMonoBehaviour
         galaxyMapSystemBuilder?.ClearSelectedSystem();
         galaxyMapSystemBuilder?.Refresh();
 
-        bool restored =
-            galaxyMapSystemBuilder != null &&
-            galaxyMapSystemBuilder
-                .RestoreSelectionFromSystemTravel();
+        bool restored = galaxyMapSystemBuilder != null &&
+            ((_path != null && galaxyMapSystemBuilder.RestoreTutorialTradeSelection(_path)) ||
+                galaxyMapSystemBuilder.RestoreSelectionFromSystemTravel());
 
         LogCustom(
             "[GalaxySceneController] " +
             "Galaxy destination restored = " +
             restored
         );
+    }
+
+    private void LateUpdate()
+    {
+        bool show = _path?.ShouldGuideTradeGalaxy == true && !_path.TutorialTradeSystemSelected;
+        if (show && _tutorialSystemNode == null)
+            _tutorialSystemNode = galaxyMapSystemBuilder?.FindTutorialSystem(_path.TutorialTradeSystemId);
+        var camera = Camera.main;
+        if (!show || _tutorialSystemNode == null || _tutorialCanvas == null || camera == null)
+        {
+            _tutorialSystemHint?.PointToRect(null, null, null, null, Vector2.zero);
+            return;
+        }
+
+        var layer = (RectTransform)_tutorialCanvas.transform;
+        if (_tutorialSystemTarget == null)
+        {
+            _tutorialSystemTarget = ResearchPanelUi2A.Rect(layer, "TutorialTradeSystemTarget");
+            _tutorialSystemTarget.sizeDelta = new Vector2(90f, 90f);
+            _tutorialSystemHint = new TutorialTargetArrow2A(layer, layer.GetComponentInChildren<TMPro.TMP_Text>(true));
+        }
+
+        Vector3 screenPoint = camera.WorldToScreenPoint(_tutorialSystemNode.transform.position);
+        Camera canvasCamera = _tutorialCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : _tutorialCanvas.worldCamera;
+        if (screenPoint.z <= 0f || !RectTransformUtility.ScreenPointToLocalPointInRectangle(layer, screenPoint, canvasCamera, out var point) ||
+            !layer.rect.Contains(point))
+        {
+            _tutorialSystemHint.PointToRect(null, null, null, null, Vector2.zero);
+            return;
+        }
+
+        _tutorialSystemTarget.localPosition = point;
+        _tutorialSystemHint.PointToRect(_tutorialSystemTarget, layer, layer, "Выберите систему", Vector2.down);
+        _tutorialSystemHint.RefreshPosition();
     }
 }

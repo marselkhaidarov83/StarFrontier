@@ -13,20 +13,24 @@ public class NewGameFactory
         _configService = configService;
     }
 
-    public GameRuntimeState CreateNewGame()
+    public GameRuntimeState CreateNewGame() => CreateNewGame(IsMobileTestMode);
+
+    internal GameRuntimeState CreateStartingPathDebugGame() => CreateNewGame(mobileTest: false);
+
+    private GameRuntimeState CreateNewGame(bool mobileTest)
     {
         var config = _configService.NewGameConfig;
-        bool startPath = !IsMobileTestMode && config.RangerShipReward != null && config.RangerWeaponReward != null &&
+        bool startPath = !mobileTest && config.RangerShipReward != null && config.RangerWeaponReward != null &&
             config.OpeningSystem?.Station?.StationType == StationType.RangerBase;
         var startingSystem = startPath ? config.OpeningSystem : config.StartSystem;
         var save = new GameRuntimeState
         {
-            Player = CreatePlayerProfile(config, startingSystem, startPath),
+            Player = CreatePlayerProfile(config, startingSystem, startPath, mobileTest),
             Galaxy = GalaxyRuntimeStateFactory.CreateNewGalaxyRuntimeState(
                 _configService.GalaxyConfig,
                 false,
                 _configService.DebugSettings != null && _configService.DebugSettings.IsUnlockAllRoutesEnabled,
-                IsMobileTestMode,
+                mobileTest,
                 _configService.DebugSettings != null ? _configService.DebugSettings.mobileTestUnlockedSectorCount : 0,
                 _configService.DebugSettings != null ? _configService.DebugSettings.mobileTestAlliedSectorCount : 0)
         };
@@ -44,14 +48,14 @@ public class NewGameFactory
     private bool IsMobileTestMode =>
         _configService.DebugSettings != null && _configService.DebugSettings.mobileTestMode;
 
-    private PlayerState CreatePlayerProfile(NewGameConfig newGameConfig, StarSystemConfig startingSystem, bool startPath)
+    private PlayerState CreatePlayerProfile(NewGameConfig newGameConfig, StarSystemConfig startingSystem, bool startPath, bool mobileTest)
     {
         return new PlayerState
         {
-            Credits = IsMobileTestMode
+            Credits = mobileTest
                 ? Mathf.Max(0, _configService.DebugSettings.mobileTestCredits)
                 : startPath ? 0 : newGameConfig.StartCredit,
-            Diamonds = IsMobileTestMode
+            Diamonds = mobileTest
                 ? Mathf.Max(0, _configService.DebugSettings.mobileTestDiamonds)
                 : startPath ? 0 : Mathf.Max(0, newGameConfig.StartDiamonds),
             CurrentSystemId = startingSystem.Id,
@@ -64,14 +68,14 @@ public class NewGameFactory
                 StationSystemId = startingSystem.Id,
                 StationId = startingSystem.Station.Id
             } : null,
-            PlayerShipState = CreateStarterShip(newGameConfig, startPath)
+            PlayerShipState = CreateStarterShip(newGameConfig, startPath, mobileTest)
         };
     }
 
-    private ShipRuntimeState CreateStarterShip(NewGameConfig newGameConfig, bool startPath)
+    private ShipRuntimeState CreateStarterShip(NewGameConfig newGameConfig, bool startPath, bool mobileTest)
     {
-        var starterShipConfig = ResolveStarterShipConfig(newGameConfig);
-        int startFuel = IsMobileTestMode ? _configService.DebugSettings.mobileTestCurrentFuel : newGameConfig.StartFuel;
+        var starterShipConfig = ResolveStarterShipConfig(newGameConfig, mobileTest);
+        int startFuel = mobileTest ? _configService.DebugSettings.mobileTestCurrentFuel : newGameConfig.StartFuel;
         return CreateShip(starterShipConfig, "runtime_ship_001", startPath ? int.MaxValue : startFuel,
             startPath ? newGameConfig.OpeningHullFraction : 1f, armShip: !startPath);
     }
@@ -121,9 +125,9 @@ public class NewGameFactory
     }
 
     private AllyConfig ResolveStarterShipConfig(
-        NewGameConfig newGameConfig)
+        NewGameConfig newGameConfig, bool mobileTest)
     {
-        if (IsMobileTestMode && _configService.DebugSettings.mobileTestStarterShip != null)
+        if (mobileTest && _configService.DebugSettings.mobileTestStarterShip != null)
             return _configService.DebugSettings.mobileTestStarterShip;
 
         if (newGameConfig != null &&

@@ -18,14 +18,19 @@ public class MissionScreenController : CustomMonoBehaviour
     private IPlanetGovernmentMissionService _governmentMissionService;
     private IConfigService _configService;
     private IGameSessionService _session;
+    private StartingPathService _startingPath;
     private SimpleEventBus _eventBus;
     private readonly List<MissionCardView> _spawnedCards = new();
     private TMP_Text _emptyText;
     private MissionInstanceData _selectedMission;
     private ScrollRect _missionScroll;
+    private TutorialTargetArrow2A _firstDeliveryHint;
+    private Button _firstDeliveryRewardButton;
+    private bool _firstDeliveryRewardHintShown;
     private float _listTopInset = 220f;
     // The bottom HUD draws above the board; a small overlap removes the seam.
     private const float BottomHudHeight = 212f;
+    private const string FirstDeliveryAcceptLabel = "Примите миссию";
 
     public void Initialize()
     {
@@ -35,6 +40,7 @@ public class MissionScreenController : CustomMonoBehaviour
         _governmentMissionService = services.Get<IPlanetGovernmentMissionService>();
         _configService = services.Get<IConfigService>();
         _session = services.Get<IGameSessionService>();
+        _startingPath = services.Get<StartingPathService>();
         ApplyFullWidthLayout();
         _eventBus.Subscribe<GovernmentEnteredEvent>(OnGovernmentEntered);
         _eventBus.Subscribe<MissionAcceptedEvent>(OnMissionAccepted);
@@ -75,13 +81,8 @@ public class MissionScreenController : CustomMonoBehaviour
                 "Planet mission list hidden | Planet=" + planet?.Id + " | Reason=Uninhabited");
             return;
         }
-        if (!insideStation && system != null)
-        {
-            MissionInstanceData offer = _governmentMissionService
-                .GetOrCreateGovernmentOffer(system, planet)?.OfferedMission;
-            if (offer != null && offer.Status == MissionStatus.Available)
-                visible.Add(offer);
-        }
+        var firstDeliveryOffer = insideStation ? _startingPath.GetFirstDeliveryOffer() : null;
+        if (firstDeliveryOffer != null) visible.Add(firstDeliveryOffer);
 
         foreach (MissionInstanceData mission in _missionService.GetActiveMissions())
         {
@@ -94,6 +95,21 @@ public class MissionScreenController : CustomMonoBehaviour
                 visible.Add(mission);
         }
 
+        var firstDeliveryReward = visible.Find(mission => _startingPath.IsFirstDelivery(mission.MissionRuntimeId) &&
+            MissionCardView.CanTurnInHere(mission, _session.State?.Player, _configService));
+        if (firstDeliveryReward != null)
+        {
+            visible.Remove(firstDeliveryReward);
+            visible.Insert(0, firstDeliveryReward);
+        }
+        else if (!insideStation && system != null)
+        {
+            MissionInstanceData offer = _governmentMissionService
+                .GetOrCreateGovernmentOffer(system, planet)?.OfferedMission;
+            if (offer != null && offer.Status == MissionStatus.Available)
+                visible.Insert(0, offer);
+        }
+
         if (_selectedMission != null &&
             !visible.Exists(mission => mission.MissionRuntimeId == _selectedMission.MissionRuntimeId))
             _selectedMission = null;
@@ -103,9 +119,14 @@ public class MissionScreenController : CustomMonoBehaviour
             MissionCardView card = Instantiate(missionCardPrefab, missionListContent);
             bool selected = _selectedMission != null &&
                 _selectedMission.MissionRuntimeId == mission.MissionRuntimeId;
+            bool isFirstDeliveryOffer = mission == firstDeliveryOffer;
             card.Bind(mission, GetMissionIcon(mission.MissionType), _configService,
                 HandleMissionSelected, HandleOfferAccepted, HandleMissionDone, selected,
-                HandleMissionFly);
+                HandleMissionFly, offerActionLabel: isFirstDeliveryOffer ? FirstDeliveryAcceptLabel : null);
+            if (isFirstDeliveryOffer && card.ActionButton != null)
+                PointToFirstDeliveryAction(card.ActionButton, FirstDeliveryAcceptLabel);
+            if (mission == firstDeliveryReward)
+                _firstDeliveryRewardButton = card.ActionButton;
             _spawnedCards.Add(card);
         }
 
@@ -113,6 +134,35 @@ public class MissionScreenController : CustomMonoBehaviour
         AppLog.Info(DebugLogChannel.Mission, typeof(MissionScreenController),
             "Planet mission list refreshed | Planet=" + planet?.Id +
             " | Station=" + (insideStation ? system.Station.Id : "") + " | Visible=" + visible.Count);
+    }
+
+    private void LateUpdate()
+    {
+        if (_firstDeliveryRewardButton != null && _startingPath.CurrentStory.Cue == default)
+        {
+            if (!_firstDeliveryRewardHintShown && _missionScroll != null)
+            {
+                Canvas.ForceUpdateCanvases();
+                _missionScroll.StopMovement();
+                _missionScroll.verticalNormalizedPosition = 1f;
+            }
+            _firstDeliveryRewardHintShown = true;
+            PointToFirstDeliveryAction(_firstDeliveryRewardButton, "Заберите награду");
+        }
+        else if (_firstDeliveryRewardButton == null)
+        {
+            _firstDeliveryRewardHintShown = false;
+        }
+
+        _firstDeliveryHint?.RefreshPosition();
+    }
+
+    private void PointToFirstDeliveryAction(Button button, string label)
+    {
+        var layer = (RectTransform)transform;
+        _firstDeliveryHint ??= new TutorialTargetArrow2A(layer,
+            button.GetComponentInChildren<TMP_Text>(), clickToSelect: true);
+        _firstDeliveryHint.PointTo(button, layer, _missionScroll?.viewport, label, Vector2.up);
     }
 
     private void HandleMissionSelected(MissionInstanceData mission)
@@ -179,7 +229,7 @@ public class MissionScreenController : CustomMonoBehaviour
         PlanetController planetController = FindFirstObjectByType<PlanetController>(
             FindObjectsInactive.Include);
         if (planetController != null)
-            planetController.TakeOffFromPlanet();
+            planetController.TakeOffFromMission(mission.MissionRuntimeId);
         else
             AppLog.Warning(DebugLogChannel.Mission, typeof(MissionScreenController),
                 "Cannot take off from mission card: PlanetController is missing.");
@@ -187,6 +237,14 @@ public class MissionScreenController : CustomMonoBehaviour
 
     private void HandleOfferAccepted(MissionInstanceData mission)
     {
+        if (mission != null && mission == _startingPath.GetFirstDeliveryOffer())
+        {
+            if (!_startingPath.TryAcceptFirstDelivery())
+                FindFirstObjectByType<SystemTransitionController2>(FindObjectsInactive.Include)
+                    ?.ShowMessage("Поручение недоступно. Проверьте место в трюме и список активных миссий.", this);
+            return;
+        }
+
         PlanetConfig planet = _configService.GetCurrentPlanetConfig();
         if (mission == null || planet == null) return;
         bool accepted = _governmentMissionService.AcceptGovernmentOffer(planet.Id);
@@ -285,6 +343,8 @@ public class MissionScreenController : CustomMonoBehaviour
 
     private void ClearCards()
     {
+        _firstDeliveryHint?.PointTo(null, null, null, null, Vector2.zero);
+        _firstDeliveryRewardButton = null;
         foreach (MissionCardView card in _spawnedCards)
             if (card != null) Destroy(card.gameObject);
         _spawnedCards.Clear();

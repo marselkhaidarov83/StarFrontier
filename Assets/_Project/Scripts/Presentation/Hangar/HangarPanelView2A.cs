@@ -79,7 +79,10 @@ public sealed partial class HangarPanelView2A : MonoBehaviour
         Header.sprite = sprite; Header.enabled = sprite != null; RefreshLayout();
     }
     private void LateUpdate()
-    { if (IsReady && (_lastSize != _screen.rect.size || _lastSprite != Header?.sprite)) RefreshLayout(); }
+    {
+        if (IsReady && (_lastSize != _screen.rect.size || _lastSprite != Header?.sprite)) RefreshLayout();
+        _weaponTutorialArrow?.RefreshPosition();
+    }
     public void RefreshLayout()
     {
         if (!IsReady) return;

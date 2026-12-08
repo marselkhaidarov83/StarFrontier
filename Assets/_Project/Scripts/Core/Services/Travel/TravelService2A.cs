@@ -275,6 +275,10 @@ public sealed class TravelService2A :
     {
         if (StartingPathState.IsBeforeShipGrant(_gameSessionService.State?.Player))
             return TravelFailReason.StartingBaseRequired;
+        if (Bootstrapper.Instance?.ServiceRegistry != null &&
+            Bootstrapper.Instance.ServiceRegistry.TryGet<StartingPathService>(out var startingPath) &&
+            startingPath.IsInterSystemTravelLocked)
+            return TravelFailReason.TravelBlocked;
         if (PlayerCargoOverload2A.IsOverloaded())
             return TravelFailReason.CargoOverloaded;
         if (string.IsNullOrWhiteSpace(

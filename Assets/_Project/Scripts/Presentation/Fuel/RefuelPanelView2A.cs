@@ -33,6 +33,7 @@ public sealed class RefuelPanelView2A : MonoBehaviour
     private TMP_Text _levelLabel, _maximum, _zero;
     private Image _buttonImage;
     private TMP_Text _buttonLabel;
+    private TutorialTargetArrow2A _tutorialHint;
     private Vector2 _lastSize;
     private Sprite _lastHeader;
     private bool _warningVisible, _disposed;
@@ -226,12 +227,14 @@ public sealed class RefuelPanelView2A : MonoBehaviour
         FuelOverlay.sprite = ship; FuelOverlay.enabled = ship != null;
         RefreshLayout();
     }
-    public void SetPreview(int current, int selected, int capacity, long cost, bool canBuy, string warning)
+    public void SetPreview(int current, int selected, int capacity, long cost, bool canBuy, string warning, int sliderMinimum = 0)
     {
         if (!IsReady) return;
-        Slider.minValue = 0; Slider.maxValue = Mathf.Max(0, capacity);
+        Slider.maxValue = Mathf.Max(0, capacity);
+        Slider.minValue = Mathf.Clamp(sliderMinimum, 0, capacity);
         Slider.SetValueWithoutNotify(selected);
-        Slider.interactable = capacity > current;
+        Slider.interactable = capacity > Mathf.Max(current, sliderMinimum);
+        _zero.SetText(sliderMinimum.ToString());
         FuelOverlay.fillAmount = capacity > 0 ? Mathf.Clamp01(selected / (float)capacity) : 0;
         Level.SetText(selected + " / " + capacity);
         Amount.SetText("Добавить: " + Mathf.Max(0, selected - current) + " ед.");
@@ -251,6 +254,16 @@ public sealed class RefuelPanelView2A : MonoBehaviour
         _warningVisible = visible;
         RefreshLayout();
     }
+    public void SetTutorialHint(bool active, bool pointToRefuel)
+    {
+        _levelLabel.SetText(active ? "После заправки" : "Уровень топлива");
+        if (active) _tutorialHint ??= new TutorialTargetArrow2A(_screen, _tankTemplate);
+        Selectable target = active ? (pointToRefuel ? Refuel : (Selectable)Slider) : null;
+        _tutorialHint?.PointTo(target, _screen, null,
+            pointToRefuel ? "Заправьте корабль" : "Выберите, сколько хотите заправить",
+            pointToRefuel ? Vector2.down : Vector2.right, fitLabelBesideTarget: !pointToRefuel);
+    }
+
     private void OnDestroy()
     {
         _disposed = true;
@@ -260,6 +273,7 @@ public sealed class RefuelPanelView2A : MonoBehaviour
     private void LateUpdate()
     {
         if (IsReady && (_lastSize != _screen.rect.size || _lastHeader != Header.sprite)) RefreshLayout();
+        _tutorialHint?.RefreshPosition();
     }
     public void RefreshLayout()
     {

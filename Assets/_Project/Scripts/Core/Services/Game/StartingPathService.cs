@@ -22,6 +22,7 @@ public sealed partial class StartingPathService : ITickable
         SubscribeStory();
         _events.Subscribe<MissionStateChangedEvent>(OnMissionStateChanged);
         _events.Subscribe<StationVisitChangedEvent>(OnStationVisit);
+        _events.Subscribe<StartingStationDepartedEvent>(_ => QueueFirstMissionListStory());
         _events.Subscribe<SystemTravelCompletedEvent>(OnFlightCompleted);
         _events.Subscribe<ShipEquipmentChangedEvent>(OnEquipmentChanged);
     }
@@ -34,6 +35,13 @@ public sealed partial class StartingPathService : ITickable
             return progress?.Version == StartingPathState.CurrentVersion ? progress.Step : StartingPathStep.None;
         }
     }
+
+    public bool AreSystemMapActionsLocked =>
+        StartingPathState.IsBeforeShipGrant(Player) ||
+        Step is StartingPathStep.InstallWeapon or StartingPathStep.ReturnToReception;
+
+    public bool AreSystemObjectsLocked => Progress is not { DepartedStartingStation: true } &&
+        (AreSystemMapActionsLocked || Step == StartingPathStep.FirstDelivery);
 
     public bool IsAtStartingBase
     {
@@ -63,6 +71,8 @@ public sealed partial class StartingPathService : ITickable
         return true;
     }
 
+    public Sprite OfferedRangerShipImage => Tutorial?.RangerShipReward?.MapSprite;
+
     public bool ReceiveShip()
     {
         if (!IsAtStartingBase || Step != StartingPathStep.ReceiveShip) return false;
@@ -74,7 +84,7 @@ public sealed partial class StartingPathService : ITickable
         int shipIndex = player.PlayerShipState.OwnedShips.IndexOf(active);
         if (shipIndex < 0) return false;
 
-        var ship = _shipFactory.CreateShip(config.RangerShipReward, active.ShipId, int.MaxValue, 1f, armShip: false).GetActiveShip();
+        var ship = _shipFactory.CreateShip(config.RangerShipReward, active.ShipId, 0, 1f, armShip: false).GetActiveShip();
         if (ship == null || ShipLoadoutRules.IsComponentMissing(ship, ShipComponentSlot.Engine) ||
             ShipLoadoutRules.IsComponentMissing(ship, ShipComponentSlot.FuelTank) ||
             ShipLoadoutRules.AvailableWeapons(config.RangerShipReward,
@@ -95,16 +105,27 @@ public sealed partial class StartingPathService : ITickable
         });
         player.PlayerShipState.OwnedShips[shipIndex] = ship;
         player.StartingPath.WeaponInstanceId = instanceId;
-        player.Credits = (int)Math.Min(int.MaxValue, (long)player.Credits + Mathf.Max(0, config.RangerCreditReward));
-        player.Diamonds = (int)Math.Min(int.MaxValue, (long)player.Diamonds + Mathf.Max(0, config.StartDiamonds));
+        player.StartingPath.StartingAllowancePending = true;
+        Progress.AwaitingFirstHangarOpen = true;
         SetStep(StartingPathStep.InstallWeapon);
 
         _events.PublishSafely(new ActiveShipChangedEvent(ship.ShipId), _ => { });
         _events.PublishSafely(new ShipStatsChangedEvent(ship.ShipId), _ => { });
         _events.PublishSafely(new ShipEquipmentChangedEvent(ship.ShipId), _ => { });
+        return true;
+    }
+
+    private void GrantStartingAllowance()
+    {
+        var path = Progress;
+        if (path?.StartingAllowancePending != true || Tutorial == null) return;
+
+        var player = Player;
+        player.Credits = (int)Math.Min(int.MaxValue, (long)player.Credits + Mathf.Max(0, Tutorial.RangerCreditReward));
+        player.Diamonds = (int)Math.Min(int.MaxValue, (long)player.Diamonds + Mathf.Max(0, Tutorial.StartDiamonds));
+        path.StartingAllowancePending = false;
         _events.PublishSafely(new CreditsChangedEvent(player.Credits), _ => { });
         _events.PublishSafely(new DiamondsChangedEvent(player.Diamonds), _ => { });
-        return true;
     }
 
     private void OnStationVisit(StationVisitChangedEvent evt)
@@ -157,11 +178,64 @@ public sealed partial class StartingPathService : ITickable
         if (ship.InstalledWeapons.Exists(item => item != null && item.CurrentDurability > 0 &&
             !string.IsNullOrEmpty(item.WeaponConfigId) &&
             (item.InstanceId == player.StartingPath.WeaponInstanceId || !tutorialWeaponStillInCargo)))
+            SetStep(StartingPathStep.ReturnToReception);
+    }
+
+    public bool ShouldRestoreTutorialHangar =>
+        IsAtStartingBase && (Step == StartingPathStep.ReturnToReception ||
+            (ShouldHighlightHangar && !Progress.AwaitingFirstHangarOpen));
+
+    public (int Slot, bool Warehouse, string EquipmentId) TutorialHangarSelection => ShouldHighlightHangar
+        ? (Progress.TutorialHangarSlot, Progress.TutorialHangarWarehouse, Progress.TutorialHangarEquipmentId)
+        : default;
+
+    public void SaveTutorialHangarSelection(int slot, bool warehouse, string equipmentId)
+    {
+        if (!ShouldHighlightHangar) return;
+        var path = Progress;
+        if (!path.AwaitingFirstHangarOpen && TutorialHangarSelection == (slot, warehouse, equipmentId)) return;
+
+        path.AwaitingFirstHangarOpen = false;
+        path.TutorialHangarSlot = slot;
+        path.TutorialHangarWarehouse = warehouse;
+        path.TutorialHangarEquipmentId = equipmentId;
+        RequestPathSave();
+    }
+
+    public void ObserveStartingReceptionOpened()
+    {
+        if (ShouldHighlightReception)
             SetStep(StartingPathStep.FirstDelivery);
     }
 
+    public bool CanShowFirstDeliveryOffer => Step == StartingPathStep.FirstDelivery &&
+        IsAtStartingBase && CurrentStory.Cue == default && !HasActiveFirstDelivery &&
+        (Progress.FirstDeliveryBoardOpened || Progress.SeenStory?.Contains(StartingPathStoryCue.FirstAssignment) == true);
+
+    public bool CanLaunchFirstDelivery =>
+        Step == StartingPathStep.FirstDelivery && IsAtStartingBase && HasActiveFirstDelivery;
+
+    public bool CanOpenSystemMissionList => !AreSystemMapActionsLocked &&
+        (Step != StartingPathStep.FirstDelivery ||
+            (Progress.DepartedStartingStation && (Progress.FirstDeliverySelectedInSpace ||
+                Progress.SeenStory?.Contains(StartingPathStoryCue.FirstMissionList) == true)));
+
+    public bool ShouldGuideFirstDeliveryInSpace => Step == StartingPathStep.FirstDelivery &&
+        CanOpenSystemMissionList && CurrentStory.Cue == default &&
+        !Progress.FirstDeliverySelectedInSpace && HasActiveFirstDelivery &&
+        string.IsNullOrEmpty(Player.CurrentStationId) && string.IsNullOrEmpty(Player.CurrentPlanetId);
+
+    public bool IsFirstDelivery(string missionId) =>
+        !string.IsNullOrEmpty(missionId) && missionId == Progress?.FirstDeliveryId;
+
+    public void ObserveFirstDeliverySelectedInSpace(string missionId)
+    {
+        if (!IsFirstDelivery(missionId) || !ShouldGuideFirstDeliveryInSpace) return;
+        Progress.FirstDeliverySelectedInSpace = true;
+        RequestPathSave();
+    }
+
     public string FirstDeliveryPlanetName => _config.NewGameConfig?.FirstDeliveryPlanet?.DisplayName ?? string.Empty;
-    public int FirstDeliveryCredits => _config.NewGameConfig?.FirstDeliveryTemplate?.CreditRewardMin ?? 0;
 
     public bool HasActiveFirstDelivery
     {
@@ -173,20 +247,20 @@ public sealed partial class StartingPathService : ITickable
         }
     }
 
-    public bool TryAcceptFirstDelivery()
+    public MissionInstanceData GetFirstDeliveryOffer()
     {
-        if (Step != StartingPathStep.FirstDelivery || !IsAtStartingBase || HasActiveFirstDelivery) return false;
+        if (!CanShowFirstDeliveryOffer) return null;
         var state = _session.State;
         var path = state.Player.StartingPath;
         if (state.MissionBlock?.RewardGrantedMissionIds == null ||
-            state.MissionBlock.RewardGrantedMissionIds.Contains(path.FirstDeliveryId)) return false;
+            state.MissionBlock.RewardGrantedMissionIds.Contains(path.FirstDeliveryId)) return null;
         var config = _config.NewGameConfig;
         var template = config?.FirstDeliveryTemplate;
         var cargo = config?.FirstDeliveryCargo;
         var planet = config?.FirstDeliveryPlanet;
         if (cargo == null || cargo.CargoSize <= 0 || planet?.IsInhabited != true ||
             template == null || template.CreditRewardMin <= 0)
-            return false;
+            return null;
 
         var mission = _missions.GetMissionById(path.FirstDeliveryId);
         if (mission == null || mission.Status != MissionStatus.Available)
@@ -218,9 +292,50 @@ public sealed partial class StartingPathService : ITickable
             var offers = new List<MissionInstanceData>(_missions.GetAvailableMissions()) { mission };
             _missions.SetAvailableMissions(offers);
         }
+        return mission;
+    }
+
+    public bool TryAcceptFirstDelivery()
+    {
+        var mission = GetFirstDeliveryOffer();
+        if (mission == null) return false;
         bool accepted = _missions.AcceptMission(mission.MissionRuntimeId);
         if (accepted) RecordStory(StartingPathStoryCue.FirstCargoLoaded, save: true);
         return accepted;
+    }
+
+    internal void RestoreFirstDepartureOnLoad()
+    {
+        if (Step != StartingPathStep.FirstDelivery || !HasActiveFirstDelivery ||
+            !string.IsNullOrEmpty(Player.CurrentStationId)) return;
+
+        Progress.DepartedStartingStation = true;
+        if (!string.IsNullOrEmpty(Player.CurrentPlanetId))
+        {
+            Progress.FirstDeliverySelectedInSpace = true;
+            return;
+        }
+
+        if (!Progress.FirstDeliverySelectedInSpace)
+        {
+            QueueFirstMissionListStory();
+            return;
+        }
+
+        var mission = _missions.GetMissionById(Progress.FirstDeliveryId);
+        if (mission.Status == MissionStatus.ReadyToComplete || mission.Objective?.IsMissionCargoDelivered == true)
+            return;
+
+        Progress.FirstDeliverySelectedInSpace = false;
+        Progress.SeenStory ??= new List<StartingPathStoryCue>();
+        if (!Progress.SeenStory.Contains(StartingPathStoryCue.FirstMissionList))
+            Progress.SeenStory.Add(StartingPathStoryCue.FirstMissionList);
+    }
+
+    private void QueueFirstMissionListStory()
+    {
+        if (Step == StartingPathStep.FirstDelivery && HasActiveFirstDelivery && !Progress.FirstDeliverySelectedInSpace)
+            RecordStory(StartingPathStoryCue.FirstMissionList);
     }
 
     public void ReconcileFirstDelivery()
@@ -237,8 +352,7 @@ public sealed partial class StartingPathService : ITickable
         var path = _session.State?.Player?.StartingPath;
         if (Step == StartingPathStep.Recon && path != null && evt.MissionRuntimeId == path.ReconId && ReconScanned)
             RecordStory(StartingPathStoryCue.ReconObject, save: true);
-        if (path != null && (evt.MissionRuntimeId == path.FirstDeliveryId ||
-            evt.MissionRuntimeId == path.SecondDeliveryId || evt.MissionRuntimeId == path.ReconId))
+        if (path != null && (evt.MissionRuntimeId == path.FirstDeliveryId || evt.MissionRuntimeId == path.ReconId))
             ReconcileFirstDelivery();
     }
 

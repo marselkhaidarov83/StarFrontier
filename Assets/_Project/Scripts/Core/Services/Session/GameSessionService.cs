@@ -34,7 +34,12 @@ public class GameSessionService : IGameSessionService
         InitializeStations(newGame: false);
         InitializeMissionSession();
         if (Bootstrapper.Instance.ServiceRegistry.TryGet<StartingPathService>(out var startingPath))
+        {
+            startingPath.RestoreTradeTutorialOnLoad();
             startingPath.ReconcileFirstDelivery();
+            startingPath.RestoreRangerStationBriefingOnLoad();
+            startingPath.RestoreFirstDepartureOnLoad();
+        }
         ForcePauseOnSessionOpen();
         InitializeSystemTravelService();
         if (Bootstrapper.Instance.ServiceRegistry.TryGet<IStationVisitService>(out var visit)) visit.InitializeSession();

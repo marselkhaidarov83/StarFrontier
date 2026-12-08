@@ -7,3 +7,5 @@ public readonly struct StationVisitChangedEvent
     public StationVisitChangedEvent(string systemId, string stationId, bool inside, bool forcedExit)
     { SystemId = systemId; StationId = stationId; Inside = inside; ForcedExit = forcedExit; }
 }
+
+public readonly struct StartingStationDepartedEvent { }

@@ -17,6 +17,10 @@ public class SystemMapHUDController : CustomMonoBehaviour
     private SimpleEventBus eventBus;
     private IGameStateMachine gameStateMachine;
     private IGameSessionService gameSessionService;
+    private StartingPathService _startingPath;
+    private TutorialButtonHint2A _galaxyMapHint;
+    private TutorialButtonHint2A _tradePlanetListHint;
+    private SystemObjectsListHud2A _objectsList;
 
     private SystemMissionPanel2A _missionPanel;
     private SystemFlightJournal2A _flightJournal;
@@ -27,7 +31,11 @@ public class SystemMapHUDController : CustomMonoBehaviour
         eventBus = Bootstrapper.Instance.ServiceRegistry.Get<SimpleEventBus>();
         gameStateMachine = Bootstrapper.Instance.ServiceRegistry.Get<IGameStateMachine>();
         gameSessionService = Bootstrapper.Instance.ServiceRegistry.Get<IGameSessionService>();
-        var startingPath = Bootstrapper.Instance.ServiceRegistry.Get<StartingPathService>();
+        _startingPath = Bootstrapper.Instance.ServiceRegistry.Get<StartingPathService>();
+        _objectsList = FindFirstObjectByType<SystemObjectsListHud2A>(FindObjectsInactive.Include);
+        if (openSystemObjectsButton != null)
+            _tradePlanetListHint = new TutorialButtonHint2A(openSystemObjectsButton, null, "Список планет",
+                roundBackdrop: true);
         SubscribeToEvents();
         BindButtons();
         if (openGalaxyButton != null)
@@ -38,19 +46,47 @@ public class SystemMapHUDController : CustomMonoBehaviour
             _missionPanel.Initialize(openGalaxyButton, missionButtonSprite);
             _flightJournal = GetComponent<SystemFlightJournal2A>() ?? gameObject.AddComponent<SystemFlightJournal2A>();
             _flightJournal.Initialize(openGalaxyButton, flightJournalButtonSprite, systemMapHUDRoot,
-                gameSessionService, eventBus, startingPath,
+                gameSessionService, eventBus, _startingPath,
                 Bootstrapper.Instance.ServiceRegistry.Get<IGameTimePauseScopeService>());
         }
         _stationPanel = GetComponent<SystemStationPanel2A>() ?? gameObject.AddComponent<SystemStationPanel2A>();
         _stationPanel.Initialize();
         if (openGalaxyButton != null)
-            StartingPathUi.CreateFlightPrompt(systemMapHUDRoot, openGalaxyButton, startingPath, tutorialTopHud);
+        {
+            StartingPathUi.CreateFlightPrompt(systemMapHUDRoot, openGalaxyButton, _startingPath, tutorialTopHud);
+            _galaxyMapHint = new TutorialButtonHint2A(openGalaxyButton, null, "Карта галактики", roundBackdrop: true);
+            var colors = openGalaxyButton.colors;
+            colors.disabledColor = new Color(.70f, .66f, .61f, .85f);
+            openGalaxyButton.colors = colors;
+        }
+        RefreshMapButtons();
         SetSystemHudVisible(false);
 
         if (IsDebug())
             AppLog.Info(DebugLogChannel.SystemHud,
                 typeof(SystemMapHUDController),
                 "initialized");
+    }
+
+    private void LateUpdate() => RefreshMapButtons();
+
+    private void RefreshMapButtons()
+    {
+        if (openGalaxyButton != null)
+        {
+            openGalaxyButton.interactable = _startingPath?.CanOpenGalaxyMap != false;
+            _galaxyMapHint?.SetVisible(openGalaxyButton.isActiveAndEnabled && openGalaxyButton.interactable &&
+                _startingPath?.ShouldHighlightGalaxyMap == true);
+        }
+
+        if (openSystemObjectsButton != null)
+        {
+            openSystemObjectsButton.interactable = _startingPath?.AreSystemObjectsLocked != true;
+            _tradePlanetListHint?.SetVisible(openSystemObjectsButton.isActiveAndEnabled &&
+                openSystemObjectsButton.interactable && _startingPath?.ShouldGuideTradePlanets == true &&
+                _objectsList?.IsOpen != true);
+        }
+        _missionPanel?.SetButtonInteractable(_startingPath?.CanOpenSystemMissionList != false);
     }
 
     private void OnDestroy()
@@ -174,11 +210,13 @@ public class SystemMapHUDController : CustomMonoBehaviour
 
     private void OnOpenSystemObjectsClicked()
     {
+        if (_startingPath?.AreSystemObjectsLocked == true) return;
         eventBus?.Publish(new SystemObjectsPanelRequestedEvent2A());
     }
 
     private void OnOpenGalaxyClicked()
     {
+        if (_startingPath?.CanOpenGalaxyMap == false) return;
         gameStateMachine.Enter(new GalaxyState());
         // if (eventBus != null)
             // eventBus?.Publish(new GalaxyEnteredEvent());

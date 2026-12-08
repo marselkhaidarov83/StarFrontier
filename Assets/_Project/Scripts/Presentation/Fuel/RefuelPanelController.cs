@@ -22,6 +22,7 @@ public class RefuelPanelController : MonoBehaviour
     private IHangarService _hangar;
     private IPlanetMarketService _market;
     private IConfigService _config;
+    private StartingPathService _startingPath;
     private IGameSessionService gameSessionService;
     private Func<Sprite> _shipSprite, _headerSprite;
     private RefuelPanelView2A _view;
@@ -34,6 +35,9 @@ public class RefuelPanelController : MonoBehaviour
     private int _targetFuel, _currentFuel, _capacity, _unitPrice;
     private bool IsWarehouse => _source == TankSource.Warehouse;
     private bool _initialized, _busy, _rendering, _subscribed, _destroying;
+    private bool IsTutorialRefuel => _source == TankSource.Ship && _startingPath?.ShouldHighlightTutorialRefuel == true;
+    private int MinimumTargetFuel => IsTutorialRefuel
+        ? Mathf.Clamp(_startingPath.JumpFuelRequired, _currentFuel, _capacity) : _currentFuel;
     private bool CanUseView => this != null && !_destroying && _initialized && isActiveAndEnabled &&
         _view != null && _view.IsReady;
 
@@ -43,6 +47,7 @@ public class RefuelPanelController : MonoBehaviour
         var r = Bootstrapper.Instance.ServiceRegistry;
         var config = r.Get<IConfigService>();
         var session = r.Get<IGameSessionService>();
+        r.TryGet<StartingPathService>(out _startingPath);
         var government = FindFirstObjectByType<PlanetGovernmentMissionPresenter>(FindObjectsInactive.Include);
         Initialize(r.Get<IRefuelService>(), session, r.Get<SimpleEventBus>(),
             () => { var ship = session.State?.Player?.GetActiveShip(); var data = ship != null ? config.GetAllyConfigById(ship.AllyConfigId) : null;
@@ -168,8 +173,11 @@ public class RefuelPanelController : MonoBehaviour
         var previousTank = _selectedTank;
         Sprite preview = RefreshTanks(player, ship);
         _unitPrice = _refuelService.GetFuelUnitPrice();
+        int defaultTarget = IsTutorialRefuel
+            ? Mathf.Clamp(_startingPath.TutorialRefuelTarget, MinimumTargetFuel, _capacity)
+            : selectMaximum ? _capacity : _currentFuel;
         _targetFuel = keepSelection && same && ReferenceEquals(previousTank, _selectedTank)
-            ? Mathf.Clamp(_targetFuel, _currentFuel, _capacity) : selectMaximum ? _capacity : _currentFuel;
+            ? Mathf.Clamp(_targetFuel, MinimumTargetFuel, _capacity) : defaultTarget;
         _view.SetSprites(_headerSprite?.Invoke(), preview);
         Render();
     }
@@ -342,25 +350,37 @@ public class RefuelPanelController : MonoBehaviour
         var player = gameSessionService.State?.Player; var ship = player?.GetActiveShip();
         if (!IsCurrentSelection(player, ship))
         { Refresh(); return; }
-        _targetFuel = Mathf.Clamp(Mathf.RoundToInt(value), _currentFuel, _capacity);
+        int targetFuel = Mathf.Clamp(Mathf.RoundToInt(value), MinimumTargetFuel, _capacity);
+        if (IsTutorialRefuel && targetFuel != _targetFuel) _startingPath.ObserveTutorialRefuelTarget(targetFuel);
+        _targetFuel = targetFuel;
         Render();
     }
     private void Render()
     {
         if (!CanUseView) return;
         var player = gameSessionService.State?.Player; var ship = player?.GetActiveShip();
-        _targetFuel = Mathf.Clamp(_targetFuel, _currentFuel, _capacity);
+        _targetFuel = Mathf.Clamp(_targetFuel, MinimumTargetFuel, _capacity);
         int amount = Mathf.Max(0, _targetFuel - _currentFuel);
         long cost = (long)amount * Mathf.Max(0, _unitPrice);
         bool enough = player != null && cost <= player.Credits;
-        bool canBuy = !_busy && ship != null && _capacity > 0 && amount > 0 && _unitPrice > 0 && enough && CanRefuelSelection(amount);
+        bool enoughForJump = !IsTutorialRefuel || _targetFuel >= _startingPath.JumpFuelRequired;
+        bool canBuy = !_busy && ship != null && _capacity > 0 && amount > 0 && _unitPrice > 0 && enough &&
+            enoughForJump && CanRefuelSelection(amount);
         string warning = ship == null ? "Корабль недоступен" : _capacity <= 0 ? "Топливный бак недоступен" :
             _currentFuel >= _capacity ? "Бак заполнен" : _unitPrice <= 0 ? "Цена топлива недоступна" :
             !enough || (amount == 0 && player.Credits < _unitPrice) ? "Недостаточно кредитов" :
-            !CanRefuelSelection(amount > 0 ? amount : 1) ? "Заправка недоступна" : string.Empty;
+            !CanRefuelSelection(amount > 0 ? amount : 1) ? "Заправка недоступна" :
+            !enoughForJump ? $"Для перелёта нужно {_startingPath.JumpFuelRequired} ед. топлива" : string.Empty;
         // Changing Slider.maxValue may emit onValueChanged when switching ships.
         _rendering = true;
-        try { _view.SetPreview(_currentFuel, _targetFuel, _capacity, cost, canBuy, warning); }
+        try
+        {
+            _view.SetPreview(_currentFuel, _targetFuel, _capacity, cost, canBuy, warning,
+                IsTutorialRefuel ? MinimumTargetFuel : 0);
+            bool showTutorialHint = IsTutorialRefuel;
+            _view.SetTutorialHint(showTutorialHint, showTutorialHint && canBuy &&
+                (_startingPath.TutorialRefuelTarget > 0 || MinimumTargetFuel == _capacity));
+        }
         finally { _rendering = false; }
     }
     private void HandleRefuelClicked()

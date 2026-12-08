@@ -46,8 +46,9 @@ public class MetaSceneController : CustomMonoBehaviour
         systemCameraController2A?.Initialize();
         var storyAnchor = systemMapHUDRoot != null ? systemMapHUDRoot : planetRoot;
         var services = Bootstrapper.Instance.ServiceRegistry;
-        StartingPathStoryView.Create(storyAnchor, services.Get<StartingPathService>(),
-            systemCameraController2A, services.Get<IGameTimeService>());
+        var startingPath = services.Get<StartingPathService>();
+        var gameTime = services.Get<IGameTimeService>();
+        gameObject.AddComponent<StartingPathLanguageMask2A>().Initialize(startingPath);
         if (DeveloperModeGate.IsEnabled)
             SystemNpcStressSpawnDebugPanel2A.EnsureCreated();
 
@@ -68,27 +69,46 @@ public class MetaSceneController : CustomMonoBehaviour
         if (refuelRoot != null)
             refuelRoot.SetActive(false);
 
-        var currentPlanetId = gameSessionService.State.Player.CurrentPlanetId;
-        var currentSystemId = gameSessionService.State.Player.CurrentSystemId;
+        var player = gameSessionService.State.Player;
+        var currentPlanetId = player.CurrentPlanetId;
+        var currentSystemId = player.CurrentSystemId;
+        bool onPlanet = !string.IsNullOrEmpty(currentPlanetId);
+        bool inSystem = !string.IsNullOrEmpty(currentSystemId);
 
-        if (currentPlanetId != null && currentPlanetId != "")
+        if (onPlanet)
         {
             eventBus.Publish(new PlanetEnteredEvent(currentPlanetId));
             LogCustom("enter to planet : " + currentPlanetId);
         }
-        else if (currentSystemId != null && currentSystemId != "")
+        else if (inSystem)
         {
             eventBus.Publish(new StarSystemEnteredEvent(currentSystemId));
             LogCustom("enter to system : " + currentSystemId);
-            if (!string.IsNullOrEmpty(gameSessionService.State.Player.CurrentStationId) &&
-                Bootstrapper.Instance.ServiceRegistry.TryGet<IStationVisitService>(out var visits))
+            if (!string.IsNullOrEmpty(player.CurrentStationId) &&
+                services.TryGet<IStationVisitService>(out var visits))
+            {
                 visits.InitializeSession();
+                planetController?.RestoreTutorialHangar();
+            }
         }
         // else
         // {
         //     eventBus.Publish(new GalaxyEnteredEvent());
         //     LogCustom("enter to galaxy");
         // }
+
+        // The system-entry event resets the camera before the story frames the station.
+        StartingPathStoryView.Create(storyAnchor, startingPath, systemCameraController2A, gameTime);
+        if (onPlanet)
+        {
+            if (startingPath.ShouldRestoreTutorialMarket || startingPath.ShouldRestoreTradeMarket)
+                planetController?.OpenMarket();
+            else
+                planetController?.RestoreTutorialRefuel();
+        }
+        if (inSystem && !onPlanet && string.IsNullOrEmpty(player.CurrentStationId) &&
+            (startingPath.ShouldResumeTrainingOnSceneLoad || startingPath.ShouldResumeTradePlanetFlight))
+            gameTime.SetPaused(false);
 
         if (IsDebug())
             LogCustom("all meta systems initialized.");

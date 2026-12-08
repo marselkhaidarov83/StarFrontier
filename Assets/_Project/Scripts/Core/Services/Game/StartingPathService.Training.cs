@@ -60,10 +60,14 @@ public sealed partial class StartingPathService
             case StartingPathStep.FirstDelivery:
                 ReconcileFirstDelivery();
                 break;
+            case StartingPathStep.RefuelForFirstJump:
+                ReconcileFirstJumpRefuel();
+                break;
             case StartingPathStep.FirstDeliveryCompleted:
-            case StartingPathStep.SecondDelivery:
-                ObserveStoryDeparture();
                 ReconcileLaterEpisodes();
+                break;
+            case StartingPathStep.OpenTradeGalaxyMap:
+                ObserveStoryDeparture();
                 break;
             case StartingPathStep.AcceptRecon when HasActiveRecon:
                 SetStep(StartingPathStep.Recon);

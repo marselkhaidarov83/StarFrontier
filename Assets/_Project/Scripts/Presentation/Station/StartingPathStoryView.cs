@@ -70,8 +70,7 @@ public sealed class StartingPathStoryView : MonoBehaviour
         _body.richText = false;
         StationPanelStyle2A.StylePopupBody(_body);
         _next = ResearchPanelUi2A.Button(_card.transform, template, "NextStoryLine", "Далее", out var nextLabel);
-        nextLabel.fontSizeMin = 36f;
-        nextLabel.fontSize = nextLabel.fontSizeMax = 48f;
+        StationPanelStyle2A.StyleStoryButtonLabel(nextLabel);
         _next.onClick.AddListener(Continue);
         _backdrop.gameObject.SetActive(false);
         _path.InitializeStory();
@@ -83,7 +82,7 @@ public sealed class StartingPathStoryView : MonoBehaviour
     private void Refresh()
     {
         var current = _path.CurrentStory;
-        if ((int)current.Cue == 0 || _path.Step == StartingPathStep.Completed)
+        if (current.Cue == default || _path.Step == StartingPathStep.Completed)
         {
             if (_backdrop.gameObject.activeSelf) _backdrop.gameObject.SetActive(false);
             _shown = default;
@@ -101,7 +100,7 @@ public sealed class StartingPathStoryView : MonoBehaviour
                 ShowRangerDeparture();
                 if (!_rangerStationSelected) return;
             }
-            if (_shown.Cue != current.Cue) _pages = StartingPathStoryText.Pages(current.Cue);
+            if (_shown.Cue != current.Cue) _pages = StartingPathStoryText.Pages(current.Cue, _path.StoryPlayerName);
             _shown = current;
             if (current.Page < 0 || current.Page >= _pages.Length)
             {
@@ -138,14 +137,7 @@ public sealed class StartingPathStoryView : MonoBehaviour
             _rangerStationFramed = _path.PrepareRangerDeparture() && _systemCamera?.FrameRangerStation() != false;
         if (!_rangerStationFramed || _rangerStationSelected) return;
 
-        foreach (var station in FindObjectsByType<StationSelectableView2A>(FindObjectsSortMode.None))
-        {
-            if (station.StationId != _path.RangerStationId) continue;
-
-            station.SelectStation(wasSelectedByPlayer: false);
-            _rangerStationSelected = true;
-            break;
-        }
+        _rangerStationSelected = StationSelectableView2A.TrySelectStation(_path.RangerStationId);
     }
 
     private void ShowLine(StartingPathStoryText.StoryLine line)

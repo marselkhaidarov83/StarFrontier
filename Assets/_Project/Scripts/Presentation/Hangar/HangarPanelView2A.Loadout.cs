@@ -46,6 +46,10 @@ public sealed partial class HangarPanelView2A
     private TMP_Text _repairLabel, _fullRepairLabel, _inventoryRepairLabel, _storageLabel;
     private Button _cargoTab, _warehouseTab, _equip, _remove, _removeAll, _repair, _fullRepair, _inventoryRepair;
     private Action<int> _selectChoice;
+    internal enum WeaponTutorialTarget { None, Slot, Cargo, Warehouse, Weapon, Install }
+    private WeaponTutorialTarget _weaponTutorialTarget;
+    private int _weaponTutorialIndex;
+    private TutorialTargetArrow2A _weaponTutorialArrow;
 
     public void BuildLoadout(TMP_Text template, Button repair, Action<int> selectSlot, Action<bool> selectStorage,
         Action<int> selectChoice, Action equip, Action remove,
@@ -227,6 +231,68 @@ public sealed partial class HangarPanelView2A
         else _choicesScroll.verticalNormalizedPosition = 1;
     }
 
+    internal void SetWeaponTutorialTarget(WeaponTutorialTarget target, int index = 0)
+    {
+        _weaponTutorialTarget = target;
+        _weaponTutorialIndex = index;
+        RefreshWeaponTutorialArrow();
+    }
+
+    private void RefreshWeaponTutorialArrow()
+    {
+        Button button = _weaponTutorialTarget switch
+        {
+            WeaponTutorialTarget.Install => _modalCard == null ? _equip : _modalCard.Inventory ? _modalEquipmentAction : null,
+            _ when _modalCard != null => null,
+            WeaponTutorialTarget.Slot => _slots[_weaponTutorialIndex].Button,
+            WeaponTutorialTarget.Weapon => _choices[_weaponTutorialIndex].Button,
+            WeaponTutorialTarget.Cargo => _cargoTab,
+            WeaponTutorialTarget.Warehouse => _warehouseTab,
+            _ => null
+        };
+        if (button != null && !button.interactable) button = null;
+        if (button != null && _weaponTutorialArrow == null)
+            _weaponTutorialArrow = new TutorialTargetArrow2A(_screen, _loadoutTemplate);
+
+        var scroll = _weaponTutorialTarget == WeaponTutorialTarget.Slot ? _loadoutScroll :
+            _weaponTutorialTarget == WeaponTutorialTarget.Weapon ? _choicesScroll : null;
+        var layer = _modalCard == null ? _screen : _equipmentOverlay.rectTransform;
+        var (label, direction) = _weaponTutorialTarget switch
+        {
+            WeaponTutorialTarget.Slot => ("Выбери оружейный слот", Vector2.up),
+            WeaponTutorialTarget.Weapon => ("Выбери оружие", Vector2.left),
+            WeaponTutorialTarget.Install => ("Установи оборудование", Vector2.down),
+            _ => ("Выбери оружие", Vector2.down)
+        };
+        if (_weaponTutorialArrow?.PointTo(button, layer, scroll?.viewport, label, direction) == true &&
+            button != null && scroll != null)
+        {
+            RevealTutorialCard(scroll, (RectTransform)button.transform);
+            _weaponTutorialArrow.RefreshPosition();
+        }
+    }
+
+    private static void RevealTutorialCard(ScrollRect scroll, RectTransform card)
+    {
+        Canvas.ForceUpdateCanvases();
+        var viewport = scroll.viewport;
+        var target = RectTransformUtility.CalculateRelativeRectTransformBounds(viewport, card);
+        var content = RectTransformUtility.CalculateRelativeRectTransformBounds(viewport, scroll.content);
+        bool horizontal = scroll.horizontal;
+        int axis = horizontal ? 0 : 1;
+        var area = viewport.rect;
+        float distance = content.size[axis] - area.size[axis];
+        if (distance <= 0f) return;
+        float delta = target.min[axis] < area.min[axis] ? target.min[axis] - area.min[axis] :
+            Mathf.Max(0f, target.max[axis] - area.max[axis]);
+        if (Mathf.Approximately(delta, 0f)) return;
+
+        scroll.StopMovement();
+        var position = scroll.normalizedPosition;
+        position[axis] = Mathf.Clamp01(position[axis] + delta / distance);
+        scroll.normalizedPosition = position;
+    }
+
     private void SetCard(LoadoutCard card, string title, Sprite icon, bool available, bool selected,
         string info, string infoKey, string equipmentName, (int Current, int Maximum) durability, int level, Color levelColor)
     {
@@ -344,6 +410,7 @@ public sealed partial class HangarPanelView2A
         RefreshEquipmentModal();
         _equipmentScroll.StopMovement();
         _equipmentScroll.verticalNormalizedPosition = 1;
+        RefreshWeaponTutorialArrow();
     }
 
     public void CloseEquipmentModal()
@@ -353,6 +420,7 @@ public sealed partial class HangarPanelView2A
         _equipmentOverlay.gameObject.SetActive(false);
         if (UnityEngine.EventSystems.EventSystem.current?.currentSelectedGameObject == _modalClose.gameObject)
             UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
+        RefreshWeaponTutorialArrow();
     }
 
     private void RefreshEquipmentModal()

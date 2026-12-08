@@ -66,6 +66,11 @@ public class SunNodeView : MonoBehaviour
 
     public void OpenSystemObjectsPanelFromSun()
     {
+        var services = Bootstrapper.Instance != null ? Bootstrapper.Instance.ServiceRegistry : null;
+        if (services != null && services.TryGet<StartingPathService>(out var startingPath) &&
+            startingPath.AreSystemObjectsLocked)
+            return;
+
         if (_onClick != null)
         {
             _onClick.Invoke(

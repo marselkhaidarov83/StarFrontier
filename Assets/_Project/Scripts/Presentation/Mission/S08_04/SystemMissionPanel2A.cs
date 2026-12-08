@@ -23,6 +23,11 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
     private IGameSessionService _session;
     private IRouteService _routes;
     private SimpleEventBus _events;
+    private StartingPathService _startingPath;
+    private TutorialButtonHint2A _missionsButtonHint;
+    private TutorialTargetArrow2A _firstDeliveryHint;
+    private RectTransform _missionHintLayer;
+    private Button _firstDeliveryRow;
 
     public void Initialize(Button galaxyButton, Sprite missionIcon)
     {
@@ -33,6 +38,7 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
         _session = services.Get<IGameSessionService>();
         _routes = services.Get<IRouteService>();
         _events = services.Get<SimpleEventBus>();
+        _startingPath = services.Get<StartingPathService>();
 
         CreateButton(galaxyButton, missionIcon);
         CreatePanel();
@@ -90,8 +96,25 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
             ? Touchscreen.current.primaryTouch.position.ReadValue()
             : Mouse.current.position.ReadValue();
         if (!RectTransformUtility.RectangleContainsScreenPoint(_panelRect, point, camera) &&
-            !RectTransformUtility.RectangleContainsScreenPoint(_buttonRect, point, camera))
-            _panel.SetActive(false);
+            !RectTransformUtility.RectangleContainsScreenPoint(_buttonRect, point, camera) &&
+            _firstDeliveryHint?.ContainsLabel(point, camera) != true)
+            Close();
+    }
+
+    private void LateUpdate()
+    {
+        bool guide = _startingPath?.ShouldGuideFirstDeliveryInSpace == true &&
+            _button != null && _button.gameObject.activeInHierarchy && _button.IsInteractable();
+        bool showRowHint = guide && _panel != null && _panel.activeInHierarchy && _firstDeliveryRow != null;
+        _missionsButtonHint?.SetVisible(guide && (_panel == null || !_panel.activeInHierarchy));
+        if (showRowHint)
+        {
+            _firstDeliveryHint ??= new TutorialTargetArrow2A(_missionHintLayer, _panelRows, clickToSelect: true);
+            _firstDeliveryHint.PointTo(_firstDeliveryRow, _missionHintLayer, _panelRect,
+                "Нажмите на миссию для дальнейшего действия", Vector2.up);
+            _firstDeliveryHint.RefreshPosition();
+        }
+        else _firstDeliveryHint?.PointTo(null, null, null, null, Vector2.zero);
     }
 
     private void CreateButton(Button galaxyButton, Sprite missionIcon)
@@ -102,6 +125,7 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
         _button = clone.GetComponent<Button>();
         _button.onClick = new Button.ButtonClickedEvent();
         _button.onClick.AddListener(Toggle);
+        _missionsButtonHint = new TutorialButtonHint2A(_button, null, "Миссии", roundBackdrop: true);
         _buttonRect = clone.GetComponent<RectTransform>();
         Image image = clone.GetComponent<Image>();
         if (image != null)
@@ -130,6 +154,9 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
         go.transform.SetAsLastSibling();
         _panel = go;
         _panelRect = go.GetComponent<RectTransform>();
+        // The panel is anchored to the short top HUD. The hint needs room below its rows.
+        var canvas = _panelRect.GetComponentInParent<Canvas>(true);
+        _missionHintLayer = canvas != null ? (RectTransform)canvas.rootCanvas.transform : (RectTransform)_panelRect.parent;
         _panelTitle = go.transform.Find("HeaderText")?.GetComponent<TMP_Text>();
         _panelRows = go.transform.Find("RowsText")?.GetComponent<TMP_Text>();
         if (_panelTitle != null)
@@ -138,17 +165,25 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
 
     }
 
+    public void SetButtonInteractable(bool interactable)
+    {
+        if (_button == null || _button.interactable == interactable) return;
+        _button.interactable = interactable;
+        if (!interactable) Close();
+    }
+
     private void Toggle()
     {
-        if (_panel == null) return;
+        if (_panel == null || !_button.IsInteractable() || _startingPath?.CanOpenSystemMissionList == false) return;
         bool open = !_panel.activeSelf;
         if (open)
         {
             _events?.Publish(new SystemObjectsPanelCloseRequestedEvent2A());
             _events?.Publish(new SystemSelectedTargetInfoPanelCloseRequestedEvent2A());
             RefreshRows();
+            _panel.SetActive(true);
         }
-        _panel.SetActive(open);
+        else Close();
         _openedFrame = Time.frameCount;
         AppLog.Info(DebugLogChannel.Mission, typeof(SystemMissionPanel2A),
             "System mission panel " + (open ? "opened" : "closed"));
@@ -157,11 +192,14 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
     public void Close()
     {
         if (_panel != null) _panel.SetActive(false);
+        _firstDeliveryHint?.PointTo(null, null, null, null, Vector2.zero);
     }
 
     private void RefreshRows()
     {
         if (_panel == null || _missions == null || _panelRows == null) return;
+        _firstDeliveryHint?.PointTo(null, null, null, null, Vector2.zero);
+        _firstDeliveryRow = null;
         foreach (GameObject previous in _missionHitAreas)
         {
             if (previous == null) continue;
@@ -248,6 +286,8 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
         Button button = row.GetComponent<Button>();
         button.targetGraphic = background;
         button.onClick.AddListener(() => SelectMission(mission));
+        if (_startingPath?.IsFirstDelivery(mission.MissionRuntimeId) == true)
+            _firstDeliveryRow = button;
 
         GameObject label = new GameObject("MissionRowText", typeof(RectTransform),
             typeof(CanvasRenderer), typeof(TextMeshProUGUI));
@@ -299,6 +339,7 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
                 if (view != null && view.Planet != null && view.Planet.Id == targetPlanetId)
                 {
                     view.OnPointerClick(null);
+                    _startingPath?.ObserveFirstDeliverySelectedInSpace(mission.MissionRuntimeId);
                     LogRoute(mission, "Planet=" + targetPlanetId);
                     return;
                 }

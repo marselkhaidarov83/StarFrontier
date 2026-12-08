@@ -3,17 +3,60 @@ using UnityEngine;
 
 public sealed partial class StartingPathService
 {
+    public bool ShouldResumeTrainingOnSceneLoad =>
+        StartingPathState.IsFlightPractice(Step) ||
+        Step is StartingPathStep.PanCamera or StartingPathStep.ReturnCamera ||
+        (Step == StartingPathStep.FindRangerBase &&
+            Progress is { RangerDeparturePending: false } &&
+            CurrentStory.Cue == StartingPathStoryCue.FirstSignal);
+
     public bool ShouldHighlightOpeningJournal =>
         Step == StartingPathStep.WakeUp &&
         Progress is { OpeningJournalOpened: false } path &&
         path.SeenStory?.Contains(StartingPathStoryCue.Awakening) == true;
+
+    public bool ShouldHighlightHangar =>
+        Step == StartingPathStep.InstallWeapon && CurrentStory.Cue == default &&
+        Progress.SeenStory?.Contains(StartingPathStoryCue.ShipGranted) == true && IsAtStartingBase;
+
+    public bool ShouldHighlightReception =>
+        Step == StartingPathStep.ReturnToReception && CurrentStory.Cue == default && IsAtStartingBase;
 
     public bool ShouldHighlightRangerFlight =>
         Step == StartingPathStep.FindRangerBase &&
         Progress is { RangerDeparturePending: true } path &&
         path.SeenStory?.Contains(StartingPathStoryCue.StationSighted) == true;
 
+    public bool ShouldRestoreRangerRoute
+    {
+        get
+        {
+            if (Step != StartingPathStep.FindRangerBase ||
+                Progress.SeenStory?.Contains(StartingPathStoryCue.StationSighted) != true) return false;
+
+            var travel = Registry.Get<ISystemTravelService>().State;
+            return travel?.Destination?.StationId != RangerStationId ||
+                (!Progress.RangerDeparturePending && travel?.IsFlying != true);
+        }
+    }
+
     public string RangerStationId => Progress?.StationId;
+
+    internal void RestoreRangerStationBriefingOnLoad()
+    {
+        var path = Progress;
+        var player = Player;
+        if (Step != StartingPathStep.FindRangerBase || path is not { RangerDeparturePending: false } ||
+            player == null || player.CurrentSystemId != path.StationSystemId || player.IsOnPlanet() ||
+            !string.IsNullOrEmpty(player.CurrentStationId) ||
+            path.SeenStory?.Remove(StartingPathStoryCue.StationSighted) != true) return;
+
+        path.RangerDeparturePending = true;
+        path.PendingStory ??= new List<StartingPathStoryCue>();
+        path.PendingStory.Remove(StartingPathStoryCue.StationSighted);
+        path.PendingStory.Insert(0, StartingPathStoryCue.StationSighted);
+        path.StoryPage = 0;
+    }
 
     public bool IsFlyingToRangerStation
     {
@@ -79,6 +122,16 @@ public sealed partial class StartingPathService
         }
     }
 
+    public string StoryPlayerName => Player?.PlayerName;
+
+    public bool ShouldHighlightGalaxyMap => Step == StartingPathStep.OpenTradeGalaxyMap &&
+        Player.CurrentSystemId == Progress.StationSystemId &&
+        string.IsNullOrEmpty(Player.CurrentPlanetId) && string.IsNullOrEmpty(Player.CurrentStationId) &&
+        CurrentStory.Cue == default && Progress.SeenStory?.Contains(StartingPathStoryCue.FirstDeparture) == true;
+    public bool ShouldRestoreTutorialGalaxyMap => Step == StartingPathStep.TradeJump && Progress.TutorialGalaxyMapOpen &&
+        Player.CurrentSystemId == Progress.StationSystemId &&
+        string.IsNullOrEmpty(Player.CurrentPlanetId) && string.IsNullOrEmpty(Player.CurrentStationId);
+
     public bool StoryShipDamaged
     {
         get
@@ -93,7 +146,12 @@ public sealed partial class StartingPathService
     public void InitializeStory()
     {
         if (Progress == null || Step is StartingPathStep.None or StartingPathStep.Completed) return;
-        if (CurrentStory is (StartingPathStoryCue.FirstSignal, > 0))
+        var previousCue = CurrentStory.Cue;
+        Progress.PendingStory?.RemoveAll(cue => cue is StartingPathStoryCue.SecondAssignment or
+            StartingPathStoryCue.SecondCargoLoaded or
+            StartingPathStoryCue.SecondPayment);
+        if (previousCue != CurrentStory.Cue) Progress.StoryPage = 0;
+        if (CurrentStory is (StartingPathStoryCue.FirstSignal or StartingPathStoryCue.FirstPayment or StartingPathStoryCue.MarketAdvice, > 0))
             Progress.StoryPage = 0;
         if (ShouldHighlightRangerFlight)
             PrepareRangerDeparture();
@@ -105,6 +163,8 @@ public sealed partial class StartingPathService
         if (Progress.StoryInitialized) return;
         Progress.StoryInitialized = true;
         QueueStoryForStep(Step, StartingPathStep.None);
+        if (Progress.PendingStory is { Count: > 0 })
+            RequestPathSave();
     }
 
     public void AdvanceStory(StartingPathStoryCue cue, int page, bool finish)
@@ -119,6 +179,8 @@ public sealed partial class StartingPathService
                 SetStep(StartingPathStep.FlyToPoint, save: false);
             if (cue == StartingPathStoryCue.FlightPracticeComplete)
                 RecordStory(StartingPathStoryCue.FirstSignal);
+            if (cue == StartingPathStoryCue.FirstAssignment && GetFirstDeliveryOffer() != null)
+                _events.PublishSafely(new GovernmentEnteredEvent(), _ => { });
             if (cue == StartingPathStoryCue.FirstSignal &&
                 Step is StartingPathStep.PanCamera or StartingPathStep.ReturnCamera or StartingPathStep.FindRangerBase)
             {
@@ -130,6 +192,8 @@ public sealed partial class StartingPathService
             }
         }
         else Progress.StoryPage++;
+        if (cue == StartingPathStoryCue.ShipGranted && page == 0)
+            GrantStartingAllowance();
         RequestPathSave();
     }
 
@@ -151,17 +215,34 @@ public sealed partial class StartingPathService
         });
         _events.Subscribe<GalaxyEnteredEvent>(_ =>
         {
-            if (Step == StartingPathStep.SecondDelivery && HasActiveSecondDelivery)
+            if (ShouldHighlightGalaxyMap)
             {
-                ObserveStoryDeparture();
-                RecordStory(StartingPathStoryCue.GalaxyMap, save: true);
+                Progress.TutorialGalaxyMapOpen = true;
+                SetStep(StartingPathStep.TradeJump);
             }
+            else if (Step == StartingPathStep.TradeJump && !Progress.TutorialGalaxyMapOpen &&
+                Player.CurrentSystemId == Progress.StationSystemId)
+            {
+                Progress.TutorialGalaxyMapOpen = true;
+                RequestPathSave();
+            }
+            if (IsTutorialTradeGalaxy)
+                RecordStory(StartingPathStoryCue.GalaxyMap, save: true);
+        });
+        _events.Subscribe<StarSystemEnteredEvent>(_ =>
+        {
+            if (Step == StartingPathStep.TradeJump && Progress.TutorialGalaxyMapOpen)
+            {
+                Progress.TutorialGalaxyMapOpen = false;
+                RequestPathSave();
+            }
+            ObserveStoryDeparture();
         });
     }
 
     private void ObserveStoryDeparture()
     {
-        if (Step == StartingPathStep.SecondDelivery && HasActiveSecondDelivery &&
+        if (Step == StartingPathStep.OpenTradeGalaxyMap &&
             Player.CurrentSystemId == Progress.StationSystemId &&
             string.IsNullOrEmpty(Player.CurrentPlanetId) && string.IsNullOrEmpty(Player.CurrentStationId))
             RecordStory(StartingPathStoryCue.FirstDeparture, save: true);
@@ -191,6 +272,7 @@ public sealed partial class StartingPathService
             case StartingPathStep.RegisterCallSign: RecordStory(StartingPathStoryCue.Translation); break;
             case StartingPathStep.ReceiveShip: RecordStory(StartingPathStoryCue.ShipJournal); break;
             case StartingPathStep.InstallWeapon: RecordStory(StartingPathStoryCue.ShipGranted); break;
+            case StartingPathStep.ReturnToReception: RecordStory(StartingPathStoryCue.ShipEquipped); break;
             case StartingPathStep.FirstDelivery:
                 RecordStory(HasActiveFirstDelivery ? StartingPathStoryCue.FirstCargoLoaded : StartingPathStoryCue.FirstAssignment);
                 break;
@@ -198,10 +280,8 @@ public sealed partial class StartingPathService
                 RecordStory(StartingPathStoryCue.FirstPayment);
                 if (AtTradeOrigin) RecordStory(StartingPathStoryCue.MarketAdvice);
                 break;
-            case StartingPathStep.SecondDelivery:
-                RecordStory(HasActiveSecondDelivery ? StartingPathStoryCue.SecondCargoLoaded : StartingPathStoryCue.SecondAssignment);
-                break;
-            case StartingPathStep.SellTradeCargo: RecordStory(StartingPathStoryCue.SecondPayment); break;
+            case StartingPathStep.RefuelForFirstJump: RecordStory(StartingPathStoryCue.TradeFuelAdvice); break;
+            case StartingPathStep.TradeEpisodeComplete: RecordStory(StartingPathStoryCue.TradeEpisodeEnding); break;
             case StartingPathStep.AcceptRecon: RecordStory(StartingPathStoryCue.TradeProfit); break;
             case StartingPathStep.Recon:
                 RecordStory(StartingPathStoryCue.ReconBriefing);

@@ -9,17 +9,121 @@ public sealed partial class StartingPathService
     private StartingPathState Progress => Player?.StartingPath;
     private NewGameConfig Tutorial => _config.NewGameConfig;
     private StarSystemConfig TradeSystem => Tutorial?.TradeRoute?.GetOtherSystem(Progress?.StationSystemId);
-    private bool AtTradeOrigin => Player?.CurrentPlanetId == Tutorial?.TradeOrigin?.Id && !string.IsNullOrEmpty(Player?.CurrentPlanetId);
-    private bool AtTradeDestination => Player?.CurrentPlanetId == Tutorial?.TradeDestination?.Id && !string.IsNullOrEmpty(Player?.CurrentPlanetId);
+    private bool AtTradeOrigin => !string.IsNullOrEmpty(Player?.CurrentPlanetId) &&
+        Player.CurrentSystemId == Progress?.StationSystemId && Player.CurrentPlanetId == Tutorial?.TradeOrigin?.Id;
+    private bool AtTradeDestination => TradeSystem != null &&
+        Player?.CurrentSystemId == TradeSystem.Id && Player.CurrentPlanetId == Tutorial?.TradeDestination?.Id;
     private IServiceRegistry Registry => Bootstrapper.Instance.ServiceRegistry;
 
     public string TradeOriginName => Tutorial?.TradeOrigin?.DisplayName ?? string.Empty;
     public string TradeDestinationName => Tutorial?.TradeDestination?.DisplayName ?? string.Empty;
     public string TradeSystemName => TradeSystem?.DisplayName ?? string.Empty;
-    public string CommodityName => Tutorial?.TradeCommodity?.DisplayName ?? string.Empty;
+    public string TutorialTradeSystemId => TradeSystem?.Id;
+    public string TutorialTradePlanetId => Tutorial?.TradeDestination?.Id;
+    public bool IsTutorialTradeGalaxy => Step == StartingPathStep.TradeJump && Player.CurrentSystemId == Progress.StationSystemId;
+    public bool TutorialTradeSystemSelected => IsTutorialTradeGalaxy && Progress.TutorialTradeSystemSelected;
+    public bool ShouldGuideTradeGalaxy => IsTutorialTradeGalaxy && CurrentStory.Cue == default;
+    private bool IsTradePlanetSelection => Step == StartingPathStep.SellTradeCargo && Player.CurrentSystemId == TutorialTradeSystemId &&
+        string.IsNullOrEmpty(Player.CurrentPlanetId) && string.IsNullOrEmpty(Player.CurrentStationId) && CurrentStory.Cue == default;
+    public bool ShouldResumeTradePlanetFlight => IsTradePlanetSelection &&
+        Registry.Get<ISystemTravelService>().State is { Status: SystemTravelStatus.Flying } travel &&
+        travel.Destination?.PlanetId == TutorialTradePlanetId;
+    public bool ShouldGuideTradePlanets => IsTradePlanetSelection && !ShouldResumeTradePlanetFlight;
+    public bool ShouldRestoreTradePlanetList => ShouldGuideTradePlanets && Progress.TutorialTradePlanetListOpened;
+    public bool ShouldGuideTradeSale => Step == StartingPathStep.SellTradeCargo && AtTradeDestination && CurrentStory.Cue == default;
+    public bool ShouldRestoreTradeMarket => ShouldGuideTradeSale && Progress.TutorialTradeMarketOpened;
+    public int TutorialTradeSaleQuantity => ShouldGuideTradeSale ? Progress.TutorialTradeSaleQuantity : 0;
+    public int TutorialTradeLotSize => Progress?.TradeQuantity ?? 0;
+
+    public void ObserveTutorialTradeSaleQuantity(int quantity)
+    {
+        if (!ShouldGuideTradeSale || Progress.TutorialTradeSaleQuantity == quantity) return;
+        Progress.TutorialTradeSaleQuantity = quantity;
+        RequestPathSave();
+    }
+
+    public void ObserveTutorialTradeSystemSelected(bool selected)
+    {
+        if (!IsTutorialTradeGalaxy || Progress.TutorialTradeSystemSelected == selected) return;
+        Progress.TutorialTradeSystemSelected = selected;
+        RequestPathSave();
+    }
+
+    public void ObserveTradePlanetListOpened()
+    {
+        if (!ShouldGuideTradePlanets || Progress.TutorialTradePlanetListOpened) return;
+        Progress.TutorialTradePlanetListOpened = true;
+        RequestPathSave();
+    }
+    public string TutorialCommodityId => !string.IsNullOrEmpty(Progress?.TradeCommodityId)
+        ? Progress.TradeCommodityId
+        : Progress?.TradeQuantity > 0 ? "item_ore_01" : Tutorial?.TradeCommodity?.Id;
+    public string CommodityName => _config.GetItemConfigById(TutorialCommodityId)?.DisplayName ?? string.Empty;
+    public bool CanShopForTutorialFood => Step == StartingPathStep.BuyTradeCargo && AtTradeOrigin &&
+        Progress.SeenStory?.Contains(StartingPathStoryCue.MarketAdvice) == true;
+    public bool ShouldHighlightTutorialMarket => CanShopForTutorialFood && CurrentStory.Cue == default;
+    public bool ShouldRestoreTutorialMarket => ShouldHighlightTutorialMarket && Progress.TutorialMarketOpened;
+    public bool ShouldRestoreTutorialGoodsFilter => ShouldRestoreTutorialMarket && Progress.TutorialMarketGoodsSelected;
+    public bool ShouldRestoreTutorialFoodSelection => ShouldRestoreTutorialGoodsFilter && Progress.TutorialMarketFoodSelected;
+    public int TutorialMarketPurchaseQuantity => ShouldRestoreTutorialFoodSelection ? Progress.TutorialMarketPurchaseQuantity : 0;
+
+    public void ObserveTutorialMarketOpened()
+    {
+        if (ShouldGuideTradeSale && !Progress.TutorialTradeMarketOpened)
+        {
+            Progress.TutorialTradeMarketOpened = true;
+            RequestPathSave();
+        }
+        if (!ShouldHighlightTutorialMarket || Progress.TutorialMarketOpened) return;
+        Progress.TutorialMarketOpened = true;
+        RequestPathSave();
+    }
+
+    public void ObserveTutorialGoodsFilter(bool selected)
+    {
+        if (!ShouldRestoreTutorialMarket || Progress.TutorialMarketGoodsSelected == selected) return;
+        Progress.TutorialMarketGoodsSelected = selected;
+        if (!selected)
+        {
+            Progress.TutorialMarketFoodSelected = false;
+            Progress.TutorialMarketPurchaseQuantity = 0;
+        }
+        RequestPathSave();
+    }
+
+    public void ObserveTutorialFoodSelection(bool selected, int quantity)
+    {
+        if (!ShouldRestoreTutorialGoodsFilter ||
+            (Progress.TutorialMarketFoodSelected == selected && Progress.TutorialMarketPurchaseQuantity == quantity)) return;
+        Progress.TutorialMarketFoodSelected = selected;
+        Progress.TutorialMarketPurchaseQuantity = quantity;
+        RequestPathSave();
+    }
+
+    public bool ShouldHighlightTutorialRefuel => Step == StartingPathStep.RefuelForFirstJump && AtTradeOrigin &&
+        CurrentStory.Cue == default && Progress.SeenStory?.Contains(StartingPathStoryCue.TradeFuelAdvice) == true;
+    public bool IsTutorialPlanetTakeoffLocked => Step == StartingPathStep.RefuelForFirstJump && AtTradeOrigin;
+    public bool ShouldHighlightTutorialPlanetTakeoff => Step == StartingPathStep.OpenTradeGalaxyMap && AtTradeOrigin;
+    public bool ShouldRestoreTutorialRefuel => (ShouldHighlightTutorialRefuel || ShouldHighlightTutorialPlanetTakeoff) &&
+        Progress.TutorialRefuelOpened;
+    public int TutorialRefuelTarget => ShouldHighlightTutorialRefuel ? Progress.TutorialRefuelTarget : 0;
+
+    public void ObserveTutorialRefuelTarget(int target)
+    {
+        if (!ShouldHighlightTutorialRefuel || target == Progress.TutorialRefuelTarget) return;
+        Progress.TutorialRefuelTarget = target;
+        RequestPathSave();
+    }
+
+    public bool IsPlanetMarketLocked => Step != StartingPathStep.None &&
+        (AreSystemMapActionsLocked || Step is StartingPathStep.FirstDelivery or StartingPathStep.FirstDeliveryCompleted ||
+            (Step == StartingPathStep.BuyTradeCargo && !CanShopForTutorialFood));
+    public bool IsPlanetRefuelLocked => Step != StartingPathStep.None &&
+        (AreSystemMapActionsLocked || Step is StartingPathStep.FirstDelivery or StartingPathStep.FirstDeliveryCompleted or
+            StartingPathStep.BuyTradeCargo ||
+            (Step == StartingPathStep.RefuelForFirstJump && !ShouldHighlightTutorialRefuel));
     public int TradeRevenue => Progress?.TradeRevenue ?? 0;
     public int TradeProfit => TradeRevenue - (Progress?.TradeCost ?? 0);
-    public int JumpFuelSpent => Progress?.FirstJumpFuel ?? 0;
     public int JumpFuelRequired => Tutorial?.TradeRoute != null && Progress != null
         ? Tutorial.TradeRoute.GetFuelCost(_session.State.Galaxy) : 0;
     public bool DroneShieldDown => Progress?.TrainingShieldDown == true;
@@ -30,6 +134,21 @@ public sealed partial class StartingPathService
         _events.Subscribe<TravelFinishedEvent>(OnJump);
         _events.Subscribe<SystemNpcDestroyedEvent>(OnTrainingNpcDestroyed);
         _events.Subscribe<StationVisitChangedEvent>(OnReturnToBase);
+        _events.Subscribe<FuelChangedEvent>(_ => ReconcileFirstJumpRefuel());
+        _events.Subscribe<RefuelEnteredEvent>(_ =>
+        {
+            if (!ShouldHighlightTutorialRefuel || Progress.TutorialRefuelOpened) return;
+            Progress.TutorialRefuelOpened = true;
+            ReconcileFirstJumpRefuel();
+            RequestPathSave();
+        });
+    }
+
+    private void ReconcileFirstJumpRefuel()
+    {
+        if (!ShouldHighlightTutorialRefuel || !Progress.TutorialRefuelOpened ||
+            (Player.GetActiveShip()?.CurrentFuel ?? 0) < Mathf.Max(1, JumpFuelRequired)) return;
+        SetStep(StartingPathStep.OpenTradeGalaxyMap);
     }
 
     private bool Paid(string id) => !string.IsNullOrEmpty(id) &&
@@ -41,7 +160,12 @@ public sealed partial class StartingPathService
         return mission != null && MissionLifecycleRules.IsActive(mission.Status);
     }
 
-    public bool HasActiveSecondDelivery => ActiveMission(Progress?.SecondDeliveryId);
+    public bool IsInterSystemTravelLocked =>
+        StartingPathState.IsBeforeShipGrant(Player) ||
+        Step is StartingPathStep.InstallWeapon or StartingPathStep.ReturnToReception or StartingPathStep.FirstDelivery or
+            StartingPathStep.FirstDeliveryCompleted or StartingPathStep.BuyTradeCargo or StartingPathStep.RefuelForFirstJump or
+            StartingPathStep.OpenTradeGalaxyMap;
+    public bool CanOpenGalaxyMap => !IsInterSystemTravelLocked || ShouldHighlightGalaxyMap;
     public bool HasActiveRecon => ActiveMission(Progress?.ReconId);
     public bool ReconScanned => (_missions.GetMissionById(Progress?.ReconId)?.Objective?.CurrentAmount ?? 0) > 0;
     public bool IsLaterStep
@@ -49,12 +173,12 @@ public sealed partial class StartingPathService
         get
         {
             int step = (int)Step;
-            return step >= (int)StartingPathStep.BuyTradeCargo && step <= (int)StartingPathStep.FreeFlightBriefing;
+            return Step == StartingPathStep.RefuelForFirstJump ||
+                (step >= (int)StartingPathStep.BuyTradeCargo && step <= (int)StartingPathStep.FreeFlightBriefing);
         }
     }
     public bool HasLandedAction => Step switch
     {
-        StartingPathStep.SecondDelivery => AtTradeOrigin && !HasActiveSecondDelivery,
         StartingPathStep.AcceptRecon or StartingPathStep.AcceptTraining => AtTradeDestination,
         StartingPathStep.Recon => AtTradeDestination && !HasActiveRecon,
         StartingPathStep.GalaxyBriefing or StartingPathStep.ClaimSectorMap or StartingPathStep.FreeFlightBriefing => IsAtStartingBase,
@@ -63,7 +187,6 @@ public sealed partial class StartingPathService
 
     public bool ConfirmLaterStep() => Step switch
     {
-        StartingPathStep.SecondDelivery => AcceptSecondDelivery(),
         StartingPathStep.AcceptRecon or StartingPathStep.Recon => AcceptRecon(),
         StartingPathStep.AcceptTraining => BeginTraining(),
         StartingPathStep.GalaxyBriefing => AdvanceAtBase(StartingPathStep.GalaxyBriefing, StartingPathStep.ClaimSectorMap),
@@ -71,45 +194,6 @@ public sealed partial class StartingPathService
         StartingPathStep.FreeFlightBriefing => AdvanceAtBase(StartingPathStep.FreeFlightBriefing, StartingPathStep.Completed),
         _ => false
     };
-
-    private bool AcceptSecondDelivery()
-    {
-        if (!AtTradeOrigin || HasActiveSecondDelivery || Paid(Progress.SecondDeliveryId)) return false;
-        var target = TradeSystem;
-        var template = Tutorial.FirstDeliveryTemplate;
-        var item = Tutorial.FirstDeliveryCargo;
-        var planet = Tutorial.TradeDestination;
-        if (target == null || template == null || item == null || planet?.IsInhabited != true ||
-            !Registry.Get<IRouteService>().IsRouteUnlocked(Tutorial.TradeRoute.Id)) return false;
-        var mission = _missions.GetMissionById(Progress.SecondDeliveryId);
-        if (mission?.Status != MissionStatus.Available)
-        {
-            Progress.SecondDeliveryId = "starting_path_m02_" + Guid.NewGuid().ToString("N");
-            mission = new MissionInstanceData
-            {
-                MissionRuntimeId = Progress.SecondDeliveryId, TemplateId = template.Id,
-                Title = "Попутный груз", Description = "Доставьте запасные части на планету «" + planet.DisplayName + "».",
-                SourceSystemId = Progress.StationSystemId, SourcePlanetId = Tutorial.TradeOrigin.Id,
-                TargetSystemId = target.Id, TargetPlanetId = planet.Id,
-                MissionType = MissionType.Delivery, Status = MissionStatus.Available,
-                OutcomeTexts = template.OutcomeTexts,
-                Reward = new MissionRewardData
-                {
-                    Credits = DeliveryMissionTargetSelector.CalculateCredits(JumpFuelRequired, template.FuelRewardDeflator),
-                    Xp = template.XpRewardMin
-                },
-                Objective = new MissionObjectiveData
-                {
-                    TargetSystemId = target.Id, RequiredAmount = 1, MissionCargoItemId = item.Id,
-                    MissionCargoAmount = 1, MissionCargoVolume = item.CargoSize, DeliveryFuelCost = JumpFuelRequired
-                }
-            };
-            AddOffer(mission);
-        }
-        bool accepted = _missions.AcceptMission(mission.MissionRuntimeId);
-        if (accepted) RecordStory(StartingPathStoryCue.SecondCargoLoaded, save: true);
-        return accepted;
-    }
 
     private void AddOffer(MissionInstanceData mission)
     {
@@ -124,9 +208,6 @@ public sealed partial class StartingPathService
             case StartingPathStep.FirstDeliveryCompleted:
                 SetStep(StartingPathStep.BuyTradeCargo);
                 break;
-            case StartingPathStep.SecondDelivery when Paid(Progress.SecondDeliveryId):
-                SetStep(StartingPathStep.SellTradeCargo);
-                break;
             case StartingPathStep.Recon when Paid(Progress.ReconId):
                 RemoveTrainingObject();
                 SetStep(StartingPathStep.AcceptTraining);
@@ -134,35 +215,69 @@ public sealed partial class StartingPathService
         }
     }
 
+    internal void RestoreTradeTutorialOnLoad()
+    {
+        if (Progress?.Version != StartingPathState.CurrentVersion) return;
+        if (Step == StartingPathStep.SecondDelivery)
+        {
+            bool mapOpened = Progress.FirstJumpFuel > 0 ||
+                Progress.SeenStory?.Contains(StartingPathStoryCue.GalaxyMap) == true ||
+                Progress.PendingStory?.Contains(StartingPathStoryCue.GalaxyMap) == true;
+            bool reachedDestination = TradeSystem is { } destination && Player.CurrentSystemId == destination.Id;
+            SetStep(reachedDestination ? StartingPathStep.SellTradeCargo :
+                mapOpened ? StartingPathStep.TradeJump : StartingPathStep.OpenTradeGalaxyMap, save: false);
+        }
+
+        string retiredMissionId = Progress.SecondDeliveryId;
+        if (string.IsNullOrEmpty(retiredMissionId)) return;
+        if (ActiveMission(retiredMissionId) && !_missions.CancelMission(retiredMissionId)) return;
+        var missions = _session.State.MissionBlock;
+        missions?.AvailableMissions?.RemoveAll(mission => mission?.MissionRuntimeId == retiredMissionId);
+        missions?.OffersByPlanet_List?.RemoveAll(offer => offer?.OfferedMission?.MissionRuntimeId == retiredMissionId);
+        if (missions?.OffersByPlanet != null)
+            foreach (var planetId in missions.OffersByPlanet.Where(pair =>
+                pair.Value?.OfferedMission?.MissionRuntimeId == retiredMissionId).Select(pair => pair.Key).ToArray())
+                missions.OffersByPlanet.Remove(planetId);
+        Progress.SecondDeliveryId = null;
+    }
+
     private void OnJump(TravelFinishedEvent evt)
     {
-        if (Step == StartingPathStep.SecondDelivery && evt.Success &&
-            evt.FromSystemId == Progress.StationSystemId && evt.ToSystemId == TradeSystem?.Id)
+        if (Step == StartingPathStep.TradeJump && evt.Success && evt.ToSystemId == TradeSystem?.Id)
         {
-            Progress.FirstJumpFuel = evt.FuelSpent;
+            SetStep(StartingPathStep.SellTradeCargo, save: false);
             RecordStory(StartingPathStoryCue.FirstJump);
-            RequestPathSave();
+            RecordStory(StartingPathStoryCue.TradePlanets);
         }
     }
 
-    private bool IsTutorialCargo(string itemId) => itemId == Tutorial?.TradeCommodity?.Id;
+    private bool IsTutorialCargo(string itemId) => !string.IsNullOrEmpty(itemId) && itemId == TutorialCommodityId;
+
+    public long QuoteTutorialPurchase(string itemId, int quantity, long ordinaryTotal)
+    {
+        bool discountActive = CanShopForTutorialFood || (AtTradeOrigin &&
+            Step is StartingPathStep.RefuelForFirstJump or StartingPathStep.OpenTradeGalaxyMap or
+                StartingPathStep.TradeJump or StartingPathStep.SellTradeCargo);
+        return discountActive && itemId == Tutorial?.TradeCommodity?.Id ? 5L * quantity : ordinaryTotal;
+    }
 
     private bool IsBuyingTutorialCargo(string itemId, bool buy, bool warehouse) =>
         buy && !warehouse && AtTradeOrigin && IsTutorialCargo(itemId) && (Step == StartingPathStep.BuyTradeCargo ||
-            ((Step is StartingPathStep.SecondDelivery or StartingPathStep.SellTradeCargo) && CargoQuantity(itemId) == 0));
+            ((Step is StartingPathStep.OpenTradeGalaxyMap or StartingPathStep.TradeJump or StartingPathStep.SellTradeCargo) && CargoQuantity(itemId) == 0));
 
     private int CargoQuantity(string itemId) => Player?.GetActiveShip()?.Cargo?.GetTradeableQuantity(itemId) ?? 0;
 
     public EconomyErrorCode ValidateTutorialTrade(string itemId, int quantity, long total, bool buy, bool warehouse)
     {
+        if (buy && warehouse && CanShopForTutorialFood && IsTutorialCargo(itemId))
+            return EconomyErrorCode.NotEnoughCargoSpace;
         if (!buy && !warehouse && IsTutorialCargo(itemId) && AtTradeDestination && Step == StartingPathStep.SellTradeCargo &&
             Progress.TradeQuantity > 0 && quantity > Progress.TradeQuantity) return EconomyErrorCode.InvalidQuantity;
         if (buy && !warehouse && IsShoppingForUpgrade &&
             _config.GetItemConfigById(itemId) is ShipEquipmentConfig && total + ReturnFuelReserve() > Player.Credits)
             return EconomyErrorCode.NotEnoughCredits;
         if (!IsBuyingTutorialCargo(itemId, buy, warehouse)) return EconomyErrorCode.None;
-        int reservedCargo = Paid(Progress.SecondDeliveryId) || HasActiveSecondDelivery ? 0 : Tutorial.FirstDeliveryCargo.CargoSize;
-        if ((long)quantity * Tutorial.TradeCommodity.CargoSize + reservedCargo > Registry.Get<IInventoryService>().GetFreeCargo())
+        if ((long)quantity * _config.GetItemConfigById(itemId).CargoSize > Registry.Get<IInventoryService>().GetFreeCargo())
             return EconomyErrorCode.NotEnoughCargoSpace;
         if (total + ReturnFuelReserve() > Player.Credits) return EconomyErrorCode.NotEnoughCredits;
         return EconomyErrorCode.None;
@@ -184,13 +299,14 @@ public sealed partial class StartingPathService
     {
         if (warehouse) return;
         if (buy && (Step == StartingPathStep.BuyTradeCargo ||
-            ((Step is StartingPathStep.SecondDelivery or StartingPathStep.SellTradeCargo) && CargoQuantity(itemId) == quantity)) &&
+            ((Step is StartingPathStep.OpenTradeGalaxyMap or StartingPathStep.TradeJump or StartingPathStep.SellTradeCargo) && CargoQuantity(itemId) == quantity)) &&
             AtTradeOrigin && IsTutorialCargo(itemId))
         {
+            Progress.TradeCommodityId = itemId;
             Progress.TradeQuantity = quantity;
             Progress.TradeCost = total;
             Progress.TradeRevenue = 0;
-            if (Step == StartingPathStep.BuyTradeCargo) SetStep(StartingPathStep.SecondDelivery, save: false);
+            if (Step == StartingPathStep.BuyTradeCargo) SetStep(StartingPathStep.RefuelForFirstJump, save: false);
         }
         else if (!buy && Step == StartingPathStep.SellTradeCargo && AtTradeDestination && IsTutorialCargo(itemId) &&
             Progress.TradeQuantity > 0)
@@ -199,7 +315,7 @@ public sealed partial class StartingPathService
             Progress.TradeCost = (int)(((long)Progress.TradeCost * Math.Min(quantity, Progress.TradeQuantity) +
                 Progress.TradeQuantity - 1) / Progress.TradeQuantity);
             Progress.TradeRevenue = total;
-            SetStep(StartingPathStep.AcceptRecon, save: false);
+            SetStep(StartingPathStep.TradeEpisodeComplete, save: false);
         }
         else if (!buy && Step == StartingPathStep.SellTrainingLoot && AtTradeDestination &&
             itemId == Tutorial.FirstDeliveryCargo?.Id)

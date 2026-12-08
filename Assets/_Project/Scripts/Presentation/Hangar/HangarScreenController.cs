@@ -26,6 +26,7 @@ public class HangarScreenController : MonoBehaviour
     private IInventoryService _inventory;
     private IConfigService _config;
     private IGameSessionService _session;
+    private StartingPathService _startingPath;
     private SimpleEventBus _events;
     private PlanetGovernmentMissionPresenter _government;
     private HangarPanelView2A _view;
@@ -42,6 +43,7 @@ public class HangarScreenController : MonoBehaviour
         _inventory = registry.Get<IInventoryService>();
         _config = registry.Get<IConfigService>();
         _session = registry.Get<IGameSessionService>();
+        _startingPath = registry.Get<StartingPathService>();
         _events = registry.Get<SimpleEventBus>();
         backButton?.onClick.AddListener(Close);
 
@@ -73,12 +75,19 @@ public class HangarScreenController : MonoBehaviour
     {
         _events?.Subscribe<ShipEquipmentChangedEvent>(OnShipEquipmentChanged);
         _view?.ResetCardSelections();
+        if (_startingPath.ShouldHighlightHangar)
+            (_slot, _warehouse, _choice) = _startingPath.TutorialHangarSelection;
         _message = string.Empty;
         Refresh();
+        SaveTutorialSelection();
         AppLog.Info(DebugLogChannel.Hangar, typeof(HangarScreenController), "Shared repair/hangar panel opened");
     }
 
-    private void OnDisable() => _events?.Unsubscribe<ShipEquipmentChangedEvent>(OnShipEquipmentChanged);
+    private void OnDisable()
+    {
+        _events?.Unsubscribe<ShipEquipmentChangedEvent>(OnShipEquipmentChanged);
+        _view?.SetWeaponTutorialTarget(HangarPanelView2A.WeaponTutorialTarget.None);
+    }
 
     private void OnShipEquipmentChanged(ShipEquipmentChangedEvent evt)
     {
@@ -102,8 +111,8 @@ public class HangarScreenController : MonoBehaviour
         _slot = slot;
         _choice = null;
         _message = string.Empty;
-        Refresh();
-        _view.ResetLoadoutInventoryScroll();
+        Refresh(resetInventoryScroll: true);
+        SaveTutorialSelection();
     }
 
     private void SelectStorage(bool warehouse)
@@ -111,8 +120,8 @@ public class HangarScreenController : MonoBehaviour
         _warehouse = warehouse;
         _choice = null;
         _message = string.Empty;
-        Refresh();
-        _view.ResetLoadoutInventoryScroll();
+        Refresh(resetInventoryScroll: true);
+        SaveTutorialSelection();
     }
 
     private void SelectChoice(int index)
@@ -121,7 +130,11 @@ public class HangarScreenController : MonoBehaviour
         _choice = _choices[index].Id;
         _message = string.Empty;
         Refresh();
+        SaveTutorialSelection();
     }
+
+    private void SaveTutorialSelection() =>
+        _startingPath.SaveTutorialHangarSelection(_slot, _warehouse, _choice);
 
     private void ChangeEquipment(string id)
     {
@@ -191,7 +204,7 @@ public class HangarScreenController : MonoBehaviour
         }
     }
 
-    private void Refresh()
+    private void Refresh(bool resetInventoryScroll = false)
     {
         if (_view == null || !_view.IsReady) return;
         var player = _session.State?.Player;
@@ -213,9 +226,7 @@ public class HangarScreenController : MonoBehaviour
         if (_context != context)
         {
             _context = context;
-            _slot = ShipLoadoutRules.HullSlot;
-            _choice = null;
-            _warehouse = false;
+            (_slot, _warehouse, _choice) = _startingPath.TutorialHangarSelection;
         }
         bool ready = ship?.HasModularLoadout == true && hull != null && market != null && stats != null;
         if (!SlotAvailable(hull, _slot))
@@ -249,6 +260,53 @@ public class HangarScreenController : MonoBehaviour
         _view.SetLoadoutActions(occupied, ready && selectedChoice?.CanInstall == true,
             ready && occupied && _slot != ShipLoadoutRules.HullSlot, summary, _message ?? string.Empty,
             _installedRepairPrice, _fullRepairPrice, _inventoryRepairPrice, player?.Credits ?? 0, canRemoveAll);
+        if (resetInventoryScroll) _view.ResetLoadoutInventoryScroll();
+        RefreshWeaponTutorial(ship, hull, market, ready);
+    }
+
+    private void RefreshWeaponTutorial(ShipRuntimeData ship, AllyConfig hull, MarketRuntimeData market, bool ready)
+    {
+        if (!ready || !_startingPath.ShouldHighlightHangar)
+        {
+            _view.SetWeaponTutorialTarget(HangarPanelView2A.WeaponTutorialTarget.None);
+            return;
+        }
+
+        int first = ShipLoadoutRules.FirstWeaponSlot;
+        int freeSlot = -1;
+        for (int slot = first; slot < ShipLoadoutRules.TotalSlots && SlotAvailable(hull, slot); slot++)
+        {
+            if (IsOccupied(ship, slot)) continue;
+            freeSlot = slot;
+            break;
+        }
+        bool validSlot = _slot >= first && (freeSlot < 0 || !IsOccupied(ship, _slot));
+        if (!validSlot)
+        {
+            _view.SetWeaponTutorialTarget(HangarPanelView2A.WeaponTutorialTarget.Slot, freeSlot >= 0 ? freeSlot : first);
+            return;
+        }
+
+        string weaponId = _session.State.Player.StartingPath.WeaponInstanceId;
+        int weapon = _choices.FindIndex(item => item.Id == weaponId && item.CanInstall);
+        if (weapon < 0)
+        {
+            var otherStorage = _warehouse ? ship.CargoEquipment : market.PersonalEquipment;
+            if (otherStorage.Exists(item => item?.InstanceId == weaponId))
+            {
+                _view.SetWeaponTutorialTarget(_warehouse ? HangarPanelView2A.WeaponTutorialTarget.Cargo :
+                    HangarPanelView2A.WeaponTutorialTarget.Warehouse);
+                return;
+            }
+            weapon = _choices.FindIndex(item => item.CanInstall);
+        }
+
+        if (weapon < 0)
+            _view.SetWeaponTutorialTarget(HangarPanelView2A.WeaponTutorialTarget.None);
+        else if (_choice == _choices[weapon].Id)
+            _view.SetWeaponTutorialTarget(HangarPanelView2A.WeaponTutorialTarget.Install);
+        else
+            _view.SetWeaponTutorialTarget(HangarPanelView2A.WeaponTutorialTarget.Weapon, weapon);
     }
 
     private void RenderSlots(ShipRuntimeData ship, AllyConfig hull, bool ready, int usedCargo)

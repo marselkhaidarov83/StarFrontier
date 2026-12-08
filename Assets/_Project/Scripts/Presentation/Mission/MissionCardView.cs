@@ -18,6 +18,8 @@ public class MissionCardView : MonoBehaviour
     [SerializeField] private Button selectButton;
     [SerializeField] private Button doneButton;
 
+    public Button ActionButton => doneButton;
+
     private MissionInstanceData _missionData;
     private Action<MissionInstanceData> _onSelected;
     private Action<MissionInstanceData> _onAccept;
@@ -38,7 +40,7 @@ public class MissionCardView : MonoBehaviour
     public void Bind(MissionInstanceData missionData, Sprite missionIcon, IConfigService config,
         Action<MissionInstanceData> onSelected, Action<MissionInstanceData> onAccept,
         Action<MissionInstanceData> onDone, bool isSelected,
-        Action<MissionInstanceData> onFly = null)
+        Action<MissionInstanceData> onFly = null, string offerActionLabel = null)
     {
         _missionData = missionData;
         _onSelected = onSelected;
@@ -65,9 +67,12 @@ public class MissionCardView : MonoBehaviour
         PlayerState player = Bootstrapper.Instance?.ServiceRegistry?.Get<IGameSessionService>()?.State?.Player;
         bool rewardHere = CanTurnInHere(missionData, player, config);
         if (progressText != null)
+        {
+            progressText.gameObject.SetActive(offerActionLabel == null);
             progressText.text = rewardHere
                 ? MissionUiText.RewardStepOnPlanet(missionData, config)
                 : MissionUiText.NextStep(missionData, config, player);
+        }
         if (statusText != null) statusText.gameObject.SetActive(false);
 
         bool offered = missionData != null && missionData.Status == MissionStatus.Available;
@@ -100,7 +105,7 @@ public class MissionCardView : MonoBehaviour
             TMP_Text buttonText = doneButton.GetComponentInChildren<TMP_Text>(true);
             if (buttonText != null)
             {
-                buttonText.text = offered ? "Принять миссию" :
+                buttonText.text = offered ? offerActionLabel ?? "Принять миссию" :
                     ready ? "Забрать награду" : canFly ? "Лететь" : "Выполняется";
                 buttonText.enableAutoSizing = false;
                 buttonText.fontSize = 32f * UiReadability2A.Percent / 100f;
@@ -207,7 +212,7 @@ public class MissionCardView : MonoBehaviour
         float descriptionTop = 18f + titleHeight + 12f;
         float descriptionHeight = PreferredHeight(shortDescriptionText, textWidth);
         float rewardHeight = PreferredHeight(rewardText, textWidth);
-        float stepHeight = PreferredHeight(progressText, textWidth);
+        float stepHeight = progressText.gameObject.activeSelf ? PreferredHeight(progressText, textWidth) : 0f;
         float rewardTop = descriptionTop + descriptionHeight + 8f;
         float stepTop = rewardTop + rewardHeight + 8f;
         LayoutText(titleText, 18f, titleHeight, 100f, 1f);
