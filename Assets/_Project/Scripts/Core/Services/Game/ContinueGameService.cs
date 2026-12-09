@@ -426,11 +426,10 @@ public class ContinueGameService : CustomService, IContinueGameService
 
     private void EnterSavedScreen()
     {
-        if (Bootstrapper.Instance.ServiceRegistry.TryGet<StartingPathService>(out var startingPath) &&
-            startingPath.ShouldRestoreTutorialGalaxyMap)
-            _gameStateMachine.Enter(new GalaxyState());
-        else
-            _gameStateMachine.Enter(new SystemState());
+        Bootstrapper.Instance.ServiceRegistry.TryGet<StartingPathService>(out var startingPath);
+        startingPath?.ResetTradeSystemChoice();
+        startingPath?.ResetTradePlanetChoiceOnLoad();
+        _gameStateMachine.Enter(new SystemState());
     }
 
     private void ProcessOfflineStations(GameRuntimeState save)

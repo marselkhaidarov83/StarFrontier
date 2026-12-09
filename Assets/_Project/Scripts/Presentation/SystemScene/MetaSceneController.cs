@@ -107,7 +107,9 @@ public class MetaSceneController : CustomMonoBehaviour
                 planetController?.RestoreTutorialRefuel();
         }
         if (inSystem && !onPlanet && string.IsNullOrEmpty(player.CurrentStationId) &&
-            (startingPath.ShouldResumeTrainingOnSceneLoad || startingPath.ShouldResumeTradePlanetFlight))
+            (startingPath.ShouldResumeTrainingOnSceneLoad ||
+             startingPath.ShouldResumeTradeJumpFlight ||
+             startingPath.ShouldResumeTradePlanetFlight))
             gameTime.SetPaused(false);
 
         if (IsDebug())

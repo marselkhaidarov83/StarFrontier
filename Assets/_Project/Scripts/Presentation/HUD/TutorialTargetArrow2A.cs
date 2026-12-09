@@ -17,6 +17,7 @@ internal sealed class TutorialTargetArrow2A
     private Selectable _target;
     private RectTransform _targetRect;
     private RectTransform _viewport;
+    private RectTransform _labelAbove;
     private Vector2 _direction;
     private float _horizontalOffset;
     private bool _fitLabelBesideTarget;
@@ -53,16 +54,17 @@ internal sealed class TutorialTargetArrow2A
     }
 
     public bool PointTo(Selectable target, RectTransform layer, RectTransform viewport, string label, Vector2 direction,
-        float horizontalOffset = 0f, bool fitLabelBesideTarget = false)
+        float horizontalOffset = 0f, bool fitLabelBesideTarget = false, RectTransform labelAbove = null)
     {
         _target = target;
         return PointToRect(target != null ? (RectTransform)target.transform : null, layer, viewport, label, direction,
-            horizontalOffset, fitLabelBesideTarget);
+            horizontalOffset, fitLabelBesideTarget, labelAbove);
     }
 
     public bool PointToRect(RectTransform target, RectTransform layer, RectTransform viewport, string label, Vector2 direction,
-        float horizontalOffset = 0f, bool fitLabelBesideTarget = false)
+        float horizontalOffset = 0f, bool fitLabelBesideTarget = false, RectTransform labelAbove = null)
     {
+        _labelAbove = labelAbove;
         if (_targetRect == target) return false;
         _targetRect = target;
         _viewport = viewport;
@@ -138,6 +140,11 @@ internal sealed class TutorialTargetArrow2A
 
         var labelCenter = targetEdge - direction * (2f * Gap + ArrowLength +
             Vector2.Dot(halfLabel, new Vector2(Mathf.Abs(direction.x), Mathf.Abs(direction.y))));
+        if (_labelAbove != null && _labelAbove.gameObject.activeInHierarchy)
+        {
+            float labelFloor = _root.InverseTransformPoint(_labelAbove.TransformPoint(_labelAbove.rect.max)).y;
+            labelCenter.y = Mathf.Max(labelCenter.y, labelFloor + Gap + halfLabel.y);
+        }
         labelCenter.x = Mathf.Clamp(labelCenter.x, area.xMin + halfLabel.x + Gap, area.xMax - halfLabel.x - Gap);
         labelCenter.y = Mathf.Clamp(labelCenter.y, area.yMin + halfLabel.y + Gap, area.yMax - halfLabel.y - Gap);
         _labelPanel.localPosition = labelCenter;

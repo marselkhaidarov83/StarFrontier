@@ -49,7 +49,8 @@ public enum StartingPathStoryCue
     SecondPayment, TradeProfit, ReconBriefing, ReconObject, ReconReport, TrainingBriefing,
     TrainingActivated, TrainingShieldDown, TrainingVictory, TrainingAbort, TrophyRecovered,
     ServiceAdvice, UpgradeAdvice, UpgradeInstalled, ReturnBriefing, SectorBriefing, FreeFlight, AfterOpeningJournal,
-    FlightPracticeComplete, ShipEquipped, FirstMissionList, TradeFuelAdvice, TradePlanets, TradeEpisodeEnding
+    FlightPracticeComplete, ShipEquipped, FirstMissionList, TradeFuelAdvice, TradePlanets, TradeEpisodeEnding,
+    TradeSaleArrival
 }
 
 [Serializable]

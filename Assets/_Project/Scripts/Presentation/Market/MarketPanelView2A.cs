@@ -107,7 +107,8 @@ public sealed class MarketPanelView2A : MonoBehaviour
             label = "Продайте продовольствие";
         }
         if (target != null) _tutorialPurchaseHint ??= new TutorialTargetArrow2A(_screen, _template);
-        _tutorialPurchaseHint?.PointTo(target, _screen, viewport, label, Vector2.down);
+        _tutorialPurchaseHint?.PointTo(target, _screen, viewport, label, Vector2.down,
+            labelAbove: target == _sell ? _salePicker : null);
         _tutorialPurchaseHint?.RefreshPosition();
     }
 

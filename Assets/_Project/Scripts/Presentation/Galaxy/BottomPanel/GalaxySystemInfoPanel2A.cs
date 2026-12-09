@@ -577,14 +577,6 @@ public class GalaxySystemInfoPanel2A : CustomMonoBehaviour
             return;
         }
 
-        if (_startingPath?.ShouldGuideTradeGalaxy == true &&
-            _targetSystemId == _startingPath.TutorialTradeSystemId && _nextSystemId == _targetSystemId)
-        {
-            LoadingSceneContext.SetSystemTravel(_gameSessionService.State);
-            _gameStateMachine.Enter(new SystemState(_nextSystemId));
-            return;
-        }
-
         RouteConfig routeConfig = FindRouteConfig(
             currentSystemId,
             _nextSystemId

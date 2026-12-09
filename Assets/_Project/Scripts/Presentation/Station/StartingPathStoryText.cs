@@ -143,6 +143,10 @@ internal static class StartingPathStoryText
         {
             new StoryLine(null, "Давай посмотрим, какие здесь планеты"),
         },
+        StartingPathStoryCue.TradeSaleArrival => new StoryLine[]
+        {
+            new StoryLine(null, "Давай продадим товары, которые мы привезли"),
+        },
         StartingPathStoryCue.TradeEpisodeEnding => new StoryLine[]
         {
             new StoryLine(null, "Получается, я могу зарабатывать и на доставке, и на торговле.\n\n" +

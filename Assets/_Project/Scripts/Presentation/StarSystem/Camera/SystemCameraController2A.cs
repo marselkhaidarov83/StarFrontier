@@ -70,6 +70,11 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     private float _practiceTargetZoom;
     private bool _restoreRangerStationZoom;
     private Vector2 _practiceStartOffsetPerZoom;
+    private RectTransform _firstJumpDialog;
+    private SystemExitNodeView2A _firstJumpExit;
+    private SpriteRenderer _firstJumpShip;
+    private bool _holdFirstJumpFrame;
+    private bool _firstJumpFrameApplied;
 
     private float
         _defaultOrthographicSizeForCurrentSystem;
@@ -85,7 +90,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     private float _combatPanUntil;
     private float _combatZoomVelocity, _zoomInSince = -1f;
     private Rect _combatViewport, _combatPreferredViewport, _combatFallbackViewport;
-    private RectTransform _combatTopHud, _combatBottomHud;
+    private RectTransform _combatTopHud, _bottomHud;
     private float _combatHudUpper, _combatHudLower;
     private SystemPlayerWeaponListHud2A _combatWeaponHud;
     private SystemPlayerThreatListHud2A _combatThreatHud;
@@ -96,7 +101,7 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
     private readonly HashSet<string> _combatNear = new();
     private readonly HashSet<string> _combatSeen = new();
     private readonly List<SystemNpcRuntimeState> _combatCandidates = new();
-    private readonly Vector3[] _combatCorners = new Vector3[4];
+    private readonly Vector3[] _uiCorners = new Vector3[4];
     private Vector2 _combatSortOrigin;
     private readonly HashSet<string> _combatFramed = new();
     private readonly HashSet<string> _combatPreviousFramed = new();
@@ -356,6 +361,9 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             if (targetCamera == null)
                 return;
 
+            if (_firstJumpDialog != null && UpdateFirstJumpFrame())
+                return;
+
             switch (mode)
             {
                 case SystemCameraMode2A.Combat:
@@ -562,6 +570,70 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
             _mapCameraController.SetZoomImmediate(zoom);
         else
             targetCamera.orthographicSize = Mathf.Clamp(zoom, .01f, MaxOrthographicSizeWithoutEmptySpace);
+    }
+
+    public void FrameFirstJumpArrival(RectTransform dialog, bool holdPosition)
+    {
+        if (targetCamera == null || !_isSystemCameraActive) return;
+
+        _holdFirstJumpFrame = holdPosition;
+        _firstJumpDialog = dialog;
+    }
+
+    public void EndFirstJumpFrame()
+    {
+        if (_firstJumpDialog == null) return;
+
+        _firstJumpDialog = null;
+        _firstJumpExit = null;
+        _firstJumpShip = null;
+        bool frameWasApplied = _firstJumpFrameApplied;
+        _firstJumpFrameApplied = false;
+        if (frameWasApplied) EnterFreeLook();
+    }
+
+    private bool UpdateFirstJumpFrame()
+    {
+        if (_holdFirstJumpFrame && _firstJumpFrameApplied) return true;
+
+        if (_firstJumpExit == null)
+        {
+            var route = _configService?.NewGameConfig?.TradeRoute;
+            if (route == null) return false;
+            foreach (var exit in FindObjectsByType<SystemExitNodeView2A>(FindObjectsSortMode.None))
+            {
+                if (exit.Route != route) continue;
+                _firstJumpExit = exit;
+                break;
+            }
+            if (_firstJumpExit == null) return false;
+        }
+
+        if (_firstJumpShip == null) _firstJumpShip = ResolvePlayerSprite();
+        Bounds bounds = _firstJumpExit.GetMapBounds();
+        bounds.Encapsulate(_firstJumpShip != null
+            ? _firstJumpShip.bounds
+            : new Bounds(GetShipTargetPosition(), Vector3.zero));
+
+        float bottom = GetBottomHudViewportEdge();
+        const float defaultArrivalDialogBottom = .36f;
+        // A save can reopen on the second line without the arrival dialog having been laid out.
+        float top = _holdFirstJumpFrame
+            ? defaultArrivalDialogBottom
+            : GetUiViewportEdge(_firstJumpDialog, useLowerEdge: true, fallback: defaultArrivalDialogBottom);
+        if (top <= bottom) return false;
+
+        // Center the group below the dialog and clear of the controls on the right.
+        const float centerX = .46f;
+        float height = 2f * targetCamera.orthographicSize;
+        var center = bounds.center;
+        center.x += (.5f - centerX) * height * targetCamera.aspect;
+        center.y += (.5f - (bottom + top) * .5f) * height;
+        center.z = targetCamera.transform.position.z;
+        // The exit can be near the map edge, where normal camera limits would obstruct this frame.
+        targetCamera.transform.position = center;
+        _firstJumpFrameApplied = true;
+        return true;
     }
 
     public bool FrameRangerStation()
@@ -980,32 +1052,37 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         }
     }
 
-    private float CombatHudEdge(RectTransform rect, bool top, float fallback)
+    private float GetUiViewportEdge(RectTransform rect, bool useLowerEdge, float fallback)
     {
         if (rect == null || !rect.gameObject.activeInHierarchy) return fallback;
-        rect.GetWorldCorners(_combatCorners);
+        rect.GetWorldCorners(_uiCorners);
         var canvas = rect.GetComponentInParent<Canvas>();
         var uiCamera = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
-        float y = top ? float.PositiveInfinity : float.NegativeInfinity;
+        float y = useLowerEdge ? float.PositiveInfinity : float.NegativeInfinity;
         for (int i = 0; i < 4; i++)
         {
-            float screenY = RectTransformUtility.WorldToScreenPoint(uiCamera, _combatCorners[i]).y;
-            y = top ? Mathf.Min(y, screenY) : Mathf.Max(y, screenY);
+            float screenY = RectTransformUtility.WorldToScreenPoint(uiCamera, _uiCorners[i]).y;
+            y = useLowerEdge ? Mathf.Min(y, screenY) : Mathf.Max(y, screenY);
         }
         return Mathf.Clamp01((y - targetCamera.pixelRect.yMin) / Mathf.Max(1f, targetCamera.pixelRect.height));
+    }
+
+    private float GetBottomHudViewportEdge()
+    {
+        if (_bottomHud == null)
+            _bottomHud = GameObject.Find("SafeAreaRoot_BottomHud")?.transform.Find("PF_SystemHudBottomRoot") as RectTransform;
+        return GetUiViewportEdge(_bottomHud, false, .14f);
     }
 
     private void CaptureCombatViewport()
     {
         if (_combatTopHud == null)
             _combatTopHud = GameObject.Find("SafeAreaRoot_TopHud")?.transform.Find("PF_HudTopRoot") as RectTransform;
-        if (_combatBottomHud == null)
-            _combatBottomHud = GameObject.Find("SafeAreaRoot_BottomHud")?.transform.Find("PF_SystemHudBottomRoot") as RectTransform;
-        float upper = CombatHudEdge(_combatTopHud, true, .86f);
-        float lower = CombatHudEdge(_combatBottomHud, false, .14f);
-        upper = Mathf.Min(upper, CombatHudEdge(_combatInfoHud?.CombatPanelRect, true, upper));
-        lower = Mathf.Max(lower, CombatHudEdge(_combatWeaponHud?.CombatPanelRect, false, lower));
-        lower = Mathf.Max(lower, CombatHudEdge(_combatThreatHud?.CombatPanelRect, false, lower));
+        float upper = GetUiViewportEdge(_combatTopHud, true, .86f);
+        float lower = GetBottomHudViewportEdge();
+        upper = Mathf.Min(upper, GetUiViewportEdge(_combatInfoHud?.CombatPanelRect, true, upper));
+        lower = Mathf.Max(lower, GetUiViewportEdge(_combatWeaponHud?.CombatPanelRect, false, lower));
+        lower = Mathf.Max(lower, GetUiViewportEdge(_combatThreatHud?.CombatPanelRect, false, lower));
         _combatHudUpper = upper;
         _combatHudLower = lower;
         // Never invent an unobstructed viewport if expanded HUDs occupy it.
@@ -2742,14 +2819,14 @@ public sealed class SystemCameraController2A : CustomMonoBehaviour
         float y = top + safe.height * .12f;
         if (_captureTopHud != null)
         {
-            float edge = CombatHudEdge(_captureTopHud, true, .88f);
+            float edge = GetUiViewportEdge(_captureTopHud, true, .88f);
             y = Screen.height - (targetCamera.pixelRect.yMin + edge * targetCamera.pixelRect.height);
         }
         // Keep the entire selected-target header unobstructed. In combat
         // place the recorder below the live info panel, even when expanded.
         if (IsCombatMode && _combatInfoHud != null)
         {
-            float edge = CombatHudEdge(_combatInfoHud.CombatPanelRect, true, 1f);
+            float edge = GetUiViewportEdge(_combatInfoHud.CombatPanelRect, true, 1f);
             y = Mathf.Max(y, Screen.height - (targetCamera.pixelRect.yMin + edge * targetCamera.pixelRect.height));
         }
         y = Mathf.Clamp(y, top, top + safe.height * .55f) + 8f * scale;

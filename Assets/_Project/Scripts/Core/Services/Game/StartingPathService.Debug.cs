@@ -15,7 +15,7 @@ public sealed partial class StartingPathService
         {
             2 => StartingPathStep.AdaptLanguage,
             3 => StartingPathStep.FirstDelivery,
-            4 => StartingPathStep.TradeJump,
+            4 => StartingPathStep.BuyTradeCargo,
             5 => StartingPathStep.AcceptRecon,
             6 => StartingPathStep.AcceptTraining,
             7 => StartingPathStep.ServiceShip,
@@ -33,7 +33,7 @@ public sealed partial class StartingPathService
             player.Credits = Mathf.Max(0, Tutorial.RangerCreditReward);
             player.Diamonds = Mathf.Max(0, Tutorial.StartDiamonds);
             player.PlayerShipState = _shipFactory.CreateShip(Tutorial.RangerShipReward,
-                player.PlayerShipState.ActiveShipId, episode == 3 ? 0 : int.MaxValue,
+                player.PlayerShipState.ActiveShipId, episode is 3 or 4 ? 0 : int.MaxValue,
                 episode == 7 ? .65f : 1f, armShip: false);
             var ship = player.GetActiveShip();
             if (ShipLoadoutRules.AvailableWeapons(Tutorial.RangerShipReward,
@@ -75,21 +75,28 @@ public sealed partial class StartingPathService
         }
         else
         {
-            if (episode != 4) player.CurrentPlanetId = planet.Id;
+            player.CurrentPlanetId = planet.Id;
             player.SystemMapShipPosition = Registry.Get<IOrbitalMotionService>().GetPlanetCurrentPosition(planet.PlanetOrbit);
         }
 
-        if (episode is 4 or 5)
+        if (episode == 4)
+        {
+            var firstDelivery = Tutorial.FirstDeliveryTemplate;
+            player.Credits = (int)Math.Min(int.MaxValue,
+                (long)player.Credits + Mathf.Max(0, firstDelivery?.CreditRewardMin ?? 0));
+            player.Experience = Mathf.Max(0, firstDelivery?.XpRewardMin ?? 0);
+            path.DepartedStartingStation = true;
+            path.SeenStory.Add(StartingPathStoryCue.FirstPayment);
+            path.PendingStory.Add(StartingPathStoryCue.MarketAdvice);
+        }
+        if (episode == 5)
         {
             var commodity = Tutorial.TradeCommodity ??
                 throw new InvalidOperationException("Не настроен учебный товар.");
             path.TradeQuantity = 1;
             path.TradeCommodityId = commodity.Id;
             path.TradeCost = Mathf.Max(1, commodity.BasePrice);
-            if (episode == 4 && !player.GetActiveShip().Cargo.AddItem(commodity.Id, 1, player.GetActiveShip().CargoCapacity))
-                throw new InvalidOperationException("В трюме нет места для учебного товара.");
-            if (episode == 5)
-                path.TradeRevenue = path.TradeCost + 1;
+            path.TradeRevenue = path.TradeCost + 1;
         }
         if (episode == 7)
         {

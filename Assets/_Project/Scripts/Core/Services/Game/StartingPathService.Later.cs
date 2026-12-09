@@ -23,6 +23,10 @@ public sealed partial class StartingPathService
     public bool IsTutorialTradeGalaxy => Step == StartingPathStep.TradeJump && Player.CurrentSystemId == Progress.StationSystemId;
     public bool TutorialTradeSystemSelected => IsTutorialTradeGalaxy && Progress.TutorialTradeSystemSelected;
     public bool ShouldGuideTradeGalaxy => IsTutorialTradeGalaxy && CurrentStory.Cue == default;
+    public bool ShouldResumeTradeJumpFlight => ShouldGuideTradeGalaxy &&
+        Registry.Get<ISystemTravelService>().State is { Status: SystemTravelStatus.Flying } travel &&
+        travel.Destination is { Type: TravelDestinationType.SystemExit } exit &&
+        exit.ToSystemId == TutorialTradeSystemId;
     private bool IsTradePlanetSelection => Step == StartingPathStep.SellTradeCargo && Player.CurrentSystemId == TutorialTradeSystemId &&
         string.IsNullOrEmpty(Player.CurrentPlanetId) && string.IsNullOrEmpty(Player.CurrentStationId) && CurrentStory.Cue == default;
     public bool ShouldResumeTradePlanetFlight => IsTradePlanetSelection &&
@@ -55,6 +59,18 @@ public sealed partial class StartingPathService
         Progress.TutorialTradePlanetListOpened = true;
         RequestPathSave();
     }
+
+    internal void ResetTradePlanetChoiceOnLoad()
+    {
+        if (!IsTradePlanetSelection) return;
+
+        Progress.TutorialTradePlanetListOpened = false;
+        var travel = Registry.Get<ISystemTravelService>();
+        if (travel.State?.Destination is { Type: TravelDestinationType.Planet } destination &&
+            destination.PlanetId == TutorialTradePlanetId)
+            travel.CancelTravel();
+    }
+
     public string TutorialCommodityId => !string.IsNullOrEmpty(Progress?.TradeCommodityId)
         ? Progress.TradeCommodityId
         : Progress?.TradeQuantity > 0 ? "item_ore_01" : Tutorial?.TradeCommodity?.Id;
@@ -132,6 +148,12 @@ public sealed partial class StartingPathService
     private void SubscribeLaterEpisodes()
     {
         _events.Subscribe<TravelFinishedEvent>(OnJump);
+        _events.Subscribe<SystemTravelCancelledEvent>(_ => ObserveTradeJumpInterrupted());
+        _events.Subscribe<DestinationSelectedEvent>(evt =>
+        {
+            if (evt.DestinationType != TravelDestinationType.SystemExit || evt.TargetSystemId != TutorialTradeSystemId)
+                ObserveTradeJumpInterrupted();
+        });
         _events.Subscribe<SystemNpcDestroyedEvent>(OnTrainingNpcDestroyed);
         _events.Subscribe<StationVisitChangedEvent>(OnReturnToBase);
         _events.Subscribe<FuelChangedEvent>(_ => ReconcileFirstJumpRefuel());
@@ -142,6 +164,15 @@ public sealed partial class StartingPathService
             ReconcileFirstJumpRefuel();
             RequestPathSave();
         });
+    }
+
+    private void ObserveTradeJumpInterrupted()
+    {
+        if (!IsTutorialTradeGalaxy || Progress.TutorialGalaxyMapOpen) return;
+
+        ResetTradeSystemChoice();
+        if (Step == StartingPathStep.OpenTradeGalaxyMap)
+            RequestPathSave();
     }
 
     private void ReconcileFirstJumpRefuel()
@@ -245,6 +276,7 @@ public sealed partial class StartingPathService
     {
         if (Step == StartingPathStep.TradeJump && evt.Success && evt.ToSystemId == TradeSystem?.Id)
         {
+            Progress.TutorialGalaxyMapOpen = false;
             SetStep(StartingPathStep.SellTradeCargo, save: false);
             RecordStory(StartingPathStoryCue.FirstJump);
             RecordStory(StartingPathStoryCue.TradePlanets);

@@ -73,9 +73,7 @@ public sealed partial class DebugController2A
         session.LoadSession(state);
 
         saves.Save($"tutorial_debug_e{episode:00}");
-        var machine = registry.Get<IGameStateMachine>();
-        if (episode == 4) machine.Enter(new GalaxyState());
-        else machine.Enter(new SystemState());
+        registry.Get<IGameStateMachine>().Enter(new SystemState());
     }
 
     private static bool CanChangeTutorialDebugSlot() =>

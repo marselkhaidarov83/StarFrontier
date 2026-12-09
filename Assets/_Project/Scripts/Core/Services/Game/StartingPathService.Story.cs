@@ -128,9 +128,26 @@ public sealed partial class StartingPathService
         Player.CurrentSystemId == Progress.StationSystemId &&
         string.IsNullOrEmpty(Player.CurrentPlanetId) && string.IsNullOrEmpty(Player.CurrentStationId) &&
         CurrentStory.Cue == default && Progress.SeenStory?.Contains(StartingPathStoryCue.FirstDeparture) == true;
-    public bool ShouldRestoreTutorialGalaxyMap => Step == StartingPathStep.TradeJump && Progress.TutorialGalaxyMapOpen &&
-        Player.CurrentSystemId == Progress.StationSystemId &&
-        string.IsNullOrEmpty(Player.CurrentPlanetId) && string.IsNullOrEmpty(Player.CurrentStationId);
+    internal void ResetTradeSystemChoice()
+    {
+        if (!IsTutorialTradeGalaxy ||
+            !string.IsNullOrEmpty(Player.CurrentPlanetId) || !string.IsNullOrEmpty(Player.CurrentStationId)) return;
+
+        var path = Progress;
+        path.Step = StartingPathStep.OpenTradeGalaxyMap;
+        path.TutorialGalaxyMapOpen = false;
+        path.TutorialTradeSystemSelected = false;
+        if (CurrentStory.Cue == StartingPathStoryCue.GalaxyMap)
+            path.StoryPage = 0;
+        path.PendingStory?.Remove(StartingPathStoryCue.GalaxyMap);
+        path.SeenStory ??= new List<StartingPathStoryCue>();
+        if (!path.SeenStory.Contains(StartingPathStoryCue.FirstDeparture))
+            path.SeenStory.Add(StartingPathStoryCue.FirstDeparture);
+
+        var travel = Registry.Get<ISystemTravelService>();
+        if (travel.State?.Destination?.Type == TravelDestinationType.SystemExit)
+            travel.CancelTravel();
+    }
 
     public bool StoryShipDamaged
     {
@@ -210,6 +227,8 @@ public sealed partial class StartingPathService
                 RecordStory(StartingPathStoryCue.FirstPlanet, save: true);
             if (Step == StartingPathStep.BuyTradeCargo && evt?.PlanetId == Tutorial.TradeOrigin?.Id)
                 RecordStory(StartingPathStoryCue.MarketAdvice, save: true);
+            if (Step == StartingPathStep.SellTradeCargo && AtTradeDestination && !Progress.TutorialTradeMarketOpened)
+                RecordStory(StartingPathStoryCue.TradeSaleArrival, save: true);
             if ((Step is StartingPathStep.ServiceShip or StartingPathStep.SellTrainingLoot) && AtTradeDestination)
                 RecordStory(StartingPathStoryCue.ServiceAdvice, save: true);
         });
@@ -218,22 +237,29 @@ public sealed partial class StartingPathService
             if (ShouldHighlightGalaxyMap)
             {
                 Progress.TutorialGalaxyMapOpen = true;
-                SetStep(StartingPathStep.TradeJump);
+                SetStep(StartingPathStep.TradeJump, save: false);
+                RecordStory(StartingPathStoryCue.GalaxyMap);
+                RequestPathSave();
+                return;
             }
-            else if (Step == StartingPathStep.TradeJump && !Progress.TutorialGalaxyMapOpen &&
-                Player.CurrentSystemId == Progress.StationSystemId)
+            if (!IsTutorialTradeGalaxy) return;
+            if (!Progress.TutorialGalaxyMapOpen)
             {
                 Progress.TutorialGalaxyMapOpen = true;
+                RecordStory(StartingPathStoryCue.GalaxyMap);
                 RequestPathSave();
             }
-            if (IsTutorialTradeGalaxy)
-                RecordStory(StartingPathStoryCue.GalaxyMap, save: true);
+            else RecordStory(StartingPathStoryCue.GalaxyMap, save: true);
         });
         _events.Subscribe<StarSystemEnteredEvent>(_ =>
         {
-            if (Step == StartingPathStep.TradeJump && Progress.TutorialGalaxyMapOpen)
+            if (IsTutorialTradeGalaxy && Progress.TutorialGalaxyMapOpen)
             {
-                Progress.TutorialGalaxyMapOpen = false;
+                var travel = Registry.Get<ISystemTravelService>().State;
+                if (travel is { Status: SystemTravelStatus.Flying, Destination: { Type: TravelDestinationType.SystemExit } })
+                    Progress.TutorialGalaxyMapOpen = false;
+                else
+                    ResetTradeSystemChoice();
                 RequestPathSave();
             }
             ObserveStoryDeparture();

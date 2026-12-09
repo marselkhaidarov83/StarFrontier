@@ -129,7 +129,7 @@ public sealed class StartingPathUi : MonoBehaviour
             UiReadability2A.Percent != _sizedTextScale))
             FitPanel();
         if (_panel.activeSelf && _topHud != null && IsTopFlightPrompt())
-            PositionPracticePrompt();
+            PositionPromptBelowHud();
     }
 
     private void FitPanel()
@@ -196,7 +196,7 @@ public sealed class StartingPathUi : MonoBehaviour
             ResearchPanelUi2A.Place((RectTransform)actionButton.transform, padding, top, contentWidth, controlHeight);
     }
 
-    private void PositionPracticePrompt()
+    private void PositionPromptBelowHud()
     {
         var hudBottom = _topHud.TransformPoint(0f, _topHud.rect.yMin, 0f);
         float y = _root.InverseTransformPoint(hudBottom).y - _root.rect.yMax - 14f;
@@ -205,7 +205,8 @@ public sealed class StartingPathUi : MonoBehaviour
     }
 
     private bool IsTopFlightPrompt() =>
-        !_inStation && (_restoreRangerRoute || _rangerApproach || _displayedStep == StartingPathStep.FirstDelivery ||
+        !_inStation && (_restoreRangerRoute || _rangerApproach ||
+            _displayedStep is StartingPathStep.FirstDelivery or StartingPathStep.BuyTradeCargo ||
             StartingPathState.IsFlightPractice(_displayedStep));
 
     private void RestoreRangerRoute()
@@ -329,7 +330,7 @@ public sealed class StartingPathUi : MonoBehaviour
 
     private string LaterMessage(StartingPathStep step) => step switch
     {
-        StartingPathStep.BuyTradeCargo => "Первые заработанные кредиты. Откройте рынок на планете «" +
+        StartingPathStep.BuyTradeCargo => "Откройте рынок на планете «" +
             _path.TradeOriginName + "» и купите «" + _path.CommodityName + "».",
         StartingPathStep.RefuelForFirstJump => "Заправьте корабль на планете «" + _path.TradeOriginName + "».",
         StartingPathStep.SellTradeCargo => "Продайте товар «" + _path.CommodityName + "» на рынке планеты «" +

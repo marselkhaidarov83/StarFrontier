@@ -79,9 +79,20 @@ public sealed class StartingPathStoryView : MonoBehaviour
 
     private void LateUpdate() => Refresh();
 
+    private void OnDestroy()
+    {
+        if (_systemCamera != null)
+            _systemCamera.EndFirstJumpFrame();
+    }
+
+    private static bool IsFirstJumpDialog(StartingPathStoryCue cue) =>
+        cue is StartingPathStoryCue.FirstJump or StartingPathStoryCue.TradePlanets;
+
     private void Refresh()
     {
         var current = _path.CurrentStory;
+        if (!IsFirstJumpDialog(current.Cue))
+            _systemCamera?.EndFirstJumpFrame();
         if (current.Cue == default || _path.Step == StartingPathStep.Completed)
         {
             if (_backdrop.gameObject.activeSelf) _backdrop.gameObject.SetActive(false);
@@ -113,6 +124,9 @@ public sealed class StartingPathStoryView : MonoBehaviour
         bool caption = StartingPathStoryText.IsCaption(current.Cue);
         if (_cardArea != _safe.rect.size || _textScale != UiReadability2A.Percent)
             FitCard(caption);
+        if (IsFirstJumpDialog(current.Cue))
+            _systemCamera?.FrameFirstJumpArrival(_card.rectTransform,
+                holdPosition: current.Cue == StartingPathStoryCue.TradePlanets);
 
         float elapsed = Time.unscaledTime - _openedAt;
         if (_awakeningImage.gameObject.activeSelf)

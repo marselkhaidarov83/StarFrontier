@@ -72,6 +72,18 @@ public sealed class SystemExitNodeView2A :
         string.Empty;
 
     public string TargetSystemId => _targetSystemId;
+    public RouteConfig Route => _routeConfig;
+
+    public Bounds GetMapBounds()
+    {
+        Bounds bounds = systemExitImage != null
+            ? systemExitImage.bounds
+            : new Bounds(transform.position, Vector3.zero);
+        if (systemNameText != null && systemNameText.isActiveAndEnabled &&
+            systemNameText.TryGetComponent<Renderer>(out var labelRenderer))
+            bounds.Encapsulate(labelRenderer.bounds);
+        return bounds;
+    }
 
     // Reuse the same fuel checks and local route construction as a player tap.
     public void SelectForMission() => OnPointerClick(null);
