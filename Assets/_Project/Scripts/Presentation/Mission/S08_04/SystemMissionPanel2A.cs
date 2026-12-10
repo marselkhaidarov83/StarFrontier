@@ -25,9 +25,9 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
     private SimpleEventBus _events;
     private StartingPathService _startingPath;
     private TutorialButtonHint2A _missionsButtonHint;
-    private TutorialTargetArrow2A _firstDeliveryHint;
+    private TutorialTargetArrow2A _tutorialMissionHint;
     private RectTransform _missionHintLayer;
-    private Button _firstDeliveryRow;
+    private Button _tutorialMissionRow;
 
     public void Initialize(Button galaxyButton, Sprite missionIcon)
     {
@@ -97,24 +97,28 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
             : Mouse.current.position.ReadValue();
         if (!RectTransformUtility.RectangleContainsScreenPoint(_panelRect, point, camera) &&
             !RectTransformUtility.RectangleContainsScreenPoint(_buttonRect, point, camera) &&
-            _firstDeliveryHint?.ContainsLabel(point, camera) != true)
+            _tutorialMissionHint?.ContainsLabel(point, camera) != true)
             Close();
     }
 
     private void LateUpdate()
     {
-        bool guide = _startingPath?.ShouldGuideFirstDeliveryInSpace == true &&
+        bool guideRecon = _startingPath?.ShouldGuideReconInSpace == true;
+        bool guideReconReturn = _startingPath?.ShouldGuideReconReturn == true;
+        bool guide = (guideRecon || guideReconReturn || _startingPath?.ShouldGuideFirstDeliveryInSpace == true) &&
             _button != null && _button.gameObject.activeInHierarchy && _button.IsInteractable();
-        bool showRowHint = guide && _panel != null && _panel.activeInHierarchy && _firstDeliveryRow != null;
+        bool showRowHint = guide && _panel != null && _panel.activeInHierarchy && _tutorialMissionRow != null;
         _missionsButtonHint?.SetVisible(guide && (_panel == null || !_panel.activeInHierarchy));
         if (showRowHint)
         {
-            _firstDeliveryHint ??= new TutorialTargetArrow2A(_missionHintLayer, _panelRows, clickToSelect: true);
-            _firstDeliveryHint.PointTo(_firstDeliveryRow, _missionHintLayer, _panelRect,
-                "Нажмите на миссию для дальнейшего действия", Vector2.up);
-            _firstDeliveryHint.RefreshPosition();
+            _tutorialMissionHint ??= new TutorialTargetArrow2A(_missionHintLayer, _panelRows, clickToSelect: true);
+            _tutorialMissionHint.PointTo(_tutorialMissionRow, _missionHintLayer, _panelRect,
+                guideReconReturn ? "Вернитесь на планету за наградой" :
+                    guideRecon ? "Выберите миссию «Неизвестный объект»" : "Нажмите на миссию для дальнейшего действия",
+                Vector2.up);
+            _tutorialMissionHint.RefreshPosition();
         }
-        else _firstDeliveryHint?.PointTo(null, null, null, null, Vector2.zero);
+        else _tutorialMissionHint?.PointTo(null, null, null, null, Vector2.zero);
     }
 
     private void CreateButton(Button galaxyButton, Sprite missionIcon)
@@ -192,14 +196,14 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
     public void Close()
     {
         if (_panel != null) _panel.SetActive(false);
-        _firstDeliveryHint?.PointTo(null, null, null, null, Vector2.zero);
+        _tutorialMissionHint?.PointTo(null, null, null, null, Vector2.zero);
     }
 
     private void RefreshRows()
     {
         if (_panel == null || _missions == null || _panelRows == null) return;
-        _firstDeliveryHint?.PointTo(null, null, null, null, Vector2.zero);
-        _firstDeliveryRow = null;
+        _tutorialMissionHint?.PointTo(null, null, null, null, Vector2.zero);
+        _tutorialMissionRow = null;
         foreach (GameObject previous in _missionHitAreas)
         {
             if (previous == null) continue;
@@ -215,7 +219,10 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
             if (MissionBattleRules.IsBattle(mission.MissionType) &&
                 mission.Status != MissionStatus.ReadyToComplete)
                 continue;
-            _displayedMissions.Add(mission);
+            if (_startingPath?.IsReconMission(mission.MissionRuntimeId) == true)
+                _displayedMissions.Insert(0, mission);
+            else
+                _displayedMissions.Add(mission);
         }
         if (_panelTitle != null)
             _panelTitle.SetText("<color=#FFFFFF>МИССИИ</color>");
@@ -286,8 +293,9 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
         Button button = row.GetComponent<Button>();
         button.targetGraphic = background;
         button.onClick.AddListener(() => SelectMission(mission));
-        if (_startingPath?.IsFirstDelivery(mission.MissionRuntimeId) == true)
-            _firstDeliveryRow = button;
+        if (_startingPath?.IsFirstDelivery(mission.MissionRuntimeId) == true ||
+            _startingPath?.IsReconMission(mission.MissionRuntimeId) == true)
+            _tutorialMissionRow = button;
 
         GameObject label = new GameObject("MissionRowText", typeof(RectTransform),
             typeof(CanvasRenderer), typeof(TextMeshProUGUI));
@@ -330,6 +338,7 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
                 targetPlanetId = NearestInhabitedPlanet();
             if (string.IsNullOrWhiteSpace(targetPlanetId))
             {
+                if (_startingPath?.TryNavigateToReconObject(mission) == true) return;
                 ShowNotice(MissionUiText.NextStep(mission, _config, _session?.State?.Player));
                 return;
             }
@@ -340,6 +349,7 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
                 {
                     view.OnPointerClick(null);
                     _startingPath?.ObserveFirstDeliverySelectedInSpace(mission.MissionRuntimeId);
+                    _startingPath?.ObserveReconRewardRoute(mission.MissionRuntimeId);
                     LogRoute(mission, "Planet=" + targetPlanetId);
                     return;
                 }

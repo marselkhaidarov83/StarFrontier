@@ -350,8 +350,7 @@ public sealed partial class StartingPathService : ITickable
     private void OnMissionStateChanged(MissionStateChangedEvent evt)
     {
         var path = _session.State?.Player?.StartingPath;
-        if (Step == StartingPathStep.Recon && path != null && evt.MissionRuntimeId == path.ReconId && ReconScanned)
-            RecordStory(StartingPathStoryCue.ReconObject, save: true);
+        if (IsReconMission(evt.MissionRuntimeId)) QueueReconReturnStory();
         if (path != null && (evt.MissionRuntimeId == path.FirstDeliveryId || evt.MissionRuntimeId == path.ReconId))
             ReconcileFirstDelivery();
     }

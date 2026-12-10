@@ -12,6 +12,7 @@ public class PlanetGovernmentMissionPresenter : CustomMonoBehaviour
 
     private IPlanetGovernmentMissionService _governmentMissionService;
     private IMissionService _missionService;
+    private StartingPathService _startingPath;
     private StarSystemConfig _systemConfig;
     private PlanetConfig _planetConfig;
     private IConfigService _configService;
@@ -37,6 +38,7 @@ public class PlanetGovernmentMissionPresenter : CustomMonoBehaviour
         _session = services.Get<IGameSessionService>();
         _governmentMissionService = services.Get<IPlanetGovernmentMissionService>();
         _missionService = services.Get<IMissionService>();
+        _startingPath = services.Get<StartingPathService>();
         // Planet action buttons are siblings in this Canvas and must remain above the illustration.
         transform.SetAsFirstSibling();
         CreateHeroImage();
@@ -112,9 +114,23 @@ public class PlanetGovernmentMissionPresenter : CustomMonoBehaviour
         }
         if (_planetConfig == null || _systemConfig == null) return;
         if (_heroFrame != null) _heroFrame.gameObject.SetActive(true);
-        PlanetOfferedMissionData offer =
-            _governmentMissionService.GetOrCreateGovernmentOffer(_systemConfig, _planetConfig);
+        MissionInstanceData offer = GetFeaturedTutorialRecon() ??
+            _governmentMissionService.GetOrCreateGovernmentOffer(_systemConfig, _planetConfig)?.OfferedMission;
         RefreshUi(offer);
+    }
+
+    private MissionInstanceData GetFeaturedTutorialRecon()
+    {
+        var offer = _startingPath.GetReconOffer();
+        if (offer != null) return offer;
+        if (_startingPath.Step != StartingPathStep.Recon) return null;
+
+        foreach (var mission in _missionService.GetActiveMissions())
+            if (mission != null && mission.SourcePlanetId == _planetConfig.Id &&
+                _startingPath.IsReconMission(mission.MissionRuntimeId) && MissionLifecycleRules.IsActive(mission.Status))
+                return mission;
+
+        return null;
     }
 
     private void RefreshStationIllustration(StationConfig station)
@@ -147,12 +163,12 @@ public class PlanetGovernmentMissionPresenter : CustomMonoBehaviour
         if (accepted) CheckOffer();
     }
 
-    private void RefreshUi(PlanetOfferedMissionData offer)
+    private void RefreshUi(MissionInstanceData offer)
     {
         if (governmentPlanetTitleText != null)
             governmentPlanetTitleText.text = _planetConfig?.DisplayName ?? string.Empty;
 
-        MissionInstanceData featured = offer?.OfferedMission;
+        MissionInstanceData featured = offer;
         if (featured == null && _missionService != null && _planetConfig != null)
         {
             foreach (MissionInstanceData mission in _missionService.GetActiveMissions())
@@ -204,11 +220,9 @@ public class PlanetGovernmentMissionPresenter : CustomMonoBehaviour
         }
 
         if (governmentOfferTitleText != null)
-            governmentOfferTitleText.text = offer?.OfferedMission?.Title ?? string.Empty;
+            governmentOfferTitleText.text = offer?.Title ?? string.Empty;
         if (governmentOfferDescriptionText != null)
-            governmentOfferDescriptionText.text = offer?.OfferedMission == null
-                ? string.Empty
-                : MissionUiText.Description(offer.OfferedMission, _configService);
+            governmentOfferDescriptionText.text = MissionUiText.Description(offer, _configService);
         if (governmentOfferStateText != null)
             governmentOfferStateText.text = string.Empty;
 

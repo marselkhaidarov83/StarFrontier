@@ -3,6 +3,8 @@ using UnityEngine;
 
 public sealed class SystemNpcViewBinder : CustomMonoBehaviour
 {
+    private const float AncientApparatusWorldSize = 72f;
+
     [Header("Scene")]
     [SerializeField] private Transform enemyRoot;
     [SerializeField] private Transform allyRoot;
@@ -16,6 +18,7 @@ public sealed class SystemNpcViewBinder : CustomMonoBehaviour
 
     private IConfigService _configService;
     private SimpleEventBus _eventBus;
+    private StartingPathService _startingPath;
 
     private readonly Dictionary<string, SystemNpcView> _viewsByNpcId = new();
     public int VisibleViewCount => _viewsByNpcId.Count;
@@ -34,6 +37,7 @@ public sealed class SystemNpcViewBinder : CustomMonoBehaviour
         _configService = Bootstrapper.Instance.ServiceRegistry.Get<IConfigService>();
         _orbitalMotionService = Bootstrapper.Instance.ServiceRegistry.Get<IOrbitalMotionService>();
         _eventBus = Bootstrapper.Instance.ServiceRegistry.Get<SimpleEventBus>();
+        Bootstrapper.Instance.ServiceRegistry.TryGet(out _startingPath);
 
         if (enemyRoot == null)
             enemyRoot = transform;
@@ -104,6 +108,22 @@ public sealed class SystemNpcViewBinder : CustomMonoBehaviour
         RefreshCurrentSystemViews();
     }
 
+    private void LateUpdate()
+    {
+        // The stationary apparatus may not emit another movement event after the map reopens.
+        var apparatus = _startingPath?.ReconApparatus;
+        if (apparatus == null || apparatus.CurrentSystemId != GetCurrentSystemId() ||
+            !_runtimeService.TryGetNpc(apparatus.RuntimeNpcId, out var npc)) return;
+
+        if (!TryGetView(apparatus.RuntimeNpcId, out var view))
+            CreateViewIfNeeded(npc, "ReconApparatus");
+        else if (!view.gameObject.activeSelf)
+        {
+            view.TraceReconView("BinderReenable");
+            view.gameObject.SetActive(true);
+        }
+    }
+
     [ContextMenu("Refresh Current System Views")]
     public void RefreshCurrentSystemViews()
     {
@@ -135,7 +155,10 @@ public sealed class SystemNpcViewBinder : CustomMonoBehaviour
         foreach (var pair in _viewsByNpcId)
         {
             if (pair.Value != null)
+            {
+                pair.Value.TraceReconView("BinderClearViews");
                 Destroy(pair.Value.gameObject);
+            }
         }
 
         _viewsByNpcId.Clear();
@@ -169,7 +192,7 @@ public sealed class SystemNpcViewBinder : CustomMonoBehaviour
             return;
         }
 
-        if (_viewsByNpcId.ContainsKey(eventData.RuntimeNpcId))
+        if (TryGetView(eventData.RuntimeNpcId, out _))
             return;
 
         if (_runtimeService.TryGetNpc(eventData.RuntimeNpcId, out SystemNpcRuntimeState npc))
@@ -206,7 +229,7 @@ public sealed class SystemNpcViewBinder : CustomMonoBehaviour
             return;
         }
 
-        if (_viewsByNpcId.ContainsKey(npc.RuntimeNpcId))
+        if (TryGetView(npc.RuntimeNpcId, out _))
             return;
 
         if (npcViewPrefab == null)
@@ -232,7 +255,7 @@ public sealed class SystemNpcViewBinder : CustomMonoBehaviour
             sprite,
             worldSize);
 
-        _viewsByNpcId.Add(npc.RuntimeNpcId, view);
+        _viewsByNpcId[npc.RuntimeNpcId] = view;
 
         LogNpcViewState("VIEW_CREATED", npc, source);
     }
@@ -261,7 +284,10 @@ public sealed class SystemNpcViewBinder : CustomMonoBehaviour
         }
 
         if (view != null)
+        {
+            view.TraceReconView("BinderRemoveView source=" + source);
             Destroy(view.gameObject);
+        }
 
         _viewsByNpcId.Remove(runtimeNpcId);
     }
@@ -388,6 +414,9 @@ public sealed class SystemNpcViewBinder : CustomMonoBehaviour
 
     private Sprite ResolveSprite(SystemNpcRuntimeState npc)
     {
+        if (npc.IsTraining && !npc.TrainingCombatant)
+            return Resources.Load<Sprite>("starting_path_ancient_apparatus");
+
         if (npc.NpcType == SystemNpcType.Enemy)
         {
             EnemyConfig enemyConfig = _configService.GetEnemyConfigById(npc.ConfigId);
@@ -417,6 +446,9 @@ public sealed class SystemNpcViewBinder : CustomMonoBehaviour
 
     private float ResolveWorldSize(SystemNpcRuntimeState npc)
     {
+        if (npc != null && npc.IsTraining && !npc.TrainingCombatant)
+            return AncientApparatusWorldSize;
+
         if (npc == null ||
             _configService == null ||
             _configService.GameVisualConfig == null)

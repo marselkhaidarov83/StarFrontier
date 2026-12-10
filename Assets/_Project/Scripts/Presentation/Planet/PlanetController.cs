@@ -456,13 +456,16 @@ public class PlanetController : CustomMonoBehaviour
 
         _hangarHint?.SetVisible(openHangarButton.gameObject.activeInHierarchy &&
             (hangarBlock == null || !hangarBlock.activeInHierarchy) && _startingPath.ShouldHighlightHangar);
+        bool returnToReconOffer = _startingPath.IsAwaitingReconAcceptance &&
+            _startingPath.CurrentStory.Cue == default && governmentBlock?.activeInHierarchy != true;
         _receptionHint?.SetVisible(openGovernmentButton.gameObject.activeInHierarchy &&
-            _startingPath.ShouldHighlightReception);
+            (_startingPath.ShouldHighlightReception || returnToReconOffer));
         _marketHint?.SetVisible(openMarketButton.gameObject.activeInHierarchy &&
             marketBlock?.activeInHierarchy != true && (_startingPath.ShouldHighlightTutorialMarket || _startingPath.ShouldGuideTradeSale));
         _refuelHint?.SetVisible(refuelButton.gameObject.activeInHierarchy &&
             fuelBlock?.activeInHierarchy != true && _startingPath.ShouldHighlightTutorialRefuel);
-        bool launchTutorialPlanet = _startingPath.ShouldHighlightTutorialPlanetTakeoff;
+        bool launchTutorialPlanet = _startingPath.ShouldHighlightTutorialPlanetTakeoff ||
+            _startingPath.ShouldHighlightReconTakeoff;
         bool showTakeoffHint = (launchTutorialPlanet || (launchFirstDelivery && _startingPath.CurrentStory.Cue == default)) &&
             openSystemButton != null && openSystemButton.isActiveAndEnabled && openSystemButton.interactable;
         _takeoffHint?.SetVisible(showTakeoffHint,
@@ -612,6 +615,12 @@ public class PlanetController : CustomMonoBehaviour
         backgroundImage.color = _planetBackgroundColor;
         backgroundImage.sprite = targetBackground;
         backgroundImage.preserveAspect = false;
+    }
+
+    public void OpenTutorialReconBoard()
+    {
+        if (_startingPath?.IsAwaitingReconAcceptance == true)
+            PlanetGovernmentEntered();
     }
 
     private void PlanetGovernmentEntered()

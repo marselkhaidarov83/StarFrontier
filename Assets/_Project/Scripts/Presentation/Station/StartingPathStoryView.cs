@@ -8,6 +8,7 @@ public sealed class StartingPathStoryView : MonoBehaviour
     private const float CardPadding = 32f;
     private const float RowGap = 16f;
     private const float FooterGap = 28f;
+    private const float TopHudGap = 14f;
     private static readonly Color SystemBackdrop = new(0f, 0f, 0f, .35f);
     private StartingPathService _path;
     private SystemCameraController2A _systemCamera;
@@ -25,13 +26,14 @@ public sealed class StartingPathStoryView : MonoBehaviour
     private Rect _safePixels;
     private RectInt _screen;
     private RectTransform _safe;
+    private RectTransform _topHud;
     private Vector2 _cardArea;
     private int _textScale;
     private bool _rangerStationFramed;
     private bool _rangerStationSelected;
 
     public static void Create(GameObject anchor, StartingPathService path, SystemCameraController2A systemCamera,
-        IGameTimeService gameTime)
+        IGameTimeService gameTime, RectTransform topHud = null)
     {
         if (anchor == null || path == null || path.Step is StartingPathStep.None or StartingPathStep.Completed) return;
         var canvas = anchor.GetComponentInParent<Canvas>(true)?.rootCanvas;
@@ -46,6 +48,7 @@ public sealed class StartingPathStoryView : MonoBehaviour
         var view = root.gameObject.AddComponent<StartingPathStoryView>();
         view._systemCamera = systemCamera;
         view._gameTime = gameTime;
+        view._topHud = topHud;
         view.Initialize(path, template, root);
     }
 
@@ -88,9 +91,17 @@ public sealed class StartingPathStoryView : MonoBehaviour
     private static bool IsFirstJumpDialog(StartingPathStoryCue cue) =>
         cue is StartingPathStoryCue.FirstJump or StartingPathStoryCue.TradePlanets;
 
+    private static bool IsReconCaption(StartingPathStoryCue cue) =>
+        cue is StartingPathStoryCue.ReconObject or StartingPathStoryCue.ReconReturnFlight;
+
     private void Refresh()
     {
         var current = _path.CurrentStory;
+        if (current.Cue == StartingPathStoryCue.ReconReturnFlight && _path.ShouldHighlightReconReward)
+        {
+            _path.AdvanceStory(current.Cue, current.Page, finish: true);
+            current = _path.CurrentStory;
+        }
         if (!IsFirstJumpDialog(current.Cue))
             _systemCamera?.EndFirstJumpFrame();
         if (current.Cue == default || _path.Step == StartingPathStep.Completed)
@@ -124,6 +135,16 @@ public sealed class StartingPathStoryView : MonoBehaviour
         bool caption = StartingPathStoryText.IsCaption(current.Cue);
         if (_cardArea != _safe.rect.size || _textScale != UiReadability2A.Percent)
             FitCard(caption);
+        if (IsReconCaption(current.Cue))
+        {
+            float top = -_safe.rect.height * .14f;
+            if (_topHud != null)
+            {
+                var hudBottom = _topHud.TransformPoint(0f, _topHud.rect.yMin, 0f);
+                top = Mathf.Min(0f, _safe.InverseTransformPoint(hudBottom).y - _safe.rect.yMax) - TopHudGap;
+            }
+            _card.rectTransform.anchoredPosition = new Vector2(0f, top);
+        }
         if (IsFirstJumpDialog(current.Cue))
             _systemCamera?.FrameFirstJumpArrival(_card.rectTransform,
                 holdPosition: current.Cue == StartingPathStoryCue.TradePlanets);
@@ -198,7 +219,8 @@ public sealed class StartingPathStoryView : MonoBehaviour
         _textScale = UiReadability2A.Percent;
         if (_cardArea.x <= 0f || _cardArea.y <= 0f) return;
 
-        float width = _cardArea.x * .88f;
+        bool reconCaption = IsReconCaption(_shown.Cue);
+        float width = _cardArea.x * (reconCaption ? .76f : .88f);
         float padding = Mathf.Min(CardPadding, width * .06f);
         float contentWidth = width - 2f * padding;
         float maxHeight = _cardArea.y * .90f;
@@ -212,8 +234,16 @@ public sealed class StartingPathStoryView : MonoBehaviour
             1f, Mathf.Max(1f, maxHeight - reservedHeight));
 
         var card = _card.rectTransform;
-        card.anchorMin = card.anchorMax = new Vector2(.5f, caption ? .05f : .5f);
-        card.pivot = new Vector2(.5f, caption ? 0f : .5f);
+        if (reconCaption)
+        {
+            card.anchorMin = card.anchorMax = new Vector2(.45f, 1f);
+            card.pivot = new Vector2(.5f, 1f);
+        }
+        else
+        {
+            card.anchorMin = card.anchorMax = new Vector2(.5f, caption ? .05f : .5f);
+            card.pivot = new Vector2(.5f, caption ? 0f : .5f);
+        }
         card.anchoredPosition = Vector2.zero;
         card.sizeDelta = new Vector2(width, reservedHeight + bodyHeight);
 
@@ -244,7 +274,11 @@ public sealed class StartingPathStoryView : MonoBehaviour
             _path.Step == StartingPathStep.WakeUp && _path.CurrentStory == _shown;
         bool showNext = finish && _shown.Cue is (StartingPathStoryCue.FlightPracticeComplete or
             StartingPathStoryCue.FirstSignal or StartingPathStoryCue.StationSighted);
+        bool openReconBoard = finish && _shown.Cue == StartingPathStoryCue.TradeProfit &&
+            _path.CurrentStory == _shown;
         _path.AdvanceStory(_shown.Cue, _shown.Page, finish);
+        if (openReconBoard)
+            FindFirstObjectByType<PlanetController>(FindObjectsInactive.Include)?.OpenTutorialReconBoard();
         if (showNext) Refresh();
         if (!startPractice) return;
 

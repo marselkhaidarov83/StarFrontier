@@ -206,7 +206,7 @@ public sealed class StartingPathUi : MonoBehaviour
 
     private bool IsTopFlightPrompt() =>
         !_inStation && (_restoreRangerRoute || _rangerApproach ||
-            _displayedStep is StartingPathStep.FirstDelivery or StartingPathStep.BuyTradeCargo ||
+            _displayedStep is StartingPathStep.FirstDelivery or StartingPathStep.BuyTradeCargo or StartingPathStep.Recon ||
             StartingPathState.IsFlightPractice(_displayedStep));
 
     private void RestoreRangerRoute()
@@ -244,6 +244,8 @@ public sealed class StartingPathUi : MonoBehaviour
                         StartingPathStep.InstallWeapon ||
                     (step == StartingPathStep.FirstDelivery && !_path.ShouldGuideFirstDeliveryInSpace));
         visible = visible && _path.CurrentStory.Cue == default && step != StartingPathStep.SellTradeCargo &&
+            !_path.IsAwaitingReconAcceptance && !_path.ShouldHighlightReconTakeoff && !_path.ShouldGuideReconInSpace &&
+            !_path.IsFlyingToReconObject && !_path.IsReconReturnInSpace && !_path.ShouldHighlightReconReward &&
             !(_inStation && (_path.ShouldHighlightTutorialMarket || _path.ShouldHighlightTutorialRefuel));
         if (_panel.activeSelf != visible) _panel.SetActive(visible);
         if (!visible) { _displayedStep = StartingPathStep.None; return; }
@@ -335,12 +337,12 @@ public sealed class StartingPathUi : MonoBehaviour
         StartingPathStep.RefuelForFirstJump => "Заправьте корабль на планете «" + _path.TradeOriginName + "».",
         StartingPathStep.SellTradeCargo => "Продайте товар «" + _path.CommodityName + "» на рынке планеты «" +
             _path.TradeDestinationName + "» в системе «" + _path.TradeSystemName + "».",
-        StartingPathStep.AcceptRecon => "Выручка " + _path.TradeRevenue + " кр. Прибыль " + _path.TradeProfit +
-            " кр. до затрат на топливо. В системе «" + _path.TradeSystemName + "» замечен необычный сигнал.",
+        StartingPathStep.AcceptRecon => "Примите поручение «Неизвестный объект» на планете «" +
+            _path.TradeDestinationName + "».",
         StartingPathStep.Recon => _path.ReconScanned
             ? "Данные об аппарате собраны. Сдайте отчёт на планете «" + _path.TradeDestinationName + "»."
             : _path.HasActiveRecon
-                ? "Вылетите и приблизьтесь к «Неизвестному аппарату» для сканирования. Сдайте отчёт на планете."
+                ? "Выберите миссию «Неизвестный объект» в списке миссий и приблизьтесь к аппарату для сканирования."
                 : "Вернитесь на планету «" + _path.TradeDestinationName + "» и примите разведку повторно.",
         StartingPathStep.AcceptTraining => (_path.TrainingAttempts > 0
             ? "Тренировка остановлена, корабль и снаряжение сохранены. Вернитесь на планету для повтора. "
@@ -365,7 +367,6 @@ public sealed class StartingPathUi : MonoBehaviour
 
     private static string LaterButton(StartingPathStep step) => step switch
     {
-        StartingPathStep.AcceptRecon or StartingPathStep.Recon => "Принять разведку",
         StartingPathStep.AcceptTraining => "Начать тренировку",
         StartingPathStep.GalaxyBriefing => "Продолжить",
         StartingPathStep.ClaimSectorMap => "Получить карту",

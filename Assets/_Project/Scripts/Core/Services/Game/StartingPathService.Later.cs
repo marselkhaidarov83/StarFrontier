@@ -33,6 +33,14 @@ public sealed partial class StartingPathService
         Registry.Get<ISystemTravelService>().State is { Status: SystemTravelStatus.Flying } travel &&
         travel.Destination?.PlanetId == TutorialTradePlanetId;
     public bool ShouldGuideTradePlanets => IsTradePlanetSelection && !ShouldResumeTradePlanetFlight;
+    public bool IsReconReturnInSpace => Step == StartingPathStep.Recon && HasActiveRecon &&
+        ReconScanned && IsInTrainingSpace();
+    public bool IsFlyingToReconReward => IsReconReturnInSpace &&
+        Registry.Get<ISystemTravelService>().State is { Status: SystemTravelStatus.Flying } travel &&
+        travel.Destination?.PlanetId == TutorialTradePlanetId;
+    public bool ShouldGuideReconReturn => IsReconReturnInSpace && CurrentStory.Cue == default &&
+        !IsFlyingToReconReward;
+    public bool ShouldHighlightReconReward => Step == StartingPathStep.Recon && AtTradeDestination && ReconScanned;
     public bool ShouldRestoreTradePlanetList => ShouldGuideTradePlanets && Progress.TutorialTradePlanetListOpened;
     public bool ShouldGuideTradeSale => Step == StartingPathStep.SellTradeCargo && AtTradeDestination && CurrentStory.Cue == default;
     public bool ShouldRestoreTradeMarket => ShouldGuideTradeSale && Progress.TutorialTradeMarketOpened;
@@ -118,7 +126,8 @@ public sealed partial class StartingPathService
 
     public bool ShouldHighlightTutorialRefuel => Step == StartingPathStep.RefuelForFirstJump && AtTradeOrigin &&
         CurrentStory.Cue == default && Progress.SeenStory?.Contains(StartingPathStoryCue.TradeFuelAdvice) == true;
-    public bool IsTutorialPlanetTakeoffLocked => Step == StartingPathStep.RefuelForFirstJump && AtTradeOrigin;
+    public bool IsTutorialPlanetTakeoffLocked =>
+        (Step == StartingPathStep.RefuelForFirstJump && AtTradeOrigin) || IsAwaitingReconAcceptance;
     public bool ShouldHighlightTutorialPlanetTakeoff => Step == StartingPathStep.OpenTradeGalaxyMap && AtTradeOrigin;
     public bool ShouldRestoreTutorialRefuel => (ShouldHighlightTutorialRefuel || ShouldHighlightTutorialPlanetTakeoff) &&
         Progress.TutorialRefuelOpened;
@@ -138,8 +147,6 @@ public sealed partial class StartingPathService
         (AreSystemMapActionsLocked || Step is StartingPathStep.FirstDelivery or StartingPathStep.FirstDeliveryCompleted or
             StartingPathStep.BuyTradeCargo ||
             (Step == StartingPathStep.RefuelForFirstJump && !ShouldHighlightTutorialRefuel));
-    public int TradeRevenue => Progress?.TradeRevenue ?? 0;
-    public int TradeProfit => TradeRevenue - (Progress?.TradeCost ?? 0);
     public int JumpFuelRequired => Tutorial?.TradeRoute != null && Progress != null
         ? Tutorial.TradeRoute.GetFuelCost(_session.State.Galaxy) : 0;
     public bool DroneShieldDown => Progress?.TrainingShieldDown == true;
@@ -198,7 +205,7 @@ public sealed partial class StartingPathService
             StartingPathStep.OpenTradeGalaxyMap;
     public bool CanOpenGalaxyMap => !IsInterSystemTravelLocked || ShouldHighlightGalaxyMap;
     public bool HasActiveRecon => ActiveMission(Progress?.ReconId);
-    public bool ReconScanned => (_missions.GetMissionById(Progress?.ReconId)?.Objective?.CurrentAmount ?? 0) > 0;
+    public bool ReconScanned => _missions.GetMissionById(Progress?.ReconId)?.Status == MissionStatus.ReadyToComplete;
     public bool IsLaterStep
     {
         get
@@ -210,15 +217,13 @@ public sealed partial class StartingPathService
     }
     public bool HasLandedAction => Step switch
     {
-        StartingPathStep.AcceptRecon or StartingPathStep.AcceptTraining => AtTradeDestination,
-        StartingPathStep.Recon => AtTradeDestination && !HasActiveRecon,
+        StartingPathStep.AcceptTraining => AtTradeDestination,
         StartingPathStep.GalaxyBriefing or StartingPathStep.ClaimSectorMap or StartingPathStep.FreeFlightBriefing => IsAtStartingBase,
         _ => false
     };
 
     public bool ConfirmLaterStep() => Step switch
     {
-        StartingPathStep.AcceptRecon or StartingPathStep.Recon => AcceptRecon(),
         StartingPathStep.AcceptTraining => BeginTraining(),
         StartingPathStep.GalaxyBriefing => AdvanceAtBase(StartingPathStep.GalaxyBriefing, StartingPathStep.ClaimSectorMap),
         StartingPathStep.ClaimSectorMap => GrantSectorMap(),
@@ -238,6 +243,9 @@ public sealed partial class StartingPathService
         {
             case StartingPathStep.FirstDeliveryCompleted:
                 SetStep(StartingPathStep.BuyTradeCargo);
+                break;
+            case StartingPathStep.AcceptRecon when HasActiveRecon:
+                SetStep(StartingPathStep.Recon);
                 break;
             case StartingPathStep.Recon when Paid(Progress.ReconId):
                 RemoveTrainingObject();

@@ -631,7 +631,7 @@ public sealed class SystemNpcBehaviorService : CustomService, ISystemNpcBehavior
         int currentTick,
         AllyBehaviourScenario resolvedScenario)
     {
-        if (npc == null || !npc.IsAlive)
+        if (npc == null || !npc.IsAlive || npc.IsTraining)
             return;
 
         long totalStartedAt = BeginPerfMeasure();

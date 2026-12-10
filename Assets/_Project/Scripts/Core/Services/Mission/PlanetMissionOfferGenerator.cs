@@ -106,7 +106,6 @@ public class PlanetMissionOfferGenerator : CustomService, IPlanetMissionOfferGen
         }
         else if (template is ReconMissionTemplateConfig recon && template.MissionType == MissionType.Recon)
         {
-            if (recon.ScanDistance <= 0) return null;
             var reachable = ReconMissionTargetSelector.BuildCandidates(_session.State.Galaxy,
                 _config.GetAllStarSystems(), source.Id,
                 route => !recon.RequireUnlockedRoutes || _routes.IsRouteUnlocked(route.Id));
@@ -137,7 +136,6 @@ public class PlanetMissionOfferGenerator : CustomService, IPlanetMissionOfferGen
             objective.ReconEnemyCountAtIssue = CountAvailableEnemies(chosen.SystemId);
             objective.RequiredAmount = ReconMissionSurveyRules.PickRequired(objective.ReconEnemyCountAtIssue, recon, UnityEngine.Random.value);
             if (objective.RequiredAmount <= 0) return null;
-            objective.ReconScanDistance = recon.ScanDistance;
             objective.ReconEnemyJumps = chosen.EnemyJumps;
             objective.ReconLastAlliedSystemId = chosen.LastAlliedSystemId;
             Log("ReconTargetChosen | Template=" + template.Id + " | Target=" + chosen.SystemId +
@@ -145,7 +143,7 @@ public class PlanetMissionOfferGenerator : CustomService, IPlanetMissionOfferGen
                 " | DistanceWeight=" + recon.GetDistanceWeight(chosen.EnemyJumps) +
                 " | AvailableEnemies=" + objective.ReconEnemyCountAtIssue +
                 " | Required=" + objective.RequiredAmount + " | ReservePercent=" + recon.EnemyReservePercent +
-                " | ScanDistance=" + objective.ReconScanDistance);
+                " | RangeSource=PlayerRadar");
             rewardCredits = template.CreditRewardMode == MissionCreditRewardMode.Fixed ? template.RewardCredits : Roll(template.CreditRewardMin, template.CreditRewardMax);
         }
         else if (template is RouteMissionTemplateConfig routeTemplate && template.MissionType == MissionType.RouteSearch &&
@@ -236,7 +234,7 @@ public class PlanetMissionOfferGenerator : CustomService, IPlanetMissionOfferGen
             return old.Objective?.MissionCargoVolume > 0 && old.Objective.DeliveryFuelCost > 0 &&
                 GetDeliveryTargets(source.Id).Any(t => t.System.Id == old.TargetSystemId && t.Planet.Id == old.TargetPlanetId);
         if (old.MissionType == MissionType.Recon)
-            return old.Objective?.ReconScanDistance > 0 && old.Objective.RequiredAmount > 0 &&
+            return old.Objective?.RequiredAmount > 0 &&
                 ReconMissionTargetSelector.IsEnemy(_session.State.Galaxy, old.TargetSystemId);
         if (old.MissionType == MissionType.RouteSearch && old.Objective != null)
             return RouteMissionRules.BuildCandidates(_session.State.Galaxy, _config.GetAllStarSystems(), source.Id,
@@ -274,7 +272,7 @@ public class PlanetMissionOfferGenerator : CustomService, IPlanetMissionOfferGen
             .Replace("{enemyJumps}", objective.ReconEnemyJumps.ToString())
             .Replace("{fuelCost}", objective.DeliveryFuelCost.ToString())
             .Replace("{enemyCount}", objective.RequiredAmount.ToString())
-            .Replace("{scanDistance}", objective.ReconScanDistance.ToString("0.##"));
+            .Replace("{scanDistance}", "дальности радара");
     }
 
     private static void Log(string text) => AppLog.Info(DebugLogChannel.Mission, "[MissionGeneration] " + text);

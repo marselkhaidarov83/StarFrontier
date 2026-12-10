@@ -168,8 +168,12 @@ public sealed partial class StartingPathService
             StartingPathStoryCue.SecondCargoLoaded or
             StartingPathStoryCue.SecondPayment);
         if (previousCue != CurrentStory.Cue) Progress.StoryPage = 0;
-        if (CurrentStory is (StartingPathStoryCue.FirstSignal or StartingPathStoryCue.FirstPayment or StartingPathStoryCue.MarketAdvice, > 0))
+        if (CurrentStory is (StartingPathStoryCue.FirstSignal or StartingPathStoryCue.FirstPayment or
+            StartingPathStoryCue.MarketAdvice or StartingPathStoryCue.TradeProfit, > 0))
             Progress.StoryPage = 0;
+        if (Step == StartingPathStep.TradeEpisodeComplete &&
+            Progress.SeenStory?.Contains(StartingPathStoryCue.TradeEpisodeEnding) == true)
+            SetStep(StartingPathStep.AcceptRecon);
         if (ShouldHighlightRangerFlight)
             PrepareRangerDeparture();
         if (Step == StartingPathStep.WakeUp && Progress.SeenStory?.Contains(StartingPathStoryCue.AfterOpeningJournal) == true)
@@ -177,6 +181,7 @@ public sealed partial class StartingPathService
         if (Step is StartingPathStep.PanCamera or StartingPathStep.ReturnCamera &&
             Progress.SeenStory?.Contains(StartingPathStoryCue.FlightPracticeComplete) == true)
             RecordStory(StartingPathStoryCue.FirstSignal, save: true);
+        QueueReconReturnStory();
         if (Progress.StoryInitialized) return;
         Progress.StoryInitialized = true;
         QueueStoryForStep(Step, StartingPathStep.None);
@@ -194,6 +199,8 @@ public sealed partial class StartingPathService
             Progress.StoryPage = 0;
             if (cue == StartingPathStoryCue.AfterOpeningJournal && Step == StartingPathStep.WakeUp)
                 SetStep(StartingPathStep.FlyToPoint, save: false);
+            if (cue == StartingPathStoryCue.TradeEpisodeEnding && Step == StartingPathStep.TradeEpisodeComplete)
+                SetStep(StartingPathStep.AcceptRecon, save: false);
             if (cue == StartingPathStoryCue.FlightPracticeComplete)
                 RecordStory(StartingPathStoryCue.FirstSignal);
             if (cue == StartingPathStoryCue.FirstAssignment && GetFirstDeliveryOffer() != null)
@@ -309,10 +316,6 @@ public sealed partial class StartingPathService
             case StartingPathStep.RefuelForFirstJump: RecordStory(StartingPathStoryCue.TradeFuelAdvice); break;
             case StartingPathStep.TradeEpisodeComplete: RecordStory(StartingPathStoryCue.TradeEpisodeEnding); break;
             case StartingPathStep.AcceptRecon: RecordStory(StartingPathStoryCue.TradeProfit); break;
-            case StartingPathStep.Recon:
-                RecordStory(StartingPathStoryCue.ReconBriefing);
-                if (ReconScanned) RecordStory(StartingPathStoryCue.ReconObject);
-                break;
             case StartingPathStep.AcceptTraining:
                 if (previous != StartingPathStep.TrainingCombat) RecordStory(StartingPathStoryCue.ReconReport);
                 break;

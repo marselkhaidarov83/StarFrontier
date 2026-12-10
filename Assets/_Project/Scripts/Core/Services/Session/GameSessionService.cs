@@ -35,6 +35,7 @@ public class GameSessionService : IGameSessionService
         InitializeMissionSession();
         if (Bootstrapper.Instance.ServiceRegistry.TryGet<StartingPathService>(out var startingPath))
         {
+            startingPath.ResetUnfinishedReconOnLoad();
             startingPath.RestoreTradeTutorialOnLoad();
             startingPath.ReconcileFirstDelivery();
             startingPath.RestoreRangerStationBriefingOnLoad();

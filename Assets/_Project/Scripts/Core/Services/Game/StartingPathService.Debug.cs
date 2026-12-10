@@ -9,6 +9,9 @@ public sealed partial class StartingPathService
         var player = state.Player;
         var path = player.StartingPath ??
             throw new InvalidOperationException("Не настроен стартовый путь.");
+        state.MissionBlock = new RuntimeMissionSaveBlock();
+        if (episode == 1) return state;
+
         var openingSystem = Tutorial.OpeningSystem;
         var tradeSystem = Tutorial.TradeRoute?.GetOtherSystem(openingSystem.Id);
         path.Step = episode switch

@@ -585,13 +585,15 @@ public sealed class SystemObjectsListHud2A :
         if (planet == null)
             return true;
 
+        bool tutorialPlanet = _startingPath != null && planet.Id == _startingPath.TutorialTradePlanetId &&
+            (_startingPath.Step == StartingPathStep.SellTradeCargo || _startingPath.IsReconReturnInSpace);
         PublishCloseRequest();
         SelectTargetMarkerForPlanet(planet);
 
         if (_eventBus != null)
             _eventBus.Publish(new PlanetSelectedEvent(planet));
 
-        if (_startingPath?.Step == StartingPathStep.SellTradeCargo && planet.Id == _startingPath.TutorialTradePlanetId)
+        if (tutorialPlanet)
             Bootstrapper.Instance.ServiceRegistry.Get<IGameTimeService>().SetPaused(false);
 
         return true;

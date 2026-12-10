@@ -25,15 +25,17 @@ public static class ReconMissionSurveyRules
     {
         var result = new List<string>();
         if (enemies == null || remaining <= 0 || distance <= 0 || float.IsNaN(distance) || float.IsInfinity(distance)) return result;
-        float distanceSquared = distance * distance;
         foreach (var enemy in enemies.Where(e => e != null && e.IsEnemy && e.IsAvailableForCombat() &&
                      !string.IsNullOrWhiteSpace(e.RuntimeNpcId)).OrderBy(e => e.RuntimeNpcId, StringComparer.Ordinal))
         {
             if (result.Count >= remaining) break;
             if (observed != null && observed.Contains(enemy.RuntimeNpcId)) continue;
-            if ((enemy.CurrentPosition - playerPosition).sqrMagnitude <= distanceSquared)
+            if (IsWithinRadarRange(playerPosition, enemy.CurrentPosition, distance))
                 result.Add(enemy.RuntimeNpcId);
         }
         return result;
     }
+
+    public static bool IsWithinRadarRange(Vector3 playerPosition, Vector3 targetPosition, float radarRange) =>
+        (targetPosition - playerPosition).sqrMagnitude <= radarRange * radarRange;
 }

@@ -4,6 +4,9 @@ using UnityEngine.SceneManagement;
 
 public sealed partial class DebugController2A
 {
+    [ContextMenu("STAR FRONTIER/Обучение/E01 — Пробуждение")]
+    private void DebugStartEpisode01() => DebugStartEpisode(1);
+
     [ContextMenu("STAR FRONTIER/Обучение/E02 — Первый контакт")]
     private void DebugStartEpisode02() => DebugStartEpisode(2);
 

@@ -79,8 +79,24 @@ public sealed class SystemNpcView : CustomMonoBehaviour, IPointerClickHandler
         _isInitialized = true;
     }
 
+    internal void TraceReconView(string action)
+    {
+        if (!StartingPathService.IsReconApparatusId(runtimeNpcId)) return;
+        bool runtimePresent = _runtimeService != null && _runtimeService.TryGetNpc(runtimeNpcId, out _);
+        string sprite = spriteRenderer != null && spriteRenderer.sprite != null
+            ? spriteRenderer.sprite.name : "<missing>";
+        Debug.Log($"[E05Apparatus] {action} id={runtimeNpcId} scene={gameObject.scene.name} " +
+            $"system={GetCurrentSystemId()} instance={GetInstanceID()} position={transform.position} " +
+            $"activeSelf={gameObject.activeSelf} activeInHierarchy={gameObject.activeInHierarchy} " +
+            $"sprite={sprite} rendererEnabled={(spriteRenderer != null && spriteRenderer.enabled)} " +
+            $"runtimePresent={runtimePresent} frame={Time.frameCount}", this);
+    }
+
+    private void OnDisable() => TraceReconView("ViewDisabled");
+
     private void OnDestroy()
     {
+        TraceReconView("ViewDestroyed");
         _simpleEventBus?.Unsubscribe<SystemNpcBehaviorChangedEvent>(
             OnSystemNpcBehaviorChangedEvent);
     }
@@ -132,6 +148,8 @@ public sealed class SystemNpcView : CustomMonoBehaviour, IPointerClickHandler
             ApplyTickLockedDirection(npc);
         }
 
+        if (shouldBeActive != gameObject.activeSelf)
+            TraceReconView("BehaviorVisibility " + evt.BehaviorType);
         gameObject.SetActive(shouldBeActive);
 
         if (NpcMilitaryViewDebugLogEnabled && isMilitary)
@@ -201,6 +219,7 @@ public sealed class SystemNpcView : CustomMonoBehaviour, IPointerClickHandler
 
             if (!npcFound)
             {
+                TraceReconView("ViewDestroyRequested RuntimeMissing");
                 phaseStartedAt =
                     Time.realtimeSinceStartupAsDouble;
 
@@ -234,6 +253,7 @@ public sealed class SystemNpcView : CustomMonoBehaviour, IPointerClickHandler
 
             if (isOffscreenView)
             {
+                TraceReconView("ViewDestroyRequested DifferentSystem npcSystem=" + npcSystemId);
                 phaseStartedAt =
                     Time.realtimeSinceStartupAsDouble;
 
@@ -266,6 +286,7 @@ public sealed class SystemNpcView : CustomMonoBehaviour, IPointerClickHandler
 
             if (!npcAlive)
             {
+                TraceReconView("ViewDestroyRequested NpcDead");
                 phaseStartedAt =
                     Time.realtimeSinceStartupAsDouble;
 
@@ -391,6 +412,7 @@ public sealed class SystemNpcView : CustomMonoBehaviour, IPointerClickHandler
         }
 
         gameObject.name = $"SystemNpcView_{npc.NpcType}_{npc.ConfigId}_{npc.RuntimeNpcId}";
+        TraceReconView("ViewBound");
     }
 
     public void OnPointerClick(PointerEventData eventData)

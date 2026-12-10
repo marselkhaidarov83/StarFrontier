@@ -12,6 +12,14 @@ public sealed class SystemNpcRuntimeService : CustomService, ISystemNpcRuntimeSe
 
     public IReadOnlyList<SystemNpcRuntimeState> Npcs => _npcs;
 
+    private static void TraceReconRuntime(string action, SystemNpcRuntimeState npc, bool includeStack = false)
+    {
+        if (!StartingPathService.IsReconApparatusId(npc?.RuntimeNpcId)) return;
+        string stack = includeStack ? "\n" + System.Environment.StackTrace : string.Empty;
+        Debug.Log($"[E05Apparatus] {action} id={npc.RuntimeNpcId} system={npc.CurrentSystemId} " +
+            $"position={npc.CurrentPosition} alive={npc.IsAlive} frame={Time.frameCount}{stack}");
+    }
+
     public SystemNpcRuntimeService()
     {
         _debugStop = false;
@@ -42,6 +50,7 @@ public sealed class SystemNpcRuntimeService : CustomService, ISystemNpcRuntimeSe
             npc.ConfigId,
             npc.CurrentSystemId));
 
+        TraceReconRuntime("RuntimeAdded", npc);
         AppLog.Info(DebugLogChannel.NpcMovement,
             $"[NPC_COUNT] NPC spawned. TotalNpcs: {_npcs.Count}, Id: {npc.RuntimeNpcId}, Type: {npc.NpcType}, Config: {npc.ConfigId}, System: {npc.CurrentSystemId}");
 
@@ -212,6 +221,8 @@ public sealed class SystemNpcRuntimeService : CustomService, ISystemNpcRuntimeSe
 
     public void ClearAll()
     {
+        foreach (var npc in _npcs)
+            TraceReconRuntime("RuntimeClearAll", npc, includeStack: true);
         _npcs.Clear();
         _npcByRuntimeId.Clear();
     }
@@ -247,6 +258,7 @@ public sealed class SystemNpcRuntimeService : CustomService, ISystemNpcRuntimeSe
             npc.ConfigId,
             npc.CurrentSystemId));
 
+        TraceReconRuntime("RuntimeRestored", npc);
         LogCustom(
             $"[SystemNpcRuntimeService] NPC restored. Id: {npc.RuntimeNpcId}, Type: {npc.NpcType}, Config: {npc.ConfigId}, System: {npc.CurrentSystemId}, Alive: {npc.IsAlive}");
     }
@@ -482,6 +494,7 @@ public sealed class SystemNpcRuntimeService : CustomService, ISystemNpcRuntimeSe
             return false;
         }
 
+        TraceReconRuntime("RuntimeDespawn", npc);
         _npcs.Remove(npc);
         _npcByRuntimeId.Remove(runtimeNpcId);
 
@@ -502,6 +515,7 @@ public sealed class SystemNpcRuntimeService : CustomService, ISystemNpcRuntimeSe
         if (npc == null)
             return;
 
+        TraceReconRuntime("RuntimeDestroyedEvent", npc, includeStack: true);
         _eventBus.Publish(new SystemNpcDestroyedEvent(
             npc.GroupRuntimeId,
             npc.RuntimeNpcId,

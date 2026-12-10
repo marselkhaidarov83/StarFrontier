@@ -25,9 +25,6 @@ public class MissionCardView : MonoBehaviour
     private Action<MissionInstanceData> _onAccept;
     private Action<MissionInstanceData> _onDone;
     private Action<MissionInstanceData> _onFly;
-    private Image _topTrim;
-    private Image _leftTrim;
-    private Outline _cardOutline;
     private float _lastBodyWidth = -1f;
 
     private void LateUpdate()
@@ -90,13 +87,9 @@ public class MissionCardView : MonoBehaviour
             backgroundImage.color = ready
                 ? new Color(0.15f, 0.24f, 0.31f, 1f)
                 : MissionPanelStyle2A.CardBackground;
+            Color accent = ready ? new Color(0.95f, 0.68f, 0.23f, 1f) : MissionPanelStyle2A.CardAccent;
+            MissionPanelStyle2A.Frame(backgroundImage, accent).effectDistance = new Vector2(4f, 4f);
         }
-        Color accent = ready
-            ? new Color(0.95f, 0.68f, 0.23f, 1f)
-            : MissionPanelStyle2A.CardAccent;
-        if (_cardOutline != null) _cardOutline.effectColor = accent;
-        if (_topTrim != null) _topTrim.color = accent;
-        if (_leftTrim != null) _leftTrim.color = accent;
 
         if (doneButton != null)
         {
@@ -149,7 +142,6 @@ public class MissionCardView : MonoBehaviour
 
     private void ApplyMobileLayout()
     {
-        EnsureCardFrame();
         LayoutElement layout = GetComponent<LayoutElement>();
         if (layout != null) layout.preferredHeight = 310f;
         LayoutText(titleText, 18f, 64f, 100f, 0.98f);
@@ -241,38 +233,6 @@ public class MissionCardView : MonoBehaviour
         text.textWrappingMode = TextWrappingModes.Normal;
         text.overflowMode = TextOverflowModes.Ellipsis;
         text.alignment = TextAlignmentOptions.TopLeft;
-    }
-
-    private void EnsureCardFrame()
-    {
-        if (backgroundImage == null) return;
-        _cardOutline = backgroundImage.GetComponent<Outline>();
-        if (_cardOutline == null) _cardOutline = backgroundImage.gameObject.AddComponent<Outline>();
-        _cardOutline.effectDistance = new Vector2(2f, 2f);
-        _cardOutline.useGraphicAlpha = false;
-        _topTrim = CreateTrim("MissionCardTopTrim", new Vector2(0f, 1f),
-            new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -2f), new Vector2(-4f, 4f));
-        _leftTrim = CreateTrim("MissionCardLeftTrim", Vector2.zero,
-            new Vector2(0f, 1f), new Vector2(0f, 0.5f), new Vector2(2f, 0f), new Vector2(5f, -4f));
-    }
-
-    private Image CreateTrim(string name, Vector2 min, Vector2 max, Vector2 pivot,
-        Vector2 position, Vector2 size)
-    {
-        Transform existing = transform.Find(name);
-        if (existing != null) return existing.GetComponent<Image>();
-        GameObject go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-        RectTransform rect = go.GetComponent<RectTransform>();
-        rect.SetParent(transform, false);
-        rect.anchorMin = min;
-        rect.anchorMax = max;
-        rect.pivot = pivot;
-        rect.anchoredPosition = position;
-        rect.sizeDelta = size;
-        rect.SetAsFirstSibling();
-        Image image = go.GetComponent<Image>();
-        image.raycastTarget = false;
-        return image;
     }
 
     private void StyleActionButton(bool ready, bool inProgress)

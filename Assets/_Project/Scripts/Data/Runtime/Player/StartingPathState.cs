@@ -50,7 +50,7 @@ public enum StartingPathStoryCue
     TrainingActivated, TrainingShieldDown, TrainingVictory, TrainingAbort, TrophyRecovered,
     ServiceAdvice, UpgradeAdvice, UpgradeInstalled, ReturnBriefing, SectorBriefing, FreeFlight, AfterOpeningJournal,
     FlightPracticeComplete, ShipEquipped, FirstMissionList, TradeFuelAdvice, TradePlanets, TradeEpisodeEnding,
-    TradeSaleArrival
+    TradeSaleArrival, ReconDataReceived, ReconReturnFlight
 }
 
 [Serializable]
@@ -82,6 +82,7 @@ public sealed class StartingPathState
     public bool FirstDeliverySelectedInSpace;
     public string SecondDeliveryId;
     public string ReconId;
+    public bool ReconFlightStarted;
     public int TradeQuantity;
     public string TradeCommodityId;
     public bool TutorialMarketOpened;

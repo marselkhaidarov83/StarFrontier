@@ -429,6 +429,7 @@ public class ContinueGameService : CustomService, IContinueGameService
         Bootstrapper.Instance.ServiceRegistry.TryGet<StartingPathService>(out var startingPath);
         startingPath?.ResetTradeSystemChoice();
         startingPath?.ResetTradePlanetChoiceOnLoad();
+        startingPath?.CancelUnfinishedReconRouteOnLoad();
         _gameStateMachine.Enter(new SystemState());
     }
 

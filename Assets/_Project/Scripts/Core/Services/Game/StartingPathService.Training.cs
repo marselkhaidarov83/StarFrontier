@@ -4,35 +4,108 @@ using UnityEngine;
 public sealed partial class StartingPathService
 {
     private const int AllTrophies = 15;
+    private const float ReconApproachOffset = 36f;
     private const string DronePrefix = "starting_path_m04_";
     public static bool IsTrainingDroneId(string id) => id?.StartsWith(DronePrefix, StringComparison.Ordinal) == true;
     private const string TrophyPrefix = "starting_path_trophy_";
 
-    private bool AcceptRecon()
+    public bool IsReconMission(string missionId) =>
+        !string.IsNullOrEmpty(missionId) && missionId == Progress?.ReconId;
+
+    public static bool IsReconApparatusId(string id) =>
+        !string.IsNullOrEmpty(id) && id.StartsWith("starting_path_m03_", StringComparison.Ordinal) &&
+        id.EndsWith("_signal", StringComparison.Ordinal);
+
+    public SystemNpcRuntimeState ReconApparatus => Step == StartingPathStep.Recon && !Paid(Progress.ReconId)
+        ? Progress.TrainingObject : null;
+
+    public bool IsAwaitingReconAcceptance =>
+        (Step is StartingPathStep.AcceptRecon or StartingPathStep.Recon) &&
+        AtTradeDestination && !HasActiveRecon && !Paid(Progress.ReconId);
+
+    public bool ShouldHighlightReconTakeoff => Step == StartingPathStep.Recon && AtTradeDestination &&
+        HasActiveRecon && !ReconScanned && CurrentStory.Cue == default;
+
+    public bool ShouldGuideReconInSpace => Step == StartingPathStep.Recon && HasActiveRecon &&
+        !ReconScanned && CurrentStory.Cue == default && IsInTrainingSpace() && !IsFlyingToReconObject;
+
+    internal void ResetUnfinishedReconOnLoad()
     {
-        if (!AtTradeDestination || HasActiveRecon || Paid(Progress.ReconId)) return false;
+        if (Step != StartingPathStep.Recon) return;
+        var mission = _missions.GetMissionById(Progress.ReconId);
+        if (mission?.Objective == null ||
+            mission.Status is not (MissionStatus.Accepted or MissionStatus.InProgress) ||
+            mission.Objective.CurrentAmount >= mission.Objective.RequiredAmount)
+            return;
+
+        Progress.ReconFlightStarted = false;
+        if (CurrentStory.Cue == StartingPathStoryCue.ReconObject)
+            Progress.StoryPage = 0;
+        Progress.PendingStory?.Remove(StartingPathStoryCue.ReconObject);
+    }
+
+    internal void CancelUnfinishedReconRouteOnLoad()
+    {
+        if (!ReconScanned && IsFlyingToReconObject)
+            Registry.Get<ISystemTravelService>().CancelTravel();
+    }
+
+    public bool IsFlyingToReconObject
+    {
+        get
+        {
+            var target = Progress?.TrainingObject;
+            if (Step != StartingPathStep.Recon || target == null || !IsInTrainingSpace()) return false;
+            var travel = Registry.Get<ISystemTravelService>().State;
+            if (travel?.IsFlying != true || travel.Destination?.Type != TravelDestinationType.MapPoint)
+                return false;
+
+            // Route planning can adjust the endpoint, but the selected map point remains unchanged.
+            Vector2 selectedPoint = travel.Destination.FixedMapPosition;
+            return (selectedPoint - (Vector2)ReconApproachPoint(target)).sqrMagnitude < 1f ||
+                (selectedPoint - (Vector2)target.CurrentPosition).sqrMagnitude < 1f;
+        }
+    }
+
+    private static Vector3 ReconApproachPoint(SystemNpcRuntimeState target) =>
+        target.CurrentPosition + Vector3.down * ReconApproachOffset;
+
+    public MissionInstanceData GetReconOffer()
+    {
+        if (!IsAwaitingReconAcceptance || CurrentStory.Cue != default) return null;
         var template = Tutorial.TrainingReconTemplate;
-        if (template == null || TradeSystem == null) return false;
+        if (template == null) return null;
         var mission = _missions.GetMissionById(Progress.ReconId);
         if (mission?.Status != MissionStatus.Available)
         {
+            string existingObjectId = Progress.TrainingObject?.RuntimeNpcId;
             Progress.ReconId = "starting_path_m03_" + Guid.NewGuid().ToString("N");
+            Progress.ReconFlightStarted = false;
             mission = new MissionInstanceData
             {
                 MissionRuntimeId = Progress.ReconId, TemplateId = template.Id,
                 Title = "Неизвестный объект",
-                Description = "Найдите источник сигнала. Подойдите к объекту на дистанцию сканирования и сдайте отчёт на планете.",
+                Description = "Подойдите к источнику сигнала на дальность радара с исправным сканером. Сдайте отчёт на планете.",
                 SourceSystemId = TradeSystem.Id, SourcePlanetId = Tutorial.TradeDestination.Id,
-                TargetSystemId = TradeSystem.Id, TrainingReconObjectId = Progress.ReconId + "_signal",
+                TargetSystemId = TradeSystem.Id, TrainingReconObjectId = existingObjectId ?? Progress.ReconId + "_signal",
                 MissionType = MissionType.Recon, Status = MissionStatus.Available,
                 Reward = new MissionRewardData { Credits = template.RewardCredits, Xp = template.XpRewardMin },
                 Objective = new MissionObjectiveData
                 {
-                    TargetSystemId = TradeSystem.Id, RequiredAmount = 1, ReconScanDistance = template.ScanDistance
+                    TargetSystemId = TradeSystem.Id, RequiredAmount = 1
                 }
             };
             AddOffer(mission);
         }
+        return mission;
+    }
+
+    public bool TryAcceptRecon(string missionId)
+    {
+        if (!IsReconMission(missionId) || !IsAwaitingReconAcceptance || CurrentStory.Cue != default)
+            return false;
+        var mission = _missions.GetMissionById(missionId);
+        if (mission?.Status != MissionStatus.Available) return false;
         if (!_missions.AcceptMission(mission.MissionRuntimeId)) return false;
         if (Step != StartingPathStep.Recon) SetStep(StartingPathStep.Recon);
         return true;
@@ -99,13 +172,51 @@ public sealed partial class StartingPathService
     {
         if (Paid(Progress.ReconId)) { ReconcileLaterEpisodes(); return; }
         var mission = _missions.GetMissionById(Progress.ReconId);
-        if (mission == null || !MissionLifecycleRules.IsActive(mission.Status) ||
-            mission.Objective.CurrentAmount >= mission.Objective.RequiredAmount)
+        if (IsInTrainingSpace())
         {
-            RemoveTrainingObject();
-            return;
+            string objectId = Progress.TrainingObject?.RuntimeNpcId;
+            if (mission != null && MissionLifecycleRules.IsActive(mission.Status))
+                objectId = mission.TrainingReconObjectId;
+            EnsureTrainingObject(objectId, false);
         }
-        if (IsInTrainingSpace()) EnsureTrainingObject(mission.TrainingReconObjectId, false);
+        QueueReconReturnStory();
+    }
+
+    private void QueueReconReturnStory()
+    {
+        if (!IsReconReturnInSpace) return;
+        RecordStory(StartingPathStoryCue.ReconDataReceived, save: true);
+        if (IsFlyingToReconReward)
+            RecordStory(StartingPathStoryCue.ReconReturnFlight, save: true);
+    }
+
+    public void ObserveReconRewardRoute(string missionId)
+    {
+        if (!IsReconMission(missionId) || !IsFlyingToReconReward) return;
+        QueueReconReturnStory();
+        Registry.Get<IGameTimeService>().SetPaused(false);
+    }
+
+    public bool TryNavigateToReconObject(MissionInstanceData mission)
+    {
+        if (Step != StartingPathStep.Recon || mission == null || mission.MissionRuntimeId != Progress.ReconId ||
+            mission.Status is not (MissionStatus.Accepted or MissionStatus.InProgress) ||
+            !IsInTrainingSpace())
+            return false;
+
+        var target = EnsureTrainingObject(mission.TrainingReconObjectId, false);
+        if (target == null) return false;
+
+        var travel = Registry.Get<ISystemTravelService>();
+        // Stop below the apparatus so it remains visible beside the ship.
+        travel.SetMapPointDestination(ReconApproachPoint(target));
+        if (!IsFlyingToReconObject) return false;
+
+        Progress.ReconFlightStarted = true;
+        RecordStory(StartingPathStoryCue.ReconObject);
+        RequestPathSave();
+        Registry.Get<IGameTimeService>().SetPaused(false);
+        return true;
     }
 
     private bool IsInTrainingSpace() => TradeSystem != null && Player?.CurrentSystemId == TradeSystem.Id &&
@@ -115,19 +226,23 @@ public sealed partial class StartingPathService
     {
         if (string.IsNullOrEmpty(id)) return null;
         var npcs = Registry.Get<ISystemNpcRuntimeService>();
-        if (npcs.TryGetNpc(id, out var existing) && existing.IsAlive)
+        string systemId = TradeSystem.Id;
+        if (npcs.TryGetNpc(id, out var existing) && existing.IsAlive &&
+            (isDrone || (existing.CurrentSystemId == systemId && !existing.IsOnPlanet &&
+             existing.TravelState == SystemNpcTravelState.Idle && existing.CurrentBehavior == SystemNpcBehaviorType.None &&
+             !existing.HasActiveBehavior && string.IsNullOrEmpty(existing.TargetSystemId))))
         {
             Progress.TrainingObject = existing;
             return existing;
         }
-        var npc = Progress.TrainingObject;
+        var npc = existing ?? Progress.TrainingObject;
+        Vector3 position = (Vector3)(TradeSystem.Sun?.LocalOffset ?? Vector2.zero) +
+            (isDrone ? new Vector3(510f, -300f, 0f) : new Vector3(-530f, 560f, 0f));
         if (npc?.RuntimeNpcId != id || !npc.IsAlive)
         {
             var profile = Tutorial.RangerShipReward;
             var weapon = Tutorial.RangerWeaponReward;
             if (profile == null || weapon == null) return null;
-            Vector3 position = (Vector3)(TradeSystem.Sun?.LocalOffset ?? Vector2.zero) +
-                (isDrone ? new Vector3(510f, -300f, 0f) : new Vector3(-530f, -320f, 0f));
             npc = SystemNpcRuntimeFactory.CreateAlly(profile, TradeSystem.Id, TradeSystem.Id, null, position);
             npc.RuntimeNpcId = id;
             npc.NpcType = SystemNpcType.Training;
@@ -151,6 +266,23 @@ public sealed partial class StartingPathService
                     MaximumDurability = weapon.MaximumDurability, CurrentDurability = weapon.MaximumDurability
                 });
             }
+        }
+        if (!isDrone)
+        {
+            npc.CurrentSystemId = systemId;
+            npc.TargetSystemId = null;
+            npc.TargetSystemEntryPoint = Vector3.zero;
+            npc.TargetSystemExitPoint = Vector3.zero;
+            npc.CurrentPlanetId = null;
+            npc.TargetPlanetId = null;
+            npc.IsOnPlanet = false;
+            npc.TravelState = SystemNpcTravelState.Idle;
+            npc.CurrentBehavior = SystemNpcBehaviorType.None;
+            npc.HasActiveBehavior = false;
+            npc.CurrentPosition = position;
+            npc.StartPosition = position;
+            npc.TargetPosition = position;
+            npc.CurrentMovementTargetPosition = position;
         }
         Progress.TrainingObject = npc;
         if (existing != null) npcs.RestoreNpc(npc);
@@ -210,6 +342,10 @@ public sealed partial class StartingPathService
     {
         var npc = Progress?.TrainingObject;
         if (npc == null) return;
+        if (IsReconApparatusId(npc.RuntimeNpcId))
+            Debug.Log($"[E05Apparatus] TutorialCleanup id={npc.RuntimeNpcId} mission={Progress.ReconId} " +
+                $"step={Step} status={_missions.GetMissionById(Progress.ReconId)?.Status} " +
+                $"rewardPaid={Paid(Progress.ReconId)} frame={Time.frameCount}");
         Progress.TrainingObject = null;
         Registry.Get<ISystemNpcRuntimeService>().DespawnNpc(npc.RuntimeNpcId);
     }

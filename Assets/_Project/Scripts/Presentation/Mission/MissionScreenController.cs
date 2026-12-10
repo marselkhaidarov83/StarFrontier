@@ -24,9 +24,9 @@ public class MissionScreenController : CustomMonoBehaviour
     private TMP_Text _emptyText;
     private MissionInstanceData _selectedMission;
     private ScrollRect _missionScroll;
-    private TutorialTargetArrow2A _firstDeliveryHint;
-    private Button _firstDeliveryRewardButton;
-    private bool _firstDeliveryRewardHintShown;
+    private TutorialTargetArrow2A _tutorialActionHint;
+    private Button _tutorialRewardButton;
+    private bool _tutorialRewardHintShown;
     private float _listTopInset = 220f;
     // The bottom HUD draws above the board; a small overlap removes the seam.
     private const float BottomHudHeight = 212f;
@@ -83,6 +83,8 @@ public class MissionScreenController : CustomMonoBehaviour
         }
         var firstDeliveryOffer = insideStation ? _startingPath.GetFirstDeliveryOffer() : null;
         if (firstDeliveryOffer != null) visible.Add(firstDeliveryOffer);
+        var reconOffer = insideStation ? null : _startingPath.GetReconOffer();
+        if (reconOffer != null) visible.Add(reconOffer);
 
         foreach (MissionInstanceData mission in _missionService.GetActiveMissions())
         {
@@ -95,14 +97,15 @@ public class MissionScreenController : CustomMonoBehaviour
                 visible.Add(mission);
         }
 
-        var firstDeliveryReward = visible.Find(mission => _startingPath.IsFirstDelivery(mission.MissionRuntimeId) &&
+        var tutorialReward = visible.Find(mission =>
+            (_startingPath.IsFirstDelivery(mission.MissionRuntimeId) || _startingPath.IsReconMission(mission.MissionRuntimeId)) &&
             MissionCardView.CanTurnInHere(mission, _session.State?.Player, _configService));
-        if (firstDeliveryReward != null)
+        if (tutorialReward != null)
         {
-            visible.Remove(firstDeliveryReward);
-            visible.Insert(0, firstDeliveryReward);
+            visible.Remove(tutorialReward);
+            visible.Insert(0, tutorialReward);
         }
-        else if (!insideStation && system != null)
+        else if (reconOffer == null && !insideStation && system != null)
         {
             MissionInstanceData offer = _governmentMissionService
                 .GetOrCreateGovernmentOffer(system, planet)?.OfferedMission;
@@ -119,14 +122,14 @@ public class MissionScreenController : CustomMonoBehaviour
             MissionCardView card = Instantiate(missionCardPrefab, missionListContent);
             bool selected = _selectedMission != null &&
                 _selectedMission.MissionRuntimeId == mission.MissionRuntimeId;
-            bool isFirstDeliveryOffer = mission == firstDeliveryOffer;
+            bool isTutorialOffer = mission == firstDeliveryOffer || mission == reconOffer;
             card.Bind(mission, GetMissionIcon(mission.MissionType), _configService,
                 HandleMissionSelected, HandleOfferAccepted, HandleMissionDone, selected,
-                HandleMissionFly, offerActionLabel: isFirstDeliveryOffer ? FirstDeliveryAcceptLabel : null);
-            if (isFirstDeliveryOffer && card.ActionButton != null)
-                PointToFirstDeliveryAction(card.ActionButton, FirstDeliveryAcceptLabel);
-            if (mission == firstDeliveryReward)
-                _firstDeliveryRewardButton = card.ActionButton;
+                HandleMissionFly, offerActionLabel: isTutorialOffer ? FirstDeliveryAcceptLabel : null);
+            if (isTutorialOffer && card.ActionButton != null)
+                PointToTutorialAction(card.ActionButton, FirstDeliveryAcceptLabel);
+            if (mission == tutorialReward)
+                _tutorialRewardButton = card.ActionButton;
             _spawnedCards.Add(card);
         }
 
@@ -138,31 +141,31 @@ public class MissionScreenController : CustomMonoBehaviour
 
     private void LateUpdate()
     {
-        if (_firstDeliveryRewardButton != null && _startingPath.CurrentStory.Cue == default)
+        if (_tutorialRewardButton != null && _startingPath.CurrentStory.Cue == default)
         {
-            if (!_firstDeliveryRewardHintShown && _missionScroll != null)
+            if (!_tutorialRewardHintShown && _missionScroll != null)
             {
                 Canvas.ForceUpdateCanvases();
                 _missionScroll.StopMovement();
                 _missionScroll.verticalNormalizedPosition = 1f;
             }
-            _firstDeliveryRewardHintShown = true;
-            PointToFirstDeliveryAction(_firstDeliveryRewardButton, "Заберите награду");
+            _tutorialRewardHintShown = true;
+            PointToTutorialAction(_tutorialRewardButton, "Заберите награду");
         }
-        else if (_firstDeliveryRewardButton == null)
+        else if (_tutorialRewardButton == null)
         {
-            _firstDeliveryRewardHintShown = false;
+            _tutorialRewardHintShown = false;
         }
 
-        _firstDeliveryHint?.RefreshPosition();
+        _tutorialActionHint?.RefreshPosition();
     }
 
-    private void PointToFirstDeliveryAction(Button button, string label)
+    private void PointToTutorialAction(Button button, string label)
     {
         var layer = (RectTransform)transform;
-        _firstDeliveryHint ??= new TutorialTargetArrow2A(layer,
+        _tutorialActionHint ??= new TutorialTargetArrow2A(layer,
             button.GetComponentInChildren<TMP_Text>(), clickToSelect: true);
-        _firstDeliveryHint.PointTo(button, layer, _missionScroll?.viewport, label, Vector2.up);
+        _tutorialActionHint.PointTo(button, layer, _missionScroll?.viewport, label, Vector2.up);
     }
 
     private void HandleMissionSelected(MissionInstanceData mission)
@@ -237,6 +240,13 @@ public class MissionScreenController : CustomMonoBehaviour
 
     private void HandleOfferAccepted(MissionInstanceData mission)
     {
+        if (_startingPath.IsReconMission(mission?.MissionRuntimeId))
+        {
+            if (!_startingPath.TryAcceptRecon(mission.MissionRuntimeId))
+                FindFirstObjectByType<SystemTransitionController2>(FindObjectsInactive.Include)
+                    ?.ShowMessage("Не удалось принять разведку. Проверьте список активных миссий.", this);
+            return;
+        }
         if (mission != null && mission == _startingPath.GetFirstDeliveryOffer())
         {
             if (!_startingPath.TryAcceptFirstDelivery())
@@ -343,8 +353,8 @@ public class MissionScreenController : CustomMonoBehaviour
 
     private void ClearCards()
     {
-        _firstDeliveryHint?.PointTo(null, null, null, null, Vector2.zero);
-        _firstDeliveryRewardButton = null;
+        _tutorialActionHint?.PointTo(null, null, null, null, Vector2.zero);
+        _tutorialRewardButton = null;
         foreach (MissionCardView card in _spawnedCards)
             if (card != null) Destroy(card.gameObject);
         _spawnedCards.Clear();

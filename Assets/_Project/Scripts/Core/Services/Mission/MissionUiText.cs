@@ -33,9 +33,8 @@ public static class MissionUiText
                        planet + " системы " + targetSystem + ". Груз займёт " + volume + " ед. в трюме.";
             case MissionType.Recon:
                 if (!string.IsNullOrEmpty(mission.TrainingReconObjectId)) return mission.Description;
-                return "Галактики ведёт войну, и ей нужна помощь. " +
-                       "Просканируйте " + ShipCount(Math.Max(0, mission.Objective?.RequiredAmount ?? 0)) +
-                       " в системе " + targetSystem + ".";
+                return "Просканируйте " + ShipCount(Math.Max(0, mission.Objective?.RequiredAmount ?? 0)) +
+                       " в системе " + targetSystem + ". Подойдите на дальность радара с исправным сканером.";
             case MissionType.Defense:
                 return "Система " + targetSystem + " защищена от врагов. Ваш личный вклад в защиту засчитан.";
             case MissionType.Liberation:

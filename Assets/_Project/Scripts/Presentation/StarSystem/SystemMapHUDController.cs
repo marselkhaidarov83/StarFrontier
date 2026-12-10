@@ -26,6 +26,8 @@ public class SystemMapHUDController : CustomMonoBehaviour
     private SystemFlightJournal2A _flightJournal;
     private SystemStationPanel2A _stationPanel;
 
+    public RectTransform TutorialTopHud => tutorialTopHud;
+
     public void Initialize()
     {
         eventBus = Bootstrapper.Instance.ServiceRegistry.Get<SimpleEventBus>();
