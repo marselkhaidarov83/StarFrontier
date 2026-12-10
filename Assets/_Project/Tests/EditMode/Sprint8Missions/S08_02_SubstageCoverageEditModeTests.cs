@@ -151,13 +151,60 @@ public sealed partial class S08_02_BattleAndRouteEditModeTests
     {
         var mission = ReconOffer(); Assert.That(_missions.AcceptMission(mission.MissionRuntimeId), Is.True);
         _state.Player.CurrentSystemId = "B"; _state.Player.CurrentPlanetId = ""; Enemy("one", 10);
-        _missions.ObserveReconTargets(); ReloadState(); _missions.ObserveReconTargets();
+        _missions.ObserveReconTargets();
+        Assert.That(mission.Objective.CurrentAmount, Is.EqualTo(1));
+        ReloadState();
+        Assert.That(ShipLoadoutRules.Component(_state.Player.GetActiveShip(), ShipComponentSlot.Radar).ComponentStats.RadarRange, Is.EqualTo(40));
+        _missions.ObserveReconTargets();
         var loaded = _missions.GetActiveMissions().Single();
         Assert.That(loaded.Objective.CurrentAmount, Is.EqualTo(1));
         Enemy("two", 10); _missions.ObserveReconTargets();
         _state.Player.CurrentSystemId = "A"; _state.Player.CurrentPlanetId = "planet_A";
         Assert.That(_missions.CompleteMission(mission.MissionRuntimeId), Is.True);
         Assert.That(_state.Player.Credits, Is.EqualTo(150));
+    }
+
+    [TestCase(ShipComponentSlot.Radar, false)]
+    [TestCase(ShipComponentSlot.Radar, true)]
+    [TestCase(ShipComponentSlot.Scanner, false)]
+    [TestCase(ShipComponentSlot.Scanner, true)]
+    public void Recon_MissingOrBrokenEquipmentPreventsSurvey(ShipComponentSlot slot, bool broken)
+    {
+        var mission = ReconOffer();
+        Assert.That(_missions.AcceptMission(mission.MissionRuntimeId), Is.True);
+        _state.Player.CurrentSystemId = "B"; _state.Player.CurrentPlanetId = "";
+        Enemy("near", 10);
+        var ship = _state.Player.GetActiveShip();
+        var component = ShipLoadoutRules.Component(ship, slot);
+        if (broken) component.CurrentDurability = 0;
+        else ship.InstalledComponents.Remove(component);
+
+        _missions.ObserveReconTargets();
+        Assert.That(mission.Objective.CurrentAmount, Is.Zero);
+        Assert.That(mission.Objective.ReconObservedEnemyIds, Is.Empty);
+
+        if (broken) component.CurrentDurability = component.MaximumDurability;
+        else ship.InstalledComponents.Add(component);
+        _missions.ObserveReconTargets();
+        Assert.That(mission.Objective.CurrentAmount, Is.EqualTo(1));
+    }
+
+    [Test]
+    public void Recon_UsesCurrentRolledRadarRangeInsteadOfLegacyDistanceOrScannerRange()
+    {
+        var mission = ReconOffer();
+        Assert.That(_missions.AcceptMission(mission.MissionRuntimeId), Is.True);
+        _state.Player.CurrentSystemId = "B"; _state.Player.CurrentPlanetId = "";
+        Enemy("near", 30);
+        var radar = ShipLoadoutRules.Component(_state.Player.GetActiveShip(), ShipComponentSlot.Radar);
+        radar.ComponentStats.RadarRange = 20;
+        _missions.ObserveReconTargets();
+        Assert.That(mission.Objective.CurrentAmount, Is.Zero);
+
+        radar.ComponentStats.RadarRange = 30;
+        _missions.ObserveReconTargets();
+        Assert.That(mission.Objective.CurrentAmount, Is.EqualTo(1));
+        Assert.That(mission.Objective.ReconObservedEnemyIds, Is.EquivalentTo(new[] { "near" }));
     }
 
     [Test]
@@ -174,7 +221,7 @@ public sealed partial class S08_02_BattleAndRouteEditModeTests
         _state.Galaxy.Systems[1].SystemStatus = StarSystemStatus.Captured;
         _state.Player.CurrentSystemId = "A"; _state.Player.CurrentPlanetId = "planet_A";
         var template = Config<ReconMissionTemplateConfig>("recon_template");
-        SetBaseTemplate(template, 150); SetField(template, "scanDistance", 40f);
+        SetBaseTemplate(template, 150); SetField(template, "scanDistance", 400f);
         SetField(template, "minimumEnemyCount", 3); SetField(template, "maximumEnemyCount", 3);
         SetField(template, "enemyReservePercent", 10); SetField(template, "requireUnlockedRoutes", true);
         SetField(template, "distanceWeights", new List<ReconDistanceWeight> { new ReconDistanceWeight { EnemyJumps = 1, Weight = 1 } });
@@ -186,7 +233,8 @@ public sealed partial class S08_02_BattleAndRouteEditModeTests
         Assert.That(offer, Is.Not.Null);
         Assert.That(offer.OfferedMission.TargetSystemId, Is.EqualTo("B"));
         Assert.That(offer.OfferedMission.Objective.RequiredAmount, Is.EqualTo(3));
-        Assert.That(offer.OfferedMission.Objective.ReconScanDistance, Is.EqualTo(40));
+        Assert.That(offer.OfferedMission.Objective.ReconScanDistance, Is.Zero,
+            "Legacy template scan distance is not used; the installed radar determines range at observation time.");
     }
 
     [TestCase(false)] [TestCase(true)]
@@ -510,13 +558,34 @@ public sealed partial class S08_02_BattleAndRouteEditModeTests
     }
     private MissionInstanceData ReconOffer()
     {
+        PrepareReconEquipment();
         _state.Galaxy.Systems[1].SystemStatus = StarSystemStatus.Captured;
         _state.Player.CurrentSystemId = "A"; _state.Player.CurrentPlanetId = "planet_A";
         var mission = new MissionInstanceData { MissionRuntimeId = "recon", MissionType = MissionType.Recon, Status = MissionStatus.Available,
             SourceSystemId = "A", SourcePlanetId = "planet_A", TargetSystemId = "B", Reward = new MissionRewardData { Credits = 150 },
-            Objective = new MissionObjectiveData { TargetSystemId = "B", RequiredAmount = 2, ReconScanDistance = 40 } };
+            Objective = new MissionObjectiveData { TargetSystemId = "B", RequiredAmount = 2, ReconScanDistance = 400 } };
         _missions.SetAvailableMissions(new List<MissionInstanceData> { mission }); return mission;
     }
+    private void PrepareReconEquipment()
+    {
+        var radar = Config<ShipEquipmentConfig>("recon_test_radar");
+        radar.Slot = ShipComponentSlot.Radar;
+        radar.RadarRangeMin = radar.RadarRangeMax = 40;
+        radar.MaximumDurability = 100;
+        var scanner = Config<ShipEquipmentConfig>("recon_test_scanner");
+        scanner.Slot = ShipComponentSlot.Scanner;
+        scanner.ScannerRangeMin = scanner.ScannerRangeMax = 5;
+        scanner.MaximumDurability = 100;
+        _testItems.Add(radar);
+        _testItems.Add(scanner);
+        var ship = new ShipRuntimeData { ShipId = "recon_test_ship", HasModularLoadout = true };
+        ship.InstalledComponents.Add(SystemNpcWeaponRuntimeState.NewComponent(radar, "recon_radar_instance", (int)radar.Slot));
+        ship.InstalledComponents.Add(SystemNpcWeaponRuntimeState.NewComponent(scanner, "recon_scanner_instance", (int)scanner.Slot));
+        _state.Player.PlayerShipState.OwnedShips.Clear();
+        _state.Player.PlayerShipState.OwnedShips.Add(ship);
+        _state.Player.PlayerShipState.ActiveShipId = ship.ShipId;
+    }
+
     private SystemNpcRuntimeState Enemy(string id, float x, string system = "B")
     {
         var enemy = new SystemNpcRuntimeState { RuntimeNpcId = id, NpcType = SystemNpcType.Enemy, CurrentSystemId = system,
