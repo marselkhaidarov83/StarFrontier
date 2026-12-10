@@ -1,4 +1,4 @@
-// STAR FRONTIER — TD-025 / Balance generator v1.1 / Block00 v1.00 / Block01 v1.77
+// STAR FRONTIER — TD-025 / Balance generator v1.2 / Block00 v1.00 / Block01 v1.77
 // Editor only. No external Excel package, no runtime dependency.
 using System;
 using System.Collections.Generic;
@@ -87,7 +87,24 @@ public static class BalanceBlockAssetGenerator
                 foreach(var c in r.Elements(X+"c")) {
                     string col=new string(((string)c.Attribute("r")).TakeWhile(char.IsLetter).ToArray());
                     string type=(string)c.Attribute("t"), v=(string)c.Element(X+"v")??"";
-                    if(c.Element(X+"f")!=null) throw new Exception(name+"!"+(string)c.Attribute("r")+": formula not permitted in import table");
+                    if(c.Element(X+"f")!=null) {
+                        // Block00 v1.00: the totals footer on "01 Типы" is not
+                        // input data. The real counts are checked against the
+                        // 38 type rows, 864 assets and 542 field rows below.
+                        // Only the three summary columns may contain formulas.
+                        if(name=="01 Типы" && (col=="D"||col=="E"||col=="F")) {
+                            var label=r.Elements(X+"c").SingleOrDefault(cell=>
+                                new string(((string)cell.Attribute("r")).TakeWhile(char.IsLetter).ToArray())=="C");
+                            if(label!=null && label.Element(X+"f")==null) {
+                                string labelType=(string)label.Attribute("t");
+                                string labelValue=(string)label.Element(X+"v")??"";
+                                if(labelType=="s") labelValue=shared[int.Parse(labelValue,CultureInfo.InvariantCulture)];
+                                else if(labelType=="inlineStr") labelValue=string.Concat(label.Descendants(X+"t").Select(t=>t.Value));
+                                if(labelValue=="ИТОГО") { d.Add(col,""); continue; }
+                            }
+                        }
+                        throw new Exception(name+"!"+(string)c.Attribute("r")+": formula not permitted in import table");
+                    }
                     if(type=="e") throw new Exception(name+": Excel error "+v);
                     if(type=="s") v=shared[int.Parse(v,CultureInfo.InvariantCulture)];
                     else if(type=="inlineStr") v=string.Concat(c.Descendants(X+"t").Select(t=>t.Value));
