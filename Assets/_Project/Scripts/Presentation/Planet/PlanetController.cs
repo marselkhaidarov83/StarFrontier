@@ -456,16 +456,16 @@ public class PlanetController : CustomMonoBehaviour
 
         _hangarHint?.SetVisible(openHangarButton.gameObject.activeInHierarchy &&
             (hangarBlock == null || !hangarBlock.activeInHierarchy) && _startingPath.ShouldHighlightHangar);
-        bool returnToReconOffer = _startingPath.IsAwaitingReconAcceptance &&
+        bool returnToTutorialOffer = (_startingPath.IsAwaitingReconAcceptance || _startingPath.IsAwaitingTrainingAcceptance) &&
             _startingPath.CurrentStory.Cue == default && governmentBlock?.activeInHierarchy != true;
         _receptionHint?.SetVisible(openGovernmentButton.gameObject.activeInHierarchy &&
-            (_startingPath.ShouldHighlightReception || returnToReconOffer));
+            (_startingPath.ShouldHighlightReception || returnToTutorialOffer));
         _marketHint?.SetVisible(openMarketButton.gameObject.activeInHierarchy &&
             marketBlock?.activeInHierarchy != true && (_startingPath.ShouldHighlightTutorialMarket || _startingPath.ShouldGuideTradeSale));
         _refuelHint?.SetVisible(refuelButton.gameObject.activeInHierarchy &&
             fuelBlock?.activeInHierarchy != true && _startingPath.ShouldHighlightTutorialRefuel);
         bool launchTutorialPlanet = _startingPath.ShouldHighlightTutorialPlanetTakeoff ||
-            _startingPath.ShouldHighlightReconTakeoff;
+            _startingPath.ShouldHighlightReconTakeoff || _startingPath.ShouldHighlightTrainingTakeoff;
         bool showTakeoffHint = (launchTutorialPlanet || (launchFirstDelivery && _startingPath.CurrentStory.Cue == default)) &&
             openSystemButton != null && openSystemButton.isActiveAndEnabled && openSystemButton.interactable;
         _takeoffHint?.SetVisible(showTakeoffHint,
@@ -619,7 +619,7 @@ public class PlanetController : CustomMonoBehaviour
 
     public void OpenTutorialReconBoard()
     {
-        if (_startingPath?.IsAwaitingReconAcceptance == true)
+        if (_startingPath?.IsAwaitingReconAcceptance == true || _startingPath?.IsAwaitingTrainingAcceptance == true)
             PlanetGovernmentEntered();
     }
 

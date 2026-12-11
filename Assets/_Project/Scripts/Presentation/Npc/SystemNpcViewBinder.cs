@@ -110,13 +110,20 @@ public sealed class SystemNpcViewBinder : CustomMonoBehaviour
 
     private void LateUpdate()
     {
-        // The stationary apparatus may not emit another movement event after the map reopens.
-        var apparatus = _startingPath?.ReconApparatus;
-        if (apparatus == null || apparatus.CurrentSystemId != GetCurrentSystemId() ||
-            !_runtimeService.TryGetNpc(apparatus.RuntimeNpcId, out var npc)) return;
+        // A tutorial NPC can spawn while the map is disabled. Neither a stationary
+        // target nor a paused drone will send a position event to create its view.
+        var target = _startingPath?.TrainingMapObject;
+        if (target == null || target.CurrentSystemId != GetCurrentSystemId() ||
+            !_runtimeService.TryGetNpc(target.RuntimeNpcId, out var npc) ||
+            !npc.IsAlive || npc.IsOnPlanet || npc.TravelState == SystemNpcTravelState.OnPlanet ||
+            npc.CurrentSystemId != target.CurrentSystemId) return;
 
-        if (!TryGetView(apparatus.RuntimeNpcId, out var view))
-            CreateViewIfNeeded(npc, "ReconApparatus");
+        if (!TryGetView(npc.RuntimeNpcId, out var view))
+        {
+            CreateViewIfNeeded(npc, npc.TrainingCombatant ? "TrainingDrone" : "ReconApparatus");
+            if (npc.TrainingCombatant && TryGetView(npc.RuntimeNpcId, out var created))
+                created.TraceReconView("BinderRecoveredMissingView");
+        }
         else if (!view.gameObject.activeSelf)
         {
             view.TraceReconView("BinderReenable");
@@ -247,7 +254,7 @@ public sealed class SystemNpcViewBinder : CustomMonoBehaviour
             npcViewPrefab,
             npc.CurrentPosition,
             Quaternion.identity,
-            npc.NpcType == SystemNpcType.Enemy ? enemyRoot : allyRoot
+            UsesEnemyHull(npc) ? enemyRoot : allyRoot
         );
 
         view.Bind(
@@ -412,12 +419,15 @@ public sealed class SystemNpcViewBinder : CustomMonoBehaviour
             Vector3.Distance(npcPosition, planetPosition).ToString("0.###");
     }
 
+    private static bool UsesEnemyHull(SystemNpcRuntimeState npc) =>
+        npc.IsEnemy || (npc.IsTraining && npc.TrainingCombatant);
+
     private Sprite ResolveSprite(SystemNpcRuntimeState npc)
     {
         if (npc.IsTraining && !npc.TrainingCombatant)
             return Resources.Load<Sprite>("starting_path_ancient_apparatus");
 
-        if (npc.NpcType == SystemNpcType.Enemy)
+        if (UsesEnemyHull(npc))
         {
             EnemyConfig enemyConfig = _configService.GetEnemyConfigById(npc.ConfigId);
 
@@ -425,7 +435,7 @@ public sealed class SystemNpcViewBinder : CustomMonoBehaviour
                 return enemyConfig.HullGroup?.Resolve(npc.InstalledHull?.ConfigId)?.Icon;
         }
 
-        if (npc.NpcType == SystemNpcType.Ally || npc.IsTraining)
+        if (npc.IsAlly)
         {
             AllyConfig allyConfig = _configService.GetAllyConfigById(npc.ConfigId);
 
@@ -456,7 +466,7 @@ public sealed class SystemNpcViewBinder : CustomMonoBehaviour
             return 0f;
         }
 
-        if (npc.NpcType == SystemNpcType.Enemy)
+        if (UsesEnemyHull(npc))
         {
             EnemyConfig enemyConfig =
                 _configService.GetEnemyConfigById(npc.ConfigId);
@@ -466,7 +476,7 @@ public sealed class SystemNpcViewBinder : CustomMonoBehaviour
                 .GetEnemyWorldSize(enemyConfig, npc.InstalledHull);
         }
 
-        if (npc.NpcType == SystemNpcType.Ally || npc.IsTraining)
+        if (npc.IsAlly)
         {
             AllyConfig allyConfig =
                 _configService.GetAllyConfigById(npc.ConfigId);

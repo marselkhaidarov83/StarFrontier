@@ -240,6 +240,14 @@ public sealed class SystemPlayerThreatListHud2A :
         RefreshCollapsedState();
     }
 
+    internal TMP_Text TrainingRows(out string link)
+    {
+        if (isCollapsed) ToggleCollapsed();
+        int index = _threats.FindIndex(npc => StartingPathService.IsTrainingDroneId(npc?.RuntimeNpcId));
+        link = index.ToString();
+        return index >= 0 ? threatRowsText : null;
+    }
+
     private void ToggleCollapsed()
     {
         isCollapsed = !isCollapsed;

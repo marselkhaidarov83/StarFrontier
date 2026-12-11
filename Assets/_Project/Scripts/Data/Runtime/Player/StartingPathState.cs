@@ -50,7 +50,7 @@ public enum StartingPathStoryCue
     TrainingActivated, TrainingShieldDown, TrainingVictory, TrainingAbort, TrophyRecovered,
     ServiceAdvice, UpgradeAdvice, UpgradeInstalled, ReturnBriefing, SectorBriefing, FreeFlight, AfterOpeningJournal,
     FlightPracticeComplete, ShipEquipped, FirstMissionList, TradeFuelAdvice, TradePlanets, TradeEpisodeEnding,
-    TradeSaleArrival, ReconDataReceived, ReconReturnFlight
+    TradeSaleArrival, ReconDataReceived, ReconReturnFlight, TrainingApproach, TrainingStepAdvice
 }
 
 [Serializable]
@@ -101,10 +101,12 @@ public sealed class StartingPathState
     public int FirstJumpFuel;
     public string UpgradeInstanceId;
     public string TrainingNpcId;
+    public bool TrainingFlightStarted;
     public SystemNpcRuntimeState TrainingObject;
     public UnityEngine.Vector3 TrophyPosition;
     public int CollectedTrophies;
     public bool TrainingShieldDown;
+    public bool TrainingStepped;
     public int TrainingAttempts;
     public int TrainingHullBefore;
     public int TrainingShieldBefore;

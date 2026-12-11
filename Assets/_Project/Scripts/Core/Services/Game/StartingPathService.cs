@@ -350,6 +350,10 @@ public sealed partial class StartingPathService : ITickable
     private void OnMissionStateChanged(MissionStateChangedEvent evt)
     {
         var path = _session.State?.Player?.StartingPath;
+        if (Step == StartingPathStep.TrainingCombat && IsTrainingMission(evt.MissionRuntimeId) &&
+            path.TrainingObject?.IsAggressiveToPlayer == false &&
+            _missions.GetMissionById(evt.MissionRuntimeId)?.Objective?.CurrentAmount == 1)
+            TickTrainingDrone(0f);
         if (IsReconMission(evt.MissionRuntimeId)) QueueReconReturnStory();
         if (path != null && (evt.MissionRuntimeId == path.FirstDeliveryId || evt.MissionRuntimeId == path.ReconId))
             ReconcileFirstDelivery();

@@ -165,7 +165,7 @@ public sealed class SystemNpcRuntimeService : CustomService, ISystemNpcRuntimeSe
         if (!TryGetNpc(runtimeNpcId, out SystemNpcRuntimeState npc))
             return default;
 
-        if (!npc.IsAlive || (npc.IsTraining && (!npc.TrainingCombatant || (!killedByPlayer && !damagedByPlayer))))
+        if (!npc.IsAlive || (npc.IsTraining && (!npc.TrainingCombatant || !npc.IsAggressiveToPlayer || (!killedByPlayer && !damagedByPlayer))))
             return default;
 
         int hullBefore = npc.CurrentHull;

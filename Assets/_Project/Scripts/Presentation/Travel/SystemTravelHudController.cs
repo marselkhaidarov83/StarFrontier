@@ -75,6 +75,7 @@ public sealed class SystemTravelHudController :
 
     [SerializeField]
     private Button stepDayButton;
+    public RectTransform TutorialStepRect => stepDayButton != null ? (RectTransform)stepDayButton.transform : null;
 
     [Header("Button Labels")]
 
@@ -491,6 +492,7 @@ public sealed class SystemTravelHudController :
         if (_gameTimeService == null)
             return;
 
+        if (_startingPath?.AwaitingTrainingStep == true) return;
         if (_startingPath?.TryResumeRangerFlight() != true)
             _gameTimeService.TogglePause();
         else if (_startingPath.IsFlyingToRangerStation)
@@ -507,6 +509,8 @@ public sealed class SystemTravelHudController :
         if (_gameTimeService == null)
             return;
 
+        if (_startingPath?.AwaitingTrainingStep == true &&
+            !_startingPath.AllowTimeStep(FindFirstObjectByType<SystemCameraController2A>()?.IsCombatMode == true)) return;
         _gameTimeService.StepOneDay();
 
         RefreshTime();

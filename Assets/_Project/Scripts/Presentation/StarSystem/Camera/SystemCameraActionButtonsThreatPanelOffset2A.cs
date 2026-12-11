@@ -12,6 +12,20 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
     private SystemCameraController2A _combatCamera;
     private float _nextCombatRefresh;
 
+    private TutorialButtonHint2A _combatHint;
+
+    internal void ShowTrainingCombatHint(bool show)
+    {
+        if (_combatButton == null) return;
+        if (show && _combatButton.isActiveAndEnabled && _combatButton.IsInteractable())
+        {
+            _combatHint ??= new TutorialButtonHint2A(_combatButton, null, "Включите режим боя",
+                roundBackdrop: true, sideLabelWidth: 450f);
+            _combatHint.SetVisible(true);
+        }
+        else _combatHint?.SetVisible(false);
+    }
+
     private void BindCombatButton()
     {
         if (_combatButton != null || actionButtonsRoot == null) return;

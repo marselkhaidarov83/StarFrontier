@@ -144,6 +144,19 @@ public sealed class SystemSpaceLootViewController : MonoBehaviour,
             Destroy(_panel);
     }
 
+    internal SystemSpaceLootView TrainingDrop(StartingPathService path)
+    {
+        SystemSpaceLootView result = null;
+        foreach (var pair in _views)
+        {
+            if (pair.Value == null || !path.IsCurrentTrophy(pair.Key)) continue;
+            if (_lootService.IsPlayerCollectionMarked(pair.Key)) return null;
+            if (result == null || pair.Key == _selectedLootId || (result.LootId != _selectedLootId &&
+                string.CompareOrdinal(pair.Key, result.LootId) < 0)) result = pair.Value;
+        }
+        return result;
+    }
+
     public void OpenLoot(string lootId)
     {
         SpaceLootRuntimeState loot = FindLoot(lootId);

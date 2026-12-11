@@ -430,6 +430,7 @@ public class ContinueGameService : CustomService, IContinueGameService
         startingPath?.ResetTradeSystemChoice();
         startingPath?.ResetTradePlanetChoiceOnLoad();
         startingPath?.CancelUnfinishedReconRouteOnLoad();
+        startingPath?.RestoreTrainingDroneOnLoad();
         _gameStateMachine.Enter(new SystemState());
     }
 

@@ -105,7 +105,11 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
     {
         bool guideRecon = _startingPath?.ShouldGuideReconInSpace == true;
         bool guideReconReturn = _startingPath?.ShouldGuideReconReturn == true;
-        bool guide = (guideRecon || guideReconReturn || _startingPath?.ShouldGuideFirstDeliveryInSpace == true) &&
+        bool guideTraining = _startingPath?.ShouldGuideTrainingInSpace == true;
+        bool trainingReturn = _startingPath?.ShouldGuideTrainingReturn == true;
+        if (trainingReturn && _panel != null && _panel.activeInHierarchy && _tutorialMissionRow == null)
+            RefreshRows();
+        bool guide = (trainingReturn || guideTraining || guideRecon || guideReconReturn || _startingPath?.ShouldGuideFirstDeliveryInSpace == true) &&
             _button != null && _button.gameObject.activeInHierarchy && _button.IsInteractable();
         bool showRowHint = guide && _panel != null && _panel.activeInHierarchy && _tutorialMissionRow != null;
         _missionsButtonHint?.SetVisible(guide && (_panel == null || !_panel.activeInHierarchy));
@@ -113,6 +117,8 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
         {
             _tutorialMissionHint ??= new TutorialTargetArrow2A(_missionHintLayer, _panelRows, clickToSelect: true);
             _tutorialMissionHint.PointTo(_tutorialMissionRow, _missionHintLayer, _panelRect,
+                (guideTraining || trainingReturn) && _startingPath.OutsideTrainingSystem ? "Вернитесь в систему «" + _startingPath.TradeSystemName + "»" :
+                trainingReturn ? "Вернитесь на планету" : guideTraining ? "Выберите учебную миссию" :
                 guideReconReturn ? "Вернитесь на планету за наградой" :
                     guideRecon ? "Выберите миссию «Неизвестный объект»" : "Нажмите на миссию для дальнейшего действия",
                 Vector2.up);
@@ -219,10 +225,17 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
             if (MissionBattleRules.IsBattle(mission.MissionType) &&
                 mission.Status != MissionStatus.ReadyToComplete)
                 continue;
-            if (_startingPath?.IsReconMission(mission.MissionRuntimeId) == true)
+            if (_startingPath?.IsReconMission(mission.MissionRuntimeId) == true ||
+                _startingPath?.IsTrainingMission(mission.MissionRuntimeId) == true)
                 _displayedMissions.Insert(0, mission);
             else
                 _displayedMissions.Add(mission);
+        }
+        var home = _startingPath?.TrainingReturnMission;
+        if (home != null)
+        {
+            _displayedMissions.RemoveAll(item => item.MissionRuntimeId == home.MissionRuntimeId);
+            _displayedMissions.Insert(0, home);
         }
         if (_panelTitle != null)
             _panelTitle.SetText("<color=#FFFFFF>МИССИИ</color>");
@@ -237,6 +250,16 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
         float rowTop = 56f;
         foreach (MissionInstanceData mission in _displayedMissions)
         {
+            if (mission == home)
+            {
+                string route = home.Title + (_startingPath.OutsideTrainingSystem
+                    ? "\nВернитесь в систему «" + _startingPath.TradeSystemName + "»" : "\nБлижайшая обитаемая планета");
+                float height = Mathf.Max(108f, _panelRows.GetPreferredValues(route,
+                    Mathf.Max(100f, _panelRect.rect.width - 44f), Mathf.Infinity).y + 18f);
+                CreateMissionHitArea(home, route, rowTop, height);
+                rowTop += height + 6f;
+                continue;
+            }
             bool routeMission = mission.MissionType == MissionType.RouteSearch;
             bool recon = mission.MissionType == MissionType.Recon;
             bool returningForReward = routeMission &&
@@ -294,7 +317,8 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
         button.targetGraphic = background;
         button.onClick.AddListener(() => SelectMission(mission));
         if (_startingPath?.IsFirstDelivery(mission.MissionRuntimeId) == true ||
-            _startingPath?.IsReconMission(mission.MissionRuntimeId) == true)
+            _startingPath?.IsReconMission(mission.MissionRuntimeId) == true ||
+            _startingPath?.IsTrainingMission(mission.MissionRuntimeId) == true)
             _tutorialMissionRow = button;
 
         GameObject label = new GameObject("MissionRowText", typeof(RectTransform),
@@ -324,6 +348,11 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
         if (mission == null || _session?.State?.Player == null) return;
         MissionNavigationPlanner.Destination(mission, out string targetSystemId, out string targetPlanetId);
         string currentSystemId = _session.State.Player.CurrentSystemId;
+        if (currentSystemId == targetSystemId && _startingPath?.IsTrainingReturn == true &&
+            _startingPath.IsTrainingMission(mission.MissionRuntimeId))
+        {
+            targetPlanetId = NearestInhabitedPlanet() ?? _startingPath.TutorialTradePlanetId;
+        }
         if (string.IsNullOrWhiteSpace(targetSystemId))
         {
             ShowNotice("Цель миссии недоступна.");
@@ -338,6 +367,11 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
                 targetPlanetId = NearestInhabitedPlanet();
             if (string.IsNullOrWhiteSpace(targetPlanetId))
             {
+                if (_startingPath?.IsTrainingMission(mission.MissionRuntimeId) == true)
+                {
+                    _startingPath.TryNavigateToDrone(mission);
+                    return;
+                }
                 if (_startingPath?.TryNavigateToReconObject(mission) == true) return;
                 ShowNotice(MissionUiText.NextStep(mission, _config, _session?.State?.Player));
                 return;
@@ -350,6 +384,7 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
                     view.OnPointerClick(null);
                     _startingPath?.ObserveFirstDeliverySelectedInSpace(mission.MissionRuntimeId);
                     _startingPath?.ObserveReconRewardRoute(mission.MissionRuntimeId);
+                    _startingPath?.ResumeTrainingReturn(mission.MissionRuntimeId);
                     LogRoute(mission, "Planet=" + targetPlanetId);
                     return;
                 }

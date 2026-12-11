@@ -80,7 +80,135 @@ public sealed class StartingPathStoryView : MonoBehaviour
         Refresh();
     }
 
-    private void LateUpdate() => Refresh();
+    private TutorialTargetArrow2A _trainingArrow;
+    private RectTransform _trainingAnchor;
+    private string _trainingLabel;
+    private SystemPlayerThreatListHud2A _threatHud;
+    private SystemPlayerWeaponListHud2A _weaponHud;
+    private SystemTravelHudController _travelHud;
+    private SystemCameraActionButtonsThreatPanelOffset2A _cameraButtons;
+    private SystemSpaceLootViewController _drops;
+    private bool _framedDrop;
+
+    private void LateUpdate()
+    {
+        if (_systemCamera != null) RefreshTrainingHint();
+        Refresh();
+    }
+
+    private void RefreshTrainingHint()
+    {
+        var hint = _path.GetBattleHint(_systemCamera.IsCombatMode);
+        bool showMode = hint == StartingPathService.BattleHint.CombatMode;
+        if (showMode && _cameraButtons == null)
+            _cameraButtons = FindFirstObjectByType<SystemCameraActionButtonsThreatPanelOffset2A>();
+        if (_cameraButtons != null) _cameraButtons.ShowTrainingCombatHint(showMode);
+        if (_path.Step == StartingPathStep.TrainingCombat)
+        {
+            _framedDrop = false;
+            switch (hint)
+            {
+                case StartingPathService.BattleHint.Enemy:
+                    if (_threatHud == null) _threatHud = FindFirstObjectByType<SystemPlayerThreatListHud2A>(FindObjectsInactive.Include);
+                    if (_threatHud != null)
+                    {
+                        var rows = _threatHud.TrainingRows(out string id);
+                        if (PointAtLink(rows, id, "Выбери противника")) return;
+                    }
+                    break;
+                case StartingPathService.BattleHint.Weapon:
+                    if (_weaponHud == null) _weaponHud = FindFirstObjectByType<SystemPlayerWeaponListHud2A>(FindObjectsInactive.Include);
+                    if (_weaponHud != null && PointAtLink(_weaponHud.TrainingRows(), null, "Выбери оружие")) return;
+                    break;
+                case StartingPathService.BattleHint.Step:
+                    if (_travelHud == null) _travelHud = FindFirstObjectByType<SystemTravelHudController>(FindObjectsInactive.Include);
+                    var step = _travelHud?.TutorialStepRect;
+                    if (step != null && step.gameObject.activeInHierarchy)
+                    {
+                        PointAtBounds(step.TransformPoint(step.rect.min), step.TransformPoint(step.rect.max), "Нажмите для пошагового боя");
+                        return;
+                    }
+                    break;
+            }
+        }
+        else if (_path.Step == StartingPathStep.CollectTrainingLoot && _path.CurrentStory.Cue == default)
+        {
+            if (_drops == null) _drops = FindFirstObjectByType<SystemSpaceLootViewController>();
+            var drop = _drops != null ? _drops.TrainingDrop(_path) : null;
+            var camera = _systemCamera.TargetCamera;
+            if (drop != null && camera != null)
+            {
+                Vector3 point = camera.WorldToScreenPoint(drop.transform.position);
+                if (!_framedDrop && (point.x < Screen.width * .1f || point.x > Screen.width * .9f ||
+                    point.y < Screen.height * .25f || point.y > Screen.height * .8f))
+                    _framedDrop = _systemCamera.FocusOnLoot(drop.LootId);
+                var layer = (RectTransform)transform;
+                var canvas = GetComponentInParent<Canvas>().rootCanvas;
+                var uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+                float radius = drop.GetComponent<SpriteRenderer>().bounds.extents.x;
+                Vector2 edge = camera.WorldToScreenPoint(drop.transform.position + camera.transform.right * radius);
+                float size = Mathf.Max(8f, Vector2.Distance(point, edge));
+                if (point.z > 0 && RectTransformUtility.ScreenPointToWorldPointInRectangle(layer,
+                        (Vector2)point - Vector2.one * size, uiCamera, out var min) &&
+                    RectTransformUtility.ScreenPointToWorldPointInRectangle(layer,
+                        (Vector2)point + Vector2.one * size, uiCamera, out var max))
+                {
+                    PointAtBounds(min, max, "Нажми дважды и запусти игру");
+                    return;
+                }
+            }
+        }
+        if (_trainingLabel != null)
+        {
+            _trainingArrow.PointToRect(null, null, null, null, Vector2.zero);
+            _trainingLabel = null;
+        }
+    }
+
+    private bool PointAtLink(TMP_Text rows, string id, string label)
+    {
+        if (rows == null || !rows.isActiveAndEnabled) return false;
+        if (rows.havePropertiesChanged) rows.ForceMeshUpdate();
+        var info = rows.textInfo;
+        for (int i = 0; i < info.linkCount; i++)
+        {
+            var link = info.linkInfo[i];
+            string key = link.GetLinkID();
+            if (id == null ? !key.StartsWith("weapon:", System.StringComparison.Ordinal) : key != id) continue;
+            if (link.linkTextLength == 0) continue;
+            int first = link.linkTextfirstCharacterIndex;
+            var a = info.characterInfo[first];
+            var b = info.characterInfo[first + link.linkTextLength - 1];
+            var line = info.lineInfo[a.lineNumber];
+            float right = b.lineNumber == a.lineNumber ? b.xAdvance : line.lineExtents.max.x;
+            PointAtBounds(rows.transform.TransformPoint(a.origin, info.lineInfo[b.lineNumber].descender, 0f),
+                rows.transform.TransformPoint(right, line.ascender, 0f), label);
+            return true;
+        }
+        return false;
+    }
+
+    private void PointAtBounds(Vector3 min, Vector3 max, string label)
+    {
+        var layer = (RectTransform)transform;
+        if (_trainingAnchor == null)
+        {
+            _trainingAnchor = ResearchPanelUi2A.Rect(layer, "TrainingHintBounds");
+            _trainingAnchor.anchorMin = _trainingAnchor.anchorMax = _trainingAnchor.pivot = Vector2.one * .5f;
+            _trainingArrow = new TutorialTargetArrow2A(layer, _body);
+        }
+        Vector2 a = layer.InverseTransformPoint(min);
+        Vector2 b = layer.InverseTransformPoint(max);
+        _trainingAnchor.localPosition = (a + b) * .5f;
+        _trainingAnchor.sizeDelta = b - a + Vector2.one * 12f;
+        if (_trainingLabel != label)
+        {
+            _trainingArrow.PointToRect(null, null, null, null, Vector2.zero);
+            _trainingArrow.PointToRect(_trainingAnchor, layer, layer, label, Vector2.down);
+            _trainingLabel = label;
+        }
+        _trainingArrow.RefreshPosition();
+    }
 
     private void OnDestroy()
     {
@@ -91,8 +219,8 @@ public sealed class StartingPathStoryView : MonoBehaviour
     private static bool IsFirstJumpDialog(StartingPathStoryCue cue) =>
         cue is StartingPathStoryCue.FirstJump or StartingPathStoryCue.TradePlanets;
 
-    private static bool IsReconCaption(StartingPathStoryCue cue) =>
-        cue is StartingPathStoryCue.ReconObject or StartingPathStoryCue.ReconReturnFlight;
+    private static bool IsTopCaption(StartingPathStoryCue cue) =>
+        cue is StartingPathStoryCue.ReconObject or StartingPathStoryCue.ReconReturnFlight or StartingPathStoryCue.TrainingApproach or StartingPathStoryCue.TrainingShieldDown;
 
     private void Refresh()
     {
@@ -135,7 +263,7 @@ public sealed class StartingPathStoryView : MonoBehaviour
         bool caption = StartingPathStoryText.IsCaption(current.Cue);
         if (_cardArea != _safe.rect.size || _textScale != UiReadability2A.Percent)
             FitCard(caption);
-        if (IsReconCaption(current.Cue))
+        if (IsTopCaption(current.Cue))
         {
             float top = -_safe.rect.height * .14f;
             if (_topHud != null)
@@ -179,6 +307,8 @@ public sealed class StartingPathStoryView : MonoBehaviour
     {
         _openedAt = Time.unscaledTime;
         bool caption = StartingPathStoryText.IsCaption(_shown.Cue);
+        if (_shown.Cue is StartingPathStoryCue.TrainingActivated or StartingPathStoryCue.TrainingStepAdvice or
+            StartingPathStoryCue.TrainingVictory or StartingPathStoryCue.TrophyRecovered) _gameTime?.SetPaused(true);
         bool awakening = _shown.Cue == StartingPathStoryCue.Awakening;
         if (_shown.Cue == StartingPathStoryCue.AfterOpeningJournal && _path.Step == StartingPathStep.WakeUp)
             _gameTime?.SetPaused(true);
@@ -202,8 +332,6 @@ public sealed class StartingPathStoryView : MonoBehaviour
         _card.gameObject.SetActive(!showMemory);
         _next.gameObject.SetActive(!caption);
         string body = line.Body;
-        if (_shown.Cue == StartingPathStoryCue.TrophyRecovered && _shown.Page == 2 && !_path.StoryShipDamaged)
-            body = "Корабль цел. И теперь у меня есть трофеи. Интересно, насколько более мощным я смогу его сделать?";
         _speaker.SetText(line.Speaker);
         _speaker.gameObject.SetActive(!string.IsNullOrEmpty(line.Speaker));
         _body.SetText(body);
@@ -219,8 +347,8 @@ public sealed class StartingPathStoryView : MonoBehaviour
         _textScale = UiReadability2A.Percent;
         if (_cardArea.x <= 0f || _cardArea.y <= 0f) return;
 
-        bool reconCaption = IsReconCaption(_shown.Cue);
-        float width = _cardArea.x * (reconCaption ? .76f : .88f);
+        bool topCaption = IsTopCaption(_shown.Cue);
+        float width = _cardArea.x * (topCaption ? .76f : .88f);
         float padding = Mathf.Min(CardPadding, width * .06f);
         float contentWidth = width - 2f * padding;
         float maxHeight = _cardArea.y * .90f;
@@ -234,7 +362,7 @@ public sealed class StartingPathStoryView : MonoBehaviour
             1f, Mathf.Max(1f, maxHeight - reservedHeight));
 
         var card = _card.rectTransform;
-        if (reconCaption)
+        if (topCaption)
         {
             card.anchorMin = card.anchorMax = new Vector2(.45f, 1f);
             card.pivot = new Vector2(.5f, 1f);
@@ -274,10 +402,10 @@ public sealed class StartingPathStoryView : MonoBehaviour
             _path.Step == StartingPathStep.WakeUp && _path.CurrentStory == _shown;
         bool showNext = finish && _shown.Cue is (StartingPathStoryCue.FlightPracticeComplete or
             StartingPathStoryCue.FirstSignal or StartingPathStoryCue.StationSighted);
-        bool openReconBoard = finish && _shown.Cue == StartingPathStoryCue.TradeProfit &&
+        bool openTutorialBoard = finish && _shown.Cue is (StartingPathStoryCue.TradeProfit or StartingPathStoryCue.TrainingBriefing) &&
             _path.CurrentStory == _shown;
         _path.AdvanceStory(_shown.Cue, _shown.Page, finish);
-        if (openReconBoard)
+        if (openTutorialBoard)
             FindFirstObjectByType<PlanetController>(FindObjectsInactive.Include)?.OpenTutorialReconBoard();
         if (showNext) Refresh();
         if (!startPractice) return;

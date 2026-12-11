@@ -83,8 +83,8 @@ public class MissionScreenController : CustomMonoBehaviour
         }
         var firstDeliveryOffer = insideStation ? _startingPath.GetFirstDeliveryOffer() : null;
         if (firstDeliveryOffer != null) visible.Add(firstDeliveryOffer);
-        var reconOffer = insideStation ? null : _startingPath.GetReconOffer();
-        if (reconOffer != null) visible.Add(reconOffer);
+        var tutorialReconOffer = insideStation ? null : (_startingPath.GetReconOffer() ?? _startingPath.GetTrainingOffer());
+        if (tutorialReconOffer != null) visible.Add(tutorialReconOffer);
 
         foreach (MissionInstanceData mission in _missionService.GetActiveMissions())
         {
@@ -105,7 +105,7 @@ public class MissionScreenController : CustomMonoBehaviour
             visible.Remove(tutorialReward);
             visible.Insert(0, tutorialReward);
         }
-        else if (reconOffer == null && !insideStation && system != null)
+        else if (tutorialReconOffer == null && !insideStation && system != null)
         {
             MissionInstanceData offer = _governmentMissionService
                 .GetOrCreateGovernmentOffer(system, planet)?.OfferedMission;
@@ -122,7 +122,7 @@ public class MissionScreenController : CustomMonoBehaviour
             MissionCardView card = Instantiate(missionCardPrefab, missionListContent);
             bool selected = _selectedMission != null &&
                 _selectedMission.MissionRuntimeId == mission.MissionRuntimeId;
-            bool isTutorialOffer = mission == firstDeliveryOffer || mission == reconOffer;
+            bool isTutorialOffer = mission == firstDeliveryOffer || mission == tutorialReconOffer;
             card.Bind(mission, GetMissionIcon(mission.MissionType), _configService,
                 HandleMissionSelected, HandleOfferAccepted, HandleMissionDone, selected,
                 HandleMissionFly, offerActionLabel: isTutorialOffer ? FirstDeliveryAcceptLabel : null);
@@ -240,6 +240,13 @@ public class MissionScreenController : CustomMonoBehaviour
 
     private void HandleOfferAccepted(MissionInstanceData mission)
     {
+        if (_startingPath.IsTrainingMission(mission?.MissionRuntimeId))
+        {
+            if (!_startingPath.TryAcceptTraining(mission.MissionRuntimeId))
+                FindFirstObjectByType<SystemTransitionController2>(FindObjectsInactive.Include)
+                    ?.ShowMessage("Проверьте установленное орудие, радар, сканер и список миссий.", this);
+            return;
+        }
         if (_startingPath.IsReconMission(mission?.MissionRuntimeId))
         {
             if (!_startingPath.TryAcceptRecon(mission.MissionRuntimeId))

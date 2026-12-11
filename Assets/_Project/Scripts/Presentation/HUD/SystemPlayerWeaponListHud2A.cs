@@ -271,6 +271,12 @@ public sealed class SystemPlayerWeaponListHud2A :
         RefreshCollapsedState();
     }
 
+    internal TMP_Text TrainingRows()
+    {
+        if (isCollapsed) ToggleCollapsed();
+        return rowsText;
+    }
+
     private void ToggleCollapsed()
     {
         isCollapsed = !isCollapsed;

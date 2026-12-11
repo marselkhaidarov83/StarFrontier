@@ -207,12 +207,19 @@ public partial class MissionService : CustomService, IMissionService
         return "None";
     }
 
+    private static bool IsDroneSurvey(MissionInstanceData mission) =>
+        StartingPathService.IsTrainingDroneId(mission.MissionRuntimeId) &&
+        mission.TrainingReconObjectId == mission.MissionRuntimeId && mission.Objective?.RequiredAmount == 2;
+
     private bool CanAcceptReconTarget(MissionInstanceData mission)
     {
         var state = _gameSessionService.State;
         if (string.IsNullOrEmpty(mission.TrainingReconObjectId))
             return ReconMissionTargetSelector.IsEnemy(state.Galaxy, mission.TargetSystemId);
-        return state.Player.StartingPath?.ReconId == mission.MissionRuntimeId &&
+        var path = state.Player.StartingPath;
+        bool training = IsDroneSurvey(mission) && path?.Step == StartingPathStep.AcceptTraining &&
+            path.TrainingNpcId == mission.MissionRuntimeId;
+        return (training || path?.ReconId == mission.MissionRuntimeId) &&
             state.Player.CurrentSystemId == mission.SourceSystemId && mission.SourceSystemId == mission.TargetSystemId &&
             state.Player.CurrentPlanetId == mission.SourcePlanetId;
     }
@@ -260,7 +267,7 @@ public partial class MissionService : CustomService, IMissionService
             reason = "ConditionsNotMet";
             return Reject("Complete", mission, reason);
         }
-        if (mission.MissionType == MissionType.Recon &&
+        if (mission.MissionType == MissionType.Recon && !IsDroneSurvey(mission) &&
             (mission.SourceSystemId != _gameSessionService.State.Player?.CurrentSystemId ||
              mission.SourcePlanetId != _gameSessionService.State.Player?.CurrentPlanetId))
         {
@@ -580,9 +587,15 @@ public partial class MissionService : CustomService, IMissionService
             if (!string.IsNullOrEmpty(mission.TrainingReconObjectId))
             {
                 var path = player.StartingPath;
-                if (path == null || path.ReconId != mission.MissionRuntimeId || !path.ReconFlightStarted ||
+                bool drone = IsDroneSurvey(mission);
+                if (path == null || objective.CurrentAmount != 0) continue;
+                bool started = drone
+                    ? path.Step == StartingPathStep.TrainingCombat && path.TrainingNpcId == mission.MissionRuntimeId &&
+                        path.TrainingFlightStarted
+                    : path.ReconId == mission.MissionRuntimeId && path.ReconFlightStarted;
+                if (!started ||
                     !_npcs.TryGetNpc(mission.TrainingReconObjectId, out var item) ||
-                    !item.IsTraining || item.TrainingCombatant || !item.IsAvailableForCombat() ||
+                    !item.IsTraining || item.TrainingCombatant != drone || !item.IsAvailableForCombat() ||
                     item.CurrentSystemId != mission.TargetSystemId ||
                     !ReconMissionSurveyRules.IsWithinRadarRange(playerPosition, item.CurrentPosition, range))
                     continue;

@@ -100,6 +100,12 @@ public static class MissionUiText
                 return "Летите на планету " + PlanetName(config, mission.TargetPlanetId) +
                        " системы " + SystemName(config, mission.TargetSystemId) + ".";
             case MissionType.Recon:
+                if (StartingPathService.IsTrainingDroneId(mission.TrainingReconObjectId) &&
+                    player != null && player.CurrentSystemId != mission.TargetSystemId)
+                    return "Вернитесь в систему «" + SystemName(config, mission.TargetSystemId) + "».";
+                if (StartingPathService.IsTrainingDroneId(mission.TrainingReconObjectId))
+                    return mission.Objective?.CurrentAmount > 0 ? "Уничтожьте учебный беспилотник." :
+                        "Подлетите к учебному беспилотнику на дальность радара.";
                 if (!string.IsNullOrEmpty(mission.TrainingReconObjectId))
                     return "Приблизьтесь к неизвестному аппарату для сканирования.";
                 if (IsReconSurveying(mission, player))

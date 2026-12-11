@@ -206,7 +206,7 @@ public sealed class StartingPathUi : MonoBehaviour
 
     private bool IsTopFlightPrompt() =>
         !_inStation && (_restoreRangerRoute || _rangerApproach ||
-            _displayedStep is StartingPathStep.FirstDelivery or StartingPathStep.BuyTradeCargo or StartingPathStep.Recon ||
+            _displayedStep is StartingPathStep.FirstDelivery or StartingPathStep.BuyTradeCargo or StartingPathStep.Recon or StartingPathStep.TrainingCombat ||
             StartingPathState.IsFlightPractice(_displayedStep));
 
     private void RestoreRangerRoute()
@@ -244,6 +244,8 @@ public sealed class StartingPathUi : MonoBehaviour
                         StartingPathStep.InstallWeapon ||
                     (step == StartingPathStep.FirstDelivery && !_path.ShouldGuideFirstDeliveryInSpace));
         visible = visible && _path.CurrentStory.Cue == default && step != StartingPathStep.SellTradeCargo &&
+            !_path.IsAwaitingTrainingAcceptance && step != StartingPathStep.CollectTrainingLoot &&
+            !_path.IsTrainingReturn && (step != StartingPathStep.TrainingCombat || (!_inStation && _path.ShowFightPrompt)) &&
             !_path.IsAwaitingReconAcceptance && !_path.ShouldHighlightReconTakeoff && !_path.ShouldGuideReconInSpace &&
             !_path.IsFlyingToReconObject && !_path.IsReconReturnInSpace && !_path.ShouldHighlightReconReward &&
             !(_inStation && (_path.ShouldHighlightTutorialMarket || _path.ShouldHighlightTutorialRefuel));
@@ -348,12 +350,8 @@ public sealed class StartingPathUi : MonoBehaviour
             ? "Тренировка остановлена, корабль и снаряжение сохранены. Вернитесь на планету для повтора. "
             : "Отчёт передан исследователям. На планете можно начать проверку боевой готовности. ") +
             "Нужно рабочее установленное орудие.",
-        StartingPathStep.TrainingCombat => _path.DroneShieldDown
-            ? "Щит беспилотника сбит. Продолжайте огонь и меняйте курс."
-            : "Вылетите, выберите учебный беспилотник, назначьте орудие и войдите в дальность. Следите за щитом и корпусом.",
-        StartingPathStep.CollectTrainingLoot => "Беспилотник уничтожен. Подлетите и соберите все четыре трофея захватом.",
-        StartingPathStep.ServiceShip => "Сядьте на «" + _path.TradeDestinationName +
-            "». Отремонтируйте корпус в ангаре и при необходимости заправьтесь на обратный рейс. Щит сам не восстанавливается.",
+        StartingPathStep.TrainingCombat => "Уничтожь его",
+        StartingPathStep.ServiceShip => "Отремонтируйте корпус в ангаре и при необходимости заправьтесь на обратный рейс. Щит сам не восстанавливается.",
         StartingPathStep.SellTrainingLoot => "Продайте учебный трофей на рынке. Подойдут запасные части или трофейное орудие.",
         StartingPathStep.BuyUpgrade => "Сравните уровень, качество и характеристики. Купите совместимое оружие или модуль и оставьте запас на топливо.",
         StartingPathStep.InstallUpgrade => "Откройте ангар и установите купленное улучшение из трюма в подходящий слот.",
@@ -367,7 +365,6 @@ public sealed class StartingPathUi : MonoBehaviour
 
     private static string LaterButton(StartingPathStep step) => step switch
     {
-        StartingPathStep.AcceptTraining => "Начать тренировку",
         StartingPathStep.GalaxyBriefing => "Продолжить",
         StartingPathStep.ClaimSectorMap => "Получить карту",
         StartingPathStep.FreeFlightBriefing => "Начать свободную игру",

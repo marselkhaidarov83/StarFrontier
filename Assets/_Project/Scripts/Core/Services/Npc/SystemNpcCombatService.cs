@@ -422,14 +422,16 @@ public sealed partial class SystemNpcCombatService : CustomService, ISystemNpcCo
             return false;
         }
 
-        WeaponRuntimeStats weaponStats = weaponConfig.RollRuntimeStats(
-            BuildWeaponRollSeed(
-                "npc",
-                shooter.RuntimeNpcId,
-                target.TargetType.ToString(),
-                target.TargetNpcId,
-                weaponRuntime.WeaponConfigId,
-                quantTick.ToString()));
+        WeaponRuntimeStats weaponStats = shooter.IsTraining && shooter.TrainingCombatant
+            ? weaponRuntime.RolledStats
+            : weaponConfig.RollRuntimeStats(
+                BuildWeaponRollSeed(
+                    "npc",
+                    shooter.RuntimeNpcId,
+                    target.TargetType.ToString(),
+                    target.TargetNpcId,
+                    weaponRuntime.WeaponConfigId,
+                    quantTick.ToString()));
 
         float distanceAtTickStart = Vector3.Distance(
             shooter.CurrentPosition,

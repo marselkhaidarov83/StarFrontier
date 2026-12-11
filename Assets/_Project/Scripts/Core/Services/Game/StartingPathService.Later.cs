@@ -127,7 +127,7 @@ public sealed partial class StartingPathService
     public bool ShouldHighlightTutorialRefuel => Step == StartingPathStep.RefuelForFirstJump && AtTradeOrigin &&
         CurrentStory.Cue == default && Progress.SeenStory?.Contains(StartingPathStoryCue.TradeFuelAdvice) == true;
     public bool IsTutorialPlanetTakeoffLocked =>
-        (Step == StartingPathStep.RefuelForFirstJump && AtTradeOrigin) || IsAwaitingReconAcceptance;
+        (Step == StartingPathStep.RefuelForFirstJump && AtTradeOrigin) || IsAwaitingReconAcceptance || IsAwaitingTrainingAcceptance;
     public bool ShouldHighlightTutorialPlanetTakeoff => Step == StartingPathStep.OpenTradeGalaxyMap && AtTradeOrigin;
     public bool ShouldRestoreTutorialRefuel => (ShouldHighlightTutorialRefuel || ShouldHighlightTutorialPlanetTakeoff) &&
         Progress.TutorialRefuelOpened;
@@ -161,6 +161,7 @@ public sealed partial class StartingPathService
             if (evt.DestinationType != TravelDestinationType.SystemExit || evt.TargetSystemId != TutorialTradeSystemId)
                 ObserveTradeJumpInterrupted();
         });
+        _events.Subscribe<SystemNpcDamagedEvent>(OnTrainingDroneDamaged);
         _events.Subscribe<SystemNpcDestroyedEvent>(OnTrainingNpcDestroyed);
         _events.Subscribe<StationVisitChangedEvent>(OnReturnToBase);
         _events.Subscribe<FuelChangedEvent>(_ => ReconcileFirstJumpRefuel());
@@ -217,14 +218,12 @@ public sealed partial class StartingPathService
     }
     public bool HasLandedAction => Step switch
     {
-        StartingPathStep.AcceptTraining => AtTradeDestination,
         StartingPathStep.GalaxyBriefing or StartingPathStep.ClaimSectorMap or StartingPathStep.FreeFlightBriefing => IsAtStartingBase,
         _ => false
     };
 
     public bool ConfirmLaterStep() => Step switch
     {
-        StartingPathStep.AcceptTraining => BeginTraining(),
         StartingPathStep.GalaxyBriefing => AdvanceAtBase(StartingPathStep.GalaxyBriefing, StartingPathStep.ClaimSectorMap),
         StartingPathStep.ClaimSectorMap => GrantSectorMap(),
         StartingPathStep.FreeFlightBriefing => AdvanceAtBase(StartingPathStep.FreeFlightBriefing, StartingPathStep.Completed),
@@ -357,19 +356,22 @@ public sealed partial class StartingPathService
             Progress.TradeRevenue = total;
             SetStep(StartingPathStep.TradeEpisodeComplete, save: false);
         }
-        else if (!buy && Step == StartingPathStep.SellTrainingLoot && AtTradeDestination &&
+        else if (!buy && Step == StartingPathStep.SellTrainingLoot && AtServicePlanet &&
             itemId == Tutorial.FirstDeliveryCargo?.Id)
             SetStep(StartingPathStep.BuyUpgrade, save: false);
     }
 
-    public bool IsShoppingForUpgrade => Step == StartingPathStep.BuyUpgrade && AtTradeDestination;
+    private bool AtServicePlanet => !string.IsNullOrEmpty(Player?.CurrentPlanetId) &&
+        Player.CurrentSystemId == TradeSystem?.Id && _config.GetPlanetConfigById(Player.CurrentPlanetId)?.IsInhabited == true;
+
+    public bool IsShoppingForUpgrade => Step == StartingPathStep.BuyUpgrade && AtServicePlanet;
 
     public bool CanBuyTutorialUpgrade(int price) =>
         !IsShoppingForUpgrade || price + ReturnFuelReserve() <= Player.Credits;
 
     public void ObserveEquipmentTrade(SystemNpcWeaponRuntimeState equipment, bool buy, bool warehouse)
     {
-        if (warehouse || !AtTradeDestination || equipment == null) return;
+        if (warehouse || !AtServicePlanet || equipment == null) return;
         if (!buy && Step == StartingPathStep.SellTrainingLoot && equipment.InstanceId == TrophyId(1))
             SetStep(StartingPathStep.BuyUpgrade, save: false);
         if (!buy && Step == StartingPathStep.InstallUpgrade && equipment.InstanceId == Progress.UpgradeInstanceId)

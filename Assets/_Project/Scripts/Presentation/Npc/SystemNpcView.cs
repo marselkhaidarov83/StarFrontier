@@ -81,11 +81,13 @@ public sealed class SystemNpcView : CustomMonoBehaviour, IPointerClickHandler
 
     internal void TraceReconView(string action)
     {
-        if (!StartingPathService.IsReconApparatusId(runtimeNpcId)) return;
+        bool drone = StartingPathService.IsTrainingDroneId(runtimeNpcId);
+        if (!drone && !StartingPathService.IsReconApparatusId(runtimeNpcId)) return;
+        string tag = drone ? "E06Drone" : "E05Apparatus";
         bool runtimePresent = _runtimeService != null && _runtimeService.TryGetNpc(runtimeNpcId, out _);
         string sprite = spriteRenderer != null && spriteRenderer.sprite != null
             ? spriteRenderer.sprite.name : "<missing>";
-        Debug.Log($"[E05Apparatus] {action} id={runtimeNpcId} scene={gameObject.scene.name} " +
+        Debug.Log($"[{tag}] {action} id={runtimeNpcId} scene={gameObject.scene.name} " +
             $"system={GetCurrentSystemId()} instance={GetInstanceID()} position={transform.position} " +
             $"activeSelf={gameObject.activeSelf} activeInHierarchy={gameObject.activeInHierarchy} " +
             $"sprite={sprite} rendererEnabled={(spriteRenderer != null && spriteRenderer.enabled)} " +

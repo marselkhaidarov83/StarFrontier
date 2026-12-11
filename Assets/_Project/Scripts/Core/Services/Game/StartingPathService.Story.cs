@@ -203,6 +203,18 @@ public sealed partial class StartingPathService
                 SetStep(StartingPathStep.AcceptRecon, save: false);
             if (cue == StartingPathStoryCue.FlightPracticeComplete)
                 RecordStory(StartingPathStoryCue.FirstSignal);
+            if (cue == StartingPathStoryCue.ReconReport && Step == StartingPathStep.AcceptTraining)
+                RecordStory(StartingPathStoryCue.TrainingBriefing);
+            if (cue == StartingPathStoryCue.TrainingActivated && Step == StartingPathStep.TrainingCombat)
+            {
+                var drone = EnsureTrainingObject(Progress.TrainingNpcId, true);
+                if (drone != null)
+                {
+                    drone.IsAggressiveToPlayer = true;
+                    drone.CurrentBehavior = SystemNpcBehaviorType.EngageEnemies;
+                }
+                Registry.Get<IGameTimeService>().SetPaused(true);
+            }
             if (cue == StartingPathStoryCue.FirstAssignment && GetFirstDeliveryOffer() != null)
                 _events.PublishSafely(new GovernmentEnteredEvent(), _ => { });
             if (cue == StartingPathStoryCue.FirstSignal &&
@@ -236,7 +248,7 @@ public sealed partial class StartingPathService
                 RecordStory(StartingPathStoryCue.MarketAdvice, save: true);
             if (Step == StartingPathStep.SellTradeCargo && AtTradeDestination && !Progress.TutorialTradeMarketOpened)
                 RecordStory(StartingPathStoryCue.TradeSaleArrival, save: true);
-            if ((Step is StartingPathStep.ServiceShip or StartingPathStep.SellTrainingLoot) && AtTradeDestination)
+            if ((Step is StartingPathStep.ServiceShip or StartingPathStep.SellTrainingLoot) && AtServicePlanet)
                 RecordStory(StartingPathStoryCue.ServiceAdvice, save: true);
         });
         _events.Subscribe<GalaxyEnteredEvent>(_ =>
@@ -319,7 +331,6 @@ public sealed partial class StartingPathService
             case StartingPathStep.AcceptTraining:
                 if (previous != StartingPathStep.TrainingCombat) RecordStory(StartingPathStoryCue.ReconReport);
                 break;
-            case StartingPathStep.TrainingCombat: RecordStory(StartingPathStoryCue.TrainingBriefing); break;
             case StartingPathStep.CollectTrainingLoot: RecordStory(StartingPathStoryCue.TrainingVictory); break;
             case StartingPathStep.ServiceShip: RecordStory(StartingPathStoryCue.TrophyRecovered); break;
             case StartingPathStep.SellTrainingLoot: RecordStory(StartingPathStoryCue.ServiceAdvice); break;
