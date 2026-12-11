@@ -1,4 +1,4 @@
-// STAR FRONTIER — TD-025 / Balance generator v1.2 / Block00 v1.00 / Block01 v1.77
+// STAR FRONTIER — TD-025 / Balance generator v1.3 / Block00 v1.00 / Block01 v1.77
 // Editor only. No external Excel package, no runtime dependency.
 using System;
 using System.Collections.Generic;
@@ -124,7 +124,14 @@ public static class BalanceBlockAssetGenerator
     static GitResult Git(params string[] args)
     {
         // Arguments here are constants/SHA only (no workbook input).
-        var start=new ProcessStartInfo("git", string.Join(" ",args)){WorkingDirectory=Project,UseShellExecute=false,RedirectStandardOutput=true,RedirectStandardError=true,CreateNoWindow=true};
+        // Git -z returns raw UTF-8 paths, including Cyrillic names. Do not
+        // decode them using the Unity Editor process locale.
+        var start=new ProcessStartInfo("git", string.Join(" ",args)){
+            WorkingDirectory=Project,UseShellExecute=false,
+            RedirectStandardOutput=true,RedirectStandardError=true,CreateNoWindow=true,
+            StandardOutputEncoding=new UTF8Encoding(false,true),
+            StandardErrorEncoding=new UTF8Encoding(false)
+        };
         using(var p=Process.Start(start)) {
             var stdout=p.StandardOutput.ReadToEndAsync(); var stderr=p.StandardError.ReadToEndAsync();
             if(!p.WaitForExit(30000)){p.Kill();throw new Exception("git timeout");}
@@ -176,7 +183,12 @@ public static class BalanceBlockAssetGenerator
             foreach(var row in rows) try {
                 string path=row.Need("assetPath"), type=row.Need("Тип конфига"); CheckPath(path);
                 if(!seen.Add(path)||!types.ContainsKey(type)||row.Need("operation")!="KEEP_EXISTING"||row.Need("sourceCommit")!=Baseline) throw new Exception("Invalid/duplicate protected row "+path);
-                if(!baselinePaths.Contains(path)||!baselinePaths.Contains(path+".meta")||changed.Contains(path)||changed.Contains(path+".meta")) report.Error("Block00 differs from baseline: "+path);
+                foreach(var protectedPath in new[]{path,path+".meta"}) {
+                    if(!baselinePaths.Contains(protectedPath))
+                        report.Error("Block00 path absent from baseline git tree: "+protectedPath);
+                    if(changed.Contains(protectedPath))
+                        report.Error("Block00 local git diff against baseline: "+protectedPath);
+                }
                 Capture(path,snapshot);
                 var obj=AssetDatabase.LoadMainAssetAtPath(path); if(obj==null||obj.GetType().Name!=type) throw new Exception("Missing/wrong type "+path+" expected "+type);
                 if(EditorUtility.IsDirty(obj)) report.Error("Unsaved protected asset: "+path);
