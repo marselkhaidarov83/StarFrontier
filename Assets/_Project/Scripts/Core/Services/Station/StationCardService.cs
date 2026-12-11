@@ -37,7 +37,7 @@ public sealed class StationCardService : IStationCardService
         var system = state.Galaxy?.Systems?.Find(x => x != null && x.SystemId == systemId);
         var config = _resolve(systemId)?.Station;
         if (system == null || config == null) return null;
-        int galaxyLevel = Math.Max(1, Math.Min(10, state.Galaxy.Sectors?.Count(x => x != null && x.IsUnlocked) ?? 1));
+        int galaxyLevel = state.Galaxy.GalaxyLevel;
         return new StationCardSnapshot { SystemId = systemId, Config = config, Station = station,
             Damage = system.InfrastructureDamage, HasEnemies = _enemies?.Invoke(systemId) == true,
             IsCaptured = system.SystemStatus == StarSystemStatus.Captured,

@@ -19,6 +19,26 @@ public sealed partial class StartingPathService
     public string TradeDestinationName => Tutorial?.TradeDestination?.DisplayName ?? string.Empty;
     public string TradeSystemName => TradeSystem?.DisplayName ?? string.Empty;
     public string TutorialTradeSystemId => TradeSystem?.Id;
+    private bool ReturningToBase => Step == StartingPathStep.ReturnToBase && CurrentStory.Cue == default;
+    public bool GuideReturnTakeoff => ReturningToBase && Player.IsOnPlanet();
+    private bool ReturningInSpace => ReturningToBase && !Player.IsOnPlanet() && string.IsNullOrEmpty(Player.CurrentStationId);
+    public bool GuideReturnGalaxy => ReturningInSpace && Player.CurrentSystemId != Progress.StationSystemId;
+    public string GuidedGalaxySystemId => GuideReturnGalaxy ? Progress.StationSystemId :
+        ShouldGuideTradeGalaxy ? TutorialTradeSystemId : null;
+    public bool IsReturnFlight
+    {
+        get
+        {
+            if (!ReturningInSpace || Registry.Get<ISystemTravelService>().State is not
+                { Status: SystemTravelStatus.Flying, Destination: { } target }) return false;
+            return Player.CurrentSystemId == Progress.StationSystemId
+                ? target.Type == TravelDestinationType.Station && target.StationId == RangerStationId
+                : target.Type == TravelDestinationType.SystemExit;
+        }
+    }
+    public bool GuideReturnStation => ReturningInSpace && Player.CurrentSystemId == Progress.StationSystemId && !IsReturnFlight;
+    public bool GuideSystemList => ShouldGuideTradePlanets || GuideReturnStation;
+
     public string TutorialTradePlanetId => Tutorial?.TradeDestination?.Id;
     public bool IsTutorialTradeGalaxy => Step == StartingPathStep.TradeJump && Player.CurrentSystemId == Progress.StationSystemId;
     public bool TutorialTradeSystemSelected => IsTutorialTradeGalaxy && Progress.TutorialTradeSystemSelected;
@@ -83,8 +103,9 @@ public sealed partial class StartingPathService
         ? Progress.TradeCommodityId
         : Progress?.TradeQuantity > 0 ? "item_ore_01" : Tutorial?.TradeCommodity?.Id;
     public string CommodityName => _config.GetItemConfigById(TutorialCommodityId)?.DisplayName ?? string.Empty;
-    public bool CanShopForTutorialFood => Step == StartingPathStep.BuyTradeCargo && AtTradeOrigin &&
-        Progress.SeenStory?.Contains(StartingPathStoryCue.MarketAdvice) == true;
+    private bool MarketAdviceSeen => Progress.SeenStory?.Contains(StartingPathStoryCue.MarketAdvice) == true;
+    private bool TradeFuelAdviceSeen => Progress.SeenStory?.Contains(StartingPathStoryCue.TradeFuelAdvice) == true;
+    public bool CanShopForTutorialFood => Step == StartingPathStep.BuyTradeCargo && AtTradeOrigin && MarketAdviceSeen;
     public bool ShouldHighlightTutorialMarket => CanShopForTutorialFood && CurrentStory.Cue == default;
     public bool ShouldRestoreTutorialMarket => ShouldHighlightTutorialMarket && Progress.TutorialMarketOpened;
     public bool ShouldRestoreTutorialGoodsFilter => ShouldRestoreTutorialMarket && Progress.TutorialMarketGoodsSelected;
@@ -125,7 +146,7 @@ public sealed partial class StartingPathService
     }
 
     public bool ShouldHighlightTutorialRefuel => Step == StartingPathStep.RefuelForFirstJump && AtTradeOrigin &&
-        CurrentStory.Cue == default && Progress.SeenStory?.Contains(StartingPathStoryCue.TradeFuelAdvice) == true;
+        CurrentStory.Cue == default && TradeFuelAdviceSeen;
     public bool IsTutorialPlanetTakeoffLocked =>
         (Step == StartingPathStep.RefuelForFirstJump && AtTradeOrigin) || IsAwaitingReconAcceptance || IsAwaitingTrainingAcceptance;
     public bool ShouldHighlightTutorialPlanetTakeoff => Step == StartingPathStep.OpenTradeGalaxyMap && AtTradeOrigin;
@@ -142,11 +163,11 @@ public sealed partial class StartingPathService
 
     public bool IsPlanetMarketLocked => Step != StartingPathStep.None &&
         (AreSystemMapActionsLocked || Step is StartingPathStep.FirstDelivery or StartingPathStep.FirstDeliveryCompleted ||
-            (Step == StartingPathStep.BuyTradeCargo && !CanShopForTutorialFood));
+            (Step == StartingPathStep.BuyTradeCargo && !MarketAdviceSeen));
     public bool IsPlanetRefuelLocked => Step != StartingPathStep.None &&
         (AreSystemMapActionsLocked || Step is StartingPathStep.FirstDelivery or StartingPathStep.FirstDeliveryCompleted or
             StartingPathStep.BuyTradeCargo ||
-            (Step == StartingPathStep.RefuelForFirstJump && !ShouldHighlightTutorialRefuel));
+            (Step == StartingPathStep.RefuelForFirstJump && !TradeFuelAdviceSeen));
     public int JumpFuelRequired => Tutorial?.TradeRoute != null && Progress != null
         ? Tutorial.TradeRoute.GetFuelCost(_session.State.Galaxy) : 0;
     public bool DroneShieldDown => Progress?.TrainingShieldDown == true;
@@ -216,20 +237,6 @@ public sealed partial class StartingPathService
                 (step >= (int)StartingPathStep.BuyTradeCargo && step <= (int)StartingPathStep.FreeFlightBriefing);
         }
     }
-    public bool HasLandedAction => Step switch
-    {
-        StartingPathStep.GalaxyBriefing or StartingPathStep.ClaimSectorMap or StartingPathStep.FreeFlightBriefing => IsAtStartingBase,
-        _ => false
-    };
-
-    public bool ConfirmLaterStep() => Step switch
-    {
-        StartingPathStep.GalaxyBriefing => AdvanceAtBase(StartingPathStep.GalaxyBriefing, StartingPathStep.ClaimSectorMap),
-        StartingPathStep.ClaimSectorMap => GrantSectorMap(),
-        StartingPathStep.FreeFlightBriefing => AdvanceAtBase(StartingPathStep.FreeFlightBriefing, StartingPathStep.Completed),
-        _ => false
-    };
-
     private void AddOffer(MissionInstanceData mission)
     {
         var offers = new List<MissionInstanceData>(_missions.GetAvailableMissions()) { mission };
@@ -362,16 +369,19 @@ public sealed partial class StartingPathService
     }
 
     private bool AtServicePlanet => !string.IsNullOrEmpty(Player?.CurrentPlanetId) &&
-        Player.CurrentSystemId == TradeSystem?.Id && _config.GetPlanetConfigById(Player.CurrentPlanetId)?.IsInhabited == true;
+        _config.GetPlanetConfigById(Player.CurrentPlanetId)?.IsInhabited == true;
 
     public bool IsShoppingForUpgrade => Step == StartingPathStep.BuyUpgrade && AtServicePlanet;
+
+    public bool GuideUpgradeMarket => IsShoppingForUpgrade && CurrentStory.Cue == default;
+    public bool GuideUpgradeHangar => Step == StartingPathStep.InstallUpgrade && AtServicePlanet && CurrentStory.Cue == default;
 
     public bool CanBuyTutorialUpgrade(int price) =>
         !IsShoppingForUpgrade || price + ReturnFuelReserve() <= Player.Credits;
 
     public void ObserveEquipmentTrade(SystemNpcWeaponRuntimeState equipment, bool buy, bool warehouse)
     {
-        if (warehouse || !AtServicePlanet || equipment == null) return;
+        if (!AtServicePlanet || equipment == null) return;
         if (!buy && Step == StartingPathStep.SellTrainingLoot && equipment.InstanceId == TrophyId(1))
             SetStep(StartingPathStep.BuyUpgrade, save: false);
         if (!buy && Step == StartingPathStep.InstallUpgrade && equipment.InstanceId == Progress.UpgradeInstanceId)
@@ -387,43 +397,44 @@ public sealed partial class StartingPathService
         if (ship == null || item == null) return false;
         var profile = _config.GetAllyConfigById(ship.AllyConfigId);
         var hull = ShipLoadoutRules.SelectedHull(profile, ship);
-        if (!item.IsComponent)
-        {
-            int slots = ShipLoadoutRules.AvailableWeapons(profile, hull);
-            if (slots == 0 || _config.GetWeaponConfigById(item.WeaponConfigId) == null) return false;
-            for (int i = 0; i < slots; i++)
-            {
-                var old = ShipLoadoutRules.Weapon(ship, i);
-                if (old == null || old.CurrentDurability <= 0) return true;
-                var before = old.RolledStats;
-                var after = item.RolledStats;
-                if (after.Level > before.Level || after.Range > before.Range ||
-                    (long)after.Damage * Math.Max(1, after.ShotCount) > (long)before.Damage * Math.Max(1, before.ShotCount))
-                    return true;
-            }
+        if (item.IsComponent || item.CurrentDurability <= 0 || _config.GetWeaponConfigById(item.WeaponConfigId) == null)
             return false;
-        }
-
-        if (_config.GetItemConfigById(item.ComponentConfigId) is not ShipEquipmentConfig component ||
-            !ShipLoadoutRules.Supports(profile, component.Slot, hull)) return false;
-        var installed = ShipLoadoutRules.Component(ship, component.Slot);
-        if (installed == null || installed.CurrentDurability <= 0)
-            return component.Slot != ShipComponentSlot.FuelTank || item.GetComponentStats(component).FuelCapacity >= JumpFuelRequired;
-        var installedConfig = _config.GetItemConfigById(installed.ComponentConfigId) as ShipEquipmentConfig;
-        var oldStats = installed.GetComponentStats(installedConfig);
-        var newStats = item.GetComponentStats(component);
-        if (oldStats == null) return true;
-        return component.Slot switch
+        int slots = ShipLoadoutRules.AvailableWeapons(profile, hull);
+        bool occupied = false;
+        for (int i = 0; i < slots; i++)
         {
-            ShipComponentSlot.Engine => newStats.Speed > oldStats.Speed,
-            ShipComponentSlot.FuelTank => newStats.FuelCapacity > oldStats.FuelCapacity && newStats.FuelCapacity >= JumpFuelRequired,
-            ShipComponentSlot.Radar => newStats.RadarRange > oldStats.RadarRange,
-            ShipComponentSlot.Scanner => newStats.ScannerRange > oldStats.ScannerRange,
-            ShipComponentSlot.RepairDroid => newStats.RepairPerCycle > oldStats.RepairPerCycle,
-            ShipComponentSlot.Grabber => newStats.Strength > oldStats.Strength || newStats.Range > oldStats.Range,
-            ShipComponentSlot.ShieldGenerator => newStats.ShieldCapacity > oldStats.ShieldCapacity,
-            _ => false
-        };
+            var old = ShipLoadoutRules.Weapon(ship, i);
+            if (old == null) continue;
+            occupied = true;
+            if (ImprovesWeapon(item, old)) return true;
+        }
+        return !occupied && slots > 0;
+    }
+
+    private static bool ImprovesWeapon(SystemNpcWeaponRuntimeState item, SystemNpcWeaponRuntimeState old)
+    {
+        var before = old.RolledStats;
+        var after = item.RolledStats;
+        return old.CurrentDurability <= 0 || after.Level > before.Level || after.Range > before.Range ||
+            (long)after.Damage * Math.Max(1, after.ShotCount) > (long)before.Damage * Math.Max(1, before.ShotCount);
+    }
+
+    public int UpgradeSlot(ShipRuntimeData ship, MarketRuntimeData market)
+    {
+        string id = Progress.UpgradeInstanceId;
+        var item = ship.CargoEquipment?.Find(entry => entry?.InstanceId == id) ??
+            market.PersonalEquipment?.Find(entry => entry?.InstanceId == id);
+        var profile = _config.GetAllyConfigById(ship.AllyConfigId);
+        int slots = ShipLoadoutRules.AvailableWeapons(profile, ShipLoadoutRules.SelectedHull(profile, ship));
+        int fallback = ShipLoadoutRules.FirstWeaponSlot;
+        for (int i = 0; i < slots; i++)
+        {
+            var old = ShipLoadoutRules.Weapon(ship, i);
+            if (old == null) continue;
+            fallback = ShipLoadoutRules.FirstWeaponSlot + i;
+            if (item != null && ImprovesWeapon(item, old)) break;
+        }
+        return fallback;
     }
 
     private void ObserveInstalledUpgrade()
@@ -442,42 +453,17 @@ public sealed partial class StartingPathService
             SetStep(StartingPathStep.GalaxyBriefing);
     }
 
-    private bool GrantSectorMap()
-    {
-        if (!IsAtStartingBase || Step != StartingPathStep.ClaimSectorMap) return false;
-        var galaxy = _session.State.Galaxy;
-        var configs = _config.GetAllSectors();
-        var first = configs.FirstOrDefault(sector => sector?.Order == 1);
-        var second = configs.FirstOrDefault(sector => sector?.Order == 2);
-        var runtime = galaxy.Sectors.Find(sector => sector?.SectorId == second?.Id);
-        var route = Tutorial.SecondSectorGateway;
-        var routeState = galaxy.Routes.Find(item => item?.RouteId == route?.Id);
-        var system = route?.GetOtherSystem(Progress.StationSystemId);
-        if (first?.Systems == null || second?.Systems == null || runtime == null || routeState == null ||
-            !second.Systems.Contains(system) || !galaxy.Sectors.Exists(sector => sector?.SectorId == first.Id && sector.IsUnlocked))
-            return false;
-        var security = Registry.Get<ISystemSecurityService>();
-        if (first.Systems.Any(item => item == null || !security.IsSystemSecured(item.Id))) return false;
+    public bool GuideSectorMap => Step == StartingPathStep.ClaimSectorMap &&
+        CurrentStory.Cue == default && Progress.SeenStory?.Contains(StartingPathStoryCue.SectorBriefing) == true;
 
-        bool shouldNotify = !runtime.IsUnlocked;
-        runtime.IsUnlocked = true;
-        foreach (var item in second.Systems)
-        {
-            var discovered = galaxy.Systems.Find(state => state?.SystemId == item?.Id);
-            if (discovered != null) discovered.IsDiscovered = true;
-        }
+    public bool SectorMapsAvailable => GuideSectorMap || Step == StartingPathStep.Completed ||
+        Step == StartingPathStep.FreeFlightBriefing || Step == StartingPathStep.None;
+
+    internal void OnSectorMapPurchased(int order)
+    {
+        if (order != 2 || !GuideSectorMap) return;
         Progress.SectorMapGranted = true;
         SetStep(StartingPathStep.FreeFlightBriefing, save: false);
-        try
-        {
-            Registry.Get<IRouteService>().UnlockRoute(route.Id);
-        }
-        finally
-        {
-            if (shouldNotify) _events.PublishSafely(new SectorUnlockedEvent(runtime.SectorId), _ => { });
-            RequestPathSave();
-        }
-        return true;
     }
 
     private void RequestPathSave() =>

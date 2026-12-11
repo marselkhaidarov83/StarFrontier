@@ -17,7 +17,7 @@ public sealed partial class PlanetMarketService
         if (offered.Count >= 3) return;
         var rules = profile.GetLevel(MarketLevel)?.Equipment;
         if (rules == null) return;
-        foreach (var rule in rules.Where(rule => rule?.Allied == true && ValidEquipmentRule(rule, MarketLevel))
+        foreach (var rule in rules.Where(rule => rule?.Allied == true && rule.Weapon != null && ValidEquipmentRule(rule, MarketLevel))
             .OrderBy(rule => rule.NewPrice).ThenBy(rule => rule.EquipmentId, StringComparer.Ordinal))
         {
             if (offered.Contains(rule.EquipmentId) || !path.CanBuyTutorialUpgrade(rule.NewPrice)) continue;

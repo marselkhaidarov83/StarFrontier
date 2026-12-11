@@ -1720,14 +1720,7 @@ public sealed class SystemNpcPopulationService : CustomService, ISystemNpcPopula
             return 1;
         }
 
-        int unlockedSectorCount =
-            _gameSessionService.State.Galaxy.Sectors.Count(
-                sector => sector != null && sector.IsUnlocked);
-
-        return Mathf.Clamp(
-            Mathf.Max(1, unlockedSectorCount),
-            1,
-            10);
+        return _gameSessionService.State.Galaxy.GalaxyLevel;
     }
 
     private static bool IsEnemyConfigAllowedForGalaxyLevel(

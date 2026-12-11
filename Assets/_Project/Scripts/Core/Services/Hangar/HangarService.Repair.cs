@@ -46,10 +46,17 @@ public partial class HangarService
                 RestoreHull(ship.InstalledHull);
             }
             RestoreHull(plan.StoredHull);
-            foreach (var item in plan.Equipment) item.CurrentDurability = item.MaximumDurability;
+            var shield = ShipLoadoutRules.Component(ship, ShipComponentSlot.ShieldGenerator);
+            bool repairedShield = shield != null && plan.Equipment.Contains(shield);
+            foreach (var item in plan.Equipment)
+            {
+                item.CurrentDurability = item.MaximumDurability;
+                item.ShieldDamageTaken = 0;
+            }
+            if (repairedShield) RefreshInstalledShield(ship);
             market.Revision++;
 
-            if (plan.RepairActiveHull)
+            if (plan.RepairActiveHull || repairedShield)
             {
                 PublishLoadoutEvent(new ShipRepairedEvent(ship.ShipId));
                 PublishLoadoutEvent(new ShipStatsChangedEvent(ship.ShipId));
@@ -166,6 +173,7 @@ public partial class HangarService
             var ship = GetActiveShipState();
             var market = _market.CurrentMarket;
             if (ship?.HasModularLoadout != true || market == null) return false;
+            bool activeShield = false;
             bool activeHull = slot == ShipLoadoutRules.HullSlot && string.IsNullOrEmpty(itemId);
             int before;
             int after;
@@ -184,11 +192,13 @@ public partial class HangarService
                 var item = SelectedEquipment(ship, market, slot, itemId, warehouse);
                 before = item?.CurrentDurability ?? 0;
                 if (!DamageEquipmentDurability(item)) return false;
+                activeShield = item == ShipLoadoutRules.Component(ship, ShipComponentSlot.ShieldGenerator);
+                if (activeShield) RefreshInstalledShield(ship);
                 after = item.CurrentDurability;
             }
 
             market.Revision++;
-            if (activeHull) PublishLoadoutEvent(new ShipStatsChangedEvent(ship.ShipId));
+            if (activeHull || activeShield) PublishLoadoutEvent(new ShipStatsChangedEvent(ship.ShipId));
             PublishLoadoutEvent(new MarketStateChangedEvent(market.SystemId, market.PlanetId));
             PublishLoadoutEvent(new SaveNeedEvent("hangar_debug_damage"));
             reason = $"Урон {before - after} ед. Прочность {before} → {after}.";
@@ -220,6 +230,8 @@ public partial class HangarService
                 return false;
             }
 
+            RefreshInstalledShield(ship);
+            PublishLoadoutEvent(new ShipStatsChangedEvent(ship.ShipId));
             if (market != null)
             {
                 market.Revision++;

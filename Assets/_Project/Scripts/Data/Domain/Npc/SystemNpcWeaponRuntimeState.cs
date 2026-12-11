@@ -13,6 +13,8 @@ public sealed class SystemNpcWeaponRuntimeState
     // The same cargo, trade and loot record carries typed ship components.
     public string ComponentConfigId;
     public int StoredFuel;
+    // Preserve exact field loss when shield capacity and durability have different scales.
+    public int ShieldDamageTaken;
     public ShipEquipmentRuntimeStats ComponentStats;
     public bool IsComponent => !string.IsNullOrEmpty(ComponentConfigId);
     public string EquipmentConfigId => IsComponent ? ComponentConfigId : WeaponConfigId;

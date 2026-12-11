@@ -57,6 +57,7 @@ public sealed class SpaceLootRuntimeState
                 ComponentConfigId = Equipment.ComponentConfigId,
                 ComponentStats = Equipment.ComponentStats?.Copy(),
                 StoredFuel = Equipment.StoredFuel,
+                ShieldDamageTaken = Equipment.ShieldDamageTaken,
                 SlotIndex = Equipment.SlotIndex,
                 WeaponConfigId = Equipment.WeaponConfigId,
                 HasLootOrigin = Equipment.HasLootOrigin,

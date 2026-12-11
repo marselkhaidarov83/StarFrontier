@@ -50,7 +50,7 @@ public enum StartingPathStoryCue
     TrainingActivated, TrainingShieldDown, TrainingVictory, TrainingAbort, TrophyRecovered,
     ServiceAdvice, UpgradeAdvice, UpgradeInstalled, ReturnBriefing, SectorBriefing, FreeFlight, AfterOpeningJournal,
     FlightPracticeComplete, ShipEquipped, FirstMissionList, TradeFuelAdvice, TradePlanets, TradeEpisodeEnding,
-    TradeSaleArrival, ReconDataReceived, ReconReturnFlight, TrainingApproach, TrainingStepAdvice
+    TradeSaleArrival, ReconDataReceived, ReconReturnFlight, TrainingApproach, TrainingStepAdvice, UpgradePurchased
 }
 
 [Serializable]

@@ -31,6 +31,37 @@ public sealed class MarketPanelView2A : MonoBehaviour
     public int MarketCardPoolCount => _marketCards.Count;
     public int OwnedCardPoolCount => _ownedCards.Count;
 
+    private RectTransform _upgradeCaption;
+
+    public void ShowUpgradeCaption(bool visible)
+    {
+        if (visible && _upgradeCaption == null)
+        {
+            _upgradeCaption = ResearchPanelUi2A.Popup(Header.transform, "UpgradeHint").rectTransform;
+            _upgradeCaption.anchorMin = new Vector2(.08f, 1f);
+            _upgradeCaption.anchorMax = new Vector2(.84f, 1f);
+            _upgradeCaption.offsetMin = new Vector2(0f, -100f);
+            _upgradeCaption.offsetMax = new Vector2(0f, -18f);
+            var label = ResearchPanelUi2A.Text(_upgradeCaption, _template, "Label", "Купите оружие получше");
+            ResearchPanelUi2A.Stretch(label.rectTransform);
+            StationPanelStyle2A.StylePopupBody(label, fitText: false);
+            label.margin = new Vector4(16f, 10f, 16f, 0f);
+        }
+        if (_upgradeCaption != null) _upgradeCaption.gameObject.SetActive(visible);
+    }
+
+    public void RefreshUpgradeFilter(MarketKindFilter2A kind)
+    {
+        var target = kind == MarketKindFilter2A.Weapons ? null : _kindButtons[(int)MarketKindFilter2A.Weapons];
+        _tutorialPurchaseHint ??= new TutorialTargetArrow2A(_screen, _template);
+        _tutorialPurchaseHint.PointTo(target, _screen, _kinds.viewport, "Выберите оружие", Vector2.down);
+        if (target == null) return;
+        LayoutRebuilder.ForceRebuildLayoutImmediate(_kindContent);
+        _kinds.StopMovement();
+        _kinds.horizontalNormalizedPosition = 1f;
+        _tutorialPurchaseHint.RefreshPosition();
+    }
+
     public void RefreshTutorialPurchase(bool active, MarketKindFilter2A kind, string foodId,
         IReadOnlyList<MarketCardData2A> offers, string selectedId, bool choosingQuantity)
     {

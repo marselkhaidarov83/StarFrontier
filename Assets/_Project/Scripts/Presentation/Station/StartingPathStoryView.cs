@@ -19,9 +19,11 @@ public sealed class StartingPathStoryView : MonoBehaviour
     private RawImage _awakeningImage;
     private Image _card;
     private Image _faction;
+    private RawImage _history;
     private TMP_Text _speaker;
     private TMP_Text _body;
     private Button _next;
+    private TMP_Text _nextLabel;
     private float _openedAt;
     private Rect _safePixels;
     private RectInt _screen;
@@ -65,15 +67,19 @@ public sealed class StartingPathStoryView : MonoBehaviour
         _card = ResearchPanelUi2A.Popup(_safe, "StoryCard");
         _faction = ResearchPanelUi2A.Picture(_card.transform, "FactionImage", Color.white);
         _faction.preserveAspect = true;
+        var shipRect = _faction.rectTransform;
+        shipRect.anchorMin = shipRect.anchorMax = shipRect.pivot = new Vector2(.5f, 1f);
+        _history = ResearchPanelUi2A.Rect(_card.transform, "HistoryScene").gameObject.AddComponent<RawImage>();
+        _history.raycastTarget = false;
+        _history.gameObject.SetActive(false);
         _speaker = ResearchPanelUi2A.Text(_card.transform, template, "Speaker", string.Empty);
+        StationPanelStyle2A.StylePopupBody(_speaker, fitText: false);
         _speaker.color = new Color(.50f, .88f, 1f);
-        _speaker.fontSizeMin = 30f;
-        _speaker.fontSize = _speaker.fontSizeMax = 42f;
         _body = ResearchPanelUi2A.Text(_card.transform, template, "Line", string.Empty);
         _body.richText = false;
-        StationPanelStyle2A.StylePopupBody(_body);
-        _next = ResearchPanelUi2A.Button(_card.transform, template, "NextStoryLine", "Далее", out var nextLabel);
-        StationPanelStyle2A.StyleStoryButtonLabel(nextLabel);
+        StationPanelStyle2A.StylePopupBody(_body, fitText: false);
+        _next = ResearchPanelUi2A.Button(_card.transform, template, "NextStoryLine", "Далее", out _nextLabel);
+        StationPanelStyle2A.StyleStoryButtonLabel(_nextLabel);
         _next.onClick.AddListener(Continue);
         _backdrop.gameObject.SetActive(false);
         _path.InitializeStory();
@@ -330,15 +336,34 @@ public sealed class StartingPathStoryView : MonoBehaviour
             FitAwakeningImage();
         }
         _card.gameObject.SetActive(!showMemory);
+        _nextLabel.SetText(_shown.Cue == StartingPathStoryCue.FreeFlight ? "Завершить обучение" : "Далее");
         _next.gameObject.SetActive(!caption);
         string body = line.Body;
         _speaker.SetText(line.Speaker);
         _speaker.gameObject.SetActive(!string.IsNullOrEmpty(line.Speaker));
         _body.SetText(body);
-        var illustration = string.IsNullOrEmpty(line.FactionImage) ? null : _path.StoryFactionImage(line.FactionImage);
+        var illustration = !string.IsNullOrEmpty(line.SpriteResource)
+            ? Resources.Load<Sprite>(line.SpriteResource)
+            : string.IsNullOrEmpty(line.FactionImage) ? null : _path.StoryFactionImage(line.FactionImage);
         _faction.sprite = illustration;
         _faction.gameObject.SetActive(illustration != null);
+        ShowHistory(line.History);
         FitCard(caption);
+    }
+
+    private void ShowHistory(StartingPathStoryText.HistoryScene scene)
+    {
+        int tile = (int)scene - 1;
+        if (tile >= 0 && _history.texture == null)
+            _history.texture = Resources.Load<Texture2D>("UI/starting_path_history");
+        bool visible = tile >= 0 && _history.texture != null;
+        _history.gameObject.SetActive(visible);
+        if (!visible) return;
+
+        // Atlas runs left to right from the top. Inset the UVs to avoid bleeding at the seams.
+        const float inset = .002f;
+        _history.uvRect = new Rect(tile % 2 * .5f + inset, (1 - tile / 2) * .5f + inset,
+            .5f - 2f * inset, .5f - 2f * inset);
     }
 
     private void FitCard(bool caption)
@@ -347,6 +372,9 @@ public sealed class StartingPathStoryView : MonoBehaviour
         _textScale = UiReadability2A.Percent;
         if (_cardArea.x <= 0f || _cardArea.y <= 0f) return;
 
+        bool factionCard = _faction.gameObject.activeSelf;
+        _speaker.fontStyle = factionCard ? FontStyles.Bold : FontStyles.Normal;
+
         bool topCaption = IsTopCaption(_shown.Cue);
         float width = _cardArea.x * (topCaption ? .76f : .88f);
         float padding = Mathf.Min(CardPadding, width * .06f);
@@ -354,12 +382,23 @@ public sealed class StartingPathStoryView : MonoBehaviour
         float maxHeight = _cardArea.y * .90f;
         float titleHeight = _speaker.gameObject.activeSelf
             ? Mathf.Ceil(_speaker.GetPreferredValues(_speaker.text, contentWidth, 0f).y) + RowGap : 0f;
-        float imageHeight = _faction.gameObject.activeSelf ? Mathf.Min(180f, maxHeight * .23f) + RowGap : 0f;
         float buttonHeight = caption ? 0f : Mathf.Min(88f, maxHeight * .23f);
         float footerHeight = caption ? 0f : buttonHeight + FooterGap;
-        float reservedHeight = 2f * padding + titleHeight + imageHeight + footerHeight;
+        float reservedHeight = 2f * padding + titleHeight + footerHeight;
         float bodyHeight = Mathf.Clamp(Mathf.Ceil(_body.GetPreferredValues(_body.text, contentWidth, 0f).y),
             1f, Mathf.Max(1f, maxHeight - reservedHeight));
+        float room = Mathf.Max(0f, maxHeight - reservedHeight - bodyHeight - RowGap);
+        float shipSize = factionCard ? Mathf.Min(360f, contentWidth, maxHeight * .34f, room) : 0f;
+        if (shipSize > 0f) reservedHeight += shipSize + RowGap;
+        float historyHeight = 0f;
+        float historyWidth = 0f;
+        if (_history.gameObject.activeSelf)
+        {
+            float aspect = (float)_history.texture.width / _history.texture.height;
+            historyHeight = Mathf.Min(contentWidth / aspect, room);
+            historyWidth = historyHeight * aspect;
+            if (historyHeight > 0f) reservedHeight += historyHeight + RowGap;
+        }
 
         var card = _card.rectTransform;
         if (topCaption)
@@ -376,21 +415,27 @@ public sealed class StartingPathStoryView : MonoBehaviour
         card.sizeDelta = new Vector2(width, reservedHeight + bodyHeight);
 
         float top = padding;
+        if (_history.gameObject.activeSelf)
+        {
+            ResearchPanelUi2A.Place(_history.rectTransform, (width - historyWidth) * .5f, top, historyWidth, historyHeight);
+            if (historyHeight > 0f) top += historyHeight + RowGap;
+        }
         if (titleHeight > 0f)
         {
             ResearchPanelUi2A.Place(_speaker.rectTransform, padding, top, contentWidth, titleHeight - RowGap);
             top += titleHeight;
         }
-        if (imageHeight > 0f)
+        if (factionCard)
         {
-            ResearchPanelUi2A.Place(_faction.rectTransform, padding, top, contentWidth, imageHeight - RowGap);
-            top += imageHeight;
+            _faction.rectTransform.anchoredPosition = new Vector2(0f, -top);
+            _faction.rectTransform.sizeDelta = new Vector2(shipSize, shipSize);
+            if (shipSize > 0f) top += shipSize + RowGap;
         }
         ResearchPanelUi2A.Place(_body.rectTransform, padding, top, contentWidth, bodyHeight);
         if (caption) return;
 
         top += bodyHeight + FooterGap;
-        float buttonWidth = (contentWidth - RowGap) / 2f;
+        float buttonWidth = _shown.Cue == StartingPathStoryCue.FreeFlight ? contentWidth : (contentWidth - RowGap) / 2f;
         ResearchPanelUi2A.Place((RectTransform)_next.transform, (width - buttonWidth) / 2f, top, buttonWidth, buttonHeight);
     }
 

@@ -16,7 +16,7 @@ public sealed class TutorialButtonHint2A
     private float _startedAt;
 
     public TutorialButtonHint2A(Button button, TMP_Text template, string text,
-        bool aboveButton = false, bool roundBackdrop = false, float backdropScale = 1f, float sideLabelWidth = 276f)
+        bool aboveButton = false, bool roundBackdrop = false, float backdropScale = 1f, float sideLabelWidth = 276f, bool labelOnRight = false)
     {
         if (roundBackdrop && button.targetGraphic is Image image)
         {
@@ -59,6 +59,17 @@ public sealed class TutorialButtonHint2A
         arrow.anchoredPosition = aboveButton ? new Vector2(248f, -122f) : new Vector2(labelWidth + 48f, -29f);
         if (aboveButton) arrow.localEulerAngles = new Vector3(0f, 0f, -51f);
 
+        if (labelOnRight && !aboveButton)
+        {
+            hint.anchorMin = hint.anchorMax = new Vector2(1f, .5f);
+            hint.pivot = new Vector2(0f, .5f);
+            hint.anchoredPosition = new Vector2(12f, 0f);
+            border.rectTransform.anchoredPosition += Vector2.right * 88f;
+            background.rectTransform.anchoredPosition += Vector2.right * 88f;
+            label.rectTransform.anchoredPosition += Vector2.right * 88f;
+            arrow.anchoredPosition = new Vector2(40f, -29f);
+            arrow.localEulerAngles = new Vector3(0f, 0f, 180f);
+        }
         _hint = hint.gameObject;
         _hint.SetActive(false);
     }

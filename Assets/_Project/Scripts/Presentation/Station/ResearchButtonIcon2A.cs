@@ -1,11 +1,17 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>Resolution-independent atom icon: blue orbital rings, central nucleus and outer button trim.</summary>
+/// <summary>Shared circular station button with an atom or a constellation.</summary>
 [RequireComponent(typeof(CanvasRenderer))]
 public sealed class ResearchButtonIcon2A : MaskableGraphic
 {
     public bool FilledBackground;
+    public bool SectorMap;
+    private static readonly Vector2[] Stars =
+    {
+        new(-.57f, -.26f), new(-.32f, .43f), new(.08f, .03f),
+        new(.48f, .41f), new(.39f, -.47f)
+    };
     protected override void OnEnable()
     {
         // Also repair instances created before CanvasRenderer became a required dependency.
@@ -29,6 +35,18 @@ public sealed class ResearchButtonIcon2A : MaskableGraphic
             }
         }
         Ellipse(mesh, center, radius, radius, 0, Mathf.Max(1, radius * .055f));
+        if (SectorMap)
+        {
+            for (int i = 0; i < Stars.Length; i++)
+            {
+                var point = center + Stars[i] * radius;
+                var next = center + Stars[(i + 1) % Stars.Length] * radius;
+                Stroke(mesh, point, next, Mathf.Max(1f, radius * .07f));
+                float size = radius * (i == 2 ? .075f : .056f);
+                Ellipse(mesh, point, size, size, 0, size * 2f);
+            }
+            return;
+        }
         for (int orbit = 0; orbit < 3; orbit++)
             Ellipse(mesh, center, radius * .72f, radius * .25f, orbit * Mathf.PI / 3f, Mathf.Max(1, radius * .07f));
         Ellipse(mesh, center, radius * .09f, radius * .09f, 0, radius * .15f);
@@ -44,11 +62,16 @@ public sealed class ResearchButtonIcon2A : MaskableGraphic
             Vector2 q = new Vector2(rx * Mathf.Cos(b), ry * Mathf.Sin(b));
             p = center + new Vector2(c * p.x - s * p.y, s * p.x + c * p.y);
             q = center + new Vector2(c * q.x - s * q.y, s * q.x + c * q.y);
-            Vector2 normal = (q - p).normalized; normal = new Vector2(-normal.y, normal.x) * thickness * .5f;
-            int start = mesh.currentVertCount;
-            mesh.AddVert(p - normal, color, Vector2.zero); mesh.AddVert(p + normal, color, Vector2.zero);
-            mesh.AddVert(q + normal, color, Vector2.zero); mesh.AddVert(q - normal, color, Vector2.zero);
-            mesh.AddTriangle(start, start + 1, start + 2); mesh.AddTriangle(start, start + 2, start + 3);
+            Stroke(mesh, p, q, thickness);
         }
+    }
+
+    private void Stroke(VertexHelper mesh, Vector2 p, Vector2 q, float thickness)
+    {
+        Vector2 normal = (q - p).normalized; normal = new Vector2(-normal.y, normal.x) * thickness * .5f;
+        int start = mesh.currentVertCount;
+        mesh.AddVert(p - normal, color, Vector2.zero); mesh.AddVert(p + normal, color, Vector2.zero);
+        mesh.AddVert(q + normal, color, Vector2.zero); mesh.AddVert(q - normal, color, Vector2.zero);
+        mesh.AddTriangle(start, start + 1, start + 2); mesh.AddTriangle(start, start + 2, start + 3);
     }
 }

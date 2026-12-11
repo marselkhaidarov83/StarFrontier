@@ -72,8 +72,8 @@ public class PlanetController : CustomMonoBehaviour
     private bool IsDockedAtStation => !string.IsNullOrEmpty(gameSessionService?.State?.Player?.CurrentStationId);
     private bool StationActionsLocked => IsDockedAtStation && _startingPath?.AreSystemMapActionsLocked == true;
     private bool StationServicesLocked => IsDockedAtStation && TutorialInProgress;
-    private bool CanOpenMarket => !StationServicesLocked && (IsDockedAtStation || _startingPath?.IsPlanetMarketLocked != true);
-    private bool CanOpenRefuel => !StationServicesLocked && (IsDockedAtStation || _startingPath?.IsPlanetRefuelLocked != true);
+    private bool CanOpenMarket => _startingPath?.IsPlanetMarketLocked != true;
+    private bool CanOpenRefuel => _startingPath?.IsPlanetRefuelLocked != true;
     private bool CanOpenHangar => !StationActionsLocked || _startingPath.ShouldHighlightHangar ||
         _startingPath.Step == StartingPathStep.ReturnToReception;
     private bool CanOpenMissions => !StationActionsLocked || _startingPath.ShouldHighlightReception;
@@ -89,6 +89,39 @@ public class PlanetController : CustomMonoBehaviour
     private GameObject _researchBlock;
     private StationResearchPanelController _researchPanel;
     private Button _researchButton;
+    private Button _sectorMaps;
+    private TutorialButtonHint2A _mapsHint;
+    private StationConstructionPaymentPanel2A _mapPayment;
+
+    private void OpenSectorMaps()
+    {
+        if (!_sectorMaps.interactable || _mapPayment != null && _mapPayment.IsOpen) return;
+        var objects = FindFirstObjectByType<SystemObjectsListHud2A>(FindObjectsInactive.Include);
+        var template = objects != null ? objects.transform.Find("SystemObjectsListPanel") : null;
+        if (template == null) return;
+        var source = new SectorMapPaymentService(gameSessionService, configService,
+            Bootstrapper.Instance.ServiceRegistry.Get<IStationCardService>(), _startingPath, eventBus);
+        if (_mapPayment == null) _mapPayment = planetRoot.AddComponent<StationConstructionPaymentPanel2A>();
+        _mapPayment.Initialize(template, source, gameSessionService, _gameTimeService,
+            id => configService.GetItemConfigById(id)?.DisplayName, _ => RefreshStationButtons(),
+            resource => resource == StationPaymentResource.Credits ? configService.GetItemConfigById("item_credits_01")?.Icon :
+                resource == StationPaymentResource.Diamonds ? configService.GetItemConfigById("item_diamonds_01")?.Icon :
+                Resources.Load<Sprite>("icon_astralite_generic_01"));
+        _mapPayment.OpenSectorMap(gameSessionService.State.Player.CurrentSystemId);
+    }
+
+    private void RefreshSectorMaps()
+    {
+        if (_sectorMaps == null || !planetRoot.activeInHierarchy) return;
+        var state = gameSessionService.State;
+        bool visible = _researchButton.gameObject.activeSelf && IsDockedAtStation &&
+            configService.GetStarSystemConfigById(state.Player.CurrentSystemId)?.Station?.StationType == StationType.RangerBase &&
+            state.Galaxy.Sectors.Exists(s => s != null && !s.IsUnlocked);
+        if (visible != _sectorMaps.gameObject.activeSelf) _sectorMaps.gameObject.SetActive(visible);
+        _sectorMaps.interactable = visible && _startingPath.SectorMapsAvailable;
+        _mapsHint.SetVisible(visible && _startingPath.GuideSectorMap && _mapPayment?.IsOpen != true);
+    }
+
     private void CreateResearchPanel()
     {
         if (_researchPanel != null || planetRoot == null) return;
@@ -104,16 +137,32 @@ public class PlanetController : CustomMonoBehaviour
         _researchPanel.Initialize(template, services.Get<IResearchService>(), gameSessionService,
             services.Get<IStationCardService>(), services.Get<IStationInfrastructureService>(), configService,
             _gameTimeService, eventBus);
-        var rect = ResearchPanelUi2A.Rect(planetRoot.transform, "OpenResearchButton");
-        var background = rect.gameObject.AddComponent<Image>();
-        background.color = Color.clear;
-        var icon = ResearchPanelUi2A.Rect(rect, "Atom").gameObject.AddComponent<ResearchButtonIcon2A>();
-        ResearchPanelUi2A.Stretch(icon.rectTransform); icon.color = MissionPanelStyle2A.ActionAccent; icon.raycastTarget = false; icon.FilledBackground = true;
-        _researchButton = rect.gameObject.AddComponent<Button>(); _researchButton.targetGraphic = icon;
-        ConfigureLockedButtonColor(_researchButton);
-        _researchButton.onClick.AddListener(() => OpenStationResearch()); _researchButton.gameObject.SetActive(false);
-        ResearchPanelUi2A.Place(rect, 16, 210, 104, 104);
+        _researchButton = CreateStationButton("OpenResearchButton", false);
+        _researchButton.onClick.AddListener(() => OpenStationResearch());
+        _sectorMaps = CreateStationButton("Карты секторов", true);
+        _sectorMaps.onClick.AddListener(OpenSectorMaps);
+        _mapsHint = new TutorialButtonHint2A(_sectorMaps, template, "Карты секторов", labelOnRight: true);
     }
+
+    private Button CreateStationButton(string name, bool sectorMap)
+    {
+        var rect = ResearchPanelUi2A.Rect(planetRoot.transform, name);
+        rect.gameObject.AddComponent<Image>().color = Color.clear;
+        var icon = ResearchPanelUi2A.Rect(rect, sectorMap ? "Constellation" : "Atom")
+            .gameObject.AddComponent<ResearchButtonIcon2A>();
+        ResearchPanelUi2A.Stretch(icon.rectTransform);
+        icon.color = MissionPanelStyle2A.ActionAccent;
+        icon.raycastTarget = false;
+        icon.FilledBackground = true;
+        icon.SectorMap = sectorMap;
+        var button = rect.gameObject.AddComponent<Button>();
+        button.targetGraphic = icon;
+        ConfigureLockedButtonColor(button);
+        ResearchPanelUi2A.Place(rect, 16, sectorMap ? 319 : 210, 104, 104);
+        rect.gameObject.SetActive(false);
+        return button;
+    }
+
     public bool OpenStationResearch()
     {
         if (TutorialInProgress) return false;
@@ -138,6 +187,8 @@ public class PlanetController : CustomMonoBehaviour
         _researchButton.gameObject.SetActive(system?.Station != null &&
             StationLocationRules.IsInside(gameSessionService.State, system));
         _researchButton.transform.SetAsLastSibling();
+        _sectorMaps.transform.SetAsLastSibling();
+        RefreshSectorMaps();
     }
     private GameObject _menuAreaHost;
     private RectTransform _menuArea;
@@ -214,6 +265,10 @@ public class PlanetController : CustomMonoBehaviour
             if (rect.anchoredPosition != new Vector2(margin, -top) ||
                 rect.sizeDelta != new Vector2(size, size))
                 ResearchPanelUi2A.Place(rect, margin, top, size, size);
+            var mapRect = (RectTransform)_sectorMaps.transform;
+            float mapTop = top + size + 5f * scale;
+            if (mapRect.anchoredPosition != new Vector2(margin, -mapTop) || mapRect.sizeDelta != rect.sizeDelta)
+                ResearchPanelUi2A.Place(mapRect, margin, mapTop, size, size);
         }
     }
 
@@ -453,23 +508,24 @@ public class PlanetController : CustomMonoBehaviour
         if (openHangarButton != null) openHangarButton.interactable = CanOpenHangar;
         if (openGovernmentButton != null) openGovernmentButton.interactable = CanOpenMissions;
         if (_researchButton != null) _researchButton.interactable = !TutorialInProgress;
+        RefreshSectorMaps();
 
         _hangarHint?.SetVisible(openHangarButton.gameObject.activeInHierarchy &&
-            (hangarBlock == null || !hangarBlock.activeInHierarchy) && _startingPath.ShouldHighlightHangar);
+            (hangarBlock == null || !hangarBlock.activeInHierarchy) && (_startingPath.ShouldHighlightHangar || _startingPath.GuideUpgradeHangar));
         bool returnToTutorialOffer = (_startingPath.IsAwaitingReconAcceptance || _startingPath.IsAwaitingTrainingAcceptance) &&
             _startingPath.CurrentStory.Cue == default && governmentBlock?.activeInHierarchy != true;
         _receptionHint?.SetVisible(openGovernmentButton.gameObject.activeInHierarchy &&
             (_startingPath.ShouldHighlightReception || returnToTutorialOffer));
         _marketHint?.SetVisible(openMarketButton.gameObject.activeInHierarchy &&
-            marketBlock?.activeInHierarchy != true && (_startingPath.ShouldHighlightTutorialMarket || _startingPath.ShouldGuideTradeSale));
+            marketBlock?.activeInHierarchy != true && (_startingPath.ShouldHighlightTutorialMarket || _startingPath.ShouldGuideTradeSale || _startingPath.GuideUpgradeMarket));
         _refuelHint?.SetVisible(refuelButton.gameObject.activeInHierarchy &&
             fuelBlock?.activeInHierarchy != true && _startingPath.ShouldHighlightTutorialRefuel);
         bool launchTutorialPlanet = _startingPath.ShouldHighlightTutorialPlanetTakeoff ||
             _startingPath.ShouldHighlightReconTakeoff || _startingPath.ShouldHighlightTrainingTakeoff;
-        bool showTakeoffHint = (launchTutorialPlanet || (launchFirstDelivery && _startingPath.CurrentStory.Cue == default)) &&
+        bool showTakeoffHint = (_startingPath.GuideReturnTakeoff || launchTutorialPlanet || (launchFirstDelivery && _startingPath.CurrentStory.Cue == default)) &&
             openSystemButton != null && openSystemButton.isActiveAndEnabled && openSystemButton.interactable;
         _takeoffHint?.SetVisible(showTakeoffHint,
-            launchTutorialPlanet ? "Взлетайте с планеты" : "Взлетайте со станции");
+            _startingPath.GuideReturnTakeoff ? "Взлетайте" : launchTutorialPlanet ? "Взлетайте с планеты" : "Взлетайте со станции");
     }
 
     private static void ConfigureLockedButtonColor(Button button)

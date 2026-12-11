@@ -34,6 +34,7 @@ public class GalaxySystemInfoPanel2A : CustomMonoBehaviour
     private TutorialTargetArrow2A _tradeFlyHint;
 
     private string _targetSystemId;
+    internal string SelectedSystemId => _targetSystemId;
     private string _nextSystemId;
     private List<string> _currentPath = new();
 
@@ -122,8 +123,8 @@ public class GalaxySystemInfoPanel2A : CustomMonoBehaviour
     private void LateUpdate()
     {
         if (flyButton == null) return;
-        bool show = _startingPath?.ShouldGuideTradeGalaxy == true &&
-            _targetSystemId == _startingPath.TutorialTradeSystemId && flyButton.interactable;
+        bool show = !string.IsNullOrEmpty(_targetSystemId) &&
+            _targetSystemId == _startingPath?.GuidedGalaxySystemId && flyButton.interactable;
         if (show && flyButton.GetComponentInParent<Canvas>()?.rootCanvas.transform is RectTransform layer)
         {
             _tradeFlyHint ??= new TutorialTargetArrow2A(layer, targetSystemText);

@@ -3,7 +3,7 @@ using UnityEngine;
 
 public sealed partial class StartingPathService
 {
-    internal GameRuntimeState CreateEpisodeDebugState(int episode)
+    internal GameRuntimeState CreateEpisodeDebugState(int episode, bool atBase = false)
     {
         var state = _shipFactory.CreateStartingPathDebugGame();
         var player = state.Player;
@@ -21,8 +21,8 @@ public sealed partial class StartingPathService
             4 => StartingPathStep.BuyTradeCargo,
             5 => StartingPathStep.AcceptRecon,
             6 => StartingPathStep.AcceptTraining,
-            7 => StartingPathStep.ServiceShip,
-            8 => StartingPathStep.GalaxyBriefing,
+            7 => StartingPathStep.BuyUpgrade,
+            8 => atBase ? StartingPathStep.GalaxyBriefing : StartingPathStep.ReturnToBase,
             _ => throw new ArgumentOutOfRangeException(nameof(episode))
         };
         path.OpeningJournalOpened = true;
@@ -62,13 +62,15 @@ public sealed partial class StartingPathService
         PlanetConfig planet = episode switch
         {
             4 => Tutorial.TradeOrigin,
-            5 or 6 or 7 => Tutorial.TradeDestination,
+            8 when atBase => null,
+            5 or 6 or 7 or 8 => Tutorial.TradeDestination,
             _ => null
         };
-        if (episode is >= 4 and <= 7 && (planet?.IsInhabited != true || tradeSystem == null))
+        if (episode >= 4 && path.Step != StartingPathStep.GalaxyBriefing &&
+            (planet?.IsInhabited != true || tradeSystem == null))
             throw new InvalidOperationException("Не настроен учебный торговый маршрут.");
 
-        var system = episode is >= 5 and <= 7 ? tradeSystem : openingSystem;
+        var system = episode >= 5 && planet != null ? tradeSystem : openingSystem;
         player.CurrentSystemId = state.Galaxy.CurrentSystemId = system.Id;
         state.Galaxy.Systems.Find(item => item.SystemId == system.Id).IsVisited = true;
         if (planet == null)
@@ -107,6 +109,9 @@ public sealed partial class StartingPathService
                 throw new InvalidOperationException("Не настроен предмет учебного трофея.");
             if (!player.GetActiveShip().Cargo.AddItem(cargo.Id, 1, player.GetActiveShip().CargoCapacity))
                 throw new InvalidOperationException("В трюме нет места для учебного трофея.");
+            path.SeenStory.Add(StartingPathStoryCue.TrophyRecovered);
+            path.PendingStory.Add(StartingPathStoryCue.ServiceAdvice);
+            path.PendingStory.Add(StartingPathStoryCue.UpgradeAdvice);
             path.TrainingNpcId = DronePrefix + "debug";
             path.CollectedTrophies = AllTrophies;
             var trophy = Tutorial.TrainingTrophyWeapon;
@@ -121,6 +126,22 @@ public sealed partial class StartingPathService
                 });
             player.Credits += Mathf.Max(1, Tutorial.TrainingCreditTrophy);
             player.Diamonds++;
+        }
+        if (episode == 8)
+        {
+            path.DepartedStartingStation = true;
+            path.StoryInitialized = true;
+            if (atBase)
+            {
+                path.SeenStory.Add(StartingPathStoryCue.UpgradeInstalled);
+                path.PendingStory.Add(StartingPathStoryCue.ReturnBriefing);
+                path.StoryPage = 0;
+            }
+            else
+            {
+                path.PendingStory.Add(StartingPathStoryCue.UpgradeInstalled);
+                path.StoryPage = 1; // E08 starts with the base call after the pilot's E07 line.
+            }
         }
         return state;
     }

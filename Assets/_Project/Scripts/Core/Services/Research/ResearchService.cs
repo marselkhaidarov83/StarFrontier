@@ -82,7 +82,7 @@ public sealed class ResearchService : IResearchService
         { reason = "ResearchBranchUnavailable"; return false; }
         if (state.Revision != expectedRevision) { reason = "ResearchStateChanged"; return false; }
         if (_infrastructure.GetScienceRate() <= 0) { reason = "ScienceUnavailable"; return false; }
-        int galaxyLevel = Math.Max(1, _session.State.Galaxy.Sectors?.Count(x => x != null && x.IsUnlocked) ?? 1);
+        int galaxyLevel = _session.State.Galaxy.GalaxyLevel;
         if (!ResearchRules.TryQuote(Tree, state, upgrade, optionId, out var quote, out reason, galaxyLevel)) return false;
         _starting = true;
         try

@@ -99,7 +99,7 @@ public sealed class StationService : IStationService
             { reason = "InvalidPaymentOption"; return Reject(systemId, reason); }
             if (system.SystemStatus == StarSystemStatus.Captured) { reason = "SystemCaptured"; return Reject(systemId, reason); }
             var levelSettings = config.StationTypeConfig?.GetLevel(quote.TargetLevel);
-            int galaxyLevel = Math.Max(1, _session.State.Galaxy.Sectors?.FindAll(x => x != null && x.IsUnlocked).Count ?? 1);
+            int galaxyLevel = _session.State.Galaxy.GalaxyLevel;
             if (levelSettings != null && galaxyLevel < levelSettings.RequiredGalaxyLevel)
             { reason = "GalaxyLevelRequired"; return Reject(systemId, reason); }
             if (_payments == null)

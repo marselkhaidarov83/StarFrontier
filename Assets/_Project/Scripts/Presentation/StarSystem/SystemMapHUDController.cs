@@ -78,14 +78,15 @@ public class SystemMapHUDController : CustomMonoBehaviour
         {
             openGalaxyButton.interactable = _startingPath?.CanOpenGalaxyMap != false;
             _galaxyMapHint?.SetVisible(openGalaxyButton.isActiveAndEnabled && openGalaxyButton.interactable &&
-                _startingPath?.ShouldHighlightGalaxyMap == true);
+                (_startingPath?.ShouldHighlightGalaxyMap == true ||
+                 (_startingPath?.GuideReturnGalaxy == true && !_startingPath.IsReturnFlight)));
         }
 
         if (openSystemObjectsButton != null)
         {
             openSystemObjectsButton.interactable = _startingPath?.AreSystemObjectsLocked != true;
             _tradePlanetListHint?.SetVisible(openSystemObjectsButton.isActiveAndEnabled &&
-                openSystemObjectsButton.interactable && _startingPath?.ShouldGuideTradePlanets == true &&
+                openSystemObjectsButton.interactable && _startingPath?.GuideSystemList == true &&
                 _objectsList?.IsOpen != true);
         }
         _missionPanel?.SetButtonInteractable(_startingPath?.CanOpenSystemMissionList != false);

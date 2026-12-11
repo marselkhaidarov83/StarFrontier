@@ -18,6 +18,7 @@ internal sealed class TutorialTargetArrow2A
     private RectTransform _targetRect;
     private RectTransform _viewport;
     private RectTransform _labelAbove;
+    private RectTransform _labelBelow;
     private Vector2 _direction;
     private float _horizontalOffset;
     private bool _fitLabelBesideTarget;
@@ -62,9 +63,11 @@ internal sealed class TutorialTargetArrow2A
     }
 
     public bool PointToRect(RectTransform target, RectTransform layer, RectTransform viewport, string label, Vector2 direction,
-        float horizontalOffset = 0f, bool fitLabelBesideTarget = false, RectTransform labelAbove = null)
+        float horizontalOffset = 0f, bool fitLabelBesideTarget = false, RectTransform labelAbove = null,
+        RectTransform labelBelow = null)
     {
         _labelAbove = labelAbove;
+        _labelBelow = labelBelow;
         if (_targetRect == target) return false;
         _targetRect = target;
         _viewport = viewport;
@@ -131,7 +134,7 @@ internal sealed class TutorialTargetArrow2A
         }
         Vector2 halfLabel = _labelPanel.sizeDelta * .5f;
         Vector2 direction = _direction;
-        if (direction == Vector2.left && bounds.xMax + ArrowLength + 3f * Gap + 2f * halfLabel.x > area.xMax)
+        if (direction == Vector2.left && _labelBelow == null && bounds.xMax + ArrowLength + 3f * Gap + 2f * halfLabel.x > area.xMax)
             direction = Vector2.down;
         var targetEdge = bounds.center - Vector2.Scale(direction, bounds.size) * .5f;
         targetEdge.x += bounds.width * _horizontalOffset;
@@ -144,6 +147,12 @@ internal sealed class TutorialTargetArrow2A
         {
             float labelFloor = _root.InverseTransformPoint(_labelAbove.TransformPoint(_labelAbove.rect.max)).y;
             labelCenter.y = Mathf.Max(labelCenter.y, labelFloor + Gap + halfLabel.y);
+        }
+        if (_labelBelow != null && _labelBelow.gameObject.activeInHierarchy)
+        {
+            Vector2 bottom = _root.InverseTransformPoint(_labelBelow.TransformPoint(
+                new Vector2(_labelBelow.rect.center.x, _labelBelow.rect.yMin)));
+            labelCenter = bottom - Vector2.up * (Gap + halfLabel.y);
         }
         labelCenter.x = Mathf.Clamp(labelCenter.x, area.xMin + halfLabel.x + Gap, area.xMax - halfLabel.x - Gap);
         labelCenter.y = Mathf.Clamp(labelCenter.y, area.yMin + halfLabel.y + Gap, area.yMax - halfLabel.y - Gap);

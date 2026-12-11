@@ -176,9 +176,10 @@ public class GalaxySceneController : CustomMonoBehaviour
 
     private void LateUpdate()
     {
-        bool show = _path?.ShouldGuideTradeGalaxy == true && !_path.TutorialTradeSystemSelected;
+        string targetId = _path?.GuidedGalaxySystemId;
+        bool show = !string.IsNullOrEmpty(targetId) && galaxySystemInfoPanel2A?.SelectedSystemId != targetId;
         if (show && _tutorialSystemNode == null)
-            _tutorialSystemNode = galaxyMapSystemBuilder?.FindTutorialSystem(_path.TutorialTradeSystemId);
+            _tutorialSystemNode = galaxyMapSystemBuilder?.FindTutorialSystem(targetId);
         var camera = Camera.main;
         if (!show || _tutorialSystemNode == null || _tutorialCanvas == null || camera == null)
         {

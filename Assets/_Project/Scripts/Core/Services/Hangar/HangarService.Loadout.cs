@@ -151,7 +151,7 @@ public partial class HangarService
             if (nextItem != null) nextItem.StoredFuel = 0;
         }
         if (slot == ShipComponentSlot.ShieldGenerator)
-            ship.CurrentShield = Mathf.Clamp(ship.CurrentShield, 0, ShieldCapacity(ship, hull));
+            RefreshInstalledShield(ship);
         reason = string.Empty;
         return true;
     }
@@ -262,7 +262,7 @@ public partial class HangarService
         ship.CargoCapacity = capacity;
         if (GetComponent(ShipLoadoutRules.ComponentId(ship, ShipComponentSlot.FuelTank)) == null) ship.FuelCapacity = 0;
         ship.CurrentFuel = Mathf.Clamp(ship.CurrentFuel, 0, ship.FuelCapacity);
-        ship.CurrentShield = Mathf.Clamp(ship.CurrentShield, 0, ShieldCapacity(ship, config));
+        RefreshInstalledShield(ship);
         ship.CurrentEnergy = Mathf.Clamp(ship.CurrentEnergy, 0, Mathf.Max(0, nextStats.MaxEnergy));
         reason = detached.Count + detachedWeapons.Count > 0 ? "Несовместимое оборудование перемещено на склад." : string.Empty;
         return true;
@@ -285,10 +285,11 @@ public partial class HangarService
     private ShipEquipmentConfig GetComponent(string id) =>
         string.IsNullOrEmpty(id) ? null : _configService.GetItemConfigById(id) as ShipEquipmentConfig;
 
-    private int ShieldCapacity(ShipRuntimeData ship, AllyConfig hull)
+    private void RefreshInstalledShield(ShipRuntimeData ship)
     {
         var instance = ShipLoadoutRules.Component(ship, ShipComponentSlot.ShieldGenerator);
-        return instance?.GetComponentStats(GetComponent(instance.ComponentConfigId))?.ShieldCapacity ?? 0;
+        instance?.GetComponentStats(GetComponent(instance.ComponentConfigId));
+        ship.CurrentShield = ShipLoadoutRules.RemainingShield(instance);
     }
 
     private void PublishLoadoutEvent<T>(T evt)

@@ -158,16 +158,43 @@ public sealed partial class StartingPathService
         }
     }
 
-    public Sprite StoryFactionImage(string enemyConfigId) => _config.GetEnemyConfigById(enemyConfigId)?.CombatSprite;
+    public Sprite StoryFactionImage(string configId) =>
+        _config.GetEnemyConfigById(configId)?.CombatSprite ?? _config.GetAllyConfigById(configId)?.CombatSprite;
+
+    private void ContinueBaseBriefing(bool save)
+    {
+        if (Step == StartingPathStep.GalaxyBriefing && CurrentStory.Cue == default &&
+            Progress.SeenStory?.Contains(StartingPathStoryCue.ReturnBriefing) == true && IsAtStartingBase)
+            SetStep(StartingPathStep.ClaimSectorMap, save);
+    }
 
     public void InitializeStory()
     {
         if (Progress == null || Step is StartingPathStep.None or StartingPathStep.Completed) return;
+        if (Step == StartingPathStep.FreeFlightBriefing)
+        {
+            // Older sessions can be on a removed page or waiting for the former second confirmation.
+            if (CurrentStory.Cue == StartingPathStoryCue.FreeFlight) Progress.StoryPage = 0;
+            else if (CurrentStory.Cue == default)
+            {
+                Progress.SeenStory?.Remove(StartingPathStoryCue.FreeFlight);
+                RecordStory(StartingPathStoryCue.FreeFlight);
+            }
+        }
         var previousCue = CurrentStory.Cue;
         Progress.PendingStory?.RemoveAll(cue => cue is StartingPathStoryCue.SecondAssignment or
             StartingPathStoryCue.SecondCargoLoaded or
             StartingPathStoryCue.SecondPayment);
         if (previousCue != CurrentStory.Cue) Progress.StoryPage = 0;
+        // Older E07 saves may point to a page now included in the combined advice.
+        if (CurrentStory is (StartingPathStoryCue.ServiceAdvice, 2))
+        {
+            Progress.PendingStory.RemoveAt(0);
+            Progress.SeenStory.Add(StartingPathStoryCue.ServiceAdvice);
+            Progress.StoryPage = 0;
+            RecordStory(StartingPathStoryCue.UpgradeAdvice);
+        }
+        if (CurrentStory.Cue == StartingPathStoryCue.UpgradeAdvice) Progress.StoryPage = 0;
         if (CurrentStory is (StartingPathStoryCue.FirstSignal or StartingPathStoryCue.FirstPayment or
             StartingPathStoryCue.MarketAdvice or StartingPathStoryCue.TradeProfit, > 0))
             Progress.StoryPage = 0;
@@ -182,6 +209,8 @@ public sealed partial class StartingPathService
             Progress.SeenStory?.Contains(StartingPathStoryCue.FlightPracticeComplete) == true)
             RecordStory(StartingPathStoryCue.FirstSignal, save: true);
         QueueReconReturnStory();
+        // Older saves can be waiting at the former intermediate confirmation.
+        ContinueBaseBriefing(save: true);
         if (Progress.StoryInitialized) return;
         Progress.StoryInitialized = true;
         QueueStoryForStep(Step, StartingPathStep.None);
@@ -197,6 +226,17 @@ public sealed partial class StartingPathService
             Progress.PendingStory.RemoveAt(0);
             Progress.SeenStory.Add(cue);
             Progress.StoryPage = 0;
+            if (cue == StartingPathStoryCue.FreeFlight && Step == StartingPathStep.FreeFlightBriefing)
+                SetStep(StartingPathStep.Completed, save: false);
+            if (cue == StartingPathStoryCue.ReturnBriefing)
+                ContinueBaseBriefing(save: false);
+            if (cue == StartingPathStoryCue.SectorBriefing && GuideSectorMap)
+            {
+                // A debug session may already have the second sector open.
+                foreach (var sector in _config.GetAllSectors())
+                    if (sector?.Order == 2 && _session.State.Galaxy.Sectors.Exists(r => r?.SectorId == sector.Id && r.IsUnlocked))
+                        OnSectorMapPurchased(2);
+            }
             if (cue == StartingPathStoryCue.AfterOpeningJournal && Step == StartingPathStep.WakeUp)
                 SetStep(StartingPathStep.FlyToPoint, save: false);
             if (cue == StartingPathStoryCue.TradeEpisodeEnding && Step == StartingPathStep.TradeEpisodeComplete)
@@ -249,7 +289,7 @@ public sealed partial class StartingPathService
             if (Step == StartingPathStep.SellTradeCargo && AtTradeDestination && !Progress.TutorialTradeMarketOpened)
                 RecordStory(StartingPathStoryCue.TradeSaleArrival, save: true);
             if ((Step is StartingPathStep.ServiceShip or StartingPathStep.SellTrainingLoot) && AtServicePlanet)
-                RecordStory(StartingPathStoryCue.ServiceAdvice, save: true);
+                SetStep(StartingPathStep.BuyUpgrade);
         });
         _events.Subscribe<GalaxyEnteredEvent>(_ =>
         {
@@ -334,7 +374,11 @@ public sealed partial class StartingPathService
             case StartingPathStep.CollectTrainingLoot: RecordStory(StartingPathStoryCue.TrainingVictory); break;
             case StartingPathStep.ServiceShip: RecordStory(StartingPathStoryCue.TrophyRecovered); break;
             case StartingPathStep.SellTrainingLoot: RecordStory(StartingPathStoryCue.ServiceAdvice); break;
-            case StartingPathStep.BuyUpgrade: RecordStory(StartingPathStoryCue.UpgradeAdvice); break;
+            case StartingPathStep.BuyUpgrade:
+                RecordStory(StartingPathStoryCue.ServiceAdvice);
+                RecordStory(StartingPathStoryCue.UpgradeAdvice);
+                break;
+            case StartingPathStep.InstallUpgrade: RecordStory(StartingPathStoryCue.UpgradePurchased); break;
             case StartingPathStep.ReturnToBase: RecordStory(StartingPathStoryCue.UpgradeInstalled); break;
             case StartingPathStep.GalaxyBriefing: RecordStory(StartingPathStoryCue.ReturnBriefing); break;
             case StartingPathStep.ClaimSectorMap: RecordStory(StartingPathStoryCue.SectorBriefing); break;

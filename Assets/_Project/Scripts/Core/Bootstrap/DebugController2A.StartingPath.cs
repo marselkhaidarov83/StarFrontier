@@ -25,8 +25,11 @@ public sealed partial class DebugController2A
     [ContextMenu("STAR FRONTIER/Обучение/E07 — Обслуживание и улучшение")]
     private void DebugStartEpisode07() => DebugStartEpisode(7);
 
-    [ContextMenu("STAR FRONTIER/Обучение/E08 — Свободная игра")]
+    [ContextMenu("STAR FRONTIER/Обучение/E08 — Возвращение на базу")]
     private void DebugStartEpisode08() => DebugStartEpisode(8);
+
+    [ContextMenu("STAR FRONTIER/Обучение/E08а — Прибытие на Пост Первопроходцев")]
+    private void DebugStartEpisode08A() => DebugStartEpisode(8, atBase: true);
 
     [ContextMenu("STAR FRONTIER/Обучение/Вернуться к обычному сохранению")]
     private void DebugLeaveTutorialSlot()
@@ -44,7 +47,7 @@ public sealed partial class DebugController2A
         registry.Get<IGameStateMachine>().Enter(new MenuState());
     }
 
-    private void DebugStartEpisode(int episode)
+    private void DebugStartEpisode(int episode, bool atBase = false)
     {
         var registry = ServiceRegistry;
         if (!CanChangeTutorialDebugSlot() || registry == null ||
@@ -55,7 +58,7 @@ public sealed partial class DebugController2A
         GameRuntimeState state;
         try
         {
-            state = path.CreateEpisodeDebugState(episode);
+            state = path.CreateEpisodeDebugState(episode, atBase);
         }
         catch (InvalidOperationException exception)
         {
@@ -75,7 +78,7 @@ public sealed partial class DebugController2A
         registry.Get<IPlayerShipSaveSyncService>().InitializeMovementFromSave(state);
         session.LoadSession(state);
 
-        saves.Save($"tutorial_debug_e{episode:00}");
+        saves.Save(atBase ? "tutorial_debug_e08a" : $"tutorial_debug_e{episode:00}");
         registry.Get<IGameStateMachine>().Enter(new SystemState());
     }
 

@@ -579,6 +579,38 @@ public sealed partial class PlanetMarketEconomyTests
         Assert.That(_session.State.Player.Credits, Is.EqualTo(credits - price));
     }
 
+    [TestCase(113, 100, 3, 110, 97)]
+    [TestCase(113, 100, 112, 1, 1)]
+    [TestCase(113, 100, 120, 0, 0)]
+    public void ShieldDamage_PersistsOnGeneratorUntilRepair(int capacity, int maximum, int damage,
+        int remaining, int durability)
+    {
+        var config = Asset<ShipEquipmentConfig>("shield-condition");
+        config.Slot = ShipComponentSlot.ShieldGenerator;
+        config.MaximumDurability = maximum;
+        config.ShieldMin = config.ShieldMax = capacity;
+        _config.Components.Add(config);
+        Set(_config.GetItemConfigById("item_repair_shield_generator_01"), "basePrice", 1);
+        var hull = ConfigureHull("shield-condition-hull", 1, 1000);
+        SetComponents(hull, new[] { config });
+        var hangar = ConfigureLoadout(hull);
+        var generator = ShipLoadoutRules.Component(Ship, ShipComponentSlot.ShieldGenerator);
+        int slot = ShipLoadoutRules.FirstComponentSlot + (int)ShipComponentSlot.ShieldGenerator;
+        var hit = new DamageService2A().ApplyDamage(capacity, 100, damage);
+        ShipLoadoutRules.SetShieldHealth(Ship, hit.CurrentShield);
+        Assert.That(generator.CurrentDurability, Is.EqualTo(durability));
+        Assert.That(Ship.CurrentShield, Is.EqualTo(remaining));
+        Assert.That(hangar.TryChangeLoadout(slot, null, true, out var reason), Is.True, reason);
+        Assert.That(Ship.CurrentShield, Is.Zero);
+        Assert.That(hangar.TryChangeLoadout(slot, generator.InstanceId, true, out reason), Is.True, reason);
+        Assert.That(Ship.CurrentShield, Is.EqualTo(remaining));
+        long price = hangar.GetRepairPrice(HangarRepairScope.Installed, slot);
+        Assert.That(price, Is.EqualTo(maximum - durability));
+        Assert.That(hangar.TryRepair(HangarRepairScope.Installed, slot, null, false, price, out reason), Is.True, reason);
+        Assert.That(Ship.CurrentShield, Is.EqualTo(capacity));
+        Assert.That(generator.CurrentDurability, Is.EqualTo(maximum));
+    }
+
     [Test] public void HangarRepair_RepairsStoredHullInPlaceAndChecksFunds()
     {
         var hangar = ConfigureLoadout(ConfigureHull("active-hull", 1, 1000));

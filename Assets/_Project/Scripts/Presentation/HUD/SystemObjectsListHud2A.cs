@@ -60,16 +60,22 @@ public sealed class SystemObjectsListHud2A :
 
     private void LateUpdate()
     {
-        if (!IsOpen || rowsText == null || _startingPath?.ShouldGuideTradePlanets != true)
+        if (!IsOpen || rowsText == null || _startingPath?.GuideSystemList != true)
         {
             _tradePlanetHint?.PointToRect(null, null, null, null, Vector2.zero);
             return;
         }
 
-        int planetIndex = _planets.FindIndex(planet => planet.Id == _startingPath.TutorialTradePlanetId);
-        if (planetIndex < 0 || rowsText.canvas?.rootCanvas.transform is not RectTransform layer) return;
+        bool station = _startingPath.GuideReturnStation;
+        int index = station ? _stations.FindIndex(item => item.Id == _startingPath.RangerStationId)
+            : _planets.FindIndex(planet => planet.Id == _startingPath.TutorialTradePlanetId);
+        if (index < 0 || rowsText.canvas?.rootCanvas.transform is not RectTransform layer)
+        {
+            _tradePlanetHint?.PointToRect(null, null, null, null, Vector2.zero);
+            return;
+        }
         if (rowsText.havePropertiesChanged) rowsText.ForceMeshUpdate();
-        string linkId = PlanetPrefix + planetIndex;
+        string linkId = (station ? StationPrefix : PlanetPrefix) + index;
         var info = rowsText.textInfo;
         for (int i = 0; i < info.linkCount; i++)
         {
@@ -89,7 +95,9 @@ public sealed class SystemObjectsListHud2A :
             _tradePlanetRow.localPosition = new Vector2((left + right) * .5f, (line.ascender + line.descender) * .5f);
             _tradePlanetRow.sizeDelta = new Vector2(right - left, line.ascender - line.descender);
             _tradePlanetHint.PointToRect(_tradePlanetRow, layer, panelRect,
-                "Выберите планету «" + _startingPath.TradeDestinationName + "»", Vector2.down);
+                station ? "Выберите базу «" + _stations[index].DisplayName + "»" :
+                "Выберите планету «" + _startingPath.TradeDestinationName + "»",
+                station ? Vector2.left : Vector2.down, labelBelow: station ? panelRect : null);
             _tradePlanetHint.RefreshPosition();
             return;
         }
@@ -612,11 +620,15 @@ public sealed class SystemObjectsListHud2A :
         if (station == null)
             return true;
 
+        bool returning = _startingPath?.GuideReturnStation == true && station.Id == _startingPath.RangerStationId;
         PublishCloseRequest();
         SelectTargetMarkerForStation(station);
 
         if (_eventBus != null)
             _eventBus.Publish(new StationSelectedEvent(station));
+
+        if (returning && _startingPath.IsReturnFlight)
+            Bootstrapper.Instance.ServiceRegistry.Get<IGameTimeService>().SetPaused(false);
 
         return true;
     }

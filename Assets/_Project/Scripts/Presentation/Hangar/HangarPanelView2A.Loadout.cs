@@ -46,7 +46,10 @@ public sealed partial class HangarPanelView2A
     private TMP_Text _repairLabel, _fullRepairLabel, _inventoryRepairLabel, _storageLabel;
     private Button _cargoTab, _warehouseTab, _equip, _remove, _removeAll, _repair, _fullRepair, _inventoryRepair;
     private Action<int> _selectChoice;
-    internal enum WeaponTutorialTarget { None, Slot, Cargo, Warehouse, Weapon, Install }
+    internal enum WeaponTutorialTarget { None, Slot, Cargo, Warehouse, Weapon, Install, FullRepair }
+    internal bool HullSelectedByClick => _slots[ShipLoadoutRules.HullSlot].SelectedByClick;
+    private bool _upgradeTutorial;
+    internal void SetUpgradeTutorial(bool active) => _upgradeTutorial = active;
     private WeaponTutorialTarget _weaponTutorialTarget;
     private int _weaponTutorialIndex;
     private TutorialTargetArrow2A _weaponTutorialArrow;
@@ -244,6 +247,7 @@ public sealed partial class HangarPanelView2A
         {
             WeaponTutorialTarget.Install => _modalCard == null ? _equip : _modalCard.Inventory ? _modalEquipmentAction : null,
             _ when _modalCard != null => null,
+            WeaponTutorialTarget.FullRepair => _fullRepair,
             WeaponTutorialTarget.Slot => _slots[_weaponTutorialIndex].Button,
             WeaponTutorialTarget.Weapon => _choices[_weaponTutorialIndex].Button,
             WeaponTutorialTarget.Cargo => _cargoTab,
@@ -259,6 +263,14 @@ public sealed partial class HangarPanelView2A
         var layer = _modalCard == null ? _screen : _equipmentOverlay.rectTransform;
         var (label, direction) = _weaponTutorialTarget switch
         {
+            WeaponTutorialTarget.FullRepair => ("Отремонтируйте корабль", Vector2.down),
+            WeaponTutorialTarget.Slot when _upgradeTutorial && _weaponTutorialIndex == ShipLoadoutRules.HullSlot =>
+                ("Выберите корпус", Vector2.down),
+            WeaponTutorialTarget.Slot when _upgradeTutorial => ("Выберите оружейный слот", Vector2.up),
+            WeaponTutorialTarget.Weapon when _upgradeTutorial => ("Выберите новое оружие", Vector2.left),
+            WeaponTutorialTarget.Install when _upgradeTutorial => (_equipLabel.text == "Заменить" ? "Замените оружие" : "Установите оружие", Vector2.down),
+            WeaponTutorialTarget.Cargo when _upgradeTutorial => ("Откройте трюм", Vector2.down),
+            WeaponTutorialTarget.Warehouse when _upgradeTutorial => ("Откройте склад", Vector2.down),
             WeaponTutorialTarget.Slot => ("Выбери оружейный слот", Vector2.up),
             WeaponTutorialTarget.Weapon => ("Выбери оружие", Vector2.left),
             WeaponTutorialTarget.Install => ("Установи оборудование", Vector2.down),

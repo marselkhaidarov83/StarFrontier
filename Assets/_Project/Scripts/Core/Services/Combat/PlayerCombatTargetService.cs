@@ -160,8 +160,12 @@ public sealed class PlayerCombatTargetService : CustomService, IPlayerCombatTarg
             return default;
         }
 
+        var shield = ShipLoadoutRules.Component(activeShip, ShipComponentSlot.ShieldGenerator);
+        int availableShield = shield?.ComponentStats?.ShieldCapacity > 0 && shield.MaximumDurability > 0
+            ? Mathf.Min(activeShip.CurrentShield, ShipLoadoutRules.RemainingShield(shield))
+            : activeShip.CurrentShield;
         CombatDamageResult2A result = _damageService.ApplyDamage(
-            activeShip.CurrentShield,
+            availableShield,
             activeShip.CurrentHull,
             Mathf.Max(1, damage));
 
@@ -191,7 +195,8 @@ public sealed class PlayerCombatTargetService : CustomService, IPlayerCombatTarg
             Bootstrapper.Instance.ServiceRegistry.TryGet<StartingPathService>(out var path) &&
             path.TryRecoverTrainingDefeat(activeShip, result.CurrentHull)) return default;
 
-        activeShip.CurrentShield = result.CurrentShield;
+        if (result.ShieldDamage > 0 || activeShip.CurrentShield != result.CurrentShield)
+            ShipLoadoutRules.SetShieldHealth(activeShip, result.CurrentShield);
         activeShip.CurrentHull = result.CurrentHull;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         PublishDamageDiagnostic(damage, result.AppliedDamage, "applied");

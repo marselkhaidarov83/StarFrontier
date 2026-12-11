@@ -50,6 +50,37 @@ public static class ShipLoadoutRules
     public static SystemNpcWeaponRuntimeState Component(ShipRuntimeData ship, ShipComponentSlot slot) =>
         ship?.InstalledComponents?.Find(component => component != null && component.SlotIndex == (int)slot);
 
+    private static int ShieldDurability(int field, int capacity, int maximum)
+    {
+        if (field <= 0 || maximum <= 0) return 0;
+        return Math.Max(1, (int)((long)field * maximum / capacity));
+    }
+
+    public static void SetShieldHealth(ShipRuntimeData ship, int field)
+    {
+        var generator = Component(ship, ShipComponentSlot.ShieldGenerator);
+        int capacity = generator?.ComponentStats?.ShieldCapacity ?? 0;
+        ship.CurrentShield = Math.Max(0, field);
+        if (capacity <= 0 || generator.MaximumDurability <= 0) return;
+
+        ship.CurrentShield = Math.Min(ship.CurrentShield, capacity);
+        generator.ShieldDamageTaken = capacity - ship.CurrentShield;
+        generator.CurrentDurability = ShieldDurability(ship.CurrentShield, capacity, generator.MaximumDurability);
+    }
+
+    public static int RemainingShield(SystemNpcWeaponRuntimeState generator)
+    {
+        int capacity = generator?.ComponentStats?.ShieldCapacity ?? 0;
+        if (capacity <= 0 || generator.MaximumDurability <= 0 || generator.CurrentDurability <= 0) return 0;
+        int field = capacity - Mathf.Clamp(generator.ShieldDamageTaken, 0, capacity);
+        if (ShieldDurability(field, capacity, generator.MaximumDurability) == generator.CurrentDurability)
+            return field;
+
+        // Equipment with only a condition value (older saves or direct equipment damage).
+        long scaled = (long)capacity * Math.Min(generator.CurrentDurability, generator.MaximumDurability);
+        return (int)((scaled + generator.MaximumDurability - 1) / generator.MaximumDurability);
+    }
+
     public static SystemNpcWeaponRuntimeState Weapon(ShipRuntimeData ship, int index) =>
         ship?.InstalledWeapons?.Find(weapon => weapon != null && weapon.SlotIndex == index);
 

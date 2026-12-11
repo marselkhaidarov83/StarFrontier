@@ -79,7 +79,13 @@ public class MarketScreenController : CustomMonoBehaviour
         if (_boundMarket != null && evt.SystemId == _boundMarket.SystemId && evt.PlanetId == _boundMarket.PlanetId) RequestRefresh();
     }
     private void RequestRefresh() { if (!_busy && Visible) _dirty = true; }
-    private void LateUpdate() { if (_dirty && Visible && !_busy) Refresh(); }
+    private bool _guideUpgrade;
+    private bool ShouldGuideUpgrade => _startingPath?.GuideUpgradeMarket == true;
+    private void LateUpdate()
+    {
+        if (_initialized && Visible && !_busy && (_dirty || _guideUpgrade != ShouldGuideUpgrade))
+            Refresh();
+    }
 
     private void SelectKind(MarketKindFilter2A kind)
     {
@@ -129,6 +135,7 @@ public class MarketScreenController : CustomMonoBehaviour
         var illustration = stationConfig?.MarketIllustration ?? planet?.PlanetTypeConfig?.MarketIllustration ??
             marketVisuals?.Get(planet, stationConfig);
         _view.SetHeader(illustration);
+        _guideUpgrade = ShouldGuideUpgrade;
         BuildOffers(); BuildOwned(); BuildCategories();
         _left.Clear(); _right.Clear();
         foreach (var item in _offers) if (item.Matches(_kind, _category)) _left.Add(item);
@@ -171,7 +178,10 @@ public class MarketScreenController : CustomMonoBehaviour
         bool choosingTutorialQuantity = tutorialFoodSelected && !_tutorialQuantityChosen && _purchaseMaximum > 1;
         bool mayBuy = !tutorialFoodSelected || (_kind == MarketKindFilter2A.Goods && !choosingTutorialQuantity);
         _view.SetActions(buyInfo, sellInfo, canBuy && mayBuy, canSell, canTransfer);
-        if (tutorialSale)
+        _view.ShowUpgradeCaption(_guideUpgrade && _kind == MarketKindFilter2A.Weapons);
+        if (_guideUpgrade)
+            _view.RefreshUpgradeFilter(_kind);
+        else if (tutorialSale)
             _view.RefreshTutorialSale(_kind, _startingPath.TutorialCommodityId, _right, sell?.Id, _warehouse,
                 _category != "all");
         else
@@ -198,9 +208,19 @@ public class MarketScreenController : CustomMonoBehaviour
                 _offers.Insert(0, food);
             }
         }
+        int upgradeIndex = _offers.Count;
+        bool guideWeapons = _guideUpgrade && _kind == MarketKindFilter2A.Weapons;
         foreach (var listing in _boundMarket.Equipment)
-            if (listing?.Equipment != null && listing.Allied && listing.ExpiresAtSeconds > _boundMarket.ElapsedSeconds)
-                _offers.Add(Equipment(listing.Equipment, true));
+        {
+            if (listing?.Equipment == null || !listing.Allied || listing.ExpiresAtSeconds <= _boundMarket.ElapsedSeconds)
+                continue;
+            var card = Equipment(listing.Equipment, true);
+            if (guideWeapons && _startingPath.IsActualUpgrade(listing.Equipment) &&
+                _market.CanTradeEquipment(card.Id, true, _warehouse))
+                _offers.Insert(upgradeIndex++, card);
+            else
+                _offers.Add(card);
+        }
         foreach (var listing in _boundMarket.Hulls)
             if (listing?.Hull != null && listing.ExpiresAtSeconds > _boundMarket.ElapsedSeconds) _offers.Add(Hull(listing.Hull, true));
     }

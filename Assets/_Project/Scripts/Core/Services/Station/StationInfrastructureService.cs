@@ -137,7 +137,7 @@ public sealed class StationInfrastructureService : IStationInfrastructureService
     {
         if (!StationInfrastructureRules.CanApplyEffects(system) || rules.Length == 0 ||
             Bootstrapper.Instance.StopAutomaticAllySpawns) return;
-        int galaxyLevel = Mathf.Clamp(_session.State.Galaxy.Sectors.Count(x => x != null && x.IsUnlocked), 1, 10);
+        int galaxyLevel = _session.State.Galaxy.GalaxyLevel;
         foreach (var rule in rules)
         {
             if (rule == null || rule.GetSpawnIntervalSeconds(galaxyLevel) <= 0) continue;

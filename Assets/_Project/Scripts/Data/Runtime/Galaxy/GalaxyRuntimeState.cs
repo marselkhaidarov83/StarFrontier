@@ -12,6 +12,10 @@ public class GalaxyRuntimeState
     public string CurrentSystemId;
 
     public List<SectorRuntimeState> Sectors = new();
+
+    // Derived from the saved sectors, including immediately after a map purchase.
+    public int GalaxyLevel => Math.Max(1, Math.Min(10, Sectors?.Count(s => s != null && s.IsUnlocked) ?? 0));
+
     public List<StarSystemRuntimeState> Systems = new();
     public List<RouteRuntimeState> Routes = new();
 

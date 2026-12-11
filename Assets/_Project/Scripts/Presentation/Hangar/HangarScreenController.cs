@@ -266,28 +266,41 @@ public class HangarScreenController : MonoBehaviour
 
     private void RefreshWeaponTutorial(ShipRuntimeData ship, AllyConfig hull, MarketRuntimeData market, bool ready)
     {
-        if (!ready || !_startingPath.ShouldHighlightHangar)
+        bool upgrade = _startingPath.GuideUpgradeHangar;
+        _view.SetUpgradeTutorial(upgrade);
+        if (!ready || (!upgrade && !_startingPath.ShouldHighlightHangar))
         {
             _view.SetWeaponTutorialTarget(HangarPanelView2A.WeaponTutorialTarget.None);
             return;
         }
 
+        if (upgrade && _fullRepairPrice > 0 && _fullRepairPrice <= _session.State.Player.Credits)
+        {
+            const int hullSlot = ShipLoadoutRules.HullSlot;
+            _view.SetWeaponTutorialTarget(_slot == hullSlot && _view.HullSelectedByClick
+                ? HangarPanelView2A.WeaponTutorialTarget.FullRepair
+                : HangarPanelView2A.WeaponTutorialTarget.Slot, hullSlot);
+            return;
+        }
+
         int first = ShipLoadoutRules.FirstWeaponSlot;
         int freeSlot = -1;
+        int upgradeSlot = upgrade ? _startingPath.UpgradeSlot(ship, market) : -1;
         for (int slot = first; slot < ShipLoadoutRules.TotalSlots && SlotAvailable(hull, slot); slot++)
         {
             if (IsOccupied(ship, slot)) continue;
             freeSlot = slot;
             break;
         }
-        bool validSlot = _slot >= first && (freeSlot < 0 || !IsOccupied(ship, _slot));
+        bool validSlot = upgrade ? _slot == upgradeSlot : _slot >= first && (freeSlot < 0 || !IsOccupied(ship, _slot));
         if (!validSlot)
         {
-            _view.SetWeaponTutorialTarget(HangarPanelView2A.WeaponTutorialTarget.Slot, freeSlot >= 0 ? freeSlot : first);
+            _view.SetWeaponTutorialTarget(HangarPanelView2A.WeaponTutorialTarget.Slot, upgrade ? upgradeSlot : freeSlot >= 0 ? freeSlot : first);
             return;
         }
 
-        string weaponId = _session.State.Player.StartingPath.WeaponInstanceId;
+        var path = _session.State.Player.StartingPath;
+        string weaponId = upgrade ? path.UpgradeInstanceId : path.WeaponInstanceId;
         int weapon = _choices.FindIndex(item => item.Id == weaponId && item.CanInstall);
         if (weapon < 0)
         {
@@ -298,7 +311,7 @@ public class HangarScreenController : MonoBehaviour
                     HangarPanelView2A.WeaponTutorialTarget.Warehouse);
                 return;
             }
-            weapon = _choices.FindIndex(item => item.CanInstall);
+            if (!upgrade) weapon = _choices.FindIndex(item => item.CanInstall);
         }
 
         if (weapon < 0)

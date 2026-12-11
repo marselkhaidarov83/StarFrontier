@@ -29,6 +29,7 @@ public sealed class StationConstructionPaymentPanel2A : MonoBehaviour
     private static readonly Color ShortageColor = new Color32(255, 70, 70, 255);
     private Transform _template;
     private IStationCardService _cards;
+    private SectorMapPaymentService Maps => _cards as SectorMapPaymentService;
     private ResearchPaymentCardService2A _researchSource;
     private IStationCardService Source => _researchSource != null ? (IStationCardService)_researchSource : _cards;
     private IGameSessionService _session;
@@ -61,6 +62,7 @@ public sealed class StationConstructionPaymentPanel2A : MonoBehaviour
         _completed = completed; _paymentIcon = paymentIcon;
     }
     public bool Open(string systemId) => OpenStationOperation(systemId, StationOperationKind.Construction);
+    public bool OpenSectorMap(string systemId) => Maps != null && OpenStationOperation(systemId, StationOperationKind.Upgrade);
     public bool OpenUpgrade(string systemId) => OpenStationOperation(systemId, StationOperationKind.Upgrade);
     public bool OpenRecovery(string systemId) => OpenStationOperation(systemId, StationOperationKind.Recovery);
     public bool OpenResearch(string systemId, ResearchPaymentCardService2A source)
@@ -78,7 +80,7 @@ public sealed class StationConstructionPaymentPanel2A : MonoBehaviour
         return OpenOperation(systemId, kind);
     }
     private bool CanOpenCurrent(StationCardSnapshot card, StationOperationKind kind) =>
-        _researchSource != null ? _researchSource.CanOpen(card) : CanOpen(card, kind);
+        Maps != null ? Maps.CanOpen(card) : _researchSource != null ? _researchSource.CanOpen(card) : CanOpen(card, kind);
     private static bool CanOpen(StationCardSnapshot card, StationOperationKind kind)
     {
         var station = card?.Station;
@@ -141,14 +143,14 @@ public sealed class StationConstructionPaymentPanel2A : MonoBehaviour
         bool expired = _ticket != null && (current == null || !current.Available ||
             current.Revision != _ticket.Offer.Revision || current.Signature() != _ticket.Offer.Signature());
         if (expired) { _ticket = null; Source.CancelConfirmation(); }
-        _header.SetText((_researchSource != null ? _researchSource.Title : card.Config != null ? card.Config.DisplayName : "Название станции").ToUpperInvariant());
-        var stationSprite = _researchSource != null && _researchSource.Icon != null ? _researchSource.Icon : card.Config?.EffectiveIcon;
+        _header.SetText((Maps != null ? "Карта сектора " + Maps.Order : _researchSource != null ? _researchSource.Title : card.Config != null ? card.Config.DisplayName : "Название станции").ToUpperInvariant());
+        var stationSprite = Maps != null ? Resources.Load<Sprite>("UI/starting_path_sector_02") : _researchSource != null && _researchSource.Icon != null ? _researchSource.Icon : card.Config?.EffectiveIcon;
         double researchRate = _researchSource?.ScienceRate ?? 0;
         for (int i = 0; i < 2; i++)
         {
             bool selected = i == _selected;
             var group = _groups[i];
-            group.Title.SetText(i == 0 ? (_researchSource != null ? "Обычное исследование" : _operationKind == StationOperationKind.Recovery ? "Обычное восстановление" : _operationKind == StationOperationKind.Upgrade ? "Обычное улучшение" : "Обычная постройка") : "Ускоренно");
+            group.Title.SetText(Maps != null ? (i == 0 ? "Кредиты и астралиты" : "Алмазы") : i == 0 ? (_researchSource != null ? "Обычное исследование" : _operationKind == StationOperationKind.Recovery ? "Обычное восстановление" : _operationKind == StationOperationKind.Upgrade ? "Обычное улучшение" : "Обычная постройка") : "Ускоренно");
             group.Button.interactable = true; // Even unaffordable options can be selected and inspected.
             group.Button.GetComponent<Image>().color = selected ? SelectedFill : IdleFill;
             group.Header.color = selected ? StationPanelStyle2A.PrimaryButtonColor : _idleHeader;
@@ -156,7 +158,7 @@ public sealed class StationConstructionPaymentPanel2A : MonoBehaviour
             var quote = _offers[i]?.Quote;
             double seconds = quote?.DurationSeconds ?? 0;
             if (_researchSource != null && researchRate > 0) seconds /= researchRate;
-            group.Time.SetText(quote == null ? "Время не настроено" : "Время: " +
+            group.Time.SetText(Maps != null ? (Maps.IsZeroCost ? "Бесплатно" : "Мгновенно") : quote == null ? "Время не настроено" : "Время: " +
                 (seconds <= 0 ? "мгновенно" : Math.Ceiling(seconds).ToString("0") + " сек."));
         }
         foreach (var resource in _resources)
@@ -168,10 +170,11 @@ public sealed class StationConstructionPaymentPanel2A : MonoBehaviour
         }
         bool canBuild = current?.Available == true && _ticket != null && !_busy;
         _confirm.interactable = canBuild;
-        _confirmText.SetText(_researchSource != null ? "Исследовать" : _operationKind == StationOperationKind.Recovery ? "Восстановить" : _operationKind == StationOperationKind.Upgrade ? "Улучшить до уровня " + (_openedLevel + 1) : "Построить");
+        _confirmText.SetText(Maps != null ? "Купить карту" : _researchSource != null ? "Исследовать" : _operationKind == StationOperationKind.Recovery ? "Восстановить" : _operationKind == StationOperationKind.Upgrade ? "Улучшить до уровня " + (_openedLevel + 1) : "Построить");
         _confirm.GetComponent<Image>().color = canBuild ? StationPanelStyle2A.PrimaryButtonColor : DisabledFill;
         _confirmText.color = canBuild ? Color.white : new Color32(185, 192, 205, 255);
         _notice.SetText(_selected < 0 ? "Выберите способ оплаты" : current == null ? "Оплата не настроена" :
+            Maps != null && current.UnavailableReason == "SectorControl" ? Maps.ControlNotice :
             !current.Available ? StationInterfaceRules.Reason(current.UnavailableReason) :
             _ticket == null ? "Условия изменились. Выберите оплату снова" : string.Empty);
         ApplyLayout();
@@ -207,7 +210,7 @@ public sealed class StationConstructionPaymentPanel2A : MonoBehaviour
         try
         {
             if (Source.Confirm(id, out string reason))
-            { Close(); _completed?.Invoke(research ? "Исследование запущено" : _operationKind == StationOperationKind.Recovery ? "Станция восстановлена" : _operationKind == StationOperationKind.Upgrade ? "Улучшение запущено" : "Строительство запущено"); Log("PAYMENT_COMMITTED"); }
+            { Close(); _completed?.Invoke(Maps != null ? "Сектор открыт" : research ? "Исследование запущено" : _operationKind == StationOperationKind.Recovery ? "Станция восстановлена" : _operationKind == StationOperationKind.Upgrade ? "Улучшение запущено" : "Строительство запущено"); Log("PAYMENT_COMMITTED"); }
             else
             { Refresh(); _notice.SetText(StationInterfaceRules.Reason(reason)); Log("PAYMENT_REJECTED"); }
         }

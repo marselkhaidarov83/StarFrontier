@@ -60,6 +60,13 @@ public class GameSessionService : IGameSessionService
             if (ship.HasModularLoadout)
             {
                 MigrateInstalledComponents(ship, config);
+                var shield = ShipLoadoutRules.Component(ship, ShipComponentSlot.ShieldGenerator);
+                if (shield != null && config.GetItemConfigById(shield.ComponentConfigId) is ShipEquipmentConfig generator &&
+                    shield.GetComponentStats(generator).ShieldCapacity > 0 && shield.MaximumDurability > 0)
+                {
+                    // Legacy saves may contain combat damage only on the ship, or wear only on the item.
+                    ShipLoadoutRules.SetShieldHealth(ship, System.Math.Min(ship.CurrentShield, ShipLoadoutRules.RemainingShield(shield)));
+                }
                 continue;
             }
             var hull = config.GetAllyConfigById(ship.AllyConfigId);

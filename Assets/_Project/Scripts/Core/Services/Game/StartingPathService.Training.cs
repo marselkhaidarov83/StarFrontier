@@ -329,15 +329,17 @@ public sealed partial class StartingPathService
                 EnsureTrophies();
                 break;
             case StartingPathStep.ServiceShip when AtServicePlanet:
-                var ship = Player.GetActiveShip();
-                if (ship != null && ship.CurrentHull >= ship.HullCapacity && ship.CurrentFuel >= JumpFuelRequired)
-                    SetStep((Progress.CollectedTrophies & 3) == 0 ? StartingPathStep.BuyUpgrade : StartingPathStep.SellTrainingLoot);
+            case StartingPathStep.SellTrainingLoot when AtServicePlanet:
+                SetStep(StartingPathStep.BuyUpgrade);
                 break;
             case StartingPathStep.InstallUpgrade:
                 ObserveInstalledUpgrade();
                 break;
             case StartingPathStep.ReturnToBase when IsAtStartingBase:
                 SetStep(StartingPathStep.GalaxyBriefing);
+                break;
+            case StartingPathStep.GalaxyBriefing:
+                ContinueBaseBriefing(save: true);
                 break;
         }
     }
@@ -541,7 +543,7 @@ public sealed partial class StartingPathService
             Player?.CurrentSystemId != TradeSystem?.Id ||
             projectedHull > Mathf.Max(1, Mathf.RoundToInt(ship.HullCapacity * Tutorial.TrainingDefeatHullFraction))) return false;
         ship.CurrentHull = Mathf.Clamp(Progress.TrainingHullBefore, 1, ship.HullCapacity);
-        ship.CurrentShield = Mathf.Max(0, Progress.TrainingShieldBefore);
+        ShipLoadoutRules.SetShieldHealth(ship, Progress.TrainingShieldBefore);
         RemoveTrainingObject();
         _missions.CancelMission(Progress.TrainingNpcId);
         RecordStory(StartingPathStoryCue.TrainingAbort);

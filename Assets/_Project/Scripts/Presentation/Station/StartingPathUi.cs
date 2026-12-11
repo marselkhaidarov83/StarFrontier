@@ -24,7 +24,6 @@ public sealed class StartingPathUi : MonoBehaviour
     private bool _inStation;
     private StartingPathStep _displayedStep;
     private bool _deliveryActive;
-    private bool _landedAction;
     private bool _rangerApproach;
     private bool _restoreRangerRoute;
     private string _laterMessage;
@@ -65,7 +64,7 @@ public sealed class StartingPathUi : MonoBehaviour
         background.raycastTarget = inStation;
 
         _message = ResearchPanelUi2A.Text(_panelRect, template, "Message", string.Empty);
-        StationPanelStyle2A.StylePopupBody(_message);
+        StationPanelStyle2A.StylePopupBody(_message, fitText: false);
         if (inStation)
         {
             _translator = ResearchPanelUi2A.Rect(_panelRect, "Translator").gameObject.AddComponent<RawImage>();
@@ -141,7 +140,7 @@ public sealed class StartingPathUi : MonoBehaviour
         if (_sizedArea.x <= 0f || _sizedArea.y <= 0f) return;
 
         const float gap = 14f;
-        bool centered = _inStation && (!_path.IsLaterStep || _landedAction);
+        bool centered = _inStation && !_path.IsLaterStep;
         var actionButton = _displayedStep == StartingPathStep.AdaptLanguage ? _acceptTranslator : _action;
         bool showAction = actionButton != null && actionButton.gameObject.activeSelf;
         bool showInput = _callSign != null && _callSign.gameObject.activeSelf;
@@ -206,7 +205,8 @@ public sealed class StartingPathUi : MonoBehaviour
 
     private bool IsTopFlightPrompt() =>
         !_inStation && (_restoreRangerRoute || _rangerApproach ||
-            _displayedStep is StartingPathStep.FirstDelivery or StartingPathStep.BuyTradeCargo or StartingPathStep.Recon or StartingPathStep.TrainingCombat ||
+            _displayedStep is StartingPathStep.FirstDelivery or StartingPathStep.BuyTradeCargo or StartingPathStep.Recon or
+                StartingPathStep.TrainingCombat or StartingPathStep.BuyUpgrade or StartingPathStep.InstallUpgrade ||
             StartingPathState.IsFlightPractice(_displayedStep));
 
     private void RestoreRangerRoute()
@@ -233,7 +233,6 @@ public sealed class StartingPathUi : MonoBehaviour
         bool atBase = _path.IsAtStartingBase;
         bool deliveryActive = step == StartingPathStep.FirstDelivery && _path.HasActiveFirstDelivery;
         bool later = _path.IsLaterStep;
-        bool landedAction = later && _path.HasLandedAction;
         bool rangerApproach = !_inStation && _path.IsFlyingToRangerStation;
         bool restoreRangerRoute = !_inStation && _path.ShouldRestoreRangerRoute;
         bool visible = _inStation
@@ -243,9 +242,10 @@ public sealed class StartingPathUi : MonoBehaviour
                     step is StartingPathStep.PanCamera or StartingPathStep.ReturnCamera or
                         StartingPathStep.InstallWeapon ||
                     (step == StartingPathStep.FirstDelivery && !_path.ShouldGuideFirstDeliveryInSpace));
-        visible = visible && _path.CurrentStory.Cue == default && step != StartingPathStep.SellTradeCargo &&
+        visible = visible && _path.CurrentStory.Cue == default &&
+            step is not (StartingPathStep.SellTradeCargo or StartingPathStep.ReturnToBase or StartingPathStep.GalaxyBriefing or StartingPathStep.ClaimSectorMap or StartingPathStep.FreeFlightBriefing) &&
             !_path.IsAwaitingTrainingAcceptance && step != StartingPathStep.CollectTrainingLoot &&
-            !_path.IsTrainingReturn && (step != StartingPathStep.TrainingCombat || (!_inStation && _path.ShowFightPrompt)) &&
+            !_path.IsTrainingReturn && !_path.GuideUpgradeMarket && !_path.GuideUpgradeHangar && (step != StartingPathStep.TrainingCombat || (!_inStation && _path.ShowFightPrompt)) &&
             !_path.IsAwaitingReconAcceptance && !_path.ShouldHighlightReconTakeoff && !_path.ShouldGuideReconInSpace &&
             !_path.IsFlyingToReconObject && !_path.IsReconReturnInSpace && !_path.ShouldHighlightReconReward &&
             !(_inStation && (_path.ShouldHighlightTutorialMarket || _path.ShouldHighlightTutorialRefuel));
@@ -253,11 +253,10 @@ public sealed class StartingPathUi : MonoBehaviour
         if (!visible) { _displayedStep = StartingPathStep.None; return; }
         string currentMessage = later ? LaterMessage(step) : null;
         if (step == _displayedStep && deliveryActive == _deliveryActive &&
-            landedAction == _landedAction && currentMessage == _laterMessage && rangerApproach == _rangerApproach &&
+            currentMessage == _laterMessage && rangerApproach == _rangerApproach &&
             restoreRangerRoute == _restoreRangerRoute) return;
         _displayedStep = step;
         _deliveryActive = deliveryActive;
-        _landedAction = landedAction;
         _rangerApproach = rangerApproach;
         _restoreRangerRoute = restoreRangerRoute;
         _laterMessage = currentMessage;
@@ -283,11 +282,9 @@ public sealed class StartingPathUi : MonoBehaviour
             _message.SetText(currentMessage);
             if (_inStation)
             {
-                _panel.GetComponent<Image>().raycastTarget = landedAction;
+                _panel.GetComponent<Image>().raycastTarget = false;
                 _callSign.gameObject.SetActive(false);
-                _action.gameObject.SetActive(landedAction);
-                _actionLabel.SetText(LaterButton(step));
-                if (landedAction) _panel.transform.parent.SetAsLastSibling();
+                _action.gameObject.SetActive(false);
             }
             return;
         }
@@ -353,33 +350,14 @@ public sealed class StartingPathUi : MonoBehaviour
         StartingPathStep.TrainingCombat => "Уничтожь его",
         StartingPathStep.ServiceShip => "Отремонтируйте корпус в ангаре и при необходимости заправьтесь на обратный рейс. Щит сам не восстанавливается.",
         StartingPathStep.SellTrainingLoot => "Продайте учебный трофей на рынке. Подойдут запасные части или трофейное орудие.",
-        StartingPathStep.BuyUpgrade => "Сравните уровень, качество и характеристики. Купите совместимое оружие или модуль и оставьте запас на топливо.",
-        StartingPathStep.InstallUpgrade => "Откройте ангар и установите купленное улучшение из трюма в подходящий слот.",
-        StartingPathStep.ReturnToBase => "Вернитесь в Рубежный Узел и состыкуйтесь с Постом Первопроходцев.",
-        StartingPathStep.GalaxyBriefing => "Древние, ИИ и Заражённые захватили большую часть галактики. Первый сектор по неизвестной причине остаётся безопасным. " +
-            "Системы бывают стабильными, под угрозой, во вторжении и захваченными. Освобождайте миры и защищайте открытые системы.",
-        StartingPathStep.ClaimSectorMap => "В каталогах Земли нет. Возможно, сведения сохранились в архивах захваченных систем. За подготовку база выдаёт карту сектора 2 бесплатно.",
-        StartingPathStep.FreeFlightBriefing => "Подготовка завершена. Сектор 2 открыт. Можете остаться в безопасном секторе, заработать и усилить корабль перед вылетом.",
+        StartingPathStep.BuyUpgrade => "Вернитесь на обитаемую планету для ремонта корабля и покупки нового оружия",
+        StartingPathStep.InstallUpgrade => "Вернитесь на обитаемую планету для ремонта корабля и установки нового оружия",
         _ => "Следуйте текущему поручению."
-    };
-
-    private static string LaterButton(StartingPathStep step) => step switch
-    {
-        StartingPathStep.GalaxyBriefing => "Продолжить",
-        StartingPathStep.ClaimSectorMap => "Получить карту",
-        StartingPathStep.FreeFlightBriefing => "Начать свободную игру",
-        _ => string.Empty
     };
 
     private void Confirm()
     {
-        if (_path.IsLaterStep)
-        {
-            if (!_path.ConfirmLaterStep())
-                _message.SetText("Действие пока недоступно. Проверьте текущую цель, место в трюме и снаряжение.");
-            Refresh();
-            return;
-        }
+        if (_path.IsLaterStep) return;
         switch (_path.Step)
         {
             case StartingPathStep.AdaptLanguage:
