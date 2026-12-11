@@ -21,7 +21,8 @@ public static class NpcLoadoutGroupValidator
             foreach (EquipmentSlotGroup group in equipmentGroup.SlotGroups)
             {
                 if (group == null || !slots.Add(group.Slot)) { Error("Equipment slot is empty or duplicated."); continue; }
-                int required = enemy ? 1 : 3;
+                // TD-006 / Block01 v1.77: one equipment config per slot for every faction.
+                const int required = 1;
                 if (group.Equipment == null || group.Equipment.Count != required) Error($"Slot {group.Slot} must contain {required} variants.");
                 var ids = new HashSet<string>();
                 if (group.Equipment != null)
