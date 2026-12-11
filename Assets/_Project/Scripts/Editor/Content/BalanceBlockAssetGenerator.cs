@@ -1,4 +1,4 @@
-// STAR FRONTIER — TD-025 / Balance generator v1.3 / Block00 v1.00 / Block01 v1.77
+// STAR FRONTIER — TD-025 / Balance generator v1.4 / Block00 v1.00 / Block01 v1.77
 // Editor only. No external Excel package, no runtime dependency.
 using System;
 using System.Collections.Generic;
@@ -232,7 +232,7 @@ public static class BalanceBlockAssetGenerator
     static void SetRef(Plan p,SerializedProperty prop,Object obj,Report report) { if(prop.propertyType!=SerializedPropertyType.ObjectReference)throw new Exception("Expected object ref "+prop.propertyPath); if(prop.objectReferenceValue==obj)return; p.Changed=true;report.Add("UPDATE "+p.Path+" "+prop.propertyPath+": "+(prop.objectReferenceValue==null?"null":AssetDatabase.GetAssetPath(prop.objectReferenceValue))+" -> "+AssetDatabase.GetAssetPath(obj));prop.objectReferenceValue=obj; }
     static void Size(Plan p,SerializedProperty prop,int size,Report report) { if(!prop.isArray)throw new Exception("Not array: "+prop.propertyPath); if(prop.arraySize==size)return;p.Changed=true;report.Add($"UPDATE {p.Path} {prop.propertyPath}.size: {prop.arraySize} -> {size}");prop.arraySize=size; }
     static Plan Resolve(Dictionary<string,Plan> index,string id,string type) { if(!index.TryGetValue(id,out var p)||p.Type!=type)throw new Exception("Unresolved exact "+type+" ID: "+id);return p; }
-    static string Owner(string id) { if(id.Contains("_ai_"))return "ai";if(id.Contains("_ancients_"))return "ancients";if(id.Contains("_infected_"))return "infected";return "ally"; }
+    static string Owner(string id) { if(id.Contains("_ai_"))return "ai";if(id.Contains("_ancients_")||id.StartsWith("weapon_ancient_",StringComparison.Ordinal))return "ancients";if(id.Contains("_infected_"))return "infected";return "ally"; }
     static int Faction(string owner) { switch(owner){case "ally":return 0;case "ai":return 10;case "ancients":return 20;case "infected":return 30;default:throw new Exception("Unknown owner "+owner);} }
     static void Prepare(Plan p, Dictionary<string,Plan> index, Report report)
     {
@@ -282,6 +282,33 @@ public static class BalanceBlockAssetGenerator
                 for(int i=0;i<count;i++){var weapon=Resolve(index,ids[i],"WeaponConfig");if(weapon.Row.Int("level")!=level||Faction(weapon.Row.Need("owner"))!=faction)throw new Exception("Weapon level/faction mismatch "+weapon.Id);SetRef(p,weapons.GetArrayElementAtIndex(i),weapon.Asset,report);}break;
         }
     }
+    // Block01 v1.77 exports 50 Ancients group IDs in plural form, while
+    // the existing Unity assets use the singular "ancient". Resolve only
+    // this exact known discrepancy, without renaming assets or serialized IDs.
+    // The existing object type, ID, GUID and faction remain subject to checks.
+    static void ResolveAncientsGroupPath(Row row,string type,ref string id,ref string path,Report report)
+    {
+        const string prefix="weapon_group_enemy_ancients_";
+        const string folder=Root+"WeaponGroups/Enemy/Ancients/";
+        if(type!="WeaponGroupConfig"||!id.StartsWith(prefix,StringComparison.Ordinal))return;
+        if(!System.Text.RegularExpressions.Regex.IsMatch(id,@"^weapon_group_enemy_ancients_L(0[1-9]|10)_0[1-5]$")||
+           path!=folder+id+".asset"||row.Need("owner")!="ancients"||row.Int("enemyFaction")!=20)
+            throw new Exception("Invalid Block01 v1.77 Ancients group alias: "+id);
+        string actualId="weapon_group_enemy_ancient_"+id.Substring(prefix.Length);
+        string actualPath=folder+actualId+".asset";
+        // Never prefer one asset silently if both names exist.
+        if(File.Exists(Full(path))||File.Exists(Full(path+".meta"))||
+           AssetDatabase.LoadMainAssetAtPath(path)!=null)
+            throw new Exception("Ambiguous Ancients group identity: "+path+" | "+actualPath);
+        var existing=AssetDatabase.LoadMainAssetAtPath(actualPath) as WeaponGroupConfig;
+        if(existing==null||existing.Id!=actualId)
+            throw new Exception("Missing/mismatched existing Ancients group: "+actualPath);
+        using(var so=new SerializedObject(existing))
+            if(ReadInt(Prop(so,"enemyFaction"))!=20)
+                throw new Exception("Existing Ancients group faction mismatch: "+actualPath);
+        report.Add("SOURCE_ALIAS "+id+" -> "+actualId+" | "+path+" -> "+actualPath+" (preserve existing ID/GUID)");
+        id=actualId;path=actualPath;
+    }
     static List<Plan> Build(Book book, Dictionary<string,string> protectedFiles, Report report)
     {
         var plans=new List<Plan>();var index=new Dictionary<string,Plan>(StringComparer.Ordinal);var paths=new HashSet<string>(StringComparer.Ordinal);var guids=new HashSet<string>(StringComparer.Ordinal);
@@ -290,6 +317,7 @@ public static class BalanceBlockAssetGenerator
                 string type=Types[i];var rows=book.Read(type);if(rows.Count!=Counts[i])report.Error(type+": expected "+Counts[i]+", got "+rows.Count);
                 foreach(var row in rows) try {
                     string id=row.Need("id"),path=row.Need("assetPath");CheckPath(path);
+                    ResolveAncientsGroupPath(row,type,ref id,ref path,report);CheckPath(path);
                     if(!paths.Add(path)||index.ContainsKey(id)||protectedFiles.ContainsKey(path))throw new Exception("Duplicate or Block00 target "+path);
                     var a=AssetDatabase.LoadMainAssetAtPath(path) as BaseConfig;
                     if(a==null){report.Missing++;throw new Exception("Target missing; creation prohibited by preservation contract: "+path);}
