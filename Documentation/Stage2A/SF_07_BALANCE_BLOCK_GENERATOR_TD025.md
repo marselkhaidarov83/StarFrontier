@@ -28,3 +28,9 @@ Unity: STAR FRONTIER / Balance.
 | Block 01 / Migration audit | Read-only аудит 240 соответствий. Ссылки не переписываются, ассеты не удаляются. |
 
 Validate: выбрать Block01 v1.77, затем Block00 v1.00. Отчёт Library/StarFrontierBalanceReports/*_Block01_Validate.txt. PASS при errors=0, mismatched_assets=0, matched_assets=1003. DIFF показывает старое и ожидаемое значение. Поля вне whitelist, цены и L0 не пересчитываются. Отчёт включает аудит миграции, но не подтверждает завершение миграции, runtime, сохранения или Android. Apply не выполнять до устранения применимых блокеров TD-025 (TD-006/007/016/017/024/026). Статусы production не изменены.
+
+## v1.4 — 11.12.2026
+
+Dry Run @ `cbe4b5bfd28cc3f0a7eb8ceff9f373fbb299e8fd`: Block00 864/864, errors=0; Block01 errors=100 (50 missing plural Ancients group paths + 50 singular ancient weapon owner mismatches). Migration audit 240 mappings, 7198 reference/dependency candidates, protected candidates=0; no remap/delete.
+
+`ResolveAncientsGroupPath` explicitly maps only the 50 Block01 v1.77 `weapon_group_enemy_ancients_L01..L10_01..05` entries to existing `weapon_group_enemy_ancient_...` IDs and paths under `WeaponGroups/Enemy/Ancients/`. It rejects ambiguous names, incorrect owner/faction, missing objects and wrong IDs; standard type/GUID/protected path checks remain. `SOURCE_ALIAS` documents every mapping. `Owner` recognizes singular weapon/group prefixes as ancients. No actual asset creation, rename, ID or GUID changes; Excel values unchanged. Code @ `978da122a7e873092eb66d88999eb4c265cb7d69`; new Dry Run required. Unity execution not yet verified. TD-025 prerequisite gate unchanged.
