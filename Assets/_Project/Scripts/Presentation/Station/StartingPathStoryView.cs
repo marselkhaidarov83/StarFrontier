@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public sealed class StartingPathStoryView : MonoBehaviour
 {
+    internal const float PopupWidthFraction = .88f;
     private const float AwakeningImageSeconds = 3f;
     private const float CardPadding = 32f;
     private const float RowGap = 16f;
@@ -74,6 +75,7 @@ public sealed class StartingPathStoryView : MonoBehaviour
         _history.gameObject.SetActive(false);
         _speaker = ResearchPanelUi2A.Text(_card.transform, template, "Speaker", string.Empty);
         StationPanelStyle2A.StylePopupBody(_speaker, fitText: false);
+        _speaker.alignment = TextAlignmentOptions.Top;
         _speaker.color = new Color(.50f, .88f, 1f);
         _body = ResearchPanelUi2A.Text(_card.transform, template, "Line", string.Empty);
         _body.richText = false;
@@ -119,12 +121,12 @@ public sealed class StartingPathStoryView : MonoBehaviour
                     if (_threatHud != null)
                     {
                         var rows = _threatHud.TrainingRows(out string id);
-                        if (PointAtLink(rows, id, "Выбери противника")) return;
+                        if (PointAtLink(rows, id, "Выберите противника")) return;
                     }
                     break;
                 case StartingPathService.BattleHint.Weapon:
                     if (_weaponHud == null) _weaponHud = FindFirstObjectByType<SystemPlayerWeaponListHud2A>(FindObjectsInactive.Include);
-                    if (_weaponHud != null && PointAtLink(_weaponHud.TrainingRows(), null, "Выбери оружие")) return;
+                    if (_weaponHud != null && PointAtLink(_weaponHud.TrainingRows(), null, "Выберите оружие")) return;
                     break;
                 case StartingPathService.BattleHint.Step:
                     if (_travelHud == null) _travelHud = FindFirstObjectByType<SystemTravelHudController>(FindObjectsInactive.Include);
@@ -159,7 +161,7 @@ public sealed class StartingPathStoryView : MonoBehaviour
                     RectTransformUtility.ScreenPointToWorldPointInRectangle(layer,
                         (Vector2)point + Vector2.one * size, uiCamera, out var max))
                 {
-                    PointAtBounds(min, max, "Нажми дважды и запусти игру");
+                    PointAtBounds(min, max, "Нажмите дважды и запустите игру");
                     return;
                 }
             }
@@ -342,12 +344,17 @@ public sealed class StartingPathStoryView : MonoBehaviour
         _speaker.SetText(line.Speaker);
         _speaker.gameObject.SetActive(!string.IsNullOrEmpty(line.Speaker));
         _body.SetText(body);
-        var illustration = !string.IsNullOrEmpty(line.SpriteResource)
-            ? Resources.Load<Sprite>(line.SpriteResource)
-            : string.IsNullOrEmpty(line.FactionImage) ? null : _path.StoryFactionImage(line.FactionImage);
+        Sprite illustration = null;
+        if (!caption)
+        {
+            if (!string.IsNullOrEmpty(line.SpriteResource))
+                illustration = Resources.Load<Sprite>(line.SpriteResource);
+            else if (!string.IsNullOrEmpty(line.FactionImage))
+                illustration = _path.StoryFactionImage(line.FactionImage);
+        }
         _faction.sprite = illustration;
         _faction.gameObject.SetActive(illustration != null);
-        ShowHistory(line.History);
+        ShowHistory(caption ? StartingPathStoryText.HistoryScene.None : line.History);
         FitCard(caption);
     }
 
@@ -376,7 +383,7 @@ public sealed class StartingPathStoryView : MonoBehaviour
         _speaker.fontStyle = factionCard ? FontStyles.Bold : FontStyles.Normal;
 
         bool topCaption = IsTopCaption(_shown.Cue);
-        float width = _cardArea.x * (topCaption ? .76f : .88f);
+        float width = _cardArea.x * PopupWidthFraction;
         float padding = Mathf.Min(CardPadding, width * .06f);
         float contentWidth = width - 2f * padding;
         float maxHeight = _cardArea.y * .90f;
@@ -388,8 +395,35 @@ public sealed class StartingPathStoryView : MonoBehaviour
         float bodyHeight = Mathf.Clamp(Mathf.Ceil(_body.GetPreferredValues(_body.text, contentWidth, 0f).y),
             1f, Mathf.Max(1f, maxHeight - reservedHeight));
         float room = Mathf.Max(0f, maxHeight - reservedHeight - bodyHeight - RowGap);
-        float shipSize = factionCard ? Mathf.Min(360f, contentWidth, maxHeight * .34f, room) : 0f;
-        if (shipSize > 0f) reservedHeight += shipSize + RowGap;
+        float illustrationWidth = 0f;
+        float illustrationHeight = 0f;
+        if (factionCard)
+        {
+            float spriteAspect = _faction.sprite.rect.width / _faction.sprite.rect.height;
+            bool wideIllustration = _shown.Cue is StartingPathStoryCue.Awakening or StartingPathStoryCue.AfterOpeningJournal
+                or StartingPathStoryCue.FlightPracticeComplete or StartingPathStoryCue.FirstSignal
+                or StartingPathStoryCue.StationSighted or StartingPathStoryCue.FirstContact or StartingPathStoryCue.Translation
+                or StartingPathStoryCue.ShipJournal or StartingPathStoryCue.ShipGranted or StartingPathStoryCue.ShipEquipped
+                or StartingPathStoryCue.FirstAssignment or StartingPathStoryCue.FirstCargoLoaded or StartingPathStoryCue.FirstMissionList
+                or StartingPathStoryCue.FirstPlanet or StartingPathStoryCue.FirstPayment
+                or StartingPathStoryCue.MarketAdvice or StartingPathStoryCue.TradeFuelAdvice or StartingPathStoryCue.FirstDeparture
+                or StartingPathStoryCue.GalaxyMap or StartingPathStoryCue.FirstJump or StartingPathStoryCue.TradePlanets
+                or StartingPathStoryCue.TradeSaleArrival or StartingPathStoryCue.TradeEpisodeEnding
+                or StartingPathStoryCue.TradeProfit or StartingPathStoryCue.ReconDataReceived
+                or StartingPathStoryCue.ReconReport or StartingPathStoryCue.TrainingBriefing
+                or StartingPathStoryCue.TrainingActivated or StartingPathStoryCue.TrainingStepAdvice
+                or StartingPathStoryCue.TrainingVictory or StartingPathStoryCue.TrainingAbort
+                or StartingPathStoryCue.TrophyRecovered or StartingPathStoryCue.ServiceAdvice
+                or StartingPathStoryCue.UpgradeAdvice or StartingPathStoryCue.UpgradePurchased
+                or StartingPathStoryCue.UpgradeInstalled or StartingPathStoryCue.FreeFlight;
+            if (_shown.Cue is StartingPathStoryCue.ReturnBriefing or StartingPathStoryCue.SectorBriefing)
+                wideIllustration = spriteAspect > 1f && !string.IsNullOrEmpty(_pages[_shown.Page].SpriteResource);
+            float aspect = wideIllustration ? spriteAspect : 1f;
+            float heightLimit = wideIllustration ? maxHeight * .45f : Mathf.Min(360f, maxHeight * .34f);
+            illustrationHeight = Mathf.Min(contentWidth / aspect, heightLimit, room);
+            illustrationWidth = illustrationHeight * aspect;
+            if (illustrationHeight > 0f) reservedHeight += illustrationHeight + RowGap;
+        }
         float historyHeight = 0f;
         float historyWidth = 0f;
         if (_history.gameObject.activeSelf)
@@ -428,8 +462,8 @@ public sealed class StartingPathStoryView : MonoBehaviour
         if (factionCard)
         {
             _faction.rectTransform.anchoredPosition = new Vector2(0f, -top);
-            _faction.rectTransform.sizeDelta = new Vector2(shipSize, shipSize);
-            if (shipSize > 0f) top += shipSize + RowGap;
+            _faction.rectTransform.sizeDelta = new Vector2(illustrationWidth, illustrationHeight);
+            if (illustrationHeight > 0f) top += illustrationHeight + RowGap;
         }
         ResearchPanelUi2A.Place(_body.rectTransform, padding, top, contentWidth, bodyHeight);
         if (caption) return;

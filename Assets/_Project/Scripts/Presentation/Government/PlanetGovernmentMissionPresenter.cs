@@ -114,20 +114,26 @@ public class PlanetGovernmentMissionPresenter : CustomMonoBehaviour
         }
         if (_planetConfig == null || _systemConfig == null) return;
         if (_heroFrame != null) _heroFrame.gameObject.SetActive(true);
-        MissionInstanceData offer = GetFeaturedTutorialRecon() ??
+        MissionInstanceData offer = GetFeaturedTutorialMission() ??
             _governmentMissionService.GetOrCreateGovernmentOffer(_systemConfig, _planetConfig)?.OfferedMission;
         RefreshUi(offer);
     }
 
-    private MissionInstanceData GetFeaturedTutorialRecon()
+    private MissionInstanceData GetFeaturedTutorialMission()
     {
-        var offer = _startingPath.GetReconOffer();
+        var offer = _startingPath.GetReconOffer() ?? _startingPath.GetTrainingOffer();
         if (offer != null) return offer;
-        if (_startingPath.Step != StartingPathStep.Recon) return null;
+
+        var step = _startingPath.Step;
+        bool showRecon = step is StartingPathStep.AcceptRecon or StartingPathStep.Recon;
+        bool showTraining = step is StartingPathStep.AcceptTraining or StartingPathStep.TrainingCombat;
+        if (!showRecon && !showTraining) return null;
 
         foreach (var mission in _missionService.GetActiveMissions())
             if (mission != null && mission.SourcePlanetId == _planetConfig.Id &&
-                _startingPath.IsReconMission(mission.MissionRuntimeId) && MissionLifecycleRules.IsActive(mission.Status))
+                MissionLifecycleRules.IsActive(mission.Status) &&
+                ((showRecon && _startingPath.IsReconMission(mission.MissionRuntimeId)) ||
+                 (showTraining && _startingPath.IsTrainingMission(mission.MissionRuntimeId))))
                 return mission;
 
         return null;
@@ -136,6 +142,8 @@ public class PlanetGovernmentMissionPresenter : CustomMonoBehaviour
     private void RefreshStationIllustration(StationConfig station)
     {
         Sprite sprite = station?.MissionIllustration;
+        if (_startingPath?.CanShowFirstDeliveryOffer == true || _startingPath?.CanLaunchFirstDelivery == true)
+            sprite = Resources.Load<Sprite>(StartingPathStoryText.FirstDeliveryImage) ?? sprite;
         _currentSprite = sprite;
         if (_heroImage != null)
         {

@@ -14,7 +14,7 @@ public sealed class StartingPathUi : MonoBehaviour
     private RectTransform _topHud;
     private RectTransform _panelRect;
     private Button _flightPromptButton;
-    private RawImage _translator;
+    private RawImage _stationIllustration;
     private Image _offeredShip;
     private TMP_Text _message;
     private TMP_Text _actionLabel;
@@ -67,9 +67,9 @@ public sealed class StartingPathUi : MonoBehaviour
         StationPanelStyle2A.StylePopupBody(_message, fitText: false);
         if (inStation)
         {
-            _translator = ResearchPanelUi2A.Rect(_panelRect, "Translator").gameObject.AddComponent<RawImage>();
-            _translator.raycastTarget = false;
-            _translator.gameObject.SetActive(false);
+            _stationIllustration = ResearchPanelUi2A.Rect(_panelRect, "StationIllustration").gameObject.AddComponent<RawImage>();
+            _stationIllustration.raycastTarget = false;
+            _stationIllustration.gameObject.SetActive(false);
             _offeredShip = ResearchPanelUi2A.Picture(_panelRect, "OfferedShip", Color.white);
             _offeredShip.preserveAspect = true;
             _offeredShip.gameObject.SetActive(false);
@@ -145,23 +145,33 @@ public sealed class StartingPathUi : MonoBehaviour
         bool showAction = actionButton != null && actionButton.gameObject.activeSelf;
         bool showInput = _callSign != null && _callSign.gameObject.activeSelf;
         bool topFlightPrompt = IsTopFlightPrompt();
-        float width = _sizedArea.x * (topFlightPrompt ? .76f : centered ? .70f : .86f);
+        float width = _sizedArea.x * StartingPathStoryView.PopupWidthFraction;
         float padding = Mathf.Min(24f, width * .06f);
         float contentWidth = width - 2f * padding;
         float maxHeight = _sizedArea.y * .60f;
         float controlHeight = Mathf.Min(76f, maxHeight * .24f);
         float imageWidth = width - 16f;
-        bool showTranslator = _translator != null && _translator.gameObject.activeSelf;
+        bool showIllustration = _stationIllustration != null && _stationIllustration.gameObject.activeSelf;
         bool showShip = _offeredShip != null && _offeredShip.gameObject.activeSelf;
-        float imageHeight = showTranslator
-            ? Mathf.Min(imageWidth * _translator.texture.height / _translator.texture.width, maxHeight * .50f) : 0f;
+        float imageHeight = showIllustration
+            ? Mathf.Min(imageWidth * _stationIllustration.texture.height / _stationIllustration.texture.width, maxHeight * .50f) : 0f;
         float shipWidth = 0f;
+        float shipHeight = 0f;
         if (showShip)
         {
             var spriteRect = _offeredShip.sprite.rect;
             float aspect = spriteRect.width / spriteRect.height;
-            imageHeight = Mathf.Min(imageWidth / aspect, maxHeight * .36f);
-            shipWidth = imageHeight * aspect;
+            if (showIllustration)
+            {
+                imageWidth = imageHeight * _stationIllustration.texture.width / _stationIllustration.texture.height;
+                shipHeight = Mathf.Min(imageHeight * .72f, imageWidth * .60f / aspect);
+            }
+            else
+            {
+                imageHeight = Mathf.Min(imageWidth / aspect, maxHeight * .36f);
+                shipHeight = imageHeight;
+            }
+            shipWidth = shipHeight * aspect;
         }
         float imageSpace = imageHeight > 0f ? imageHeight + gap : 0f;
         float reservedHeight = 2f * padding + imageSpace + (showInput ? controlHeight + gap : 0f) +
@@ -175,14 +185,15 @@ public sealed class StartingPathUi : MonoBehaviour
         _panelRect.pivot = new Vector2(.5f, centered ? .5f : 1f);
         _panelRect.anchoredPosition = Vector2.zero;
         _panelRect.sizeDelta = new Vector2(width, textHeight + reservedHeight);
-        if (showTranslator)
+        if (showIllustration)
         {
-            ResearchPanelUi2A.Place(_translator.rectTransform, 8f, padding, imageWidth, imageHeight);
-            float visibleHeight = imageHeight / imageWidth * _translator.texture.width / _translator.texture.height;
-            _translator.uvRect = new Rect(0f, (1f - visibleHeight) * .5f, 1f, visibleHeight);
+            ResearchPanelUi2A.Place(_stationIllustration.rectTransform, (width - imageWidth) * .5f, padding, imageWidth, imageHeight);
+            float visibleHeight = imageHeight / imageWidth * _stationIllustration.texture.width / _stationIllustration.texture.height;
+            _stationIllustration.uvRect = new Rect(0f, (1f - visibleHeight) * .5f, 1f, visibleHeight);
         }
         if (showShip)
-            ResearchPanelUi2A.Place(_offeredShip.rectTransform, (width - shipWidth) * .5f, padding, shipWidth, imageHeight);
+            ResearchPanelUi2A.Place(_offeredShip.rectTransform, (width - shipWidth) * .5f,
+                padding + (imageHeight - shipHeight) * .5f, shipWidth, shipHeight);
         float messageTop = padding + imageSpace;
         ResearchPanelUi2A.Place(_message.rectTransform, padding, messageTop, contentWidth, textHeight);
         float top = messageTop + textHeight + gap;
@@ -266,14 +277,20 @@ public sealed class StartingPathUi : MonoBehaviour
             _flightPromptButton.enabled = restoreRangerRoute;
             _flightPromptButton.targetGraphic.raycastTarget = restoreRangerRoute;
         }
-        if (_translator != null)
+        if (_stationIllustration != null)
         {
             bool showTranslator = step == StartingPathStep.AdaptLanguage;
-            if (showTranslator && _translator.texture == null)
-                _translator.texture = Resources.Load<Texture2D>("UI/starting_path_translator");
-            _translator.gameObject.SetActive(showTranslator && _translator.texture != null);
-            _acceptTranslator.gameObject.SetActive(showTranslator);
             _offeredShip.sprite = step == StartingPathStep.ReceiveShip ? _path.OfferedRangerShipImage : null;
+            string illustrationResource = step switch
+            {
+                StartingPathStep.AdaptLanguage => "UI/starting_path_e02_translator",
+                StartingPathStep.RegisterCallSign => StartingPathStoryText.RangerReceptionImage,
+                StartingPathStep.ReceiveShip when _offeredShip.sprite != null => "UI/starting_path_e02_exchange",
+                _ => null
+            };
+            _stationIllustration.texture = illustrationResource == null ? null : Resources.Load<Texture2D>(illustrationResource);
+            _stationIllustration.gameObject.SetActive(_stationIllustration.texture != null);
+            _acceptTranslator.gameObject.SetActive(showTranslator);
             _offeredShip.gameObject.SetActive(_offeredShip.sprite != null);
         }
 
@@ -347,7 +364,7 @@ public sealed class StartingPathUi : MonoBehaviour
             ? "Тренировка остановлена, корабль и снаряжение сохранены. Вернитесь на планету для повтора. "
             : "Отчёт передан исследователям. На планете можно начать проверку боевой готовности. ") +
             "Нужно рабочее установленное орудие.",
-        StartingPathStep.TrainingCombat => "Уничтожь его",
+        StartingPathStep.TrainingCombat => "Уничтожьте его",
         StartingPathStep.ServiceShip => "Отремонтируйте корпус в ангаре и при необходимости заправьтесь на обратный рейс. Щит сам не восстанавливается.",
         StartingPathStep.SellTrainingLoot => "Продайте учебный трофей на рынке. Подойдут запасные части или трофейное орудие.",
         StartingPathStep.BuyUpgrade => "Вернитесь на обитаемую планету для ремонта корабля и покупки нового оружия",

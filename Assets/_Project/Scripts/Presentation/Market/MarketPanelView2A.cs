@@ -181,7 +181,7 @@ public sealed class MarketPanelView2A : MonoBehaviour
         _cargo.onClick.AddListener(() => storage(false)); _storage.onClick.AddListener(() => storage(true));
         _purchaseRow = ResearchPanelUi2A.Rect(_left, "PurchaseRow");
         _saleRow = ResearchPanelUi2A.Rect(_right, "SaleRow");
-        _buyInfo = ResearchPanelUi2A.Text(_purchaseRow, template, "PurchaseSelection", "Выбери товар на рынке");
+        _buyInfo = ResearchPanelUi2A.Text(_purchaseRow, template, "PurchaseSelection", "Выберите товар на рынке");
         _sellInfo = ResearchPanelUi2A.Text(_saleRow, template, "SaleSelection", string.Empty);
         _quantityPicker = CreateQuantityPicker(_purchaseRow, "PurchaseQuantity", quantityChanged, purchaseMax, purchaseMin,
             out _minus, out _plus, out _maximum, out _minimum, out _quantityLabel);

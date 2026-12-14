@@ -271,10 +271,10 @@ public sealed partial class HangarPanelView2A
             WeaponTutorialTarget.Install when _upgradeTutorial => (_equipLabel.text == "Заменить" ? "Замените оружие" : "Установите оружие", Vector2.down),
             WeaponTutorialTarget.Cargo when _upgradeTutorial => ("Откройте трюм", Vector2.down),
             WeaponTutorialTarget.Warehouse when _upgradeTutorial => ("Откройте склад", Vector2.down),
-            WeaponTutorialTarget.Slot => ("Выбери оружейный слот", Vector2.up),
-            WeaponTutorialTarget.Weapon => ("Выбери оружие", Vector2.left),
-            WeaponTutorialTarget.Install => ("Установи оборудование", Vector2.down),
-            _ => ("Выбери оружие", Vector2.down)
+            WeaponTutorialTarget.Slot => ("Выберите оружейный слот", Vector2.up),
+            WeaponTutorialTarget.Weapon => ("Выберите оружие", Vector2.left),
+            WeaponTutorialTarget.Install => ("Установите оборудование", Vector2.down),
+            _ => ("Выберите оружие", Vector2.down)
         };
         if (_weaponTutorialArrow?.PointTo(button, layer, scroll?.viewport, label, direction) == true &&
             button != null && scroll != null)

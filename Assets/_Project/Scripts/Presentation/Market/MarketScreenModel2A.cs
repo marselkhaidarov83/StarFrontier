@@ -102,10 +102,10 @@ public static class MarketScreenRules2A
         WeaponType.Singularity => "Сингулярности", WeaponType.Spore => "Споры", WeaponType.Acid => "Кислотное оружие",
         WeaponType.Swarm => "Рои", WeaponType.Tendril => "Щупальца", WeaponType.Burst => "Разрядное оружие", _ => type.ToString() };
     public static string Reason(string reason) => reason switch {
-        "MarketChanged" => "Рынок обновился. Проверь новую цену и повтори действие.",
+        "MarketChanged" => "Рынок обновился. Проверьте новую цену и повторите действие.",
         "NotEnoughCredits" => "Недостаточно кредитов.", "NotEnoughCargoSpace" => "Недостаточно места в трюме.",
         "NotEnoughMarketStock" => "Товар закончился на рынке.", "NotEnoughItemsToSell" => "Предмет больше недоступен.",
         "NotEnoughCreditsOrCargo" => "Недостаточно кредитов или места в трюме.",
         "PriceNotFound" => "На этом рынке предмет не принимают.", "EquipmentUnavailable" => "Оборудование больше недоступно.",
-        "MarketUnavailable" => "Рынок в этом месте недоступен.", _ => "Действие недоступно. Обнови выбор." };
+        "MarketUnavailable" => "Рынок в этом месте недоступен.", _ => "Действие недоступно. Обновите выбор." };
 }

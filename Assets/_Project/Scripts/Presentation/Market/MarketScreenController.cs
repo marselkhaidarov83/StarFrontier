@@ -170,7 +170,7 @@ public class MarketScreenController : CustomMonoBehaviour
         bool canSell = sell != null && (sell.Hull ? _market.CanTradeHull(sell.Id, false, _warehouse) : sell.Equipment ? _market.CanTradeEquipment(sell.Id, false, _warehouse) : _market.CanTrade(sell.Id, _saleQuantity, false, _warehouse));
         bool canTransfer = sell != null && !sell.Hull && !sell.Locked &&
             _market.CanTransfer(sell.Id, sell.Equipment, !_warehouse, sell.Equipment ? 1 : _saleQuantity);
-        string buyInfo = buy == null ? "Выбери товар на рынке" : "";
+        string buyInfo = buy == null ? "Выберите товар на рынке" : "";
         string sellInfo = sell?.Locked == true ? "Миссионный груз" : "";
         _view.SetPurchase(buy != null && !buy.Equipment && !buy.Component, _purchaseQuantity, _purchaseMaximum, totalPrice);
         _view.SetSale(sell != null && !sell.Equipment, _saleQuantity, _saleMaximum, salePrice);
