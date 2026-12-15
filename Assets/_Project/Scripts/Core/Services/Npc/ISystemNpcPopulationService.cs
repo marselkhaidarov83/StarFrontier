@@ -24,5 +24,6 @@ public interface ISystemNpcPopulationService
 
     bool DebugSpawnAllyInCurrentSystem(AllyRole2A role);
     bool DebugSpawnEnemyInCurrentSystem();
+    bool DebugSpawnEnemiesInSystem(StarSystemConfig system, int count);
     bool DebugSpawnAllyInOtherSystem(AllyRole2A role);
 }

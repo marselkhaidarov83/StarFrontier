@@ -417,9 +417,10 @@ public sealed class SystemPlayerWeaponListHud2A :
                     continue;
 
                 string weaponConfigId = activeShip.EquippedWeaponIds[slotIndex];
+                var installed = ShipLoadoutRules.Weapon(activeShip, slotIndex);
                 string color = (isNpc
-                    ? CanWeaponReachTarget(weaponConfigId, target, ShipLoadoutRules.Weapon(activeShip, slotIndex))
-                    : CanWeaponReachLoot(weaponConfigId, loot, ShipLoadoutRules.Weapon(activeShip, slotIndex)))
+                    ? CanWeaponReachTarget(weaponConfigId, target, installed)
+                    : CanWeaponReachLoot(weaponConfigId, loot, installed))
                     ? "#61FF7A"
                     : "#FF4A4A";
 
@@ -427,7 +428,7 @@ public sealed class SystemPlayerWeaponListHud2A :
                     ref text,
                     slotIndex,
                     weaponConfigId,
-                    target,
+                    installed,
                     color);
             }
         }
@@ -452,7 +453,7 @@ public sealed class SystemPlayerWeaponListHud2A :
                 ref text,
                 slotIndex,
                 activeShip.EquippedWeaponIds[slotIndex],
-                null,
+                ShipLoadoutRules.Weapon(activeShip, slotIndex),
                 "#FFFFFF");
         }
 
@@ -530,7 +531,7 @@ public sealed class SystemPlayerWeaponListHud2A :
         ref string text,
         int slotIndex,
         string weaponConfigId,
-        SystemNpcRuntimeState target,
+        SystemNpcWeaponRuntimeState installed,
         string color)
     {
         AppendLineBreakIfNeeded(ref text);
@@ -541,6 +542,12 @@ public sealed class SystemPlayerWeaponListHud2A :
             " (" +
             ResolveWeaponDamage(weaponConfigId) +
             ")";
+
+        if (installed is { CurrentDurability: <= 0 })
+        {
+            text += "<color=#FF4A4A>" + EscapeRichText(label) + " — неисправно</color>";
+            return;
+        }
 
         if (_configService.GetWeaponConfigById(weaponConfigId)?.ShotType == WeaponShotType2A.Wave &&
             TryGetLoot(_playerAttackService.CurrentTargetNpcId, out _) &&

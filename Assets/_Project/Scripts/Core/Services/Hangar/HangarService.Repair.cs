@@ -257,35 +257,82 @@ public partial class HangarService
         finally { _changingLoadout = false; }
     }
 
-    public bool TryDebugBreakRepairDroid(out string reason)
+    public bool TryDebugBreakRepairDroid(out string reason) =>
+        TryDebugBreakComponent(ShipComponentSlot.RepairDroid, out reason);
+
+    public bool TryDebugBreakComponent(ShipComponentSlot slot, out string reason)
     {
         reason = "Оборудование сейчас недоступно.";
         if (_changingLoadout) return false;
 
-        var ship = GetActiveShipState();
-        var droid = ship?.HasModularLoadout == true
-            ? ShipLoadoutRules.Component(ship, ShipComponentSlot.RepairDroid)
-            : null;
-        if (droid == null)
+        var (name, saveReason) = slot switch
         {
-            reason = "На корабле не установлен ремонтный дроид.";
+            ShipComponentSlot.RepairDroid => ("Ремонтный дроид", "debug_break_repair_droid"),
+            ShipComponentSlot.Radar => ("Радар", "debug_break_radar"),
+            ShipComponentSlot.Scanner => ("Сканер", "debug_break_scanner"),
+            ShipComponentSlot.Grabber => ("Захват", "debug_break_grabber"),
+            _ => (string.Empty, string.Empty)
+        };
+        if (string.IsNullOrEmpty(name)) return false;
+
+        var ship = GetActiveShipState();
+        var component = ship?.HasModularLoadout == true
+            ? ShipLoadoutRules.Component(ship, slot)
+            : null;
+        if (component == null)
+        {
+            reason = $"{name} не установлен на активном корабле.";
             return false;
         }
 
-        int previous = droid.CurrentDurability;
+        int previous = component.CurrentDurability;
         if (previous <= 0)
         {
-            reason = "Прочность ремонтного дроида уже равна нулю.";
+            reason = $"{name} уже имеет нулевую прочность.";
             return false;
         }
 
         _changingLoadout = true;
         try
         {
-            droid.CurrentDurability = 0;
+            component.CurrentDurability = 0;
             PublishLoadoutEvent(new ShipEquipmentChangedEvent(ship.ShipId));
-            PublishLoadoutEvent(new SaveNeedEvent("debug_break_repair_droid"));
-            reason = $"Прочность ремонтного дроида: {previous} → 0.";
+            PublishLoadoutEvent(new SaveNeedEvent(saveReason));
+            reason = $"{name}. Прочность: {previous} → 0.";
+            return true;
+        }
+        finally { _changingLoadout = false; }
+    }
+
+    public bool TryDebugBreakWeapon(out string reason)
+    {
+        reason = "Оборудование сейчас недоступно.";
+        if (_changingLoadout) return false;
+
+        var ship = GetActiveShipState();
+        if (ship?.HasModularLoadout != true || ship.InstalledWeapons == null) return false;
+
+        SystemNpcWeaponRuntimeState weapon = null;
+        foreach (var installed in ship.InstalledWeapons)
+        {
+            if (installed is { CurrentDurability: > 0 } && (weapon == null || installed.SlotIndex < weapon.SlotIndex))
+                weapon = installed;
+        }
+
+        if (weapon == null)
+        {
+            reason = "На корабле нет установленного оружия с ненулевой прочностью.";
+            return false;
+        }
+
+        _changingLoadout = true;
+        try
+        {
+            int previous = weapon.CurrentDurability;
+            weapon.CurrentDurability = 0;
+            PublishLoadoutEvent(new ShipEquipmentChangedEvent(ship.ShipId));
+            PublishLoadoutEvent(new SaveNeedEvent("debug_break_weapon"));
+            reason = $"Прочность оружия в слоте {weapon.SlotIndex + 1}: {previous} → 0.";
             return true;
         }
         finally { _changingLoadout = false; }

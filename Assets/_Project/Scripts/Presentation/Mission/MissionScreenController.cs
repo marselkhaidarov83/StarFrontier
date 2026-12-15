@@ -240,6 +240,8 @@ public class MissionScreenController : CustomMonoBehaviour
 
     private void HandleOfferAccepted(MissionInstanceData mission)
     {
+        if (ShowBrokenReconEquipmentError(mission, _session.State?.Player, this)) return;
+
         if (_startingPath.IsTrainingMission(mission?.MissionRuntimeId))
         {
             if (!_startingPath.TryAcceptTraining(mission.MissionRuntimeId))
@@ -272,6 +274,24 @@ public class MissionScreenController : CustomMonoBehaviour
             _eventBus.Publish(new GovernmentEnteredEvent());
         else
             RefreshMissionBoard();
+    }
+
+    internal static bool ShowBrokenReconEquipmentError(MissionInstanceData mission, PlayerState player, MonoBehaviour runner)
+    {
+        if (mission?.MissionType != MissionType.Recon) return false;
+
+        string equipmentError = ReconMissionSurveyRules.GetBrokenEquipment(player?.GetActiveShip()) switch
+        {
+            (true, true) => "Радар и сканер сломаны",
+            (true, false) => "Радар сломан",
+            (false, true) => "Сканер сломан",
+            _ => null
+        };
+        if (equipmentError == null) return false;
+
+        FindFirstObjectByType<SystemTransitionController2>(FindObjectsInactive.Include)
+            ?.ShowMessage(equipmentError + ", невозможно принять миссию", runner, aboveDialogs: true);
+        return true;
     }
 
     private void HandleMissionDone(MissionInstanceData mission)

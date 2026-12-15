@@ -1951,9 +1951,13 @@ public sealed class SystemNpcPopulationService : CustomService, ISystemNpcPopula
         }
     }
 
-    public bool DebugSpawnEnemyInCurrentSystem()
+    public bool DebugSpawnEnemyInCurrentSystem() =>
+        DebugSpawnEnemiesInSystem(GetCurrentPlayerStarSystem(), 1);
+
+    public bool DebugSpawnEnemiesInSystem(StarSystemConfig system, int count)
     {
-        StarSystemConfig system = GetCurrentPlayerStarSystem();
+        if (count <= 0)
+            return false;
         EnemySpawnRuleConfig rule = ResolveEnemyPopulationRule(system);
         if (rule == null)
             return false;
@@ -1964,7 +1968,8 @@ public sealed class SystemNpcPopulationService : CustomService, ISystemNpcPopula
         {
             if (entry != null && entry.IsValid() && entry.EnemyConfig != null)
             {
-                CreateEnemyPopulationEnemy(system, rule, entry.EnemyConfig);
+                for (int i = 0; i < count; i++)
+                    CreateEnemyPopulationEnemy(system, rule, entry.EnemyConfig);
                 return true;
             }
         }

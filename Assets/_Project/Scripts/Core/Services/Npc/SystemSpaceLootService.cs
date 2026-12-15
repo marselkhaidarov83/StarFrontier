@@ -5,6 +5,7 @@ using UnityEngine;
 // Persistent world loot shared by the visible and scheduled offscreen systems.
 public sealed class SystemSpaceLootService : CustomService
 {
+    private const string BrokenGrabberError = "Захват сломан, сбор невозможен";
     private readonly List<SpaceLootRuntimeState> _loot = new();
     private readonly Dictionary<string, ShipEquipmentRuntimeStats> _grabberStats = new();
     private readonly HashSet<string> _lootIds = new();
@@ -174,10 +175,13 @@ public sealed class SystemSpaceLootService : CustomService
         return (int)Math.Min(int.MaxValue, (long)Math.Max(0, unitMass) * loot.Quantity);
     }
 
-    private ShipEquipmentRuntimeStats PlayerGrabber()
+    private ShipEquipmentRuntimeStats PlayerGrabber(out bool broken)
     {
         var ship = _gameSessionService.State?.Player?.GetActiveShip();
-        return ship == null || ship.DebugGrabberRemoved ? null : ConfiguredGrabber(ship);
+        bool installed = ship != null && !ship.DebugGrabberRemoved;
+        broken = installed && ship.HasModularLoadout &&
+            ShipLoadoutRules.Component(ship, ShipComponentSlot.Grabber) is { CurrentDurability: <= 0 };
+        return installed && !broken ? ConfiguredGrabber(ship) : null;
     }
 
     private ShipEquipmentRuntimeStats ConfiguredGrabber(ShipRuntimeData ship)
@@ -227,12 +231,7 @@ public sealed class SystemSpaceLootService : CustomService
             return false;
         }
         ship.DebugGrabberRemoved = !enabled;
-        if (!enabled)
-        {
-            foreach (string id in _playerCollectionMarks)
-                ReleasePull(id, "player");
-            _playerCollectionMarks.Clear();
-        }
+        if (!enabled) ClearPlayerCollectionMarks();
         AppLog.Info(DebugLogChannel.Loot,
             "[DEBUG_PLAYER_GRABBER_CHANGED] Ship=" + ship.ShipId + " | Enabled=" + enabled);
         return true;
@@ -250,13 +249,20 @@ public sealed class SystemSpaceLootService : CustomService
                 "LootUnavailable", lootId);
             return false;
         }
+        ShipEquipmentRuntimeStats grabber = PlayerGrabber(out bool broken);
+        if (broken)
+        {
+            ClearPlayerCollectionMarks();
+            error = BrokenGrabberError;
+            PlayerAnalyticsSafe.Track(PlayerAnalyticsAction.LootCollect, false, "GrabberBroken", lootId);
+            return false;
+        }
         if (_playerCollectionMarks.Remove(lootId))
         {
             ReleasePull(lootId, "player");
             AppLog.Info(DebugLogChannel.Loot, "[LOOT_UNMARKED] Id=" + lootId);
             return true;
         }
-        ShipEquipmentRuntimeStats grabber = PlayerGrabber();
         if (grabber == null)
         {
             error = "На корабле не установлен захват. Сбор невозможен";
@@ -436,12 +442,10 @@ public sealed class SystemSpaceLootService : CustomService
     private void TickPlayerCollection(float tickFraction)
     {
         PlayerState player = _gameSessionService.State?.Player;
-        ShipEquipmentRuntimeStats grabber = PlayerGrabber();
+        ShipEquipmentRuntimeStats grabber = PlayerGrabber(out _);
         if (player == null || player.IsOnPlanet() || grabber == null)
         {
-            foreach (string id in _playerCollectionMarks)
-                ReleasePull(id, "player");
-            _playerCollectionMarks.Clear();
+            ClearPlayerCollectionMarks();
             return;
         }
         var marked = new List<string>(_playerCollectionMarks);
@@ -569,6 +573,13 @@ public sealed class SystemSpaceLootService : CustomService
             loot.PullCollectorId = null;
     }
 
+    private void ClearPlayerCollectionMarks()
+    {
+        foreach (string id in _playerCollectionMarks)
+            ReleasePull(id, "player");
+        _playerCollectionMarks.Clear();
+    }
+
     public bool TryCollectForPlayer(string lootId, out string error)
     {
         error = null;
@@ -582,7 +593,14 @@ public sealed class SystemSpaceLootService : CustomService
                 "LootUnavailable", lootId);
             return false;
         }
-        ShipEquipmentRuntimeStats grabber = PlayerGrabber();
+        ShipEquipmentRuntimeStats grabber = PlayerGrabber(out bool broken);
+        if (broken)
+        {
+            ClearPlayerCollectionMarks();
+            error = BrokenGrabberError;
+            PlayerAnalyticsSafe.Track(PlayerAnalyticsAction.LootCollect, false, "GrabberBroken", lootId);
+            return false;
+        }
         if (grabber == null || grabber.Range <= 0f ||
             grabber.PullSpeedPerTick <= 0f || GetLootMass(loot) > grabber.Strength ||
             Vector3.Distance(loot.Position, player.SystemMapShipPosition) > grabber.Range)

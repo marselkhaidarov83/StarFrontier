@@ -11,6 +11,7 @@ public class PlanetGovernmentMissionPresenter : CustomMonoBehaviour
     [SerializeField] private GovernmentMissionVisualCatalog visualCatalog;
 
     private IPlanetGovernmentMissionService _governmentMissionService;
+    private IPlanetMissionOfferStateService _offerStateService;
     private IMissionService _missionService;
     private StartingPathService _startingPath;
     private StarSystemConfig _systemConfig;
@@ -37,6 +38,7 @@ public class PlanetGovernmentMissionPresenter : CustomMonoBehaviour
         _configService = services.Get<IConfigService>();
         _session = services.Get<IGameSessionService>();
         _governmentMissionService = services.Get<IPlanetGovernmentMissionService>();
+        _offerStateService = services.Get<IPlanetMissionOfferStateService>();
         _missionService = services.Get<IMissionService>();
         _startingPath = services.Get<StartingPathService>();
         // Planet action buttons are siblings in this Canvas and must remain above the illustration.
@@ -165,6 +167,8 @@ public class PlanetGovernmentMissionPresenter : CustomMonoBehaviour
     public void AcceptOffer()
     {
         if (_planetConfig == null) return;
+        var offer = _offerStateService.GetOffer(_planetConfig.Id)?.OfferedMission;
+        if (MissionScreenController.ShowBrokenReconEquipmentError(offer, _session.State?.Player, this)) return;
         bool accepted = _governmentMissionService.AcceptGovernmentOffer(_planetConfig.Id);
         AppLog.Info(DebugLogChannel.Mission, typeof(PlanetGovernmentMissionPresenter),
             "Offer " + (accepted ? "accepted" : "rejected") + " | Planet=" + _planetConfig.Id);

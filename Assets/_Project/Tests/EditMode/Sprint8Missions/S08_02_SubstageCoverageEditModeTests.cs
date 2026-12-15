@@ -189,6 +189,22 @@ public sealed partial class S08_02_BattleAndRouteEditModeTests
         Assert.That(mission.Objective.CurrentAmount, Is.EqualTo(1));
     }
 
+    [TestCase(ShipComponentSlot.Radar)]
+    [TestCase(ShipComponentSlot.Scanner)]
+    public void Recon_BrokenEquipmentRejectsAcceptanceUntilRepaired(ShipComponentSlot slot)
+    {
+        var mission = ReconOffer();
+        var component = ShipLoadoutRules.Component(_state.Player.GetActiveShip(), slot);
+        component.CurrentDurability = 0;
+
+        Assert.That(_missions.AcceptMission(mission.MissionRuntimeId), Is.False);
+        Assert.That(_missions.GetActiveMissions(), Is.Empty);
+        Assert.That(mission.Status, Is.EqualTo(MissionStatus.Available));
+
+        component.CurrentDurability = component.MaximumDurability;
+        Assert.That(_missions.AcceptMission(mission.MissionRuntimeId), Is.True);
+    }
+
     [Test]
     public void Recon_UsesCurrentRolledRadarRangeInsteadOfLegacyDistanceOrScannerRange()
     {

@@ -25,7 +25,7 @@ public class PlanetMissionOfferGenerator : CustomService, IPlanetMissionOfferGen
         IReadOnlyList<MissionInstanceData> playerMissions, PlanetOfferedMissionData existingOffer)
         => TryGenerateOfferInternal(system, planet, playerMissions, existingOffer, null, null);
 
-    // Debug-only selection still uses the normal template and destination rules.
+    // Explicit recon generation can prepare targets in a system allowed by the template.
     public PlanetOfferedMissionData TryGenerateOfferOfType(StarSystemConfig system, PlanetConfig planet,
         IReadOnlyList<MissionInstanceData> playerMissions, MissionType missionType, bool? routeIsUpgrade)
         => TryGenerateOfferInternal(system, planet, playerMissions, null, missionType, routeIsUpgrade);
@@ -46,6 +46,7 @@ public class PlanetMissionOfferGenerator : CustomService, IPlanetMissionOfferGen
             ExistingOfferStillValid(system, old)) return existingOffer;
 
         var candidates = new List<KeyValuePair<PlanetMissionOfferEntryConfig, MissionInstanceData>>();
+        var debugReconEntries = requiredType == MissionType.Recon ? new List<PlanetMissionOfferEntryConfig>() : null;
         foreach (var entry in planet.MissionPool.PossibleMissionOffers)
         {
             if (entry == null || !entry.IsEnabled || entry.Weight <= 0) continue;
@@ -56,6 +57,17 @@ public class PlanetMissionOfferGenerator : CustomService, IPlanetMissionOfferGen
                  routeTemplate.ImproveExistingRoute != routeIsUpgrade.Value)) continue;
             var mission = BuildMission(system, planet, template);
             if (mission != null) candidates.Add(new KeyValuePair<PlanetMissionOfferEntryConfig, MissionInstanceData>(entry, mission));
+            else if (template is ReconMissionTemplateConfig) debugReconEntries?.Add(entry);
+        }
+        if (candidates.Count == 0 && debugReconEntries != null)
+        {
+            foreach (var entry in debugReconEntries)
+            {
+                var mission = BuildMission(system, planet, entry.MissionTemplateConfig, prepareDebugReconTargets: true);
+                if (mission == null) continue;
+                candidates.Add(new KeyValuePair<PlanetMissionOfferEntryConfig, MissionInstanceData>(entry, mission));
+                break;
+            }
         }
         if (candidates.Count == 0)
         {
@@ -76,7 +88,8 @@ public class PlanetMissionOfferGenerator : CustomService, IPlanetMissionOfferGen
         return new PlanetOfferedMissionData { PlanetId = planet.Id, OfferedMission = selected };
     }
 
-    private MissionInstanceData BuildMission(StarSystemConfig source, PlanetConfig planet, MissionTemplateConfig template)
+    private MissionInstanceData BuildMission(StarSystemConfig source, PlanetConfig planet,
+        MissionTemplateConfig template, bool prepareDebugReconTargets = false)
     {
         if (template == null || string.IsNullOrWhiteSpace(template.Id) || !MissionLifecycleRules.IsPlayableType(template.MissionType)) return null;
         if (template.SourcePlanet != null && template.SourcePlanet.Id != planet.Id) return null;
@@ -123,6 +136,8 @@ public class PlanetMissionOfferGenerator : CustomService, IPlanetMissionOfferGen
             Log("ReconCandidateBands | Template=" + template.Id + " | Bands=" + string.Join(";", candidates.GroupBy(c => c.EnemyJumps)
                 .OrderBy(g => g.Key).Select(g => g.Key + ":systems=" + g.Count() + ",weight=" + recon.GetDistanceWeight(g.Key))));
             var chosen = ReconMissionTargetSelector.Pick(candidates, recon, UnityEngine.Random.value, UnityEngine.Random.value);
+            if (chosen == null && prepareDebugReconTargets)
+                chosen = PrepareDebugReconTargets(reachable, recon);
             if (chosen == null)
             {
                 string reason = reachable.Count == 0 ? "NoReachableCapturedSystem" :
@@ -210,6 +225,34 @@ public class PlanetMissionOfferGenerator : CustomService, IPlanetMissionOfferGen
         if (string.IsNullOrWhiteSpace(mission.Title) || string.IsNullOrWhiteSpace(mission.Description))
         { Log("TemplateSkipped | Id=" + template.Id + " | Reason=MissingTextPatterns"); return null; }
         return mission;
+    }
+
+    private ReconMissionCandidate PrepareDebugReconTargets(IReadOnlyList<ReconMissionCandidate> reachable,
+        ReconMissionTemplateConfig template)
+    {
+        if (reachable.Count == 0 || template.MinimumEnemyCount <= 0 ||
+            template.MaximumEnemyCount < template.MinimumEnemyCount ||
+            template.EnemyReservePercent < 0 || template.EnemyReservePercent >= 100 ||
+            !Bootstrapper.Instance.ServiceRegistry.TryGet<ISystemNpcPopulationService>(out var population))
+            return null;
+
+        long usablePercent = 100 - template.EnemyReservePercent;
+        long required = ((long)template.MinimumEnemyCount * 100 + usablePercent - 1) / usablePercent;
+        if (required > int.MaxValue) return null;
+
+        foreach (var candidate in reachable.Where(c => template.GetDistanceWeight(c.EnemyJumps) > 0)
+                     .OrderBy(c => c.EnemyJumps).ThenBy(c => c.SystemId, StringComparer.Ordinal))
+        {
+            var system = _config.GetStarSystemConfigById(candidate.SystemId);
+            int missing = (int)required - CountAvailableEnemies(candidate.SystemId);
+            if (!population.DebugSpawnEnemiesInSystem(system, missing)) continue;
+
+            int available = CountAvailableEnemies(candidate.SystemId);
+            Log("DebugReconTargetsPrepared | System=" + candidate.SystemId + " | Added=" + missing +
+                " | Available=" + available);
+            if (ReconMissionSurveyRules.PickRequired(available, template, 0) > 0) return candidate;
+        }
+        return null;
     }
 
     private List<DeliveryMissionTarget> GetDeliveryTargets(string sourceId) =>

@@ -302,7 +302,7 @@ public sealed partial class DebugController2A : CustomMonoBehaviour
     [ContextMenu("STAR FRONTIER/Missions/Generate Delivery On Current Planet")]
     private void DebugGenerateDeliveryMission() => DebugRegeneratePlanetMission(MissionType.Delivery, null);
 
-    [ContextMenu("STAR FRONTIER/Missions/Generate Recon On Current Planet")]
+    [ContextMenu("STAR FRONTIER/Missions/Создать миссию разведки")]
     private void DebugGenerateReconMission() => DebugRegeneratePlanetMission(MissionType.Recon, null);
 
     [ContextMenu("STAR FRONTIER/Missions/Generate New Route On Current Planet")]
@@ -787,6 +787,34 @@ public sealed partial class DebugController2A : CustomMonoBehaviour
     {
         if (!TryGetDebugHangar(out var hangar)) return;
         if (hangar.TryDebugBreakRepairDroid(out var result))
+            AppLog.Info(DebugLogChannel.DebugTools, result);
+        else
+            AppLog.Warning(DebugLogChannel.DebugTools, result);
+    }
+
+    [ContextMenu("STAR FRONTIER/Damage/Сломать оружие")]
+    private void DebugBreakWeapon()
+    {
+        if (!TryGetDebugHangar(out var hangar)) return;
+        if (hangar.TryDebugBreakWeapon(out var result))
+            AppLog.Info(DebugLogChannel.DebugTools, result);
+        else
+            AppLog.Warning(DebugLogChannel.DebugTools, result);
+    }
+
+    [ContextMenu("STAR FRONTIER/Damage/Сломать радар")]
+    private void DebugBreakRadar() => DebugBreakComponent(ShipComponentSlot.Radar);
+
+    [ContextMenu("STAR FRONTIER/Damage/Сломать сканер")]
+    private void DebugBreakScanner() => DebugBreakComponent(ShipComponentSlot.Scanner);
+
+    [ContextMenu("STAR FRONTIER/Damage/Сломать захват")]
+    private void DebugBreakGrabber() => DebugBreakComponent(ShipComponentSlot.Grabber);
+
+    private void DebugBreakComponent(ShipComponentSlot slot)
+    {
+        if (!TryGetDebugHangar(out var hangar)) return;
+        if (hangar.TryDebugBreakComponent(slot, out var result))
             AppLog.Info(DebugLogChannel.DebugTools, result);
         else
             AppLog.Warning(DebugLogChannel.DebugTools, result);

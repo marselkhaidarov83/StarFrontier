@@ -1223,7 +1223,8 @@ public sealed partial class SystemNpcCombatService : CustomService, ISystemNpcCo
         int quantTick,
         SystemNpcWeaponRuntimeState installedWeapon)
     {
-        if (string.IsNullOrWhiteSpace(lootId) ||
+        if (installedWeapon is { CurrentDurability: <= 0 } ||
+            string.IsNullOrWhiteSpace(lootId) ||
             string.IsNullOrWhiteSpace(weaponConfigId) ||
             !TryGetLoot(lootId, out SpaceLootRuntimeState loot) ||
             !_playerTargetService.IsPlayerAvailableInSystem(loot.SystemId))
@@ -1286,7 +1287,7 @@ public sealed partial class SystemNpcCombatService : CustomService, ISystemNpcCo
         int quantTick,
         SystemNpcWeaponRuntimeState installedWeapon)
     {
-        if (string.IsNullOrWhiteSpace(targetNpcId))
+        if (installedWeapon is { CurrentDurability: <= 0 } || string.IsNullOrWhiteSpace(targetNpcId))
             return false;
 
         if (string.IsNullOrWhiteSpace(weaponConfigId))

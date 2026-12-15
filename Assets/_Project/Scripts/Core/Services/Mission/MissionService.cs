@@ -190,9 +190,16 @@ public partial class MissionService : CustomService, IMissionService
                 (from, to) => _travel.GetTravelCost(from, to))
                 .Any(t => t.System.Id == mission.TargetSystemId && t.Planet.Id == mission.TargetPlanetId))
             return "DeliveryDestinationUnavailable";
-        if (mission.MissionType == MissionType.Recon &&
-            (string.IsNullOrWhiteSpace(mission.SourcePlanetId) ||
-             string.IsNullOrWhiteSpace(mission.SourceSystemId) || !CanAcceptReconTarget(mission))) return "InvalidReconTargetOrIssuer";
+        if (mission.MissionType == MissionType.Recon)
+        {
+            var (radarBroken, scannerBroken) = ReconMissionSurveyRules.GetBrokenEquipment(
+                _gameSessionService.State.Player.GetActiveShip());
+            if (radarBroken || scannerBroken)
+                return "ReconEquipmentBroken";
+            if (string.IsNullOrWhiteSpace(mission.SourcePlanetId) ||
+                string.IsNullOrWhiteSpace(mission.SourceSystemId) || !CanAcceptReconTarget(mission))
+                return "InvalidReconTargetOrIssuer";
+        }
         if (mission.MissionType == MissionType.RouteSearch &&
             (!RouteMissionIsValid(mission) || mission.SourcePlanetId != _gameSessionService.State.Player.CurrentPlanetId ||
              mission.SourceSystemId != _gameSessionService.State.Player.CurrentSystemId ||

@@ -5,6 +5,10 @@ using UnityEngine;
 
 public static class ReconMissionSurveyRules
 {
+    public static (bool Radar, bool Scanner) GetBrokenEquipment(ShipRuntimeData ship) =>
+        (ShipLoadoutRules.Component(ship, ShipComponentSlot.Radar) is { CurrentDurability: <= 0 },
+         ShipLoadoutRules.Component(ship, ShipComponentSlot.Scanner) is { CurrentDurability: <= 0 });
+
     public static int MaxTargets(int availableEnemies, int reservePercent)
     {
         if (availableEnemies <= 0 || reservePercent < 0 || reservePercent > 100) return 0;

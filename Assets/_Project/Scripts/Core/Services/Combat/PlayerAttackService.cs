@@ -201,7 +201,9 @@ public sealed class PlayerAttackService : CustomService, IPlayerAttackService
         for (int offset = 0; offset < weaponCount; offset++)
         {
             int index = (assignedSlotIndex + offset) % weaponCount;
-            if (string.IsNullOrEmpty(activeShip.EquippedWeaponIds[index])) continue;
+            if (string.IsNullOrEmpty(activeShip.EquippedWeaponIds[index]) ||
+                ShipLoadoutRules.Weapon(activeShip, index) is { CurrentDurability: <= 0 })
+                continue;
             AssignWeaponSlotToTarget(index, targetNpcId);
             _nextAssignmentSlotIndex = (index + 1) % weaponCount;
             break;
@@ -221,7 +223,8 @@ public sealed class PlayerAttackService : CustomService, IPlayerAttackService
             activeShip.EquippedWeaponIds == null ||
             weaponSlotIndex < 0 ||
             weaponSlotIndex >= activeShip.EquippedWeaponIds.Count ||
-            string.IsNullOrEmpty(activeShip.EquippedWeaponIds[weaponSlotIndex]))
+            string.IsNullOrEmpty(activeShip.EquippedWeaponIds[weaponSlotIndex]) ||
+            ShipLoadoutRules.Weapon(activeShip, weaponSlotIndex) is { CurrentDurability: <= 0 })
         {
             return;
         }

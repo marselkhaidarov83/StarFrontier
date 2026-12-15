@@ -7,7 +7,7 @@ public sealed partial class DebugController2A
     [SerializeField] private string debugMissionRuntimeId;
     [SerializeField, Range(1, 20)] private int debugBattlePersonalKills = 1;
 
-    [ContextMenu("STAR FRONTIER/Mission/Удалить все миссии")]
+    [ContextMenu("STAR FRONTIER/Missions/Удалить все миссии")]
     private void DebugDeleteAllMissions()
     {
         if (!DeveloperModeGate.CanRunExplicitCommand(Application.isPlaying, Application.isEditor,
@@ -46,10 +46,10 @@ public sealed partial class DebugController2A
         }
     }
 
-    [ContextMenu("STAR FRONTIER/Mission/Create Defense Reward On Current Planet")]
+    [ContextMenu("STAR FRONTIER/Missions/Create Defense Reward On Current Planet")]
     private void DebugCreateDefenseReward() => DebugCreateReadyBattleReward(MissionType.Defense);
 
-    [ContextMenu("STAR FRONTIER/Mission/Create Liberation Reward On Current Planet")]
+    [ContextMenu("STAR FRONTIER/Missions/Create Liberation Reward On Current Planet")]
     private void DebugCreateLiberationReward() => DebugCreateReadyBattleReward(MissionType.Liberation);
 
     private void DebugCreateReadyBattleReward(MissionType type)
@@ -86,7 +86,7 @@ public sealed partial class DebugController2A
         events.Publish(new GovernmentEnteredEvent());
     }
 
-    [ContextMenu("STAR FRONTIER/Mission/Print Active Missions")]
+    [ContextMenu("STAR FRONTIER/Missions/Print Active Missions")]
     private void DebugPrintActiveMissions()
     {
         if (ServiceRegistry == null) return;
@@ -104,7 +104,7 @@ public sealed partial class DebugController2A
         AppLog.Info(DebugLogChannel.Mission, typeof(DebugController2A), text.ToString());
     }
 
-    [ContextMenu("STAR FRONTIER/Mission/Show Current Planet Offer")]
+    [ContextMenu("STAR FRONTIER/Missions/Show Current Planet Offer")]
     private void DebugShowCurrentPlanetOffer()
     {
         if (ServiceRegistry == null) return;
@@ -119,7 +119,7 @@ public sealed partial class DebugController2A
             (offer?.OfferedMission?.MissionRuntimeId ?? "none"));
     }
 
-    [ContextMenu("STAR FRONTIER/Mission/Accept Current Planet Offer")]
+    [ContextMenu("STAR FRONTIER/Missions/Accept Current Planet Offer")]
     private void DebugAcceptCurrentPlanetOffer()
     {
         if (!DeveloperModeGate.CanRunExplicitCommand(Application.isPlaying, Application.isEditor,
@@ -137,7 +137,7 @@ public sealed partial class DebugController2A
             debugMissionRuntimeId + " | Success=" + accepted);
     }
 
-    [ContextMenu("STAR FRONTIER/Mission/Reevaluate Active Missions")]
+    [ContextMenu("STAR FRONTIER/Missions/Reevaluate Active Missions")]
     private void DebugReevaluateMissions()
     {
         if (ServiceRegistry == null) return;
@@ -145,7 +145,7 @@ public sealed partial class DebugController2A
         DebugPrintActiveMissions();
     }
 
-    [ContextMenu("STAR FRONTIER/Mission/Advance Selected Mission One Step")]
+    [ContextMenu("STAR FRONTIER/Missions/Advance Selected Mission One Step")]
     private void DebugAdvanceSelectedMission()
     {
         MissionInstanceData mission = ResolveDebugMission();
@@ -158,7 +158,7 @@ public sealed partial class DebugController2A
             " | Status=" + mission.Status);
     }
 
-    [ContextMenu("STAR FRONTIER/Mission/Fail Selected Mission")]
+    [ContextMenu("STAR FRONTIER/Missions/Fail Selected Mission")]
     private void DebugFailSelectedMission()
     {
         MissionInstanceData mission = ResolveDebugMission();
@@ -168,7 +168,7 @@ public sealed partial class DebugController2A
             "[MissionDebug] Fail | Id=" + mission.MissionRuntimeId + " | Success=" + failed);
     }
 
-    [ContextMenu("STAR FRONTIER/Mission/Claim Selected Mission Reward")]
+    [ContextMenu("STAR FRONTIER/Missions/Claim Selected Mission Reward")]
     private void DebugClaimSelectedMissionReward()
     {
         MissionInstanceData mission = ResolveDebugMission();

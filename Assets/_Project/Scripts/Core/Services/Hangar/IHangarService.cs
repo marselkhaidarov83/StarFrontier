@@ -27,6 +27,8 @@ public interface IHangarService
     bool TryDebugDamageInstalledHull(out string reason);
     bool TryDebugDamageInstalledEquipment(out string reason);
     bool TryDebugBreakRepairDroid(out string reason);
+    bool TryDebugBreakComponent(ShipComponentSlot slot, out string reason);
+    bool TryDebugBreakWeapon(out string reason);
 
     long GetRepairPrice(HangarRepairScope scope, int slot, string itemId = null, bool warehouse = false);
     bool TryRepair(HangarRepairScope scope, int slot, string itemId, bool warehouse, long quotedPrice, out string reason);

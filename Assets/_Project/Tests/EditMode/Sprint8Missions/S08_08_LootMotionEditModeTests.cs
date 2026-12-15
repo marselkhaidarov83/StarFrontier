@@ -729,6 +729,32 @@ public sealed class S08_08_LootMotionEditModeTests
     }
 
     [Test]
+    public void BrokenPlayerGrabberStopsPullAndRejectsCollectionUntilRepaired()
+    {
+        BeginPull(false);
+        _loot.TickCollection(0.25f);
+        var drop = _loot.Find("loot-1");
+        Vector3 position = drop.Position;
+        var grabber = ShipLoadoutRules.Component(_state.Player.GetActiveShip(), ShipComponentSlot.Grabber);
+        grabber.CurrentDurability = 0;
+
+        _loot.TickCollection(0.5f);
+        Assert.That(drop.Position, Is.EqualTo(position));
+        Assert.That(drop.PullCollectorId, Is.Null);
+        Assert.That(_loot.IsPlayerCollectionMarked("loot-1"), Is.False);
+        Assert.That(_loot.TryTogglePlayerCollectionMark("loot-1", out string markError), Is.False);
+        Assert.That(markError, Is.EqualTo("Захват сломан, сбор невозможен"));
+        Assert.That(_loot.TryCollectForPlayer("loot-1", out string collectError), Is.False);
+        Assert.That(collectError, Is.EqualTo(markError));
+        Assert.That(_state.Player.Diamonds, Is.Zero);
+
+        grabber.CurrentDurability = grabber.MaximumDurability;
+        Assert.That(_loot.TryTogglePlayerCollectionMark("loot-1", out _), Is.True);
+        _loot.TickCollection(0.25f);
+        Assert.That(drop.Position.x, Is.LessThan(position.x));
+    }
+
+    [Test]
     public void RemovingPlayerGrabberDoesNotChangeSharedConfigOrRangerGrabber()
     {
         var rangerGrabber = ShipLoadoutRules.Component(_ranger, ShipComponentSlot.Grabber);
