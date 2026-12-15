@@ -31,58 +31,47 @@ public sealed partial class DebugController2A
     [ContextMenu("STAR FRONTIER/Обучение/E08а — Прибытие на Пост Первопроходцев")]
     private void DebugStartEpisode08A() => DebugStartEpisode(8, atBase: true);
 
-    [ContextMenu("STAR FRONTIER/Обучение/Вернуться к обычному сохранению")]
-    private void DebugLeaveTutorialSlot()
+    [ContextMenu("STAR FRONTIER/Обучение/Пропустить обучение")]
+    private void DebugSkipTutorial() =>
+        StartTutorialDebugSession(path => path.CreateSkippedTutorialDebugState(), "tutorial_debug_skipped");
+
+    private void DebugStartEpisode(int episode, bool atBase = false) =>
+        StartTutorialDebugSession(path => path.CreateEpisodeDebugState(episode, atBase),
+            atBase ? "tutorial_debug_e08a" : $"tutorial_debug_e{episode:00}");
+
+    private void StartTutorialDebugSession(Func<StartingPathService, GameRuntimeState> createState, string saveReason)
     {
         var registry = ServiceRegistry;
-        if (!CanChangeTutorialDebugSlot() || registry == null ||
-            registry.Get<ISaveService>() is not SaveService2A saves || !saves.IsTutorialDebugSlot)
-            return;
-
-        var session = registry.Get<IGameSessionService>();
-        if (session.HasActiveSession)
-            saves.Save("tutorial_debug_exit");
-        session.ClearSession();
-        saves.SetTutorialDebugSlot(false);
-        registry.Get<IGameStateMachine>().Enter(new MenuState());
-    }
-
-    private void DebugStartEpisode(int episode, bool atBase = false)
-    {
-        var registry = ServiceRegistry;
-        if (!CanChangeTutorialDebugSlot() || registry == null ||
-            registry.Get<ISaveService>() is not SaveService2A saves)
+        if (!CanStartTutorialDebugSession() || registry == null ||
+            !registry.TryGet<ISaveService>(out var saves))
             return;
 
         var path = registry.Get<StartingPathService>();
         GameRuntimeState state;
         try
         {
-            state = path.CreateEpisodeDebugState(episode, atBase);
+            state = createState(path);
         }
         catch (InvalidOperationException exception)
         {
-            AppLog.Warning(DebugLogChannel.DebugTools, $"Не удалось открыть E{episode:00}. {exception.Message}");
+            AppLog.Warning(DebugLogChannel.DebugTools, $"Не удалось открыть тестовую сессию {saveReason}. {exception.Message}");
             return;
         }
 
         var session = registry.Get<IGameSessionService>();
-        if (session.HasActiveSession && !saves.IsTutorialDebugSlot)
-            saves.Save("before_tutorial_debug");
 
         registry.Get<ISystemTravelService>().CancelTravel();
-        saves.SetTutorialDebugSlot(true);
         registry.Get<IGameTimeService>().RestoreTimeFromSave(state);
         registry.Get<ISystemEncounterSaveService>().Restore(state.SystemEncounter);
         registry.Get<ISystemNpcSimulationSaveService>().Restore(state.SystemNpcSimulation);
         registry.Get<IPlayerShipSaveSyncService>().InitializeMovementFromSave(state);
         session.LoadSession(state);
 
-        saves.Save(atBase ? "tutorial_debug_e08a" : $"tutorial_debug_e{episode:00}");
+        saves.Save(saveReason);
         registry.Get<IGameStateMachine>().Enter(new SystemState());
     }
 
-    private static bool CanChangeTutorialDebugSlot() =>
+    private static bool CanStartTutorialDebugSession() =>
         DeveloperModeGate.CanRunExplicitCommand(Application.isPlaying, Application.isEditor, DeveloperModeGate.IsEnabled) &&
         SceneManager.GetActiveScene().name != "LoadingScene";
 }

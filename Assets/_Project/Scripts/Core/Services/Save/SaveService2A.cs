@@ -2456,32 +2456,14 @@ public class SaveService2A : CustomService, ISaveService
             Path.Combine(directoryPath, _saveConfig.ManifestFileName));
     }
 
-    private const string TutorialDebugSlotKey = "starfrontier.tutorialDebugSlot";
-    private const string TutorialDebugPrefix = "tutorial-debug-";
-
-    internal bool IsTutorialDebugSlot =>
-        (Application.isEditor || DeveloperModeGate.IsEnabled) &&
-        PlayerPrefs.GetInt(TutorialDebugSlotKey, 0) == 1;
-
-    internal void SetTutorialDebugSlot(bool enabled)
-    {
-        if (_stagedSaveInProgress)
-            CancelStagedSave("TutorialDebugSlotChanged");
-
-        PlayerPrefs.SetInt(TutorialDebugSlotKey, enabled ? 1 : 0);
-        PlayerPrefs.Save();
-    }
-
-    private string SaveStorageName(string name) => IsTutorialDebugSlot ? TutorialDebugPrefix + name : name;
-
     public string GetSavePath()
     {
-        return Path.Combine(Application.persistentDataPath, SaveStorageName(_saveFileName));
+        return Path.Combine(Application.persistentDataPath, _saveFileName);
     }
 
     public string GetBackupPath()
     {
-        return Path.Combine(Application.persistentDataPath, SaveStorageName(_backupFileName));
+        return Path.Combine(Application.persistentDataPath, _backupFileName);
     }
 
     public string GetTempPath()
@@ -2493,7 +2475,7 @@ public class SaveService2A : CustomService, ISaveService
     {
         return Path.Combine(
             Application.persistentDataPath,
-            SaveStorageName(_saveConfig.MultiFileSaveDirectoryName));
+            _saveConfig.MultiFileSaveDirectoryName);
     }
 
     private string GetActiveMultiFileDirectoryPath()

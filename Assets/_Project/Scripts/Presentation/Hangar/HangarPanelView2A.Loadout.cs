@@ -164,7 +164,8 @@ public sealed partial class HangarPanelView2A
         string info = null, string infoKey = null, bool empty = false, string equipmentName = null, (int Current, int Maximum) durability = default, int level = 0, Color? levelColor = null)
     {
         var card = _slots[index];
-        SetCard(card, title, icon, available, selected, info, infoKey, equipmentName, durability, level, levelColor ?? Color.white);
+        SetCard(card, available ? title : string.Empty, icon, available, selected, info, infoKey,
+            equipmentName, durability, level, levelColor ?? Color.white);
         if (available && empty)
         {
             var background = (Image)card.Button.targetGraphic;
@@ -341,6 +342,7 @@ public sealed partial class HangarPanelView2A
 
     private LoadoutCard _modalCard;
     private Image _equipmentOverlay, _equipmentPicture, _durabilityTrack, _durabilityFill;
+    private EquipmentLevelStars2A _equipmentStars;
     private RectTransform _equipmentWindow;
     private ScrollRect _equipmentScroll;
     private TMP_Text _equipmentTitle, _equipmentInfo, _equipmentStatus, _modalRepairLabel, _modalEquipmentActionLabel, _durabilityText;
@@ -377,6 +379,8 @@ public sealed partial class HangarPanelView2A
         _equipmentPicture = ResearchPanelUi2A.Picture(content, "Image", Color.white);
         _equipmentPicture.preserveAspect = true;
         Move(_equipmentPicture, content, 280);
+        _equipmentStars = EquipmentLevelStars2A.Create(content);
+        Move(_equipmentStars, content, EquipmentLevelStars2A.RowAreaHeight);
         _equipmentInfo = ResearchPanelUi2A.Text(content, _loadoutTemplate, "EquipmentInfo", string.Empty);
         _equipmentStatus = ResearchPanelUi2A.Text(content, _loadoutTemplate, "Status", string.Empty);
         foreach (var text in new[] { _equipmentInfo, _equipmentStatus })
@@ -388,7 +392,7 @@ public sealed partial class HangarPanelView2A
 
         _durabilityTrack = ResearchPanelUi2A.Picture(_equipmentWindow, "DurabilityTrack", MissionPanelStyle2A.Workspace);
         MissionPanelStyle2A.Frame(_durabilityTrack, MissionPanelStyle2A.CardAccent);
-        _durabilityFill = ResearchPanelUi2A.Picture(_durabilityTrack.transform, "Fill", MissionPanelStyle2A.ActionBackground);
+        _durabilityFill = ResearchPanelUi2A.Picture(_durabilityTrack.transform, "Fill", Color.white);
         _durabilityText = ResearchPanelUi2A.Text(_durabilityTrack.transform, _loadoutTemplate, "Durability", string.Empty);
         ResearchPanelUi2A.Stretch(_durabilityText.rectTransform);
         _durabilityText.alignment = TextAlignmentOptions.Center;
@@ -439,16 +443,13 @@ public sealed partial class HangarPanelView2A
     {
         _equipmentPicture.sprite = _modalCard.Icon.sprite;
         _equipmentPicture.gameObject.SetActive(_equipmentPicture.sprite != null);
+        _equipmentStars.SetLevel(_modalCard.Level);
         _equipmentTitle.SetText(_modalCard.EquipmentName);
         _equipmentTitle.color = Color.white;
         _equipmentInfo.SetText(_modalCard.Info);
         var (current, maximum) = _modalCard.Durability;
-        _durabilityTrack.gameObject.SetActive(maximum > 0);
         _durabilityText.SetText($"Прочность: {current} / {maximum}");
-        var fill = _durabilityFill.rectTransform;
-        fill.anchorMin = Vector2.zero;
-        fill.anchorMax = new Vector2(maximum > 0 ? Mathf.Clamp01((float)current / maximum) : 0f, 1);
-        fill.offsetMin = fill.offsetMax = Vector2.zero;
+        EquipmentCardIndicators2A.BindDurability(_durabilityTrack, _durabilityFill, current, maximum);
         UpdateEquipmentModalActions(_selectedRepairPrice, _storedRepairPrice, _actionStatus);
     }
 

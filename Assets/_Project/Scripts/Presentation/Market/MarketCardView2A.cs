@@ -111,12 +111,11 @@ public sealed class MarketCardView2A : MonoBehaviour
         ResearchPanelUi2A.Place(_placeholder.rectTransform, 12, bodyCenter - 24, w - 24, 48);
         float quantityWidth = Mathf.Max(0, (w - 32) * .36f);
         float quantityX = w - quantityWidth - 12;
-        float badgeRight = _equipment ? w - 8 : quantityX - 4;
         float bottomBandHeight = HasFooter ? CardBandHeight : GoodsPriceRowHeight;
-        ResearchPanelUi2A.Place(_sizeBadge.rectTransform, badgeRight - badge, h - (bottomBandHeight + 48f) / 2f, badge, 48);
+        ResearchPanelUi2A.Place(_sizeBadge.rectTransform, w - badge, TitleBandHeight + titleTop, badge, 48);
         ResearchPanelUi2A.Place(_quantity.rectTransform, quantityX, h - bottomBandHeight, quantityWidth, 44);
         ResearchPanelUi2A.Place(_footer.rectTransform, 0, h - CardBandHeight, w, CardBandHeight);
-        if (HasFooter) ResearchPanelUi2A.Place(_price.rectTransform, 8, 4, _item.Hull ? w - 16 : w - badge - 20, 52);
-        else ResearchPanelUi2A.Place(_price.rectTransform, 12, h - GoodsPriceRowHeight, badgeRight - badge - 16, 44);
+        if (HasFooter) ResearchPanelUi2A.Place(_price.rectTransform, 8, 4, w - 16, 52);
+        else ResearchPanelUi2A.Place(_price.rectTransform, 12, h - GoodsPriceRowHeight, quantityX - 16, 44);
     }
 }

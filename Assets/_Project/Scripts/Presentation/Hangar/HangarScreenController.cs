@@ -31,7 +31,7 @@ public class HangarScreenController : MonoBehaviour
     private PlanetGovernmentMissionPresenter _government;
     private HangarPanelView2A _view;
     private int _slot;
-    private bool _warehouse, _busy;
+    private bool _warehouse, _equipmentWarehouse, _busy;
     private string _choice, _message, _context;
     private long _installedRepairPrice, _fullRepairPrice, _inventoryRepairPrice;
 
@@ -76,7 +76,9 @@ public class HangarScreenController : MonoBehaviour
         _events?.Subscribe<ShipEquipmentChangedEvent>(OnShipEquipmentChanged);
         _view?.ResetCardSelections();
         if (_startingPath.ShouldHighlightHangar)
-            (_slot, _warehouse, _choice) = _startingPath.TutorialHangarSelection;
+            RestoreHangarSelection();
+        else if (_slot == ShipLoadoutRules.HullSlot)
+            _warehouse = true;
         _message = string.Empty;
         Refresh();
         SaveTutorialSelection();
@@ -109,6 +111,7 @@ public class HangarScreenController : MonoBehaviour
     private void SelectSlot(int slot)
     {
         _slot = slot;
+        _warehouse = slot == ShipLoadoutRules.HullSlot || _equipmentWarehouse;
         _choice = null;
         _message = string.Empty;
         Refresh(resetInventoryScroll: true);
@@ -118,6 +121,8 @@ public class HangarScreenController : MonoBehaviour
     private void SelectStorage(bool warehouse)
     {
         _warehouse = warehouse;
+        if (_slot != ShipLoadoutRules.HullSlot)
+            _equipmentWarehouse = warehouse;
         _choice = null;
         _message = string.Empty;
         Refresh(resetInventoryScroll: true);
@@ -135,6 +140,15 @@ public class HangarScreenController : MonoBehaviour
 
     private void SaveTutorialSelection() =>
         _startingPath.SaveTutorialHangarSelection(_slot, _warehouse, _choice);
+
+    private void RestoreHangarSelection()
+    {
+        (_slot, _warehouse, _choice) = _startingPath.TutorialHangarSelection;
+        if (_slot == ShipLoadoutRules.HullSlot)
+            _warehouse = true;
+        else
+            _equipmentWarehouse = _warehouse;
+    }
 
     private void ChangeEquipment(string id)
     {
@@ -226,12 +240,14 @@ public class HangarScreenController : MonoBehaviour
         if (_context != context)
         {
             _context = context;
-            (_slot, _warehouse, _choice) = _startingPath.TutorialHangarSelection;
+            _equipmentWarehouse = false;
+            RestoreHangarSelection();
         }
         bool ready = ship?.HasModularLoadout == true && hull != null && market != null && stats != null;
         if (!SlotAvailable(hull, _slot))
         {
             _slot = ShipLoadoutRules.HullSlot;
+            _warehouse = true;
             _choice = null;
         }
 

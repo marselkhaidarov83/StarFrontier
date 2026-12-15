@@ -78,6 +78,28 @@ public sealed class PlayerCombatTargetService : CustomService, IPlayerCombatTarg
         return position;
     }
 
+    internal void RepairHullForCompletedTick()
+    {
+        var player = _gameSessionService.State?.Player;
+        var ship = player?.GetActiveShip();
+        bool canRepair = ship != null && ship.CurrentHull > 0 && ship.CurrentHull < ship.HullCapacity &&
+            !string.IsNullOrEmpty(player.CurrentSystemId) && !player.IsOnPlanet() &&
+            string.IsNullOrEmpty(player.CurrentStationId);
+        var droid = canRepair ? ShipLoadoutRules.Component(ship, ShipComponentSlot.RepairDroid) : null;
+        if (droid is not { CurrentDurability: > 0 }) return;
+        var config = _configService?.GetItemConfigById(droid.ComponentConfigId) as ShipEquipmentConfig;
+        if (config == null || config.Slot != ShipComponentSlot.RepairDroid) return;
+        int repairPerCycle = droid.GetComponentStats(config).RepairPerCycle;
+        if (repairPerCycle <= 0) return;
+
+        int restored = Mathf.Min(ship.HullCapacity - ship.CurrentHull, repairPerCycle);
+        ship.CurrentHull += restored;
+        if (ship.InstalledHull is { MaximumDurability: > 0 } hull)
+            hull.CurrentDurability = Mathf.Min(ship.CurrentHull, hull.MaximumDurability);
+        _eventBus.PublishSafely(new ShipStatsChangedEvent(ship.ShipId), _ => { });
+        _eventBus.PublishSafely(new SaveNeedEvent("repair_droid"), _ => { });
+    }
+
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
     public readonly struct DamageDiagnosticEvent
     {

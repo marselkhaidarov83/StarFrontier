@@ -21,6 +21,7 @@ public class MarketScreenController : CustomMonoBehaviour
     private SimpleEventBus _events;
     private MarketPanelView2A _view;
     private bool _initialized, _subscribed, _busy, _dirty, _warehouse;
+    private bool? _warehouseBeforeHull;
     private bool _tutorialMarketActive, _tutorialQuantityChosen;
     private bool _tutorialSaleActive;
     private MarketKindFilter2A _kind = MarketKindFilter2A.All;
@@ -48,7 +49,7 @@ public class MarketScreenController : CustomMonoBehaviour
         _view = GetComponent<MarketPanelView2A>() ?? gameObject.AddComponent<MarketPanelView2A>();
         _view.Build(template, SelectKind,
             category => { _category = category; Refresh(); RememberTutorialPurchaseSelection(); _view.ResetScrolls(); },
-            warehouse => { _warehouse = warehouse; _saleQuantity = 1; _rightKey = null; Refresh(); _view.ResetScrolls(); },
+            warehouse => { _warehouseBeforeHull = null; SetStorage(warehouse); Refresh(); _view.ResetScrolls(); },
             SelectOffer, SelectOwnedItem,
             () => Execute(true), () => Execute(false), Transfer, ChangePurchaseQuantity, MaxPurchaseQuantity, ChangeSaleQuantity, MaxSaleQuantity, MinPurchaseQuantity, MinSaleQuantity);
         _initialized = true; Subscribe(); RequestRefresh();
@@ -91,11 +92,34 @@ public class MarketScreenController : CustomMonoBehaviour
     {
         _kind = kind;
         _category = "all";
+        UseHullStorageDefault(kind == MarketKindFilter2A.Hulls ||
+            (kind == MarketKindFilter2A.All && Find(_left, _leftKey)?.Hull == true));
         _startingPath?.ObserveTutorialGoodsFilter(kind == MarketKindFilter2A.Goods);
         Refresh();
         RememberTutorialPurchaseSelection();
         _view.ResetCategoryScroll();
         _view.ResetScrolls();
+    }
+
+    private void SetStorage(bool warehouse)
+    {
+        _warehouse = warehouse;
+        _saleQuantity = 1;
+        _rightKey = null;
+    }
+
+    private void UseHullStorageDefault(bool hull)
+    {
+        if (hull)
+        {
+            _warehouseBeforeHull ??= _warehouse;
+            if (!_warehouse) SetStorage(true);
+        }
+        else if (_warehouseBeforeHull is bool previous)
+        {
+            _warehouseBeforeHull = null;
+            if (_warehouse != previous) SetStorage(previous);
+        }
     }
 
     public void Refresh()
@@ -108,13 +132,21 @@ public class MarketScreenController : CustomMonoBehaviour
         string location = player == null ? "" : player.CurrentSystemId + "|" + player.CurrentPlanetId + "|" + player.CurrentStationId;
         bool newContext = _location != location || !ReferenceEquals(_boundState, state);
         if (newContext)
-        { _purchaseQuantity = _saleQuantity = 1; _leftKey = _rightKey = null; _warehouse = false; _location = location; }
+        {
+            _purchaseQuantity = 1;
+            _leftKey = null;
+            _warehouseBeforeHull = null;
+            SetStorage(false);
+            UseHullStorageDefault(_kind == MarketKindFilter2A.Hulls);
+            _location = location;
+        }
         bool restoreSale = tutorialSale && (!_tutorialSaleActive || newContext);
         if (restoreSale)
         {
             _kind = MarketKindFilter2A.Goods;
             _category = "all";
-            _warehouse = false;
+            _warehouseBeforeHull = null;
+            SetStorage(false);
         }
         _tutorialSaleActive = tutorialSale;
         bool restoreTutorial = tutorialMarket && (!_tutorialMarketActive || newContext);
@@ -122,6 +154,7 @@ public class MarketScreenController : CustomMonoBehaviour
         {
             _kind = _startingPath.ShouldRestoreTutorialGoodsFilter ? MarketKindFilter2A.Goods : MarketKindFilter2A.All;
             _category = "all";
+            UseHullStorageDefault(false);
             _leftKey = null;
             _purchaseQuantity = 1;
             _tutorialQuantityChosen = false;
@@ -319,6 +352,7 @@ public class MarketScreenController : CustomMonoBehaviour
         {
             _purchaseQuantity = 1;
             _tutorialQuantityChosen = false;
+            UseHullStorageDefault(Find(_left, key)?.Hull == true);
         }
         _leftKey = key;
         Refresh();
@@ -393,10 +427,10 @@ public class MarketScreenController : CustomMonoBehaviour
         var selected = Find(buy ? _left : _right, buy ? _leftKey : _rightKey); if (selected == null) return;
         if (!HasCurrentContext()) { Refresh(); return; }
         _busy = true;
+        bool success = false;
         try
         {
             string operation = Guid.NewGuid().ToString("N"); string reason;
-            bool success;
             int quantity = selected.Equipment || selected.Component ? 1 : buy ? _purchaseQuantity : _saleQuantity;
             long total = selected.Equipment ? selected.Price : _market.GetTotalPrice(selected.Id, quantity, buy);
             using (var observation = PlayerAnalyticsSafe.Observe(buy ? PlayerAnalyticsAction.BuyItem : PlayerAnalyticsAction.SellItem, selected.Id, quantity))
@@ -404,11 +438,25 @@ public class MarketScreenController : CustomMonoBehaviour
                 if (selected.Hull) success = _market.TradeHull(selected.Id, buy, operation, _revision, out reason, _warehouse);
                 else if (selected.Equipment) success = _market.TradeEquipment(selected.Id, buy, operation, _revision, out reason, _warehouse);
                 else { var result = _market.Trade(selected.Id, quantity, buy, operation, _revision, _warehouse); success = result.Success; reason = result.ErrorCode.ToString(); }
+                if (success)
+                {
+                    if (buy) _purchaseQuantity = 1;
+                    else _saleQuantity = 1;
+                }
                 observation.Complete(success, reason, success ? (int)Math.Min(int.MaxValue, total) : 0);
             }
             AppLog.Info(DebugLogChannel.Market, "[MARKET_UI_TRADE] Buy=" + buy + " | Quantity=" + quantity + " | Success=" + success + " | Reason=" + reason);
         }
-        finally { _busy = false; Refresh(); }
+        finally
+        {
+            _busy = false;
+            Refresh();
+            if (success)
+            {
+                if (buy) RememberTutorialPurchaseSelection();
+                else RememberTutorialSale();
+            }
+        }
     }
     private void Transfer()
     {
@@ -417,13 +465,20 @@ public class MarketScreenController : CustomMonoBehaviour
         if (selected == null || selected.Hull) return;
         if (!HasCurrentContext()) { Refresh(); return; }
         _busy = true;
+        bool success = false;
         try
         {
             int quantity = selected.Equipment ? 1 : _saleQuantity;
             string operation = Guid.NewGuid().ToString("N");
-            bool success = _market.Transfer(selected.Id, selected.Equipment, !_warehouse, quantity, operation, _revision, out string reason);
+            success = _market.Transfer(selected.Id, selected.Equipment, !_warehouse, quantity, operation, _revision, out string reason);
+            if (success) _saleQuantity = 1;
             AppLog.Info(DebugLogChannel.Market, "[MARKET_UI_TRANSFER] Quantity=" + quantity + " | Success=" + success + " | Reason=" + reason);
         }
-        finally { _busy = false; Refresh(); }
+        finally
+        {
+            _busy = false;
+            Refresh();
+            if (success) RememberTutorialSale();
+        }
     }
 }

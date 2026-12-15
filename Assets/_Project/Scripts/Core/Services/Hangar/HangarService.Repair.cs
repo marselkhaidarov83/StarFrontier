@@ -163,7 +163,13 @@ public partial class HangarService
         return item;
     }
 
-    public bool TryDebugDamageSelection(int slot, string itemId, bool warehouse, out string reason)
+    public bool TryDebugDamageSelection(int slot, string itemId, bool warehouse, out string reason) =>
+        TryDebugDamageSelection(slot, itemId, warehouse, minimumHull: 0, out reason);
+
+    public bool TryDebugDamageInstalledHull(out string reason) =>
+        TryDebugDamageSelection(ShipLoadoutRules.HullSlot, null, warehouse: false, minimumHull: 1, out reason);
+
+    private bool TryDebugDamageSelection(int slot, string itemId, bool warehouse, int minimumHull, out string reason)
     {
         reason = "Выбери оборудование с ненулевой прочностью.";
         if (_changingLoadout) return false;
@@ -172,19 +178,23 @@ public partial class HangarService
         {
             var ship = GetActiveShipState();
             var market = _market.CurrentMarket;
-            if (ship?.HasModularLoadout != true || market == null) return false;
-            bool activeShield = false;
             bool activeHull = slot == ShipLoadoutRules.HullSlot && string.IsNullOrEmpty(itemId);
+            if (ship?.HasModularLoadout != true || (!activeHull && market == null)) return false;
+            bool activeShield = false;
             int before;
             int after;
             if (slot == ShipLoadoutRules.HullSlot)
             {
                 var hull = activeHull ? ship.InstalledHull : SelectedStoredHull(market, itemId, warehouse);
-                if (hull == null) return false;
+                if (!activeHull && hull == null) return false;
                 before = activeHull ? ship.CurrentHull : hull.CurrentDurability;
-                if (before <= 0) return false;
-                after = Math.Max(0, before - DebugDurabilityDamage);
-                hull.CurrentDurability = after;
+                if (before <= minimumHull)
+                {
+                    if (minimumHull > 0) reason = "У корпуса осталась минимальная прочность.";
+                    return false;
+                }
+                after = Math.Max(minimumHull, before - DebugDurabilityDamage);
+                if (hull != null) hull.CurrentDurability = after;
                 if (activeHull) ship.CurrentHull = after;
             }
             else
@@ -197,9 +207,11 @@ public partial class HangarService
                 after = item.CurrentDurability;
             }
 
-            market.Revision++;
+            if (market != null) market.Revision++;
             if (activeHull || activeShield) PublishLoadoutEvent(new ShipStatsChangedEvent(ship.ShipId));
-            PublishLoadoutEvent(new MarketStateChangedEvent(market.SystemId, market.PlanetId));
+            if (market != null)
+                PublishLoadoutEvent(new MarketStateChangedEvent(market.SystemId, market.PlanetId));
+            if (activeHull) PublishLoadoutEvent(new ShipEquipmentChangedEvent(ship.ShipId));
             PublishLoadoutEvent(new SaveNeedEvent("hangar_debug_damage"));
             reason = $"Урон {before - after} ед. Прочность {before} → {after}.";
             AppLog.Info(DebugLogChannel.Hangar, typeof(HangarService), reason);
@@ -240,6 +252,40 @@ public partial class HangarService
             PublishLoadoutEvent(new ShipEquipmentChangedEvent(ship.ShipId));
             PublishLoadoutEvent(new SaveNeedEvent("hangar_debug_damage_installed"));
             reason = $"Повреждено модулей и орудий: {damaged}. Прочность каждого снижена на {DebugDurabilityDamage} ед. до минимума 0.";
+            return true;
+        }
+        finally { _changingLoadout = false; }
+    }
+
+    public bool TryDebugBreakRepairDroid(out string reason)
+    {
+        reason = "Оборудование сейчас недоступно.";
+        if (_changingLoadout) return false;
+
+        var ship = GetActiveShipState();
+        var droid = ship?.HasModularLoadout == true
+            ? ShipLoadoutRules.Component(ship, ShipComponentSlot.RepairDroid)
+            : null;
+        if (droid == null)
+        {
+            reason = "На корабле не установлен ремонтный дроид.";
+            return false;
+        }
+
+        int previous = droid.CurrentDurability;
+        if (previous <= 0)
+        {
+            reason = "Прочность ремонтного дроида уже равна нулю.";
+            return false;
+        }
+
+        _changingLoadout = true;
+        try
+        {
+            droid.CurrentDurability = 0;
+            PublishLoadoutEvent(new ShipEquipmentChangedEvent(ship.ShipId));
+            PublishLoadoutEvent(new SaveNeedEvent("debug_break_repair_droid"));
+            reason = $"Прочность ремонтного дроида: {previous} → 0.";
             return true;
         }
         finally { _changingLoadout = false; }

@@ -185,8 +185,9 @@ public sealed class PlanetServiceVisualsEditModeTests
         Assert.That(button, Is.Not.Null);
         Assert.That(button.interactable, Is.False);
         Assert.That(((Image)button.targetGraphic).color, Is.EqualTo(MissionPanelStyle2A.DisabledBackground));
-        var title = button.GetComponentInChildren<TMP_Text>();
-        Assert.That(title.text, Is.EqualTo("Оружие"));
+        var title = button.GetComponentInChildren<TMP_Text>(true);
+        Assert.That(title.text, Is.Empty);
+        Assert.That(title.gameObject.activeSelf, Is.False);
         Assert.That(title.alignment, Is.EqualTo(TextAlignmentOptions.Center));
         Assert.That(title.enableAutoSizing, Is.False);
 
@@ -194,6 +195,7 @@ public sealed class PlanetServiceVisualsEditModeTests
         var vacant = ((Image)button.targetGraphic).GetComponent<Outline>().effectColor;
         Assert.That(vacant.r, Is.GreaterThan(vacant.b));
         Assert.That(vacant.g, Is.GreaterThan(vacant.b));
+        Assert.That(title.gameObject.activeSelf, Is.True);
         Assert.That(title.text, Is.EqualTo("Оружие дальнего боя"));
         Assert.That(title.fontSize, Is.EqualTo(32f));
         Assert.That(title.textWrappingMode, Is.EqualTo(TextWrappingModes.Normal));

@@ -360,21 +360,17 @@ public class MapCameraController : MonoBehaviour
         SetManualZoom(targetZoom - steps * mouseZoomSpeed);
     }
 
-#if UNITY_EDITOR
-    public void EditorZoomStep(bool zoomIn)
-    {
-        if (!isActiveAndEnabled || !handleZoom || cam == null ||
-            !IsSystemCameraControllingPosition() || systemCameraController.IsCombatMode) return;
+    internal bool CanZoomWithButtons => isActiveAndEnabled && handleZoom && cam != null &&
+        IsSystemCameraControllingPosition() && !systemCameraController.IsCombatMode;
 
-        // Smaller proportional steps for the simulator, including close zoom.
-        // Keep the wheel and touch sensitivity unchanged.
+    internal void ZoomStep(bool zoomIn)
+    {
+        if (!CanZoomWithButtons) return;
+
         BeginManualZoom();
-        const float editorZoomFactor = 1.10f;
-        SetManualZoom(targetZoom * (zoomIn
-            ? 1f / editorZoomFactor
-            : editorZoomFactor));
+        const float buttonZoomFactor = 1.10f;
+        SetManualZoom(targetZoom * (zoomIn ? 1f / buttonZoomFactor : buttonZoomFactor));
     }
-#endif
 
     private void HandleTouchDrag()
     {

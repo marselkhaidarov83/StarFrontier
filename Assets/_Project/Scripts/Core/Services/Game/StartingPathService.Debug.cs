@@ -1,8 +1,36 @@
 using System;
+using System.Linq;
 using UnityEngine;
 
 public sealed partial class StartingPathService
 {
+    internal GameRuntimeState CreateSkippedTutorialDebugState()
+    {
+        var state = CreateEpisodeDebugState(8, atBase: true);
+        var path = state.Player.StartingPath;
+        var sectorConfig = _config.GetAllSectors().FirstOrDefault(sector => sector != null && sector.Order == 2);
+        if (sectorConfig?.Systems is not { Length: > 0 })
+            throw new InvalidOperationException("Не настроена карта второго сектора.");
+
+        var sector = state.Galaxy.Sectors.Find(item => item?.SectorId == sectorConfig.Id) ??
+            throw new InvalidOperationException("В тестовой галактике нет второго сектора.");
+        sector.IsUnlocked = true;
+        foreach (var systemConfig in sectorConfig.Systems)
+        {
+            var system = systemConfig == null ? null :
+                state.Galaxy.Systems.Find(item => item?.SystemId == systemConfig.Id);
+            if (system == null)
+                throw new InvalidOperationException("Не найдена система второго сектора.");
+            system.IsDiscovered = true;
+        }
+
+        path.Step = StartingPathStep.Completed;
+        path.SectorMapGranted = true;
+        path.PendingStory.Clear();
+        path.StoryPage = 0;
+        return state;
+    }
+
     internal GameRuntimeState CreateEpisodeDebugState(int episode, bool atBase = false)
     {
         var state = _shipFactory.CreateStartingPathDebugGame();

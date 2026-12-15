@@ -174,6 +174,32 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
         profile.GetLevel(MarketLevel)?.Items?.Find(x => x?.ItemConfig != null && x.ItemConfig.Id == id && IsItemUnlocked(x.ItemConfig));
     private static MarketRuntimeItemState Stock(MarketRuntimeData market, string id) => market.Items.Find(x => x != null && x.ItemId == id);
 
+    internal bool TryDebugReduceFoodStock(out string result)
+    {
+        const string foodId = "item_food_01";
+        const int reduction = 100;
+        if (_committing || _advancing || !Current(out var market, out var profile))
+        {
+            result = "Пристыкуйся к станции или сядь на планету с рынком.";
+            return false;
+        }
+
+        var stock = Stock(market, foodId);
+        if (Entry(profile, foodId) == null || stock == null || stock.Quantity <= 0)
+        {
+            result = "На текущем рынке нет запаса продовольствия.";
+            return false;
+        }
+
+        int previous = stock.Quantity;
+        stock.Quantity = Math.Max(0, previous - reduction);
+        market.Revision++;
+        _events?.PublishSafely(new MarketStateChangedEvent(market.SystemId, market.PlanetId), _ => { });
+        _events?.PublishSafely(new SaveNeedEvent("debug_reduce_market_food"), _ => { });
+        result = $"Запас продовольствия на текущем рынке: {previous} → {stock.Quantity}.";
+        return true;
+    }
+
     public IReadOnlyList<MarketItemEntry> GetItems()
     {
         if (!Current(out var market, out var profile)) return Array.Empty<MarketItemEntry>();

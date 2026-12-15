@@ -40,6 +40,117 @@ public sealed partial class DebugController2A : CustomMonoBehaviour
             ? Bootstrapper.Instance.ServiceRegistry
             : null;
 
+    [ContextMenu("STAR FRONTIER/Economy/Добавить 10000 кр")]
+    private void DebugAddCredits() => DebugAddCurrency(10000, diamonds: false);
+
+    [ContextMenu("STAR FRONTIER/Economy/Добавить 100 алмазов")]
+    private void DebugAddDiamonds() => DebugAddCurrency(100, diamonds: true);
+
+    [ContextMenu("STAR FRONTIER/Economy/Уменьшить топливо на 50%")]
+    private void DebugHalveFuel()
+    {
+        if (!DeveloperModeGate.CanRunExplicitCommand(Application.isPlaying,
+                Application.isEditor, DeveloperModeGate.IsEnabled))
+        {
+            AppLog.Warning(DebugLogChannel.DebugTools, "Запусти игру в редакторе или включи режим разработчика в сборке.");
+            return;
+        }
+
+        var registry = ServiceRegistry;
+        if (registry == null || !registry.TryGet<IRefuelService>(out var refuel) ||
+            !registry.TryGet<SimpleEventBus>(out var events))
+        {
+            AppLog.Warning(DebugLogChannel.DebugTools, "Сервис топлива недоступен.");
+            return;
+        }
+
+        int previous = refuel.GetCurrentFuel();
+        if (previous <= 0)
+        {
+            AppLog.Warning(DebugLogChannel.DebugTools, "В установленном баке нет топлива или активный корабль недоступен.");
+            return;
+        }
+
+        int remaining = previous / 2;
+        if (!refuel.Consume(previous - remaining, out var reason))
+        {
+            AppLog.Warning(DebugLogChannel.DebugTools, $"Не удалось уменьшить запас топлива: {reason}.");
+            return;
+        }
+
+        events.PublishSafely(new SaveNeedEvent("debug_halve_fuel"), _ => { });
+        AppLog.Info(DebugLogChannel.DebugTools, $"Топливо в установленном баке: {previous} → {remaining}.");
+    }
+
+    [ContextMenu("STAR FRONTIER/Economy/Уменьшить запас продовольствия на 100")]
+    private void DebugReduceMarketFood()
+    {
+        if (!DeveloperModeGate.CanRunExplicitCommand(Application.isPlaying,
+                Application.isEditor, DeveloperModeGate.IsEnabled))
+        {
+            AppLog.Warning(DebugLogChannel.DebugTools, "Запусти игру в редакторе или включи режим разработчика в сборке.");
+            return;
+        }
+
+        var registry = ServiceRegistry;
+        if (registry == null || !registry.TryGet<IPlanetMarketService>(out var market) ||
+            market is not PlanetMarketService marketService)
+        {
+            AppLog.Warning(DebugLogChannel.DebugTools, "Сервис рынка недоступен.");
+            return;
+        }
+
+        if (marketService.TryDebugReduceFoodStock(out var result))
+            AppLog.Info(DebugLogChannel.DebugTools, result);
+        else
+            AppLog.Warning(DebugLogChannel.DebugTools, result);
+    }
+
+    private void DebugAddCurrency(int amount, bool diamonds)
+    {
+        if (!DeveloperModeGate.CanRunExplicitCommand(Application.isPlaying,
+                Application.isEditor, DeveloperModeGate.IsEnabled))
+        {
+            AppLog.Warning(DebugLogChannel.DebugTools, "Запусти игру в редакторе или включи режим разработчика в сборке.");
+            return;
+        }
+
+        var registry = ServiceRegistry;
+        if (registry == null || !registry.TryGet<IGameSessionService>(out var session) ||
+            session.State?.Player is not { } player || !registry.TryGet<SimpleEventBus>(out var events))
+        {
+            AppLog.Warning(DebugLogChannel.DebugTools, "Нет активной игровой сессии.");
+            return;
+        }
+
+        int balance = diamonds ? player.Diamonds : player.Credits;
+        if ((long)balance + amount > int.MaxValue)
+        {
+            AppLog.Warning(DebugLogChannel.DebugTools, "Начисление превысит максимальный баланс.");
+            return;
+        }
+
+        if (diamonds)
+        {
+            player.Diamonds += amount;
+            events.PublishSafely(new DiamondsChangedEvent(player.Diamonds), _ => { });
+        }
+        else
+        {
+            if (!registry.TryGet<IEconomyService>(out var economy))
+            {
+                AppLog.Warning(DebugLogChannel.DebugTools, "Сервис экономики недоступен.");
+                return;
+            }
+            economy.AddCredits(amount);
+        }
+
+        events.PublishSafely(new SaveNeedEvent(diamonds ? "debug_add_diamonds" : "debug_add_credits"), _ => { });
+        AppLog.Info(DebugLogChannel.DebugTools, diamonds
+            ? $"Добавлено {amount} алмазов. Баланс {player.Diamonds}."
+            : $"Добавлено {amount} кр. Баланс {player.Credits}.");
+    }
+
     [ContextMenu("STAR FRONTIER/Loot/Удалить захват с корабля игрока")]
     private void DebugRemovePlayerGrabber() => DebugSetPlayerGrabber(false);
 
@@ -612,24 +723,50 @@ public sealed partial class DebugController2A : CustomMonoBehaviour
     [ContextMenu("STAR FRONTIER/Damage/Повредить установленное оборудование")]
     private void DebugDamageInstalledEquipment()
     {
-        if (!DeveloperModeGate.CanRunExplicitCommand(Application.isPlaying,
-                Application.isEditor, DeveloperModeGate.IsEnabled))
-        {
-            DebugCombatWarning("Запусти игру в редакторе или включи режим разработчика в сборке.");
-            return;
-        }
-
-        var registry = ServiceRegistry;
-        if (registry == null || !registry.TryGet<IHangarService>(out var hangar))
-        {
-            DebugCombatWarning("Сервис ангара недоступен.");
-            return;
-        }
-
+        if (!TryGetDebugHangar(out var hangar)) return;
         if (hangar.TryDebugDamageInstalledEquipment(out var result))
             DebugCombatLog(result);
         else
             DebugCombatWarning(result);
+    }
+
+    [ContextMenu("STAR FRONTIER/Damage/Повредить установленный корпус")]
+    private void DebugDamageInstalledHull()
+    {
+        if (!TryGetDebugHangar(out var hangar)) return;
+        if (hangar.TryDebugDamageInstalledHull(out var result))
+            DebugCombatLog(result);
+        else
+            DebugCombatWarning(result);
+    }
+
+    [ContextMenu("STAR FRONTIER/Damage/Сломать дроид")]
+    private void DebugBreakRepairDroid()
+    {
+        if (!TryGetDebugHangar(out var hangar)) return;
+        if (hangar.TryDebugBreakRepairDroid(out var result))
+            AppLog.Info(DebugLogChannel.DebugTools, result);
+        else
+            AppLog.Warning(DebugLogChannel.DebugTools, result);
+    }
+
+    private bool TryGetDebugHangar(out IHangarService hangar)
+    {
+        hangar = null;
+        if (!DeveloperModeGate.CanRunExplicitCommand(Application.isPlaying,
+                Application.isEditor, DeveloperModeGate.IsEnabled))
+        {
+            DebugCombatWarning("Запусти игру в редакторе или включи режим разработчика в сборке.");
+            return false;
+        }
+
+        var registry = ServiceRegistry;
+        if (registry == null || !registry.TryGet(out hangar))
+        {
+            DebugCombatWarning("Сервис ангара недоступен.");
+            return false;
+        }
+        return true;
     }
 
     [ContextMenu("STAR FRONTIER/Kill/ First Enemy In Current System")]

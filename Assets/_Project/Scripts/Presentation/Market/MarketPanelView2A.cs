@@ -343,7 +343,8 @@ public sealed class MarketPanelView2A : MonoBehaviour
     private static void SetQuantity(RectTransform picker, TMP_Text label, Button minus, Button plus, Button max, Button min,
         bool goods, int quantity, int maximum)
     {
-        picker.gameObject.SetActive(goods); label.SetText(quantity.ToString());
+        picker.gameObject.SetActive(goods);
+        label.SetText(Mathf.Max(1, quantity).ToString());
         SetButton(minus, goods && quantity > 1);
         SetButton(plus, goods && quantity < maximum);
         SetButton(max, goods && maximum > 0 && quantity < maximum);

@@ -217,8 +217,9 @@ public sealed class MarketPanelVisualEditModeTests
         Assert.That(stock.rectTransform.anchoredPosition.y, Is.EqualTo(price.anchoredPosition.y));
         Assert.That(stock.rectTransform.anchoredPosition.x, Is.GreaterThan(price.anchoredPosition.x));
         Assert.That(stock.alignment, Is.EqualTo(TextAlignmentOptions.Right));
-        Assert.That(volume.rectTransform.parent.GetComponent<RectTransform>().anchoredPosition.y,
-            Is.EqualTo(stock.rectTransform.anchoredPosition.y - 3f));
+        var badge = (RectTransform)volume.transform.parent;
+        Assert.That(badge.anchoredPosition.y, Is.EqualTo(-header.rect.height));
+        Assert.That(badge.anchoredPosition.x + badge.rect.width, Is.EqualTo(rect.rect.width));
     }
 
     [TestCase(false, 19, 239, 81, 77)]

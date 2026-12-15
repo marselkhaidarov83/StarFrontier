@@ -75,16 +75,16 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
     [SerializeField] private RectTransform actionButtonsRoot;
     [SerializeField] private RectTransform threatPanel;
     [SerializeField] private float panelGap = 18f;
+    [SerializeField] private Sprite zoomInSprite;
+    [SerializeField] private Sprite zoomOutSprite;
 
-#if UNITY_EDITOR
-    [SerializeField] private Sprite editorZoomButtonBackground;
-    private MapCameraController _editorMapCamera;
+    private MapCameraController _mapCamera;
     private Button _zoomInButton;
     private Button _zoomOutButton;
 
-    private void EnsureEditorZoomButtons()
+    private void EnsureZoomButtons()
     {
-        if (_zoomInButton != null || actionButtonsRoot == null) return;
+        if (_zoomInButton != null || actionButtonsRoot == null || zoomInSprite == null || zoomOutSprite == null) return;
         var returnButton = actionButtonsRoot.Find("ReturnToShipButton");
         if (returnButton == null || !returnButton.TryGetComponent<Button>(out var template)) return;
         _zoomInButton = CreateZoomButton(template, true);
@@ -94,8 +94,8 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
 
     private Button CreateZoomButton(Button template, bool zoomIn)
     {
-        var go = new GameObject(zoomIn ? "EditorZoomInButton" : "EditorZoomOutButton",
-            typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button), typeof(LayoutElement));
+        var go = new GameObject(zoomIn ? "ZoomInButton" : "ZoomOutButton",
+            typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
         go.layer = template.gameObject.layer;
         var rect = go.GetComponent<RectTransform>();
         rect.SetParent(actionButtonsRoot, false);
@@ -106,44 +106,28 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
         layout.preferredWidth = templateLayout != null ? templateLayout.preferredWidth : 90f;
         layout.preferredHeight = templateLayout != null ? templateLayout.preferredHeight : 90f;
         var image = go.GetComponent<Image>();
-        image.sprite = editorZoomButtonBackground;
-        image.color = editorZoomButtonBackground != null ? Color.white : new Color(0.08f, 0.23f, 0.38f);
+        image.sprite = zoomIn ? zoomInSprite : zoomOutSprite;
+        image.preserveAspect = true;
         var button = go.GetComponent<Button>();
         button.targetGraphic = image;
         button.colors = template.colors;
         button.transition = Selectable.Transition.ColorTint;
-        button.onClick.AddListener(() => { if (_editorMapCamera != null) _editorMapCamera.EditorZoomStep(zoomIn); });
-
-        // Draw a cyan magnifier with a plus/minus; no font or additional asset needed.
-        var icon = new GameObject("ZoomGlyph", typeof(RectTransform), typeof(CanvasRenderer), typeof(SystemEditorZoomGlyph2A));
-        icon.layer = go.layer;
-        var iconRect = icon.GetComponent<RectTransform>();
-        iconRect.SetParent(rect, false);
-        iconRect.anchorMin = new Vector2(.18f, .18f);
-        iconRect.anchorMax = new Vector2(.82f, .82f);
-        iconRect.offsetMin = iconRect.offsetMax = Vector2.zero;
-        var glyph = icon.GetComponent<SystemEditorZoomGlyph2A>();
-        glyph.ZoomIn = zoomIn;
-        glyph.color = new Color(.55f, .89f, 1f, 1f);
-        glyph.raycastTarget = false;
+        button.interactable = false;
+        button.onClick.AddListener(() => { if (_mapCamera != null) _mapCamera.ZoomStep(zoomIn); });
         return button;
     }
 
-    private void RefreshEditorZoomButtons()
+    private void RefreshZoomButtons()
     {
         if (_zoomInButton == null || _zoomOutButton == null) return;
-        if (_editorMapCamera == null)
+        if (_mapCamera == null && _combatCamera != null && _combatCamera.TargetCamera != null)
         {
-            var controller = FindFirstObjectByType<SystemCameraController2A>();
-            if (controller != null && controller.TargetCamera != null)
-                _editorMapCamera = controller.TargetCamera.GetComponent<MapCameraController>();
+            _mapCamera = _combatCamera.TargetCamera.GetComponent<MapCameraController>();
         }
-        bool available = _editorMapCamera != null && _editorMapCamera.isActiveAndEnabled &&
-            (_combatCamera == null || !_combatCamera.IsCombatMode);
+        bool available = _mapCamera != null && _mapCamera.CanZoomWithButtons;
         _zoomInButton.interactable = available;
         _zoomOutButton.interactable = available;
     }
-#endif
 
     private Vector2 _baseAnchoredPosition;
     private bool _basePositionCaptured;
@@ -154,9 +138,7 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
         CaptureBasePosition();
         ResolveThreatPanel();
         BindCombatButton();
-#if UNITY_EDITOR
-        EnsureEditorZoomButtons();
-#endif
+        EnsureZoomButtons();
         RefreshPosition();
     }
 
@@ -171,9 +153,7 @@ public sealed class SystemCameraActionButtonsThreatPanelOffset2A :
     private void LateUpdate()
     {
         RefreshCombatButton();
-#if UNITY_EDITOR
-        RefreshEditorZoomButtons();
-#endif
+        RefreshZoomButtons();
         ResolveThreatPanel();
         RefreshPosition();
     }

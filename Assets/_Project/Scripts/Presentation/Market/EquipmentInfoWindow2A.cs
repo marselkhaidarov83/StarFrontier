@@ -8,6 +8,7 @@ internal sealed class EquipmentInfoWindow2A
     private readonly RectTransform _screen;
     private RectTransform _infoWindow, _infoHeading;
     private Image _infoOverlay, _infoPicture, _infoDurabilityTrack, _infoDurabilityFill;
+    private EquipmentLevelStars2A _infoStars;
     private ScrollRect _infoScroll;
     private TMP_Text _infoTitle, _infoText, _infoDurability, _infoTradeLabel;
     private Button _infoClose, _infoTrade;
@@ -56,6 +57,8 @@ internal sealed class EquipmentInfoWindow2A
         _infoPicture = ResearchPanelUi2A.Picture(content, "Image", Color.white);
         _infoPicture.preserveAspect = true;
         _infoPicture.gameObject.AddComponent<LayoutElement>().preferredHeight = 280;
+        _infoStars = EquipmentLevelStars2A.Create(content);
+        _infoStars.gameObject.AddComponent<LayoutElement>().preferredHeight = EquipmentLevelStars2A.RowAreaHeight;
         _infoText = ResearchPanelUi2A.Text(content, template, "EquipmentInfo", string.Empty);
         _infoText.gameObject.AddComponent<LayoutElement>();
         StationPanelStyle2A.StylePopupBody(_infoText, fitText: false);
@@ -63,7 +66,7 @@ internal sealed class EquipmentInfoWindow2A
 
         _infoDurabilityTrack = ResearchPanelUi2A.Picture(_infoWindow, "DurabilityTrack", MissionPanelStyle2A.Workspace);
         MissionPanelStyle2A.Frame(_infoDurabilityTrack, MissionPanelStyle2A.CardAccent);
-        _infoDurabilityFill = ResearchPanelUi2A.Picture(_infoDurabilityTrack.transform, "Fill", MissionPanelStyle2A.ActionBackground);
+        _infoDurabilityFill = ResearchPanelUi2A.Picture(_infoDurabilityTrack.transform, "Fill", Color.white);
         _infoDurability = ResearchPanelUi2A.Text(_infoDurabilityTrack.transform, template, "Durability", string.Empty);
         ResearchPanelUi2A.Stretch(_infoDurability.rectTransform);
         _infoDurability.alignment = TextAlignmentOptions.Center;
@@ -92,15 +95,12 @@ internal sealed class EquipmentInfoWindow2A
         _infoTitle.SetText(item.Title);
         _infoPicture.sprite = item.Icon;
         _infoPicture.gameObject.SetActive(item.Icon != null);
+        _infoStars.SetLevel(item.Level);
         _infoText.SetText(item.Info);
         _infoText.gameObject.SetActive(!string.IsNullOrWhiteSpace(item.Info));
-        bool showDurability = item.MaximumDurability > 0;
-        _infoDurabilityTrack.gameObject.SetActive(showDurability);
         _infoDurability.SetText($"Прочность: {item.CurrentDurability} / {item.MaximumDurability}");
-        var fill = _infoDurabilityFill.rectTransform;
-        fill.anchorMin = Vector2.zero;
-        fill.anchorMax = new Vector2(showDurability ? Mathf.Clamp01((float)item.CurrentDurability / item.MaximumDurability) : 0, 1);
-        fill.offsetMin = fill.offsetMax = Vector2.zero;
+        EquipmentCardIndicators2A.BindDurability(_infoDurabilityTrack, _infoDurabilityFill,
+            item.CurrentDurability, item.MaximumDurability);
     }
 
     public void Close()

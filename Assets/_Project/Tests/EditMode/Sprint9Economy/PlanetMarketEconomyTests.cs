@@ -1464,6 +1464,8 @@ public sealed partial class PlanetMarketEconomyTests
             Assert.That(button.interactable, Is.EqualTo(!insufficientSpace));
             // Invoke the real button callback, including the backend rejection if the UI is bypassed.
             button.onClick.Invoke();
+            var quantity = button.transform.parent.Find("SaleRow/SaleQuantity/Quantity").GetComponent<TMPro.TMP_Text>();
+            Assert.That(quantity.text, Is.EqualTo(insufficientSpace ? "4" : "1"));
             Assert.That(source.GetQuantity(_item.Id), Is.EqualTo(insufficientSpace ? 9 : 5));
             Assert.That(target.GetQuantity(_item.Id), Is.EqualTo(insufficientSpace ? 0 : 4));
             Assert.That(_session.State.Player.Credits, Is.EqualTo(int.MaxValue));

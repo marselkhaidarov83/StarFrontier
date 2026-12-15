@@ -36,6 +36,7 @@ public sealed class GameTimeService : CustomService, IGameTimeService
     private readonly IGalaxyPopulationService _galaxyPopulationService;
     private readonly IGalaxyNpcMovementService _galaxyNpcMovementService;
     private readonly IGalaxyNpcCombatService _galaxyNpcCombatService;
+    private readonly PlayerCombatTargetService _playerCombatTargetService;
     private readonly ISystemEnemyService _systemEnemyService;
     private readonly ISystemEnemyMovementService _systemEnemyMovementService;
     private readonly IGalaxyNpcBehaviorService _galaxyNpcBehaviorService;
@@ -69,6 +70,8 @@ public sealed class GameTimeService : CustomService, IGameTimeService
         _galaxyNpcBehaviorService = Bootstrapper.Instance.ServiceRegistry.Get<IGalaxyNpcBehaviorService>();
         _galaxyNpcMovementService = Bootstrapper.Instance.ServiceRegistry.Get<IGalaxyNpcMovementService>();
         _galaxyNpcCombatService = Bootstrapper.Instance.ServiceRegistry.Get<IGalaxyNpcCombatService>();
+        if (Bootstrapper.Instance.ServiceRegistry.TryGet<IPlayerCombatTargetService>(out var playerTarget))
+            _playerCombatTargetService = playerTarget as PlayerCombatTargetService;
         _systemEnemyService = Bootstrapper.Instance.ServiceRegistry.Get<ISystemEnemyService>();
         _systemEnemyMovementService = Bootstrapper.Instance.ServiceRegistry.Get<ISystemEnemyMovementService>();
         _saveService = Bootstrapper.Instance.ServiceRegistry.Get<ISaveService>();
@@ -503,6 +506,7 @@ public sealed class GameTimeService : CustomService, IGameTimeService
         // Repair after all tick combat/war/day transitions, once per completed game tick.
         if (Bootstrapper.Instance.ServiceRegistry.TryGet<IStationInfrastructureService>(out var infrastructure))
             infrastructure.CompleteTick(State.CurrentQuantTick);
+        _playerCombatTargetService?.RepairHullForCompletedTick();
 
         LogGameTimeDebug(
             "[TickDebug] GameTickCompleted | Tick=" +

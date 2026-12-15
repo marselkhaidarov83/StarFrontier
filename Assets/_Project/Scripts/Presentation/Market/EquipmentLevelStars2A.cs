@@ -23,10 +23,8 @@ internal sealed class EquipmentCardIndicators2A
         fillRect.anchorMax = Vector2.up;
         fillRect.offsetMin = fillRect.offsetMax = Vector2.zero;
 
-        var stars = ResearchPanelUi2A.Rect(parent, "LevelStars");
-        _stars = stars.gameObject.AddComponent<EquipmentLevelStars2A>();
-        _stars.color = new Color32(255, 207, 89, 255);
-        _stars.raycastTarget = false;
+        _stars = EquipmentLevelStars2A.Create(parent);
+        var stars = _stars.rectTransform;
         stars.anchorMin = Vector2.zero;
         stars.anchorMax = Vector2.right;
         PlaceStars(0);
@@ -36,15 +34,22 @@ internal sealed class EquipmentCardIndicators2A
     public void Bind(int level, int current, int maximum)
     {
         _stars.SetLevel(level);
-        _stars.gameObject.SetActive(level > 0);
-        _track.gameObject.SetActive(maximum > 0);
+        BindDurability(_track, _fill, current, maximum);
+    }
+
+    internal static void BindDurability(Image track, Image fill, int current, int maximum)
+    {
+        track.gameObject.SetActive(maximum > 0);
         if (maximum <= 0) return;
 
         float fraction = Mathf.Clamp01((float)current / maximum);
-        _fill.rectTransform.anchorMax = new Vector2(fraction, 1);
-        _fill.color = fraction < .2f ? new Color32(239, 81, 77, 255) :
+        var fillRect = fill.rectTransform;
+        fillRect.anchorMin = Vector2.zero;
+        fillRect.anchorMax = new Vector2(fraction, 1);
+        fillRect.offsetMin = fillRect.offsetMax = Vector2.zero;
+        fill.color = fraction < .2f ? new Color32(239, 81, 77, 255) :
             fraction <= .8f ? new Color32(244, 197, 62, 255) : new Color32(76, 207, 124, 255);
-        _track.color = Color.Lerp(MissionPanelStyle2A.Workspace, _fill.color, .25f);
+        track.color = Color.Lerp(MissionPanelStyle2A.Workspace, fill.color, .25f);
     }
 
     public void PlaceStars(float bottom)
@@ -57,8 +62,17 @@ internal sealed class EquipmentCardIndicators2A
 [RequireComponent(typeof(CanvasRenderer))]
 public sealed class EquipmentLevelStars2A : MaskableGraphic
 {
+    internal const float RowAreaHeight = 36f;
     private const int StarsPerRow = 5;
     private int _level;
+
+    internal static EquipmentLevelStars2A Create(Transform parent)
+    {
+        var stars = ResearchPanelUi2A.Rect(parent, "LevelStars").gameObject.AddComponent<EquipmentLevelStars2A>();
+        stars.color = new Color32(255, 207, 89, 255);
+        stars.raycastTarget = false;
+        return stars;
+    }
 
     protected override void OnEnable()
     {
@@ -70,6 +84,7 @@ public sealed class EquipmentLevelStars2A : MaskableGraphic
     internal void SetLevel(int level)
     {
         int count = Mathf.Clamp(level, 0, 2 * StarsPerRow);
+        gameObject.SetActive(count > 0);
         if (count == _level) return;
         _level = count;
         SetVerticesDirty();
