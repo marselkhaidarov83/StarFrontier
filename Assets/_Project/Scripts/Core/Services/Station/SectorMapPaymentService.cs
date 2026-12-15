@@ -68,20 +68,23 @@ public sealed class SectorMapPaymentService : IStationCardService
 
     private bool HasControl()
     {
-        int total = 0, controlled = 0;
+        var galaxy = _state.Galaxy;
+        int total = 0;
+        int controlled = 0;
         foreach (var sector in _sectors)
         {
-            if (sector == null || !_state.Galaxy.Sectors.Exists(r => r?.SectorId == sector.Id && r.IsUnlocked)) continue;
+            if (sector == null || !galaxy.Sectors.Exists(r => r?.SectorId == sector.Id && r.IsUnlocked)) continue;
             if (sector.Systems == null) return false;
+
+            total += sector.Systems.Length;
             foreach (var system in sector.Systems)
             {
-                total++;
                 if (system == null) continue;
-                var runtime = _state.Galaxy.Systems.Find(r => r?.SystemId == system.Id);
+                var runtime = galaxy.Systems.Find(r => r?.SystemId == system.Id);
                 if (runtime != null && runtime.SystemStatus != StarSystemStatus.Captured) controlled++;
             }
         }
-        ControlNotice = $"Под контролем {controlled} из {total} систем. Требуется 80%.";
+        ControlNotice = $"В открытых секторах под контролем союзников {controlled} из {total} систем. Требуется 80%.";
         return total > 0 && controlled * 5 >= total * 4;
     }
 
@@ -138,12 +141,19 @@ public sealed class SectorMapPaymentService : IStationCardService
         if (sector == null || sector.IsUnlocked || _target.Systems == null || _target.Systems.Length == 0) return false;
         var systems = _target.Systems.Select(s => s == null ? null : galaxy.Systems.Find(r => r?.SystemId == s.Id)).ToArray();
         if (systems.Any(s => s == null)) return false;
-        if (!IsZeroCost && !StationPaymentRules.TrySpend(_state.Player, offer.Quote, out reason)) return false;
+        var player = _state.Player;
+        int previousCredits = player.Credits;
+        int previousDiamonds = player.Diamonds;
+        if (!IsZeroCost && !StationPaymentRules.TrySpend(player, offer.Quote, out reason)) return false;
 
         sector.IsUnlocked = true;
         foreach (var system in systems) system.IsDiscovered = true;
         _path.OnSectorMapPurchased(Order);
         _events.PublishSafely(new SectorUnlockedEvent(sector.SectorId), _ => { });
+        if (player.Credits != previousCredits)
+            _events.PublishSafely(new CreditsChangedEvent(player.Credits), _ => { });
+        if (player.Diamonds != previousDiamonds)
+            _events.PublishSafely(new DiamondsChangedEvent(player.Diamonds), _ => { });
         _events.PublishSafely(new SaveNeedEvent("sector_map_" + Order), _ => { });
         reason = string.Empty;
         return true;

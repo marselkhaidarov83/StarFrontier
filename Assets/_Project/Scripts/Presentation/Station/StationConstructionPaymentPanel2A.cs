@@ -282,7 +282,8 @@ public sealed class StationConstructionPaymentPanel2A : MonoBehaviour
         _resources[2] = CreateResource(1, StationPaymentResource.Diamonds, "Алмазы");
         _notice = NewText(_form, "PaymentNotice", "");
         StationPanelStyle2A.StylePopupBody(_notice);
-        _notice.fontSizeMin = 14f;
+        _notice.fontSizeMin = Maps != null ? 26f : 14f;
+        if (Maps != null) _notice.alignment = TextAlignmentOptions.Center;
         _confirm = StationPanelStyle2A.Button(_form, _style, DisabledFill, "Построить", ConfirmPayment, out _confirmText);
         _confirm.name = "BuildStation"; _confirm.transition = Selectable.Transition.None;
         _confirmText.alignment = TextAlignmentOptions.Center;
@@ -307,11 +308,13 @@ public sealed class StationConstructionPaymentPanel2A : MonoBehaviour
     }
     private void ApplyLayout()
     {
+        float noticeHeight = Maps != null ? 88f : 40f;
+        float extraNoticeSpace = Maps != null ? 56f : 0f;
         float bottom = Mathf.Min(158f, Mathf.Max(8f, _canvas.rect.height * .1f));
         float available = Mathf.Max(1f, _canvas.rect.height - bottom - 16f);
-        float unit = Mathf.Max(1f, Mathf.Min(288f, (_canvas.rect.width - 74f) / 3f, available - 248f));
+        float unit = Mathf.Max(1f, Mathf.Min(288f, (_canvas.rect.width - 74f) / 3f, available - 248f - extraNoticeSpace));
         float width = unit * 3 + 42; float groupHeight = unit + 84;
-        _form.sizeDelta = new Vector2(width, Mathf.Min(available, groupHeight + 164)); _form.anchoredPosition = new Vector2(0, bottom);
+        _form.sizeDelta = new Vector2(width, Mathf.Min(available, groupHeight + 164 + extraNoticeSpace)); _form.anchoredPosition = new Vector2(0, bottom);
         Fixed(_groups[0].Button.GetComponent<RectTransform>(), Vector2.up, Vector2.up, new Vector2(16, -56), new Vector2(unit * 2, groupHeight));
         Fixed(_groups[1].Button.GetComponent<RectTransform>(), Vector2.up, Vector2.up, new Vector2(16 + unit * 2 + 10, -56), new Vector2(unit, groupHeight));
         for (int i = 0; i < 3; i++)
@@ -322,7 +325,7 @@ public sealed class StationConstructionPaymentPanel2A : MonoBehaviour
             Fixed(resource.Icon.rectTransform, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(0, 8), new Vector2(unit * .58f, unit * .58f));
             Fixed(resource.Amount.rectTransform, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 8), new Vector2(unit - 12, 40));
         }
-        Fixed(_notice.rectTransform, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 68), new Vector2(width - 32, 40));
+        Fixed(_notice.rectTransform, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 68), new Vector2(width - 32, noticeHeight));
         Fixed(_confirm.GetComponent<RectTransform>(), Vector2.zero, Vector2.zero, new Vector2(16, 12), new Vector2(width - 32, 48));
     }
     private static void Stretch(RectTransform rect, Vector2 min, Vector2 max)

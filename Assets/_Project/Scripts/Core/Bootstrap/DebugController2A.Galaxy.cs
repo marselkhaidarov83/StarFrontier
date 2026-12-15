@@ -10,6 +10,88 @@ public sealed partial class DebugController2A
     [ContextMenu("STAR FRONTIER/Galaxy/Уровень галактики -1")]
     private void DebugDecreaseGalaxyLevel() => DebugChangeGalaxyLevel(increase: false);
 
+    [ContextMenu("STAR FRONTIER/War/Освободить систему")]
+    private void DebugLiberateOpenSystem() => DebugChangeOpenSystemControl(liberate: true);
+
+    [ContextMenu("STAR FRONTIER/War/Потерять систему")]
+    private void DebugLoseOpenSystem() => DebugChangeOpenSystemControl(liberate: false);
+
+    private void DebugChangeOpenSystemControl(bool liberate)
+    {
+        if (!DeveloperModeGate.CanRunExplicitCommand(Application.isPlaying, Application.isEditor, DeveloperModeGate.IsEnabled))
+            return;
+
+        var registry = ServiceRegistry;
+        if (registry == null || !registry.TryGet<IGameSessionService>(out var session) ||
+            !registry.TryGet<IConfigService>(out var config) || !registry.TryGet<ISystemSecurityService>(out var security) ||
+            !registry.TryGet<ISystemNpcRuntimeService>(out var npcs) || !registry.TryGet<ISystemNpcPopulationService>(out var population) ||
+            !registry.TryGet<IEnemyFactionService>(out var factions) || !registry.TryGet<IInvasionService>(out var invasions) ||
+            !registry.TryGet<SimpleEventBus>(out var events) || session.State?.Galaxy?.Sectors == null ||
+            session.State.Galaxy.Systems == null)
+        {
+            AppLog.Warning(DebugLogChannel.DebugTools, "Смена контроля системы недоступна.");
+            return;
+        }
+
+        var galaxy = session.State.Galaxy;
+        var bootstrapper = Bootstrapper.Instance;
+        int enemyLevel = bootstrapper.OverrideEnemyGalaxyLevel ? bootstrapper.DebugEnemyGalaxyLevel : galaxy.GalaxyLevel;
+        var openSystems = config.GetAllSectors()
+            .Where(s => s?.Systems != null && galaxy.Sectors.Any(r => r?.SectorId == s.Id && r.IsUnlocked))
+            .OrderByDescending(s => s.Order)
+            .SelectMany(s => s.Systems);
+
+        foreach (var system in openSystems)
+        {
+            if (system == null) continue;
+            var runtime = galaxy.Systems.Find(r => r?.SystemId == system.Id);
+            if (runtime == null || !runtime.IsDiscovered || runtime.ProtectedFromFactionWar) continue;
+
+            var invasion = invasions.GetActiveInvasions().FirstOrDefault(i => i?.TargetSystemId == system.Id);
+            if (liberate)
+            {
+                if (runtime.SystemStatus != StarSystemStatus.Captured && invasion == null) continue;
+                foreach (var enemy in npcs.GetAliveNpcsInSystem(system.Id).Where(n => n.IsEnemy).ToArray())
+                    npcs.DespawnNpc(enemy.RuntimeNpcId);
+
+                bool liberated = invasion?.IsActive() == true
+                    ? invasions.ResolveInvasion(invasion.InvasionId, capturedByEnemy: false)
+                    : runtime.SystemStatus == StarSystemStatus.Liberated || security.LiberateSystemByPlayer(system.Id);
+                if (!liberated) return;
+            }
+            else
+            {
+                var player = session.State.Player;
+                bool playerDockedHere = system.Id == player?.CurrentSystemId &&
+                    !string.IsNullOrEmpty(player.CurrentStationId);
+                if (runtime.SystemStatus == StarSystemStatus.Captured || playerDockedHere ||
+                    StationLifecycleRules.HasRecoveryOperation(runtime.Station)) continue;
+
+                var rule = system.Population?.EnemySpawnRules?.FirstOrDefault(r => r != null &&
+                    r.GetEnemiesForGalaxyLevel(enemyLevel)?.Any(e => e != null && e.IsValid() && e.EnemyConfig != null) == true);
+                if (rule == null) continue;
+
+                if (invasion != null && !invasions.CancelInvasion(invasion.InvasionId)) return;
+                foreach (var ally in npcs.GetAliveNpcsInSystem(system.Id).Where(n => n.IsAlly).ToArray())
+                    npcs.DespawnNpc(ally.RuntimeNpcId);
+
+                StationLifecycleRules.NormalizeSerializedPlaceholders(runtime);
+                if (runtime.Station?.Level > 0) runtime.ApplyInfrastructureDamageFromWar(100, forceDestroyed: true);
+                if (!security.CaptureSystem(system.Id)) return;
+                factions.AddOwnedSystem(rule.Faction.ToString().ToLowerInvariant(), system.Id);
+                if (!population.DebugSpawnEnemiesInSystem(system, 1))
+                    AppLog.Warning(DebugLogChannel.DebugTools, "Не удалось запустить спавн врагов в системе " + system.Id);
+            }
+
+            events.PublishSafely(new SaveNeedEvent(liberate ? "debug_liberate_system" : "debug_lose_system"),
+                e => AppLog.Warning(DebugLogChannel.DebugTools, "Ошибка запроса сохранения: " + e.Message));
+            AppLog.Info(DebugLogChannel.DebugTools, (liberate ? "Система освобождена: " : "Система потеряна: ") + system.Id);
+            return;
+        }
+
+        AppLog.Warning(DebugLogChannel.DebugTools, "Нет подходящей открытой системы для смены контроля.");
+    }
+
     [ContextMenu("STAR FRONTIER/Research/Расширение рынка +1")]
     private void DebugIncreaseMarketResearch() => DebugChangeMarketResearch(1);
 
