@@ -148,14 +148,27 @@ public sealed class SharedRefuelPanelEditModeTests
         _view.Slider.value = 95; _session.State.Player.Credits = 0;
         _events.Publish(new CreditsChangedEvent(0));
         Assert.That(_view.Slider.value, Is.EqualTo(95)); Assert.That(_view.Refuel.interactable, Is.False);
-        Assert.That(_view.Warning.text, Is.EqualTo("Недостаточно кредитов"));
+        var label = _view.Refuel.GetComponentInChildren<TMP_Text>();
+        Assert.That(label.text, Is.EqualTo("Недостаточно кредитов"));
+        Assert.That(_view.Warning.gameObject.activeSelf, Is.False);
         _view.Refuel.onClick.Invoke(); Assert.That(_fuel.Calls, Is.Zero);
+
+        _session.State.Player.Credits = 1000;
+        _events.Publish(new CreditsChangedEvent(1000));
+        Assert.That(label.text, Is.EqualTo("Заправить"));
+        Assert.That(_view.Refuel.interactable, Is.True);
     }
     [Test] public void FullShip_DisablesSliderAndPurchase()
     {
         Ship.CurrentFuel = 100; _events.Publish(new FuelChangedEvent(100));
         Assert.That(_view.Slider.value, Is.EqualTo(100)); Assert.That(_view.Slider.interactable, Is.False);
-        Assert.That(_view.Refuel.interactable, Is.False); Assert.That(_view.Warning.text, Is.EqualTo("Бак заполнен"));
+        var label = _view.Refuel.GetComponentInChildren<TMP_Text>();
+        Assert.That(_view.Refuel.interactable, Is.False);
+        Assert.That(label.text, Is.EqualTo("Бак заполнен"));
+        Assert.That(_view.Warning.gameObject.activeSelf, Is.False);
+
+        Ship.CurrentFuel = 80; _events.Publish(new FuelChangedEvent(80));
+        Assert.That(label.text, Is.EqualTo("Заправить"));
     }
     [Test] public void PriceChange_RejectsStaleClickWithoutCharge()
     {
@@ -233,7 +246,7 @@ public sealed class SharedRefuelPanelEditModeTests
         float bottomGap = card.rect.height + button.anchoredPosition.y - button.rect.height;
         Assert.That(bottomGap, Is.EqualTo(18f).Within(.01f));
         Assert.That(_view.Warning.gameObject.activeSelf, Is.False);
-        _view.SetWarning("Недостаточно кредитов");
+        _view.SetWarning("Цена топлива недоступна");
         float warningGap = card.rect.height + button.anchoredPosition.y - button.rect.height;
         Assert.That(warningGap, Is.EqualTo(78f).Within(.01f));
         Assert.That(_view.Warning.gameObject.activeSelf, Is.True);

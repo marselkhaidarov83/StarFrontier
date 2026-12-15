@@ -7,6 +7,7 @@ public sealed class MarketCardData2A
 {
     public string Key, Id, Title, CategoryKey, CategoryTitle, Info;
     public bool Equipment, Hull, Component;
+    internal HullConfig HullConfig;
     public Sprite Icon;
     public int Level;
     public Color LevelColor = Color.white;

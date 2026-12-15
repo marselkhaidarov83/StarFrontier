@@ -143,7 +143,7 @@ public sealed partial class HangarPanelView2A
         var card = new LoadoutCard
         {
             Button = button, Title = title, Icon = icon, Inventory = inventory,
-            Indicators = new EquipmentCardIndicators2A(button.transform)
+            Indicators = new EquipmentCardIndicators2A(button.transform, starAreaHeight: 48f)
         };
         button.onClick.AddListener(() =>
         {
@@ -380,7 +380,7 @@ public sealed partial class HangarPanelView2A
         _equipmentPicture.preserveAspect = true;
         Move(_equipmentPicture, content, 280);
         _equipmentStars = EquipmentLevelStars2A.Create(content);
-        Move(_equipmentStars, content, EquipmentLevelStars2A.RowAreaHeight);
+        Move(_equipmentStars, content, EquipmentLevelStars2A.LargeRowAreaHeight);
         _equipmentInfo = ResearchPanelUi2A.Text(content, _loadoutTemplate, "EquipmentInfo", string.Empty);
         _equipmentStatus = ResearchPanelUi2A.Text(content, _loadoutTemplate, "Status", string.Empty);
         foreach (var text in new[] { _equipmentInfo, _equipmentStatus })
@@ -443,7 +443,7 @@ public sealed partial class HangarPanelView2A
     {
         _equipmentPicture.sprite = _modalCard.Icon.sprite;
         _equipmentPicture.gameObject.SetActive(_equipmentPicture.sprite != null);
-        _equipmentStars.SetLevel(_modalCard.Level);
+        _equipmentStars.SetLevel(_modalCard.Level, EquipmentLevelStars2A.LargeRowAreaHeight / 2f);
         _equipmentTitle.SetText(_modalCard.EquipmentName);
         _equipmentTitle.color = Color.white;
         _equipmentInfo.SetText(_modalCard.Info);

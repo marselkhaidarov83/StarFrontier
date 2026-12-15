@@ -41,10 +41,13 @@ public sealed partial class DebugController2A : CustomMonoBehaviour
             : null;
 
     [ContextMenu("STAR FRONTIER/Economy/Добавить 10000 кр")]
-    private void DebugAddCredits() => DebugAddCurrency(10000, diamonds: false);
+    private void DebugAddCredits() => DebugChangeCurrency(10000, diamonds: false);
+
+    [ContextMenu("STAR FRONTIER/Economy/Уменьшить баланс на 10000 кр")]
+    private void DebugReduceCredits() => DebugChangeCurrency(-10000, diamonds: false);
 
     [ContextMenu("STAR FRONTIER/Economy/Добавить 100 алмазов")]
-    private void DebugAddDiamonds() => DebugAddCurrency(100, diamonds: true);
+    private void DebugAddDiamonds() => DebugChangeCurrency(100, diamonds: true);
 
     [ContextMenu("STAR FRONTIER/Economy/Уменьшить топливо на 50%")]
     private void DebugHalveFuel()
@@ -83,7 +86,12 @@ public sealed partial class DebugController2A : CustomMonoBehaviour
     }
 
     [ContextMenu("STAR FRONTIER/Economy/Уменьшить запас продовольствия на 100")]
-    private void DebugReduceMarketFood()
+    private void DebugReduceMarketFood() => DebugChangeMarketFood(-100);
+
+    [ContextMenu("STAR FRONTIER/Economy/Добавить 500 продовольствия на рынок")]
+    private void DebugAddMarketFood() => DebugChangeMarketFood(500);
+
+    private void DebugChangeMarketFood(int delta)
     {
         if (!DeveloperModeGate.CanRunExplicitCommand(Application.isPlaying,
                 Application.isEditor, DeveloperModeGate.IsEnabled))
@@ -100,13 +108,37 @@ public sealed partial class DebugController2A : CustomMonoBehaviour
             return;
         }
 
-        if (marketService.TryDebugReduceFoodStock(out var result))
+        if (marketService.TryDebugChangeFoodStock(delta, out var result))
             AppLog.Info(DebugLogChannel.DebugTools, result);
         else
             AppLog.Warning(DebugLogChannel.DebugTools, result);
     }
 
-    private void DebugAddCurrency(int amount, bool diamonds)
+    [ContextMenu("STAR FRONTIER/Economy/Обновить ассортимент рынка")]
+    private void DebugRefreshMarketOffers()
+    {
+        if (!DeveloperModeGate.CanRunExplicitCommand(Application.isPlaying,
+                Application.isEditor, DeveloperModeGate.IsEnabled))
+        {
+            AppLog.Warning(DebugLogChannel.DebugTools, "Запусти игру в редакторе или включи режим разработчика в сборке.");
+            return;
+        }
+
+        var registry = ServiceRegistry;
+        if (registry == null || !registry.TryGet<IPlanetMarketService>(out var market) ||
+            market is not PlanetMarketService marketService)
+        {
+            AppLog.Warning(DebugLogChannel.DebugTools, "Сервис рынка недоступен.");
+            return;
+        }
+
+        if (marketService.TryDebugRefreshOffers(out var result))
+            AppLog.Info(DebugLogChannel.DebugTools, result);
+        else
+            AppLog.Warning(DebugLogChannel.DebugTools, result);
+    }
+
+    private void DebugChangeCurrency(int delta, bool diamonds)
     {
         if (!DeveloperModeGate.CanRunExplicitCommand(Application.isPlaying,
                 Application.isEditor, DeveloperModeGate.IsEnabled))
@@ -124,7 +156,7 @@ public sealed partial class DebugController2A : CustomMonoBehaviour
         }
 
         int balance = diamonds ? player.Diamonds : player.Credits;
-        if ((long)balance + amount > int.MaxValue)
+        if ((long)balance + delta > int.MaxValue)
         {
             AppLog.Warning(DebugLogChannel.DebugTools, "Начисление превысит максимальный баланс.");
             return;
@@ -132,7 +164,7 @@ public sealed partial class DebugController2A : CustomMonoBehaviour
 
         if (diamonds)
         {
-            player.Diamonds += amount;
+            player.Diamonds += delta;
             events.PublishSafely(new DiamondsChangedEvent(player.Diamonds), _ => { });
         }
         else
@@ -142,13 +174,23 @@ public sealed partial class DebugController2A : CustomMonoBehaviour
                 AppLog.Warning(DebugLogChannel.DebugTools, "Сервис экономики недоступен.");
                 return;
             }
-            economy.AddCredits(amount);
+            if (delta < 0)
+            {
+                int amountToSpend = (int)System.Math.Min(-(long)delta, balance);
+                if (!economy.SpendCredits(amountToSpend)) return;
+
+                events.PublishSafely(new SaveNeedEvent("debug_reduce_credits"), _ => { });
+                AppLog.Info(DebugLogChannel.DebugTools, $"Списано {amountToSpend} кр. Баланс {player.Credits}.");
+                return;
+            }
+
+            economy.AddCredits(delta);
         }
 
         events.PublishSafely(new SaveNeedEvent(diamonds ? "debug_add_diamonds" : "debug_add_credits"), _ => { });
         AppLog.Info(DebugLogChannel.DebugTools, diamonds
-            ? $"Добавлено {amount} алмазов. Баланс {player.Diamonds}."
-            : $"Добавлено {amount} кр. Баланс {player.Credits}.");
+            ? $"Добавлено {delta} алмазов. Баланс {player.Diamonds}."
+            : $"Добавлено {delta} кр. Баланс {player.Credits}.");
     }
 
     [ContextMenu("STAR FRONTIER/Loot/Удалить захват с корабля игрока")]

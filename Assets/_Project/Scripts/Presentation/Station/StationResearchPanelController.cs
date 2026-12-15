@@ -65,8 +65,10 @@ public sealed class StationResearchPanelController : MonoBehaviour
     {
         if (_subscribed || _events == null || !CanUse) return;
         _events.Subscribe<SectorUnlockedEvent>(OnSectorUnlocked);
+        _events.Subscribe<SectorLockedEvent>(OnSectorLocked);
         _events.Subscribe<StationStateChangedEvent>(OnStation);
         _events.Subscribe<ResearchCompletedEvent>(OnResearch);
+        _events.Subscribe<ResearchLevelChangedEvent>(OnResearchLevelChanged);
         _events.Subscribe<CreditsChangedEvent>(OnCredits);
         _events.Subscribe<DiamondsChangedEvent>(OnDiamonds);
         _events.Subscribe<CargoChangedEvent>(OnCargo); _subscribed = true;
@@ -75,13 +77,17 @@ public sealed class StationResearchPanelController : MonoBehaviour
     {
         if (!_subscribed || _events == null) return;
         _events.Unsubscribe<SectorUnlockedEvent>(OnSectorUnlocked);
+        _events.Unsubscribe<SectorLockedEvent>(OnSectorLocked);
         _events.Unsubscribe<StationStateChangedEvent>(OnStation); _events.Unsubscribe<ResearchCompletedEvent>(OnResearch);
+        _events.Unsubscribe<ResearchLevelChangedEvent>(OnResearchLevelChanged);
         _events.Unsubscribe<CreditsChangedEvent>(OnCredits); _events.Unsubscribe<DiamondsChangedEvent>(OnDiamonds);
         _events.Unsubscribe<CargoChangedEvent>(OnCargo); _subscribed = false;
     }
     private void OnStation(StationStateChangedEvent evt) { if (evt.SystemId == _systemId) Refresh(); }
     private void OnSectorUnlocked(SectorUnlockedEvent evt) => Refresh();
+    private void OnSectorLocked(SectorLockedEvent evt) => Refresh();
     private void OnResearch(ResearchCompletedEvent evt) => Refresh();
+    private void OnResearchLevelChanged(ResearchLevelChangedEvent evt) => Refresh();
     private void OnCredits(CreditsChangedEvent evt) => Refresh();
     private void OnDiamonds(DiamondsChangedEvent evt) => Refresh();
     private void OnCargo(CargoChangedEvent evt) => Refresh();

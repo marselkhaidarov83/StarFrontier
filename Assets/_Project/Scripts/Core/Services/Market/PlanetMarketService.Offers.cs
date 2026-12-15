@@ -4,6 +4,38 @@ using System.Linq;
 
 public sealed partial class PlanetMarketService
 {
+    internal bool TryDebugRefreshOffers(out string result)
+    {
+        if (_advancing || _committing || !Current(out var market, out var profile))
+        {
+            result = "Пристыкуйся к станции или сядь на планету с рынком.";
+            return false;
+        }
+
+        var settings = profile.GetLevel(MarketLevel);
+        if (settings == null)
+        {
+            result = "Для текущего уровня рынка не настроен ассортимент.";
+            return false;
+        }
+
+        StartOfferBatch(market, profile, settings);
+        AddMissingTutorialUpgradeOffers(market, profile);
+        _events?.PublishSafely(new MarketStateChangedEvent(market.SystemId, market.PlanetId), _ => { });
+        _events?.PublishSafely(new SaveNeedEvent("debug_refresh_market_offers"), _ => { });
+        result = $"Ассортимент рынка обновлён. Корпуса: {market.Hulls.Count}, оружие и модули: {market.Equipment.Count}.";
+        return true;
+    }
+
+    private void StartOfferBatch(MarketRuntimeData market, MarketProfileConfig profile, MarketGalaxyLevelSettings settings)
+    {
+        market.EquipmentPendingSeconds = 0;
+        market.OfferRefreshRemainder = 0;
+        market.OfferRefreshSequence++;
+        RefreshOffers(market, profile, settings, market.ElapsedSeconds);
+        _equipmentDeadlines.Remove(market);
+    }
+
     private void AddMissingTutorialUpgradeOffers(MarketRuntimeData market, MarketProfileConfig profile)
     {
         var path = StartingPath;

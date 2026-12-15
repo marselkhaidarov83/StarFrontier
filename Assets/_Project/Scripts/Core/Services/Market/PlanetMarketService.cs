@@ -34,6 +34,7 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
     {
         _session = session; _config = config; _inventory = inventory; _events = events;
         _events?.Subscribe<ResearchCompletedEvent>(OnResearchCompleted);
+        _events?.Subscribe<ResearchLevelChangedEvent>(OnResearchLevelChanged);
     }
     private GameRuntimeState State => _session.State;
     private int? _marketLevelOverride;
@@ -114,13 +115,7 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
         if (initialize || changed || !market.OffersInitialized)
         {
             if (changed || !market.OffersInitialized)
-            {
-                market.EquipmentPendingSeconds = 0;
-                market.OfferRefreshRemainder = 0;
-                market.OfferRefreshSequence++;
-                RefreshOffers(market, profile, level, market.ElapsedSeconds);
-                _equipmentDeadlines.Remove(market);
-            }
+                StartOfferBatch(market, profile, level);
             var entries = level?.Items;
             if (entries != null)
                 for (int i = 0; i < entries.Count; i++)
@@ -174,10 +169,9 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
         profile.GetLevel(MarketLevel)?.Items?.Find(x => x?.ItemConfig != null && x.ItemConfig.Id == id && IsItemUnlocked(x.ItemConfig));
     private static MarketRuntimeItemState Stock(MarketRuntimeData market, string id) => market.Items.Find(x => x != null && x.ItemId == id);
 
-    internal bool TryDebugReduceFoodStock(out string result)
+    internal bool TryDebugChangeFoodStock(int delta, out string result)
     {
         const string foodId = "item_food_01";
-        const int reduction = 100;
         if (_committing || _advancing || !Current(out var market, out var profile))
         {
             result = "Пристыкуйся к станции или сядь на планету с рынком.";
@@ -185,17 +179,29 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
         }
 
         var stock = Stock(market, foodId);
-        if (Entry(profile, foodId) == null || stock == null || stock.Quantity <= 0)
+        if (Entry(profile, foodId) == null || stock == null)
+        {
+            result = "На текущем рынке продовольствие недоступно.";
+            return false;
+        }
+        if (delta < 0 && stock.Quantity <= 0)
         {
             result = "На текущем рынке нет запаса продовольствия.";
             return false;
         }
 
         int previous = stock.Quantity;
-        stock.Quantity = Math.Max(0, previous - reduction);
+        long next = (long)previous + delta;
+        if (next > int.MaxValue)
+        {
+            result = "Пополнение превысит максимальный допустимый запас.";
+            return false;
+        }
+
+        stock.Quantity = (int)Math.Max(0L, next);
         market.Revision++;
         _events?.PublishSafely(new MarketStateChangedEvent(market.SystemId, market.PlanetId), _ => { });
-        _events?.PublishSafely(new SaveNeedEvent("debug_reduce_market_food"), _ => { });
+        _events?.PublishSafely(new SaveNeedEvent(delta > 0 ? "debug_add_market_food" : "debug_reduce_market_food"), _ => { });
         result = $"Запас продовольствия на текущем рынке: {previous} → {stock.Quantity}.";
         return true;
     }
@@ -401,27 +407,33 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
     }
     private void OnResearchCompleted(ResearchCompletedEvent completed)
     {
-        if (completed == null || _advancing || _committing) return;
-        if (completed.Upgrade == ResearchUpgrade.TradeNewGoods)
+        if (completed?.Upgrade == ResearchUpgrade.TradeNewGoods) ApplyResearchMarketLevel(completed.Level - 1);
+    }
+
+    private void OnResearchLevelChanged(ResearchLevelChangedEvent changed)
+    {
+        if (changed.Upgrade == ResearchUpgrade.TradeNewGoods) ApplyResearchMarketLevel(changed.PreviousLevel);
+    }
+
+    private void ApplyResearchMarketLevel(int previousLevel)
+    {
+        if (_advancing || _committing || State?.Galaxy == null) return;
+        _advancing = true;
+        _changedMarkets.Clear();
+        _marketLevelOverride = Math.Max(1, Math.Min(10, previousLevel));
+        try
         {
             InitializeSession();
-            if (State?.Galaxy == null) return;
-            _advancing = true; _changedMarkets.Clear();
-            _marketLevelOverride = Math.Max(1, completed.Level - 1);
-            try
-            {
-                // Settle all deferred markets at the old research level first.
-                for (int i = 0; i < _systems.Count; i++) AdvanceSystem(_systems[i]);
-                _marketLevelOverride = null;
-                for (int i = 0; i < _systems.Count; i++) AdvanceSystem(_systems[i]);
-            }
-            finally { _marketLevelOverride = null; _advancing = false; }
-            PublishChanges();
-            var current = CurrentMarket;
-            if (current != null)
-                _events?.PublishSafely(new MarketStateChangedEvent(current.SystemId, current.PlanetId), _ => { });
-            return;
+            // Settle all deferred markets at the old research level first.
+            for (int i = 0; i < _systems.Count; i++) AdvanceSystem(_systems[i]);
+            _marketLevelOverride = null;
+            for (int i = 0; i < _systems.Count; i++) AdvanceSystem(_systems[i]);
         }
+        finally { _marketLevelOverride = null; _advancing = false; }
+        PublishChanges();
+        var current = CurrentMarket;
+        if (current != null)
+            _events?.PublishSafely(new MarketStateChangedEvent(current.SystemId, current.PlanetId), _ => { });
     }
 
     private void PublishChanges()
@@ -609,6 +621,14 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
             equipment.IsComponent ? _config.GetItemConfigById(equipment.ComponentConfigId)?.CargoSize ?? 1
                 : _config.GetWeaponConfigById(equipment.WeaponConfigId)?.CargoSize ?? 1;
         return Ship != null && (long)_inventory.GetUsedCargo() + Math.Max(1, size) <= Ship.CargoCapacity;
+    }
+    public bool IsPurchaseBlockedByCargo(string id, int quantity, bool equipment)
+    {
+        if (!equipment) return !_inventory.CanAddItem(id, quantity);
+        if (!Current(out var market, out _)) return false;
+
+        var listing = market.Equipment.Find(x => x?.Equipment?.InstanceId == id && x.Allied && x.ExpiresAtSeconds > market.ElapsedSeconds);
+        return listing != null && !CanCarryEquipment(listing.Equipment);
     }
     public bool CanTradeEquipment(string id, bool buy, bool warehouse = false)
     {

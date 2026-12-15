@@ -156,7 +156,16 @@ public class HangarScreenController : MonoBehaviour
         _busy = true;
         try
         {
-            if (_hangar.TryChangeLoadout(_slot, id, _warehouse, out _message)) _choice = null;
+            if (_hangar.TryChangeLoadout(_slot, id, _warehouse, out _message))
+            {
+                _choice = null;
+            }
+            else if (!string.IsNullOrWhiteSpace(_message) &&
+                     FindFirstObjectByType<SystemTransitionController2>(FindObjectsInactive.Include) is { } transition)
+            {
+                transition.ShowMessage(_message, aboveDialogs: true);
+                _message = string.Empty;
+            }
         }
         finally
         {
@@ -209,7 +218,7 @@ public class HangarScreenController : MonoBehaviour
         try
         {
             bool repaired = _hangar.TryRepair(scope, _slot, _choice, _warehouse, price, out string reason);
-            _message = repaired ? "Ремонт выполнен." : reason;
+            _message = repaired ? string.Empty : reason;
         }
         finally
         {
@@ -469,7 +478,7 @@ public class HangarScreenController : MonoBehaviour
         return !string.IsNullOrEmpty(ShipLoadoutRules.ComponentId(ship, (ShipComponentSlot)(index - ShipLoadoutRules.FirstComponentSlot)));
     }
 
-    private static string SlotName(int index)
+    internal static string SlotName(int index)
     {
         if (index == ShipLoadoutRules.HullSlot) return "Корпус";
         if (index >= ShipLoadoutRules.FirstWeaponSlot)

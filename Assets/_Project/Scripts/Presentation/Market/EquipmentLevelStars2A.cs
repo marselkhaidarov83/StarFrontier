@@ -5,12 +5,14 @@ internal sealed class EquipmentCardIndicators2A
 {
     private readonly Image _track, _fill;
     private readonly EquipmentLevelStars2A _stars;
+    private readonly float _starAreaHeight;
 
     public float TopInset => _track.gameObject.activeSelf ? 18f : 0f;
-    public float BottomInset => _stars.gameObject.activeSelf ? 42f : 0f;
+    public float BottomInset => _stars.gameObject.activeSelf ? _starAreaHeight + 6f : 0f;
 
-    public EquipmentCardIndicators2A(Transform parent)
+    public EquipmentCardIndicators2A(Transform parent, float starAreaHeight = EquipmentLevelStars2A.RowAreaHeight)
     {
+        _starAreaHeight = starAreaHeight;
         _track = ResearchPanelUi2A.Picture(parent, "DurabilityTrack", MissionPanelStyle2A.Workspace);
         var trackRect = _track.rectTransform;
         trackRect.anchorMin = Vector2.up;
@@ -33,7 +35,7 @@ internal sealed class EquipmentCardIndicators2A
 
     public void Bind(int level, int current, int maximum)
     {
-        _stars.SetLevel(level);
+        _stars.SetLevel(level, _starAreaHeight / 2f);
         BindDurability(_track, _fill, current, maximum);
     }
 
@@ -55,7 +57,7 @@ internal sealed class EquipmentCardIndicators2A
     public void PlaceStars(float bottom)
     {
         _stars.rectTransform.offsetMin = new Vector2(8, bottom + 3f);
-        _stars.rectTransform.offsetMax = new Vector2(-8, bottom + 39f);
+        _stars.rectTransform.offsetMax = new Vector2(-8, bottom + 3f + _starAreaHeight);
     }
 }
 
@@ -63,8 +65,10 @@ internal sealed class EquipmentCardIndicators2A
 public sealed class EquipmentLevelStars2A : MaskableGraphic
 {
     internal const float RowAreaHeight = 36f;
+    internal const float LargeRowAreaHeight = 60f;
     private const int StarsPerRow = 5;
     private int _level;
+    private float _maximumStep = RowAreaHeight / 2f;
 
     internal static EquipmentLevelStars2A Create(Transform parent)
     {
@@ -81,12 +85,13 @@ public sealed class EquipmentLevelStars2A : MaskableGraphic
         base.OnEnable();
     }
 
-    internal void SetLevel(int level)
+    internal void SetLevel(int level, float maximumStep = RowAreaHeight / 2f)
     {
         int count = Mathf.Clamp(level, 0, 2 * StarsPerRow);
         gameObject.SetActive(count > 0);
-        if (count == _level) return;
+        if (count == _level && maximumStep == _maximumStep) return;
         _level = count;
+        _maximumStep = maximumStep;
         SetVerticesDirty();
     }
 
@@ -96,7 +101,7 @@ public sealed class EquipmentLevelStars2A : MaskableGraphic
         if (_level == 0) return;
         Rect bounds = rectTransform.rect;
         int rows = _level > StarsPerRow ? 2 : 1;
-        float step = Mathf.Min(bounds.width / StarsPerRow, bounds.height / 2f, 18f);
+        float step = Mathf.Min(bounds.width / StarsPerRow, bounds.height / 2f, _maximumStep);
         if (step <= 0) return;
 
         for (int row = 0; row < rows; row++)

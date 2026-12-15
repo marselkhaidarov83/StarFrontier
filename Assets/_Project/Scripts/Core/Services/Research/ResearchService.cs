@@ -116,6 +116,48 @@ public sealed class ResearchService : IResearchService
             e => AppLog.Warning(DebugLogChannel.Research, "[Research] Observer failed | " + e.Message));
         Save("research_completed");
     }
+    internal bool TryDebugChangeMarketLevel(int delta, out string message)
+    {
+        const ResearchUpgrade upgrade = ResearchUpgrade.TradeNewGoods;
+        var node = ResearchRules.Find(Tree, upgrade);
+        if (_starting || _session.State?.Galaxy == null || node == null)
+        {
+            message = "Исследование «Расширение рынка» недоступно.";
+            return false;
+        }
+
+        InitializeSession();
+        var state = _session.State.Galaxy.Research;
+        if (state.Active != null && state.ActiveUpgrade == upgrade)
+        {
+            message = "Дождись завершения текущего исследования «Расширение рынка».";
+            return false;
+        }
+
+        int before = state.GetLevel(upgrade);
+        int minimum = Math.Max(1, node.StartingLevel);
+        int after = before + delta;
+        if (after < minimum || after > node.MaxLevel)
+        {
+            message = $"Уровень «Расширения рынка» уже на границе диапазона {minimum}–{node.MaxLevel}.";
+            return false;
+        }
+
+        var entry = state.Levels.Find(level => level != null && level.Upgrade == upgrade);
+        if (entry == null)
+        {
+            entry = new ResearchUpgradeLevel { Upgrade = upgrade };
+            state.Levels.Add(entry);
+        }
+        entry.Level = after;
+        state.Revision++;
+        _events?.PublishSafely(new ResearchLevelChangedEvent(upgrade, before),
+            e => AppLog.Warning(DebugLogChannel.Research, "[Research] Observer failed | " + e.Message));
+        Save("debug_market_research_level_changed");
+        message = $"Расширение рынка: {before} → {after}.";
+        return true;
+    }
+
     private void Save(string reason) => _events?.PublishSafely(new SaveNeedEvent(reason), _ => { });
     private static void Log(string action, ResearchUpgrade upgrade, int level) => AppLog.Info(DebugLogChannel.Research,
         "[Research] " + action + " | Upgrade=" + upgrade + " | Level=" + level);

@@ -126,6 +126,8 @@ public class GalaxySceneController : CustomMonoBehaviour
         eventBus.Subscribe<GalaxyEnteredEvent>(
             OnGalaxyEntered
         );
+        eventBus.Subscribe<SectorUnlockedEvent>(OnSectorUnlocked);
+        eventBus.Subscribe<SectorLockedEvent>(OnSectorLocked);
 
         isSubscribed = true;
     }
@@ -141,6 +143,8 @@ public class GalaxySceneController : CustomMonoBehaviour
         eventBus.Unsubscribe<GalaxyEnteredEvent>(
             OnGalaxyEntered
         );
+        eventBus.Unsubscribe<SectorUnlockedEvent>(OnSectorUnlocked);
+        eventBus.Unsubscribe<SectorLockedEvent>(OnSectorLocked);
 
         isSubscribed = false;
     }
@@ -151,6 +155,9 @@ public class GalaxySceneController : CustomMonoBehaviour
     {
         RefreshGalaxySelection();
     }
+
+    private void OnSectorUnlocked(SectorUnlockedEvent evt) => galaxyMapSectorBuilder?.Rebuild();
+    private void OnSectorLocked(SectorLockedEvent evt) => galaxyMapSectorBuilder?.Rebuild();
 
     private void RefreshGalaxySelection()
     {

@@ -197,7 +197,8 @@ public class MarketScreenController : CustomMonoBehaviour
             _saleMaximum = Math.Min(_saleMaximum, _startingPath.TutorialTradeLotSize);
         _purchaseQuantity = buy != null && (buy.Equipment || buy.Component) ? 1 : ClampQuantity(_purchaseQuantity, _purchaseMaximum);
         _saleQuantity = sell != null && sell.Equipment ? 1 : ClampQuantity(_saleQuantity, _saleMaximum);
-        long totalPrice = buy == null ? 0 : buy.Equipment ? buy.Price : _market.GetTotalPrice(buy.Id, _purchaseQuantity, true);
+        int quotedPurchaseQuantity = Math.Max(1, _purchaseQuantity);
+        long totalPrice = buy == null ? 0 : buy.Equipment ? buy.Price : _market.GetTotalPrice(buy.Id, quotedPurchaseQuantity, true);
         long salePrice = sell == null ? 0 : sell.Equipment ? sell.Price : _market.GetTotalPrice(sell.Id, _saleQuantity, false);
         bool canBuy = buy != null && buy.Quantity > 0 && (buy.Hull ? _market.CanTradeHull(buy.Id, true, _warehouse) : buy.Equipment ? _market.CanTradeEquipment(buy.Id, true, _warehouse) : _market.CanTrade(buy.Id, _purchaseQuantity, true, _warehouse));
         bool canSell = sell != null && (sell.Hull ? _market.CanTradeHull(sell.Id, false, _warehouse) : sell.Equipment ? _market.CanTradeEquipment(sell.Id, false, _warehouse) : _market.CanTrade(sell.Id, _saleQuantity, false, _warehouse));
@@ -205,7 +206,17 @@ public class MarketScreenController : CustomMonoBehaviour
             _market.CanTransfer(sell.Id, sell.Equipment, !_warehouse, sell.Equipment ? 1 : _saleQuantity);
         string buyInfo = buy == null ? "Выберите товар на рынке" : "";
         string sellInfo = sell?.Locked == true ? "Миссионный груз" : "";
-        _view.SetPurchase(buy != null && !buy.Equipment && !buy.Component, _purchaseQuantity, _purchaseMaximum, totalPrice);
+        string purchaseBlockReason = null;
+        if (buy != null && buy.Quantity < quotedPurchaseQuantity)
+            purchaseBlockReason = "Товар закончился на рынке";
+        else if (!canBuy && player != null && buy != null && totalPrice > 0)
+        {
+            if (player.Credits < totalPrice)
+                purchaseBlockReason = "Недостаточно кредитов";
+            else if (!_warehouse && !buy.Hull && _market.IsPurchaseBlockedByCargo(buy.Id, quotedPurchaseQuantity, buy.Equipment))
+                purchaseBlockReason = "Недостаточно места в трюме";
+        }
+        _view.SetPurchase(buy != null && !buy.Equipment && !buy.Component, _purchaseQuantity, _purchaseMaximum, totalPrice, purchaseBlockReason);
         _view.SetSale(sell != null && !sell.Equipment, _saleQuantity, _saleMaximum, salePrice);
         bool tutorialFoodSelected = tutorialMarket && buy?.Id == _startingPath.TutorialCommodityId;
         bool choosingTutorialQuantity = tutorialFoodSelected && !_tutorialQuantityChosen && _purchaseMaximum > 1;
@@ -317,6 +328,7 @@ public class MarketScreenController : CustomMonoBehaviour
     {
         var config = _market.GetHullConfig(item.ConfigId);
         return new MarketCardData2A { Key = "hull:" + item.InstanceId, Id = item.InstanceId, Equipment = true, Hull = true,
+            HullConfig = config,
             Title = config != null ? config.DisplayName : item.ConfigId,
             Icon = config?.Icon, Quantity = 1,
             Level = config?.Level ?? 0, LevelColor = LevelColor(config?.Level ?? 1),

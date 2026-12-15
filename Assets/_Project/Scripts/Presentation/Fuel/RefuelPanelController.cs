@@ -355,20 +355,20 @@ public class RefuelPanelController : MonoBehaviour
         _targetFuel = targetFuel;
         Render();
     }
-    private void Render()
+    private void Render(bool creditPaymentRejected = false)
     {
         if (!CanUseView) return;
         var player = gameSessionService.State?.Player; var ship = player?.GetActiveShip();
         _targetFuel = Mathf.Clamp(_targetFuel, MinimumTargetFuel, _capacity);
         int amount = Mathf.Max(0, _targetFuel - _currentFuel);
         long cost = (long)amount * Mathf.Max(0, _unitPrice);
-        bool enough = player != null && cost <= player.Credits;
+        bool insufficientCredits = ship != null && _capacity > _currentFuel && _unitPrice > 0 &&
+            (creditPaymentRejected || Mathf.Max(1, amount) * (long)_unitPrice > player.Credits);
         bool enoughForJump = !IsTutorialRefuel || _targetFuel >= _startingPath.JumpFuelRequired;
-        bool canBuy = !_busy && ship != null && _capacity > 0 && amount > 0 && _unitPrice > 0 && enough &&
+        bool canBuy = !_busy && ship != null && _capacity > 0 && amount > 0 && _unitPrice > 0 && !insufficientCredits &&
             enoughForJump && CanRefuelSelection(amount);
         string warning = ship == null ? "Корабль недоступен" : _capacity <= 0 ? "Топливный бак недоступен" :
-            _currentFuel >= _capacity ? "Бак заполнен" : _unitPrice <= 0 ? "Цена топлива недоступна" :
-            !enough || (amount == 0 && player.Credits < _unitPrice) ? "Недостаточно кредитов" :
+            _currentFuel >= _capacity || insufficientCredits ? string.Empty : _unitPrice <= 0 ? "Цена топлива недоступна" :
             !CanRefuelSelection(amount > 0 ? amount : 1) ? "Заправка недоступна" :
             !enoughForJump ? $"Для перелёта нужно {_startingPath.JumpFuelRequired} ед. топлива" : string.Empty;
         // Changing Slider.maxValue may emit onValueChanged when switching ships.
@@ -376,7 +376,7 @@ public class RefuelPanelController : MonoBehaviour
         try
         {
             _view.SetPreview(_currentFuel, _targetFuel, _capacity, cost, canBuy, warning,
-                IsTutorialRefuel ? MinimumTargetFuel : 0);
+                IsTutorialRefuel ? MinimumTargetFuel : 0, insufficientCredits);
             bool showTutorialHint = IsTutorialRefuel;
             _view.SetTutorialHint(showTutorialHint, showTutorialHint && canBuy &&
                 (_startingPath.TutorialRefuelTarget > 0 || MinimumTargetFuel == _capacity));
@@ -399,7 +399,11 @@ public class RefuelPanelController : MonoBehaviour
         finally { _busy = false; Refresh(); }
         if (!CanUseView) return;
         if (result == null) { _view.SetWarning("Не удалось выполнить заправку"); return; }
-        _view.SetWarning(result.IsSuccess ? string.Empty : Failure(result.resultType));
+        if (result.resultType == RefuelResultType.NotEnoughCredits)
+            Render(creditPaymentRejected: true);
+        else
+            _view.SetWarning(result.IsSuccess || result.resultType == RefuelResultType.FuelAlreadyFull
+                ? string.Empty : Failure(result.resultType));
         AppLog.Info(DebugLogChannel.UI, typeof(RefuelPanelController),
             "Refuel result | Amount=" + amount + " | Result=" + result.resultType);
     }
@@ -407,8 +411,6 @@ public class RefuelPanelController : MonoBehaviour
     {
         switch (result)
         {
-            case RefuelResultType.NotEnoughCredits: return "Недостаточно кредитов";
-            case RefuelResultType.FuelAlreadyFull: return "Бак заполнен";
             case RefuelResultType.RefuelUnavailable: return "Заправка недоступна";
             case RefuelResultType.InvalidFuelPrice: return "Цена топлива недоступна";
             default: return "Не удалось выполнить заправку";

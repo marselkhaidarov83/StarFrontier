@@ -54,7 +54,7 @@ public sealed class MarketCardView2A : MonoBehaviour
         foreach (var text in new[] { _name, _quantity, _price, _size, _placeholder })
         { text.fontSize = 30; text.fontSizeMax = 30; text.fontSizeMin = 26; }
         _name.fontSize = 34; _name.fontSizeMax = 34;
-        _indicators = new EquipmentCardIndicators2A(transform);
+        _indicators = new EquipmentCardIndicators2A(transform, EquipmentLevelStars2A.LargeRowAreaHeight);
         gameObject.AddComponent<LayoutElement>().preferredHeight = 300;
     }
     public void Bind(MarketCardData2A item, bool selected)

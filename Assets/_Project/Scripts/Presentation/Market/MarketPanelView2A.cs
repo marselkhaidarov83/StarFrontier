@@ -350,10 +350,10 @@ public sealed class MarketPanelView2A : MonoBehaviour
         SetButton(max, goods && maximum > 0 && quantity < maximum);
         SetButton(min, goods && maximum > 0 && quantity > 1);
     }
-    public void SetPurchase(bool goods, int quantity, int maximum, long totalPrice)
+    public void SetPurchase(bool goods, int quantity, int maximum, long totalPrice, string blockReason = null)
     {
         SetQuantity(_quantityPicker, _quantityLabel, _minus, _plus, _maximum, _minimum, goods, quantity, maximum);
-        _buyLabel.SetText("Купить за " + totalPrice.ToString("N0") + " кр"); Layout();
+        _buyLabel.SetText(blockReason ?? ("Купить за " + totalPrice.ToString("N0") + " кр")); Layout();
     }
     public void SetSale(bool goods, int quantity, int maximum, long totalPrice)
     {

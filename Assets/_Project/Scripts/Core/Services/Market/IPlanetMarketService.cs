@@ -13,6 +13,7 @@ public interface IPlanetMarketService
     long GetTotalPrice(string itemId, int quantity, bool buy);
     int GetMaximumTradeQuantity(string itemId, bool buy, bool warehouse = false);
     bool CanTrade(string itemId, int quantity, bool buy, bool warehouse = false);
+    bool IsPurchaseBlockedByCargo(string id, int quantity, bool equipment);
     EconomyOperationResult Trade(string itemId, int quantity, bool buy, string operationId = null, long expectedRevision = -1, bool warehouse = false);
     bool TradeEquipment(string instanceId, bool buy, string operationId, long expectedRevision, out string reason, bool warehouse = false);
     bool CanTradeEquipment(string instanceId, bool buy, bool warehouse = false);

@@ -297,12 +297,22 @@ public sealed class SystemTransitionController2 : CustomMonoBehaviour
     /// </summary>
     public void ShowMessage(
         string text,
-        MonoBehaviour runner = null)
+        MonoBehaviour runner = null,
+        bool aboveDialogs = false)
     {
         if (string.IsNullOrWhiteSpace(text)) return;
         GameObject messageObject = errorImage != null ? errorImage.gameObject :
             errorText != null ? errorText.gameObject : null;
         if (messageObject == null) return;
+        var bannerCanvas = messageObject.GetComponent<Canvas>();
+        if (aboveDialogs && bannerCanvas == null)
+        {
+            var rootCanvas = messageObject.transform.parent?.GetComponentInParent<Canvas>()?.rootCanvas;
+            bannerCanvas = messageObject.AddComponent<Canvas>();
+            if (rootCanvas != null) bannerCanvas.sortingLayerID = rootCanvas.sortingLayerID;
+            bannerCanvas.sortingOrder = 110; // Equipment dialogs use sorting order 100.
+        }
+        if (bannerCanvas != null) bannerCanvas.overrideSorting = aboveDialogs;
         if (errorText != null) errorText.text = text;
         TimedErrorImage2A timer = messageObject.GetComponent<TimedErrorImage2A>();
         if (timer == null) timer = messageObject.AddComponent<TimedErrorImage2A>();

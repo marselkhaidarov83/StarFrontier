@@ -11,3 +11,10 @@ public readonly struct SectorUnlockedEvent
         SectorId = sectorId;
     }
 }
+
+public readonly struct SectorLockedEvent
+{
+    public readonly string SectorId;
+
+    public SectorLockedEvent(string sectorId) => SectorId = sectorId;
+}

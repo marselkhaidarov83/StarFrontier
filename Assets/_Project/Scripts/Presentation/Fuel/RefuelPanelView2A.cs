@@ -227,7 +227,8 @@ public sealed class RefuelPanelView2A : MonoBehaviour
         FuelOverlay.sprite = ship; FuelOverlay.enabled = ship != null;
         RefreshLayout();
     }
-    public void SetPreview(int current, int selected, int capacity, long cost, bool canBuy, string warning, int sliderMinimum = 0)
+    public void SetPreview(int current, int selected, int capacity, long cost, bool canBuy, string warning,
+        int sliderMinimum = 0, bool insufficientCredits = false)
     {
         if (!IsReady) return;
         Slider.maxValue = Mathf.Max(0, capacity);
@@ -241,6 +242,8 @@ public sealed class RefuelPanelView2A : MonoBehaviour
         Cost.SetText(cost.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("ru-RU")) + " кр.");
         _maximum.SetText(capacity.ToString());
         Refuel.interactable = canBuy;
+        _buttonLabel.SetText(capacity > 0 && current >= capacity ? "Бак заполнен" :
+            insufficientCredits ? "Недостаточно кредитов" : "Заправить");
         MissionPanelStyle2A.Action(Refuel, canBuy);
         SetWarning(warning);
     }
