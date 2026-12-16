@@ -36,3 +36,15 @@
 Проверки Unity, автотестов, Android build/device, пользовательская приёмка и
 интеграция в `main` не проводились. Компиляция не запускалась по запросу
 владельца. Production-статусы SF_03 и SF_06 этим документом не меняются.
+
+## Дополнение для первого релиза от 16.12.2026
+
+| Точка в коде | Событие и данные |
+| --- | --- |
+| `PlayerEquipmentWear.Spend` | `sf_equipment_wear` после потери целых единиц прочности. `content_id` содержит ID конфига оборудования, `quantity` — потерю прочности. |
+| `ResearchService.TryStart`, `AdvanceTime` | `sf_research_started` и `sf_research_completed` после изменения состояния. `content_id` содержит код исследования, `quantity` — целевой или достигнутый уровень. |
+| `SectorMapPaymentService.Confirm`, `StationService.TryStartOperation` | Открытие сектора и запуск операции станции после оплаты. `quantity` содержит номер сектора или целевой уровень станции. |
+| `HangarService.TryChangeLoadout`, `SystemSpaceLootService.TryCollectForPlayer` | Установка или замена корпуса и оборудования, а также подбор лута. Успешные события используют ID конфига или код вида трофея. |
+| `PlayerAnalyticsUnityFactory.Capture`, `PlayerAnalyticsRecord` | Схема 2 добавляет остаток доступных для оплаты астралитов в трюме активного корабля до и после операции и разницу. |
+
+В `BootstrapScene` у компонента `DebugController2A` поле «Исследование для отладки» задаёт цель команд «Выбранное исследование +1/−1». Команды используют границы из дерева исследований.

@@ -6,14 +6,15 @@ public enum PlayerAnalyticsAction
     Refuel, Repair, MissionAccept, MissionComplete, MissionFail, MissionReward,
     CombatStarted, CombatVictory, CombatDefeat, PlayerDestroyed, GovernmentReward,
     FirstLaunch, LootCollect, ShipUpgrade, TargetSelection, CargoOverload,
-    FirstSessionStage, FirstSessionReport, StartingPathStepStarted, StartingPathStepCompleted
+    FirstSessionStage, FirstSessionReport, StartingPathStepStarted, StartingPathStepCompleted,
+    EquipmentWear, ResearchStarted, ResearchCompleted, SectorUnlocked, StationOperationStarted
 }
 
 // Deliberately flat and closed: never serialize PlayerState, messages, names or SDK identifiers.
 [Serializable]
 public sealed class PlayerAnalyticsRecord
 {
-    public int schema_version = 1;
+    public int schema_version = 2;
     public string event_id;
     public string installation_id;
     public string session_id;
@@ -37,6 +38,9 @@ public sealed class PlayerAnalyticsRecord
     public int credits_delta;
     public int diamonds_before;
     public int diamonds_after;
+    public long astralites_before;
+    public long astralites_after;
+    public long astralites_delta;
     public int fuel_before;
     public int fuel_after;
     public int quantity;
@@ -65,6 +69,7 @@ public sealed class PlayerAnalyticsSnapshot
     public int PlayerLevel;
     public int Credits;
     public int Diamonds;
+    public long Astralites;
     public int Fuel;
 }
 

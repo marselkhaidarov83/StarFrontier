@@ -129,6 +129,8 @@ public sealed class PlayerAnalyticsService : IPlayerAnalytics
                 credits_before = before.Credits, credits_after = after.Credits,
                 credits_delta = after.Credits - before.Credits,
                 diamonds_before = before.Diamonds, diamonds_after = after.Diamonds,
+                astralites_before = before.Astralites, astralites_after = after.Astralites,
+                astralites_delta = after.Astralites - before.Astralites,
                 fuel_before = before.Fuel, fuel_after = after.Fuel, quantity = quantity, cost = cost,
                 is_first_session = _isFirstSession,
                 first_session_elapsed_seconds = _isFirstSession
@@ -299,6 +301,11 @@ public sealed class PlayerAnalyticsService : IPlayerAnalytics
             case PlayerAnalyticsAction.CargoOverload: return "sf_cargo_overload";
             case PlayerAnalyticsAction.FirstSessionStage: return "sf_first_session_stage";
             case PlayerAnalyticsAction.FirstSessionReport: return "sf_first_session_report";
+            case PlayerAnalyticsAction.EquipmentWear: return "sf_equipment_wear";
+            case PlayerAnalyticsAction.ResearchStarted: return "sf_research_started";
+            case PlayerAnalyticsAction.ResearchCompleted: return "sf_research_completed";
+            case PlayerAnalyticsAction.SectorUnlocked: return "sf_sector_unlocked";
+            case PlayerAnalyticsAction.StationOperationStarted: return "sf_station_operation_started";
             default: throw new ArgumentOutOfRangeException(nameof(action));
         }
     }

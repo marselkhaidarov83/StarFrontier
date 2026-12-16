@@ -105,10 +105,13 @@ public sealed class StationService : IStationService
             if (_payments == null)
             { reason = "PaymentUnavailable"; return Reject(systemId, reason); }
             // The gateway is the S07-03 transaction boundary; never grant a free operation when it is absent.
+            var before = PlayerAnalyticsSafe.Capture();
             if (!_payments.TryPay(systemId, quote.Copy(), out reason)) return Reject(systemId, reason);
             if (!StationLifecycleRules.BeginPaidOperation(system.Station, quote))
                 throw new InvalidOperationException("Station payment gateway changed the operation preconditions.");
             StationLifecycleRules.ApplySystemStatus(system.Station, system.SystemStatus);
+            PlayerAnalyticsSafe.Track(PlayerAnalyticsAction.StationOperationStarted, true,
+                contentId: kind.ToString(), quantity: quote.TargetLevel, before: before);
             StationLifecycleRules.Advance(system, 0d, level => config.StationTypeConfig?.GetLevel(level)?.EffectiveMaxHealth ?? StationInfrastructureRules.DefaultMaxHealth(level), HasEnemies(systemId)); // Complete zero-time variants exactly once.
             Notify(system, "OperationStarted");
             PublishSaveRequest("station_operation_started");

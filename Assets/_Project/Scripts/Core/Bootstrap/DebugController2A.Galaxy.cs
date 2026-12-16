@@ -4,6 +4,9 @@ using UnityEngine;
 
 public sealed partial class DebugController2A
 {
+    [SerializeField, InspectorName("Исследование для отладки")]
+    private ResearchUpgrade debugResearchUpgrade = ResearchUpgrade.TradeNewGoods;
+
     [ContextMenu("STAR FRONTIER/Galaxy/Уровень галактики +1")]
     private void DebugIncreaseGalaxyLevel() => DebugChangeGalaxyLevel(increase: true);
 
@@ -93,12 +96,18 @@ public sealed partial class DebugController2A
     }
 
     [ContextMenu("STAR FRONTIER/Research/Расширение рынка +1")]
-    private void DebugIncreaseMarketResearch() => DebugChangeMarketResearch(1);
+    private void DebugIncreaseMarketResearch() => DebugChangeResearch(ResearchUpgrade.TradeNewGoods, 1);
 
     [ContextMenu("STAR FRONTIER/Research/Расширение рынка -1")]
-    private void DebugDecreaseMarketResearch() => DebugChangeMarketResearch(-1);
+    private void DebugDecreaseMarketResearch() => DebugChangeResearch(ResearchUpgrade.TradeNewGoods, -1);
 
-    private void DebugChangeMarketResearch(int delta)
+    [ContextMenu("STAR FRONTIER/Research/Выбранное исследование +1")]
+    private void DebugIncreaseSelectedResearch() => DebugChangeResearch(debugResearchUpgrade, 1);
+
+    [ContextMenu("STAR FRONTIER/Research/Выбранное исследование -1")]
+    private void DebugDecreaseSelectedResearch() => DebugChangeResearch(debugResearchUpgrade, -1);
+
+    private void DebugChangeResearch(ResearchUpgrade upgrade, int delta)
     {
         if (!DeveloperModeGate.CanRunExplicitCommand(Application.isPlaying, Application.isEditor, DeveloperModeGate.IsEnabled))
         {
@@ -113,7 +122,7 @@ public sealed partial class DebugController2A
             return;
         }
 
-        if (service.TryDebugChangeMarketLevel(delta, out string message))
+        if (service.TryDebugChangeLevel(upgrade, delta, out string message))
             AppLog.Info(DebugLogChannel.DebugTools, message);
         else
             AppLog.Warning(DebugLogChannel.DebugTools, message);

@@ -144,10 +144,13 @@ public sealed class SectorMapPaymentService : IStationCardService
         var player = _state.Player;
         int previousCredits = player.Credits;
         int previousDiamonds = player.Diamonds;
+        var before = PlayerAnalyticsSafe.Capture();
         if (!IsZeroCost && !StationPaymentRules.TrySpend(player, offer.Quote, out reason)) return false;
 
         sector.IsUnlocked = true;
         foreach (var system in systems) system.IsDiscovered = true;
+        PlayerAnalyticsSafe.Track(PlayerAnalyticsAction.SectorUnlocked, true,
+            contentId: sector.SectorId, quantity: Order, before: before);
         _path.OnSectorMapPurchased(Order);
         _events.PublishSafely(new SectorUnlockedEvent(sector.SectorId), _ => { });
         if (player.Credits != previousCredits)

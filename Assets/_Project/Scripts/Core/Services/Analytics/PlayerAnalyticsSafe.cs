@@ -21,10 +21,20 @@ public static class PlayerAnalyticsSafe
         catch { return new PlayerAnalyticsOperation(null, action, null, 0); }
     }
 
-    public static void Track(PlayerAnalyticsAction action, bool success, string reason = "None",
-        string contentId = null, int quantity = 0)
+    public static PlayerAnalyticsSnapshot Capture()
     {
-        try { Get()?.Track(action, success, reason, contentId: contentId, quantity: quantity); } catch { }
+        try
+        {
+            var analytics = Get();
+            return analytics?.CollectionEnabled == true ? analytics.Capture() : null;
+        }
+        catch { return null; }
+    }
+
+    public static void Track(PlayerAnalyticsAction action, bool success, string reason = "None",
+        string contentId = null, int quantity = 0, PlayerAnalyticsSnapshot before = null)
+    {
+        try { Get()?.Track(action, success, reason, before, contentId, quantity); } catch { }
     }
 }
 

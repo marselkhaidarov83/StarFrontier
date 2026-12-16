@@ -51,6 +51,7 @@ public static class PlayerAnalyticsUnityFactory
             HasGame = player != null, SystemId = player?.CurrentSystemId,
             PlanetId = player?.CurrentPlanetId, PlayerLevel = player?.Level ?? 0,
             Credits = player?.Credits ?? 0, Diamonds = player?.Diamonds ?? 0,
+            Astralites = StationPaymentRules.GetSpendableAstralites(player),
             Fuel = ship?.CurrentFuel ?? 0
         };
         if (state?.Galaxy?.Sectors != null)

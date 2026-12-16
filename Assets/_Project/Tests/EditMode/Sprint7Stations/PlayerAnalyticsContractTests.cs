@@ -119,15 +119,21 @@ public sealed class PlayerAnalyticsContractTests
     }
     [Test] public void Context_IsCapturedAtOccurrenceAndIncludesActualEconomyDelta()
     {
-        int credits = 100, fuel = 20;
+        int credits = 100, fuel = 20, astralites = 9;
         var t = new Transport(); var s = Create(t, capture: () => new PlayerAnalyticsSnapshot
-        { HasGame = true, Credits = credits, Diamonds = 3, Fuel = fuel, PlayerLevel = 2, SectorCount = 4, SystemId = "system_01", PlanetId = "planet_01" });
-        var before = s.Capture(); credits = 65; fuel = 25;
+        {
+            HasGame = true, Credits = credits, Diamonds = 3, Astralites = astralites, Fuel = fuel,
+            PlayerLevel = 2, SectorCount = 4, SystemId = "system_01", PlanetId = "planet_01"
+        });
+        var before = s.Capture(); credits = 65; fuel = 25; astralites = 5;
         s.Track(PlayerAnalyticsAction.Refuel, true, before: before, quantity: 5, cost: 35);
-        credits = 999; fuel = 999;
+        credits = 999; fuel = 999; astralites = 999;
         var e = t.Events.Last();
         Assert.That(e.credits_before, Is.EqualTo(100)); Assert.That(e.credits_after, Is.EqualTo(65));
         Assert.That(e.credits_delta, Is.EqualTo(-35)); Assert.That(e.fuel_before, Is.EqualTo(20)); Assert.That(e.fuel_after, Is.EqualTo(25));
+        Assert.That(e.astralites_before, Is.EqualTo(9));
+        Assert.That(e.astralites_after, Is.EqualTo(5));
+        Assert.That(e.astralites_delta, Is.EqualTo(-4));
         Assert.That(e.progression_sector_count, Is.EqualTo(4)); Assert.That(e.cost, Is.EqualTo(35));
     }
     [Test] public void FailedAttempt_PreservesObservedReason()
@@ -140,7 +146,7 @@ public sealed class PlayerAnalyticsContractTests
         var fields = typeof(PlayerAnalyticsRecord).GetFields().Select(f => f.Name).ToArray();
         foreach (string forbidden in new[] { "PlayerName", "PlayerId", "device_id", "advertising_id", "message", "email", "save" })
             Assert.That(fields, Does.Not.Contain(forbidden));
-        Assert.That(fields.Length, Is.EqualTo(39), "Schema expansion requires explicit review.");
+        Assert.That(fields.Length, Is.EqualTo(42), "Schema expansion requires explicit review.");
     }
     [Test] public void FreeTextEmailUrlAndOversizedParameters_AreRejected()
     {

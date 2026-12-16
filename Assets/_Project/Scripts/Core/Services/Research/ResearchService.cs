@@ -87,8 +87,11 @@ public sealed class ResearchService : IResearchService
         _starting = true;
         try
         {
+            var before = PlayerAnalyticsSafe.Capture();
             if (!_payments.TryPay(stationSystemId, quote.Copy(), out reason)) return false;
             state.ActiveUpgrade = upgrade; state.Active = quote.Copy(); state.Revision++;
+            PlayerAnalyticsSafe.Track(PlayerAnalyticsAction.ResearchStarted, true,
+                contentId: upgrade.ToString(), quantity: quote.TargetLevel, before: before);
             Log("STARTED", upgrade, quote.TargetLevel);
             AdvanceTime(0); // Instant variants still publish exactly one completion.
             Save("research_started");
@@ -111,35 +114,37 @@ public sealed class ResearchService : IResearchService
             Log(_sciencePaused ? "PAUSED_NO_SCIENCE" : "RESUMED", state.ActiveUpgrade, state.Active.TargetLevel);
         }
         if (!ResearchRules.Advance(state, seconds, rate, out var upgrade, out int level)) return;
+        PlayerAnalyticsSafe.Track(PlayerAnalyticsAction.ResearchCompleted, true,
+            contentId: upgrade.ToString(), quantity: level);
         Log("COMPLETED", upgrade, level);
         _events?.PublishSafely(new ResearchCompletedEvent(upgrade, level),
             e => AppLog.Warning(DebugLogChannel.Research, "[Research] Observer failed | " + e.Message));
         Save("research_completed");
     }
-    internal bool TryDebugChangeMarketLevel(int delta, out string message)
+    internal bool TryDebugChangeLevel(ResearchUpgrade upgrade, int delta, out string message)
     {
-        const ResearchUpgrade upgrade = ResearchUpgrade.TradeNewGoods;
         var node = ResearchRules.Find(Tree, upgrade);
         if (_starting || _session.State?.Galaxy == null || node == null)
         {
-            message = "Исследование «Расширение рынка» недоступно.";
+            message = $"Исследование {upgrade} недоступно.";
             return false;
         }
 
+        string title = string.IsNullOrEmpty(node.Title) ? upgrade.ToString() : node.Title;
         InitializeSession();
         var state = _session.State.Galaxy.Research;
         if (state.Active != null && state.ActiveUpgrade == upgrade)
         {
-            message = "Дождись завершения текущего исследования «Расширение рынка».";
+            message = $"Дождись завершения текущего исследования «{title}».";
             return false;
         }
 
         int before = state.GetLevel(upgrade);
-        int minimum = Math.Max(1, node.StartingLevel);
+        int minimum = node.StartingLevel;
         int after = before + delta;
         if (after < minimum || after > node.MaxLevel)
         {
-            message = $"Уровень «Расширения рынка» уже на границе диапазона {minimum}–{node.MaxLevel}.";
+            message = $"Уровень «{title}» уже на границе диапазона {minimum}–{node.MaxLevel}.";
             return false;
         }
 
@@ -153,8 +158,8 @@ public sealed class ResearchService : IResearchService
         state.Revision++;
         _events?.PublishSafely(new ResearchLevelChangedEvent(upgrade, before),
             e => AppLog.Warning(DebugLogChannel.Research, "[Research] Observer failed | " + e.Message));
-        Save("debug_market_research_level_changed");
-        message = $"Расширение рынка: {before} → {after}.";
+        Save("debug_research_level_changed");
+        message = $"{title}: {before} → {after}.";
         return true;
     }
 

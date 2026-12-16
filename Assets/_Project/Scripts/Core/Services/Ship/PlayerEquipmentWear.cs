@@ -69,5 +69,8 @@ public static class PlayerEquipmentWear
         int loss = (int)Math.Min(item.CurrentDurability, Math.Floor(wear + 1e-9d));
         item.CurrentDurability -= loss;
         item.FractionalUsageWear = item.CurrentDurability > 0 ? Math.Max(0d, wear - loss) : 0d;
+        if (loss > 0)
+            PlayerAnalyticsSafe.Track(PlayerAnalyticsAction.EquipmentWear, true,
+                contentId: item.IsComponent ? item.ComponentConfigId : item.WeaponConfigId, quantity: loss);
     }
 }

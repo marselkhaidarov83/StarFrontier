@@ -613,6 +613,7 @@ public sealed class SystemSpaceLootService : CustomService
                 reason, lootId);
             return false;
         }
+        var before = PlayerAnalyticsSafe.Capture();
         if (loot.Kind == SpaceLootKind.Credits)
         {
             if (player.Credits > int.MaxValue - loot.Quantity)
@@ -674,6 +675,15 @@ public sealed class SystemSpaceLootService : CustomService
             UnityEngine.Debug.Log($"Износ захвата ×{PlayerEquipmentWear.DebugGrabberWearMultiplier:0}. " +
                 $"Прочность после сбора: {grabberDurabilityBefore} → {grabberItem.CurrentDurability}.");
         Remove(lootId);
+        string contentId = loot.Kind switch
+        {
+            SpaceLootKind.Equipment => loot.EquipmentConfigId ?? loot.Equipment?.ComponentConfigId ??
+                loot.Equipment?.WeaponConfigId,
+            SpaceLootKind.Item or SpaceLootKind.Astralite => loot.ItemConfigId,
+            _ => loot.Kind.ToString()
+        };
+        PlayerAnalyticsSafe.Track(PlayerAnalyticsAction.LootCollect, true,
+            contentId: contentId, quantity: loot.Quantity, before: before);
         if (Bootstrapper.Instance.ServiceRegistry.TryGet<StartingPathService>(out var path))
             path.ObserveTrainingTrophy(lootId);
         if (_inventoryService.GetFreeCargo() < 0)
@@ -683,8 +693,6 @@ public sealed class SystemSpaceLootService : CustomService
         }
         _eventBus.PublishSafely(new SaveNeedEvent("player_loot_collected"), _ => { });
         AppLog.Info(DebugLogChannel.Loot, "[LOOT_COLLECTED_PLAYER] Id=" + lootId);
-        PlayerAnalyticsSafe.Track(PlayerAnalyticsAction.LootCollect, true,
-            contentId: lootId, quantity: loot.Quantity);
         return true;
     }
 

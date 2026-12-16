@@ -18,12 +18,24 @@ public partial class HangarService
         try
         {
             bool changed;
+            string installedConfigId;
             if (slot == ShipLoadoutRules.HullSlot)
+            {
                 changed = ReplaceHull(ship, hull, market, itemId, warehouse, out reason);
+                installedConfigId = ship.InstalledHull?.ConfigId;
+            }
             else if (slot >= ShipLoadoutRules.FirstWeaponSlot && slot < ShipLoadoutRules.TotalSlots)
-                changed = ChangeWeapon(ship, hull, market, slot - ShipLoadoutRules.FirstWeaponSlot, itemId, warehouse, out reason);
+            {
+                int weaponSlot = slot - ShipLoadoutRules.FirstWeaponSlot;
+                changed = ChangeWeapon(ship, hull, market, weaponSlot, itemId, warehouse, out reason);
+                installedConfigId = ShipLoadoutRules.Weapon(ship, weaponSlot)?.WeaponConfigId;
+            }
             else if (slot >= ShipLoadoutRules.FirstComponentSlot && slot < ShipLoadoutRules.FirstWeaponSlot)
-                changed = ChangeComponent(ship, hull, market, (ShipComponentSlot)(slot - ShipLoadoutRules.FirstComponentSlot), itemId, warehouse, out reason);
+            {
+                var componentSlot = (ShipComponentSlot)(slot - ShipLoadoutRules.FirstComponentSlot);
+                changed = ChangeComponent(ship, hull, market, componentSlot, itemId, warehouse, out reason);
+                installedConfigId = ShipLoadoutRules.Component(ship, componentSlot)?.ComponentConfigId;
+            }
             else
             {
                 reason = "Этот слот недоступен.";
@@ -34,6 +46,8 @@ public partial class HangarService
 
             if (slot == ShipLoadoutRules.HullSlot || slot == ShipLoadoutRules.FirstComponentSlot + (int)ShipComponentSlot.Grabber)
                 ship.DebugGrabberRemoved = false;
+            if (!string.IsNullOrEmpty(installedConfigId))
+                PlayerAnalyticsSafe.Track(PlayerAnalyticsAction.ShipUpgrade, true, contentId: installedConfigId);
             NotifyLoadoutChanged(ship, market, "ChangeLoadout", slot == ShipLoadoutRules.HullSlot);
             AppLog.Info(DebugLogChannel.Hangar, typeof(HangarService),
                 "Loadout changed | Ship=" + ship.ShipId + " | Slot=" + slot + " | Item=" + itemId);
