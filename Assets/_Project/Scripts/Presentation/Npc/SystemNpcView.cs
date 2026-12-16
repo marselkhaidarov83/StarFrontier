@@ -37,6 +37,7 @@ public sealed class SystemNpcView : CustomMonoBehaviour, IPointerClickHandler
 
     private SimpleEventBus _simpleEventBus;
     private IGameSessionService _gameSessionService;
+    private IConfigService _configService;
     private ISystemNpcRuntimeService _runtimeService;
     private IPlayerAttackService _playerAttackService;
     private ISystemTravelService _systemTravelService;
@@ -58,6 +59,7 @@ public sealed class SystemNpcView : CustomMonoBehaviour, IPointerClickHandler
 
         _simpleEventBus = Bootstrapper.Instance.ServiceRegistry.Get<SimpleEventBus>();
         _gameSessionService = Bootstrapper.Instance.ServiceRegistry.Get<IGameSessionService>();
+        _configService = Bootstrapper.Instance.ServiceRegistry.Get<IConfigService>();
         _runtimeService = Bootstrapper.Instance.ServiceRegistry.Get<ISystemNpcRuntimeService>();
         _playerAttackService = Bootstrapper.Instance.ServiceRegistry.Get<IPlayerAttackService>();
         _systemTravelService = Bootstrapper.Instance.ServiceRegistry.Get<ISystemTravelService>();
@@ -431,12 +433,17 @@ public sealed class SystemNpcView : CustomMonoBehaviour, IPointerClickHandler
         if (!npc.IsAlive)
             return;
 
-        _simpleEventBus?.Publish(
-            new SystemSelectedTargetInfoPanelRequestedEvent2A(
-                runtimeNpcId,
-                npc.IsHostileToPlayer
-                    ? SystemGameplayTargetType.Enemy
-                    : SystemGameplayTargetType.Ally));
+        var player = _gameSessionService?.State?.Player;
+        var targetType = npc.IsHostileToPlayer ? SystemGameplayTargetType.Enemy : SystemGameplayTargetType.Ally;
+        if (!PlayerRadarRules.Detects(player, _configService, npc.CurrentPosition))
+        {
+            _simpleEventBus?.Publish(new SystemMapPointClickedEvent(SystemMapClickArea2.GetMapClickPosition(eventData)));
+            if (PlayerRadarRules.Range(player, _configService) > 0f)
+                _simpleEventBus?.Publish(new SystemSelectedTargetInfoPanelRequestedEvent2A(runtimeNpcId, targetType, nameOnly: true));
+            return;
+        }
+
+        _simpleEventBus?.Publish(new SystemSelectedTargetInfoPanelRequestedEvent2A(runtimeNpcId, targetType));
 
         if (!npc.IsHostileToPlayer)
         {

@@ -257,6 +257,11 @@ public sealed class ShipMovementService2A : IShipMovementService
 
         long writeStartedAt = BeginPerfMeasure();
 
+        float actualDistance = Vector2.Distance(newPosition, movementState.Position);
+        float intendedDistance = newSpeed * movementDeltaTime;
+        if (actualDistance > 0f && intendedDistance > 0f)
+            PlayerEquipmentWear.SpendEngine(_session, _configService,
+                deltaTime * Mathf.Clamp01(actualDistance / intendedDistance));
         movementState.SetPosition(newPosition);
 
         movementState.SetVelocity(

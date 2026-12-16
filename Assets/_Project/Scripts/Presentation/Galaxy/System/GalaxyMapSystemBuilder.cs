@@ -1177,6 +1177,10 @@ public class GalaxyMapSystemBuilder : CustomMonoBehaviour
                 ShowMessage(ShipLoadoutRules.EngineNotInstalledMessage);
                 break;
 
+            case TravelFailReason.BrokenFuelTank:
+                ShowMessage(ShipLoadoutRules.BrokenFuelTankMessage);
+                break;
+
             case TravelFailReason.FuelTankNotInstalled:
                 ShowMessage(ShipLoadoutRules.FuelTankNotInstalledMessage);
                 break;

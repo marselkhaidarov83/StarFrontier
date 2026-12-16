@@ -5,5 +5,6 @@ public enum FuelConsumeFailReason
     MissingPlayerShipState = 2,
     MissingActiveShip = 3,
     InvalidFuelCount = 4,
-    NotEnoughFuel = 5
+    NotEnoughFuel = 5,
+    BrokenFuelTank = 6
 }

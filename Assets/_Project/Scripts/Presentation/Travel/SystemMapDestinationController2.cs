@@ -21,6 +21,7 @@ public sealed class SystemMapDestinationController2 : CustomMonoBehaviour
 
     [Header("Visuals")]
     [SerializeField] private SystemDestinationMarkerController2 markerController;
+    [SerializeField] private Canvas systemCanvas;
 
     private SimpleEventBus _simpleEventBus;
     private ISystemTravelService _systemTravelService;
@@ -28,6 +29,9 @@ public sealed class SystemMapDestinationController2 : CustomMonoBehaviour
     private IGameTimeService _gameTimeService;
     private ITargetService2A _targetService;
     private IGameSessionService _gameSessionService;
+    private IConfigService _configService;
+    private IPlayerAttackService _attackService;
+    private SystemRadarOverlay2A _radarOverlay;
 
     private PlanetSelectableView2 _selectedPlanetView;
     private PlanetConfig _selectedPlanetData;
@@ -63,6 +67,11 @@ public sealed class SystemMapDestinationController2 : CustomMonoBehaviour
                 typeof(SystemMapDestinationController2),
                 "IGameTimeService not found.");
 
+        var registry = Bootstrapper.Instance.ServiceRegistry;
+        _configService = registry.Get<IConfigService>();
+        registry.TryGet(out _attackService);
+        _radarOverlay = SystemRadarOverlay2A.Attach(systemCanvas, GetComponent<SystemCameraController2A>(),
+            _gameSessionService, _configService);
         Subscribe();
     }
 
@@ -109,6 +118,7 @@ public sealed class SystemMapDestinationController2 : CustomMonoBehaviour
 
     private void OnDestroy()
     {
+        if (_radarOverlay != null) Destroy(_radarOverlay.gameObject);
         Unsubscribe();
     }
 
@@ -121,6 +131,7 @@ public sealed class SystemMapDestinationController2 : CustomMonoBehaviour
         {
             _simpleEventBus.Subscribe<RouteExitMapChangedEvent>(OnRouteExitMapChanged);
             _simpleEventBus.Subscribe<PlanetSelectedEvent>(OnPlanetSelected);
+            _simpleEventBus.Subscribe<SystemMapPointClickedEvent>(OnMapPointClicked);
             _simpleEventBus.Subscribe<StationSelectedEvent>(OnStationSelected);
             _simpleEventBus.Subscribe<DestinationSelectedEvent>(OnStationDestinationSelected);
             _simpleEventBus.Subscribe<SystemTravelCancelledEvent>(OnTravelCancelled);
@@ -138,6 +149,7 @@ public sealed class SystemMapDestinationController2 : CustomMonoBehaviour
         {
             _simpleEventBus.Unsubscribe<RouteExitMapChangedEvent>(OnRouteExitMapChanged);
             _simpleEventBus.Unsubscribe<PlanetSelectedEvent>(OnPlanetSelected);
+            _simpleEventBus.Unsubscribe<SystemMapPointClickedEvent>(OnMapPointClicked);
             _simpleEventBus.Unsubscribe<StationSelectedEvent>(OnStationSelected);
             _simpleEventBus.Unsubscribe<DestinationSelectedEvent>(OnStationDestinationSelected);
             _simpleEventBus.Unsubscribe<SystemTravelCancelledEvent>(OnTravelCancelled);
@@ -210,12 +222,21 @@ public sealed class SystemMapDestinationController2 : CustomMonoBehaviour
 
         LogCustom("Planet clicked: " + planetData.Id);
 
+        var view = FindPlanetView(planetData.Id);
+        Vector3 position = view != null ? view.transform.position : GetPlanetCurrentPosition(planetData);
+        _attackService?.ClearSelectedTargetIfNoAssignedWeapons();
+
+        if (PlayerRadarRules.PlanetClickDestination(CanNavigateToPlanet(position)) == TravelDestinationType.MapPoint)
+        {
+            OnEmptyMapClicked(evt.MapClickPosition ?? new Vector3(position.x, position.y, -2f));
+            return;
+        }
+
         _selectedPlanetData = planetData;
-        _selectedPlanetView = FindPlanetView(planetData.Id);
-
+        _selectedPlanetView = view;
+        _targetService?.TrySelectTarget(planetData.Id, SystemGameplayTargetType.Planet,
+            new Vector2(position.x, position.y), true, true, true, out _);
         _systemTravelService.SetPlanetDestination(planetData);
-
-        Vector3 position = GetPlanetMarkerPosition(planetData);
 
         if (markerController != null)
             markerController.ShowPlanetDestination(position, planetData);
@@ -281,6 +302,12 @@ public sealed class SystemMapDestinationController2 : CustomMonoBehaviour
         }
 
         return null;
+    }
+
+    private void OnMapPointClicked(SystemMapPointClickedEvent evt)
+    {
+        _attackService?.ClearSelectedTargetIfNoAssignedWeapons();
+        OnEmptyMapClicked(evt.Position);
     }
 
     private void OnEmptyMapClicked(Vector3 mapPosition)
@@ -354,12 +381,25 @@ public sealed class SystemMapDestinationController2 : CustomMonoBehaviour
             return;
 
         Vector3 position = GetPlanetMarkerPosition(_selectedPlanetData);
+        if (!CanNavigateToPlanet(position))
+        {
+            _selectedPlanetView = null;
+            _selectedPlanetData = null;
+            _targetService?.ClearTarget();
+            markerController.ShowMapPointDestination(_systemTravelService.State.DestinationPosition);
+            return;
+        }
 
         markerController.UpdatePlanetDestinationPosition(
             position,
             _selectedPlanetData
         );
     }
+
+    private bool CanNavigateToPlanet(Vector3 position) =>
+        _systemTravelService?.State != null && PlayerRadarRules.CanNavigateToPlanet(
+            _systemTravelService.State.GetCurrentPosition(), position,
+            PlayerRadarRules.Range(_gameSessionService?.State?.Player, _configService));
 
     private Vector3 GetPlanetCurrentPosition(PlanetConfig planetData)
     {

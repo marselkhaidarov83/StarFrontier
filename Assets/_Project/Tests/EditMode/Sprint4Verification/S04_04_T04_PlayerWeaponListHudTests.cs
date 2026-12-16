@@ -318,13 +318,21 @@ public sealed class S04_04_T04_PlayerWeaponListHudTests
             shipClickText.Contains("ClearSelectedTargetIfNoAssignedWeapons"),
             "Clicking the player ship must clear temporary selected combat target.");
 
-        string planetClickText =
-            ReadProjectFile(
-                "Assets/_Project/Scripts/Presentation/Planet/PlanetSelectableView2.cs");
+        string planetClickText = ReadProjectFile(
+            "Assets/_Project/Scripts/Presentation/Planet/PlanetSelectableView2.cs");
+        Assert.That(planetClickText, Does.Contain("new PlanetSelectedEvent"));
 
-        Assert.IsTrue(
-            planetClickText.Contains("ClearSelectedTargetIfNoAssignedWeapons"),
-            "Clicking a planet must clear temporary selected combat target.");
+        string destinationController = ReadProjectFile(
+            "Assets/_Project/Scripts/Presentation/Travel/SystemMapDestinationController2.cs");
+        int planetHandler = destinationController.IndexOf("private void OnPlanetSelected", System.StringComparison.Ordinal);
+        Assert.That(planetHandler, Is.GreaterThanOrEqualTo(0));
+        int clearTarget = destinationController.IndexOf("ClearSelectedTargetIfNoAssignedWeapons", planetHandler,
+            System.StringComparison.Ordinal);
+        int radarDecision = destinationController.IndexOf("PlayerRadarRules.PlanetClickDestination", planetHandler,
+            System.StringComparison.Ordinal);
+        Assert.That(clearTarget, Is.GreaterThan(planetHandler));
+        Assert.That(radarDecision, Is.GreaterThan(clearTarget),
+            "Both planet-click outcomes must clear the temporary combat target while preserving weapon assignments.");
 
         string mapClickText =
             ReadProjectFile(
@@ -333,6 +341,31 @@ public sealed class S04_04_T04_PlayerWeaponListHudTests
         Assert.IsTrue(
             mapClickText.Contains("ClearSelectedTargetIfNoAssignedWeapons"),
             "Clicking empty system map must clear temporary selected combat target.");
+    }
+
+    [TestCase("Npc/SystemNpcView.cs")]
+    [TestCase("Combat/EnemySystemMapEntity.cs")]
+    public void UndetectedMapShipClickUsesEmptyMapRoutingBeforeSelectingTarget(string relativeFile)
+    {
+        string source = ReadProjectFile("Assets/_Project/Scripts/Presentation/" + relativeFile);
+        int click = source.IndexOf("public void OnPointerClick", System.StringComparison.Ordinal);
+        Assert.That(click, Is.GreaterThanOrEqualTo(0));
+
+        int radarDecision = source.IndexOf("if (!PlayerRadarRules.Detects(", click, System.StringComparison.Ordinal);
+        int mapClick = source.IndexOf("new SystemMapPointClickedEvent(SystemMapClickArea2.GetMapClickPosition(eventData))",
+            click, System.StringComparison.Ordinal);
+        int radarWorking = source.IndexOf("if (PlayerRadarRules.Range(player, _configService) > 0f)",
+            click, System.StringComparison.Ordinal);
+        int nameOnly = source.IndexOf("nameOnly: true", click, System.StringComparison.Ordinal);
+        Assert.That(radarDecision, Is.GreaterThan(click));
+        Assert.That(mapClick, Is.GreaterThan(radarDecision));
+        Assert.That(radarWorking, Is.GreaterThan(mapClick));
+        Assert.That(nameOnly, Is.GreaterThan(radarWorking));
+        int returnAfterMapClick = source.IndexOf("return;", nameOnly, System.StringComparison.Ordinal);
+        int fullPanel = source.IndexOf("new SystemSelectedTargetInfoPanelRequestedEvent2A(",
+            nameOnly, System.StringComparison.Ordinal);
+        Assert.That(returnAfterMapClick, Is.GreaterThan(nameOnly));
+        Assert.That(fullPanel, Is.GreaterThan(returnAfterMapClick));
     }
 
     [Test]

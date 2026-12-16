@@ -5,6 +5,7 @@ using UnityEngine;
 public static class ShipLoadoutRules
 {
     public const string EngineNotInstalledMessage = "Двигатель не установлен. Взлет не возможен";
+    public const string BrokenFuelTankMessage = "Топливный бак сломан. Перелёт невозможен.";
     public const string FuelTankNotInstalledMessage = "Топливный бак не установлен. Перелет невозможен";
 
     public const int WeaponSlots = 5;

@@ -78,6 +78,42 @@ public sealed class PlayerCombatTargetService : CustomService, IPlayerCombatTarg
         return position;
     }
 
+    private const double DebugSensorWearMultiplier = 120d;
+    private bool _debugFastSensorWear;
+
+    internal void SetDebugFastSensorWear(bool enabled)
+    {
+        _debugFastSensorWear = enabled;
+        Debug.Log(enabled
+            ? "Ускоренный износ радара и сканера включён (×120). Для списания ресурсов нужна активная игра в космосе."
+            : "Ускоренный износ радара и сканера выключен.");
+    }
+
+    internal void WearActiveSensors(float tickSeconds)
+    {
+        var player = _gameSessionService.State?.Player;
+        if (string.IsNullOrEmpty(player?.CurrentSystemId) || !IsPlayerAvailableInSystem(player.CurrentSystemId) ||
+            PlayerRadarRules.Range(player, _configService) <= 0f) return;
+        var ship = player.GetActiveShip();
+        var radar = _debugFastSensorWear ? ShipLoadoutRules.Component(ship, ShipComponentSlot.Radar) : null;
+        var scanner = _debugFastSensorWear ? ShipLoadoutRules.Component(ship, ShipComponentSlot.Scanner) : null;
+        int radarBefore = radar?.CurrentDurability ?? 0;
+        int scannerBefore = scanner?.CurrentDurability ?? 0;
+
+        double usageSeconds = _debugFastSensorWear ? tickSeconds * DebugSensorWearMultiplier : tickSeconds;
+        PlayerEquipmentWear.SpendComponent(ship, ShipComponentSlot.Radar, _configService,
+            usageSeconds, PlayerEquipmentWear.SensorSeconds);
+        PlayerEquipmentWear.SpendComponent(ship, ShipComponentSlot.Scanner, _configService,
+            usageSeconds, PlayerEquipmentWear.SensorSeconds);
+
+        if (_debugFastSensorWear && (radarBefore != (radar?.CurrentDurability ?? 0) ||
+                                    scannerBefore != (scanner?.CurrentDurability ?? 0)))
+        {
+            Debug.Log($"Износ датчиков ×120. Радар: {radarBefore} → {radar?.CurrentDurability ?? 0}. " +
+                $"Сканер: {scannerBefore} → {scanner?.CurrentDurability ?? 0}.");
+        }
+    }
+
     internal void RepairHullForCompletedTick()
     {
         var player = _gameSessionService.State?.Player;
@@ -92,7 +128,19 @@ public sealed class PlayerCombatTargetService : CustomService, IPlayerCombatTarg
         int repairPerCycle = droid.GetComponentStats(config).RepairPerCycle;
         if (repairPerCycle <= 0) return;
 
-        int restored = Mathf.Min(ship.HullCapacity - ship.CurrentHull, repairPerCycle);
+        int referenceHullHp = Mathf.Max(1, ship.InstalledHull?.MaximumDurability ?? ship.HullCapacity);
+        int requested = Mathf.Min(ship.HullCapacity - ship.CurrentHull, repairPerCycle);
+        bool fastWear = _gameSessionService is GameSessionService { DebugFastDroidWear: true };
+        double wearMultiplier = fastWear ? PlayerEquipmentWear.DebugDroidWearMultiplier : 1d;
+        int restored = PlayerEquipmentWear.RepairAmount(droid, config.Level, referenceHullHp, requested, wearMultiplier);
+        if (restored <= 0) return;
+
+        int durabilityBefore = droid.CurrentDurability;
+        PlayerEquipmentWear.Spend(droid, config.Level, restored * wearMultiplier,
+            PlayerEquipmentWear.DroidHullEquivalents * referenceHullHp);
+        if (fastWear)
+            Debug.Log($"Износ дроида ×{wearMultiplier:0}. Восстановлено HP: {restored}. " +
+                $"Прочность дроида: {durabilityBefore} → {droid.CurrentDurability}.");
         ship.CurrentHull += restored;
         if (ship.InstalledHull is { MaximumDurability: > 0 } hull)
             hull.CurrentDurability = Mathf.Min(ship.CurrentHull, hull.MaximumDurability);
@@ -273,6 +321,33 @@ public sealed class PlayerCombatTargetService : CustomService, IPlayerCombatTarg
             activeShip.CurrentHull);
 
         return result;
+    }
+
+    internal bool TryDebugRevive(out string result)
+    {
+        var ship = GetActiveShip();
+        if (ship == null || ship.HullCapacity <= 0)
+        {
+            result = "Активный корабль игрока недоступен.";
+            return false;
+        }
+        if (ship.CurrentHull > 0)
+        {
+            result = "Игрок уже жив.";
+            return false;
+        }
+
+        ship.CurrentHull = ship.HullCapacity;
+        if (ship.InstalledHull is { MaximumDurability: > 0 } hull)
+            hull.CurrentDurability = Mathf.Min(ship.CurrentHull, hull.MaximumDurability);
+
+        _eventBus.PublishSafely(new ShipRepairedEvent(ship.ShipId), _ => { });
+        _eventBus.PublishSafely(new ShipStatsChangedEvent(ship.ShipId), _ => { });
+        _eventBus.PublishSafely(new PlayerCombatStatsChangedEvent(ship.CurrentHull, ship.HullCapacity,
+            ship.CurrentShield, GetActiveShipShieldCapacity(ship), ship.CurrentEnergy, ship.CurrentEnergy), _ => { });
+        _eventBus.PublishSafely(new SaveNeedEvent("debug_revive_player"), _ => { });
+        result = $"Игрок оживлён. Прочность корпуса: {ship.CurrentHull}/{ship.HullCapacity}.";
+        return true;
     }
 
     private void RegisterPlayerDestroyed()

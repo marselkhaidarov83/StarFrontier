@@ -382,6 +382,12 @@ public class RefuelService : IRefuelService, IStoredTankRefuelService
             return false;
         }
 
+        if (ShipLoadoutRules.Component(activeShip, ShipComponentSlot.FuelTank) is { CurrentDurability: <= 0 })
+        {
+            reason = FuelConsumeFailReason.BrokenFuelTank;
+            return false;
+        }
+
         if (activeShip.CurrentFuel <
             fuelCount)
         {
@@ -434,6 +440,19 @@ public class RefuelService : IRefuelService, IStoredTankRefuelService
 
         activeShip.CurrentFuel -=
             fuelCount;
+        if (activeShip.FuelCapacity > 0)
+        {
+            double usage = (double)fuelCount / activeShip.FuelCapacity;
+            bool fastWear = _gameSessionService is GameSessionService { DebugFastFuelTankWear: true };
+            var tank = fastWear ? ShipLoadoutRules.Component(activeShip, ShipComponentSlot.FuelTank) : null;
+            int before = tank?.CurrentDurability ?? 0;
+            PlayerEquipmentWear.SpendComponent(activeShip, ShipComponentSlot.FuelTank, _configService,
+                fastWear ? usage * PlayerEquipmentWear.DebugFuelTankWearMultiplier : usage,
+                PlayerEquipmentWear.TankLoads);
+            if (tank != null)
+                UnityEngine.Debug.Log($"Износ бака ×{PlayerEquipmentWear.DebugFuelTankWearMultiplier:0}. " +
+                    $"Топливо: −{fuelCount}. Прочность: {before} → {tank.CurrentDurability}.");
+        }
 
         /*
          * При корректной работе CanConsume

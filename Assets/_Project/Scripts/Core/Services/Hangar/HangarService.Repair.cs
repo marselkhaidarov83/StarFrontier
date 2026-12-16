@@ -49,10 +49,7 @@ public partial class HangarService
             var shield = ShipLoadoutRules.Component(ship, ShipComponentSlot.ShieldGenerator);
             bool repairedShield = shield != null && plan.Equipment.Contains(shield);
             foreach (var item in plan.Equipment)
-            {
-                item.CurrentDurability = item.MaximumDurability;
-                item.ShieldDamageTaken = 0;
-            }
+                RestoreEquipment(item);
             if (repairedShield) RefreshInstalledShield(ship);
             market.Revision++;
 
@@ -123,7 +120,8 @@ public partial class HangarService
 
     private bool AddEquipmentRepair(RepairPlan plan, SystemNpcWeaponRuntimeState item)
     {
-        if (item == null || item.CurrentDurability >= item.MaximumDurability) return true;
+        if (item == null || item.MaximumDurability <= 0 ||
+            (item.CurrentDurability >= item.MaximumDurability && item.FractionalUsageWear <= 0d)) return true;
         var component = item.IsComponent ? GetComponent(item.ComponentConfigId) : null;
         string priceItemId = item.IsComponent
             ? (component != null ? LocationServicePrices.ComponentRepairItemId(component.Slot) : null)
@@ -131,7 +129,7 @@ public partial class HangarService
         int unitPrice = LocationServicePrices.Price(_configService, priceItemId);
         if (unitPrice <= 0) return false;
         long missing = (long)item.MaximumDurability - Math.Max(0, item.CurrentDurability);
-        long cost = missing * unitPrice;
+        long cost = Math.Max(1L, missing) * unitPrice;
         if (cost > int.MaxValue - plan.Price) return false;
         plan.Equipment.Add(item);
         plan.Price += cost;
@@ -271,6 +269,7 @@ public partial class HangarService
             ShipComponentSlot.Radar => ("Радар", "debug_break_radar"),
             ShipComponentSlot.Scanner => ("Сканер", "debug_break_scanner"),
             ShipComponentSlot.Grabber => ("Захват", "debug_break_grabber"),
+            ShipComponentSlot.FuelTank => ("Топливный бак", "debug_break_fuel_tank"),
             _ => (string.Empty, string.Empty)
         };
         if (string.IsNullOrEmpty(name)) return false;
@@ -302,6 +301,88 @@ public partial class HangarService
             return true;
         }
         finally { _changingLoadout = false; }
+    }
+
+    public bool TryDebugRepairComponent(ShipComponentSlot slot, out string reason)
+    {
+        reason = "Оборудование сейчас недоступно.";
+        if (_changingLoadout) return false;
+
+        var (name, saveReason) = slot switch
+        {
+            ShipComponentSlot.Radar => ("Радар", "debug_repair_radar"),
+            ShipComponentSlot.Scanner => ("Сканер", "debug_repair_scanner"),
+            ShipComponentSlot.FuelTank => ("Топливный бак", "debug_repair_fuel_tank"),
+            _ => (string.Empty, string.Empty)
+        };
+        if (string.IsNullOrEmpty(name)) return false;
+
+        var ship = GetActiveShipState();
+        var component = ShipLoadoutRules.Component(ship, slot);
+        if (component == null)
+        {
+            reason = $"{name} не установлен на активном корабле.";
+            return false;
+        }
+        if (component.CurrentDurability == component.MaximumDurability && component.FractionalUsageWear <= 0d)
+        {
+            reason = $"{name} уже полностью исправен.";
+            return false;
+        }
+
+        _changingLoadout = true;
+        try
+        {
+            int previous = component.CurrentDurability;
+            RestoreEquipment(component);
+            PublishLoadoutEvent(new ShipEquipmentChangedEvent(ship.ShipId));
+            PublishLoadoutEvent(new SaveNeedEvent(saveReason));
+            reason = $"{name} отремонтирован. Прочность: {previous} → {component.CurrentDurability}.";
+            return true;
+        }
+        finally { _changingLoadout = false; }
+    }
+
+    public bool TryDebugSetEngineDurability(int percent, out string reason)
+    {
+        reason = "Двигатель сейчас недоступен.";
+        if (_changingLoadout || percent is not (0 or 50 or 100)) return false;
+
+        var ship = GetActiveShipState();
+        var engine = ShipLoadoutRules.Component(ship, ShipComponentSlot.Engine);
+        if (engine == null || engine.MaximumDurability <= 0)
+        {
+            reason = "На активном корабле нет установленного двигателя с заданной прочностью.";
+            return false;
+        }
+
+        int target = (int)((long)engine.MaximumDurability * percent / 100);
+        int previous = engine.CurrentDurability;
+        if (previous == target && engine.FractionalUsageWear <= 0d)
+        {
+            reason = $"Прочность двигателя уже {target}/{engine.MaximumDurability}.";
+            return false;
+        }
+
+        _changingLoadout = true;
+        try
+        {
+            RestoreEquipment(engine);
+            engine.CurrentDurability = target;
+            PublishLoadoutEvent(new ShipEquipmentChangedEvent(ship.ShipId));
+            PublishLoadoutEvent(new ShipStatsChangedEvent(ship.ShipId));
+            PublishLoadoutEvent(new SaveNeedEvent("debug_set_engine_durability"));
+            reason = $"Прочность двигателя: {previous} → {target}/{engine.MaximumDurability}.";
+            return true;
+        }
+        finally { _changingLoadout = false; }
+    }
+
+    private static void RestoreEquipment(SystemNpcWeaponRuntimeState item)
+    {
+        item.CurrentDurability = item.MaximumDurability;
+        item.FractionalUsageWear = 0d;
+        item.ShieldDamageTaken = 0;
     }
 
     public bool TryDebugBreakWeapon(out string reason)

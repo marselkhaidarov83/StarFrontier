@@ -145,9 +145,9 @@ public sealed class S04_04_T08_CombatUiMarkerLifecycleTests
             "Enemy status marker must read NPC hostile state.");
 
         Assert.IsTrue(
-            statusText.Contains("if (!npcAlive || !npcHostile)") &&
+            statusText.Contains("if (!npcAlive || !npcHostile || !PlayerRadarRules.Detects(player, _configs, npc.CurrentPosition))") &&
             statusText.Contains("SetVisible(false)"),
-            "Enemy status marker must hide when NPC is dead or non-hostile.");
+            "Enemy status marker must hide for dead, non-hostile or undetected NPCs.");
     }
 
     [Test]

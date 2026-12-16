@@ -646,6 +646,10 @@ public class GalaxySystemInfoPanel2A : CustomMonoBehaviour
                 FindFirstObjectByType<GalaxyMapSystemBuilder>()?.ShowMessage(ShipLoadoutRules.EngineNotInstalledMessage);
                 break;
 
+            case TravelFailReason.BrokenFuelTank:
+                FindFirstObjectByType<GalaxyMapSystemBuilder>()?.ShowMessage(ShipLoadoutRules.BrokenFuelTankMessage);
+                break;
+
             case TravelFailReason.FuelTankNotInstalled:
                 FindFirstObjectByType<GalaxyMapSystemBuilder>()?.ShowMessage(ShipLoadoutRules.FuelTankNotInstalledMessage);
                 break;

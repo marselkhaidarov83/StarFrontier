@@ -12,5 +12,6 @@
         CargoOverloaded = 8,
         FuelTankNotInstalled = 9,
         EngineNotInstalled = 10,
-        StartingBaseRequired = 11
+        StartingBaseRequired = 11,
+        BrokenFuelTank = 12
     }

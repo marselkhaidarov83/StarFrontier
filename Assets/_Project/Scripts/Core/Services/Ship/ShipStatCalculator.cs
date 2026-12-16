@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class ShipStatCalculator
@@ -18,9 +19,16 @@ public class ShipStatCalculator
 
         var instance = ShipLoadoutRules.Component(ship, ShipComponentSlot.Engine);
         var engine = config.GetItemConfigById(instance?.ComponentConfigId) as ShipEquipmentConfig;
+        if (instance is { CurrentDurability: <= 0 } && engine != null)
+            return GetBrokenEngineSpeed(config.GetAllItems(), engine.Speed);
         return engine != null && engine.Slot == ShipComponentSlot.Engine
             ? Mathf.Max(0f, instance.GetComponentStats(engine).Speed) : 0f;
     }
+
+    public static float GetBrokenEngineSpeed(IEnumerable<ItemConfig> items, float fallbackSpeed) =>
+        items.OfType<ShipEquipmentConfig>()
+            .Where(item => item.Slot == ShipComponentSlot.Engine && item.Level == 1 && !item.EnemyOnly)
+            .Select(item => item.Speed).DefaultIfEmpty(fallbackSpeed).Min() * 0.5f;
 
     public ShipStats Calculate(AllyConfig shipData, List<string> equippedModuleIds)
     {

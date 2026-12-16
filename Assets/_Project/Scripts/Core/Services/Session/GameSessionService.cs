@@ -8,6 +8,11 @@ public class GameSessionService : IGameSessionService
 
     public bool HasActiveSession => State != null;
 
+    internal bool DebugFastEngineWear { get; set; }
+    internal bool DebugFastFuelTankWear { get; set; }
+    internal bool DebugFastDroidWear { get; set; }
+    internal bool DebugFastGrabberWear { get; set; }
+
     private ISystemTravelService _systemTravelService;
 
     public GameSessionService()
@@ -16,6 +21,10 @@ public class GameSessionService : IGameSessionService
 
     public void StartNewSession(GameRuntimeState state)
     {
+        DebugFastEngineWear = false;
+        DebugFastFuelTankWear = false;
+        DebugFastDroidWear = false;
+        DebugFastGrabberWear = false;
         State = state;
         InitializeShipLoadouts();
         if (State?.Player != null) State.Player.CurrentStationId = string.Empty;
@@ -29,6 +38,10 @@ public class GameSessionService : IGameSessionService
 
     public void LoadSession(GameRuntimeState state)
     {
+        DebugFastEngineWear = false;
+        DebugFastFuelTankWear = false;
+        DebugFastDroidWear = false;
+        DebugFastGrabberWear = false;
         State = state;
         InitializeShipLoadouts();
         InitializeStations(newGame: false);

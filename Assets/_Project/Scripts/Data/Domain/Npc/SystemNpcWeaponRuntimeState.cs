@@ -9,6 +9,7 @@ public sealed class SystemNpcWeaponRuntimeState
     public WeaponRuntimeStats RolledStats;
     public int CurrentDurability;
     public int MaximumDurability;
+    public double FractionalUsageWear;
     [SerializeField, HideInInspector] private int DurabilityPercent = -1;
     // The same cargo, trade and loot record carries typed ship components.
     public string ComponentConfigId;

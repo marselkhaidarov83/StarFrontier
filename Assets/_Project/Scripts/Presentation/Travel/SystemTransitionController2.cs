@@ -239,7 +239,7 @@ public sealed class SystemTransitionController2 : CustomMonoBehaviour
         }
 
         TravelFailReason failReason = _travelService.GetTravelFailReason(fromSystemId, toSystemId);
-        if (failReason == TravelFailReason.FuelTankNotInstalled || failReason == TravelFailReason.EngineNotInstalled)
+        if (failReason is TravelFailReason.FuelTankNotInstalled or TravelFailReason.EngineNotInstalled or TravelFailReason.BrokenFuelTank)
         {
             ShowTravelFailReason(failReason);
             return false;
@@ -269,6 +269,10 @@ public sealed class SystemTransitionController2 : CustomMonoBehaviour
 
             case TravelFailReason.EngineNotInstalled:
                 ShowMessage(ShipLoadoutRules.EngineNotInstalledMessage, runner);
+                break;
+
+            case TravelFailReason.BrokenFuelTank:
+                ShowMessage(ShipLoadoutRules.BrokenFuelTankMessage, runner);
                 break;
 
             case TravelFailReason.FuelTankNotInstalled:

@@ -13,6 +13,7 @@ public sealed class EnemySystemMapEntity : CustomMonoBehaviour, IPointerClickHan
 
     private SimpleEventBus _simpleEventBus;
     private ISystemEnemyService _enemyService;
+    private IGameSessionService _gameSessionService;
     private IConfigService _configService;
     private EnemySystemMovementController _movementController;
 
@@ -25,6 +26,7 @@ public sealed class EnemySystemMapEntity : CustomMonoBehaviour, IPointerClickHan
     {
         _simpleEventBus = Bootstrapper.Instance.ServiceRegistry.Get<SimpleEventBus>();
         _enemyService = Bootstrapper.Instance.ServiceRegistry.Get<ISystemEnemyService>();
+        _gameSessionService = Bootstrapper.Instance.ServiceRegistry.Get<IGameSessionService>();
         Bootstrapper.Instance
             .ServiceRegistry
             .TryGet<IConfigService>(
@@ -219,6 +221,19 @@ public sealed class EnemySystemMapEntity : CustomMonoBehaviour, IPointerClickHan
             AppLog.Warning(DebugLogChannel.CombatPresentation,
                 typeof(EnemySystemMapEntity),
                 "Click ignored: enemy is not bound.");
+            return;
+        }
+
+        if (!_enemyService.TryGetEnemy(runtimeEnemyId, out var enemy) || enemy == null || !enemy.IsAlive)
+            return;
+
+        var player = _gameSessionService?.State?.Player;
+        if (!PlayerRadarRules.Detects(player, _configService, enemy.Position))
+        {
+            _simpleEventBus?.Publish(new SystemMapPointClickedEvent(SystemMapClickArea2.GetMapClickPosition(eventData)));
+            if (PlayerRadarRules.Range(player, _configService) > 0f)
+                _simpleEventBus?.Publish(new SystemSelectedTargetInfoPanelRequestedEvent2A(
+                    runtimeEnemyId, SystemGameplayTargetType.Enemy, nameOnly: true));
             return;
         }
 

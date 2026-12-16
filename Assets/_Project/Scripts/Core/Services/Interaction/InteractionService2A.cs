@@ -670,6 +670,9 @@ public sealed class InteractionService2A :
             case InteractionFailReason2A.EngineNotInstalled:
                 return ShipLoadoutRules.EngineNotInstalledMessage;
 
+            case InteractionFailReason2A.BrokenFuelTank:
+                return ShipLoadoutRules.BrokenFuelTankMessage;
+
             case InteractionFailReason2A.FuelTankNotInstalled:
                 return ShipLoadoutRules.FuelTankNotInstalledMessage;
 

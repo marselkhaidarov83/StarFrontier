@@ -401,6 +401,9 @@ public sealed class GalaxyRoutePreviewBinder2A :
             case TravelFailReason.EngineNotInstalled:
                 return ShipLoadoutRules.EngineNotInstalledMessage;
 
+            case TravelFailReason.BrokenFuelTank:
+                return ShipLoadoutRules.BrokenFuelTankMessage;
+
             case TravelFailReason.FuelTankNotInstalled:
                 return ShipLoadoutRules.FuelTankNotInstalledMessage;
 

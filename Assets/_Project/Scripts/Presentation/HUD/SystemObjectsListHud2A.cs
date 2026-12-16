@@ -596,7 +596,6 @@ public sealed class SystemObjectsListHud2A :
         bool tutorialPlanet = _startingPath != null && planet.Id == _startingPath.TutorialTradePlanetId &&
             (_startingPath.Step == StartingPathStep.SellTradeCargo || _startingPath.IsReconReturnInSpace);
         PublishCloseRequest();
-        SelectTargetMarkerForPlanet(planet);
 
         if (_eventBus != null)
             _eventBus.Publish(new PlanetSelectedEvent(planet));
@@ -701,26 +700,6 @@ public sealed class SystemObjectsListHud2A :
         return true;
     }
 
-    private void SelectTargetMarkerForPlanet(
-        PlanetConfig planet)
-    {
-        if (_targetService == null ||
-            planet == null)
-            return;
-
-        Vector3 position =
-            GetPlanetCurrentPosition(planet);
-
-        _targetService.TrySelectTarget(
-                planet.Id,
-                SystemGameplayTargetType.Planet,
-                new Vector2(position.x, position.y),
-                true,
-                true,
-                true,
-                out TargetSelectionFailReason2A failReason);
-    }
-
     private void SelectTargetMarkerForStation(
         StationConfig station)
     {
@@ -760,21 +739,6 @@ public sealed class SystemObjectsListHud2A :
                 true,
                 true,
                 out TargetSelectionFailReason2A failReason);
-    }
-
-    private Vector3 GetPlanetCurrentPosition(
-        PlanetConfig planet)
-    {
-        if (_orbitalMotionService == null ||
-            planet == null ||
-            planet.PlanetOrbit == null)
-        {
-            return Vector3.zero;
-        }
-
-        return _orbitalMotionService
-            .GetPlanetCurrentPosition(
-                planet.PlanetOrbit);
     }
 
     private void PublishCloseRequest()

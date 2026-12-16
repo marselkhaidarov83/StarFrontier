@@ -2,11 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 
 /// <summary>
-/// Обрабатывает выбор планеты.
-///
-/// Сохраняет старый PlanetSelectedEvent
-/// и дополнительно записывает планету
-/// как текущую runtime-цель.
+/// Передаёт планету и точку на карте под указателем контроллеру назначения.
 /// </summary>
 public sealed class PlanetSelectableView2 :
     CustomMonoBehaviour,
@@ -25,12 +21,6 @@ public sealed class PlanetSelectableView2 :
     private SimpleEventBus
         _simpleEventBus;
 
-    private ITargetService2A
-        _targetService;
-
-    private IPlayerAttackService
-        _playerAttackService;
-
     private StartingPathService _startingPath;
 
     public void Initialize(
@@ -41,14 +31,6 @@ public sealed class PlanetSelectableView2 :
                 .ServiceRegistry
                 .Get<SimpleEventBus>();
 
-        _targetService =
-            Bootstrapper.Instance
-                .ServiceRegistry
-                .Get<ITargetService2A>();
-
-        Bootstrapper.Instance
-            .ServiceRegistry
-            .TryGet(out _playerAttackService);
 
         Bootstrapper.Instance.ServiceRegistry.TryGet(out _startingPath);
 
@@ -86,63 +68,8 @@ public sealed class PlanetSelectableView2 :
             return;
         }
 
-        _simpleEventBus?.Publish(
-            new SystemObjectsPanelCloseRequestedEvent2A());
+        _simpleEventBus?.Publish(new SystemObjectsPanelCloseRequestedEvent2A());
 
-        if (_targetService == null)
-        {
-            _targetService =
-                Bootstrapper.Instance
-                    .ServiceRegistry
-                    .Get<ITargetService2A>();
-        }
-
-        if (_playerAttackService == null &&
-            Bootstrapper.Instance != null &&
-            Bootstrapper.Instance.ServiceRegistry != null)
-        {
-            Bootstrapper.Instance
-                .ServiceRegistry
-                .TryGet(out _playerAttackService);
-        }
-
-        _playerAttackService?.ClearSelectedTargetIfNoAssignedWeapons();
-
-        Vector3 position =
-            transform.position;
-
-        bool selected =
-            _targetService
-                .TrySelectTarget(
-                    _planet.Id,
-                    SystemGameplayTargetType.Planet,
-                    new Vector2(
-                        position.x,
-                        position.y),
-                    true,
-                    true,
-                    true,
-                    out TargetSelectionFailReason2A
-                        failReason);
-
-        if (!selected)
-        {
-            AppLog.Warning(DebugLogChannel.PlanetUi,
-                typeof(PlanetSelectableView2),
-                "Target selection failed. " +
-                "PlanetId = " +
-                _planet.Id +
-                " | Reason = " +
-                failReason);
-        }
-
-        /*
-         * Сохраняется существующее событие,
-         * чтобы не сломать старый сценарий
-         * выбора планеты.
-         */
-        _simpleEventBus.Publish(
-            new PlanetSelectedEvent(
-                _planet));
+        _simpleEventBus?.Publish(new PlanetSelectedEvent(_planet, SystemMapClickArea2.GetMapClickPosition(eventData)));
     }
 }

@@ -664,6 +664,15 @@ public sealed class SystemSpaceLootService : CustomService
                 "CargoRejected", lootId);
             return false;
         }
+        var collectingShip = player.GetActiveShip();
+        bool fastWear = _gameSessionService is GameSessionService { DebugFastGrabberWear: true };
+        var grabberItem = fastWear ? ShipLoadoutRules.Component(collectingShip, ShipComponentSlot.Grabber) : null;
+        int grabberDurabilityBefore = grabberItem?.CurrentDurability ?? 0;
+        PlayerEquipmentWear.SpendComponent(collectingShip, ShipComponentSlot.Grabber, _configService,
+            fastWear ? PlayerEquipmentWear.DebugGrabberWearMultiplier : 1d, PlayerEquipmentWear.GrabberObjects);
+        if (grabberItem != null)
+            UnityEngine.Debug.Log($"Износ захвата ×{PlayerEquipmentWear.DebugGrabberWearMultiplier:0}. " +
+                $"Прочность после сбора: {grabberDurabilityBefore} → {grabberItem.CurrentDurability}.");
         Remove(lootId);
         if (Bootstrapper.Instance.ServiceRegistry.TryGet<StartingPathService>(out var path))
             path.ObserveTrainingTrophy(lootId);
@@ -672,6 +681,7 @@ public sealed class SystemSpaceLootService : CustomService
             _travelService.CancelTravel();
             _shipMovementService.StopImmediately();
         }
+        _eventBus.PublishSafely(new SaveNeedEvent("player_loot_collected"), _ => { });
         AppLog.Info(DebugLogChannel.Loot, "[LOOT_COLLECTED_PLAYER] Id=" + lootId);
         PlayerAnalyticsSafe.Track(PlayerAnalyticsAction.LootCollect, true,
             contentId: lootId, quantity: loot.Quantity);

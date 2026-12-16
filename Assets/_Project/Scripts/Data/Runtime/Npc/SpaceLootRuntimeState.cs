@@ -53,6 +53,7 @@ public sealed class SpaceLootRuntimeState
                 InstanceId = Equipment.InstanceId,
                 RolledStats = Equipment.RolledStats,
                 CurrentDurability = Equipment.CurrentDurability,
+                FractionalUsageWear = Equipment.FractionalUsageWear,
                 MaximumDurability = Equipment.MaximumDurability,
                 ComponentConfigId = Equipment.ComponentConfigId,
                 ComponentStats = Equipment.ComponentStats?.Copy(),

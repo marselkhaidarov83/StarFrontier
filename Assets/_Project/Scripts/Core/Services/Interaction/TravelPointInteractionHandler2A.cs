@@ -184,6 +184,9 @@ public sealed class TravelPointInteractionHandler2A :
         if (reason == TravelFailReason.EngineNotInstalled)
             return InteractionFailReason2A.EngineNotInstalled;
 
+        if (reason == TravelFailReason.BrokenFuelTank)
+            return InteractionFailReason2A.BrokenFuelTank;
+
         if (reason == TravelFailReason.FuelTankNotInstalled)
             return InteractionFailReason2A.FuelTankNotInstalled;
 
@@ -207,6 +210,9 @@ public sealed class TravelPointInteractionHandler2A :
         {
             case InteractionFailReason2A.EngineNotInstalled:
                 return ShipLoadoutRules.EngineNotInstalledMessage;
+
+            case InteractionFailReason2A.BrokenFuelTank:
+                return ShipLoadoutRules.BrokenFuelTankMessage;
 
             case InteractionFailReason2A.FuelTankNotInstalled:
                 return ShipLoadoutRules.FuelTankNotInstalledMessage;

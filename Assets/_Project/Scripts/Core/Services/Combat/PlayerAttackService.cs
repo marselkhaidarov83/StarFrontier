@@ -9,6 +9,7 @@ public sealed class PlayerAttackService : CustomService, IPlayerAttackService
     private readonly SystemSpaceLootService _spaceLootService;
     private readonly ISystemTravelService _travelService;
     private readonly SimpleEventBus _eventBus;
+    private readonly IConfigService _configService;
 
     private readonly Dictionary<string, int> _lastShotTickByWeapon = new();
     private readonly Dictionary<int, string> _weaponTargetNpcIdsBySlot = new();
@@ -40,6 +41,8 @@ public sealed class PlayerAttackService : CustomService, IPlayerAttackService
 
         _eventBus =
             Bootstrapper.Instance.ServiceRegistry.Get<SimpleEventBus>();
+
+        _configService = Bootstrapper.Instance.ServiceRegistry.Get<IConfigService>();
 
         _eventBus.Subscribe<GameTickStartedEvent>(OnGameTickStarted);
         _eventBus.Subscribe<SystemNpcDestroyedEvent>(OnNpcDestroyed);
@@ -396,6 +399,16 @@ public sealed class PlayerAttackService : CustomService, IPlayerAttackService
             if (!fired)
                 continue;
 
+            if (installed is { CurrentDurability: > 0 } &&
+                _configService.GetWeaponConfigById(weaponConfigId) is WeaponConfig config)
+            {
+                // The normal player firing loop permits one volley per weapon per game tick.
+                PlayerEquipmentWear.Spend(installed, config.Level, GameTimeService.SecondsPerDay,
+                    PlayerEquipmentWear.WeaponSeconds);
+                if (installed.CurrentDurability == 0)
+                    ClearWeaponSlotTarget(slotIndex);
+            }
+
             _lastShotTickByWeapon[weaponShotKey] =
                 quantTick;
 
@@ -465,9 +478,10 @@ public sealed class PlayerAttackService : CustomService, IPlayerAttackService
             return false;
         }
 
-        return npc.IsAlive &&
-               npc.IsHostileToPlayer &&
-               !npc.IsOnPlanet;
+        var player = _gameSessionService.State?.Player;
+        return npc.IsAlive && npc.IsHostileToPlayer && !npc.IsOnPlanet &&
+               player?.CurrentSystemId == npc.CurrentSystemId &&
+               PlayerRadarRules.Detects(player, _configService, npc.CurrentPosition);
     }
 
     private bool IsValidLootTarget(string lootId)
@@ -482,9 +496,15 @@ public sealed class PlayerAttackService : CustomService, IPlayerAttackService
 
         foreach (SpaceLootRuntimeState drop in _spaceLootService.Loot)
             if (drop != null && drop.LootId == lootId && drop.SystemId == systemId)
-                return true;
+                return PlayerRadarRules.Detects(_gameSessionService.State.Player, _configService, drop.Position);
 
         return false;
+    }
+
+    internal void RefreshRadarTargets()
+    {
+        if (_weaponTargetNpcIdsBySlot.Count != 0 || !string.IsNullOrEmpty(CurrentTargetNpcId))
+            RemoveInvalidAssignments(GetActiveShip()?.EquippedWeaponIds?.Count ?? 0);
     }
 
     private ShipRuntimeData GetActiveShip()

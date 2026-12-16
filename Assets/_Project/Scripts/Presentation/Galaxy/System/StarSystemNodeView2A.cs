@@ -180,6 +180,7 @@ public class StarSystemNodeView2A : CustomMonoBehaviour, IPointerClickHandler
                 fuelVisible = true;
                 break;
 
+            case TravelFailReason.BrokenFuelTank:
             case TravelFailReason.FuelTankNotInstalled:
             case TravelFailReason.NotEnoughFuel:
                 systemColor = systemColorNormal;

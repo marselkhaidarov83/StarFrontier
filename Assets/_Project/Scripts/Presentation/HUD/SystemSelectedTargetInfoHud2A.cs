@@ -30,6 +30,7 @@ public sealed class SystemSelectedTargetInfoHud2A :
     [SerializeField] private float refreshIntervalSeconds = 0.2f;
 
     private readonly StringBuilder _builder = new();
+    private IGameSessionService _session;
     private readonly Dictionary<string, WeaponConfig> _weaponConfigsById = new();
 
     private SimpleEventBus _eventBus;
@@ -41,11 +42,13 @@ public sealed class SystemSelectedTargetInfoHud2A :
 
     private string _currentTargetId;
     private SystemGameplayTargetType _currentTargetType;
+    private bool _nameOnly;
     private float _refreshTimer;
     private bool _isBound;
     private bool _combatHudMode, _combatCollapsed, _infoWasVisible;
     private string _infoBeforeCombat;
     private SystemGameplayTargetType _infoTypeBeforeCombat;
+    private bool _nameOnlyBeforeCombat;
     private Button _combatHeaderButton;
     public RectTransform CombatPanelRect => panelRect;
 
@@ -57,6 +60,7 @@ public sealed class SystemSelectedTargetInfoHud2A :
             _infoWasVisible = panelRoot != null && panelRoot.activeSelf;
             _infoBeforeCombat = _currentTargetId;
             _infoTypeBeforeCombat = _currentTargetType;
+            _nameOnlyBeforeCombat = _nameOnly;
             _combatHudMode = true;
             _combatCollapsed = true;
             EnsureCombatHeader();
@@ -67,7 +71,7 @@ public sealed class SystemSelectedTargetInfoHud2A :
             _combatHudMode = false;
             _combatCollapsed = false;
             if (rowsText != null) rowsText.gameObject.SetActive(true);
-            if (_infoWasVisible) ShowTarget(_infoBeforeCombat, _infoTypeBeforeCombat);
+            if (_infoWasVisible) ShowTarget(_infoBeforeCombat, _infoTypeBeforeCombat, _nameOnlyBeforeCombat);
             else HidePanel();
         }
     }
@@ -206,6 +210,7 @@ public sealed class SystemSelectedTargetInfoHud2A :
         context.TryGet(out _npcRuntimeService);
         context.TryGet(out _enemyService);
         context.TryGet(out _configService);
+        context.TryGet(out _session);
         context.TryGet(out _targetService);
         context.TryGet(out _playerAttackService);
 
@@ -264,7 +269,7 @@ public sealed class SystemSelectedTargetInfoHud2A :
     private void OnPanelRequested(
         SystemSelectedTargetInfoPanelRequestedEvent2A evt)
     {
-        ShowTarget(evt.TargetId, evt.TargetType);
+        ShowTarget(evt.TargetId, evt.TargetType, evt.NameOnly);
     }
 
     private void OnPanelCloseRequested(
@@ -310,7 +315,8 @@ public sealed class SystemSelectedTargetInfoHud2A :
 
     private void ShowTarget(
         string targetId,
-        SystemGameplayTargetType targetType)
+        SystemGameplayTargetType targetType,
+        bool nameOnly = false)
     {
         if (!IsSystemScene())
         {
@@ -320,6 +326,7 @@ public sealed class SystemSelectedTargetInfoHud2A :
 
         _currentTargetId = targetId ?? string.Empty;
         _currentTargetType = targetType;
+        _nameOnly = nameOnly;
         _refreshTimer = 0f;
 
         if (!RefreshCurrentTarget())
@@ -361,18 +368,63 @@ public sealed class SystemSelectedTargetInfoHud2A :
         if (npc == null || !npc.IsAlive)
             return false;
 
-        SetHeader(BuildNpcDisplayName(npc), npc.IsHostileToPlayer, ResolveNpcIcon(npc));
-
         _builder.Clear();
         int rows = 0;
 
+        var player = _session?.State?.Player;
+        int scannerLevel = PlayerRadarRules.ScannerLevel(player, _configService);
+        if (_nameOnly || scannerLevel <= 0 || !PlayerRadarRules.Detects(player, _configService, npc.CurrentPosition))
+        {
+            SetHeader(BuildNpcDisplayName(npc), false, null);
+            SetRowsText();
+            ApplyHeight(0);
+            return true;
+        }
+
+        SetHeader(BuildNpcDisplayName(npc), npc.IsHostileToPlayer, ResolveNpcIcon(npc));
         AppendStatLine("Здоровье", npc.CurrentHull);
         rows++;
 
         AppendStatLine("Щит", npc.CurrentShield);
         rows++;
 
-        rows += AppendNpcWeapons(npc);
+        if (scannerLevel >= 5)
+            rows += AppendNpcWeapons(npc, scannerLevel >= 6);
+        if (scannerLevel >= 7 && npc.InstalledComponents != null)
+        {
+            foreach (var component in npc.InstalledComponents)
+            {
+                if (component == null || _configService.GetItemConfigById(component.ComponentConfigId) is not ShipEquipmentConfig config)
+                    continue;
+                string label = config.DisplayName + " L" + config.Level;
+                if (scannerLevel >= 8)
+                    label += $" · {component.CurrentDurability}/{component.MaximumDurability}";
+                _builder.AppendLine(label);
+                rows++;
+            }
+        }
+        if (scannerLevel >= 9)
+        {
+            AppendStatLine("Вместимость трюма", npc.CargoCapacity);
+            rows++;
+            if (npc.CargoBatches != null)
+                foreach (var batch in npc.CargoBatches)
+                {
+                    if (batch == null) continue;
+                    AppendStatLine(_configService.GetItemConfigById(batch.ItemConfigId)?.DisplayName ?? batch.ItemConfigId, batch.Quantity);
+                    rows++;
+                }
+            if (npc.CargoEquipment != null)
+                foreach (var item in npc.CargoEquipment)
+                {
+                    if (item == null) continue;
+                    string itemName = item.IsComponent
+                        ? _configService.GetItemConfigById(item.ComponentConfigId)?.DisplayName
+                        : BuildWeaponDisplayName(GetWeaponConfig(item.WeaponConfigId), item.SlotIndex);
+                    _builder.AppendLine(itemName ?? item.EquipmentConfigId);
+                    rows++;
+                }
+        }
 
         SetRowsText();
         ApplyHeight(rows);
@@ -385,18 +437,28 @@ public sealed class SystemSelectedTargetInfoHud2A :
         if (enemy == null || !enemy.IsAlive)
             return false;
 
-        SetHeader(BuildEnemyDisplayName(enemy), true, ResolveEnemyIcon(enemy));
-
         _builder.Clear();
         int rows = 0;
 
+        var player = _session?.State?.Player;
+        int scannerLevel = PlayerRadarRules.ScannerLevel(player, _configService);
+        if (_nameOnly || scannerLevel <= 0 || !PlayerRadarRules.Detects(player, _configService, enemy.Position))
+        {
+            SetHeader(BuildEnemyDisplayName(enemy), false, null);
+            SetRowsText();
+            ApplyHeight(0);
+            return true;
+        }
+
+        SetHeader(BuildEnemyDisplayName(enemy), true, ResolveEnemyIcon(enemy));
         AppendStatLine("Здоровье", enemy.CurrentHull);
         rows++;
 
         AppendStatLine("Щит", enemy.CurrentShield);
         rows++;
 
-        rows += AppendLegacyEnemyWeapon(enemy);
+        if (scannerLevel >= 6)
+            rows += AppendLegacyEnemyWeapon(enemy);
 
         SetRowsText();
         ApplyHeight(rows);
@@ -404,7 +466,7 @@ public sealed class SystemSelectedTargetInfoHud2A :
         return true;
     }
 
-    private int AppendNpcWeapons(SystemNpcRuntimeState npc)
+    private int AppendNpcWeapons(SystemNpcRuntimeState npc, bool includeStats)
     {
         if (npc.Weapons == null || npc.Weapons.Count == 0 || System.Linq.Enumerable.All(npc.Weapons, w => w == null))
         {
@@ -438,7 +500,8 @@ public sealed class SystemSelectedTargetInfoHud2A :
             int range =
                 Mathf.RoundToInt(Mathf.Max(0f, weapon.ShotDistance));
 
-            AppendWeaponLine(weaponName, damage, range);
+            if (includeStats) AppendWeaponLine(weaponName, damage, range);
+            else _builder.AppendLine(weaponName);
             rows++;
         }
 

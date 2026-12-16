@@ -99,6 +99,21 @@ public sealed class SystemMapClickArea2 : CustomMonoBehaviour,
         ResetPointerState();
     }
 
+    public static Vector3 GetMapClickPosition(PointerEventData eventData)
+    {
+        Camera camera = eventData.pressEventCamera ?? Camera.main;
+        Vector3 position = eventData.pointerCurrentRaycast.worldPosition;
+        if (camera != null)
+        {
+            var mapPlane = new Plane(Vector3.forward, new Vector3(0f, 0f, -2f));
+            Ray ray = camera.ScreenPointToRay(eventData.position);
+            if (mapPlane.Raycast(ray, out float distance))
+                position = ray.GetPoint(distance);
+        }
+        position.z = -2f;
+        return position;
+    }
+
     private void PublishSystemObjectsPanelCloseRequest()
     {
         if (_eventBus == null &&

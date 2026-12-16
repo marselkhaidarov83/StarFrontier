@@ -13,7 +13,7 @@ using UnityEngine.EventSystems;
 public sealed class S03_02_PresentationStructuralTests
 {
     [Test]
-    public void PlanetSelectableView_UsesPointerContractAndTargetService()
+    public void PlanetSelectableView_PublishesClickForRadarAwareTargetSelection()
     {
         Type viewType =
             SfTestReflection.RequireType(
@@ -30,17 +30,15 @@ public sealed class S03_02_PresentationStructuralTests
                 "OnPointerClick",
                 1);
 
-        Assert.That(
-            SfTestReflection.MethodReferences(
-                click,
-                "ITargetService2A",
-                "TrySelectTarget") ||
-            SfTestReflection.MethodReferences(
-                click,
-                "TargetService2A",
-                "TrySelectTarget"),
-            Is.True,
-            "PlanetSelectableView2 must convert pointer input into TargetService2A selection.");
+        Assert.That(SfTestReflection.MethodReferences(click, "SimpleEventBus", "Publish"), Is.True,
+            "The pointer handler must forward the click to the central destination controller.");
+        Assert.That(SfTestReflection.MethodReferences(click, "ITargetService2A", "TrySelectTarget"), Is.False,
+            "A pointer click must not select a planet before detection is checked.");
+
+        Type controller = SfTestReflection.RequireType("SystemMapDestinationController2");
+        MethodInfo select = SfTestReflection.RequireMethod(controller, "OnPlanetSelected", 1);
+        Assert.That(SfTestReflection.MethodReferences(select, "SystemMapDestinationController2", "CanNavigateToPlanet"), Is.True);
+        Assert.That(SfTestReflection.MethodReferences(select, "ITargetService2A", "TrySelectTarget"), Is.True);
     }
 
     [Test]

@@ -96,9 +96,15 @@ public sealed class S05_04_NpcIdentificationAndStatusPanelTests
             "Ship status panel must render visible ship status rows.");
 
         Assert.IsTrue(
-            hudText.Contains("AppendNpcWeapons(npc)") &&
-            hudText.Contains("AppendLegacyEnemyWeapon(enemy)"),
-            "Ship status panel must render weapon status for NPC and legacy enemy paths.");
+            hudText.Contains("scannerLevel <= 0 || !PlayerRadarRules.Detects(player, _configService, npc.CurrentPosition)") &&
+            hudText.Contains("scannerLevel <= 0 || !PlayerRadarRules.Detects(player, _configService, enemy.Position)"),
+            "Both ship status paths must hide detailed rows without a working scanner or outside radar range.");
+
+        Assert.IsTrue(
+            hudText.Contains("AppendNpcWeapons(npc, scannerLevel >= 6)") &&
+            hudText.Contains("AppendLegacyEnemyWeapon(enemy)") &&
+            hudText.Contains("PlayerRadarRules.ScannerLevel"),
+            "Weapon information must remain available at the appropriate scanner level.");
 
         Assert.IsFalse(
             hudText.Contains("DangerTier") ||

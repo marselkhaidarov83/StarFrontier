@@ -99,10 +99,21 @@ public sealed class S04_04_SystemObjectsListHudTests
 
         Assert.IsTrue(
             hudText.Contains("TrySelectTarget") &&
-            hudText.Contains("SystemGameplayTargetType.Planet") &&
             hudText.Contains("SystemGameplayTargetType.Station") &&
             hudText.Contains("SystemGameplayTargetType.TravelPoint"),
-            "Rows must also select gameplay target marker for planet, station and exit.");
+            "Station and exit rows must still select their gameplay target markers.");
+
+        string destinationController = ReadProjectFile(
+            "Assets/_Project/Scripts/Presentation/Travel/SystemMapDestinationController2.cs");
+        int planetHandler = destinationController.IndexOf("private void OnPlanetSelected", System.StringComparison.Ordinal);
+        Assert.That(planetHandler, Is.GreaterThanOrEqualTo(0));
+        int radarDecision = destinationController.IndexOf("PlayerRadarRules.PlanetClickDestination", planetHandler,
+            System.StringComparison.Ordinal);
+        int targetSelection = destinationController.IndexOf("TrySelectTarget(planetData.Id, SystemGameplayTargetType.Planet",
+            planetHandler, System.StringComparison.Ordinal);
+        Assert.That(radarDecision, Is.GreaterThan(planetHandler));
+        Assert.That(targetSelection, Is.GreaterThan(radarDecision),
+            "Planet rows must route through radar detection before selecting a planet marker.");
 
         Assert.IsTrue(
             hudText.Contains("GetAllStarSystems()"),

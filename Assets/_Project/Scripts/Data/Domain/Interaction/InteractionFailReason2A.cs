@@ -22,5 +22,6 @@ public enum InteractionFailReason2A
 
     FuelTankNotInstalled = 10,
 
-    EngineNotInstalled = 11
+    EngineNotInstalled = 11,
+    BrokenFuelTank = 12
 }

@@ -171,7 +171,8 @@ public sealed class TravelService2A :
              * в диагностическом логе.
              */
             return CreateAndPublishFailedResult(
-                TravelFailReason.NotEnoughFuel,
+                consumeReason == FuelConsumeFailReason.BrokenFuelTank
+                    ? TravelFailReason.BrokenFuelTank : TravelFailReason.NotEnoughFuel,
                 normalizedFromId,
                 normalizedToId);
         }
@@ -383,8 +384,8 @@ public sealed class TravelService2A :
                 " | Reason = " +
                 fuelReason);
 
-            return TravelFailReason
-                .NotEnoughFuel;
+            return fuelReason == FuelConsumeFailReason.BrokenFuelTank
+                ? TravelFailReason.BrokenFuelTank : TravelFailReason.NotEnoughFuel;
         }
 
         return TravelFailReason.None;

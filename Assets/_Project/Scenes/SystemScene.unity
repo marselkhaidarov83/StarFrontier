@@ -348,6 +348,7 @@ MonoBehaviour:
   mapClickArea: {fileID: 10713357}
   planetViews: []
   markerController: {fileID: 10713355}
+  systemCanvas: {fileID: 691586606}
 --- !u!114 &10713357
 MonoBehaviour:
   m_ObjectHideFlags: 0

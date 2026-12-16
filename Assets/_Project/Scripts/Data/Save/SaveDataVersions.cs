@@ -57,6 +57,7 @@ public static class SaveDataVersions
     public const int ModularShipLoadout = 16;
     public const int EquipmentDurability = 17;
     public const int EquipmentTankFuel = 18;
-    public const int Current = EquipmentTankFuel;
+    public const int EquipmentUsageWear = 19;
+    public const int Current = EquipmentUsageWear;
 
 }

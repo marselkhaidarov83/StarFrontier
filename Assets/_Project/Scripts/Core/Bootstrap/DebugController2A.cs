@@ -762,6 +762,26 @@ public sealed partial class DebugController2A : CustomMonoBehaviour
             ", Hull: " + hullBefore + " -> " + activeShipAfter.CurrentHull);
     }
 
+    [ContextMenu("STAR FRONTIER/Damage/Оживить игрока")]
+    private void DebugRevivePlayer()
+    {
+        if (!DeveloperModeGate.CanRunExplicitCommand(Application.isPlaying,
+                Application.isEditor, DeveloperModeGate.IsEnabled))
+            return;
+
+        if (ServiceRegistry == null || !ServiceRegistry.TryGet<IPlayerCombatTargetService>(out var target) ||
+            target is not PlayerCombatTargetService player)
+        {
+            DebugCombatWarning("Восстановление игрока недоступно.");
+            return;
+        }
+
+        if (player.TryDebugRevive(out string result))
+            AppLog.Info(DebugLogChannel.DebugTools, result);
+        else
+            AppLog.Warning(DebugLogChannel.DebugTools, result);
+    }
+
     [ContextMenu("STAR FRONTIER/Damage/Повредить установленное оборудование")]
     private void DebugDamageInstalledEquipment()
     {
@@ -810,6 +830,167 @@ public sealed partial class DebugController2A : CustomMonoBehaviour
 
     [ContextMenu("STAR FRONTIER/Damage/Сломать захват")]
     private void DebugBreakGrabber() => DebugBreakComponent(ShipComponentSlot.Grabber);
+
+    [ContextMenu("STAR FRONTIER/Damage/Отремонтировать радар")]
+    private void DebugRepairRadar() => DebugRepairComponent(ShipComponentSlot.Radar);
+
+    [ContextMenu("STAR FRONTIER/Damage/Отремонтировать сканер")]
+    private void DebugRepairScanner() => DebugRepairComponent(ShipComponentSlot.Scanner);
+
+    [ContextMenu("STAR FRONTIER/Damage/Включить ускоренный износ радара и сканера")]
+    private void DebugEnableFastSensorWear() => DebugSetFastSensorWear(enabled: true);
+
+    [ContextMenu("STAR FRONTIER/Damage/Выключить ускоренный износ радара и сканера")]
+    private void DebugDisableFastSensorWear() => DebugSetFastSensorWear(enabled: false);
+
+    [ContextMenu("STAR FRONTIER/Damage/Повредить двигатель до 50%")]
+    private void DebugDamageEngineToHalf() => DebugSetEngineDurability(50);
+
+    [ContextMenu("STAR FRONTIER/Damage/Повредить двигатель до 0%")]
+    private void DebugBreakEngine() => DebugSetEngineDurability(0);
+
+    [ContextMenu("STAR FRONTIER/Damage/Отремонтировать двигатель")]
+    private void DebugRepairEngine() => DebugSetEngineDurability(100);
+
+    private void DebugSetEngineDurability(int percent)
+    {
+        if (!TryGetDebugHangar(out var hangar)) return;
+        if (hangar.TryDebugSetEngineDurability(percent, out var result))
+            Debug.Log(result);
+        else
+            Debug.LogWarning(result);
+    }
+
+    [ContextMenu("STAR FRONTIER/Damage/Включить ускоренный износ двигателя")]
+    private void DebugEnableFastEngineWear() => DebugSetFastEngineWear(enabled: true);
+
+    [ContextMenu("STAR FRONTIER/Damage/Выключить ускоренный износ двигателя")]
+    private void DebugDisableFastEngineWear() => DebugSetFastEngineWear(enabled: false);
+
+    private void DebugSetFastEngineWear(bool enabled)
+    {
+        if (!DeveloperModeGate.CanRunExplicitCommand(Application.isPlaying,
+                Application.isEditor, DeveloperModeGate.IsEnabled))
+            return;
+
+        if (ServiceRegistry == null || !ServiceRegistry.TryGet<IGameSessionService>(out var session) ||
+            session is not GameSessionService gameSession || !gameSession.HasActiveSession)
+        {
+            Debug.LogWarning("Ускоренный износ двигателя недоступен.");
+            return;
+        }
+
+        gameSession.DebugFastEngineWear = enabled;
+        Debug.Log(enabled
+            ? $"Ускоренный износ двигателя включён (×{PlayerEquipmentWear.DebugEngineWearMultiplier:0})."
+            : "Ускоренный износ двигателя выключен.");
+    }
+
+    [ContextMenu("STAR FRONTIER/Damage/Сломать топливный бак")]
+    private void DebugBreakFuelTank() => DebugBreakComponent(ShipComponentSlot.FuelTank);
+
+    [ContextMenu("STAR FRONTIER/Damage/Отремонтировать топливный бак")]
+    private void DebugRepairFuelTank() => DebugRepairComponent(ShipComponentSlot.FuelTank);
+
+    [ContextMenu("STAR FRONTIER/Damage/Включить ускоренный износ топливного бака")]
+    private void DebugEnableFastFuelTankWear() => DebugSetFastFuelTankWear(enabled: true);
+
+    [ContextMenu("STAR FRONTIER/Damage/Выключить ускоренный износ топливного бака")]
+    private void DebugDisableFastFuelTankWear() => DebugSetFastFuelTankWear(enabled: false);
+
+    private void DebugSetFastFuelTankWear(bool enabled)
+    {
+        if (!DeveloperModeGate.CanRunExplicitCommand(Application.isPlaying,
+                Application.isEditor, DeveloperModeGate.IsEnabled))
+            return;
+
+        if (ServiceRegistry == null || !ServiceRegistry.TryGet<IGameSessionService>(out var session) ||
+            session is not GameSessionService gameSession || !gameSession.HasActiveSession)
+        {
+            Debug.LogWarning("Ускоренный износ топливного бака недоступен.");
+            return;
+        }
+
+        gameSession.DebugFastFuelTankWear = enabled;
+        Debug.Log(enabled
+            ? $"Ускоренный износ топливного бака включён (×{PlayerEquipmentWear.DebugFuelTankWearMultiplier:0})."
+            : "Ускоренный износ топливного бака выключен.");
+    }
+
+    [ContextMenu("STAR FRONTIER/Damage/Включить ускоренный износ ремонтного дроида")]
+    private void DebugEnableFastDroidWear() => DebugSetFastDroidWear(enabled: true);
+
+    [ContextMenu("STAR FRONTIER/Damage/Выключить ускоренный износ ремонтного дроида")]
+    private void DebugDisableFastDroidWear() => DebugSetFastDroidWear(enabled: false);
+
+    private void DebugSetFastDroidWear(bool enabled)
+    {
+        if (!DeveloperModeGate.CanRunExplicitCommand(Application.isPlaying,
+                Application.isEditor, DeveloperModeGate.IsEnabled))
+            return;
+
+        if (ServiceRegistry == null || !ServiceRegistry.TryGet<IGameSessionService>(out var session) ||
+            session is not GameSessionService gameSession || !gameSession.HasActiveSession)
+        {
+            Debug.LogWarning("Ускоренный износ ремонтного дроида недоступен.");
+            return;
+        }
+
+        gameSession.DebugFastDroidWear = enabled;
+        Debug.Log(enabled
+            ? $"Ускоренный износ ремонтного дроида включён (×{PlayerEquipmentWear.DebugDroidWearMultiplier:0})."
+            : "Ускоренный износ ремонтного дроида выключен.");
+    }
+
+    [ContextMenu("STAR FRONTIER/Damage/Включить ускоренный износ захвата")]
+    private void DebugEnableFastGrabberWear() => DebugSetFastGrabberWear(enabled: true);
+
+    [ContextMenu("STAR FRONTIER/Damage/Выключить ускоренный износ захвата")]
+    private void DebugDisableFastGrabberWear() => DebugSetFastGrabberWear(enabled: false);
+
+    private void DebugSetFastGrabberWear(bool enabled)
+    {
+        if (!DeveloperModeGate.CanRunExplicitCommand(Application.isPlaying,
+                Application.isEditor, DeveloperModeGate.IsEnabled))
+            return;
+
+        if (ServiceRegistry == null || !ServiceRegistry.TryGet<IGameSessionService>(out var session) ||
+            session is not GameSessionService gameSession || !gameSession.HasActiveSession)
+        {
+            Debug.LogWarning("Ускоренный износ захвата недоступен.");
+            return;
+        }
+
+        gameSession.DebugFastGrabberWear = enabled;
+        Debug.Log(enabled
+            ? $"Ускоренный износ захвата включён (×{PlayerEquipmentWear.DebugGrabberWearMultiplier:0})."
+            : "Ускоренный износ захвата выключен.");
+    }
+
+    private void DebugSetFastSensorWear(bool enabled)
+    {
+        if (!DeveloperModeGate.CanRunExplicitCommand(Application.isPlaying,
+                Application.isEditor, DeveloperModeGate.IsEnabled))
+            return;
+
+        if (ServiceRegistry == null || !ServiceRegistry.TryGet<IPlayerCombatTargetService>(out var target) ||
+            target is not PlayerCombatTargetService player)
+        {
+            Debug.LogWarning("Ускоренный износ радара и сканера недоступен.");
+            return;
+        }
+
+        player.SetDebugFastSensorWear(enabled);
+    }
+
+    private void DebugRepairComponent(ShipComponentSlot slot)
+    {
+        if (!TryGetDebugHangar(out var hangar)) return;
+        if (hangar.TryDebugRepairComponent(slot, out var result))
+            AppLog.Info(DebugLogChannel.DebugTools, result);
+        else
+            AppLog.Warning(DebugLogChannel.DebugTools, result);
+    }
 
     private void DebugBreakComponent(ShipComponentSlot slot)
     {

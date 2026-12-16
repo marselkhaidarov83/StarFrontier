@@ -575,6 +575,14 @@ public sealed class SystemTravelService : CustomService, ISystemTravelService
             return;
         }
 
+        Vector3 planetPosition = _orbitalMotionService.GetPlanetCurrentPosition(planetData.PlanetOrbit);
+        if (!CanTrackPlanet(planetPosition))
+        {
+            planetPosition.z = State.GetCurrentPosition().z;
+            SetMapPointDestination(planetPosition);
+            return;
+        }
+
         State.Destination = SystemTravelDestination.Planet(planetData);
         State.DestinationPosition = GetCurrentActiveRouteDestinationPosition();
         State.Status = SystemTravelStatus.DestinationSelected;
@@ -778,6 +786,12 @@ public sealed class SystemTravelService : CustomService, ISystemTravelService
                 "Cannot set NPC destination: NPC is missing or inactive. RuntimeNpcId: " +
                 runtimeNpcId);
 
+            return;
+        }
+
+        if (IsAllyOutsideRadar(runtimeNpcId, npcPosition))
+        {
+            SetMapPointDestination(npcPosition);
             return;
         }
 
@@ -1721,7 +1735,11 @@ public sealed class SystemTravelService : CustomService, ISystemTravelService
     private float GetCurrentEffectiveTravelSpeed()
     {
         if (_planetTakeoffDistancePerTick > 0f && State.IsFlying)
-            return _planetTakeoffDistancePerTick / GetSpeedMultiplier();
+        {
+            var ship = _gameSessionService.State?.Player?.GetActiveShip();
+            if (ShipLoadoutRules.Component(ship, ShipComponentSlot.Engine) is not { CurrentDurability: <= 0 })
+                return _planetTakeoffDistancePerTick / GetSpeedMultiplier();
+        }
 
         float speed =
             GetCurrentShipTravelSpeed();
@@ -2702,6 +2720,11 @@ public sealed class SystemTravelService : CustomService, ISystemTravelService
         if (State.Status != SystemTravelStatus.Flying)
             return;
 
+        DropPlanetDestinationOutsideRadar();
+        DropAllyDestinationOutsideRadar();
+        if (State.Status != SystemTravelStatus.Flying)
+            return;
+
         float normalizedTickDeltaTime =
             GetNormalizedTickDeltaTime(deltaTime);
 
@@ -2838,6 +2861,7 @@ public sealed class SystemTravelService : CustomService, ISystemTravelService
         Vector3 positionBeforeMove =
             State.GetCurrentPosition();
 
+        float previousRouteDistance = _activeRouteDistanceTravelled;
         bool destinationReached;
 
         Vector3 nextPosition = IsNpcDestination()
@@ -2848,6 +2872,13 @@ public sealed class SystemTravelService : CustomService, ISystemTravelService
                 movementDistance,
                 out destinationReached);
 
+        if (movementDistance > 0f && nextPosition != positionBeforeMove)
+        {
+            float actualDistance = Mathf.Max(_activeRouteDistanceTravelled - previousRouteDistance,
+                Vector3.Distance(positionBeforeMove, nextPosition));
+            PlayerEquipmentWear.SpendEngine(_gameSessionService, _configService,
+                deltaTime * Mathf.Clamp01(actualDistance / movementDistance));
+        }
         State.SetCurrentPosition(nextPosition);
 
         SyncShipMovementStateWithTravel(
@@ -2966,8 +2997,28 @@ public sealed class SystemTravelService : CustomService, ISystemTravelService
         StartTravel();
     }
 
+    private bool CanTrackPlanet(Vector3 position) =>
+        PlayerRadarRules.CanNavigateToPlanet(State.GetCurrentPosition(), position,
+            PlayerRadarRules.Range(_gameSessionService.State?.Player, _configService));
+
+    private void DropPlanetDestinationOutsideRadar()
+    {
+        var destination = State.Destination;
+        if (destination?.Type != TravelDestinationType.Planet || destination.PlanetData == null)
+            return;
+        Vector3 livePosition = _orbitalMotionService.GetPlanetCurrentPosition(destination.PlanetData.PlanetOrbit);
+        if (!PlayerRadarRules.ShouldTrackPlanet(destination.Type, CanTrackPlanet(livePosition)))
+            SetMapPointDestination(GetCurrentActiveRouteDestinationPosition());
+    }
+
     public void CompleteTravel()
     {
+        if (State.Destination?.Type == TravelDestinationType.Planet)
+        {
+            DropPlanetDestinationOutsideRadar();
+            if (State.Destination?.Type != TravelDestinationType.Planet)
+                return;
+        }
         if (!IsSelectedExitRouteAvailable()) { CancelTravel(); return; }
         LogPlanetArrivalDiagnostics("Complete.BeforeSnap", GetCurrentTravelQuantTick(), true);
         LogPlayerTravelSpeedDiagnostics("Arrived", GetCurrentTravelQuantTick(), true);
@@ -3365,7 +3416,7 @@ public sealed class SystemTravelService : CustomService, ISystemTravelService
                 destinationPosition.z =
                     State.GetCurrentPosition().z;
 
-                return true;
+                return CanTrackPlanet(destinationPosition);
 
             case TravelDestinationType.Npc:
                 if (!TryGetNpcDestinationPosition(
@@ -3374,6 +3425,9 @@ public sealed class SystemTravelService : CustomService, ISystemTravelService
                 {
                     return false;
                 }
+
+                if (IsAllyOutsideRadar(destination.RuntimeNpcId, npcPosition))
+                    return false;
 
                 npcPosition.z =
                     State.GetCurrentPosition().z;
@@ -7752,6 +7806,12 @@ int maxSmallDots)
             return;
         }
 
+        if (IsAllyOutsideRadar(runtimeNpcId, npcPosition))
+        {
+            SetMapPointDestination(State.DestinationPosition);
+            return;
+        }
+
         Vector3 destinationPosition =
             GetNpcFollowDestinationPosition(npcPosition);
 
@@ -7780,6 +7840,19 @@ int maxSmallDots)
             " | Distance=" + distanceToDestination.ToString("0.###"));
 
         StartTravelAutomaticallyIfPossible();
+    }
+
+    private bool IsAllyOutsideRadar(string runtimeNpcId, Vector3 position) =>
+        TryResolveNpcRuntimeService() && _npcRuntimeService.TryGetNpc(runtimeNpcId, out var npc) &&
+        npc is { IsAlly: true } && !PlayerRadarRules.InRange(State.GetCurrentPosition(), position,
+            PlayerRadarRules.Range(_gameSessionService.State?.Player, _configService));
+
+    private void DropAllyDestinationOutsideRadar()
+    {
+        if (!IsNpcDestination()) return;
+        string npcId = State.Destination.RuntimeNpcId;
+        if (TryGetNpcDestinationPosition(npcId, out var livePosition) && IsAllyOutsideRadar(npcId, livePosition))
+            SetMapPointDestination(GetCurrentActiveRouteDestinationPosition());
     }
 
     private bool IsNpcDestination()

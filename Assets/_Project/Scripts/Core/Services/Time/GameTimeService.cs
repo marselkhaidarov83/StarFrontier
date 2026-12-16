@@ -37,6 +37,7 @@ public sealed class GameTimeService : CustomService, IGameTimeService
     private readonly IGalaxyNpcMovementService _galaxyNpcMovementService;
     private readonly IGalaxyNpcCombatService _galaxyNpcCombatService;
     private readonly PlayerCombatTargetService _playerCombatTargetService;
+    private readonly PlayerAttackService _playerAttackService;
     private readonly ISystemEnemyService _systemEnemyService;
     private readonly ISystemEnemyMovementService _systemEnemyMovementService;
     private readonly IGalaxyNpcBehaviorService _galaxyNpcBehaviorService;
@@ -72,6 +73,8 @@ public sealed class GameTimeService : CustomService, IGameTimeService
         _galaxyNpcCombatService = Bootstrapper.Instance.ServiceRegistry.Get<IGalaxyNpcCombatService>();
         if (Bootstrapper.Instance.ServiceRegistry.TryGet<IPlayerCombatTargetService>(out var playerTarget))
             _playerCombatTargetService = playerTarget as PlayerCombatTargetService;
+        if (Bootstrapper.Instance.ServiceRegistry.TryGet<IPlayerAttackService>(out var playerAttack))
+            _playerAttackService = playerAttack as PlayerAttackService;
         _systemEnemyService = Bootstrapper.Instance.ServiceRegistry.Get<ISystemEnemyService>();
         _systemEnemyMovementService = Bootstrapper.Instance.ServiceRegistry.Get<ISystemEnemyMovementService>();
         _saveService = Bootstrapper.Instance.ServiceRegistry.Get<ISaveService>();
@@ -714,7 +717,9 @@ public sealed class GameTimeService : CustomService, IGameTimeService
         double systemEnemyMovementMs = EndPerfMeasureMs(systemEnemyMovementStartedAt);
 
         long systemTravelStartedAt = BeginPerfMeasure();
+        _playerCombatTargetService?.WearActiveSensors(deltaTime);
         _systemTravelService.Tick(deltaTime, State.CurrentQuantTick);
+        _playerAttackService?.RefreshRadarTargets();
         double systemTravelMs = EndPerfMeasureMs(systemTravelStartedAt);
 
         double totalMs = EndPerfMeasureMs(totalStartedAt);

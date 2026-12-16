@@ -640,12 +640,7 @@ public partial class MissionService : CustomService, IMissionService
     {
         var ship = player.GetActiveShip();
         var scanner = ShipLoadoutRules.Component(ship, ShipComponentSlot.Scanner);
-        var radar = ShipLoadoutRules.Component(ship, ShipComponentSlot.Radar);
-        if (scanner == null || scanner.CurrentDurability <= 0 || radar == null || radar.CurrentDurability <= 0)
-            return 0f;
-
-        var config = _config.GetItemConfigById(radar.ComponentConfigId) as ShipEquipmentConfig;
-        return radar.GetComponentStats(config)?.RadarRange ?? 0f;
+        return scanner is { CurrentDurability: > 0 } ? PlayerRadarRules.Range(player, _config) : 0f;
     }
 
     private bool ConditionsSatisfied(MissionInstanceData mission)

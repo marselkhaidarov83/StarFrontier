@@ -220,7 +220,7 @@ public class MissionScreenController : CustomMonoBehaviour
             }
             TravelFailReason reason = services.Get<ITravelService>()
                 .GetTravelFailReason(player.CurrentSystemId, path[1]);
-            if (reason == TravelFailReason.FuelTankNotInstalled || reason == TravelFailReason.NotEnoughFuel)
+            if (reason is TravelFailReason.FuelTankNotInstalled or TravelFailReason.NotEnoughFuel or TravelFailReason.BrokenFuelTank)
             {
                 transition?.ShowTravelFailReason(reason, this);
                 AppLog.Info(DebugLogChannel.Mission, typeof(MissionScreenController),

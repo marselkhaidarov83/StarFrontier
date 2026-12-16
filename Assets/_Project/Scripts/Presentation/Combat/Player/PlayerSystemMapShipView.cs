@@ -17,12 +17,29 @@ public sealed class PlayerSystemMapShipView :
     {
         _gameSessionService = Bootstrapper.Instance.ServiceRegistry.Get<IGameSessionService>();
         _eventBus = Bootstrapper.Instance.ServiceRegistry.Get<SimpleEventBus>();
+        // Keep listening while the destroyed ship view is inactive.
+        _eventBus.Subscribe<ShipRepairedEvent>(OnShipRepaired);
 
         if (spriteRenderer == null)
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
         if (shipCollider == null)
             shipCollider = GetComponent<Collider2D>();
+    }
+
+    private void OnDestroy()
+    {
+        _eventBus?.Unsubscribe<ShipRepairedEvent>(OnShipRepaired);
+    }
+
+    private void OnShipRepaired(ShipRepairedEvent evt)
+    {
+        var ship = GetActiveShip();
+        if (!_isDestroyed || ship == null || ship.ShipId != evt.ShipId || ship.CurrentHull <= 0)
+            return;
+
+        _isDestroyed = false;
+        gameObject.SetActive(true);
     }
 
     private void OnEnable()

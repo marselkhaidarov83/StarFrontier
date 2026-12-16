@@ -299,7 +299,8 @@ public sealed class CombatEnemyStatusMarkerView2A : MonoBehaviour
             hostileCheckMs =
                 (Time.realtimeSinceStartupAsDouble - phaseStartedAt) * 1000.0;
 
-            if (!npcAlive || !npcHostile)
+            var player = _session?.State?.Player;
+            if (!npcAlive || !npcHostile || !PlayerRadarRules.Detects(player, _configs, npc.CurrentPosition))
             {
                 suppressedForNonHostile =
                     npcAlive && !npcHostile;
@@ -636,12 +637,18 @@ public sealed class CombatEnemyStatusMarkerView2A : MonoBehaviour
         }
     }
 
+    private IGameSessionService _session;
+    private IConfigService _configs;
+
     private void ResolveServices()
     {
         if (Bootstrapper.Instance == null ||
             Bootstrapper.Instance.ServiceRegistry == null)
         {
             return;
+
+        if (_session == null) Bootstrapper.Instance.ServiceRegistry.TryGet(out _session);
+        if (_configs == null) Bootstrapper.Instance.ServiceRegistry.TryGet(out _configs);
         }
 
         if (_eventBus == null)
