@@ -1,0 +1,2016 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8cd78012356443491b06703f462974f, type: 3}
+  m_Name: block07_new_game_balance_01
+  m_EditorClassIdentifier: Data::ProductiveBalanceBlockConfig
+  id: block07_new_game_balance_01
+  displayName: "\u0411\u043B\u043E\u043A 07 \u2014 \u0421\u0442\u0430\u0440\u0442
+    \u0438 \u043E\u0431\u0443\u0447\u0435\u043D\u0438\u0435"
+  description: 
+  icon: {fileID: 0}
+  Block: 7
+  SourceVersion: B07 v1.00 RC
+  SourceHash: hSCVTVNCwXhvquweImf8zQZoVsGsFkz/AU3isINzF7g=
+  RuntimeTarget: {fileID: 11400000, guid: d4f0679533f614a49804392740d14805, type: 2}
+  Tables:
+  - Name: NewGameConfig
+    Purpose: 0
+    Columns:
+    - ID
+    - "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440"
+    - "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    - "\u0421\u0442\u0430\u0442\u0443\u0441"
+    KeyColumns:
+    - "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440"
+    Rows:
+    - Key: GalaxyLevel
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-NG-01
+        Number: 0
+      - Kind: 2
+        SourceText: GalaxyLevel
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E
+          \u043A\u043E\u043D\u0446\u0435\u043F\u0442\u0443\u0430\u043B\u044C\u043D\u043E"
+        Number: 0
+    - Key: UnlockedSectors
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-NG-02
+        Number: 0
+      - Kind: 2
+        SourceText: UnlockedSectors
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E
+          \u043A\u043E\u043D\u0446\u0435\u043F\u0442\u0443\u0430\u043B\u044C\u043D\u043E"
+        Number: 0
+    - Key: Systems
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-NG-03
+        Number: 0
+      - Kind: 2
+        SourceText: Systems
+        Number: 0
+      - Kind: 1
+        SourceText: 5
+        Number: 5
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E
+          \u043A\u043E\u043D\u0446\u0435\u043F\u0442\u0443\u0430\u043B\u044C\u043D\u043E"
+        Number: 0
+    - Key: HullLevel
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-NG-04
+        Number: 0
+      - Kind: 2
+        SourceText: HullLevel
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E
+          \u043A\u043E\u043D\u0446\u0435\u043F\u0442\u0443\u0430\u043B\u044C\u043D\u043E"
+        Number: 0
+    - Key: HullDurability
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-NG-05
+        Number: 0
+      - Kind: 2
+        SourceText: HullDurability
+        Number: 0
+      - Kind: 1
+        SourceText: 100
+        Number: 100
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E
+          \u043A\u043E\u043D\u0446\u0435\u043F\u0442\u0443\u0430\u043B\u044C\u043D\u043E"
+        Number: 0
+    - Key: EngineLevel
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-NG-06
+        Number: 0
+      - Kind: 2
+        SourceText: EngineLevel
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E
+          \u043A\u043E\u043D\u0446\u0435\u043F\u0442\u0443\u0430\u043B\u044C\u043D\u043E"
+        Number: 0
+    - Key: TankLevel
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-NG-07
+        Number: 0
+      - Kind: 2
+        SourceText: TankLevel
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E
+          \u043A\u043E\u043D\u0446\u0435\u043F\u0442\u0443\u0430\u043B\u044C\u043D\u043E"
+        Number: 0
+    - Key: Fuel
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-NG-08
+        Number: 0
+      - Kind: 2
+        SourceText: Fuel
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E
+          \u043A\u043E\u043D\u0446\u0435\u043F\u0442\u0443\u0430\u043B\u044C\u043D\u043E"
+        Number: 0
+    - Key: Credits
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-NG-09
+        Number: 0
+      - Kind: 2
+        SourceText: Credits
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E
+          \u043A\u043E\u043D\u0446\u0435\u043F\u0442\u0443\u0430\u043B\u044C\u043D\u043E"
+        Number: 0
+    - Key: Astralites
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-NG-10
+        Number: 0
+      - Kind: 2
+        SourceText: Astralites
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E
+          \u043A\u043E\u043D\u0446\u0435\u043F\u0442\u0443\u0430\u043B\u044C\u043D\u043E"
+        Number: 0
+    - Key: Diamonds
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-NG-11
+        Number: 0
+      - Kind: 2
+        SourceText: Diamonds
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E
+          \u043A\u043E\u043D\u0446\u0435\u043F\u0442\u0443\u0430\u043B\u044C\u043D\u043E"
+        Number: 0
+    - Key: TradingResearch
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-NG-12
+        Number: 0
+      - Kind: 2
+        SourceText: TradingResearch
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E
+          \u043A\u043E\u043D\u0446\u0435\u043F\u0442\u0443\u0430\u043B\u044C\u043D\u043E"
+        Number: 0
+    - Key: MissionResearch
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-NG-13
+        Number: 0
+      - Kind: 2
+        SourceText: MissionResearch
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E
+          \u043A\u043E\u043D\u0446\u0435\u043F\u0442\u0443\u0430\u043B\u044C\u043D\u043E"
+        Number: 0
+    - Key: OtherResearch
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-NG-14
+        Number: 0
+      - Kind: 2
+        SourceText: OtherResearch
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E
+          \u043A\u043E\u043D\u0446\u0435\u043F\u0442\u0443\u0430\u043B\u044C\u043D\u043E"
+        Number: 0
+    - Key: WeaponCount
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-NG-15
+        Number: 0
+      - Kind: 2
+        SourceText: WeaponCount
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E
+          \u043A\u043E\u043D\u0446\u0435\u043F\u0442\u0443\u0430\u043B\u044C\u043D\u043E"
+        Number: 0
+    - Key: ExtraCargo
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-NG-16
+        Number: 0
+      - Kind: 2
+        SourceText: ExtraCargo
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E
+          \u043A\u043E\u043D\u0446\u0435\u043F\u0442\u0443\u0430\u043B\u044C\u043D\u043E"
+        Number: 0
+    - Key: MinBrokenEngineSpeed
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-NG-17
+        Number: 0
+      - Kind: 2
+        SourceText: MinBrokenEngineSpeed
+        Number: 0
+      - Kind: 1
+        SourceText: 50
+        Number: 50
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E
+          \u043A\u043E\u043D\u0446\u0435\u043F\u0442\u0443\u0430\u043B\u044C\u043D\u043E"
+        Number: 0
+    - Key: EnemiesSector1
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-NG-18
+        Number: 0
+      - Kind: 2
+        SourceText: EnemiesSector1
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E
+          \u043A\u043E\u043D\u0446\u0435\u043F\u0442\u0443\u0430\u043B\u044C\u043D\u043E"
+        Number: 0
+  - Name: TutorialEquipment
+    Purpose: 0
+    Columns:
+    - "\u041F\u0440\u0435\u0434\u043C\u0435\u0442"
+    - "\u041C\u043E\u043C\u0435\u043D\u0442"
+    - "\u0423\u0440\u043E\u0432\u0435\u043D\u044C"
+    - "\u0423\u0441\u043B\u043E\u0432\u0438\u0435"
+    KeyColumns:
+    - "\u041F\u0440\u0435\u0434\u043C\u0435\u0442"
+    - "\u041C\u043E\u043C\u0435\u043D\u0442"
+    Rows:
+    - Key: '%D0%9A%D0%BE%D1%80%D0%BF%D1%83%D1%81|%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%B8%D0%B3%D1%80%D0%B0'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041A\u043E\u0440\u043F\u0443\u0441"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041D\u043E\u0432\u0430\u044F \u0438\u0433\u0440\u0430"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: "100% \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u0438"
+        Number: 0
+    - Key: '%D0%94%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%B5%D0%BB%D1%8C|%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%B8%D0%B3%D1%80%D0%B0'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0414\u0432\u0438\u0433\u0430\u0442\u0435\u043B\u044C"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041D\u043E\u0432\u0430\u044F \u0438\u0433\u0440\u0430"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: "100% \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u0438"
+        Number: 0
+    - Key: '%D0%91%D0%B0%D0%BA|%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%B8%D0%B3%D1%80%D0%B0'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u0430\u043A"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041D\u043E\u0432\u0430\u044F \u0438\u0433\u0440\u0430"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: "100% \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u0438"
+        Number: 0
+    - Key: '%D0%9B%D0%B0%D0%B7%D0%B5%D1%80|E02'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041B\u0430\u0437\u0435\u0440"
+        Number: 0
+      - Kind: 2
+        SourceText: E02
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: "\u0411\u0435\u0441\u043F\u043B\u0430\u0442\u043D\u043E"
+        Number: 0
+    - Key: '%D0%A0%D0%B0%D0%B4%D0%B0%D1%80|%D0%9E%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0420\u0430\u0434\u0430\u0440"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: "\u0422\u043E\u0447\u043D\u044B\u0439 \u044D\u043F\u0438\u0437\u043E\u0434
+          \u0438 ID \u043F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C"
+        Number: 0
+    - Key: '%D0%A1%D0%BA%D0%B0%D0%BD%D0%B5%D1%80|%D0%9E%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u043A\u0430\u043D\u0435\u0440"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: "\u0422\u043E\u0447\u043D\u044B\u0439 \u044D\u043F\u0438\u0437\u043E\u0434
+          \u0438 ID \u043F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C"
+        Number: 0
+    - Key: '%D0%A9%D0%B8%D1%82|%D0%9E%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0429\u0438\u0442"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: "\u0422\u043E\u0447\u043D\u044B\u0439 \u044D\u043F\u0438\u0437\u043E\u0434
+          \u0438 ID \u043F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C"
+        Number: 0
+    - Key: '%D0%94%D1%80%D0%BE%D0%B8%D0%B4|%D0%9E%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0414\u0440\u043E\u0438\u0434"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: "\u0422\u043E\u0447\u043D\u044B\u0439 \u044D\u043F\u0438\u0437\u043E\u0434
+          \u0438 ID \u043F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C"
+        Number: 0
+    - Key: '%D0%97%D0%B0%D1%85%D0%B2%D0%B0%D1%82|%D0%9E%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0417\u0430\u0445\u0432\u0430\u0442"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: "\u0422\u043E\u0447\u043D\u044B\u0439 \u044D\u043F\u0438\u0437\u043E\u0434
+          \u0438 ID \u043F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C"
+        Number: 0
+  - Name: TutorialFunding
+    Purpose: 0
+    Columns:
+    - "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440"
+    - "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    - "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    - "\u0421\u0442\u0430\u0442\u0443\u0441"
+    KeyColumns:
+    - "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440"
+    Rows:
+    - Key: '%D0%81%D0%BC%D0%BA%D0%BE%D1%81%D1%82%D1%8C%20%D0%B1%D0%B0%D0%BA%D0%B0'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0401\u043C\u043A\u043E\u0441\u0442\u044C \u0431\u0430\u043A\u0430"
+        Number: 0
+      - Kind: 1
+        SourceText: 31
+        Number: 31
+      - Kind: 2
+        SourceText: "\u0435\u0434."
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: '%D0%A6%D0%B5%D0%BD%D0%B0%20%D1%82%D0%BE%D0%BF%D0%BB%D0%B8%D0%B2%D0%B0'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0426\u0435\u043D\u0430 \u0442\u043E\u043F\u043B\u0438\u0432\u0430"
+        Number: 0
+      - Kind: 1
+        SourceText: 3
+        Number: 3
+      - Kind: 2
+        SourceText: "\u043A\u0440."
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: '%D0%9F%D0%B0%D1%80%D1%82%D0%B8%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B4%D0%BE%D0%B2%D0%BE%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B8%D1%8F'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041F\u0430\u0440\u0442\u0438\u044F \u043F\u0440\u043E\u0434\u043E\u0432\u043E\u043B\u044C\u0441\u0442\u0432\u0438\u044F"
+        Number: 0
+      - Kind: 1
+        SourceText: 20
+        Number: 20
+      - Kind: 2
+        SourceText: "\u0435\u0434."
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: '%D0%A3%D1%87%D0%B5%D0%B1%D0%BD%D0%B0%D1%8F%20%D1%86%D0%B5%D0%BD%D0%B0'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0423\u0447\u0435\u0431\u043D\u0430\u044F \u0446\u0435\u043D\u0430"
+        Number: 0
+      - Kind: 1
+        SourceText: 5
+        Number: 5
+      - Kind: 2
+        SourceText: "\u043A\u0440."
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E"
+        Number: 0
+    - Key: '%D0%A0%D0%B5%D0%B7%D0%B5%D1%80%D0%B2'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0420\u0435\u0437\u0435\u0440\u0432"
+        Number: 0
+      - Kind: 1
+        SourceText: 0.2
+        Number: 0.2
+      - Kind: 2
+        SourceText: '%'
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E"
+        Number: 0
+    - Key: '%D0%A0%D0%B0%D1%81%D1%85%D0%BE%D0%B4%D1%8B'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0420\u0430\u0441\u0445\u043E\u0434\u044B"
+        Number: 0
+      - Kind: 1
+        SourceText: 193
+        Number: 193
+      - Kind: 2
+        SourceText: "\u043A\u0440."
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0420\u0430\u0441\u0447\u0451\u0442"
+        Number: 0
+    - Key: E02
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: E02
+        Number: 0
+      - Kind: 1
+        SourceText: 232
+        Number: 232
+      - Kind: 2
+        SourceText: "\u043A\u0440."
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: '%D0%90%D1%81%D1%82%D1%80%D0%B0%D0%BB%D0%B8%D1%82%D1%8B'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0410\u0441\u0442\u0440\u0430\u043B\u0438\u0442\u044B"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0435\u0434."
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: '%D0%90%D0%BB%D0%BC%D0%B0%D0%B7%D1%8B'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0410\u043B\u043C\u0430\u0437\u044B"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0435\u0434."
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+  - Name: TutorialCompletion
+    Purpose: 0
+    Columns:
+    - "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440"
+    - "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    - "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    - "\u0421\u0442\u0430\u0442\u0443\u0441"
+    KeyColumns:
+    - "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440"
+    Rows:
+    - Key: '%D0%9F%D1%80%D1%8B%D0%B6%D0%BA%D0%B8'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041F\u0440\u044B\u0436\u043A\u0438"
+        Number: 0
+      - Kind: 1
+        SourceText: 2
+        Number: 2
+      - Kind: 2
+        SourceText: "\u0435\u0434."
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: '%D0%A2%D0%BE%D0%BF%D0%BB%D0%B8%D0%B2%D0%BE%20%D0%BD%D0%B0%20%D0%BF%D1%80%D1%8B%D0%B6%D0%BE%D0%BA'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0422\u043E\u043F\u043B\u0438\u0432\u043E \u043D\u0430 \u043F\u0440\u044B\u0436\u043E\u043A"
+        Number: 0
+      - Kind: 1
+        SourceText: 19
+        Number: 19
+      - Kind: 2
+        SourceText: "\u0435\u0434."
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: '%D0%A6%D0%B5%D0%BD%D0%B0%20%D1%82%D0%BE%D0%BF%D0%BB%D0%B8%D0%B2%D0%B0'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0426\u0435\u043D\u0430 \u0442\u043E\u043F\u043B\u0438\u0432\u0430"
+        Number: 0
+      - Kind: 1
+        SourceText: 3
+        Number: 3
+      - Kind: 2
+        SourceText: "\u043A\u0440."
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: '%D0%9F%D0%B0%D1%80%D1%82%D0%B8%D1%8F'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041F\u0430\u0440\u0442\u0438\u044F"
+        Number: 0
+      - Kind: 1
+        SourceText: 20
+        Number: 20
+      - Kind: 2
+        SourceText: "\u0435\u0434."
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: '%D0%A6%D0%B5%D0%BD%D0%B0%20%D0%B7%D0%B0%D0%BA%D1%83%D0%BF%D0%BA%D0%B8'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0426\u0435\u043D\u0430 \u0437\u0430\u043A\u0443\u043F\u043A\u0438"
+        Number: 0
+      - Kind: 1
+        SourceText: 67
+        Number: 67
+      - Kind: 2
+        SourceText: "\u043A\u0440."
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: '%D0%A1%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%82%D0%B0%D1%86%D0%B8%D0%B8'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u043A\u043E\u043C\u043F\u043B\u0435\u043A\u0442\u0430\u0446\u0438\u0438"
+        Number: 0
+      - Kind: 1
+        SourceText: 3000
+        Number: 3000
+      - Kind: 2
+        SourceText: "\u043A\u0440."
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: '%D0%9A%D0%BE%D1%8D%D1%84%D1%84%D0%B8%D1%86%D0%B8%D0%B5%D0%BD%D1%82%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%D0%B0'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041A\u043E\u044D\u0444\u0444\u0438\u0446\u0438\u0435\u043D\u0442
+          \u0440\u0435\u043C\u043E\u043D\u0442\u0430"
+        Number: 0
+      - Kind: 1
+        SourceText: 0.4
+        Number: 0.4
+      - Kind: 2
+        SourceText: '%'
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: '%D0%9F%D0%BE%D0%B2%D1%80%D0%B5%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041F\u043E\u0432\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u0435"
+        Number: 0
+      - Kind: 1
+        SourceText: 0.2
+        Number: 0.2
+      - Kind: 2
+        SourceText: '%'
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: '%D0%98%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0418\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u0435"
+        Number: 0
+      - Kind: 1
+        SourceText: 150
+        Number: 150
+      - Kind: 2
+        SourceText: "\u043A\u0440."
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: '%D0%A0%D0%B5%D0%B7%D0%B5%D1%80%D0%B2'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0420\u0435\u0437\u0435\u0440\u0432"
+        Number: 0
+      - Kind: 1
+        SourceText: 0.2
+        Number: 0.2
+      - Kind: 2
+        SourceText: '%'
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E"
+        Number: 0
+    - Key: '%D0%9F%D0%BE%D1%82%D1%80%D0%B5%D0%B1%D0%BD%D0%BE%D1%81%D1%82%D1%8C'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041F\u043E\u0442\u0440\u0435\u0431\u043D\u043E\u0441\u0442\u044C"
+        Number: 0
+      - Kind: 1
+        SourceText: 1844
+        Number: 1844
+      - Kind: 2
+        SourceText: "\u043A\u0440."
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0420\u0430\u0441\u0447\u0451\u0442"
+        Number: 0
+    - Key: E08
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: E08
+        Number: 0
+      - Kind: 1
+        SourceText: 2213
+        Number: 2213
+      - Kind: 2
+        SourceText: "\u043A\u0440."
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: '%D0%90%D1%81%D1%82%D1%80%D0%B0%D0%BB%D0%B8%D1%82%D1%8B'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0410\u0441\u0442\u0440\u0430\u043B\u0438\u0442\u044B"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: "\u0435\u0434."
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: '%D0%90%D0%BB%D0%BC%D0%B0%D0%B7%D1%8B'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0410\u043B\u043C\u0430\u0437\u044B"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0435\u0434."
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: GalaxyLevel
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: GalaxyLevel
+        Number: 0
+      - Kind: 1
+        SourceText: 2
+        Number: 2
+      - Kind: 2
+        SourceText: "\u0443\u0440."
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E"
+        Number: 0
+    - Key: UnlockedSectors
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: UnlockedSectors
+        Number: 0
+      - Kind: 1
+        SourceText: 2
+        Number: 2
+      - Kind: 2
+        SourceText: "\u0435\u0434."
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E"
+        Number: 0
+    - Key: Systems
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Systems
+        Number: 0
+      - Kind: 1
+        SourceText: 10
+        Number: 10
+      - Kind: 2
+        SourceText: "\u0435\u0434."
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E"
+        Number: 0
+    - Key: PreserveInventory
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: PreserveInventory
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: bool
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E"
+        Number: 0
+    - Key: PreserveDurability
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: PreserveDurability
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: bool
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E"
+        Number: 0
+    - Key: PreserveFuel
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: PreserveFuel
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: bool
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E"
+        Number: 0
+    - Key: OneTimeReward
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: OneTimeReward
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: bool
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E"
+        Number: 0
+    - Key: RemoveTutorialRestrictions
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: RemoveTutorialRestrictions
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: bool
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E"
+        Number: 0
+  - Name: TutorialRewards
+    Purpose: 0
+    Columns:
+    - "\u042D\u043F\u0438\u0437\u043E\u0434"
+    - "\u041D\u0430\u0433\u0440\u0430\u0434\u0430"
+    - "\u0421\u0442\u0430\u0442\u0443\u0441"
+    KeyColumns:
+    - "\u042D\u043F\u0438\u0437\u043E\u0434"
+    Rows:
+    - Key: E02
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: E02
+        Number: 0
+      - Kind: 2
+        SourceText: "232 \u043A\u0440."
+        Number: 0
+      - Kind: 2
+        SourceText: "RC; \u0444\u043E\u0440\u043C\u0443\u043B\u0430 TutorialFunding"
+        Number: 0
+    - Key: E03
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: E03
+        Number: 0
+      - Kind: 2
+        SourceText: "623 \u043A\u0440."
+        Number: 0
+      - Kind: 2
+        SourceText: "RC; \u0431\u0430\u0437\u043E\u0432\u0430\u044F \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0430
+          L1"
+        Number: 0
+    - Key: E04%E2%80%93E07
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "E04\u2013E07"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041D\u0435 \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u043E"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0444\u0430\u043A\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0439
+          \u0441\u0446\u0435\u043D\u0430\u0440\u0438\u0439"
+        Number: 0
+    - Key: E08
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: E08
+        Number: 0
+      - Kind: 2
+        SourceText: "2213 \u043A\u0440. + 1 \u0430\u0441\u0442\u0440\u0430\u043B\u0438\u0442"
+        Number: 0
+      - Kind: 2
+        SourceText: "RC; \u0444\u043E\u0440\u043C\u0443\u043B\u0430 TutorialCompletion"
+        Number: 0
+  - Name: TutorialPrices
+    Purpose: 0
+    Columns:
+    - "\u0422\u043E\u0432\u0430\u0440"
+    - "\u0426\u0435\u043D\u0430"
+    - "\u0423\u0441\u043B\u043E\u0432\u0438\u0435"
+    KeyColumns:
+    - "\u0422\u043E\u0432\u0430\u0440"
+    Rows:
+    - Key: '%D0%9F%D1%80%D0%BE%D0%B4%D0%BE%D0%B2%D0%BE%D0%BB%D1%8C%D1%81%D1%82%D0%B2%D0%B8%D0%B5'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0434\u043E\u0432\u043E\u043B\u044C\u0441\u0442\u0432\u0438\u0435"
+        Number: 0
+      - Kind: 1
+        SourceText: 5
+        Number: 5
+      - Kind: 2
+        SourceText: "\u0422\u043E\u043B\u044C\u043A\u043E \u0443\u0447\u0435\u0431\u043D\u0430\u044F
+          \u043F\u043E\u043A\u0443\u043F\u043A\u0430; \u0437\u0430\u0442\u0435\u043C
+          \u043E\u0431\u044B\u0447\u043D\u044B\u0439 \u0430\u043B\u0433\u043E\u0440\u0438\u0442\u043C"
+        Number: 0
+  - Name: ChangeRequests
+    Purpose: 1
+    Columns:
+    - ID
+    - "\u0422\u0440\u0435\u0431\u043E\u0432\u0430\u043D\u0438\u0435 / \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0430"
+    - "\u0421\u0442\u0430\u0442\u0443\u0441"
+    - "\u041F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u0438\u0435"
+    KeyColumns:
+    - ID
+    Rows:
+    - Key: B07-A01
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-A01
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0413\u0430\u043B\u0430\u043A\u0442\u0438\u043A\u0430 L1, \u0441\u0435\u043A\u0442\u043E\u0440
+          1, 5 \u0441\u0438\u0441\u0442\u0435\u043C"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-A02
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-A02
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u0442\u0430\u0440\u0442\u043E\u0432\u0430\u044F \u043F\u043E\u0437\u0438\u0446\u0438\u044F
+          E01"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-A03
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-A03
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041A\u043E\u0440\u043F\u0443\u0441 L1 100%"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-A04
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-A04
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u0432\u0438\u0433\u0430\u0442\u0435\u043B\u044C L1 100%"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-A05
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-A05
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0411\u0430\u043A L1 \u043F\u0443\u0441\u0442\u043E\u0439"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-A06
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-A06
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041D\u0435\u0442 \u043E\u0440\u0443\u0436\u0438\u044F"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-A07
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-A07
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041D\u0435\u0442 \u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0445
+          \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u043E\u0432"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-A08
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-A08
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0412\u0430\u043B\u044E\u0442\u044B 0"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-A09
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-A09
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0418\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u044F
+          \u0442\u043E\u0440\u0433\u043E\u0432\u043B\u0438 \u0438 \u043C\u0438\u0441\u0441\u0438\u0439
+          L1"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-A10
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-A10
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0434\u0443\u043A\u0442\u0438\u0432\u043D\u044B\u0435
+          \u043A\u043E\u043D\u0444\u0438\u0433\u0438"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-B01
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-B01
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041D\u0430\u0447\u0438\u0441\u043B\u0435\u043D\u0438\u0435
+          E02"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-B02
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-B02
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041B\u0430\u0437\u0435\u0440 L1"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-B03
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-B03
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0412\u044B\u0434\u0430\u0447\u0430 \u043E\u0441\u0442\u0430\u043B\u044C\u043D\u043E\u0433\u043E
+          \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-B04
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-B04
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0423\u0447\u0435\u0431\u043D\u044B\u0435 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u0438 \u043D\u0430\u0433\u0440\u0430\u0434\u044B"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-B05
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-B05
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0426\u0435\u043D\u0430 \u043F\u0440\u043E\u0434\u043E\u0432\u043E\u043B\u044C\u0441\u0442\u0432\u0438\u044F
+          5"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-B06
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-B06
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0412\u043E\u0437\u0432\u0440\u0430\u0442 \u043E\u0431\u044B\u0447\u043D\u043E\u0439
+          \u0446\u0435\u043D\u044B"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-B07
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-B07
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u0430\u043C\u043E\u0441\u0442\u043E\u044F\u0442\u0435\u043B\u044C\u043D\u0430\u044F
+          \u0437\u0430\u043F\u0440\u0430\u0432\u043A\u0430"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-B08
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-B08
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u043E\u0441\u0442\u0430\u0442\u043E\u0447\u043D\u043E\u0441\u0442\u044C
+          \u0441\u0440\u0435\u0434\u0441\u0442\u0432"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-B09
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-B09
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0418\u0441\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u043F\u043E\u0432\u0442\u043E\u0440\u043D\u043E\u0435
+          \u043D\u0430\u0447\u0438\u0441\u043B\u0435\u043D\u0438\u0435"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-B10
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-B10
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u0435
+          \u0438 \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0430"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-C01
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-C01
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0413\u0430\u043B\u0430\u043A\u0442\u0438\u043A\u0430 L2"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-C02
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-C02
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041E\u0442\u043A\u0440\u044B\u0442\u0438\u0435 \u0441\u0435\u043A\u0442\u043E\u0440\u0430
+          2"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-C03
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-C03
+        Number: 0
+      - Kind: 2
+        SourceText: "10 \u0441\u0438\u0441\u0442\u0435\u043C"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-C04
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-C04
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041D\u0430\u0447\u0438\u0441\u043B\u0435\u043D\u0438\u0435
+          E08"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-C05
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-C05
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u043A\u043E\u0440\u043F\u0443\u0441"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-C06
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-C06
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u0435"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-C07
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-C07
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u0442\u043E\u043F\u043B\u0438\u0432\u043E
+          \u0438 \u0442\u043E\u0432\u0430\u0440\u044B"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-C08
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-C08
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u0432\u0430\u043B\u044E\u0442\u044B"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-C09
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-C09
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043D\u044F\u0442\u044C \u043E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u044F"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-C10
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-C10
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0418\u0441\u043A\u043B\u044E\u0447\u0438\u0442\u044C \u043F\u043E\u0432\u0442\u043E\u0440\u043D\u0443\u044E
+          \u043D\u0430\u0433\u0440\u0430\u0434\u0443"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-D01
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-D01
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u043E\u0441\u0442\u0430\u0432\u043A\u0430 \u043F\u0440\u0438
+          \u043D\u0443\u043B\u0435 \u043A\u0440\u0435\u0434\u0438\u0442\u043E\u0432"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-D02
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-D02
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u043E\u0441\u0442\u0430\u0432\u043A\u0430 \u043F\u0440\u0438
+          \u043F\u0443\u0441\u0442\u043E\u043C \u0431\u0430\u043A\u0435"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-D03
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-D03
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043A\u043E\u0440\u043E\u0441\u0442\u044C 50 \u043F\u0440\u0438
+          \u0441\u043B\u043E\u043C\u0430\u043D\u043D\u043E\u043C \u0434\u0432\u0438\u0433\u0430\u0442\u0435\u043B\u0435"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-D04
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-D04
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u043E\u0441\u0442\u0430\u0432\u043A\u0430 \u043F\u0440\u0438
+          \u0441\u043B\u043E\u043C\u0430\u043D\u043D\u043E\u043C \u0431\u0430\u043A\u0435"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-D05
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-D05
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041D\u0435\u0431\u043E\u0435\u0432\u044B\u0435 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u0431\u0435\u0437 \u043E\u0440\u0443\u0436\u0438\u044F"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-D06
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-D06
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u043E\u0441\u0442\u0430\u0432\u043A\u0430 \u0431\u0435\u0437
+          \u0440\u0430\u0434\u0430\u0440\u0430 \u0438 \u0441\u043A\u0430\u043D\u0435\u0440\u0430"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-D07
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-D07
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041E\u0441\u0432\u043E\u0431\u043E\u0436\u0434\u0435\u043D\u0438\u0435
+          \u0442\u0440\u044E\u043C\u0430"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-D08
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-D08
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0411\u0430\u0437\u043E\u0432\u044B\u0439 \u0434\u0432\u0438\u0433\u0430\u0442\u0435\u043B\u044C
+          \u0438 \u0431\u0430\u043A \u043F\u043E\u0441\u043B\u0435 \u0433\u0438\u0431\u0435\u043B\u0438"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-D09
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-D09
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0412\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+          \u043F\u0440\u0438 \u043E\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0438\u0438
+          \u043C\u0438\u0441\u0441\u0438\u0439"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+    - Key: B07-D10
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-D10
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041D\u0435\u0442 \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u043E\u0439
+          \u043A\u043E\u043C\u043F\u0435\u043D\u0441\u0430\u0446\u0438\u0438 \u043F\u043E\u0442\u0435\u0440\u044C"
+        Number: 0
+      - Kind: 2
+        SourceText: AUDIT_REQUIRED
+        Number: 0
+      - Kind: 2
+        SourceText: "GitHub + Unity; \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D\u043D\u044B\u0439
+          \u0434\u0435\u0444\u0435\u043A\u0442"
+        Number: 0
+  - Name: OpenIssues
+    Purpose: 1
+    Columns:
+    - ID
+    - "\u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430"
+    - "\u041F\u0440\u0438\u043E\u0440\u0438\u0442\u0435\u0442"
+    - "\u0421\u0442\u0430\u0442\u0443\u0441"
+    KeyColumns:
+    - ID
+    Rows:
+    - Key: B07-H01
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-H01
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u043E\u0441\u0442\u0430\u0442\u043E\u0447\u043D\u043E\u0441\u0442\u044C
+          E02 \u043F\u043E E01\u2013E08"
+        Number: 0
+      - Kind: 2
+        SourceText: P0
+        Number: 0
+      - Kind: 2
+        SourceText: OPEN
+        Number: 0
+    - Key: B07-H02
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-H02
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u043E\u0441\u0442\u0430\u0432\u043A\u0430 \u043F\u0440\u0438
+          \u043D\u0443\u043B\u0435\u0432\u043E\u043C \u0431\u0430\u043B\u0430\u043D\u0441\u0435"
+        Number: 0
+      - Kind: 2
+        SourceText: P0
+        Number: 0
+      - Kind: 2
+        SourceText: OPEN
+        Number: 0
+    - Key: B07-H03
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-H03
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041E\u0434\u043D\u043E\u043A\u0440\u0430\u0442\u043D\u043E\u0441\u0442\u044C
+          \u043D\u0430\u0433\u0440\u0430\u0434"
+        Number: 0
+      - Kind: 2
+        SourceText: P0
+        Number: 0
+      - Kind: 2
+        SourceText: OPEN
+        Number: 0
+    - Key: B07-H04
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-H04
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041C\u043E\u0431\u0438\u043B\u044C\u043D\u043E\u0441\u0442\u044C
+          \u043F\u043E\u0441\u043B\u0435 \u0433\u0438\u0431\u0435\u043B\u0438"
+        Number: 0
+      - Kind: 2
+        SourceText: P0
+        Number: 0
+      - Kind: 2
+        SourceText: OPEN
+        Number: 0
+    - Key: B07-H05
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-H05
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u043E\u0441\u0442\u0443\u043F\u043D\u043E\u0441\u0442\u044C
+          \u0438\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u044F
+          E08"
+        Number: 0
+      - Kind: 2
+        SourceText: P1
+        Number: 0
+      - Kind: 2
+        SourceText: OPEN
+        Number: 0
+    - Key: B07-H06
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-H06
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u043E\u0445\u043E\u0434\u043D\u043E\u0441\u0442\u044C
+          \u043C\u0430\u0440\u0448\u0440\u0443\u0442\u043E\u0432"
+        Number: 0
+      - Kind: 2
+        SourceText: P1
+        Number: 0
+      - Kind: 2
+        SourceText: OPEN
+        Number: 0
+    - Key: B07-H07
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-H07
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u043B\u0443\u0442\u0430"
+        Number: 0
+      - Kind: 2
+        SourceText: P1
+        Number: 0
+      - Kind: 2
+        SourceText: OPEN
+        Number: 0
+    - Key: B07-H08
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B07-H08
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u043E\u043A\u0440\u044B\u0442\u0438\u0435 \u043F\u0435\u0440\u0432\u043E\u0433\u043E
+          \u043C\u0435\u0441\u044F\u0446\u0430 70%"
+        Number: 0
+      - Kind: 2
+        SourceText: P1
+        Number: 0
+      - Kind: 2
+        SourceText: OPEN
+        Number: 0
+  - Name: References
+    Purpose: 1
+    Columns:
+    - "\u0418\u0441\u0442\u043E\u0447\u043D\u0438\u043A"
+    - "\u041D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    KeyColumns:
+    - "\u0418\u0441\u0442\u043E\u0447\u043D\u0438\u043A"
+    Rows:
+    - Key: STAR_FRONTIER_Block00_Assets_v1.00%2820261216-133418%29.xlsx
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: STAR_FRONTIER_Block00_Assets_v1.00(20261216-133418).xlsx
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0418\u0441\u0445\u043E\u0434\u043D\u044B\u0439 \u0444\u0430\u0439\u043B;
+          \u0442\u043E\u0447\u043D\u044B\u0435 ID \u0438 binding \u0442\u0440\u0435\u0431\u0443\u044E\u0442
+          \u0441\u0432\u0435\u0440\u043A\u0438"
+        Number: 0
+    - Key: STAR_FRONTIER_Block01_Assets_v1.00%286%29.xlsx
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: STAR_FRONTIER_Block01_Assets_v1.00(6).xlsx
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0418\u0441\u0445\u043E\u0434\u043D\u044B\u0439 \u0444\u0430\u0439\u043B;
+          \u0442\u043E\u0447\u043D\u044B\u0435 ID \u0438 binding \u0442\u0440\u0435\u0431\u0443\u044E\u0442
+          \u0441\u0432\u0435\u0440\u043A\u0438"
+        Number: 0
+    - Key: STAR_FRONTIER_Block02_Assets_v1.00%2810%29.xlsx
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: STAR_FRONTIER_Block02_Assets_v1.00(10).xlsx
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0418\u0441\u0445\u043E\u0434\u043D\u044B\u0439 \u0444\u0430\u0439\u043B;
+          \u0442\u043E\u0447\u043D\u044B\u0435 ID \u0438 binding \u0442\u0440\u0435\u0431\u0443\u044E\u0442
+          \u0441\u0432\u0435\u0440\u043A\u0438"
+        Number: 0
+    - Key: STAR_FRONTIER_Block03_Assets_v1.00%2810%29.xlsx
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: STAR_FRONTIER_Block03_Assets_v1.00(10).xlsx
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0418\u0441\u0445\u043E\u0434\u043D\u044B\u0439 \u0444\u0430\u0439\u043B;
+          \u0442\u043E\u0447\u043D\u044B\u0435 ID \u0438 binding \u0442\u0440\u0435\u0431\u0443\u044E\u0442
+          \u0441\u0432\u0435\u0440\u043A\u0438"
+        Number: 0
+    - Key: STAR_FRONTIER_Block04_Assets_v1.00%286%29.xlsx
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: STAR_FRONTIER_Block04_Assets_v1.00(6).xlsx
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0418\u0441\u0445\u043E\u0434\u043D\u044B\u0439 \u0444\u0430\u0439\u043B;
+          \u0442\u043E\u0447\u043D\u044B\u0435 ID \u0438 binding \u0442\u0440\u0435\u0431\u0443\u044E\u0442
+          \u0441\u0432\u0435\u0440\u043A\u0438"
+        Number: 0
+    - Key: STAR_FRONTIER_Block05_Assets_v1.00%284%29.xlsx
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: STAR_FRONTIER_Block05_Assets_v1.00(4).xlsx
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0418\u0441\u0445\u043E\u0434\u043D\u044B\u0439 \u0444\u0430\u0439\u043B;
+          \u0442\u043E\u0447\u043D\u044B\u0435 ID \u0438 binding \u0442\u0440\u0435\u0431\u0443\u044E\u0442
+          \u0441\u0432\u0435\u0440\u043A\u0438"
+        Number: 0
+    - Key: STAR_FRONTIER_Block06_Assets_v1.00%281%29.xlsx
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: STAR_FRONTIER_Block06_Assets_v1.00(1).xlsx
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0418\u0441\u0445\u043E\u0434\u043D\u044B\u0439 \u0444\u0430\u0439\u043B;
+          \u0442\u043E\u0447\u043D\u044B\u0435 ID \u0438 binding \u0442\u0440\u0435\u0431\u0443\u044E\u0442
+          \u0441\u0432\u0435\u0440\u043A\u0438"
+        Number: 0
+  - Name: Validation
+    Purpose: 1
+    Columns:
+    - "\u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430"
+    - "\u041E\u0436\u0438\u0434\u0430\u0435\u043C\u044B\u0439 \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442"
+    - "\u0421\u0442\u0430\u0442\u0443\u0441"
+    KeyColumns:
+    - "\u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430"
+    Rows:
+    - Key: E02
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: E02
+        Number: 0
+      - Kind: 1
+        SourceText: 232
+        Number: 232
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: E08
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: E08
+        Number: 0
+      - Kind: 1
+        SourceText: 2213
+        Number: 2213
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: '%D0%9D%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%B8%D0%B3%D1%80%D0%B0'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041D\u043E\u0432\u0430\u044F \u0438\u0433\u0440\u0430"
+        Number: 0
+      - Kind: 2
+        SourceText: "0 \u0432\u0430\u043B\u044E\u0442, \u043F\u0443\u0441\u0442\u043E\u0439
+          \u0431\u0430\u043A"
+        Number: 0
+      - Kind: 2
+        SourceText: "Unity \u043D\u0435 \u043F\u0440\u043E\u0432\u0435\u0440\u0435\u043D\u043E"
+        Number: 0
+    - Key: '%D0%A1%D0%BE%D1%85%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u0438\u0435"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041D\u0435\u0442 \u043F\u043E\u0432\u0442\u043E\u0440\u043D\u044B\u0445
+          \u043D\u0430\u0447\u0438\u0441\u043B\u0435\u043D\u0438\u0439"
+        Number: 0
+      - Kind: 2
+        SourceText: "Unity \u043D\u0435 \u043F\u0440\u043E\u0432\u0435\u0440\u0435\u043D\u043E"
+        Number: 0
+    - Key: '%D0%9F%D0%BE%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D0%B5%2070%25'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041F\u043E\u043A\u0440\u044B\u0442\u0438\u0435 70%"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0435\u0440\u0432\u044B\u0439 \u043C\u0435\u0441\u044F\u0446
+          \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043D"
+        Number: 0
+      - Kind: 2
+        SourceText: OPEN
+        Number: 0

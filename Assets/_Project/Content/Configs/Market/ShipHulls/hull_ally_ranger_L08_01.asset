@@ -13,18 +13,26 @@ MonoBehaviour:
   m_Name: hull_ally_ranger_L08_01
   m_EditorClassIdentifier: 
   id: hull_ally_ranger_L08_01
-  displayName: "Корпус «Гелиос»"
-  description: "Манёвренный корпус для тех, кто прокладывает путь через неизведанные системы. Продуманная компоновка оставляет место для добычи и дальних экспедиций."
+  displayName: "\u041A\u043E\u0440\u043F\u0443\u0441 \xAB\u0413\u0435\u043B\u0438\u043E\u0441\xBB"
+  description: "\u041C\u0430\u043D\u0451\u0432\u0440\u0435\u043D\u043D\u044B\u0439
+    \u043A\u043E\u0440\u043F\u0443\u0441 \u0434\u043B\u044F \u0442\u0435\u0445, \u043A\u0442\u043E
+    \u043F\u0440\u043E\u043A\u043B\u0430\u0434\u044B\u0432\u0430\u0435\u0442 \u043F\u0443\u0442\u044C
+    \u0447\u0435\u0440\u0435\u0437 \u043D\u0435\u0438\u0437\u0432\u0435\u0434\u0430\u043D\u043D\u044B\u0435
+    \u0441\u0438\u0441\u0442\u0435\u043C\u044B. \u041F\u0440\u043E\u0434\u0443\u043C\u0430\u043D\u043D\u0430\u044F
+    \u043A\u043E\u043C\u043F\u043E\u043D\u043E\u0432\u043A\u0430 \u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u0442
+    \u043C\u0435\u0441\u0442\u043E \u0434\u043B\u044F \u0434\u043E\u0431\u044B\u0447\u0438
+    \u0438 \u0434\u0430\u043B\u044C\u043D\u0438\u0445 \u044D\u043A\u0441\u043F\u0435\u0434\u0438\u0446\u0438\u0439."
   icon: {fileID: 21300000, guid: f2b0c01d0dd3b409b9243d97f94b9fc0, type: 3}
-  Hull: {fileID: 11400000, guid: 5de2d9fbc07ad4479bb5a674aac43dcd, type: 2}
   Level: 8
-  MaximumHullMin: 233
-  MaximumHullMax: 269
-  CargoCapacityMin: 148
-  CargoCapacityMax: 156
-  WeaponSlotCount: 4
-  AvailableComponentSlots: 127
+  Hull: {fileID: 11400000, guid: 5de2d9fbc07ad4479bb5a674aac43dcd, type: 2}
+  EnemyHull: {fileID: 0}
   AccelerationMin: 7.05
   AccelerationMax: 7.55
-  TurnRadius: 300
+  TurnRadius: 370
   VisualSize: 34
+  WeaponSlotCount: 4
+  AvailableComponentSlots: 127
+  MaximumHullMin: 3705
+  MaximumHullMax: 4208
+  CargoCapacityMin: 402
+  CargoCapacityMax: 410

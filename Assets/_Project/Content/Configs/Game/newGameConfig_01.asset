@@ -27,9 +27,10 @@ MonoBehaviour:
   StartShipPosition: {x: 0, y: -950, z: 0}
   StartCredit: 0
   StartDiamonds: 10
+  ShipRecoveryDiamondCost: 5
   OpeningSystem: {fileID: 11400000, guid: a7beacc0c21ab4a2c956364c433009e6, type: 2}
   RangerShipReward: {fileID: 11400000, guid: 5dfc6e7f0a15f4520a96d260b9959f4d, type: 2}
-  RangerWeaponReward: {fileID: 11400000, guid: 226297a7a730a45bbad58c3632ef90d2, type: 2}
+  RangerWeaponReward: {fileID: 11400000, guid: c45f50e1ea5e64ac3a166420de19b2a5, type: 2}
   RangerCreditReward: 2000
   FirstDeliveryPlanet: {fileID: 11400000, guid: a1a5f80c365d74738ab8b877e28459f0, type: 2}
   FirstDeliveryCargo: {fileID: 11400000, guid: 1ad3f906422f1487db63326c84bb636d, type: 2}
@@ -39,7 +40,7 @@ MonoBehaviour:
   TradeRoute: {fileID: 11400000, guid: d8140bee0c8db44c08f3a5d883fcc0e9, type: 2}
   TradeCommodity: {fileID: 11400000, guid: 03007b53fda4544a8ad4c6fcfeaa20a7, type: 2}
   TrainingReconTemplate: {fileID: 11400000, guid: 37d8d274dc80f40f188325ea7542bb94, type: 2}
-  TrainingTrophyWeapon: {fileID: 11400000, guid: 226297a7a730a45bbad58c3632ef90d2, type: 2}
+  TrainingTrophyWeapon: {fileID: 11400000, guid: c45f50e1ea5e64ac3a166420de19b2a5, type: 2}
   SecondSectorGateway: {fileID: 11400000, guid: 4a416ce557c9241479dde3512a0f7e9c, type: 2}
   TrainingDroneHull: 45
   TrainingDroneShield: 12

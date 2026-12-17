@@ -1,0 +1,5350 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8cd78012356443491b06703f462974f, type: 3}
+  m_Name: block05_mission_balance_01
+  m_EditorClassIdentifier: Data::ProductiveBalanceBlockConfig
+  id: block05_mission_balance_01
+  displayName: "\u0411\u043B\u043E\u043A 05 \u2014 \u041C\u0438\u0441\u0441\u0438\u0438"
+  description: 
+  icon: {fileID: 0}
+  Block: 5
+  SourceVersion: v1.77 RC1
+  SourceHash: yyxFtorz3zEkR0maJIU+6PU0BjSUMb03A2xcvdu5J2o=
+  RuntimeTarget: {fileID: 11400000, guid: d240ea1427a04a49b9361ee36880b198, type: 2}
+  Tables:
+  - Name: "B05 \u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Purpose: 0
+    Columns:
+    - "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440"
+    - "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    - "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    - "\u0421\u0442\u0430\u0442\u0443\u0441 / \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    KeyColumns:
+    - "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440"
+    Rows:
+    - Key: Delivery
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Delivery
+        Number: 0
+      - Kind: 1
+        SourceText: 0.8
+        Number: 0.8
+      - Kind: 2
+        SourceText: "\xD7"
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: Recon
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Recon
+        Number: 0
+      - Kind: 1
+        SourceText: 0.88
+        Number: 0.88
+      - Kind: 2
+        SourceText: "\xD7"
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: Defense
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Defense
+        Number: 0
+      - Kind: 1
+        SourceText: 1.33
+        Number: 1.33
+      - Kind: 2
+        SourceText: "\xD7"
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: Liberation
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Liberation
+        Number: 0
+      - Kind: 1
+        SourceText: 1.33
+        Number: 1.33
+      - Kind: 2
+        SourceText: "\xD7"
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: RouteOpen
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: RouteOpen
+        Number: 0
+      - Kind: 1
+        SourceText: 1.15
+        Number: 1.15
+      - Kind: 2
+        SourceText: "\xD7"
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: RouteUpgrade
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: RouteUpgrade
+        Number: 0
+      - Kind: 1
+        SourceText: 1.1
+        Number: 1.1
+      - Kind: 2
+        SourceText: "\xD7"
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: VIP%20missions%2Fcombat
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: VIP missions/combat
+        Number: 0
+      - Kind: 1
+        SourceText: 1.6
+        Number: 1.6
+      - Kind: 2
+        SourceText: "\xD7"
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: VIP%20routes
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: VIP routes
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: "\xD7"
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: Research%20reward
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Research reward
+        Number: 0
+      - Kind: 1
+        SourceText: 0.02
+        Number: 0.02
+      - Kind: 2
+        SourceText: "\u0434\u043E\u043B\u044F/\u0443\u0440\u043E\u0432\u0435\u043D\u044C"
+        Number: 0
+      - Kind: 2
+        SourceText: Delivery/Recon
+        Number: 0
+    - Key: Research%20cap
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Research cap
+        Number: 0
+      - Kind: 1
+        SourceText: 0.2
+        Number: 0.2
+      - Kind: 2
+        SourceText: "\u0434\u043E\u043B\u044F"
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: Defense%20loot
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Defense loot
+        Number: 0
+      - Kind: 1
+        SourceText: 0.2
+        Number: 0.2
+      - Kind: 2
+        SourceText: "\u0434\u043E\u043B\u044F"
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: Liberation%20loot
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Liberation loot
+        Number: 0
+      - Kind: 1
+        SourceText: 0.5
+        Number: 0.5
+      - Kind: 2
+        SourceText: "\u0434\u043E\u043B\u044F"
+        Number: 0
+      - Kind: 2
+        SourceText: RC
+        Number: 0
+    - Key: Overlap
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Overlap
+        Number: 0
+      - Kind: 1
+        SourceText: 0.25
+        Number: 0.25
+      - Kind: 2
+        SourceText: "\u0434\u043E\u043B\u044F"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u043E\u043F\u0443\u0449\u0435\u043D\u0438\u0435"
+        Number: 0
+    - Key: Execution
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Execution
+        Number: 0
+      - Kind: 1
+        SourceText: 15
+        Number: 15
+      - Kind: 2
+        SourceText: "\u043C\u0438\u043D"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u043E\u043F\u0443\u0449\u0435\u043D\u0438\u0435"
+        Number: 0
+    - Key: Cycle
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Cycle
+        Number: 0
+      - Kind: 1
+        SourceText: 20
+        Number: 20
+      - Kind: 2
+        SourceText: "\u043C\u0438\u043D"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u043E\u043F\u0443\u0449\u0435\u043D\u0438\u0435"
+        Number: 0
+    - Key: Success
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Success
+        Number: 0
+      - Kind: 1
+        SourceText: 0.95
+        Number: 0.95
+      - Kind: 2
+        SourceText: "\u0434\u043E\u043B\u044F"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u043E\u043F\u0443\u0449\u0435\u043D\u0438\u0435"
+        Number: 0
+    - Key: Eligibility
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Eligibility
+        Number: 0
+      - Kind: 1
+        SourceText: 0.65
+        Number: 0.65
+      - Kind: 2
+        SourceText: "\u0434\u043E\u043B\u044F"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u043E\u043F\u0443\u0449\u0435\u043D\u0438\u0435"
+        Number: 0
+    - Key: Offers
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Offers
+        Number: 0
+      - Kind: 1
+        SourceText: 3
+        Number: 3
+      - Kind: 2
+        SourceText: "\u0437\u0430 \u0434\u0435\u043D\u044C"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u043E\u043F\u0443\u0449\u0435\u043D\u0438\u0435"
+        Number: 0
+    - Key: Campaign
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Campaign
+        Number: 0
+      - Kind: 1
+        SourceText: 150
+        Number: 150
+      - Kind: 2
+        SourceText: "\u0447"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0413\u043E\u0440\u0438\u0437\u043E\u043D\u0442"
+        Number: 0
+    - Key: Days
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Days
+        Number: 0
+      - Kind: 1
+        SourceText: 100
+        Number: 100
+      - Kind: 2
+        SourceText: "\u0434\u043D\u0438"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0413\u043E\u0440\u0438\u0437\u043E\u043D\u0442"
+        Number: 0
+    - Key: Development
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Development
+        Number: 0
+      - Kind: 1
+        SourceText: 1044860.4
+        Number: 1044860.4
+      - Kind: 2
+        SourceText: "\u043A\u0440"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0411\u044E\u0434\u0436\u0435\u0442 \u043F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0435\u0439
+          \u043C\u043E\u0434\u0435\u043B\u0438"
+        Number: 0
+    - Key: Previous%20mission%20factor
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Previous mission factor
+        Number: 0
+      - Kind: 1
+        SourceText: 0.75412
+        Number: 0.75412
+      - Kind: 2
+        SourceText: "\xD7"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0411\u0430\u0437\u0430 \u0447\u0443\u0432\u0441\u0442\u0432\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u0438"
+        Number: 0
+    - Key: Cargo%20base
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Cargo base
+        Number: 0
+      - Kind: 1
+        SourceText: 0.85
+        Number: 0.85
+      - Kind: 2
+        SourceText: "\xD7"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041A\u0430\u043D\u0434\u0438\u0434\u0430\u0442"
+        Number: 0
+    - Key: Cargo%20slope
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Cargo slope
+        Number: 0
+      - Kind: 1
+        SourceText: 0.5
+        Number: 0.5
+      - Kind: 2
+        SourceText: "\xD7"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041D\u0430 \u0434\u043E\u043B\u044E \u0433\u0440\u0443\u0437\u0430
+          0\u20131"
+        Number: 0
+  - Name: "B05 \u041D\u0430\u0433\u0440\u0430\u0434\u044B"
+    Purpose: 0
+    Columns:
+    - "\u0423\u0440\u043E\u0432\u0435\u043D\u044C"
+    - B04 mission
+    - B04 exploration
+    - B04 kill
+    - Delivery
+    - Recon
+    - Defense / NPC
+    - Liberation / NPC
+    - RouteOpen
+    - RouteUpgrade
+    KeyColumns:
+    - "\u0423\u0440\u043E\u0432\u0435\u043D\u044C"
+    Rows:
+    - Key: 1
+      Target: {fileID: 0}
+      Values:
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 779
+        Number: 779
+      - Kind: 1
+        SourceText: 1115
+        Number: 1115
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 623
+        Number: 623
+      - Kind: 1
+        SourceText: 686
+        Number: 686
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 1282
+        Number: 1282
+      - Kind: 1
+        SourceText: 1227
+        Number: 1227
+    - Key: 2
+      Target: {fileID: 0}
+      Values:
+      - Kind: 1
+        SourceText: 2
+        Number: 2
+      - Kind: 1
+        SourceText: 1265
+        Number: 1265
+      - Kind: 1
+        SourceText: 1811
+        Number: 1811
+      - Kind: 1
+        SourceText: 57
+        Number: 57
+      - Kind: 1
+        SourceText: 1012
+        Number: 1012
+      - Kind: 1
+        SourceText: 1113
+        Number: 1113
+      - Kind: 1
+        SourceText: 76
+        Number: 76
+      - Kind: 1
+        SourceText: 76
+        Number: 76
+      - Kind: 1
+        SourceText: 2083
+        Number: 2083
+      - Kind: 1
+        SourceText: 1992
+        Number: 1992
+    - Key: 3
+      Target: {fileID: 0}
+      Values:
+      - Kind: 1
+        SourceText: 3
+        Number: 3
+      - Kind: 1
+        SourceText: 1681
+        Number: 1681
+      - Kind: 1
+        SourceText: 2406
+        Number: 2406
+      - Kind: 1
+        SourceText: 76
+        Number: 76
+      - Kind: 1
+        SourceText: 1345
+        Number: 1345
+      - Kind: 1
+        SourceText: 1479
+        Number: 1479
+      - Kind: 1
+        SourceText: 101
+        Number: 101
+      - Kind: 1
+        SourceText: 101
+        Number: 101
+      - Kind: 1
+        SourceText: 2767
+        Number: 2767
+      - Kind: 1
+        SourceText: 2647
+        Number: 2647
+    - Key: 4
+      Target: {fileID: 0}
+      Values:
+      - Kind: 1
+        SourceText: 4
+        Number: 4
+      - Kind: 1
+        SourceText: 2056
+        Number: 2056
+      - Kind: 1
+        SourceText: 2943
+        Number: 2943
+      - Kind: 1
+        SourceText: 92
+        Number: 92
+      - Kind: 1
+        SourceText: 1645
+        Number: 1645
+      - Kind: 1
+        SourceText: 1809
+        Number: 1809
+      - Kind: 1
+        SourceText: 122
+        Number: 122
+      - Kind: 1
+        SourceText: 122
+        Number: 122
+      - Kind: 1
+        SourceText: 3384
+        Number: 3384
+      - Kind: 1
+        SourceText: 3237
+        Number: 3237
+    - Key: 5
+      Target: {fileID: 0}
+      Values:
+      - Kind: 1
+        SourceText: 5
+        Number: 5
+      - Kind: 1
+        SourceText: 2403
+        Number: 2403
+      - Kind: 1
+        SourceText: 3440
+        Number: 3440
+      - Kind: 1
+        SourceText: 108
+        Number: 108
+      - Kind: 1
+        SourceText: 1922
+        Number: 1922
+      - Kind: 1
+        SourceText: 2115
+        Number: 2115
+      - Kind: 1
+        SourceText: 144
+        Number: 144
+      - Kind: 1
+        SourceText: 144
+        Number: 144
+      - Kind: 1
+        SourceText: 3956
+        Number: 3956
+      - Kind: 1
+        SourceText: 3784
+        Number: 3784
+    - Key: 6
+      Target: {fileID: 0}
+      Values:
+      - Kind: 1
+        SourceText: 6
+        Number: 6
+      - Kind: 1
+        SourceText: 2731
+        Number: 2731
+      - Kind: 1
+        SourceText: 3908
+        Number: 3908
+      - Kind: 1
+        SourceText: 123
+        Number: 123
+      - Kind: 1
+        SourceText: 2185
+        Number: 2185
+      - Kind: 1
+        SourceText: 2403
+        Number: 2403
+      - Kind: 1
+        SourceText: 164
+        Number: 164
+      - Kind: 1
+        SourceText: 164
+        Number: 164
+      - Kind: 1
+        SourceText: 4494
+        Number: 4494
+      - Kind: 1
+        SourceText: 4299
+        Number: 4299
+    - Key: 7
+      Target: {fileID: 0}
+      Values:
+      - Kind: 1
+        SourceText: 7
+        Number: 7
+      - Kind: 1
+        SourceText: 3042
+        Number: 3042
+      - Kind: 1
+        SourceText: 4354
+        Number: 4354
+      - Kind: 1
+        SourceText: 137
+        Number: 137
+      - Kind: 1
+        SourceText: 2434
+        Number: 2434
+      - Kind: 1
+        SourceText: 2677
+        Number: 2677
+      - Kind: 1
+        SourceText: 182
+        Number: 182
+      - Kind: 1
+        SourceText: 182
+        Number: 182
+      - Kind: 1
+        SourceText: 5007
+        Number: 5007
+      - Kind: 1
+        SourceText: 4789
+        Number: 4789
+    - Key: 8
+      Target: {fileID: 0}
+      Values:
+      - Kind: 1
+        SourceText: 8
+        Number: 8
+      - Kind: 1
+        SourceText: 3340
+        Number: 3340
+      - Kind: 1
+        SourceText: 4780
+        Number: 4780
+      - Kind: 1
+        SourceText: 150
+        Number: 150
+      - Kind: 1
+        SourceText: 2672
+        Number: 2672
+      - Kind: 1
+        SourceText: 2939
+        Number: 2939
+      - Kind: 1
+        SourceText: 200
+        Number: 200
+      - Kind: 1
+        SourceText: 200
+        Number: 200
+      - Kind: 1
+        SourceText: 5497
+        Number: 5497
+      - Kind: 1
+        SourceText: 5258
+        Number: 5258
+    - Key: 9
+      Target: {fileID: 0}
+      Values:
+      - Kind: 1
+        SourceText: 9
+        Number: 9
+      - Kind: 1
+        SourceText: 3627
+        Number: 3627
+      - Kind: 1
+        SourceText: 5191
+        Number: 5191
+      - Kind: 1
+        SourceText: 163
+        Number: 163
+      - Kind: 1
+        SourceText: 2902
+        Number: 2902
+      - Kind: 1
+        SourceText: 3192
+        Number: 3192
+      - Kind: 1
+        SourceText: 217
+        Number: 217
+      - Kind: 1
+        SourceText: 217
+        Number: 217
+      - Kind: 1
+        SourceText: 5970
+        Number: 5970
+      - Kind: 1
+        SourceText: 5710
+        Number: 5710
+    - Key: 10
+      Target: {fileID: 0}
+      Values:
+      - Kind: 1
+        SourceText: 10
+        Number: 10
+      - Kind: 1
+        SourceText: 3904
+        Number: 3904
+      - Kind: 1
+        SourceText: 5588
+        Number: 5588
+      - Kind: 1
+        SourceText: 175
+        Number: 175
+      - Kind: 1
+        SourceText: 3123
+        Number: 3123
+      - Kind: 1
+        SourceText: 3436
+        Number: 3436
+      - Kind: 1
+        SourceText: 233
+        Number: 233
+      - Kind: 1
+        SourceText: 233
+        Number: 233
+      - Kind: 1
+        SourceText: 6426
+        Number: 6426
+      - Kind: 1
+        SourceText: 6147
+        Number: 6147
+  - Name: "B05 \u0418\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u044F"
+    Purpose: 0
+    Columns:
+    - ID
+    - "\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u0435"
+    - "\u041C\u0430\u043A\u0441."
+    - "\u0421\u0442\u0430\u0440\u0442"
+    - "\u042D\u0444\u0444\u0435\u043A\u0442 RC"
+    - "\u0421\u0442\u0430\u0442\u0443\u0441"
+    KeyColumns:
+    - ID
+    Rows:
+    - Key: 93
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: 93
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0420\u0430\u0437\u043D\u043E\u043E\u0431\u0440\u0430\u0437\u0438\u0435
+          \u043C\u0438\u0441\u0441\u0438\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 7
+        Number: 7
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 2
+        SourceText: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+          \u0442\u0438\u043F\u043E\u0432"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C / \u0432\u0440\u0435\u043C\u044F
+          \u2014 B06"
+        Number: 0
+    - Key: 94
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: 94
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 10
+        Number: 10
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0423\u0432\u0435\u043B\u0438\u0447\u0435\u043D\u0438\u0435
+          \u0447\u0438\u0441\u043B\u0430 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C / \u0432\u0440\u0435\u043C\u044F
+          \u2014 B06"
+        Number: 0
+    - Key: 95
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: 95
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+          \u043C\u0438\u0441\u0441\u0438\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 10
+        Number: 10
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u043E \u221250% \u0432\u0440\u0435\u043C\u0435\u043D\u0438
+          \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C / \u0432\u0440\u0435\u043C\u044F
+          \u2014 B06"
+        Number: 0
+    - Key: 96
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: 96
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0430\u0440\u0430\u043B\u043B\u0435\u043B\u044C\u043D\u044B\u0435
+          \u043C\u0438\u0441\u0441\u0438\u0438"
+        Number: 0
+      - Kind: 1
+        SourceText: 10
+        Number: 10
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0420\u043E\u0441\u0442 \u0447\u0438\u0441\u043B\u0430 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u043C\u0438\u0441\u0441\u0438\u0439"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C / \u0432\u0440\u0435\u043C\u044F
+          \u2014 B06"
+        Number: 0
+    - Key: 97
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: 97
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0412\u043E\u0437\u043D\u0430\u0433\u0440\u0430\u0436\u0434\u0435\u043D\u0438\u0435"
+        Number: 0
+      - Kind: 1
+        SourceText: 10
+        Number: 10
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 2
+        SourceText: "+2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E +20%"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C / \u0432\u0440\u0435\u043C\u044F
+          \u2014 B06"
+        Number: 0
+    - Key: 98
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: 98
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0413\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u044F \u043C\u0438\u0441\u0441\u0438\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 10
+        Number: 10
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+          \u0433\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u0438"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C / \u0432\u0440\u0435\u043C\u044F
+          \u2014 B06"
+        Number: 0
+    - Key: 99
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: 99
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0410\u0432\u0430\u043D\u0441\u043E\u0432\u0430\u044F \u043E\u043F\u043B\u0430\u0442\u0430"
+        Number: 0
+      - Kind: 1
+        SourceText: 10
+        Number: 10
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u043E 50% \u0430\u0432\u0430\u043D\u0441\u043E\u043C"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C / \u0432\u0440\u0435\u043C\u044F
+          \u2014 B06"
+        Number: 0
+    - Key: 100
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: 100
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0413\u0430\u043B\u0430\u043A\u0442\u0438\u0447\u0435\u0441\u043A\u0430\u044F
+          \u0434\u043E\u0441\u043A\u0430 \u0437\u0430\u0434\u0430\u043D\u0438\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 10
+        Number: 10
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u043E \u221250% \u0432\u0440\u0435\u043C\u0435\u043D\u0438
+          \u043F\u043E\u0438\u0441\u043A\u0430"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C / \u0432\u0440\u0435\u043C\u044F
+          \u2014 B06"
+        Number: 0
+  - Name: "B05 \u0410\u0441\u0441\u0435\u0442\u044B"
+    Purpose: 1
+    Columns:
+    - "\u0422\u0438\u043F \u043A\u043E\u043D\u0444\u0438\u0433\u0430"
+    - "\u041D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    - "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B / \u0438\u0441\u0442\u043E\u0447\u043D\u0438\u043A"
+    - Binding
+    KeyColumns:
+    - "\u0422\u0438\u043F \u043A\u043E\u043D\u0444\u0438\u0433\u0430"
+    - "\u041D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Rows:
+    - Key: DeliveryMissionTemplateConfig|%D0%94%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%BA%D0%B0
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: DeliveryMissionTemplateConfig
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u043E\u0441\u0442\u0430\u0432\u043A\u0430"
+        Number: 0
+      - Kind: 2
+        SourceText: "B05 \u041D\u0430\u0433\u0440\u0430\u0434\u044B; \u0432\u0440\u0435\u043C\u044F
+          \u0438 \u0433\u0440\u0443\u0437"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u043F\u043E\u043B\u044F"
+        Number: 0
+    - Key: ReconMissionTemplateConfig|%D0%A0%D0%B0%D0%B7%D0%B2%D0%B5%D0%B4%D0%BA%D0%B0
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: ReconMissionTemplateConfig
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0420\u0430\u0437\u0432\u0435\u0434\u043A\u0430"
+        Number: 0
+      - Kind: 2
+        SourceText: "B05 \u041D\u0430\u0433\u0440\u0430\u0434\u044B; \u0441\u043B\u043E\u0436\u043D\u043E\u0441\u0442\u044C"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u043F\u043E\u043B\u044F"
+        Number: 0
+    - Key: MissionGameplayConfig|%D0%97%D0%B0%D1%89%D0%B8%D1%82%D0%B0%20%2F%20%D0%BE%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: MissionGameplayConfig
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0417\u0430\u0449\u0438\u0442\u0430 / \u043E\u0441\u0432\u043E\u0431\u043E\u0436\u0434\u0435\u043D\u0438\u0435"
+        Number: 0
+      - Kind: 2
+        SourceText: "B05 \u041D\u0430\u0433\u0440\u0430\u0434\u044B; \u043B\u0438\u0447\u043D\u044B\u0435
+          NPC"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u043F\u043E\u043B\u044F"
+        Number: 0
+    - Key: RouteMissionTemplateConfig|%D0%9E%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D0%B5
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: RouteMissionTemplateConfig
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041E\u0442\u043A\u0440\u044B\u0442\u0438\u0435"
+        Number: 0
+      - Kind: 2
+        SourceText: RouteOpen
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u044D\u043A\u0437\u0435\u043C\u043F\u043B\u044F\u0440"
+        Number: 0
+    - Key: RouteMissionTemplateConfig|%D0%A3%D0%BB%D1%83%D1%87%D1%88%D0%B5%D0%BD%D0%B8%D0%B5
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: RouteMissionTemplateConfig
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0423\u043B\u0443\u0447\u0448\u0435\u043D\u0438\u0435"
+        Number: 0
+      - Kind: 2
+        SourceText: RouteUpgrade
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u044D\u043A\u0437\u0435\u043C\u043F\u043B\u044F\u0440"
+        Number: 0
+    - Key: MissionPoolConfig|%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D1%8F
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: MissionPoolConfig
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0413\u0435\u043D\u0435\u0440\u0430\u0446\u0438\u044F"
+        Number: 0
+      - Kind: 2
+        SourceText: Offers / Eligibility
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u044D\u043A\u0437\u0435\u043C\u043F\u043B\u044F\u0440\u044B"
+        Number: 0
+    - Key: PlanetMissionOfferEntryConfig|%D0%9F%D1%80%D0%B5%D0%B4%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: PlanetMissionOfferEntryConfig
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0418\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u044F
+          / \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E\u0441\u0442\u044C"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u044D\u043A\u0437\u0435\u043C\u043F\u043B\u044F\u0440\u044B"
+        Number: 0
+  - Name: "B05 \u0422\u0435\u0445\u0437\u0430\u0434\u0430\u0447\u0438"
+    Purpose: 1
+    Columns:
+    - ID
+    - "\u0422\u0440\u0435\u0431\u043E\u0432\u0430\u043D\u0438\u0435"
+    - "\u041F\u0440\u0438\u043E\u0440\u0438\u0442\u0435\u0442"
+    - "\u0421\u0442\u0430\u0442\u0443\u0441"
+    KeyColumns:
+    - ID
+    Rows:
+    - Key: B05-T01
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B05-T01
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041C\u0430\u0441\u0448\u0442\u0430\u0431\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435
+          \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0438 \u043F\u043E \u0440\u0430\u0441\u0441\u0442\u043E\u044F\u043D\u0438\u044E
+          \u0438 \u0433\u0440\u0443\u0437\u0443"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0412\u044B\u0441\u043E\u043A\u0438\u0439"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0440\u0435\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044E"
+        Number: 0
+    - Key: B05-T02
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B05-T02
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041C\u0430\u0441\u0448\u0442\u0430\u0431\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435
+          \u0440\u0430\u0437\u0432\u0435\u0434\u043A\u0438 \u043F\u043E \u0441\u043B\u043E\u0436\u043D\u043E\u0441\u0442\u0438"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0412\u044B\u0441\u043E\u043A\u0438\u0439"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0440\u0435\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044E"
+        Number: 0
+    - Key: B05-T03
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B05-T03
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u044B\u0435 \u0432\u044B\u043F\u043B\u0430\u0442\u044B
+          \u043F\u043E \u0443\u0440\u043E\u0432\u043D\u044E \u043B\u0438\u0447\u043D\u043E
+          \u0443\u043D\u0438\u0447\u0442\u043E\u0436\u0435\u043D\u043D\u044B\u0445
+          NPC"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0412\u044B\u0441\u043E\u043A\u0438\u0439"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0440\u0435\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044E"
+        Number: 0
+    - Key: B05-T04
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B05-T04
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0420\u0430\u0437\u0434\u0435\u043B\u044C\u043D\u044B\u0435
+          \u043D\u0430\u0433\u0440\u0430\u0434\u044B \u043E\u0442\u043A\u0440\u044B\u0442\u0438\u044F
+          \u0438 \u0443\u043B\u0443\u0447\u0448\u0435\u043D\u0438\u044F \u043C\u0430\u0440\u0448\u0440\u0443\u0442\u043E\u0432"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0412\u044B\u0441\u043E\u043A\u0438\u0439"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0440\u0435\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044E"
+        Number: 0
+    - Key: B05-T05
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B05-T05
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0412\u043B\u0438\u044F\u043D\u0438\u0435 \u0438\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u0439
+          \u043D\u0430 \u0433\u0435\u043D\u0435\u0440\u0430\u0446\u0438\u044E"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0412\u044B\u0441\u043E\u043A\u0438\u0439"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0440\u0435\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044E"
+        Number: 0
+    - Key: B05-T06
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B05-T06
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0430\u0440\u0430\u043B\u043B\u0435\u043B\u044C\u043D\u044B\u0435
+          \u0437\u0430\u0434\u0430\u043D\u0438\u044F"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0412\u044B\u0441\u043E\u043A\u0438\u0439"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0440\u0435\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044E"
+        Number: 0
+    - Key: B05-T07
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B05-T07
+        Number: 0
+      - Kind: 2
+        SourceText: "VIP \u043F\u0440\u0438 \u043D\u0430\u0447\u0438\u0441\u043B\u0435\u043D\u0438\u0438"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0412\u044B\u0441\u043E\u043A\u0438\u0439"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0440\u0435\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044E"
+        Number: 0
+    - Key: B05-T08
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B05-T08
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0410\u0432\u0430\u043D\u0441\u043E\u0432\u0430\u044F \u043E\u043F\u043B\u0430\u0442\u0430"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u0440\u0435\u0434\u043D\u0438\u0439"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0440\u0435\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044E"
+        Number: 0
+    - Key: B05-T09
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B05-T09
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0413\u0430\u043B\u0430\u043A\u0442\u0438\u0447\u0435\u0441\u043A\u0430\u044F
+          \u0434\u043E\u0441\u043A\u0430"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u0440\u0435\u0434\u043D\u0438\u0439"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0440\u0435\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044E"
+        Number: 0
+    - Key: B05-T10
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B05-T10
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0417\u0430\u0449\u0438\u0442\u0430 \u043E\u0442 \u043F\u043E\u0432\u0442\u043E\u0440\u043D\u044B\u0445
+          \u0432\u044B\u043F\u043B\u0430\u0442"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0412\u044B\u0441\u043E\u043A\u0438\u0439"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0440\u0435\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044E"
+        Number: 0
+    - Key: B05-T11
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B05-T11
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0420\u0430\u0441\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435
+          \u0431\u043E\u0435\u0432\u043E\u0433\u043E \u043B\u0443\u0442\u0430"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0412\u044B\u0441\u043E\u043A\u0438\u0439"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u0440\u043E\u0432\u0435\u0440\u0438\u0442\u044C \u0440\u0435\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044E"
+        Number: 0
+  - Name: B05 Hold
+    Purpose: 1
+    Columns:
+    - ID
+    - "\u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430"
+    - "\u0421\u0442\u0430\u0442\u0443\u0441"
+    KeyColumns:
+    - ID
+    Rows:
+    - Key: HOLD-05-01
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: HOLD-05-01
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0414\u043E\u0441\u0442\u0430\u0442\u043E\u0447\u043D\u043E\u0441\u0442\u044C
+          \u043A\u0440\u0435\u0434\u0438\u0442\u043E\u0432 \u0432 \u043C\u043E\u043C\u0435\u043D\u0442
+          \u043F\u043E\u043A\u0443\u043F\u043E\u043A"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041E\u0442\u043A\u0440\u044B\u0442\u043E / \u0438\u043D\u0442\u0435\u0433\u0440\u0430\u0446\u0438\u044F
+          B06"
+        Number: 0
+    - Key: HOLD-05-02
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: HOLD-05-02
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u0438
+          \u0432\u0440\u0435\u043C\u044F \u0438\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u0439"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041E\u0442\u043A\u0440\u044B\u0442\u043E / \u0438\u043D\u0442\u0435\u0433\u0440\u0430\u0446\u0438\u044F
+          B06"
+        Number: 0
+    - Key: HOLD-05-03
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: HOLD-05-03
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u043E\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u044C
+          \u0440\u0430\u0437\u0432\u0438\u0442\u0438\u044F"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041E\u0442\u043A\u0440\u044B\u0442\u043E / \u0438\u043D\u0442\u0435\u0433\u0440\u0430\u0446\u0438\u044F
+          B06"
+        Number: 0
+    - Key: HOLD-05-04
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: HOLD-05-04
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u043E\u0431\u044B\u0442\u0438\u0439\u043D\u0430\u044F
+          \u043F\u0440\u0438\u0432\u044F\u0437\u043A\u0430 \u043B\u0443\u0442\u0430"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041E\u0442\u043A\u0440\u044B\u0442\u043E / \u0438\u043D\u0442\u0435\u0433\u0440\u0430\u0446\u0438\u044F
+          B06"
+        Number: 0
+    - Key: HOLD-05-05
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: HOLD-05-05
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u043E\u043B\u043D\u0430\u044F \u0441\u043E\u0431\u044B\u0442\u0438\u0439\u043D\u0430\u044F
+          \u0441\u0438\u043C\u0443\u043B\u044F\u0446\u0438\u044F 10 \u0443\u0440\u043E\u0432\u043D\u0435\u0439"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041E\u0442\u043A\u0440\u044B\u0442\u043E / \u0438\u043D\u0442\u0435\u0433\u0440\u0430\u0446\u0438\u044F
+          B06"
+        Number: 0
+    - Key: HOLD-05-06
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: HOLD-05-06
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0421\u0432\u0435\u0440\u043A\u0430 \u0441 Unity \u0438 GitHub"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041E\u0442\u043A\u0440\u044B\u0442\u043E / \u0438\u043D\u0442\u0435\u0433\u0440\u0430\u0446\u0438\u044F
+          B06"
+        Number: 0
+  - Name: B05 Ledger
+    Purpose: 1
+    Columns:
+    - style
+    - vip
+    - level
+    - trade
+    - missions
+    - exploration
+    - combat
+    - loot
+    - operating
+    - rebuild
+    - astr_rebuild
+    - astr_income
+    - map_credit
+    - map_astr
+    - missions RC
+    - combat RC
+    - gross RC
+    - net RC
+    - cumulative net
+    - coverage
+    KeyColumns:
+    - style
+    - vip
+    - level
+    Rows:
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9|0|1'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 14984
+        Number: 14984
+      - Kind: 1
+        SourceText: 11238
+        Number: 11238
+      - Kind: 1
+        SourceText: 3746
+        Number: 3746
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 3216
+        Number: 3216
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 375
+        Number: 375
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 11921.71007266748
+        Number: 11921.71007266748
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 30651.71007266748
+        Number: 30651.71007266748
+      - Kind: 1
+        SourceText: 27435.71007266748
+        Number: 27435.71007266748
+      - Kind: 1
+        SourceText: 27435.71007266748
+        Number: 27435.71007266748
+      - Kind: 1
+        SourceText: 0.026257775749437415
+        Number: 0.026257775749437415
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9|0|2'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 2
+        Number: 2
+      - Kind: 1
+        SourceText: 22838
+        Number: 22838
+      - Kind: 1
+        SourceText: 17129
+        Number: 17129
+      - Kind: 1
+        SourceText: 5710
+        Number: 5710
+      - Kind: 1
+        SourceText: 1350
+        Number: 1350
+      - Kind: 1
+        SourceText: 4202
+        Number: 4202
+      - Kind: 1
+        SourceText: 5618
+        Number: 5618
+      - Kind: 1
+        SourceText: 747
+        Number: 747
+      - Kind: 1
+        SourceText: 5
+        Number: 5
+      - Kind: 1
+        SourceText: 377
+        Number: 377
+      - Kind: 1
+        SourceText: 3000
+        Number: 3000
+      - Kind: 1
+        SourceText: 15
+        Number: 15
+      - Kind: 1
+        SourceText: 18171.113350660373
+        Number: 18171.113350660373
+      - Kind: 1
+        SourceText: 1795.5
+        Number: 1795.5
+      - Kind: 1
+        SourceText: 52716.61335066037
+        Number: 52716.61335066037
+      - Kind: 1
+        SourceText: 43351.61335066037
+        Number: 43351.61335066037
+      - Kind: 1
+        SourceText: 70787.32342332785
+        Number: 70787.32342332785
+      - Kind: 1
+        SourceText: 0.06774811584717715
+        Number: 0.06774811584717715
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9|0|3'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 3
+        Number: 3
+      - Kind: 1
+        SourceText: 28158
+        Number: 28158
+      - Kind: 1
+        SourceText: 21119
+        Number: 21119
+      - Kind: 1
+        SourceText: 7040
+        Number: 7040
+      - Kind: 1
+        SourceText: 3967
+        Number: 3967
+      - Kind: 1
+        SourceText: 10900
+        Number: 10900
+      - Kind: 1
+        SourceText: 8033
+        Number: 8033
+      - Kind: 1
+        SourceText: 2242
+        Number: 2242
+      - Kind: 1
+        SourceText: 15
+        Number: 15
+      - Kind: 1
+        SourceText: 388
+        Number: 388
+      - Kind: 1
+        SourceText: 5300
+        Number: 5300
+      - Kind: 1
+        SourceText: 27
+        Number: 27
+      - Kind: 1
+        SourceText: 22403.86145441044
+        Number: 22403.86145441044
+      - Kind: 1
+        SourceText: 5276.110000000001
+        Number: 5276.110000000001
+      - Kind: 1
+        SourceText: 73777.97145441044
+        Number: 73777.97145441044
+      - Kind: 1
+        SourceText: 58202.971454410435
+        Number: 58202.971454410435
+      - Kind: 1
+        SourceText: 128990.29487773828
+        Number: 128990.29487773828
+      - Kind: 1
+        SourceText: 0.12345218067192353
+        Number: 0.12345218067192353
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9|0|4'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 4
+        Number: 4
+      - Kind: 1
+        SourceText: 32264
+        Number: 32264
+      - Kind: 1
+        SourceText: 24198
+        Number: 24198
+      - Kind: 1
+        SourceText: 8066
+        Number: 8066
+      - Kind: 1
+        SourceText: 6250
+        Number: 6250
+      - Kind: 1
+        SourceText: 16106
+        Number: 16106
+      - Kind: 1
+        SourceText: 10395
+        Number: 10395
+      - Kind: 1
+        SourceText: 2690
+        Number: 2690
+      - Kind: 1
+        SourceText: 18
+        Number: 18
+      - Kind: 1
+        SourceText: 390
+        Number: 390
+      - Kind: 1
+        SourceText: 8200
+        Number: 8200
+      - Kind: 1
+        SourceText: 41
+        Number: 41
+      - Kind: 1
+        SourceText: 25670.185116427096
+        Number: 25670.185116427096
+      - Kind: 1
+        SourceText: 8312.5
+        Number: 8312.5
+      - Kind: 1
+        SourceText: 90418.68511642709
+        Number: 90418.68511642709
+      - Kind: 1
+        SourceText: 69133.68511642709
+        Number: 69133.68511642709
+      - Kind: 1
+        SourceText: 198123.97999416536
+        Number: 198123.97999416536
+      - Kind: 1
+        SourceText: 0.18961765609469491
+        Number: 0.18961765609469491
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9|0|5'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 5
+        Number: 5
+      - Kind: 1
+        SourceText: 38426
+        Number: 38426
+      - Kind: 1
+        SourceText: 28820
+        Number: 28820
+      - Kind: 1
+        SourceText: 9607
+        Number: 9607
+      - Kind: 1
+        SourceText: 6272
+        Number: 6272
+      - Kind: 1
+        SourceText: 15954
+        Number: 15954
+      - Kind: 1
+        SourceText: 11967
+        Number: 11967
+      - Kind: 1
+        SourceText: 3138
+        Number: 3138
+      - Kind: 1
+        SourceText: 21
+        Number: 21
+      - Kind: 1
+        SourceText: 390
+        Number: 390
+      - Kind: 1
+        SourceText: 11900
+        Number: 11900
+      - Kind: 1
+        SourceText: 60
+        Number: 60
+      - Kind: 1
+        SourceText: 30573.38354638519
+        Number: 30573.38354638519
+      - Kind: 1
+        SourceText: 8341.76
+        Number: 8341.76
+      - Kind: 1
+        SourceText: 102902.14354638518
+        Number: 102902.14354638518
+      - Kind: 1
+        SourceText: 75897.14354638518
+        Number: 75897.14354638518
+      - Kind: 1
+        SourceText: 274021.1235405505
+        Number: 274021.1235405505
+      - Kind: 1
+        SourceText: 0.26225620526967097
+        Number: 0.26225620526967097
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9|0|6'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 6
+        Number: 6
+      - Kind: 1
+        SourceText: 41491
+        Number: 41491
+      - Kind: 1
+        SourceText: 31118
+        Number: 31118
+      - Kind: 1
+        SourceText: 10373
+        Number: 10373
+      - Kind: 1
+        SourceText: 8269
+        Number: 8269
+      - Kind: 1
+        SourceText: 21394
+        Number: 21394
+      - Kind: 1
+        SourceText: 14165
+        Number: 14165
+      - Kind: 1
+        SourceText: 4334
+        Number: 4334
+      - Kind: 1
+        SourceText: 29
+        Number: 29
+      - Kind: 1
+        SourceText: 385
+        Number: 385
+      - Kind: 1
+        SourceText: 16100
+        Number: 16100
+      - Kind: 1
+        SourceText: 81
+        Number: 81
+      - Kind: 1
+        SourceText: 33011.19185275553
+        Number: 33011.19185275553
+      - Kind: 1
+        SourceText: 10997.77
+        Number: 10997.77
+      - Kind: 1
+        SourceText: 117266.96185275553
+        Number: 117266.96185275553
+      - Kind: 1
+        SourceText: 82667.96185275553
+        Number: 82667.96185275553
+      - Kind: 1
+        SourceText: 356689.08539330604
+        Number: 356689.08539330604
+      - Kind: 1
+        SourceText: 0.34137487208176903
+        Number: 0.34137487208176903
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9|0|7'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 7
+        Number: 7
+      - Kind: 1
+        SourceText: 48894
+        Number: 48894
+      - Kind: 1
+        SourceText: 36670
+        Number: 36670
+      - Kind: 1
+        SourceText: 12223
+        Number: 12223
+      - Kind: 1
+        SourceText: 6904
+        Number: 6904
+      - Kind: 1
+        SourceText: 18500
+        Number: 18500
+      - Kind: 1
+        SourceText: 15077
+        Number: 15077
+      - Kind: 1
+        SourceText: 4932
+        Number: 4932
+      - Kind: 1
+        SourceText: 33
+        Number: 33
+      - Kind: 1
+        SourceText: 372
+        Number: 372
+      - Kind: 1
+        SourceText: 21100
+        Number: 21100
+      - Kind: 1
+        SourceText: 106
+        Number: 106
+      - Kind: 1
+        SourceText: 38900.970667798225
+        Number: 38900.970667798225
+      - Kind: 1
+        SourceText: 9182.32
+        Number: 9182.32
+      - Kind: 1
+        SourceText: 127700.29066779822
+        Number: 127700.29066779822
+      - Kind: 1
+        SourceText: 86591.29066779822
+        Number: 86591.29066779822
+      - Kind: 1
+        SourceText: 443280.37606110424
+        Number: 443280.37606110424
+      - Kind: 1
+        SourceText: 0.4242484221443403
+        Number: 0.4242484221443403
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9|0|8'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 8
+        Number: 8
+      - Kind: 1
+        SourceText: 52249
+        Number: 52249
+      - Kind: 1
+        SourceText: 39187
+        Number: 39187
+      - Kind: 1
+        SourceText: 13062
+        Number: 13062
+      - Kind: 1
+        SourceText: 7866
+        Number: 7866
+      - Kind: 1
+        SourceText: 23037
+        Number: 23037
+      - Kind: 1
+        SourceText: 16930
+        Number: 16930
+      - Kind: 1
+        SourceText: 5380
+        Number: 5380
+      - Kind: 1
+        SourceText: 36
+        Number: 36
+      - Kind: 1
+        SourceText: 376
+        Number: 376
+      - Kind: 1
+        SourceText: 26700
+        Number: 26700
+      - Kind: 1
+        SourceText: 134
+        Number: 134
+      - Kind: 1
+        SourceText: 41571.10274226914
+        Number: 41571.10274226914
+      - Kind: 1
+        SourceText: 10461.78
+        Number: 10461.78
+      - Kind: 1
+        SourceText: 140380.88274226914
+        Number: 140380.88274226914
+      - Kind: 1
+        SourceText: 91370.88274226914
+        Number: 91370.88274226914
+      - Kind: 1
+        SourceText: 534651.2588033734
+        Number: 534651.2588033734
+      - Kind: 1
+        SourceText: 0.5116963556120736
+        Number: 0.5116963556120736
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9|0|9'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 9
+        Number: 9
+      - Kind: 1
+        SourceText: 57117
+        Number: 57117
+      - Kind: 1
+        SourceText: 42837
+        Number: 42837
+      - Kind: 1
+        SourceText: 14279
+        Number: 14279
+      - Kind: 1
+        SourceText: 8315
+        Number: 8315
+      - Kind: 1
+        SourceText: 26164
+        Number: 26164
+      - Kind: 1
+        SourceText: 18287
+        Number: 18287
+      - Kind: 1
+        SourceText: 4184
+        Number: 4184
+      - Kind: 1
+        SourceText: 28
+        Number: 28
+      - Kind: 1
+        SourceText: 369
+        Number: 369
+      - Kind: 1
+        SourceText: 32900
+        Number: 32900
+      - Kind: 1
+        SourceText: 165
+        Number: 165
+      - Kind: 1
+        SourceText: 45443.16554394526
+        Number: 45443.16554394526
+      - Kind: 1
+        SourceText: 11058.95
+        Number: 11058.95
+      - Kind: 1
+        SourceText: 154062.11554394526
+        Number: 154062.11554394526
+      - Kind: 1
+        SourceText: 98691.11554394526
+        Number: 98691.11554394526
+      - Kind: 1
+        SourceText: 633342.3743473187
+        Number: 633342.3743473187
+      - Kind: 1
+        SourceText: 0.60615023245911
+        Number: 0.60615023245911
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9|0|10'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 10
+        Number: 10
+      - Kind: 1
+        SourceText: 62030
+        Number: 62030
+      - Kind: 1
+        SourceText: 46522
+        Number: 46522
+      - Kind: 1
+        SourceText: 15507
+        Number: 15507
+      - Kind: 1
+        SourceText: 8825
+        Number: 8825
+      - Kind: 1
+        SourceText: 30953
+        Number: 30953
+      - Kind: 1
+        SourceText: 19544
+        Number: 19544
+      - Kind: 1
+        SourceText: 3288
+        Number: 3288
+      - Kind: 1
+        SourceText: 22
+        Number: 22
+      - Kind: 1
+        SourceText: 371
+        Number: 371
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 49352.35771495252
+        Number: 49352.35771495252
+      - Kind: 1
+        SourceText: 11737.25
+        Number: 11737.25
+      - Kind: 1
+        SourceText: 169579.60771495252
+        Number: 169579.60771495252
+      - Kind: 1
+        SourceText: 146747.60771495252
+        Number: 146747.60771495252
+      - Kind: 1
+        SourceText: 780089.9820622712
+        Number: 780089.9820622712
+      - Kind: 1
+        SourceText: 0.7465973273197751
+        Number: 0.7465973273197751
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9|1|1'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 14984
+        Number: 14984
+      - Kind: 1
+        SourceText: 17980
+        Number: 17980
+      - Kind: 1
+        SourceText: 3746
+        Number: 3746
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 3216
+        Number: 3216
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 428
+        Number: 428
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 19073.88744496897
+        Number: 19073.88744496897
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 37803.88744496897
+        Number: 37803.88744496897
+      - Kind: 1
+        SourceText: 34587.88744496897
+        Number: 34587.88744496897
+      - Kind: 1
+        SourceText: 34587.88744496897
+        Number: 34587.88744496897
+      - Kind: 1
+        SourceText: 0.03310287904965005
+        Number: 0.03310287904965005
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9|1|2'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 2
+        Number: 2
+      - Kind: 1
+        SourceText: 22838
+        Number: 22838
+      - Kind: 1
+        SourceText: 27406
+        Number: 27406
+      - Kind: 1
+        SourceText: 5710
+        Number: 5710
+      - Kind: 1
+        SourceText: 2160
+        Number: 2160
+      - Kind: 1
+        SourceText: 4568
+        Number: 4568
+      - Kind: 1
+        SourceText: 5618
+        Number: 5618
+      - Kind: 1
+        SourceText: 747
+        Number: 747
+      - Kind: 1
+        SourceText: 5
+        Number: 5
+      - Kind: 1
+        SourceText: 431
+        Number: 431
+      - Kind: 1
+        SourceText: 3000
+        Number: 3000
+      - Kind: 1
+        SourceText: 15
+        Number: 15
+      - Kind: 1
+        SourceText: 29073.357025407102
+        Number: 29073.357025407102
+      - Kind: 1
+        SourceText: 2872.8
+        Number: 2872.8
+      - Kind: 1
+        SourceText: 65062.157025407105
+        Number: 65062.157025407105
+      - Kind: 1
+        SourceText: 55697.157025407105
+        Number: 55697.157025407105
+      - Kind: 1
+        SourceText: 90285.04447037607
+        Number: 90285.04447037607
+      - Kind: 1
+        SourceText: 0.08640871495405135
+        Number: 0.08640871495405135
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9|1|3'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 3
+        Number: 3
+      - Kind: 1
+        SourceText: 28158
+        Number: 28158
+      - Kind: 1
+        SourceText: 33790
+        Number: 33790
+      - Kind: 1
+        SourceText: 7040
+        Number: 7040
+      - Kind: 1
+        SourceText: 6347
+        Number: 6347
+      - Kind: 1
+        SourceText: 11848
+        Number: 11848
+      - Kind: 1
+        SourceText: 8033
+        Number: 8033
+      - Kind: 1
+        SourceText: 2242
+        Number: 2242
+      - Kind: 1
+        SourceText: 15
+        Number: 15
+      - Kind: 1
+        SourceText: 446
+        Number: 446
+      - Kind: 1
+        SourceText: 5300
+        Number: 5300
+      - Kind: 1
+        SourceText: 27
+        Number: 27
+      - Kind: 1
+        SourceText: 35845.753991407204
+        Number: 35845.753991407204
+      - Kind: 1
+        SourceText: 8441.51
+        Number: 8441.51
+      - Kind: 1
+        SourceText: 91333.26399140719
+        Number: 91333.26399140719
+      - Kind: 1
+        SourceText: 75758.26399140719
+        Number: 75758.26399140719
+      - Kind: 1
+        SourceText: 166043.30846178328
+        Number: 166043.30846178328
+      - Kind: 1
+        SourceText: 0.15891434727718964
+        Number: 0.15891434727718964
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9|1|4'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 4
+        Number: 4
+      - Kind: 1
+        SourceText: 32264
+        Number: 32264
+      - Kind: 1
+        SourceText: 38717
+        Number: 38717
+      - Kind: 1
+        SourceText: 8066
+        Number: 8066
+      - Kind: 1
+        SourceText: 10000
+        Number: 10000
+      - Kind: 1
+        SourceText: 17508
+        Number: 17508
+      - Kind: 1
+        SourceText: 10395
+        Number: 10395
+      - Kind: 1
+        SourceText: 2690
+        Number: 2690
+      - Kind: 1
+        SourceText: 18
+        Number: 18
+      - Kind: 1
+        SourceText: 450
+        Number: 450
+      - Kind: 1
+        SourceText: 8200
+        Number: 8200
+      - Kind: 1
+        SourceText: 41
+        Number: 41
+      - Kind: 1
+        SourceText: 41072.508354108104
+        Number: 41072.508354108104
+      - Kind: 1
+        SourceText: 13300
+        Number: 13300
+      - Kind: 1
+        SourceText: 112210.50835410811
+        Number: 112210.50835410811
+      - Kind: 1
+        SourceText: 90925.50835410811
+        Number: 90925.50835410811
+      - Kind: 1
+        SourceText: 256968.8168158914
+        Number: 256968.8168158914
+      - Kind: 1
+        SourceText: 0.24593602821572277
+        Number: 0.24593602821572277
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9|1|5'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 5
+        Number: 5
+      - Kind: 1
+        SourceText: 38426
+        Number: 38426
+      - Kind: 1
+        SourceText: 46112
+        Number: 46112
+      - Kind: 1
+        SourceText: 9607
+        Number: 9607
+      - Kind: 1
+        SourceText: 10035
+        Number: 10035
+      - Kind: 1
+        SourceText: 17342
+        Number: 17342
+      - Kind: 1
+        SourceText: 11967
+        Number: 11967
+      - Kind: 1
+        SourceText: 3138
+        Number: 3138
+      - Kind: 1
+        SourceText: 21
+        Number: 21
+      - Kind: 1
+        SourceText: 449
+        Number: 449
+      - Kind: 1
+        SourceText: 11900
+        Number: 11900
+      - Kind: 1
+        SourceText: 60
+        Number: 60
+      - Kind: 1
+        SourceText: 48917.4136742163
+        Number: 48917.4136742163
+      - Kind: 1
+        SourceText: 13346.550000000001
+        Number: 13346.550000000001
+      - Kind: 1
+        SourceText: 127638.96367421631
+        Number: 127638.96367421631
+      - Kind: 1
+        SourceText: 100633.96367421631
+        Number: 100633.96367421631
+      - Kind: 1
+        SourceText: 357602.7804901077
+        Number: 357602.7804901077
+      - Kind: 1
+        SourceText: 0.3422493382753406
+        Number: 0.3422493382753406
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9|1|6'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 6
+        Number: 6
+      - Kind: 1
+        SourceText: 41491
+        Number: 41491
+      - Kind: 1
+        SourceText: 49789
+        Number: 49789
+      - Kind: 1
+        SourceText: 10373
+        Number: 10373
+      - Kind: 1
+        SourceText: 13231
+        Number: 13231
+      - Kind: 1
+        SourceText: 23255
+        Number: 23255
+      - Kind: 1
+        SourceText: 14165
+        Number: 14165
+      - Kind: 1
+        SourceText: 4334
+        Number: 4334
+      - Kind: 1
+        SourceText: 29
+        Number: 29
+      - Kind: 1
+        SourceText: 444
+        Number: 444
+      - Kind: 1
+        SourceText: 16100
+        Number: 16100
+      - Kind: 1
+        SourceText: 81
+        Number: 81
+      - Kind: 1
+        SourceText: 52818.1191322336
+        Number: 52818.1191322336
+      - Kind: 1
+        SourceText: 17597.23
+        Number: 17597.23
+      - Kind: 1
+        SourceText: 145534.3491322336
+        Number: 145534.3491322336
+      - Kind: 1
+        SourceText: 110935.34913223359
+        Number: 110935.34913223359
+      - Kind: 1
+        SourceText: 468538.1296223413
+        Number: 468538.1296223413
+      - Kind: 1
+        SourceText: 0.44842175052508576
+        Number: 0.44842175052508576
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9|1|7'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 7
+        Number: 7
+      - Kind: 1
+        SourceText: 48894
+        Number: 48894
+      - Kind: 1
+        SourceText: 58673
+        Number: 58673
+      - Kind: 1
+        SourceText: 12223
+        Number: 12223
+      - Kind: 1
+        SourceText: 11046
+        Number: 11046
+      - Kind: 1
+        SourceText: 20109
+        Number: 20109
+      - Kind: 1
+        SourceText: 15077
+        Number: 15077
+      - Kind: 1
+        SourceText: 4932
+        Number: 4932
+      - Kind: 1
+        SourceText: 33
+        Number: 33
+      - Kind: 1
+        SourceText: 427
+        Number: 427
+      - Kind: 1
+        SourceText: 21100
+        Number: 21100
+      - Kind: 1
+        SourceText: 106
+        Number: 106
+      - Kind: 1
+        SourceText: 62242.61390760091
+        Number: 62242.61390760091
+      - Kind: 1
+        SourceText: 14691.18
+        Number: 14691.18
+      - Kind: 1
+        SourceText: 158159.79390760092
+        Number: 158159.79390760092
+      - Kind: 1
+        SourceText: 117050.79390760092
+        Number: 117050.79390760092
+      - Kind: 1
+        SourceText: 585588.9235299423
+        Number: 585588.9235299423
+      - Kind: 1
+        SourceText: 0.5604470449161842
+        Number: 0.5604470449161842
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9|1|8'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 8
+        Number: 8
+      - Kind: 1
+        SourceText: 52249
+        Number: 52249
+      - Kind: 1
+        SourceText: 62699
+        Number: 62699
+      - Kind: 1
+        SourceText: 13062
+        Number: 13062
+      - Kind: 1
+        SourceText: 12585
+        Number: 12585
+      - Kind: 1
+        SourceText: 25042
+        Number: 25042
+      - Kind: 1
+        SourceText: 16930
+        Number: 16930
+      - Kind: 1
+        SourceText: 5380
+        Number: 5380
+      - Kind: 1
+        SourceText: 36
+        Number: 36
+      - Kind: 1
+        SourceText: 433
+        Number: 433
+      - Kind: 1
+        SourceText: 26700
+        Number: 26700
+      - Kind: 1
+        SourceText: 134
+        Number: 134
+      - Kind: 1
+        SourceText: 66513.55221980588
+        Number: 66513.55221980588
+      - Kind: 1
+        SourceText: 16738.05
+        Number: 16738.05
+      - Kind: 1
+        SourceText: 173604.60221980588
+        Number: 173604.60221980588
+      - Kind: 1
+        SourceText: 124594.60221980588
+        Number: 124594.60221980588
+      - Kind: 1
+        SourceText: 710183.5257497481
+        Number: 710183.5257497481
+      - Kind: 1
+        SourceText: 0.6796922591283469
+        Number: 0.6796922591283469
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9|1|9'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 9
+        Number: 9
+      - Kind: 1
+        SourceText: 57117
+        Number: 57117
+      - Kind: 1
+        SourceText: 68540
+        Number: 68540
+      - Kind: 1
+        SourceText: 14279
+        Number: 14279
+      - Kind: 1
+        SourceText: 13304
+        Number: 13304
+      - Kind: 1
+        SourceText: 28440
+        Number: 28440
+      - Kind: 1
+        SourceText: 18287
+        Number: 18287
+      - Kind: 1
+        SourceText: 4184
+        Number: 4184
+      - Kind: 1
+        SourceText: 28
+        Number: 28
+      - Kind: 1
+        SourceText: 425
+        Number: 425
+      - Kind: 1
+        SourceText: 32900
+        Number: 32900
+      - Kind: 1
+        SourceText: 165
+        Number: 165
+      - Kind: 1
+        SourceText: 72709.91354161141
+        Number: 72709.91354161141
+      - Kind: 1
+        SourceText: 17694.32
+        Number: 17694.32
+      - Kind: 1
+        SourceText: 190240.2335416114
+        Number: 190240.2335416114
+      - Kind: 1
+        SourceText: 134869.2335416114
+        Number: 134869.2335416114
+      - Kind: 1
+        SourceText: 845052.7592913595
+        Number: 845052.7592913595
+      - Kind: 1
+        SourceText: 0.8087709700658188
+        Number: 0.8087709700658188
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9|1|10'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 10
+        Number: 10
+      - Kind: 1
+        SourceText: 62030
+        Number: 62030
+      - Kind: 1
+        SourceText: 74435
+        Number: 74435
+      - Kind: 1
+        SourceText: 15507
+        Number: 15507
+      - Kind: 1
+        SourceText: 14120
+        Number: 14120
+      - Kind: 1
+        SourceText: 33646
+        Number: 33646
+      - Kind: 1
+        SourceText: 19544
+        Number: 19544
+      - Kind: 1
+        SourceText: 3288
+        Number: 3288
+      - Kind: 1
+        SourceText: 22
+        Number: 22
+      - Kind: 1
+        SourceText: 426
+        Number: 426
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 78963.56017609929
+        Number: 78963.56017609929
+      - Kind: 1
+        SourceText: 18779.600000000002
+        Number: 18779.600000000002
+      - Kind: 1
+        SourceText: 208926.1601760993
+        Number: 208926.1601760993
+      - Kind: 1
+        SourceText: 186094.1601760993
+        Number: 186094.1601760993
+      - Kind: 1
+        SourceText: 1031146.9194674587
+        Number: 1031146.9194674587
+      - Kind: 1
+        SourceText: 0.9868752988126057
+        Number: 0.9868752988126057
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9|0|1'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 12662
+        Number: 12662
+      - Kind: 1
+        SourceText: 12662
+        Number: 12662
+      - Kind: 1
+        SourceText: 5065
+        Number: 5065
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 3842
+        Number: 3842
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 375
+        Number: 375
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 13432.344984883042
+        Number: 13432.344984883042
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 31159.344984883042
+        Number: 31159.344984883042
+      - Kind: 1
+        SourceText: 27317.344984883042
+        Number: 27317.344984883042
+      - Kind: 1
+        SourceText: 27317.344984883042
+        Number: 27317.344984883042
+      - Kind: 1
+        SourceText: 0.026144492589520132
+        Number: 0.026144492589520132
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9|0|2'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 2
+        Number: 2
+      - Kind: 1
+        SourceText: 18932
+        Number: 18932
+      - Kind: 1
+        SourceText: 18932
+        Number: 18932
+      - Kind: 1
+        SourceText: 7573
+        Number: 7573
+      - Kind: 1
+        SourceText: 1731
+        Number: 1731
+      - Kind: 1
+        SourceText: 5397
+        Number: 5397
+      - Kind: 1
+        SourceText: 6848
+        Number: 6848
+      - Kind: 1
+        SourceText: 1050
+        Number: 1050
+      - Kind: 1
+        SourceText: 7
+        Number: 7
+      - Kind: 1
+        SourceText: 382
+        Number: 382
+      - Kind: 1
+        SourceText: 3000
+        Number: 3000
+      - Kind: 1
+        SourceText: 15
+        Number: 15
+      - Kind: 1
+        SourceText: 20083.806290776003
+        Number: 20083.806290776003
+      - Kind: 1
+        SourceText: 2302.23
+        Number: 2302.23
+      - Kind: 1
+        SourceText: 54288.036290776006
+        Number: 54288.036290776006
+      - Kind: 1
+        SourceText: 43390.036290776006
+        Number: 43390.036290776006
+      - Kind: 1
+        SourceText: 70707.38127565905
+        Number: 70707.38127565905
+      - Kind: 1
+        SourceText: 0.06767160596349431
+        Number: 0.06767160596349431
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9|0|3'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 3
+        Number: 3
+      - Kind: 1
+        SourceText: 23208
+        Number: 23208
+      - Kind: 1
+        SourceText: 23208
+        Number: 23208
+      - Kind: 1
+        SourceText: 9284
+        Number: 9284
+      - Kind: 1
+        SourceText: 4832
+        Number: 4832
+      - Kind: 1
+        SourceText: 13295
+        Number: 13295
+      - Kind: 1
+        SourceText: 9813
+        Number: 9813
+      - Kind: 1
+        SourceText: 2099
+        Number: 2099
+      - Kind: 1
+        SourceText: 14
+        Number: 14
+      - Kind: 1
+        SourceText: 400
+        Number: 400
+      - Kind: 1
+        SourceText: 5300
+        Number: 5300
+      - Kind: 1
+        SourceText: 27
+        Number: 27
+      - Kind: 1
+        SourceText: 24619.95438391768
+        Number: 24619.95438391768
+      - Kind: 1
+        SourceText: 6426.56
+        Number: 6426.56
+      - Kind: 1
+        SourceText: 76833.51438391767
+        Number: 76833.51438391767
+      - Kind: 1
+        SourceText: 59621.514383917674
+        Number: 59621.514383917674
+      - Kind: 1
+        SourceText: 130328.89565957672
+        Number: 130328.89565957672
+      - Kind: 1
+        SourceText: 0.12473330950199349
+        Number: 0.12473330950199349
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9|0|4'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 4
+        Number: 4
+      - Kind: 1
+        SourceText: 25142
+        Number: 25142
+      - Kind: 1
+        SourceText: 25142
+        Number: 25142
+      - Kind: 1
+        SourceText: 10057
+        Number: 10057
+      - Kind: 1
+        SourceText: 8468
+        Number: 8468
+      - Kind: 1
+        SourceText: 21849
+        Number: 21849
+      - Kind: 1
+        SourceText: 13205
+        Number: 13205
+      - Kind: 1
+        SourceText: 3299
+        Number: 3299
+      - Kind: 1
+        SourceText: 22
+        Number: 22
+      - Kind: 1
+        SourceText: 404
+        Number: 404
+      - Kind: 1
+        SourceText: 8200
+        Number: 8200
+      - Kind: 1
+        SourceText: 41
+        Number: 41
+      - Kind: 1
+        SourceText: 26671.617249244155
+        Number: 26671.617249244155
+      - Kind: 1
+        SourceText: 11262.44
+        Number: 11262.44
+      - Kind: 1
+        SourceText: 94982.05724924416
+        Number: 94982.05724924416
+      - Kind: 1
+        SourceText: 70278.05724924416
+        Number: 70278.05724924416
+      - Kind: 1
+        SourceText: 200606.95290882088
+        Number: 200606.95290882088
+      - Kind: 1
+        SourceText: 0.19199402418621747
+        Number: 0.19199402418621747
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9|0|5'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 5
+        Number: 5
+      - Kind: 1
+        SourceText: 24522
+        Number: 24522
+      - Kind: 1
+        SourceText: 24522
+        Number: 24522
+      - Kind: 1
+        SourceText: 9809
+        Number: 9809
+      - Kind: 1
+        SourceText: 14168
+        Number: 14168
+      - Kind: 1
+        SourceText: 36081
+        Number: 36081
+      - Kind: 1
+        SourceText: 17245
+        Number: 17245
+      - Kind: 1
+        SourceText: 4199
+        Number: 4199
+      - Kind: 1
+        SourceText: 28
+        Number: 28
+      - Kind: 1
+        SourceText: 415
+        Number: 415
+      - Kind: 1
+        SourceText: 11900
+        Number: 11900
+      - Kind: 1
+        SourceText: 60
+        Number: 60
+      - Kind: 1
+        SourceText: 26013.896992521088
+        Number: 26013.896992521088
+      - Kind: 1
+        SourceText: 18843.440000000002
+        Number: 18843.440000000002
+      - Kind: 1
+        SourceText: 115269.33699252109
+        Number: 115269.33699252109
+      - Kind: 1
+        SourceText: 81925.33699252109
+        Number: 81925.33699252109
+      - Kind: 1
+        SourceText: 282532.28990134195
+        Number: 282532.28990134195
+      - Kind: 1
+        SourceText: 0.27040195025224606
+        Number: 0.27040195025224606
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9|0|6'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 6
+        Number: 6
+      - Kind: 1
+        SourceText: 25045
+        Number: 25045
+      - Kind: 1
+        SourceText: 25045
+        Number: 25045
+      - Kind: 1
+        SourceText: 10018
+        Number: 10018
+      - Kind: 1
+        SourceText: 17382
+        Number: 17382
+      - Kind: 1
+        SourceText: 45024
+        Number: 45024
+      - Kind: 1
+        SourceText: 20636
+        Number: 20636
+      - Kind: 1
+        SourceText: 6748
+        Number: 6748
+      - Kind: 1
+        SourceText: 45
+        Number: 45
+      - Kind: 1
+        SourceText: 406
+        Number: 406
+      - Kind: 1
+        SourceText: 16100
+        Number: 16100
+      - Kind: 1
+        SourceText: 81
+        Number: 81
+      - Kind: 1
+        SourceText: 26568.715854240705
+        Number: 26568.715854240705
+      - Kind: 1
+        SourceText: 23118.06
+        Number: 23118.06
+      - Kind: 1
+        SourceText: 129773.77585424071
+        Number: 129773.77585424071
+      - Kind: 1
+        SourceText: 86289.77585424071
+        Number: 86289.77585424071
+      - Kind: 1
+        SourceText: 368822.06575558265
+        Number: 368822.06575558265
+      - Kind: 1
+        SourceText: 0.352986930843185
+        Number: 0.352986930843185
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9|0|7'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 7
+        Number: 7
+      - Kind: 1
+        SourceText: 26966
+        Number: 26966
+      - Kind: 1
+        SourceText: 26966
+        Number: 26966
+      - Kind: 1
+        SourceText: 10786
+        Number: 10786
+      - Kind: 1
+        SourceText: 18757
+        Number: 18757
+      - Kind: 1
+        SourceText: 50325
+        Number: 50325
+      - Kind: 1
+        SourceText: 23333
+        Number: 23333
+      - Kind: 1
+        SourceText: 12597
+        Number: 12597
+      - Kind: 1
+        SourceText: 84
+        Number: 84
+      - Kind: 1
+        SourceText: 389
+        Number: 389
+      - Kind: 1
+        SourceText: 21100
+        Number: 21100
+      - Kind: 1
+        SourceText: 106
+        Number: 106
+      - Kind: 1
+        SourceText: 28606.58781095847
+        Number: 28606.58781095847
+      - Kind: 1
+        SourceText: 24946.81
+        Number: 24946.81
+      - Kind: 1
+        SourceText: 141630.39781095847
+        Number: 141630.39781095847
+      - Kind: 1
+        SourceText: 84600.39781095847
+        Number: 84600.39781095847
+      - Kind: 1
+        SourceText: 453422.4635665411
+        Number: 453422.4635665411
+      - Kind: 1
+        SourceText: 0.4339550657356151
+        Number: 0.4339550657356151
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9|0|8'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 8
+        Number: 8
+      - Kind: 1
+        SourceText: 30631
+        Number: 30631
+      - Kind: 1
+        SourceText: 30631
+        Number: 30631
+      - Kind: 1
+        SourceText: 12252
+        Number: 12252
+      - Kind: 1
+        SourceText: 18326
+        Number: 18326
+      - Kind: 1
+        SourceText: 53737
+        Number: 53737
+      - Kind: 1
+        SourceText: 25240
+        Number: 25240
+      - Kind: 1
+        SourceText: 13797
+        Number: 13797
+      - Kind: 1
+        SourceText: 92
+        Number: 92
+      - Kind: 1
+        SourceText: 394
+        Number: 394
+      - Kind: 1
+        SourceText: 26700
+        Number: 26700
+      - Kind: 1
+        SourceText: 134
+        Number: 134
+      - Kind: 1
+        SourceText: 32494.5631994908
+        Number: 32494.5631994908
+      - Kind: 1
+        SourceText: 24373.58
+        Number: 24373.58
+      - Kind: 1
+        SourceText: 153488.1431994908
+        Number: 153488.1431994908
+      - Kind: 1
+        SourceText: 87751.14319949079
+        Number: 87751.14319949079
+      - Kind: 1
+        SourceText: 541173.6067660318
+        Number: 541173.6067660318
+      - Kind: 1
+        SourceText: 0.5179386708176823
+        Number: 0.5179386708176823
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9|0|9'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 9
+        Number: 9
+      - Kind: 1
+        SourceText: 34680
+        Number: 34680
+      - Kind: 1
+        SourceText: 34680
+        Number: 34680
+      - Kind: 1
+        SourceText: 13872
+        Number: 13872
+      - Kind: 1
+        SourceText: 18932
+        Number: 18932
+      - Kind: 1
+        SourceText: 59641
+        Number: 59641
+      - Kind: 1
+        SourceText: 26884
+        Number: 26884
+      - Kind: 1
+        SourceText: 10048
+        Number: 10048
+      - Kind: 1
+        SourceText: 67
+        Number: 67
+      - Kind: 1
+        SourceText: 382
+        Number: 382
+      - Kind: 1
+        SourceText: 32900
+        Number: 32900
+      - Kind: 1
+        SourceText: 165
+        Number: 165
+      - Kind: 1
+        SourceText: 36789.90081154193
+        Number: 36789.90081154193
+      - Kind: 1
+        SourceText: 25179.56
+        Number: 25179.56
+      - Kind: 1
+        SourceText: 170162.46081154194
+        Number: 170162.46081154194
+      - Kind: 1
+        SourceText: 100330.46081154194
+        Number: 100330.46081154194
+      - Kind: 1
+        SourceText: 641504.0675775737
+        Number: 641504.0675775737
+      - Kind: 1
+        SourceText: 0.6139615087121435
+        Number: 0.6139615087121435
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9|0|10'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 10
+        Number: 10
+      - Kind: 1
+        SourceText: 36906
+        Number: 36906
+      - Kind: 1
+        SourceText: 36906
+        Number: 36906
+      - Kind: 1
+        SourceText: 14762
+        Number: 14762
+      - Kind: 1
+        SourceText: 21177
+        Number: 21177
+      - Kind: 1
+        SourceText: 74364
+        Number: 74364
+      - Kind: 1
+        SourceText: 29100
+        Number: 29100
+      - Kind: 1
+        SourceText: 8548
+        Number: 8548
+      - Kind: 1
+        SourceText: 57
+        Number: 57
+      - Kind: 1
+        SourceText: 383
+        Number: 383
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 39151.328701002494
+        Number: 39151.328701002494
+      - Kind: 1
+        SourceText: 28165.41
+        Number: 28165.41
+      - Kind: 1
+        SourceText: 193348.7387010025
+        Number: 193348.7387010025
+      - Kind: 1
+        SourceText: 155700.7387010025
+        Number: 155700.7387010025
+      - Kind: 1
+        SourceText: 797204.8062785761
+        Number: 797204.8062785761
+      - Kind: 1
+        SourceText: 0.7629773377176282
+        Number: 0.7629773377176282
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9|1|1'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 12662
+        Number: 12662
+      - Kind: 1
+        SourceText: 20259
+        Number: 20259
+      - Kind: 1
+        SourceText: 5065
+        Number: 5065
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 3842
+        Number: 3842
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 427
+        Number: 427
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 21491.53980798812
+        Number: 21491.53980798812
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 39218.53980798812
+        Number: 39218.53980798812
+      - Kind: 1
+        SourceText: 35376.53980798812
+        Number: 35376.53980798812
+      - Kind: 1
+        SourceText: 35376.53980798812
+        Number: 35376.53980798812
+      - Kind: 1
+        SourceText: 0.0338576711376832
+        Number: 0.0338576711376832
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9|1|2'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 2
+        Number: 2
+      - Kind: 1
+        SourceText: 18932
+        Number: 18932
+      - Kind: 1
+        SourceText: 30291
+        Number: 30291
+      - Kind: 1
+        SourceText: 7573
+        Number: 7573
+      - Kind: 1
+        SourceText: 2771
+        Number: 2771
+      - Kind: 1
+        SourceText: 5877
+        Number: 5877
+      - Kind: 1
+        SourceText: 6848
+        Number: 6848
+      - Kind: 1
+        SourceText: 1050
+        Number: 1050
+      - Kind: 1
+        SourceText: 7
+        Number: 7
+      - Kind: 1
+        SourceText: 438
+        Number: 438
+      - Kind: 1
+        SourceText: 3000
+        Number: 3000
+      - Kind: 1
+        SourceText: 15
+        Number: 15
+      - Kind: 1
+        SourceText: 32133.87789741686
+        Number: 32133.87789741686
+      - Kind: 1
+        SourceText: 3685.4300000000003
+        Number: 3685.4300000000003
+      - Kind: 1
+        SourceText: 68201.30789741686
+        Number: 68201.30789741686
+      - Kind: 1
+        SourceText: 57303.30789741686
+        Number: 57303.30789741686
+      - Kind: 1
+        SourceText: 92679.84770540497
+        Number: 92679.84770540497
+      - Kind: 1
+        SourceText: 0.08870069887365334
+        Number: 0.08870069887365334
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9|1|3'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 3
+        Number: 3
+      - Kind: 1
+        SourceText: 23208
+        Number: 23208
+      - Kind: 1
+        SourceText: 37134
+        Number: 37134
+      - Kind: 1
+        SourceText: 9284
+        Number: 9284
+      - Kind: 1
+        SourceText: 7731
+        Number: 7731
+      - Kind: 1
+        SourceText: 14478
+        Number: 14478
+      - Kind: 1
+        SourceText: 9813
+        Number: 9813
+      - Kind: 1
+        SourceText: 2099
+        Number: 2099
+      - Kind: 1
+        SourceText: 14
+        Number: 14
+      - Kind: 1
+        SourceText: 461
+        Number: 461
+      - Kind: 1
+        SourceText: 5300
+        Number: 5300
+      - Kind: 1
+        SourceText: 27
+        Number: 27
+      - Kind: 1
+        SourceText: 39393.200021216784
+        Number: 39393.200021216784
+      - Kind: 1
+        SourceText: 10282.230000000001
+        Number: 10282.230000000001
+      - Kind: 1
+        SourceText: 96645.43002121679
+        Number: 96645.43002121679
+      - Kind: 1
+        SourceText: 79433.43002121679
+        Number: 79433.43002121679
+      - Kind: 1
+        SourceText: 172113.27772662177
+        Number: 172113.27772662177
+      - Kind: 1
+        SourceText: 0.16472370636940759
+        Number: 0.16472370636940759
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9|1|4'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 4
+        Number: 4
+      - Kind: 1
+        SourceText: 25142
+        Number: 25142
+      - Kind: 1
+        SourceText: 40228
+        Number: 40228
+      - Kind: 1
+        SourceText: 10057
+        Number: 10057
+      - Kind: 1
+        SourceText: 13548
+        Number: 13548
+      - Kind: 1
+        SourceText: 23794
+        Number: 23794
+      - Kind: 1
+        SourceText: 13205
+        Number: 13205
+      - Kind: 1
+        SourceText: 3299
+        Number: 3299
+      - Kind: 1
+        SourceText: 22
+        Number: 22
+      - Kind: 1
+        SourceText: 468
+        Number: 468
+      - Kind: 1
+        SourceText: 8200
+        Number: 8200
+      - Kind: 1
+        SourceText: 41
+        Number: 41
+      - Kind: 1
+        SourceText: 42675.436270089645
+        Number: 42675.436270089645
+      - Kind: 1
+        SourceText: 18018.84
+        Number: 18018.84
+      - Kind: 1
+        SourceText: 119687.27627008964
+        Number: 119687.27627008964
+      - Kind: 1
+        SourceText: 94983.27627008964
+        Number: 94983.27627008964
+      - Kind: 1
+        SourceText: 267096.5539967114
+        Number: 267096.5539967114
+      - Kind: 1
+        SourceText: 0.2556289376042114
+        Number: 0.2556289376042114
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9|1|5'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 5
+        Number: 5
+      - Kind: 1
+        SourceText: 24522
+        Number: 24522
+      - Kind: 1
+        SourceText: 39235
+        Number: 39235
+      - Kind: 1
+        SourceText: 9809
+        Number: 9809
+      - Kind: 1
+        SourceText: 22668
+        Number: 22668
+      - Kind: 1
+        SourceText: 39292
+        Number: 39292
+      - Kind: 1
+        SourceText: 17245
+        Number: 17245
+      - Kind: 1
+        SourceText: 4199
+        Number: 4199
+      - Kind: 1
+        SourceText: 28
+        Number: 28
+      - Kind: 1
+        SourceText: 484
+        Number: 484
+      - Kind: 1
+        SourceText: 11900
+        Number: 11900
+      - Kind: 1
+        SourceText: 60
+        Number: 60
+      - Kind: 1
+        SourceText: 41622.02302020899
+        Number: 41622.02302020899
+      - Kind: 1
+        SourceText: 30148.440000000002
+        Number: 30148.440000000002
+      - Kind: 1
+        SourceText: 145393.463020209
+        Number: 145393.463020209
+      - Kind: 1
+        SourceText: 112049.46302020899
+        Number: 112049.46302020899
+      - Kind: 1
+        SourceText: 379146.0170169204
+        Number: 379146.0170169204
+      - Kind: 1
+        SourceText: 0.36286762998858063
+        Number: 0.36286762998858063
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9|1|6'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 6
+        Number: 6
+      - Kind: 1
+        SourceText: 25045
+        Number: 25045
+      - Kind: 1
+        SourceText: 40072
+        Number: 40072
+      - Kind: 1
+        SourceText: 10018
+        Number: 10018
+      - Kind: 1
+        SourceText: 27812
+        Number: 27812
+      - Kind: 1
+        SourceText: 49031
+        Number: 49031
+      - Kind: 1
+        SourceText: 20636
+        Number: 20636
+      - Kind: 1
+        SourceText: 6748
+        Number: 6748
+      - Kind: 1
+        SourceText: 45
+        Number: 45
+      - Kind: 1
+        SourceText: 475
+        Number: 475
+      - Kind: 1
+        SourceText: 16100
+        Number: 16100
+      - Kind: 1
+        SourceText: 81
+        Number: 81
+      - Kind: 1
+        SourceText: 42509.94536678513
+        Number: 42509.94536678513
+      - Kind: 1
+        SourceText: 36989.96
+        Number: 36989.96
+      - Kind: 1
+        SourceText: 163593.90536678513
+        Number: 163593.90536678513
+      - Kind: 1
+        SourceText: 120109.90536678513
+        Number: 120109.90536678513
+      - Kind: 1
+        SourceText: 499255.9223837055
+        Number: 499255.9223837055
+      - Kind: 1
+        SourceText: 0.4778206948829772
+        Number: 0.4778206948829772
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9|1|7'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 7
+        Number: 7
+      - Kind: 1
+        SourceText: 26966
+        Number: 26966
+      - Kind: 1
+        SourceText: 43146
+        Number: 43146
+      - Kind: 1
+        SourceText: 10786
+        Number: 10786
+      - Kind: 1
+        SourceText: 30011
+        Number: 30011
+      - Kind: 1
+        SourceText: 54805
+        Number: 54805
+      - Kind: 1
+        SourceText: 23333
+        Number: 23333
+      - Kind: 1
+        SourceText: 12597
+        Number: 12597
+      - Kind: 1
+        SourceText: 84
+        Number: 84
+      - Kind: 1
+        SourceText: 455
+        Number: 455
+      - Kind: 1
+        SourceText: 21100
+        Number: 21100
+      - Kind: 1
+        SourceText: 106
+        Number: 106
+      - Kind: 1
+        SourceText: 45770.964833183054
+        Number: 45770.964833183054
+      - Kind: 1
+        SourceText: 39914.630000000005
+        Number: 39914.630000000005
+      - Kind: 1
+        SourceText: 178242.59483318304
+        Number: 178242.59483318304
+      - Kind: 1
+        SourceText: 121212.59483318304
+        Number: 121212.59483318304
+      - Kind: 1
+        SourceText: 620468.5172168885
+        Number: 620468.5172168885
+      - Kind: 1
+        SourceText: 0.5938291059905118
+        Number: 0.5938291059905118
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9|1|8'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 8
+        Number: 8
+      - Kind: 1
+        SourceText: 30631
+        Number: 30631
+      - Kind: 1
+        SourceText: 49009
+        Number: 49009
+      - Kind: 1
+        SourceText: 12252
+        Number: 12252
+      - Kind: 1
+        SourceText: 29321
+        Number: 29321
+      - Kind: 1
+        SourceText: 58519
+        Number: 58519
+      - Kind: 1
+        SourceText: 25240
+        Number: 25240
+      - Kind: 1
+        SourceText: 13797
+        Number: 13797
+      - Kind: 1
+        SourceText: 92
+        Number: 92
+      - Kind: 1
+        SourceText: 460
+        Number: 460
+      - Kind: 1
+        SourceText: 26700
+        Number: 26700
+      - Kind: 1
+        SourceText: 134
+        Number: 134
+      - Kind: 1
+        SourceText: 51990.66461571103
+        Number: 51990.66461571103
+      - Kind: 1
+        SourceText: 38996.93
+        Number: 38996.93
+      - Kind: 1
+        SourceText: 192389.59461571102
+        Number: 192389.59461571102
+      - Kind: 1
+        SourceText: 126652.59461571102
+        Number: 126652.59461571102
+      - Kind: 1
+        SourceText: 747121.1118325995
+        Number: 747121.1118325995
+      - Kind: 1
+        SourceText: 0.7150439540369216
+        Number: 0.7150439540369216
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9|1|9'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 9
+        Number: 9
+      - Kind: 1
+        SourceText: 34680
+        Number: 34680
+      - Kind: 1
+        SourceText: 55488
+        Number: 55488
+      - Kind: 1
+        SourceText: 13872
+        Number: 13872
+      - Kind: 1
+        SourceText: 30291
+        Number: 30291
+      - Kind: 1
+        SourceText: 64949
+        Number: 64949
+      - Kind: 1
+        SourceText: 26884
+        Number: 26884
+      - Kind: 1
+        SourceText: 10048
+        Number: 10048
+      - Kind: 1
+        SourceText: 67
+        Number: 67
+      - Kind: 1
+        SourceText: 444
+        Number: 444
+      - Kind: 1
+        SourceText: 32900
+        Number: 32900
+      - Kind: 1
+        SourceText: 165
+        Number: 165
+      - Kind: 1
+        SourceText: 58863.84129846709
+        Number: 58863.84129846709
+      - Kind: 1
+        SourceText: 40287.03
+        Number: 40287.03
+      - Kind: 1
+        SourceText: 212651.8712984671
+        Number: 212651.8712984671
+      - Kind: 1
+        SourceText: 142819.8712984671
+        Number: 142819.8712984671
+      - Kind: 1
+        SourceText: 889940.9831310667
+        Number: 889940.9831310667
+      - Kind: 1
+        SourceText: 0.8517319472831649
+        Number: 0.8517319472831649
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9|1|10'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 10
+        Number: 10
+      - Kind: 1
+        SourceText: 36906
+        Number: 36906
+      - Kind: 1
+        SourceText: 59049
+        Number: 59049
+      - Kind: 1
+        SourceText: 14762
+        Number: 14762
+      - Kind: 1
+        SourceText: 33883
+        Number: 33883
+      - Kind: 1
+        SourceText: 80982
+        Number: 80982
+      - Kind: 1
+        SourceText: 29100
+        Number: 29100
+      - Kind: 1
+        SourceText: 8548
+        Number: 8548
+      - Kind: 1
+        SourceText: 57
+        Number: 57
+      - Kind: 1
+        SourceText: 447
+        Number: 447
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 62641.48941812974
+        Number: 62641.48941812974
+      - Kind: 1
+        SourceText: 45064.39
+        Number: 45064.39
+      - Kind: 1
+        SourceText: 240355.87941812974
+        Number: 240355.87941812974
+      - Kind: 1
+        SourceText: 202707.87941812974
+        Number: 202707.87941812974
+      - Kind: 1
+        SourceText: 1092648.8625491965
+        Number: 1092648.8625491965
+      - Kind: 1
+        SourceText: 1.0457366960688685
+        Number: 1.0457366960688685
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9|0|1'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 9034
+        Number: 9034
+      - Kind: 1
+        SourceText: 13551
+        Number: 13551
+      - Kind: 1
+        SourceText: 9034
+        Number: 9034
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 4520
+        Number: 4520
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 375
+        Number: 375
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 14375.430965894024
+        Number: 14375.430965894024
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 32443.430965894026
+        Number: 32443.430965894026
+      - Kind: 1
+        SourceText: 27923.430965894026
+        Number: 27923.430965894026
+      - Kind: 1
+        SourceText: 27923.430965894026
+        Number: 27923.430965894026
+      - Kind: 1
+        SourceText: 0.026724556664118982
+        Number: 0.026724556664118982
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9|0|2'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 2
+        Number: 2
+      - Kind: 1
+        SourceText: 13468
+        Number: 13468
+      - Kind: 1
+        SourceText: 20201
+        Number: 20201
+      - Kind: 1
+        SourceText: 13468
+        Number: 13468
+      - Kind: 1
+        SourceText: 1769
+        Number: 1769
+      - Kind: 1
+        SourceText: 5486
+        Number: 5486
+      - Kind: 1
+        SourceText: 8082
+        Number: 8082
+      - Kind: 1
+        SourceText: 1049
+        Number: 1049
+      - Kind: 1
+        SourceText: 7
+        Number: 7
+      - Kind: 1
+        SourceText: 384
+        Number: 384
+      - Kind: 1
+        SourceText: 3000
+        Number: 3000
+      - Kind: 1
+        SourceText: 15
+        Number: 15
+      - Kind: 1
+        SourceText: 21430.0111388108
+        Number: 21430.0111388108
+      - Kind: 1
+        SourceText: 2352.77
+        Number: 2352.77
+      - Kind: 1
+        SourceText: 56204.7811388108
+        Number: 56204.7811388108
+      - Kind: 1
+        SourceText: 44073.7811388108
+        Number: 44073.7811388108
+      - Kind: 1
+        SourceText: 71997.21210470483
+        Number: 71997.21210470483
+      - Kind: 1
+        SourceText: 0.0689060587468956
+        Number: 0.0689060587468956
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9|0|3'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 3
+        Number: 3
+      - Kind: 1
+        SourceText: 16432
+        Number: 16432
+      - Kind: 1
+        SourceText: 24649
+        Number: 24649
+      - Kind: 1
+        SourceText: 16432
+        Number: 16432
+      - Kind: 1
+        SourceText: 4965
+        Number: 4965
+      - Kind: 1
+        SourceText: 13586
+        Number: 13586
+      - Kind: 1
+        SourceText: 11625
+        Number: 11625
+      - Kind: 1
+        SourceText: 2097
+        Number: 2097
+      - Kind: 1
+        SourceText: 14
+        Number: 14
+      - Kind: 1
+        SourceText: 406
+        Number: 406
+      - Kind: 1
+        SourceText: 5300
+        Number: 5300
+      - Kind: 1
+        SourceText: 27
+        Number: 27
+      - Kind: 1
+        SourceText: 26148.62356123694
+        Number: 26148.62356123694
+      - Kind: 1
+        SourceText: 6603.450000000001
+        Number: 6603.450000000001
+      - Kind: 1
+        SourceText: 79202.07356123693
+        Number: 79202.07356123693
+      - Kind: 1
+        SourceText: 60180.07356123693
+        Number: 60180.07356123693
+      - Kind: 1
+        SourceText: 132177.28566594177
+        Number: 132177.28566594177
+      - Kind: 1
+        SourceText: 0.1265023400886298
+        Number: 0.1265023400886298
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9|0|4'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 4
+        Number: 4
+      - Kind: 1
+        SourceText: 16532
+        Number: 16532
+      - Kind: 1
+        SourceText: 24798
+        Number: 24798
+      - Kind: 1
+        SourceText: 16532
+        Number: 16532
+      - Kind: 1
+        SourceText: 10852
+        Number: 10852
+      - Kind: 1
+        SourceText: 27851
+        Number: 27851
+      - Kind: 1
+        SourceText: 16400
+        Number: 16400
+      - Kind: 1
+        SourceText: 3746
+        Number: 3746
+      - Kind: 1
+        SourceText: 25
+        Number: 25
+      - Kind: 1
+        SourceText: 432
+        Number: 432
+      - Kind: 1
+        SourceText: 8200
+        Number: 8200
+      - Kind: 1
+        SourceText: 41
+        Number: 41
+      - Kind: 1
+        SourceText: 26306.688590675225
+        Number: 26306.688590675225
+      - Kind: 1
+        SourceText: 14433.160000000002
+        Number: 14433.160000000002
+      - Kind: 1
+        SourceText: 101654.84859067523
+        Number: 101654.84859067523
+      - Kind: 1
+        SourceText: 73308.84859067523
+        Number: 73308.84859067523
+      - Kind: 1
+        SourceText: 205486.134256617
+        Number: 205486.134256617
+      - Kind: 1
+        SourceText: 0.19666372106418903
+        Number: 0.19666372106418903
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9|0|5'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 5
+        Number: 5
+      - Kind: 1
+        SourceText: 15789
+        Number: 15789
+      - Kind: 1
+        SourceText: 23684
+        Number: 23684
+      - Kind: 1
+        SourceText: 15789
+        Number: 15789
+      - Kind: 1
+        SourceText: 16556
+        Number: 16556
+      - Kind: 1
+        SourceText: 41939
+        Number: 41939
+      - Kind: 1
+        SourceText: 21336
+        Number: 21336
+      - Kind: 1
+        SourceText: 4495
+        Number: 4495
+      - Kind: 1
+        SourceText: 30
+        Number: 30
+      - Kind: 1
+        SourceText: 459
+        Number: 459
+      - Kind: 1
+        SourceText: 11900
+        Number: 11900
+      - Kind: 1
+        SourceText: 60
+        Number: 60
+      - Kind: 1
+        SourceText: 25124.913806821198
+        Number: 25124.913806821198
+      - Kind: 1
+        SourceText: 22019.48
+        Number: 22019.48
+      - Kind: 1
+        SourceText: 120661.3938068212
+        Number: 120661.3938068212
+      - Kind: 1
+        SourceText: 82930.3938068212
+        Number: 82930.3938068212
+      - Kind: 1
+        SourceText: 288416.5280634382
+        Number: 288416.5280634382
+      - Kind: 1
+        SourceText: 0.2760335524855169
+        Number: 0.2760335524855169
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9|0|6'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 6
+        Number: 6
+      - Kind: 1
+        SourceText: 9826
+        Number: 9826
+      - Kind: 1
+        SourceText: 14739
+        Number: 14739
+      - Kind: 1
+        SourceText: 9826
+        Number: 9826
+      - Kind: 1
+        SourceText: 28150
+        Number: 28150
+      - Kind: 1
+        SourceText: 72526
+        Number: 72526
+      - Kind: 1
+        SourceText: 29202
+        Number: 29202
+      - Kind: 1
+        SourceText: 9589
+        Number: 9589
+      - Kind: 1
+        SourceText: 64
+        Number: 64
+      - Kind: 1
+        SourceText: 450
+        Number: 450
+      - Kind: 1
+        SourceText: 16100
+        Number: 16100
+      - Kind: 1
+        SourceText: 81
+        Number: 81
+      - Kind: 1
+        SourceText: 15635.70784490532
+        Number: 15635.70784490532
+      - Kind: 1
+        SourceText: 37439.5
+        Number: 37439.5
+      - Kind: 1
+        SourceText: 145253.20784490532
+        Number: 145253.20784490532
+      - Kind: 1
+        SourceText: 90362.20784490532
+        Number: 90362.20784490532
+      - Kind: 1
+        SourceText: 378778.7359083435
+        Number: 378778.7359083435
+      - Kind: 1
+        SourceText: 0.36251611785492444
+        Number: 0.36251611785492444
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9|0|7'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 7
+        Number: 7
+      - Kind: 1
+        SourceText: 9374
+        Number: 9374
+      - Kind: 1
+        SourceText: 14061
+        Number: 14061
+      - Kind: 1
+        SourceText: 9374
+        Number: 9374
+      - Kind: 1
+        SourceText: 30162
+        Number: 30162
+      - Kind: 1
+        SourceText: 80493
+        Number: 80493
+      - Kind: 1
+        SourceText: 33491
+        Number: 33491
+      - Kind: 1
+        SourceText: 18279
+        Number: 18279
+      - Kind: 1
+        SourceText: 122
+        Number: 122
+      - Kind: 1
+        SourceText: 433
+        Number: 433
+      - Kind: 1
+        SourceText: 21100
+        Number: 21100
+      - Kind: 1
+        SourceText: 106
+        Number: 106
+      - Kind: 1
+        SourceText: 14916.458919004934
+        Number: 14916.458919004934
+      - Kind: 1
+        SourceText: 40115.46
+        Number: 40115.46
+      - Kind: 1
+        SourceText: 154272.91891900494
+        Number: 154272.91891900494
+      - Kind: 1
+        SourceText: 81402.91891900494
+        Number: 81402.91891900494
+      - Kind: 1
+        SourceText: 460181.6548273484
+        Number: 460181.6548273484
+      - Kind: 1
+        SourceText: 0.4404240555267942
+        Number: 0.4404240555267942
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9|0|8'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 8
+        Number: 8
+      - Kind: 1
+        SourceText: 9484
+        Number: 9484
+      - Kind: 1
+        SourceText: 14225
+        Number: 14225
+      - Kind: 1
+        SourceText: 9484
+        Number: 9484
+      - Kind: 1
+        SourceText: 31693
+        Number: 31693
+      - Kind: 1
+        SourceText: 92439
+        Number: 92439
+      - Kind: 1
+        SourceText: 37267
+        Number: 37267
+      - Kind: 1
+        SourceText: 26070
+        Number: 26070
+      - Kind: 1
+        SourceText: 174
+        Number: 174
+      - Kind: 1
+        SourceText: 447
+        Number: 447
+      - Kind: 1
+        SourceText: 26700
+        Number: 26700
+      - Kind: 1
+        SourceText: 134
+        Number: 134
+      - Kind: 1
+        SourceText: 15090.436535299421
+        Number: 15090.436535299421
+      - Kind: 1
+        SourceText: 42151.69
+        Number: 42151.69
+      - Kind: 1
+        SourceText: 168649.1265352994
+        Number: 168649.1265352994
+      - Kind: 1
+        SourceText: 78612.12653529941
+        Number: 78612.12653529941
+      - Kind: 1
+        SourceText: 538793.7813626479
+        Number: 538793.7813626479
+      - Kind: 1
+        SourceText: 0.5156610216662895
+        Number: 0.5156610216662895
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9|0|9'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 9
+        Number: 9
+      - Kind: 1
+        SourceText: 10542
+        Number: 10542
+      - Kind: 1
+        SourceText: 15813
+        Number: 15813
+      - Kind: 1
+        SourceText: 10542
+        Number: 10542
+      - Kind: 1
+        SourceText: 34572
+        Number: 34572
+      - Kind: 1
+        SourceText: 108333
+        Number: 108333
+      - Kind: 1
+        SourceText: 40321
+        Number: 40321
+      - Kind: 1
+        SourceText: 20826
+        Number: 20826
+      - Kind: 1
+        SourceText: 139
+        Number: 139
+      - Kind: 1
+        SourceText: 427
+        Number: 427
+      - Kind: 1
+        SourceText: 32900
+        Number: 32900
+      - Kind: 1
+        SourceText: 165
+        Number: 165
+      - Kind: 1
+        SourceText: 16775.049063809474
+        Number: 16775.049063809474
+      - Kind: 1
+        SourceText: 45980.76
+        Number: 45980.76
+      - Kind: 1
+        SourceText: 192172.8090638095
+        Number: 192172.8090638095
+      - Kind: 1
+        SourceText: 98125.80906380949
+        Number: 98125.80906380949
+      - Kind: 1
+        SourceText: 636919.5904264573
+        Number: 636919.5904264573
+      - Kind: 1
+        SourceText: 0.6095738630983214
+        Number: 0.6095738630983214
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9|0|10'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 10
+        Number: 10
+      - Kind: 1
+        SourceText: 11476
+        Number: 11476
+      - Kind: 1
+        SourceText: 17215
+        Number: 17215
+      - Kind: 1
+        SourceText: 11476
+        Number: 11476
+      - Kind: 1
+        SourceText: 37051
+        Number: 37051
+      - Kind: 1
+        SourceText: 129414
+        Number: 129414
+      - Kind: 1
+        SourceText: 43329
+        Number: 43329
+      - Kind: 1
+        SourceText: 19477
+        Number: 19477
+      - Kind: 1
+        SourceText: 130
+        Number: 130
+      - Kind: 1
+        SourceText: 437
+        Number: 437
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 18262.345515302604
+        Number: 18262.345515302604
+      - Kind: 1
+        SourceText: 49277.83
+        Number: 49277.83
+      - Kind: 1
+        SourceText: 219906.1755153026
+        Number: 219906.1755153026
+      - Kind: 1
+        SourceText: 157100.1755153026
+        Number: 157100.1755153026
+      - Kind: 1
+        SourceText: 794019.7659417599
+        Number: 794019.7659417599
+      - Kind: 1
+        SourceText: 0.7599290450109506
+        Number: 0.7599290450109506
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9|1|1'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 9034
+        Number: 9034
+      - Kind: 1
+        SourceText: 21681
+        Number: 21681
+      - Kind: 1
+        SourceText: 9034
+        Number: 9034
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 4520
+        Number: 4520
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 428
+        Number: 428
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 23000.053041956187
+        Number: 23000.053041956187
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 41068.053041956184
+        Number: 41068.053041956184
+      - Kind: 1
+        SourceText: 36548.053041956184
+        Number: 36548.053041956184
+      - Kind: 1
+        SourceText: 36548.053041956184
+        Number: 36548.053041956184
+      - Kind: 1
+        SourceText: 0.03497888621480552
+        Number: 0.03497888621480552
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9|1|2'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 2
+        Number: 2
+      - Kind: 1
+        SourceText: 13468
+        Number: 13468
+      - Kind: 1
+        SourceText: 32322
+        Number: 32322
+      - Kind: 1
+        SourceText: 13468
+        Number: 13468
+      - Kind: 1
+        SourceText: 2831
+        Number: 2831
+      - Kind: 1
+        SourceText: 5980
+        Number: 5980
+      - Kind: 1
+        SourceText: 8082
+        Number: 8082
+      - Kind: 1
+        SourceText: 1049
+        Number: 1049
+      - Kind: 1
+        SourceText: 7
+        Number: 7
+      - Kind: 1
+        SourceText: 441
+        Number: 441
+      - Kind: 1
+        SourceText: 3000
+        Number: 3000
+      - Kind: 1
+        SourceText: 15
+        Number: 15
+      - Kind: 1
+        SourceText: 34288.44215774678
+        Number: 34288.44215774678
+      - Kind: 1
+        SourceText: 3765.23
+        Number: 3765.23
+      - Kind: 1
+        SourceText: 70969.67215774678
+        Number: 70969.67215774678
+      - Kind: 1
+        SourceText: 58838.67215774678
+        Number: 58838.67215774678
+      - Kind: 1
+        SourceText: 95386.72519970297
+        Number: 95386.72519970297
+      - Kind: 1
+        SourceText: 0.09129135834768258
+        Number: 0.09129135834768258
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9|1|3'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 3
+        Number: 3
+      - Kind: 1
+        SourceText: 16432
+        Number: 16432
+      - Kind: 1
+        SourceText: 39438
+        Number: 39438
+      - Kind: 1
+        SourceText: 16432
+        Number: 16432
+      - Kind: 1
+        SourceText: 7943
+        Number: 7943
+      - Kind: 1
+        SourceText: 14809
+        Number: 14809
+      - Kind: 1
+        SourceText: 11625
+        Number: 11625
+      - Kind: 1
+        SourceText: 2097
+        Number: 2097
+      - Kind: 1
+        SourceText: 14
+        Number: 14
+      - Kind: 1
+        SourceText: 468
+        Number: 468
+      - Kind: 1
+        SourceText: 5300
+        Number: 5300
+      - Kind: 1
+        SourceText: 27
+        Number: 27
+      - Kind: 1
+        SourceText: 41837.37336232961
+        Number: 41837.37336232961
+      - Kind: 1
+        SourceText: 10564.19
+        Number: 10564.19
+      - Kind: 1
+        SourceText: 100074.56336232962
+        Number: 100074.56336232962
+      - Kind: 1
+        SourceText: 81052.56336232962
+        Number: 81052.56336232962
+      - Kind: 1
+        SourceText: 176439.28856203257
+        Number: 176439.28856203257
+      - Kind: 1
+        SourceText: 0.16886398275026268
+        Number: 0.16886398275026268
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9|1|4'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 4
+        Number: 4
+      - Kind: 1
+        SourceText: 16532
+        Number: 16532
+      - Kind: 1
+        SourceText: 39677
+        Number: 39677
+      - Kind: 1
+        SourceText: 16532
+        Number: 16532
+      - Kind: 1
+        SourceText: 17362
+        Number: 17362
+      - Kind: 1
+        SourceText: 30357
+        Number: 30357
+      - Kind: 1
+        SourceText: 16400
+        Number: 16400
+      - Kind: 1
+        SourceText: 3746
+        Number: 3746
+      - Kind: 1
+        SourceText: 25
+        Number: 25
+      - Kind: 1
+        SourceText: 502
+        Number: 502
+      - Kind: 1
+        SourceText: 8200
+        Number: 8200
+      - Kind: 1
+        SourceText: 41
+        Number: 41
+      - Kind: 1
+        SourceText: 42090.91391290511
+        Number: 42090.91391290511
+      - Kind: 1
+        SourceText: 23091.460000000003
+        Number: 23091.460000000003
+      - Kind: 1
+        SourceText: 128603.37391290512
+        Number: 128603.37391290512
+      - Kind: 1
+        SourceText: 100257.37391290512
+        Number: 100257.37391290512
+      - Kind: 1
+        SourceText: 276696.6624749377
+        Number: 276696.6624749377
+      - Kind: 1
+        SourceText: 0.26481687168442564
+        Number: 0.26481687168442564
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9|1|5'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 5
+        Number: 5
+      - Kind: 1
+        SourceText: 15789
+        Number: 15789
+      - Kind: 1
+        SourceText: 37894
+        Number: 37894
+      - Kind: 1
+        SourceText: 15789
+        Number: 15789
+      - Kind: 1
+        SourceText: 26490
+        Number: 26490
+      - Kind: 1
+        SourceText: 45713
+        Number: 45713
+      - Kind: 1
+        SourceText: 21336
+        Number: 21336
+      - Kind: 1
+        SourceText: 4495
+        Number: 4495
+      - Kind: 1
+        SourceText: 30
+        Number: 30
+      - Kind: 1
+        SourceText: 538
+        Number: 538
+      - Kind: 1
+        SourceText: 11900
+        Number: 11900
+      - Kind: 1
+        SourceText: 60
+        Number: 60
+      - Kind: 1
+        SourceText: 40199.437755264415
+        Number: 40199.437755264415
+      - Kind: 1
+        SourceText: 35231.700000000004
+        Number: 35231.700000000004
+      - Kind: 1
+        SourceText: 152722.1377552644
+        Number: 152722.1377552644
+      - Kind: 1
+        SourceText: 114991.13775526441
+        Number: 114991.13775526441
+      - Kind: 1
+        SourceText: 391687.8002302021
+        Number: 391687.8002302021
+      - Kind: 1
+        SourceText: 0.3748709399171431
+        Number: 0.3748709399171431
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9|1|6'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 6
+        Number: 6
+      - Kind: 1
+        SourceText: 9826
+        Number: 9826
+      - Kind: 1
+        SourceText: 23582
+        Number: 23582
+      - Kind: 1
+        SourceText: 9826
+        Number: 9826
+      - Kind: 1
+        SourceText: 45040
+        Number: 45040
+      - Kind: 1
+        SourceText: 79053
+        Number: 79053
+      - Kind: 1
+        SourceText: 29202
+        Number: 29202
+      - Kind: 1
+        SourceText: 9589
+        Number: 9589
+      - Kind: 1
+        SourceText: 64
+        Number: 64
+      - Kind: 1
+        SourceText: 534
+        Number: 534
+      - Kind: 1
+        SourceText: 16100
+        Number: 16100
+      - Kind: 1
+        SourceText: 81
+        Number: 81
+      - Kind: 1
+        SourceText: 25016.708216199015
+        Number: 25016.708216199015
+      - Kind: 1
+        SourceText: 59903.200000000004
+        Number: 59903.200000000004
+      - Kind: 1
+        SourceText: 183624.90821619902
+        Number: 183624.90821619902
+      - Kind: 1
+        SourceText: 128733.90821619902
+        Number: 128733.90821619902
+      - Kind: 1
+        SourceText: 520421.7084464011
+        Number: 520421.7084464011
+      - Kind: 1
+        SourceText: 0.4980777417216703
+        Number: 0.4980777417216703
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9|1|7'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 7
+        Number: 7
+      - Kind: 1
+        SourceText: 9374
+        Number: 9374
+      - Kind: 1
+        SourceText: 22498
+        Number: 22498
+      - Kind: 1
+        SourceText: 9374
+        Number: 9374
+      - Kind: 1
+        SourceText: 48259
+        Number: 48259
+      - Kind: 1
+        SourceText: 87738
+        Number: 87738
+      - Kind: 1
+        SourceText: 33491
+        Number: 33491
+      - Kind: 1
+        SourceText: 18279
+        Number: 18279
+      - Kind: 1
+        SourceText: 122
+        Number: 122
+      - Kind: 1
+        SourceText: 513
+        Number: 513
+      - Kind: 1
+        SourceText: 21100
+        Number: 21100
+      - Kind: 1
+        SourceText: 106
+        Number: 106
+      - Kind: 1
+        SourceText: 23866.758606057392
+        Number: 23866.758606057392
+      - Kind: 1
+        SourceText: 64184.47
+        Number: 64184.47
+      - Kind: 1
+        SourceText: 194537.2286060574
+        Number: 194537.2286060574
+      - Kind: 1
+        SourceText: 121667.22860605741
+        Number: 121667.22860605741
+      - Kind: 1
+        SourceText: 642088.9370524585
+        Number: 642088.9370524585
+      - Kind: 1
+        SourceText: 0.614521267197473
+        Number: 0.614521267197473
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9|1|8'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 8
+        Number: 8
+      - Kind: 1
+        SourceText: 9484
+        Number: 9484
+      - Kind: 1
+        SourceText: 22761
+        Number: 22761
+      - Kind: 1
+        SourceText: 9484
+        Number: 9484
+      - Kind: 1
+        SourceText: 50709
+        Number: 50709
+      - Kind: 1
+        SourceText: 100758
+        Number: 100758
+      - Kind: 1
+        SourceText: 37267
+        Number: 37267
+      - Kind: 1
+        SourceText: 26070
+        Number: 26070
+      - Kind: 1
+        SourceText: 174
+        Number: 174
+      - Kind: 1
+        SourceText: 530
+        Number: 530
+      - Kind: 1
+        SourceText: 26700
+        Number: 26700
+      - Kind: 1
+        SourceText: 134
+        Number: 134
+      - Kind: 1
+        SourceText: 24145.75929560282
+        Number: 24145.75929560282
+      - Kind: 1
+        SourceText: 67442.97
+        Number: 67442.97
+      - Kind: 1
+        SourceText: 211314.72929560283
+        Number: 211314.72929560283
+      - Kind: 1
+        SourceText: 121277.72929560283
+        Number: 121277.72929560283
+      - Kind: 1
+        SourceText: 763366.6663480613
+        Number: 763366.6663480613
+      - Kind: 1
+        SourceText: 0.7305920162617525
+        Number: 0.7305920162617525
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9|1|9'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 9
+        Number: 9
+      - Kind: 1
+        SourceText: 10542
+        Number: 10542
+      - Kind: 1
+        SourceText: 25300
+        Number: 25300
+      - Kind: 1
+        SourceText: 10542
+        Number: 10542
+      - Kind: 1
+        SourceText: 55316
+        Number: 55316
+      - Kind: 1
+        SourceText: 118083
+        Number: 118083
+      - Kind: 1
+        SourceText: 40321
+        Number: 40321
+      - Kind: 1
+        SourceText: 20826
+        Number: 20826
+      - Kind: 1
+        SourceText: 139
+        Number: 139
+      - Kind: 1
+        SourceText: 507
+        Number: 507
+      - Kind: 1
+        SourceText: 32900
+        Number: 32900
+      - Kind: 1
+        SourceText: 165
+        Number: 165
+      - Kind: 1
+        SourceText: 26839.22983079616
+        Number: 26839.22983079616
+      - Kind: 1
+        SourceText: 73570.28
+        Number: 73570.28
+      - Kind: 1
+        SourceText: 239576.50983079616
+        Number: 239576.50983079616
+      - Kind: 1
+        SourceText: 145529.50983079616
+        Number: 145529.50983079616
+      - Kind: 1
+        SourceText: 908896.1761788575
+        Number: 908896.1761788575
+      - Kind: 1
+        SourceText: 0.8698733114766886
+        Number: 0.8698733114766886
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9|1|10'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1
+        Number: 1
+      - Kind: 1
+        SourceText: 10
+        Number: 10
+      - Kind: 1
+        SourceText: 11476
+        Number: 11476
+      - Kind: 1
+        SourceText: 27544
+        Number: 27544
+      - Kind: 1
+        SourceText: 11476
+        Number: 11476
+      - Kind: 1
+        SourceText: 59282
+        Number: 59282
+      - Kind: 1
+        SourceText: 141062
+        Number: 141062
+      - Kind: 1
+        SourceText: 43329
+        Number: 43329
+      - Kind: 1
+        SourceText: 19477
+        Number: 19477
+      - Kind: 1
+        SourceText: 130
+        Number: 130
+      - Kind: 1
+        SourceText: 519
+        Number: 519
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 0
+        Number: 0
+      - Kind: 1
+        SourceText: 29219.752824484167
+        Number: 29219.752824484167
+      - Kind: 1
+        SourceText: 78845.06
+        Number: 78845.06
+      - Kind: 1
+        SourceText: 272078.8128244842
+        Number: 272078.8128244842
+      - Kind: 1
+        SourceText: 209272.8128244842
+        Number: 209272.8128244842
+      - Kind: 1
+        SourceText: 1118168.9890033416
+        Number: 1118168.9890033416
+      - Kind: 1
+        SourceText: 1.0701611325334386
+        Number: 1.0701611325334386
+  - Name: "B05 \u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u044B"
+    Purpose: 1
+    Columns:
+    - "\u0421\u0442\u0438\u043B\u044C"
+    - "\u0411\u0430\u0437\u0430 gross"
+    - "\u0411\u0430\u0437\u0430 VIP gross"
+    - "\u0411\u0430\u0437\u0430 net"
+    - "\u041C\u0438\u0441\u0441\u0438\u0438 \u0431\u0430\u0437\u0430"
+    - "\u0411\u043E\u0439 \u0431\u0430\u0437\u0430"
+    - "\u041A\u043E\u0440\u0440\u0435\u043A\u0446\u0438\u044F"
+    - Gross RC
+    - VIP gross RC
+    - Net RC
+    - "\u041F\u043E\u043A\u0440\u044B\u0442\u0438\u0435"
+    - "VIP \u043F\u0440\u0438\u0440\u043E\u0441\u0442"
+    KeyColumns:
+    - "\u0421\u0442\u0438\u043B\u044C"
+    Rows:
+    - Key: '%D0%9C%D0%B8%D1%80%D0%BD%D1%8B%D0%B9'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u041C\u0438\u0440\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 969693
+        Number: 969693
+      - Kind: 1
+        SourceText: 1169682
+        Number: 1169682
+      - Kind: 1
+        SourceText: 690326
+        Number: 690326
+      - Kind: 1
+        SourceText: 252498
+        Number: 252498
+      - Kind: 1
+        SourceText: 56384
+        Number: 56384
+      - Kind: 1
+        SourceText: 33968.47706784065
+        Number: 33968.47706784065
+      - Kind: 1
+        SourceText: 1003661.4770678406
+        Number: 1003661.4770678406
+      - Kind: 1
+        SourceText: 1224031.563308545
+        Number: 1224031.563308545
+      - Kind: 1
+        SourceText: 724294.4770678406
+        Number: 724294.4770678406
+      - Kind: 1
+        SourceText: 0.6931973659522752
+        Number: 0.6931973659522752
+      - Kind: 1
+        SourceText: 0.2195661498182706
+        Number: 0.2195661498182706
+    - Key: '%D0%A1%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D1%81%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0421\u0431\u0430\u043B\u0430\u043D\u0441\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1049139
+        Number: 1049139
+      - Kind: 1
+        SourceText: 1282381
+        Number: 1282381
+      - Kind: 1
+        SourceText: 685408
+        Number: 685408
+      - Kind: 1
+        SourceText: 217065
+        Number: 217065
+      - Kind: 1
+        SourceText: 119020
+        Number: 119020
+      - Kind: 1
+        SourceText: 52482.64439611732
+        Number: 52482.64439611732
+      - Kind: 1
+        SourceText: 1101621.6443961174
+        Number: 1101621.6443961174
+      - Kind: 1
+        SourceText: 1366353.2310337876
+        Number: 1366353.2310337876
+      - Kind: 1
+        SourceText: 737890.6443961173
+        Number: 737890.6443961173
+      - Kind: 1
+        SourceText: 0.7062097907013389
+        Number: 0.7062097907013389
+      - Kind: 1
+        SourceText: 0.24031080723980303
+        Number: 0.24031080723980303
+    - Key: '%D0%91%D0%BE%D0%B5%D0%B2%D0%BE%D0%B9'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0411\u043E\u0435\u0432\u043E\u0439"
+        Number: 0
+      - Kind: 1
+        SourceText: 1137060
+        Number: 1137060
+      - Kind: 1
+        SourceText: 1388393
+        Number: 1388393
+      - Kind: 1
+        SourceText: 660659
+        Number: 660659
+      - Kind: 1
+        SourceText: 149166
+        Number: 149166
+      - Kind: 1
+        SourceText: 185218
+        Number: 185218
+      - Kind: 1
+        SourceText: 70197.06873282767
+        Number: 70197.06873282767
+      - Kind: 1
+        SourceText: 1207257.0687328277
+        Number: 1207257.0687328277
+      - Kind: 1
+        SourceText: 1500708.3099725242
+        Number: 1500708.3099725242
+      - Kind: 1
+        SourceText: 730856.0687328277
+        Number: 730856.0687328277
+      - Kind: 1
+        SourceText: 0.6994772399574408
+        Number: 0.6994772399574408
+      - Kind: 1
+        SourceText: 0.24307270492746968
+        Number: 0.24307270492746968
+  - Name: "B05 \u0418\u0441\u0442\u043E\u0447\u043D\u0438\u043A\u0438"
+    Purpose: 1
+    Columns:
+    - "\u0418\u0441\u0442\u043E\u0447\u043D\u0438\u043A"
+    - "\u0418\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u043D\u0438\u0435"
+    KeyColumns:
+    - "\u0418\u0441\u0442\u043E\u0447\u043D\u0438\u043A"
+    Rows:
+    - Key: STAR_FRONTIER_%D0%AD%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C_v1.76_RC1%284%29.xlsx
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "STAR_FRONTIER_\u042D\u043A\u043E\u043D\u043E\u043C\u0438\u0447\u0435\u0441\u043A\u0430\u044F_\u043C\u043E\u0434\u0435\u043B\u044C_v1.76_RC1(4).xlsx"
+        Number: 0
+      - Kind: 2
+        SourceText: B04 EventRates, LedgerPlan, ResearchNodes
+        Number: 0
+    - Key: '%D0%A7%D0%B0%D1%82%20%D0%B1%D0%BB%D0%BE%D0%BA%D0%B0%2005%2C%2016.12.2026'
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "\u0427\u0430\u0442 \u0431\u043B\u043E\u043A\u0430 05, 16.12.2026"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041A\u0430\u043D\u0434\u0438\u0434\u0430\u0442\u044B \u043A\u043E\u044D\u0444\u0444\u0438\u0446\u0438\u0435\u043D\u0442\u043E\u0432,
+          \u0430\u0433\u0440\u0435\u0433\u0430\u0442\u044B \u043F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0438\u0445
+          \u0440\u0430\u0441\u0447\u0451\u0442\u043E\u0432, HOLD"
+        Number: 0
+    - Key: B05%20Ledger
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: B05 Ledger
+        Number: 0
+      - Kind: 2
+        SourceText: "\u041F\u043B\u0430\u043D\u043E\u0432\u0430\u044F \u0447\u0443\u0432\u0441\u0442\u0432\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u044C:
+          missions \xD70.80/0.75412, combat \xD71.33; \u043E\u0441\u0442\u0430\u043B\u044C\u043D\u044B\u0435
+          \u0441\u0442\u0430\u0442\u044C\u0438 B04 \u0431\u0435\u0437 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0439.
+          \u041D\u0435 \u043F\u0440\u043E\u0433\u043D\u043E\u0437 \u0444\u0430\u043A\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0445
+          \u0441\u043E\u0431\u044B\u0442\u0438\u0439."
+        Number: 0
+    - Key: B05%20%D0%A0%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D1%8B
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: "B05 \u0420\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442\u044B"
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0410\u0433\u0440\u0435\u0433\u0430\u0442\u044B \u043F\u0440\u0435\u0434\u044B\u0434\u0443\u0449\u0435\u0433\u043E
+          \u043C\u043E\u0434\u0435\u043B\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F,
+          \u043F\u0435\u0440\u0435\u0441\u0447\u0438\u0442\u0430\u043D\u043D\u044B\u0435
+          \u0444\u043E\u0440\u043C\u0443\u043B\u0430\u043C\u0438; \u043D\u0435 \u043D\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043C\u0430\u044F
+          \u0432\u0430\u043B\u0438\u0434\u0430\u0446\u0438\u044F."
+        Number: 0
+    - Key: Binding
+      Target: {fileID: 0}
+      Values:
+      - Kind: 2
+        SourceText: Binding
+        Number: 0
+      - Kind: 2
+        SourceText: "\u0422\u043E\u0447\u043D\u044B\u0435 GUID, \u043F\u043E\u043B\u044F
+          \u0438 \u043F\u0443\u0442\u0438 Unity \u043D\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0435\u043D\u044B;
+          \u0444\u0430\u0439\u043B \u043D\u0435 \u044F\u0432\u043B\u044F\u0435\u0442\u0441\u044F
+          \u0433\u043E\u0442\u043E\u0432\u044B\u043C \u0438\u043C\u043F\u043E\u0440\u0442\u043E\u043C."
+        Number: 0

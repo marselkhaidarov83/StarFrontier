@@ -90,8 +90,14 @@ public class PlanetController : CustomMonoBehaviour
     private StationResearchPanelController _researchPanel;
     private Button _researchButton;
     private Button _sectorMaps;
+    private Button _returnShip;
     private TutorialButtonHint2A _mapsHint;
+    private TutorialButtonHint2A _returnShipHint;
+    private PlayerRecoveryService _recovery;
+    private PlayerRecoveryView _recoveryView;
     private StationConstructionPaymentPanel2A _mapPayment;
+
+    public void BindRecoveryView(PlayerRecoveryView view) => _recoveryView = view;
 
     private void OpenSectorMaps()
     {
@@ -137,28 +143,32 @@ public class PlanetController : CustomMonoBehaviour
         _researchPanel.Initialize(template, services.Get<IResearchService>(), gameSessionService,
             services.Get<IStationCardService>(), services.Get<IStationInfrastructureService>(), configService,
             _gameTimeService, eventBus);
-        _researchButton = CreateStationButton("OpenResearchButton", false);
+        _researchButton = CreateStationButton("OpenResearchButton", ResearchButtonIcon2A.Symbol.Atom, 210);
         _researchButton.onClick.AddListener(() => OpenStationResearch());
-        _sectorMaps = CreateStationButton("Карты секторов", true);
+        _sectorMaps = CreateStationButton("Карты секторов", ResearchButtonIcon2A.Symbol.Constellation, 319);
         _sectorMaps.onClick.AddListener(OpenSectorMaps);
         _mapsHint = new TutorialButtonHint2A(_sectorMaps, template, "Карты секторов", labelOnRight: true);
+        _recovery = services.Get<PlayerRecoveryService>();
+        _returnShip = CreateStationButton("Вернуть корабль", ResearchButtonIcon2A.Symbol.ReturnShip, 428);
+        _returnShip.onClick.AddListener(() => _recoveryView?.OpenConfirmation());
+        _returnShipHint = new TutorialButtonHint2A(_returnShip, template, "Вернуть корабль", labelOnRight: true);
     }
 
-    private Button CreateStationButton(string name, bool sectorMap)
+    private Button CreateStationButton(string name, ResearchButtonIcon2A.Symbol symbol, float top)
     {
         var rect = ResearchPanelUi2A.Rect(planetRoot.transform, name);
         rect.gameObject.AddComponent<Image>().color = Color.clear;
-        var icon = ResearchPanelUi2A.Rect(rect, sectorMap ? "Constellation" : "Atom")
+        var icon = ResearchPanelUi2A.Rect(rect, symbol.ToString())
             .gameObject.AddComponent<ResearchButtonIcon2A>();
         ResearchPanelUi2A.Stretch(icon.rectTransform);
         icon.color = MissionPanelStyle2A.ActionAccent;
         icon.raycastTarget = false;
         icon.FilledBackground = true;
-        icon.SectorMap = sectorMap;
+        icon.Icon = symbol;
         var button = rect.gameObject.AddComponent<Button>();
         button.targetGraphic = icon;
         ConfigureLockedButtonColor(button);
-        ResearchPanelUi2A.Place(rect, 16, sectorMap ? 319 : 210, 104, 104);
+        ResearchPanelUi2A.Place(rect, 16, top, 104, 104);
         rect.gameObject.SetActive(false);
         return button;
     }
@@ -188,7 +198,18 @@ public class PlanetController : CustomMonoBehaviour
             StationLocationRules.IsInside(gameSessionService.State, system));
         _researchButton.transform.SetAsLastSibling();
         _sectorMaps.transform.SetAsLastSibling();
+        _returnShip.transform.SetAsLastSibling();
         RefreshSectorMaps();
+        RefreshShipRecovery();
+    }
+
+    private void RefreshShipRecovery()
+    {
+        if (_returnShip == null) return;
+        bool visible = planetRoot.activeInHierarchy && _recoveryView != null && _recovery.CanOffer;
+        if (visible != _returnShip.gameObject.activeSelf) _returnShip.gameObject.SetActive(visible);
+        _returnShip.interactable = visible;
+        _returnShipHint.SetVisible(visible && _recovery.ShouldPointToButton);
     }
     private GameObject _menuAreaHost;
     private RectTransform _menuArea;
@@ -260,16 +281,19 @@ public class PlanetController : CustomMonoBehaviour
 
         if (_researchButton != null && _researchButton.gameObject.activeInHierarchy)
         {
-            var rect = _researchButton.GetComponent<RectTransform>();
             float size = 90f * scale;
-            if (rect.anchoredPosition != new Vector2(margin, -top) ||
-                rect.sizeDelta != new Vector2(size, size))
-                ResearchPanelUi2A.Place(rect, margin, top, size, size);
-            var mapRect = (RectTransform)_sectorMaps.transform;
-            float mapTop = top + size + 5f * scale;
-            if (mapRect.anchoredPosition != new Vector2(margin, -mapTop) || mapRect.sizeDelta != rect.sizeDelta)
-                ResearchPanelUi2A.Place(mapRect, margin, mapTop, size, size);
+            float rowStep = size + 5f * scale;
+            PlaceStationButton(_researchButton, margin, top, size);
+            PlaceStationButton(_sectorMaps, margin, top + rowStep, size);
+            PlaceStationButton(_returnShip, margin, top + 2f * rowStep, size);
         }
+    }
+
+    private static void PlaceStationButton(Button button, float left, float top, float size)
+    {
+        var rect = (RectTransform)button.transform;
+        if (rect.anchoredPosition != new Vector2(left, -top) || rect.sizeDelta != new Vector2(size, size))
+            ResearchPanelUi2A.Place(rect, left, top, size, size);
     }
 
     public void Initialize()
@@ -509,6 +533,7 @@ public class PlanetController : CustomMonoBehaviour
         if (openGovernmentButton != null) openGovernmentButton.interactable = CanOpenMissions;
         if (_researchButton != null) _researchButton.interactable = !TutorialInProgress;
         RefreshSectorMaps();
+        RefreshShipRecovery();
 
         _hangarHint?.SetVisible(openHangarButton.gameObject.activeInHierarchy &&
             (hangarBlock == null || !hangarBlock.activeInHierarchy) && (_startingPath.ShouldHighlightHangar || _startingPath.GuideUpgradeHangar));

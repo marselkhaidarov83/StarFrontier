@@ -18,11 +18,11 @@ MonoBehaviour:
     \u043D\u0430\u0448\u0443 \u0441\u0438\u0441\u0442\u0435\u043C\u0443."
   icon: {fileID: 0}
   behaviorWeights:
-  - behaviorType: 20
-    weight: 390
-  - behaviorType: 21
-    weight: 78
   - behaviorType: 22
-    weight: 39
+    weight: 40
+  - behaviorType: 21
+    weight: 10
+  - behaviorType: 20
+    weight: 50
   - behaviorType: 11
     weight: 2

@@ -1,12 +1,14 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>Shared circular station button with an atom or a constellation.</summary>
+/// <summary>Shared circular station action icons.</summary>
 [RequireComponent(typeof(CanvasRenderer))]
 public sealed class ResearchButtonIcon2A : MaskableGraphic
 {
+    public enum Symbol { Atom, Constellation, ReturnShip }
+
     public bool FilledBackground;
-    public bool SectorMap;
+    public Symbol Icon;
     private static readonly Vector2[] Stars =
     {
         new(-.57f, -.26f), new(-.32f, .43f), new(.08f, .03f),
@@ -35,7 +37,12 @@ public sealed class ResearchButtonIcon2A : MaskableGraphic
             }
         }
         Ellipse(mesh, center, radius, radius, 0, Mathf.Max(1, radius * .055f));
-        if (SectorMap)
+        if (Icon == Symbol.ReturnShip)
+        {
+            DrawReturnShip(mesh, center, radius);
+            return;
+        }
+        if (Icon == Symbol.Constellation)
         {
             for (int i = 0; i < Stars.Length; i++)
             {
@@ -50,6 +57,30 @@ public sealed class ResearchButtonIcon2A : MaskableGraphic
         for (int orbit = 0; orbit < 3; orbit++)
             Ellipse(mesh, center, radius * .72f, radius * .25f, orbit * Mathf.PI / 3f, Mathf.Max(1, radius * .07f));
         Ellipse(mesh, center, radius * .09f, radius * .09f, 0, radius * .15f);
+    }
+
+    private void DrawReturnShip(VertexHelper mesh, Vector2 center, float radius)
+    {
+        float width = Mathf.Max(1f, radius * .07f);
+        Vector2 nose = center + Vector2.up * (.45f * radius);
+        Vector2 left = center + new Vector2(-.26f, -.25f) * radius;
+        Vector2 right = center + new Vector2(.26f, -.25f) * radius;
+        Stroke(mesh, nose, left, width);
+        Stroke(mesh, nose, right, width);
+        Stroke(mesh, left, center, width);
+        Stroke(mesh, center, right, width);
+
+        const int steps = 20;
+        var previous = center + new Vector2(.38f, .52f) * radius;
+        for (int i = 1; i <= steps; i++)
+        {
+            float angle = Mathf.Lerp(.94f, 4.93f, i / (float)steps);
+            var next = center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (.65f * radius);
+            Stroke(mesh, previous, next, width);
+            previous = next;
+        }
+        Stroke(mesh, previous, previous + new Vector2(-.17f, .18f) * radius, width);
+        Stroke(mesh, previous, previous + new Vector2(-.24f, -.07f) * radius, width);
     }
     private void Ellipse(VertexHelper mesh, Vector2 center, float rx, float ry, float angle, float thickness)
     {

@@ -44,8 +44,8 @@ MonoBehaviour:
   EngineRangeMax: 0
   FuelCapacityMin: 0
   FuelCapacityMax: 0
-  RadarRangeMin: 100
-  RadarRangeMax: 150
+  RadarRangeMin: 1140
+  RadarRangeMax: 1260
   ScannerRangeMin: 0
   ScannerRangeMax: 0
   RepairPerCycleMin: 0

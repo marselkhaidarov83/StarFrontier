@@ -10,11 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4d1d231f51b49198e5e666e13e859ab, type: 3}
-  m_Name: "enemy_equipment_ancients_shield_L09_01"
+  m_Name: enemy_equipment_ancients_shield_L09_01
   m_EditorClassIdentifier: Data::ShipEquipmentConfig
-  id: "enemy_equipment_ancients_shield_L09_01"
-  displayName: "Эгида древних «Вечность»"
-  description: "Эгида древних фракции Древних окружает корабль защитным полем. Конструкция хранит характерные следы технологий своих создателей."
+  id: enemy_equipment_ancients_shield_L09_01
+  displayName: "\u042D\u0433\u0438\u0434\u0430 \u0434\u0440\u0435\u0432\u043D\u0438\u0445
+    \xAB\u0412\u0435\u0447\u043D\u043E\u0441\u0442\u044C\xBB"
+  description: "\u042D\u0433\u0438\u0434\u0430 \u0434\u0440\u0435\u0432\u043D\u0438\u0445
+    \u0444\u0440\u0430\u043A\u0446\u0438\u0438 \u0414\u0440\u0435\u0432\u043D\u0438\u0445
+    \u043E\u043A\u0440\u0443\u0436\u0430\u0435\u0442 \u043A\u043E\u0440\u0430\u0431\u043B\u044C
+    \u0437\u0430\u0449\u0438\u0442\u043D\u044B\u043C \u043F\u043E\u043B\u0435\u043C.
+    \u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0446\u0438\u044F \u0445\u0440\u0430\u043D\u0438\u0442
+    \u0445\u0430\u0440\u0430\u043A\u0442\u0435\u0440\u043D\u044B\u0435 \u0441\u043B\u0435\u0434\u044B
+    \u0442\u0435\u0445\u043D\u043E\u043B\u043E\u0433\u0438\u0439 \u0441\u0432\u043E\u0438\u0445
+    \u0441\u043E\u0437\u0434\u0430\u0442\u0435\u043B\u0435\u0439."
   icon: {fileID: 21300000, guid: 9e174760177b434f899e014aaf51d27e, type: 3}
   lootHealth: 1
   itemCategory: 10
@@ -22,6 +30,7 @@ MonoBehaviour:
   marketDevelopmentLevel: 9
   cargoSize: 9
   isLegal: 1
+  enemyOnly: 1
   Level: 9
   Variant: 0
   Slot: 6
@@ -44,6 +53,5 @@ MonoBehaviour:
   GrabberStrengthMax: 0
   GrabberRangeMin: 0
   GrabberRangeMax: 0
-  ShieldMin: 500
-  ShieldMax: 525
-  enemyOnly: 1
+  ShieldMin: 4293
+  ShieldMax: 4841

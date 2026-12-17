@@ -30,6 +30,10 @@ public class PlayerState
         0;
 
     public StartingPathState StartingPath;
+    public ShipRuntimeData ShipAwaitingRecovery;
+    public int ShipRecoveryDeathTick;
+    public bool ShipRecoveryOfferExplained;
+    public bool ShipRecoveryHintPending;
     public List<FlightJournalMessage> FlightJournal = new();
 
     public string CurrentSystemId;

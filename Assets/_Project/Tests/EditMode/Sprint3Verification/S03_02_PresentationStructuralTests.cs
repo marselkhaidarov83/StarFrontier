@@ -30,10 +30,16 @@ public sealed class S03_02_PresentationStructuralTests
                 "OnPointerClick",
                 1);
 
-        Assert.That(SfTestReflection.MethodReferences(click, "SimpleEventBus", "Publish"), Is.True,
-            "The pointer handler must forward the click to the central destination controller.");
+        MethodInfo selectPlanet = SfTestReflection.RequireMethod(viewType, "SelectPlanet", 1);
+
+        Assert.That(SfTestReflection.MethodReferences(click, "PlanetSelectableView2", "SelectPlanet"), Is.True,
+            "The pointer handler must use the shared planet selection path.");
+        Assert.That(SfTestReflection.MethodReferences(selectPlanet, "SimpleEventBus", "Publish"), Is.True,
+            "Planet selection must forward the click to the central destination controller.");
         Assert.That(SfTestReflection.MethodReferences(click, "ITargetService2A", "TrySelectTarget"), Is.False,
-            "A pointer click must not select a planet before detection is checked.");
+            "The pointer handler must leave target selection to the destination controller.");
+        Assert.That(SfTestReflection.MethodReferences(selectPlanet, "ITargetService2A", "TrySelectTarget"), Is.False,
+            "The shared selection path must leave target selection to the destination controller.");
 
         Type controller = SfTestReflection.RequireType("SystemMapDestinationController2");
         MethodInfo select = SfTestReflection.RequireMethod(controller, "OnPlanetSelected", 1);

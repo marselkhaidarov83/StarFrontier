@@ -15,15 +15,24 @@ MonoBehaviour:
   id: weapon_infected_burst_silver_L09_01
   displayName: "\u041F\u0443\u043B\u044C\u0441\u0438\u0440\u0443\u044E\u0449\u0438\u0439
     \u043D\u0430\u0440\u044B\u0432"
-  description: "Разрывается серией резких органических выбросов. Осколки уплотнённой ткани летят плотной очередью, словно оружие само стремится настигнуть добычу."
+  description: "\u0420\u0430\u0437\u0440\u044B\u0432\u0430\u0435\u0442\u0441\u044F
+    \u0441\u0435\u0440\u0438\u0435\u0439 \u0440\u0435\u0437\u043A\u0438\u0445 \u043E\u0440\u0433\u0430\u043D\u0438\u0447\u0435\u0441\u043A\u0438\u0445
+    \u0432\u044B\u0431\u0440\u043E\u0441\u043E\u0432. \u041E\u0441\u043A\u043E\u043B\u043A\u0438
+    \u0443\u043F\u043B\u043E\u0442\u043D\u0451\u043D\u043D\u043E\u0439 \u0442\u043A\u0430\u043D\u0438
+    \u043B\u0435\u0442\u044F\u0442 \u043F\u043B\u043E\u0442\u043D\u043E\u0439 \u043E\u0447\u0435\u0440\u0435\u0434\u044C\u044E,
+    \u0441\u043B\u043E\u0432\u043D\u043E \u043E\u0440\u0443\u0436\u0438\u0435 \u0441\u0430\u043C\u043E
+    \u0441\u0442\u0440\u0435\u043C\u0438\u0442\u0441\u044F \u043D\u0430\u0441\u0442\u0438\u0433\u043D\u0443\u0442\u044C
+    \u0434\u043E\u0431\u044B\u0447\u0443."
   icon: {fileID: 21300000, guid: acc822bfc4c98471799885f3d3ba4e02, type: 3}
+  lootHealth: 1
+  enemyOnly: 1
   level: 9
-  cargoSizeMin: 9
-  cargoSizeMax: 10
-  baseDamageMin: 125
-  baseDamageMax: 160
-  rangeMin: 198
-  rangeMax: 221
+  cargoSizeMin: 12
+  cargoSizeMax: 13
+  baseDamageMin: 98
+  baseDamageMax: 108
+  rangeMin: 1080
+  rangeMax: 1195
   energyCostMin: 12
   energyCostMax: 14
   projectileLifetimeMin: 13
@@ -37,4 +46,3 @@ MonoBehaviour:
   maxAmmoChargesMin: 0
   maxAmmoChargesMax: 0
   maximumDurability: 300
-  enemyOnly: 1

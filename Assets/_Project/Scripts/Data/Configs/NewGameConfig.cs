@@ -15,6 +15,7 @@ public class NewGameConfig : BaseConfig
     public int StartCredit = 1000;
     [Tooltip("Количество алмазов у игрока при начале обычной новой игры.")]
     [Min(0)] public int StartDiamonds = 10;
+    [Min(1)] public int ShipRecoveryDiamondCost = 5;
     [Header("Стартовый путь игрока")]
     public StarSystemConfig OpeningSystem;
     public AllyConfig RangerShipReward;

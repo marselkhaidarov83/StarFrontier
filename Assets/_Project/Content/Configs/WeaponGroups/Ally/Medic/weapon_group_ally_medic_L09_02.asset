@@ -25,10 +25,8 @@ MonoBehaviour:
     weaponCount > 1."
   icon: {fileID: 0}
   enemyFaction: 0
-  weaponCount: 5
+  weaponCount: 3
   weaponConfigs:
+  - {fileID: 11400000, guid: aeebe6415c09d4f23ac346f351e0aa50, type: 2}
   - {fileID: 11400000, guid: 6af9fe757b86e4963b593c87fe5117b8, type: 2}
-  - {fileID: 11400000, guid: 09d39b800872b41d3a7bb8b06a92999c, type: 2}
-  - {fileID: 11400000, guid: 3fe65eb46ec3948cdb7cdc1bd258a98b, type: 2}
-  - {fileID: 11400000, guid: de54f1b4d38e2412ea1ed5b0336e7a2a, type: 2}
-  - {fileID: 11400000, guid: 9bbc49c5a78fd47bf9d15f4e55d34feb, type: 2}
+  - {fileID: 11400000, guid: 3e283f87ed4be4b27844fd570195741f, type: 2}

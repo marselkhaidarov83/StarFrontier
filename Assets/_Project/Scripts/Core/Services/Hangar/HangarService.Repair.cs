@@ -49,7 +49,7 @@ public partial class HangarService
             var shield = ShipLoadoutRules.Component(ship, ShipComponentSlot.ShieldGenerator);
             bool repairedShield = shield != null && plan.Equipment.Contains(shield);
             foreach (var item in plan.Equipment)
-                RestoreEquipment(item);
+                ShipLoadoutRules.RestoreEquipmentCondition(item);
             if (repairedShield) RefreshInstalledShield(ship);
             market.Revision++;
 
@@ -334,7 +334,7 @@ public partial class HangarService
         try
         {
             int previous = component.CurrentDurability;
-            RestoreEquipment(component);
+            ShipLoadoutRules.RestoreEquipmentCondition(component);
             PublishLoadoutEvent(new ShipEquipmentChangedEvent(ship.ShipId));
             PublishLoadoutEvent(new SaveNeedEvent(saveReason));
             reason = $"{name} отремонтирован. Прочность: {previous} → {component.CurrentDurability}.";
@@ -367,7 +367,7 @@ public partial class HangarService
         _changingLoadout = true;
         try
         {
-            RestoreEquipment(engine);
+            ShipLoadoutRules.RestoreEquipmentCondition(engine);
             engine.CurrentDurability = target;
             PublishLoadoutEvent(new ShipEquipmentChangedEvent(ship.ShipId));
             PublishLoadoutEvent(new ShipStatsChangedEvent(ship.ShipId));
@@ -376,13 +376,6 @@ public partial class HangarService
             return true;
         }
         finally { _changingLoadout = false; }
-    }
-
-    private static void RestoreEquipment(SystemNpcWeaponRuntimeState item)
-    {
-        item.CurrentDurability = item.MaximumDurability;
-        item.FractionalUsageWear = 0d;
-        item.ShieldDamageTaken = 0;
     }
 
     public bool TryDebugBreakWeapon(out string reason)

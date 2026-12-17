@@ -54,8 +54,12 @@ public sealed class PlanetSelectableView2 :
         }
     }
 
-    public void OnPointerClick(
-        PointerEventData eventData)
+    public void OnPointerClick(PointerEventData eventData) =>
+        SelectPlanet(SystemMapClickArea2.GetMapClickPosition(eventData));
+
+    public void SelectForMission() => SelectPlanet(null);
+
+    private void SelectPlanet(Vector3? mapClickPosition)
     {
         if (_startingPath?.AreSystemObjectsLocked == true) return;
 
@@ -70,6 +74,6 @@ public sealed class PlanetSelectableView2 :
 
         _simpleEventBus?.Publish(new SystemObjectsPanelCloseRequestedEvent2A());
 
-        _simpleEventBus?.Publish(new PlanetSelectedEvent(_planet, SystemMapClickArea2.GetMapClickPosition(eventData)));
+        _simpleEventBus?.Publish(new PlanetSelectedEvent(_planet, mapClickPosition));
     }
 }

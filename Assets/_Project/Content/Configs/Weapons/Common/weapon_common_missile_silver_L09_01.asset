@@ -14,15 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Data::WeaponConfig
   id: weapon_common_missile_silver_L09_01
   displayName: "\u0420\u0430\u043A\u0435\u0442\u043D\u0430\u044F \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0430"
-  description: "Выпускает управляемые ракеты, которые догоняют цель вдали от носовых орудий. Боезапас хранится в защищённых кассетах, готовых к следующему залпу."
+  description: "\u0412\u044B\u043F\u0443\u0441\u043A\u0430\u0435\u0442 \u0443\u043F\u0440\u0430\u0432\u043B\u044F\u0435\u043C\u044B\u0435
+    \u0440\u0430\u043A\u0435\u0442\u044B, \u043A\u043E\u0442\u043E\u0440\u044B\u0435
+    \u0434\u043E\u0433\u043E\u043D\u044F\u044E\u0442 \u0446\u0435\u043B\u044C \u0432\u0434\u0430\u043B\u0438
+    \u043E\u0442 \u043D\u043E\u0441\u043E\u0432\u044B\u0445 \u043E\u0440\u0443\u0434\u0438\u0439.
+    \u0411\u043E\u0435\u0437\u0430\u043F\u0430\u0441 \u0445\u0440\u0430\u043D\u0438\u0442\u0441\u044F
+    \u0432 \u0437\u0430\u0449\u0438\u0449\u0451\u043D\u043D\u044B\u0445 \u043A\u0430\u0441\u0441\u0435\u0442\u0430\u0445,
+    \u0433\u043E\u0442\u043E\u0432\u044B\u0445 \u043A \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0435\u043C\u0443
+    \u0437\u0430\u043B\u043F\u0443."
   icon: {fileID: 21300000, guid: f17e7def13b42437f9dd41e8f9781110, type: 3}
+  lootHealth: 1
+  enemyOnly: 0
   level: 9
-  cargoSizeMin: 9
-  cargoSizeMax: 10
-  baseDamageMin: 112
-  baseDamageMax: 138
-  rangeMin: 302
-  rangeMax: 332
+  cargoSizeMin: 11
+  cargoSizeMax: 12
+  baseDamageMin: 98
+  baseDamageMax: 108
+  rangeMin: 3324
+  rangeMax: 3676
   energyCostMin: 13
   energyCostMax: 15
   projectileLifetimeMin: 12
@@ -34,5 +43,5 @@ MonoBehaviour:
   projectilePrefabRef: {fileID: 2113405778882139475, guid: 28f12efcbfd6647aead263e7c312c118, type: 3}
   usesAmmo: 1
   maxAmmoChargesMin: 54
-  maxAmmoChargesMax: 73
+  maxAmmoChargesMax: 63
   maximumDurability: 300

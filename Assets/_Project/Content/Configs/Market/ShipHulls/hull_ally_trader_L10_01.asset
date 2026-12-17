@@ -13,18 +13,27 @@ MonoBehaviour:
   m_Name: hull_ally_trader_L10_01
   m_EditorClassIdentifier: 
   id: hull_ally_trader_L10_01
-  displayName: "Корпус «Изобилие»"
-  description: "Вместительный торговый корпус для долгих караванных рейсов. Просторные грузовые отсеки и надёжные переборки помогают доставить ценный груз сквозь неспокойные сектора."
+  displayName: "\u041A\u043E\u0440\u043F\u0443\u0441 \xAB\u0418\u0437\u043E\u0431\u0438\u043B\u0438\u0435\xBB"
+  description: "\u0412\u043C\u0435\u0441\u0442\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439
+    \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0439 \u043A\u043E\u0440\u043F\u0443\u0441
+    \u0434\u043B\u044F \u0434\u043E\u043B\u0433\u0438\u0445 \u043A\u0430\u0440\u0430\u0432\u0430\u043D\u043D\u044B\u0445
+    \u0440\u0435\u0439\u0441\u043E\u0432. \u041F\u0440\u043E\u0441\u0442\u043E\u0440\u043D\u044B\u0435
+    \u0433\u0440\u0443\u0437\u043E\u0432\u044B\u0435 \u043E\u0442\u0441\u0435\u043A\u0438
+    \u0438 \u043D\u0430\u0434\u0451\u0436\u043D\u044B\u0435 \u043F\u0435\u0440\u0435\u0431\u043E\u0440\u043A\u0438
+    \u043F\u043E\u043C\u043E\u0433\u0430\u044E\u0442 \u0434\u043E\u0441\u0442\u0430\u0432\u0438\u0442\u044C
+    \u0446\u0435\u043D\u043D\u044B\u0439 \u0433\u0440\u0443\u0437 \u0441\u043A\u0432\u043E\u0437\u044C
+    \u043D\u0435\u0441\u043F\u043E\u043A\u043E\u0439\u043D\u044B\u0435 \u0441\u0435\u043A\u0442\u043E\u0440\u0430."
   icon: {fileID: 21300000, guid: c923e837abc234aad907f7a1ff442cc3, type: 3}
-  Hull: {fileID: 11400000, guid: f88cc513970a144bebeef634edf9355b, type: 2}
   Level: 10
-  MaximumHullMin: 220
-  MaximumHullMax: 262
-  CargoCapacityMin: 348
-  CargoCapacityMax: 372
-  WeaponSlotCount: 5
-  AvailableComponentSlots: 71
+  Hull: {fileID: 11400000, guid: f88cc513970a144bebeef634edf9355b, type: 2}
+  EnemyHull: {fileID: 0}
   AccelerationMin: 4.85
   AccelerationMax: 5.35
-  TurnRadius: 300
+  TurnRadius: 390
   VisualSize: 36
+  WeaponSlotCount: 2
+  AvailableComponentSlots: 71
+  MaximumHullMin: 6940
+  MaximumHullMax: 7887
+  CargoCapacityMin: 970
+  CargoCapacityMax: 994

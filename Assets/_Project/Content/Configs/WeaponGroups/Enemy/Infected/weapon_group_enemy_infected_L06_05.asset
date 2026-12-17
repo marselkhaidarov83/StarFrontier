@@ -27,4 +27,4 @@ MonoBehaviour:
   weaponConfigs:
   - {fileID: 11400000, guid: 2603e2367bcfa4a0b9f18edeef04f0d0, type: 2}
   - {fileID: 11400000, guid: 1f298283e1aa7493885aaed6fbebab4e, type: 2}
-  - {fileID: 11400000, guid: 829b808064f5e46ebbc600c7f06de63b, type: 2}
+  - {fileID: 11400000, guid: 453124626f18c4b59ab8e5abc0bfcea9, type: 2}

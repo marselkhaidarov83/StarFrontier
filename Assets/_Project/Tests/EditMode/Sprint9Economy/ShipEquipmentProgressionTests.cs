@@ -6,6 +6,9 @@ using UnityEngine;
 
 public sealed class ShipEquipmentProgressionTests
 {
+    private const string EquipmentFolder = "Assets/_Project/Content/Configs/Market/ShipEquipment";
+    private const string CommonWeaponFolder = "Assets/_Project/Content/Configs/Weapons/Common";
+
     [Test]
     public void InstanceRollStaysInsideRangesAndSurvivesSaveAndLootCopy()
     {
@@ -43,10 +46,10 @@ public sealed class ShipEquipmentProgressionTests
     }
 
     [Test]
-    public void EveryAlliedEquipmentSlotHasThreeVariantsTenLevelsAndIncreasingRangesAndCargo()
+    public void AlliedEquipmentKeepsThreeVariantsAndProgressesAcrossTenLevels()
     {
         var equipment = AssetDatabase.FindAssets("t:ShipEquipmentConfig",
-                new[] { "Assets/_Project/Content/Configs/Market/ShipEquipment" })
+                new[] { EquipmentFolder })
             .Select(g => AssetDatabase.LoadAssetAtPath<ShipEquipmentConfig>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
         Assert.AreEqual(210, equipment.Length);
         Assert.IsTrue(equipment.All(c => c != null && !c.EnemyOnly));
@@ -56,21 +59,45 @@ public sealed class ShipEquipmentProgressionTests
             var levels = equipment.Where(c => c.Slot == slot && c.Variant == variant).OrderBy(c => c.Level).ToArray();
             CollectionAssert.AreEqual(Enumerable.Range(1, 10), levels.Select(c => c.Level));
             Assert.AreEqual(10, levels.Length);
+            bool productionScanner = slot == ShipComponentSlot.Scanner && variant == ShipEquipmentVariant.Expedition;
+            if (productionScanner)
+            {
+                foreach (var scanner in levels)
+                {
+                    Assert.That(scanner.ScannerRangeMin, Is.Zero, scanner.Id);
+                    Assert.That(scanner.ScannerRangeMax, Is.Zero, scanner.Id);
+                }
+            }
             for (int i = 1; i < levels.Length; i++)
             {
                 Assert.Greater(levels[i].CargoSizeMin, levels[i - 1].CargoSizeMin);
                 Assert.Greater(levels[i].CargoSizeMax, levels[i - 1].CargoSizeMax);
+                if (productionScanner)
+                    continue;
+
                 var previous = levels[i - 1].RollRuntimeStats(7);
                 var current = levels[i].RollRuntimeStats(7);
-                Assert.Greater(MainStat(slot, current), MainStat(slot, previous));
+                Assert.Greater(MainStat(slot, current), MainStat(slot, previous), levels[i].Id);
             }
             Assert.IsTrue(levels.All(c => c.Icon != null));
         }
     }
 
     [Test]
-    public void EveryMarketLevelOffersAllEquipmentAndAlliedWeaponsUpToThatLevel()
+    public void EveryMarketLevelOffersProductionEquipmentAndWeaponsUpToThatLevel()
     {
+        var productionComponents = AssetDatabase.FindAssets("t:ShipEquipmentConfig", new[] { EquipmentFolder })
+            .Select(guid => AssetDatabase.LoadAssetAtPath<ShipEquipmentConfig>(AssetDatabase.GUIDToAssetPath(guid)))
+            .Where(item => !item.EnemyOnly && item.Variant == ShipEquipmentVariant.Expedition)
+            .ToArray();
+        var productionWeapons = AssetDatabase.FindAssets("t:WeaponConfig", new[] { CommonWeaponFolder })
+            .Select(guid => AssetDatabase.LoadAssetAtPath<WeaponConfig>(AssetDatabase.GUIDToAssetPath(guid)))
+            .Where(weapon => !weapon.EnemyOnly && weapon.Id.StartsWith("weapon_common_", StringComparison.Ordinal) &&
+                weapon.Id.Contains("_silver_L"))
+            .ToArray();
+        Assert.That(productionComponents.Length, Is.EqualTo(70));
+        Assert.That(productionWeapons.Length, Is.EqualTo(50));
+
         var profiles = AssetDatabase.FindAssets("t:MarketProfileConfig")
             .Select(g => AssetDatabase.LoadAssetAtPath<MarketProfileConfig>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
         Assert.AreEqual(10, profiles.Length);
@@ -79,11 +106,14 @@ public sealed class ShipEquipmentProgressionTests
         {
             var components = level.Equipment.Where(r => r.Component != null).ToArray();
             var weapons = level.Equipment.Where(r => r.Weapon != null).ToArray();
-            Assert.AreEqual(21 * level.GalaxyLevel, components.Length, profile.Id);
-            Assert.AreEqual(15 * level.GalaxyLevel, weapons.Length, profile.Id);
+            string context = $"{profile.Id} L{level.GalaxyLevel}";
+            CollectionAssert.AreEquivalent(productionComponents.Where(c => c.Level <= level.GalaxyLevel),
+                components.Select(r => r.Component), context);
+            CollectionAssert.AreEquivalent(productionWeapons.Where(w => w.Level <= level.GalaxyLevel),
+                weapons.Select(r => r.Weapon), context);
             Assert.IsTrue(components.All(r => r.Component.Level <= level.GalaxyLevel && r.Allied));
-            Assert.IsTrue(weapons.All(r => r.Weapon.Level <= level.GalaxyLevel && r.Allied && r.Weapon.Id.StartsWith("weapon_common_")));
-            Assert.AreEqual(level.Equipment.Count, level.Equipment.Select(r => r.EquipmentId).Distinct().Count());
+            Assert.IsTrue(weapons.All(r => r.Weapon.Level <= level.GalaxyLevel && r.Allied));
+            Assert.AreEqual(level.Equipment.Count, level.Equipment.Select(r => r.EquipmentId).Distinct().Count(), context);
         }
     }
 

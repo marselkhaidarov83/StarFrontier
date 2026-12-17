@@ -5,6 +5,7 @@ public interface ISystemNpcCombatService
     void Tick(StarSystemConfig starSystem, int quantTick);
 
     void TickProjectiles(float deltaTime);
+    void EndTrainingShots(string droneId);
 
     void ForceAttackOnce(string shooterNpcId, int quantTick);
 

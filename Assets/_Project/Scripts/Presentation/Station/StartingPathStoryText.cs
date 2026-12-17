@@ -255,7 +255,7 @@ internal static class StartingPathStoryText
         },
         StartingPathStoryCue.TrainingAbort => new StoryLine[]
         {
-            new StoryLine("Связь с базой", "Останавливаем тренировку. Ваш корабль получил слишком серьёзные повреждения. Для того и существуют тренировочные бои. Мы восстановим корабль. Попробуйте ещё раз.",
+            new StoryLine("Связь с базой", "Ваш корабль получил серьёзные повреждения. Мы восстановили корабль. Попробуйте ещё раз.",
                 spriteResource: "UI/starting_path_e06_abort"),
         },
         StartingPathStoryCue.TrophyRecovered => new StoryLine[]

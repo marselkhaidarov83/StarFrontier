@@ -267,6 +267,8 @@ public sealed partial class StartingPathService
             CurrentStory.Cue != StartingPathStoryCue.TrainingActivated)) return;
         StopDroneApproach();
         if (!Progress.TrainingStepped) Registry.Get<IGameTimeService>().SetPaused(true);
+        if (Progress.PendingStory.Contains(StartingPathStoryCue.TrainingAbort) ||
+            Progress.SeenStory.Contains(StartingPathStoryCue.TrainingAbort)) return;
         // Earlier saves can have both ships at the same map point.
         Vector3 player = Player.SystemMapShipPosition;
         player.z = drone.CurrentPosition.z;
@@ -539,16 +541,33 @@ public sealed partial class StartingPathService
 
     public bool TryRecoverTrainingDefeat(ShipRuntimeData ship, int projectedHull)
     {
-        if (Step != StartingPathStep.TrainingCombat || Progress.TrainingObject?.IsAggressiveToPlayer != true ||
+        if (Step != StartingPathStep.TrainingCombat || Progress.TrainingObject is not { IsAggressiveToPlayer: true } drone ||
             Player?.CurrentSystemId != TradeSystem?.Id ||
             projectedHull > Mathf.Max(1, Mathf.RoundToInt(ship.HullCapacity * Tutorial.TrainingDefeatHullFraction))) return false;
         ship.CurrentHull = Mathf.Clamp(Progress.TrainingHullBefore, 1, ship.HullCapacity);
         ShipLoadoutRules.SetShieldHealth(ship, Progress.TrainingShieldBefore);
-        RemoveTrainingObject();
-        _missions.CancelMission(Progress.TrainingNpcId);
+        drone.CurrentHull = drone.MaxHull;
+        drone.CurrentShield = drone.MaxShield;
+        drone.CombatState = SystemNpcCombatState.None;
+        drone.IsFighting = false;
+        Progress.TrainingAttempts++;
+        Progress.TrainingStepped = false;
+        Progress.TrainingShieldDown = false;
+        Progress.PendingStory.RemoveAll(cue => cue is StartingPathStoryCue.TrainingApproach or
+            StartingPathStoryCue.TrainingStepAdvice or StartingPathStoryCue.TrainingShieldDown or
+            StartingPathStoryCue.TrainingAbort);
+        Progress.SeenStory.Remove(StartingPathStoryCue.TrainingStepAdvice);
+        Progress.SeenStory.Remove(StartingPathStoryCue.TrainingShieldDown);
+        Progress.SeenStory.Remove(StartingPathStoryCue.TrainingAbort);
+        Progress.StoryPage = 0;
         RecordStory(StartingPathStoryCue.TrainingAbort);
-        SetStep(StartingPathStep.AcceptTraining);
+        Registry.Get<IGameTimeService>().SetPaused(true);
+        Registry.Get<ISystemNpcCombatService>().EndTrainingShots(drone.RuntimeNpcId);
+        Registry.Get<ISystemTravelService>().CancelTravel();
+        Registry.Get<IShipMovementService>().StopImmediately();
+        Registry.Get<IPlayerAttackService>().ClearAllCombatUiTargets();
         _events.PublishSafely(new ShipStatsChangedEvent(ship.ShipId), _ => { });
+        RequestPathSave();
         return true;
     }
 

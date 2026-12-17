@@ -10,7 +10,7 @@ public sealed class S08_08_LootContentEditModeTests
     public void StarterHasNoGrabberAndRangersUseGrabbersOfTheirLevel()
     {
         var grabber = AssetDatabase.LoadAssetAtPath<ShipEquipmentConfig>(
-            Content + "Market/ShipEquipment/ship_grabber_industrial_L01_01.asset");
+            Content + "Market/ShipEquipment/ship_grabber_expedition_L01_01.asset");
         Assert.That(grabber, Is.Not.Null);
         Assert.That(grabber.Strength, Is.EqualTo(15));
         Assert.That(grabber.Range, Is.EqualTo(100f));
@@ -36,10 +36,10 @@ public sealed class S08_08_LootContentEditModeTests
             rangerCount++;
             Assert.That(ranger.Grabber, Is.Not.Null, ranger.name);
             var group = ranger.EquipmentGroup.SlotGroups.Single(slot => slot.Slot == ShipComponentSlot.Grabber);
-            Assert.That(group.Equipment, Is.Not.Empty, ranger.name);
+            Assert.That(group.Equipment.Count, Is.EqualTo(1), ranger.name);
             Assert.That(group.Equipment.All(item => item != null && item.Slot == ShipComponentSlot.Grabber &&
                 item.Level == ranger.Level), Is.True, ranger.name);
-            if (ranger.Level == 1) Assert.That(group.Equipment, Does.Contain(grabber), ranger.name);
+            if (ranger.Level == 1) Assert.That(group.Equipment.Single(), Is.SameAs(grabber), ranger.name);
         }
         Assert.That(rangerCount, Is.GreaterThanOrEqualTo(10));
     }

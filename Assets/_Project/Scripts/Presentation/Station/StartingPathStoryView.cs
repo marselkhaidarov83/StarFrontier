@@ -7,8 +7,8 @@ public sealed class StartingPathStoryView : MonoBehaviour
     internal const float PopupWidthFraction = .88f;
     private const float AwakeningImageSeconds = 3f;
     private const float CardPadding = 32f;
-    private const float RowGap = 16f;
-    private const float FooterGap = 28f;
+    internal const float RowGap = 16f;
+    internal const float FooterGap = 28f;
     private const float TopHudGap = 14f;
     private static readonly Color SystemBackdrop = new(0f, 0f, 0f, .35f);
     private StartingPathService _path;
@@ -121,7 +121,7 @@ public sealed class StartingPathStoryView : MonoBehaviour
                     if (_threatHud != null)
                     {
                         var rows = _threatHud.TrainingRows(out string id);
-                        if (PointAtLink(rows, id, "Выберите противника")) return;
+                        if (PointAtLink(rows, id, "Нажмите на учебный беспилотник")) return;
                     }
                     break;
                 case StartingPathService.BattleHint.Weapon:
@@ -317,6 +317,9 @@ public sealed class StartingPathStoryView : MonoBehaviour
         bool caption = StartingPathStoryText.IsCaption(_shown.Cue);
         if (_shown.Cue is StartingPathStoryCue.TrainingActivated or StartingPathStoryCue.TrainingStepAdvice or
             StartingPathStoryCue.TrainingVictory or StartingPathStoryCue.TrophyRecovered) _gameTime?.SetPaused(true);
+        if (_shown.Cue == StartingPathStoryCue.TrainingAbort && _path.Step == StartingPathStep.TrainingCombat &&
+            _systemCamera?.IsCombatMode == true)
+            _systemCamera.ReturnToShip();
         bool awakening = _shown.Cue == StartingPathStoryCue.Awakening;
         if (_shown.Cue == StartingPathStoryCue.AfterOpeningJournal && _path.Step == StartingPathStep.WakeUp)
             _gameTime?.SetPaused(true);
@@ -383,17 +386,8 @@ public sealed class StartingPathStoryView : MonoBehaviour
         _speaker.fontStyle = factionCard ? FontStyles.Bold : FontStyles.Normal;
 
         bool topCaption = IsTopCaption(_shown.Cue);
-        float width = _cardArea.x * PopupWidthFraction;
-        float padding = Mathf.Min(CardPadding, width * .06f);
-        float contentWidth = width - 2f * padding;
-        float maxHeight = _cardArea.y * .90f;
-        float titleHeight = _speaker.gameObject.activeSelf
-            ? Mathf.Ceil(_speaker.GetPreferredValues(_speaker.text, contentWidth, 0f).y) + RowGap : 0f;
-        float buttonHeight = caption ? 0f : Mathf.Min(88f, maxHeight * .23f);
-        float footerHeight = caption ? 0f : buttonHeight + FooterGap;
-        float reservedHeight = 2f * padding + titleHeight + footerHeight;
-        float bodyHeight = Mathf.Clamp(Mathf.Ceil(_body.GetPreferredValues(_body.text, contentWidth, 0f).y),
-            1f, Mathf.Max(1f, maxHeight - reservedHeight));
+        var (width, padding, contentWidth, maxHeight, titleHeight, buttonHeight, reservedHeight, bodyHeight) =
+            MeasureCard(_cardArea, _speaker, _body, caption);
         float room = Mathf.Max(0f, maxHeight - reservedHeight - bodyHeight - RowGap);
         float illustrationWidth = 0f;
         float illustrationHeight = 0f;
@@ -473,6 +467,23 @@ public sealed class StartingPathStoryView : MonoBehaviour
         ResearchPanelUi2A.Place((RectTransform)_next.transform, (width - buttonWidth) / 2f, top, buttonWidth, buttonHeight);
     }
 
+    internal static (float Width, float Padding, float ContentWidth, float MaxHeight, float TitleHeight,
+        float ButtonHeight, float ReservedHeight, float BodyHeight) MeasureCard(
+        Vector2 area, TMP_Text title, TMP_Text body, bool caption = false, float buttonHeightLimit = 88f)
+    {
+        float width = area.x * PopupWidthFraction;
+        float padding = Mathf.Min(CardPadding, width * .06f);
+        float contentWidth = width - 2f * padding;
+        float maxHeight = area.y * .90f;
+        float titleHeight = title.gameObject.activeSelf
+            ? Mathf.Ceil(title.GetPreferredValues(title.text, contentWidth, 0f).y) + RowGap : 0f;
+        float buttonHeight = caption ? 0f : Mathf.Min(buttonHeightLimit, maxHeight * .23f);
+        float reservedHeight = 2f * padding + titleHeight + (caption ? 0f : buttonHeight + FooterGap);
+        float bodyHeight = Mathf.Clamp(Mathf.Ceil(body.GetPreferredValues(body.text, contentWidth, 0f).y),
+            1f, Mathf.Max(1f, maxHeight - reservedHeight));
+        return (width, padding, contentWidth, maxHeight, titleHeight, buttonHeight, reservedHeight, bodyHeight);
+    }
+
     private void Continue() => AdvanceCurrentLine(finish: _shown.Page >= _pages.Length - 1);
 
     private void AdvanceCurrentLine(bool finish)
@@ -516,7 +527,7 @@ public sealed class StartingPathStoryView : MonoBehaviour
         _awakeningImage.uvRect = new Rect((1f - width) / 2f, (1f - height) / 2f, width, height);
     }
 
-    private static void Place(RectTransform rect, float left, float bottom, float right, float top)
+    internal static void Place(RectTransform rect, float left, float bottom, float right, float top)
     {
         rect.anchorMin = new Vector2(left, bottom);
         rect.anchorMax = new Vector2(right, top);

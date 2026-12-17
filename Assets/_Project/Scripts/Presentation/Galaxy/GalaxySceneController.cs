@@ -98,7 +98,10 @@ public class GalaxySceneController : CustomMonoBehaviour
         _tutorialCanvas = galaxyMapScreenRoot2?.GetComponentInParent<Canvas>(true)?.rootCanvas ??
             FindFirstObjectByType<Canvas>();
         if (_tutorialCanvas != null)
+        {
             StartingPathStoryView.Create(_tutorialCanvas.gameObject, _path, null, null);
+            PlayerRecoveryView.Create(_tutorialCanvas.gameObject, fromGalaxy: true);
+        }
 
         SubscribeToEvents();
 

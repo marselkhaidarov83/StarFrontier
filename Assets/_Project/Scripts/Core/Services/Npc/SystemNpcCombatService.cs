@@ -313,6 +313,11 @@ public sealed partial class SystemNpcCombatService : CustomService, ISystemNpcCo
         if (shooter == null)
             return;
 
+        if (shooter.TrainingCombatant &&
+            Bootstrapper.Instance.ServiceRegistry.TryGet<StartingPathService>(out var path) &&
+            path.AwaitingTrainingStep)
+            return;
+
         if (shooter.CurrentBehavior != SystemNpcBehaviorType.EngageEnemies && !StationAttackRules2A.IsAttack(shooter.CurrentBehavior) &&
             shooter.TravelState != SystemNpcTravelState.EngagingEnemy)
         {
@@ -3144,6 +3149,24 @@ public sealed partial class SystemNpcCombatService : CustomService, ISystemNpcCo
                 projectile.TargetNpcId,
                 runtimeNpcId,
                 StringComparison.Ordinal));
+    }
+
+    public void EndTrainingShots(string droneId)
+    {
+        // Defeat can occur inside an impact callback. Leave removal to the combat tick.
+        foreach (var projectile in _activeProjectiles)
+        {
+            if (projectile != null && !projectile.IsResolved &&
+                (projectile.ShooterNpcId == droneId || projectile.TargetNpcId == droneId))
+                ResolveProjectile(projectile, allowDamage: false);
+        }
+        CompleteBeamsForNpc(droneId);
+        foreach (var wave in _activeWaves)
+        {
+            if (wave != null && !wave.IsResolved &&
+                (wave.ShooterNpcId == droneId || wave.PrimaryTargetNpcId == droneId))
+                CompleteWave(wave);
+        }
     }
 
     private void CompleteProjectilesMatching(

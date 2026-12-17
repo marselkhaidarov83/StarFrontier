@@ -25,5 +25,5 @@ MonoBehaviour:
   weaponCount: 3
   weaponConfigs:
   - {fileID: 11400000, guid: ee9a468c179584637b3c7266109a244b, type: 2}
+  - {fileID: 11400000, guid: 77dd2084debdb4a228dd7ddda7f4c3d5, type: 2}
   - {fileID: 11400000, guid: 8ab2e434023b042f6b615e63c8e62f14, type: 2}
-  - {fileID: 11400000, guid: 480c524cf2da74410a2fc229fbd5a4fb, type: 2}

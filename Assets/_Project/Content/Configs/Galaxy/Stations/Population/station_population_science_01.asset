@@ -13,29 +13,43 @@ MonoBehaviour:
   m_Name: station_population_science_01
   m_EditorClassIdentifier: Data::PopulationConfig
   id: station_population_science_01
-  displayName: Популяция научной станции
-  description: Правила появления союзников по уровням станции.
+  displayName: "\u041F\u043E\u043F\u0443\u043B\u044F\u0446\u0438\u044F \u043D\u0430\u0443\u0447\u043D\u043E\u0439
+    \u0441\u0442\u0430\u043D\u0446\u0438\u0438"
+  description: "\u041F\u0440\u0430\u0432\u0438\u043B\u0430 \u043F\u043E\u044F\u0432\u043B\u0435\u043D\u0438\u044F
+    \u0441\u043E\u044E\u0437\u043D\u0438\u043A\u043E\u0432 \u043F\u043E \u0443\u0440\u043E\u0432\u043D\u044F\u043C
+    \u0441\u0442\u0430\u043D\u0446\u0438\u0438."
   icon: {fileID: 0}
+  allySpawnRules: []
+  enemySpawnRules: []
   invasionSpawnRuleSet: {fileID: 0}
   StationLevels:
   - Level: 1
-    AllySpawnRules: []
+    AllySpawnRules:
+    - {fileID: 11400000, guid: 3930199af29764c28aaa2ea2b5622ab2, type: 2}
   - Level: 2
-    AllySpawnRules: []
+    AllySpawnRules:
+    - {fileID: 11400000, guid: e1f27eda8d3e44dc190a5f4c77d6d2d9, type: 2}
   - Level: 3
-    AllySpawnRules: []
+    AllySpawnRules:
+    - {fileID: 11400000, guid: 1da15b30b66ad474fa440d3ffe8ffcaa, type: 2}
   - Level: 4
-    AllySpawnRules: []
+    AllySpawnRules:
+    - {fileID: 11400000, guid: d0436addad116459b9f34a80bcf911a1, type: 2}
   - Level: 5
-    AllySpawnRules: []
+    AllySpawnRules:
+    - {fileID: 11400000, guid: 1d96c3fcc34104489847ec6edc8562c2, type: 2}
   - Level: 6
-    AllySpawnRules: []
+    AllySpawnRules:
+    - {fileID: 11400000, guid: 594470d7885784259a3a2519e53b69ac, type: 2}
   - Level: 7
-    AllySpawnRules: []
+    AllySpawnRules:
+    - {fileID: 11400000, guid: a200560c9951940b5a139ccc3ecfd843, type: 2}
   - Level: 8
-    AllySpawnRules: []
+    AllySpawnRules:
+    - {fileID: 11400000, guid: 9fee37a2c0c874e44877b2a0b7f7fb9e, type: 2}
   - Level: 9
-    AllySpawnRules: []
+    AllySpawnRules:
+    - {fileID: 11400000, guid: 1dd088fe76f2a4f319cc3ff8c99efebf, type: 2}
   - Level: 10
-    AllySpawnRules: []
-  enemySpawnRules: []
+    AllySpawnRules:
+    - {fileID: 11400000, guid: db0d8edc3d13e4977896deee0d76bc10, type: 2}

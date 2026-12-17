@@ -11,45 +11,41 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c247b39fe8de493796fb0e1fc3ce5c5a, type: 3}
   m_Name: equipment_group_ally_L10_01
-  m_EditorClassIdentifier:
-  id: "equipment_group_ally_L10_01"
-  displayName: "Оборудование: союзники, уровень 10"
-  description: "Внутренние группы по видам компонентов. Для каждого разрешённого корпусом слота независимо выбирается один вариант. Характеристики экземпляра определяются по диапазонам выбранного оборудования."
+  m_EditorClassIdentifier: 
+  id: equipment_group_ally_L10_01
+  displayName: "\u041E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u0435:
+    \u0441\u043E\u044E\u0437\u043D\u0438\u043A\u0438, \u0443\u0440\u043E\u0432\u0435\u043D\u044C
+    10"
+  description: "\u0412\u043D\u0443\u0442\u0440\u0435\u043D\u043D\u0438\u0435 \u0433\u0440\u0443\u043F\u043F\u044B
+    \u043F\u043E \u0432\u0438\u0434\u0430\u043C \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u043E\u0432.
+    \u0414\u043B\u044F \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043D\u043D\u043E\u0433\u043E
+    \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u043C \u0441\u043B\u043E\u0442\u0430
+    \u043D\u0435\u0437\u0430\u0432\u0438\u0441\u0438\u043C\u043E \u0432\u044B\u0431\u0438\u0440\u0430\u0435\u0442\u0441\u044F
+    \u043E\u0434\u0438\u043D \u0432\u0430\u0440\u0438\u0430\u043D\u0442. \u0425\u0430\u0440\u0430\u043A\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043A\u0438
+    \u044D\u043A\u0437\u0435\u043C\u043F\u043B\u044F\u0440\u0430 \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u044F\u044E\u0442\u0441\u044F
+    \u043F\u043E \u0434\u0438\u0430\u043F\u0430\u0437\u043E\u043D\u0430\u043C \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u043E\u0433\u043E
+    \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F."
   icon: {fileID: 0}
   Level: 10
   slotGroups:
   - Slot: 0
     Equipment:
-    - {fileID: 11400000, guid: 4622cd906f05520486eda129ce700669, type: 2}
     - {fileID: 11400000, guid: 9421461ab96445489b76a01bd7484f06, type: 2}
-    - {fileID: 11400000, guid: b1ee7cc54dcf45e09986861725cd73b9, type: 2}
   - Slot: 1
     Equipment:
-    - {fileID: 11400000, guid: 1b6a7fca87b8439c8f0f089e355aa379, type: 2}
     - {fileID: 11400000, guid: afa995d4666c447cb4993dcd85daec48, type: 2}
-    - {fileID: 11400000, guid: 8d3fc7e3678c40e79f86625e4f38066a, type: 2}
   - Slot: 2
     Equipment:
-    - {fileID: 11400000, guid: 3ea875d841424577b5b9614990b2c807, type: 2}
     - {fileID: 11400000, guid: fa5d0b092fd04e67b1ad33901c9b3aaf, type: 2}
-    - {fileID: 11400000, guid: 541e4dfdf3d04f70919174734f65ecc0, type: 2}
   - Slot: 3
     Equipment:
-    - {fileID: 11400000, guid: 28999247b1734f249d81be98df84cdaf, type: 2}
     - {fileID: 11400000, guid: bb6fc2bc6c5243f79db3786a55dc7b46, type: 2}
-    - {fileID: 11400000, guid: d545b03ce7b84de8b03caa611d886cd5, type: 2}
   - Slot: 4
     Equipment:
-    - {fileID: 11400000, guid: 6c101c62e1f64006aa6bcb71d0fcaa14, type: 2}
     - {fileID: 11400000, guid: 936d411fb2b9483a85e823928dd76580, type: 2}
-    - {fileID: 11400000, guid: de7497c248a64880b3990274744ad351, type: 2}
   - Slot: 5
     Equipment:
-    - {fileID: 11400000, guid: 49965c560f604f5a8487dc5e2147b488, type: 2}
     - {fileID: 11400000, guid: d252347f4ff84b3d80a5cd996f066475, type: 2}
-    - {fileID: 11400000, guid: e2a3379dcdab4345825e4b4288f0db4d, type: 2}
   - Slot: 6
     Equipment:
-    - {fileID: 11400000, guid: 7913ce9914874abe893172fd09d3a839, type: 2}
     - {fileID: 11400000, guid: d8531ee31ee8417abd65d7d15b9c733b, type: 2}
-    - {fileID: 11400000, guid: 1370faf0f7a34a47aabc243946e9af8e, type: 2}

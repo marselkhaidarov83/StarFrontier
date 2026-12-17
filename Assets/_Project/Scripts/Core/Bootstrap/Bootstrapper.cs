@@ -405,6 +405,7 @@ public class Bootstrapper : CustomMonoBehaviour
         RegisterService<INewGameService, NewGameService>();
         RegisterService<IMissionService, MissionService>();
         var startingPath = RegisterService<StartingPathService, StartingPathService>();
+        RegisterService<PlayerRecoveryService, PlayerRecoveryService>();
         var missionTracker = RegisterService<IMissionTracker, MissionTracker>();
         RegisterService<IPlanetGovernmentMissionService, PlanetGovernmentMissionService>();
 

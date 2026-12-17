@@ -49,22 +49,44 @@ public sealed class StationVisitService : IStationVisitService
     {
         reason = "StationUnavailable";
         var player = _session.State?.Player;
-        var config = _resolve(systemId)?.Station;
-        if (player == null || player.GetActiveShip() == null || player.GetActiveShip().CurrentHull <= 0 || player.CurrentSystemId != systemId || config == null ||
-            !_stations.TryGetStation(systemId, out var station) || !station.CanDock || station.ConfigMissing ||
-            station.ConfigId != config.Id || _session.State.Galaxy.Systems.Find(x => x != null && x.SystemId == systemId)?.SystemStatus == StarSystemStatus.Captured) return false;
-        if (!string.IsNullOrEmpty(player.CurrentPlanetId)) return false;
+        if (player?.GetActiveShip() is not { CurrentHull: > 0 } || player.CurrentSystemId != systemId ||
+            !string.IsNullOrEmpty(player.CurrentPlanetId) || !TryResolveDock(systemId, out var config))
+            return false;
         if (Vector2.Distance(_movement.State.Position, config.LocalOffset) >= config.OperationInteractionDistance)
         { reason = "ApproachRequired"; return false; }
-        if (_ownsDisabled && player.CurrentStationId == station.ConfigId) { reason = string.Empty; return true; }
+        if (!_ownsDisabled || player.CurrentStationId != config.Id) EnterDock(player, systemId, config.Id);
+        reason = string.Empty;
+        return true;
+    }
+
+    public bool TryEnterForRecovery(string systemId, Action<StationConfig> prepareArrival)
+    {
+        var player = _session.State?.Player;
+        if (player?.GetActiveShip() is not { CurrentHull: <= 0 } || !TryResolveDock(systemId, out var config))
+            return false;
+        if (!string.IsNullOrEmpty(player.CurrentStationId)) Leave(forced: true);
+        prepareArrival(config);
+        EnterDock(player, systemId, config.Id);
+        return true;
+    }
+
+    private bool TryResolveDock(string systemId, out StationConfig config)
+    {
+        config = _resolve(systemId)?.Station;
+        return config != null && _stations.TryGetStation(systemId, out var station) &&
+            station.CanDock && !station.ConfigMissing && station.ConfigId == config.Id &&
+            _session.State.Galaxy.Systems.Find(x => x != null && x.SystemId == systemId)?.SystemStatus != StarSystemStatus.Captured;
+    }
+
+    private void EnterDock(PlayerState player, string systemId, string stationId)
+    {
         _controlEnabled = _control.IsEnabled; _movementEnabled = _movement.IsEnabled; _ownsDisabled = true;
         _movement.StopImmediately(); _control.SetEnabled(false); _movement.SetEnabled(false);
-        _insideSystem = systemId; player.CurrentStationId = station.ConfigId; player.CurrentPlanetId = string.Empty;
+        _insideSystem = systemId; player.CurrentStationId = stationId; player.CurrentPlanetId = string.Empty;
         player.SystemMapShipPosition = _movement.State.Position;
-        reason = string.Empty;
-        _events?.PublishSafely(new StationVisitChangedEvent(systemId, station.ConfigId, true, false), _ => { });
+        _events?.PublishSafely(new StationVisitChangedEvent(systemId, stationId, true, false), _ => { });
         _events?.PublishSafely(new SaveNeedEvent("station_entered"), _ => { });
-        Log("ENTERED", station.ConfigId); return true;
+        Log("ENTERED", stationId);
     }
     private void RestoreInput()
     {

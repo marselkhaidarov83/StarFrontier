@@ -100,6 +100,8 @@ public class MetaSceneController : CustomMonoBehaviour
         // The system-entry event resets the camera before the story frames the station.
         StartingPathStoryView.Create(storyAnchor, startingPath, systemCameraController2A, gameTime,
             systemMapHUDController?.TutorialTopHud);
+        var recoveryView = PlayerRecoveryView.Create(storyAnchor);
+        planetController?.BindRecoveryView(recoveryView);
         if (onPlanet)
         {
             if (startingPath.ShouldRestoreTutorialMarket || startingPath.ShouldRestoreTradeMarket)

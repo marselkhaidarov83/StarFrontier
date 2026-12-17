@@ -13,8 +13,17 @@ MonoBehaviour:
   m_Name: ship_engine_expedition_L03_01
   m_EditorClassIdentifier: Data::ShipEquipmentConfig
   id: ship_engine_expedition_L03_01
-  displayName: "Векторный двигатель «Искра»"
-  description: "Разгоняет корабль ровным потоком тяги и уверенно ведёт его через пустоту. Точная настройка силового контура помогает держать курс в долгом перелёте."
+  displayName: "\u0412\u0435\u043A\u0442\u043E\u0440\u043D\u044B\u0439 \u0434\u0432\u0438\u0433\u0430\u0442\u0435\u043B\u044C
+    \xAB\u0418\u0441\u043A\u0440\u0430\xBB"
+  description: "\u0420\u0430\u0437\u0433\u043E\u043D\u044F\u0435\u0442 \u043A\u043E\u0440\u0430\u0431\u043B\u044C
+    \u0440\u043E\u0432\u043D\u044B\u043C \u043F\u043E\u0442\u043E\u043A\u043E\u043C
+    \u0442\u044F\u0433\u0438 \u0438 \u0443\u0432\u0435\u0440\u0435\u043D\u043D\u043E
+    \u0432\u0435\u0434\u0451\u0442 \u0435\u0433\u043E \u0447\u0435\u0440\u0435\u0437
+    \u043F\u0443\u0441\u0442\u043E\u0442\u0443. \u0422\u043E\u0447\u043D\u0430\u044F
+    \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0430 \u0441\u0438\u043B\u043E\u0432\u043E\u0433\u043E
+    \u043A\u043E\u043D\u0442\u0443\u0440\u0430 \u043F\u043E\u043C\u043E\u0433\u0430\u0435\u0442
+    \u0434\u0435\u0440\u0436\u0430\u0442\u044C \u043A\u0443\u0440\u0441 \u0432 \u0434\u043E\u043B\u0433\u043E\u043C
+    \u043F\u0435\u0440\u0435\u043B\u0451\u0442\u0435."
   icon: {fileID: 21300000, guid: a8b0a7c861974ed1bcbddad1288c3760, type: 3}
   lootHealth: 1
   itemCategory: 10
@@ -22,14 +31,15 @@ MonoBehaviour:
   marketDevelopmentLevel: 3
   cargoSize: 3
   isLegal: 1
+  enemyOnly: 0
   Level: 3
   Variant: 1
   Slot: 0
   MaximumDurability: 150
   CargoSizeMin: 3
   CargoSizeMax: 4
-  SpeedMin: 180
-  SpeedMax: 200
+  SpeedMin: 120
+  SpeedMax: 140
   EngineRangeMin: 1500
   EngineRangeMax: 1600
   FuelCapacityMin: 0

@@ -10,11 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4d1d231f51b49198e5e666e13e859ab, type: 3}
-  m_Name: "enemy_equipment_ai_tank_L09_01"
+  m_Name: enemy_equipment_ai_tank_L09_01
   m_EditorClassIdentifier: Data::ShipEquipmentConfig
-  id: "enemy_equipment_ai_tank_L09_01"
-  displayName: "Резервуар синтетического топлива «Сингулярность»"
-  description: "Резервуар синтетического топлива фракции ИИ хранит запас топлива в защищённых камерах. Конструкция хранит характерные следы технологий своих создателей."
+  id: enemy_equipment_ai_tank_L09_01
+  displayName: "\u0420\u0435\u0437\u0435\u0440\u0432\u0443\u0430\u0440 \u0441\u0438\u043D\u0442\u0435\u0442\u0438\u0447\u0435\u0441\u043A\u043E\u0433\u043E
+    \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \xAB\u0421\u0438\u043D\u0433\u0443\u043B\u044F\u0440\u043D\u043E\u0441\u0442\u044C\xBB"
+  description: "\u0420\u0435\u0437\u0435\u0440\u0432\u0443\u0430\u0440 \u0441\u0438\u043D\u0442\u0435\u0442\u0438\u0447\u0435\u0441\u043A\u043E\u0433\u043E
+    \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u0444\u0440\u0430\u043A\u0446\u0438\u0438
+    \u0418\u0418 \u0445\u0440\u0430\u043D\u0438\u0442 \u0437\u0430\u043F\u0430\u0441
+    \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u0432 \u0437\u0430\u0449\u0438\u0449\u0451\u043D\u043D\u044B\u0445
+    \u043A\u0430\u043C\u0435\u0440\u0430\u0445. \u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0446\u0438\u044F
+    \u0445\u0440\u0430\u043D\u0438\u0442 \u0445\u0430\u0440\u0430\u043A\u0442\u0435\u0440\u043D\u044B\u0435
+    \u0441\u043B\u0435\u0434\u044B \u0442\u0435\u0445\u043D\u043E\u043B\u043E\u0433\u0438\u0439
+    \u0441\u0432\u043E\u0438\u0445 \u0441\u043E\u0437\u0434\u0430\u0442\u0435\u043B\u0435\u0439."
   icon: {fileID: 21300000, guid: 1de68bbb650b48b68e4d22ffbf81391d, type: 3}
   lootHealth: 1
   itemCategory: 10
@@ -22,6 +30,7 @@ MonoBehaviour:
   marketDevelopmentLevel: 9
   cargoSize: 9
   isLegal: 1
+  enemyOnly: 1
   Level: 9
   Variant: 0
   Slot: 1
@@ -32,8 +41,8 @@ MonoBehaviour:
   SpeedMax: 0
   EngineRangeMin: 0
   EngineRangeMax: 0
-  FuelCapacityMin: 420
-  FuelCapacityMax: 440
+  FuelCapacityMin: 106
+  FuelCapacityMax: 129
   RadarRangeMin: 0
   RadarRangeMax: 0
   ScannerRangeMin: 0
@@ -46,4 +55,3 @@ MonoBehaviour:
   GrabberRangeMax: 0
   ShieldMin: 0
   ShieldMax: 0
-  enemyOnly: 1

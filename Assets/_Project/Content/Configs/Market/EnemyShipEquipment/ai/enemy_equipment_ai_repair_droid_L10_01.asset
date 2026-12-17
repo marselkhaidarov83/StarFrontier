@@ -10,11 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4d1d231f51b49198e5e666e13e859ab, type: 3}
-  m_Name: "enemy_equipment_ai_repair_droid_L10_01"
+  m_Name: enemy_equipment_ai_repair_droid_L10_01
   m_EditorClassIdentifier: Data::ShipEquipmentConfig
-  id: "enemy_equipment_ai_repair_droid_L10_01"
-  displayName: "Ремонтный автомат «Абсолют»"
-  description: "Ремонтный автомат фракции ИИ восстанавливает повреждённые узлы корабля. Конструкция хранит характерные следы технологий своих создателей."
+  id: enemy_equipment_ai_repair_droid_L10_01
+  displayName: "\u0420\u0435\u043C\u043E\u043D\u0442\u043D\u044B\u0439 \u0430\u0432\u0442\u043E\u043C\u0430\u0442
+    \xAB\u0410\u0431\u0441\u043E\u043B\u044E\u0442\xBB"
+  description: "\u0420\u0435\u043C\u043E\u043D\u0442\u043D\u044B\u0439 \u0430\u0432\u0442\u043E\u043C\u0430\u0442
+    \u0444\u0440\u0430\u043A\u0446\u0438\u0438 \u0418\u0418 \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442
+    \u043F\u043E\u0432\u0440\u0435\u0436\u0434\u0451\u043D\u043D\u044B\u0435 \u0443\u0437\u043B\u044B
+    \u043A\u043E\u0440\u0430\u0431\u043B\u044F. \u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0446\u0438\u044F
+    \u0445\u0440\u0430\u043D\u0438\u0442 \u0445\u0430\u0440\u0430\u043A\u0442\u0435\u0440\u043D\u044B\u0435
+    \u0441\u043B\u0435\u0434\u044B \u0442\u0435\u0445\u043D\u043E\u043B\u043E\u0433\u0438\u0439
+    \u0441\u0432\u043E\u0438\u0445 \u0441\u043E\u0437\u0434\u0430\u0442\u0435\u043B\u0435\u0439."
   icon: {fileID: 21300000, guid: 3f43b517009d4952b3a069f3c00f9b79, type: 3}
   lootHealth: 1
   itemCategory: 10
@@ -22,6 +29,7 @@ MonoBehaviour:
   marketDevelopmentLevel: 10
   cargoSize: 10
   isLegal: 1
+  enemyOnly: 1
   Level: 10
   Variant: 0
   Slot: 4
@@ -38,12 +46,11 @@ MonoBehaviour:
   RadarRangeMax: 0
   ScannerRangeMin: 0
   ScannerRangeMax: 0
-  RepairPerCycleMin: 32
-  RepairPerCycleMax: 34
+  RepairPerCycleMin: 116
+  RepairPerCycleMax: 131
   GrabberStrengthMin: 0
   GrabberStrengthMax: 0
   GrabberRangeMin: 0
   GrabberRangeMax: 0
   ShieldMin: 0
   ShieldMax: 0
-  enemyOnly: 1

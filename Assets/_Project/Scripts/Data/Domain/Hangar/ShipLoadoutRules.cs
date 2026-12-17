@@ -61,7 +61,7 @@ public static class ShipLoadoutRules
     {
         var generator = Component(ship, ShipComponentSlot.ShieldGenerator);
         int capacity = generator?.ComponentStats?.ShieldCapacity ?? 0;
-        ship.CurrentShield = Math.Max(0, field);
+        ship.CurrentShield = generator == null && ship.HasModularLoadout ? 0 : Math.Max(0, field);
         if (capacity <= 0 || generator.MaximumDurability <= 0) return;
 
         ship.CurrentShield = Math.Min(ship.CurrentShield, capacity);
@@ -80,6 +80,13 @@ public static class ShipLoadoutRules
         // Equipment with only a condition value (older saves or direct equipment damage).
         long scaled = (long)capacity * Math.Min(generator.CurrentDurability, generator.MaximumDurability);
         return (int)((scaled + generator.MaximumDurability - 1) / generator.MaximumDurability);
+    }
+
+    public static void RestoreEquipmentCondition(SystemNpcWeaponRuntimeState item)
+    {
+        item.CurrentDurability = item.MaximumDurability;
+        item.FractionalUsageWear = 0d;
+        item.ShieldDamageTaken = 0;
     }
 
     public static SystemNpcWeaponRuntimeState Weapon(ShipRuntimeData ship, int index) =>

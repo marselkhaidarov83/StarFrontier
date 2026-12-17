@@ -26,5 +26,5 @@ MonoBehaviour:
   enemyFaction: 0
   weaponCount: 2
   weaponConfigs:
-  - {fileID: 11400000, guid: 96bcdf675d7f54a29bd026a57225163b, type: 2}
-  - {fileID: 11400000, guid: df5947b8c7fdd4b23b77c12f0d3c328b, type: 2}
+  - {fileID: 11400000, guid: db190e715a72f45728bbbac6af79e7e2, type: 2}
+  - {fileID: 11400000, guid: 98e0b0b0ece5a4f2f8fd4636616f25fb, type: 2}

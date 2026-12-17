@@ -1,0 +1,5273 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72e8d42c6b7343ab9b74d72e51cfdba1, type: 3}
+  m_Name: block03_war_balance_01
+  m_EditorClassIdentifier: Data::Block03WarBalanceConfig
+  id: block03_war_balance_01
+  displayName: "\u0411\u043B\u043E\u043A 03 \u2014 \u0431\u0430\u043B\u0430\u043D\u0441
+    \u0432\u043E\u0439\u043D\u044B"
+  description: 
+  icon: {fileID: 0}
+  SourceHash: y2eGdrfVgJHYH7Lo88tN5N3RaQUEQZ+THOlwsZ33LA8=
+  SystemBindingsHash: 3eGPnd+aPnyPUAALkGhqb0P5S+jyZYvDgsfRfxvBGXQ=
+  ScheduleTarget: {fileID: 11400000, guid: 6dfe35b0aae854788b3a10665161c166, type: 2}
+  InvasionRuleSet: {fileID: 11400000, guid: 9c5e82de1d184b9cbd9e7234a133d272, type: 2}
+  MinimumCaptureDelayTicks: 5
+  Schedule:
+  - OpenAlliedSystems: 0
+    PeriodSeconds: 0
+    MaxActiveInvasions: 0
+  - OpenAlliedSystems: 1
+    PeriodSeconds: 359999.9999999997
+    MaxActiveInvasions: 1
+  - OpenAlliedSystems: 2
+    PeriodSeconds: 203742.0587035217
+    MaxActiveInvasions: 1
+  - OpenAlliedSystems: 3
+    PeriodSeconds: 146037.77300815095
+    MaxActiveInvasions: 1
+  - OpenAlliedSystems: 4
+    PeriodSeconds: 115307.85134652589
+    MaxActiveInvasions: 1
+  - OpenAlliedSystems: 5
+    PeriodSeconds: 95999.99999999999
+    MaxActiveInvasions: 1
+  - OpenAlliedSystems: 6
+    PeriodSeconds: 70696.74337940375
+    MaxActiveInvasions: 1
+  - OpenAlliedSystems: 7
+    PeriodSeconds: 54583.06033526234
+    MaxActiveInvasions: 1
+  - OpenAlliedSystems: 8
+    PeriodSeconds: 43625.78200288922
+    MaxActiveInvasions: 1
+  - OpenAlliedSystems: 9
+    PeriodSeconds: 35801.86198812912
+    MaxActiveInvasions: 2
+  - OpenAlliedSystems: 10
+    PeriodSeconds: 29999.99999999999
+    MaxActiveInvasions: 2
+  - OpenAlliedSystems: 11
+    PeriodSeconds: 25246.001301177777
+    MaxActiveInvasions: 2
+  - OpenAlliedSystems: 12
+    PeriodSeconds: 21566.918546621724
+    MaxActiveInvasions: 2
+  - OpenAlliedSystems: 13
+    PeriodSeconds: 18657.86970991906
+    MaxActiveInvasions: 2
+  - OpenAlliedSystems: 14
+    PeriodSeconds: 16315.547085305474
+    MaxActiveInvasions: 2
+  - OpenAlliedSystems: 15
+    PeriodSeconds: 14399.999999999998
+    MaxActiveInvasions: 2
+  - OpenAlliedSystems: 16
+    PeriodSeconds: 12656.250000000002
+    MaxActiveInvasions: 2
+  - OpenAlliedSystems: 17
+    PeriodSeconds: 11211.07266435986
+    MaxActiveInvasions: 3
+  - OpenAlliedSystems: 18
+    PeriodSeconds: 10000.000000000004
+    MaxActiveInvasions: 3
+  - OpenAlliedSystems: 19
+    PeriodSeconds: 8975.069252077565
+    MaxActiveInvasions: 3
+  - OpenAlliedSystems: 20
+    PeriodSeconds: 8100.000000000002
+    MaxActiveInvasions: 3
+  - OpenAlliedSystems: 21
+    PeriodSeconds: 7224.342753407694
+    MaxActiveInvasions: 3
+  - OpenAlliedSystems: 22
+    PeriodSeconds: 6477.740236885792
+    MaxActiveInvasions: 3
+  - OpenAlliedSystems: 23
+    PeriodSeconds: 5836.533347057224
+    MaxActiveInvasions: 3
+  - OpenAlliedSystems: 24
+    PeriodSeconds: 5282.181624701633
+    MaxActiveInvasions: 3
+  - OpenAlliedSystems: 25
+    PeriodSeconds: 4799.999999999998
+    MaxActiveInvasions: 4
+  - OpenAlliedSystems: 26
+    PeriodSeconds: 4300.485617686549
+    MaxActiveInvasions: 4
+  - OpenAlliedSystems: 27
+    PeriodSeconds: 3868.9676058282826
+    MaxActiveInvasions: 4
+  - OpenAlliedSystems: 28
+    PeriodSeconds: 3494.1614511621246
+    MaxActiveInvasions: 4
+  - OpenAlliedSystems: 29
+    PeriodSeconds: 3166.969445644589
+    MaxActiveInvasions: 4
+  - OpenAlliedSystems: 30
+    PeriodSeconds: 2880.0000000000005
+    MaxActiveInvasions: 4
+  - OpenAlliedSystems: 31
+    PeriodSeconds: 2624.2347268614476
+    MaxActiveInvasions: 4
+  - OpenAlliedSystems: 32
+    PeriodSeconds: 2398.254698104023
+    MaxActiveInvasions: 4
+  - OpenAlliedSystems: 33
+    PeriodSeconds: 2197.8164837901486
+    MaxActiveInvasions: 5
+  - OpenAlliedSystems: 34
+    PeriodSeconds: 2019.3852435740935
+    MaxActiveInvasions: 5
+  - OpenAlliedSystems: 35
+    PeriodSeconds: 1860
+    MaxActiveInvasions: 5
+  - OpenAlliedSystems: 36
+    PeriodSeconds: 1695.7390028612094
+    MaxActiveInvasions: 5
+  - OpenAlliedSystems: 37
+    PeriodSeconds: 1549.9058651593325
+    MaxActiveInvasions: 5
+  - OpenAlliedSystems: 38
+    PeriodSeconds: 1420.015846895048
+    MaxActiveInvasions: 5
+  - OpenAlliedSystems: 39
+    PeriodSeconds: 1303.9727052279977
+    MaxActiveInvasions: 5
+  - OpenAlliedSystems: 40
+    PeriodSeconds: 1199.9999999999998
+    MaxActiveInvasions: 5
+  - OpenAlliedSystems: 41
+    PeriodSeconds: 1096.4424619045321
+    MaxActiveInvasions: 6
+  - OpenAlliedSystems: 42
+    PeriodSeconds: 1004.0029899968569
+    MaxActiveInvasions: 6
+  - OpenAlliedSystems: 43
+    PeriodSeconds: 921.2643593057934
+    MaxActiveInvasions: 6
+  - OpenAlliedSystems: 44
+    PeriodSeconds: 847.0172363547089
+    MaxActiveInvasions: 6
+  - OpenAlliedSystems: 45
+    PeriodSeconds: 780.2258614161817
+    MaxActiveInvasions: 6
+  - OpenAlliedSystems: 46
+    PeriodSeconds: 720
+    MaxActiveInvasions: 6
+  InvasionGroups:
+  - Target: {fileID: 11400000, guid: 93c1621b1cc9b4600bb324c1db023873, type: 2}
+    Rows:
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 78172c88849d445a38e39ed596230ceb, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 146e2f4e8a3c44a24810666163c1b208, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 4d96febeabd624e52b20e2a7b7eb61de, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: dba55c967cfe8461d81e255c35f5cec1, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 1ea1e20bd521d4e51b33369d3731c499, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 1e0a73a36c56c4bc782e8f705456da23, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 78172c88849d445a38e39ed596230ceb, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.4
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 146e2f4e8a3c44a24810666163c1b208, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.4
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 4d96febeabd624e52b20e2a7b7eb61de, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.4
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: dba55c967cfe8461d81e255c35f5cec1, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 1ea1e20bd521d4e51b33369d3731c499, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 1e0a73a36c56c4bc782e8f705456da23, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: f5495e2f121d74f25b5d5f582951a22e, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 07bff6792021848a0a31dda1ec0e9df9, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: e4be142dd653a4ca383495dd72ae234d, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: dba55c967cfe8461d81e255c35f5cec1, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 1ea1e20bd521d4e51b33369d3731c499, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 1e0a73a36c56c4bc782e8f705456da23, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: f5495e2f121d74f25b5d5f582951a22e, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 07bff6792021848a0a31dda1ec0e9df9, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: e4be142dd653a4ca383495dd72ae234d, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: a6d9aac29bea14b0297ce0c7a0474dc8, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.2727272727272727
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 483cc9adcb4ad4d9b9bb5be0bb5a2da1, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.2727272727272727
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 87706f73b898040ce8afe9de3023055b, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.2727272727272727
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: f5495e2f121d74f25b5d5f582951a22e, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 07bff6792021848a0a31dda1ec0e9df9, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: e4be142dd653a4ca383495dd72ae234d, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: a6d9aac29bea14b0297ce0c7a0474dc8, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 483cc9adcb4ad4d9b9bb5be0bb5a2da1, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 87706f73b898040ce8afe9de3023055b, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: c19ad57b7e84a41fdae06e56c12fc350, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 1e0e02cd9d60f4b7b97ee75dbd6a98d7, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 3762e704f5ba044f38c8a0f265f609bc, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: a6d9aac29bea14b0297ce0c7a0474dc8, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 483cc9adcb4ad4d9b9bb5be0bb5a2da1, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 87706f73b898040ce8afe9de3023055b, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: c19ad57b7e84a41fdae06e56c12fc350, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 1e0e02cd9d60f4b7b97ee75dbd6a98d7, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 3762e704f5ba044f38c8a0f265f609bc, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 1de3c55d268ea438da02c383f998a5f0, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.2857142857142857
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: f7ac2e99c9963495ab18bc13b8d45c55, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.2857142857142857
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: ec1ee164e07424a088c379a0cc8987a7, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.2857142857142857
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: c19ad57b7e84a41fdae06e56c12fc350, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.375
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: 1e0e02cd9d60f4b7b97ee75dbd6a98d7, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.375
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: 3762e704f5ba044f38c8a0f265f609bc, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.375
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: 1de3c55d268ea438da02c383f998a5f0, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: f7ac2e99c9963495ab18bc13b8d45c55, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: ec1ee164e07424a088c379a0cc8987a7, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: 6b0f6db7f17f2457fb2a09175199b3f0, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: e72e3f80581a94c13a0e828ac2ba928d, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: c0ae46729dfbd40d18938f5fcb34b37e, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: 1de3c55d268ea438da02c383f998a5f0, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: f7ac2e99c9963495ab18bc13b8d45c55, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: ec1ee164e07424a088c379a0cc8987a7, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: 6b0f6db7f17f2457fb2a09175199b3f0, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: e72e3f80581a94c13a0e828ac2ba928d, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: c0ae46729dfbd40d18938f5fcb34b37e, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: d96e37eab1e1445818a2bde8a117224e, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.29411764705882354
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: a0526fa8004a9413da62cfe2b14c61e7, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.29411764705882354
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: df667d5f39b49411eab58703bdf45166, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.29411764705882354
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: 6b0f6db7f17f2457fb2a09175199b3f0, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: e72e3f80581a94c13a0e828ac2ba928d, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: c0ae46729dfbd40d18938f5fcb34b37e, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: d96e37eab1e1445818a2bde8a117224e, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: a0526fa8004a9413da62cfe2b14c61e7, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: df667d5f39b49411eab58703bdf45166, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: e09837e8f7f464558850fd22e7fc3109, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: 440ea7d66cbca4dc9b3d88828ac9c963, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: f1528c8e63c8f4d33bc1ef76e6de469c, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: d96e37eab1e1445818a2bde8a117224e, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: a0526fa8004a9413da62cfe2b14c61e7, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: df667d5f39b49411eab58703bdf45166, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: e09837e8f7f464558850fd22e7fc3109, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: 440ea7d66cbca4dc9b3d88828ac9c963, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: f1528c8e63c8f4d33bc1ef76e6de469c, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: 82168e9ab178b40c9a67ec13ec8deafd, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: ed0f3fe6082dd488cb7fff12d08c2a4a, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: c2bd551ac4ee6485e9896755600d35d9, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+  - Target: {fileID: 11400000, guid: bcf1c9904eefc4df4bfb784f169fe4c6, type: 2}
+    Rows:
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 78172c88849d445a38e39ed596230ceb, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 146e2f4e8a3c44a24810666163c1b208, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 4d96febeabd624e52b20e2a7b7eb61de, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: dba55c967cfe8461d81e255c35f5cec1, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 1ea1e20bd521d4e51b33369d3731c499, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 1e0a73a36c56c4bc782e8f705456da23, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 78172c88849d445a38e39ed596230ceb, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.4
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 146e2f4e8a3c44a24810666163c1b208, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.4
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 4d96febeabd624e52b20e2a7b7eb61de, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.4
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: dba55c967cfe8461d81e255c35f5cec1, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 1ea1e20bd521d4e51b33369d3731c499, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 1e0a73a36c56c4bc782e8f705456da23, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: f5495e2f121d74f25b5d5f582951a22e, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 07bff6792021848a0a31dda1ec0e9df9, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: e4be142dd653a4ca383495dd72ae234d, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: dba55c967cfe8461d81e255c35f5cec1, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 1ea1e20bd521d4e51b33369d3731c499, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 1e0a73a36c56c4bc782e8f705456da23, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: f5495e2f121d74f25b5d5f582951a22e, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 07bff6792021848a0a31dda1ec0e9df9, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: e4be142dd653a4ca383495dd72ae234d, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: a6d9aac29bea14b0297ce0c7a0474dc8, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.2727272727272727
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 483cc9adcb4ad4d9b9bb5be0bb5a2da1, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.2727272727272727
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 87706f73b898040ce8afe9de3023055b, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.2727272727272727
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: f5495e2f121d74f25b5d5f582951a22e, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 07bff6792021848a0a31dda1ec0e9df9, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: e4be142dd653a4ca383495dd72ae234d, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: a6d9aac29bea14b0297ce0c7a0474dc8, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 483cc9adcb4ad4d9b9bb5be0bb5a2da1, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 87706f73b898040ce8afe9de3023055b, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: c19ad57b7e84a41fdae06e56c12fc350, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 1e0e02cd9d60f4b7b97ee75dbd6a98d7, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 3762e704f5ba044f38c8a0f265f609bc, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: a6d9aac29bea14b0297ce0c7a0474dc8, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 483cc9adcb4ad4d9b9bb5be0bb5a2da1, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 87706f73b898040ce8afe9de3023055b, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: c19ad57b7e84a41fdae06e56c12fc350, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 1e0e02cd9d60f4b7b97ee75dbd6a98d7, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 3762e704f5ba044f38c8a0f265f609bc, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 1de3c55d268ea438da02c383f998a5f0, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.2857142857142857
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: f7ac2e99c9963495ab18bc13b8d45c55, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.2857142857142857
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: ec1ee164e07424a088c379a0cc8987a7, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.2857142857142857
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: c19ad57b7e84a41fdae06e56c12fc350, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.375
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: 1e0e02cd9d60f4b7b97ee75dbd6a98d7, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.375
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: 3762e704f5ba044f38c8a0f265f609bc, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.375
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: 1de3c55d268ea438da02c383f998a5f0, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: f7ac2e99c9963495ab18bc13b8d45c55, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: ec1ee164e07424a088c379a0cc8987a7, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: 6b0f6db7f17f2457fb2a09175199b3f0, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: e72e3f80581a94c13a0e828ac2ba928d, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: c0ae46729dfbd40d18938f5fcb34b37e, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: 1de3c55d268ea438da02c383f998a5f0, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: f7ac2e99c9963495ab18bc13b8d45c55, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: ec1ee164e07424a088c379a0cc8987a7, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: 6b0f6db7f17f2457fb2a09175199b3f0, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: e72e3f80581a94c13a0e828ac2ba928d, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: c0ae46729dfbd40d18938f5fcb34b37e, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: d96e37eab1e1445818a2bde8a117224e, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.29411764705882354
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: a0526fa8004a9413da62cfe2b14c61e7, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.29411764705882354
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: df667d5f39b49411eab58703bdf45166, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.29411764705882354
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: 6b0f6db7f17f2457fb2a09175199b3f0, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: e72e3f80581a94c13a0e828ac2ba928d, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: c0ae46729dfbd40d18938f5fcb34b37e, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: d96e37eab1e1445818a2bde8a117224e, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: a0526fa8004a9413da62cfe2b14c61e7, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: df667d5f39b49411eab58703bdf45166, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: e09837e8f7f464558850fd22e7fc3109, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: 440ea7d66cbca4dc9b3d88828ac9c963, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: f1528c8e63c8f4d33bc1ef76e6de469c, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: d96e37eab1e1445818a2bde8a117224e, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: a0526fa8004a9413da62cfe2b14c61e7, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: df667d5f39b49411eab58703bdf45166, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: e09837e8f7f464558850fd22e7fc3109, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: 440ea7d66cbca4dc9b3d88828ac9c963, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: f1528c8e63c8f4d33bc1ef76e6de469c, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: 82168e9ab178b40c9a67ec13ec8deafd, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: ed0f3fe6082dd488cb7fff12d08c2a4a, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: c2bd551ac4ee6485e9896755600d35d9, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+  - Target: {fileID: 11400000, guid: ff17d0b63f04b490a9b84c9c8e1e6d3b, type: 2}
+    Rows:
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 78172c88849d445a38e39ed596230ceb, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 146e2f4e8a3c44a24810666163c1b208, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 4d96febeabd624e52b20e2a7b7eb61de, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: dba55c967cfe8461d81e255c35f5cec1, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 1ea1e20bd521d4e51b33369d3731c499, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 1e0a73a36c56c4bc782e8f705456da23, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 78172c88849d445a38e39ed596230ceb, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.4
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 146e2f4e8a3c44a24810666163c1b208, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.4
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 4d96febeabd624e52b20e2a7b7eb61de, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.4
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: dba55c967cfe8461d81e255c35f5cec1, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 1ea1e20bd521d4e51b33369d3731c499, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 1e0a73a36c56c4bc782e8f705456da23, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: f5495e2f121d74f25b5d5f582951a22e, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 07bff6792021848a0a31dda1ec0e9df9, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: e4be142dd653a4ca383495dd72ae234d, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: dba55c967cfe8461d81e255c35f5cec1, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 1ea1e20bd521d4e51b33369d3731c499, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 1e0a73a36c56c4bc782e8f705456da23, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: f5495e2f121d74f25b5d5f582951a22e, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 07bff6792021848a0a31dda1ec0e9df9, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: e4be142dd653a4ca383495dd72ae234d, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: a6d9aac29bea14b0297ce0c7a0474dc8, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.2727272727272727
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 483cc9adcb4ad4d9b9bb5be0bb5a2da1, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.2727272727272727
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 87706f73b898040ce8afe9de3023055b, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.2727272727272727
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: f5495e2f121d74f25b5d5f582951a22e, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 07bff6792021848a0a31dda1ec0e9df9, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: e4be142dd653a4ca383495dd72ae234d, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: a6d9aac29bea14b0297ce0c7a0474dc8, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 483cc9adcb4ad4d9b9bb5be0bb5a2da1, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 87706f73b898040ce8afe9de3023055b, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: c19ad57b7e84a41fdae06e56c12fc350, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 1e0e02cd9d60f4b7b97ee75dbd6a98d7, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 3762e704f5ba044f38c8a0f265f609bc, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: a6d9aac29bea14b0297ce0c7a0474dc8, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 483cc9adcb4ad4d9b9bb5be0bb5a2da1, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 87706f73b898040ce8afe9de3023055b, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: c19ad57b7e84a41fdae06e56c12fc350, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 1e0e02cd9d60f4b7b97ee75dbd6a98d7, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 3762e704f5ba044f38c8a0f265f609bc, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 1de3c55d268ea438da02c383f998a5f0, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.2857142857142857
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: f7ac2e99c9963495ab18bc13b8d45c55, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.2857142857142857
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: ec1ee164e07424a088c379a0cc8987a7, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.2857142857142857
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: c19ad57b7e84a41fdae06e56c12fc350, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.375
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: 1e0e02cd9d60f4b7b97ee75dbd6a98d7, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.375
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: 3762e704f5ba044f38c8a0f265f609bc, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.375
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: 1de3c55d268ea438da02c383f998a5f0, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: f7ac2e99c9963495ab18bc13b8d45c55, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: ec1ee164e07424a088c379a0cc8987a7, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: 6b0f6db7f17f2457fb2a09175199b3f0, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: e72e3f80581a94c13a0e828ac2ba928d, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: c0ae46729dfbd40d18938f5fcb34b37e, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: 1de3c55d268ea438da02c383f998a5f0, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: f7ac2e99c9963495ab18bc13b8d45c55, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: ec1ee164e07424a088c379a0cc8987a7, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: 6b0f6db7f17f2457fb2a09175199b3f0, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: e72e3f80581a94c13a0e828ac2ba928d, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: c0ae46729dfbd40d18938f5fcb34b37e, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: d96e37eab1e1445818a2bde8a117224e, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.29411764705882354
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: a0526fa8004a9413da62cfe2b14c61e7, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.29411764705882354
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: df667d5f39b49411eab58703bdf45166, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.29411764705882354
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: 6b0f6db7f17f2457fb2a09175199b3f0, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: e72e3f80581a94c13a0e828ac2ba928d, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: c0ae46729dfbd40d18938f5fcb34b37e, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: d96e37eab1e1445818a2bde8a117224e, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: a0526fa8004a9413da62cfe2b14c61e7, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: df667d5f39b49411eab58703bdf45166, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: e09837e8f7f464558850fd22e7fc3109, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: 440ea7d66cbca4dc9b3d88828ac9c963, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: f1528c8e63c8f4d33bc1ef76e6de469c, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: d96e37eab1e1445818a2bde8a117224e, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: a0526fa8004a9413da62cfe2b14c61e7, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: df667d5f39b49411eab58703bdf45166, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: e09837e8f7f464558850fd22e7fc3109, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: 440ea7d66cbca4dc9b3d88828ac9c963, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: f1528c8e63c8f4d33bc1ef76e6de469c, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: 82168e9ab178b40c9a67ec13ec8deafd, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: ed0f3fe6082dd488cb7fff12d08c2a4a, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: c2bd551ac4ee6485e9896755600d35d9, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+  - Target: {fileID: 11400000, guid: b3cffafcfa21a48e59df05721bc90b66, type: 2}
+    Rows:
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 78172c88849d445a38e39ed596230ceb, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 146e2f4e8a3c44a24810666163c1b208, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 4d96febeabd624e52b20e2a7b7eb61de, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: dba55c967cfe8461d81e255c35f5cec1, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 1ea1e20bd521d4e51b33369d3731c499, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 1e0a73a36c56c4bc782e8f705456da23, type: 2}
+      TotalMin: 9
+      TotalMax: 13
+      MixShare: 0.5
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 78172c88849d445a38e39ed596230ceb, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.4
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 146e2f4e8a3c44a24810666163c1b208, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.4
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 4d96febeabd624e52b20e2a7b7eb61de, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.4
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: dba55c967cfe8461d81e255c35f5cec1, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 1ea1e20bd521d4e51b33369d3731c499, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 1e0a73a36c56c4bc782e8f705456da23, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: f5495e2f121d74f25b5d5f582951a22e, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 07bff6792021848a0a31dda1ec0e9df9, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: e4be142dd653a4ca383495dd72ae234d, type: 2}
+      TotalMin: 11
+      TotalMax: 15
+      MixShare: 0.3
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: dba55c967cfe8461d81e255c35f5cec1, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 1ea1e20bd521d4e51b33369d3731c499, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 1e0a73a36c56c4bc782e8f705456da23, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: f5495e2f121d74f25b5d5f582951a22e, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 07bff6792021848a0a31dda1ec0e9df9, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: e4be142dd653a4ca383495dd72ae234d, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.36363636363636365
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: a6d9aac29bea14b0297ce0c7a0474dc8, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.2727272727272727
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 483cc9adcb4ad4d9b9bb5be0bb5a2da1, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.2727272727272727
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 87706f73b898040ce8afe9de3023055b, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.2727272727272727
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: f5495e2f121d74f25b5d5f582951a22e, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 07bff6792021848a0a31dda1ec0e9df9, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: e4be142dd653a4ca383495dd72ae234d, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: a6d9aac29bea14b0297ce0c7a0474dc8, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 483cc9adcb4ad4d9b9bb5be0bb5a2da1, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 87706f73b898040ce8afe9de3023055b, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: c19ad57b7e84a41fdae06e56c12fc350, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 1e0e02cd9d60f4b7b97ee75dbd6a98d7, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 3762e704f5ba044f38c8a0f265f609bc, type: 2}
+      TotalMin: 10
+      TotalMax: 14
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: a6d9aac29bea14b0297ce0c7a0474dc8, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 483cc9adcb4ad4d9b9bb5be0bb5a2da1, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 87706f73b898040ce8afe9de3023055b, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: c19ad57b7e84a41fdae06e56c12fc350, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 1e0e02cd9d60f4b7b97ee75dbd6a98d7, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 3762e704f5ba044f38c8a0f265f609bc, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.35714285714285715
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 1de3c55d268ea438da02c383f998a5f0, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.2857142857142857
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: f7ac2e99c9963495ab18bc13b8d45c55, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.2857142857142857
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: ec1ee164e07424a088c379a0cc8987a7, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.2857142857142857
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: c19ad57b7e84a41fdae06e56c12fc350, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.375
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: 1e0e02cd9d60f4b7b97ee75dbd6a98d7, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.375
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: 3762e704f5ba044f38c8a0f265f609bc, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.375
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: 1de3c55d268ea438da02c383f998a5f0, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: f7ac2e99c9963495ab18bc13b8d45c55, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: ec1ee164e07424a088c379a0cc8987a7, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: 6b0f6db7f17f2457fb2a09175199b3f0, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: e72e3f80581a94c13a0e828ac2ba928d, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: c0ae46729dfbd40d18938f5fcb34b37e, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.3125
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: 1de3c55d268ea438da02c383f998a5f0, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: f7ac2e99c9963495ab18bc13b8d45c55, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: ec1ee164e07424a088c379a0cc8987a7, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: 6b0f6db7f17f2457fb2a09175199b3f0, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: e72e3f80581a94c13a0e828ac2ba928d, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: c0ae46729dfbd40d18938f5fcb34b37e, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.35294117647058826
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: d96e37eab1e1445818a2bde8a117224e, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.29411764705882354
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: a0526fa8004a9413da62cfe2b14c61e7, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.29411764705882354
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: df667d5f39b49411eab58703bdf45166, type: 2}
+      TotalMin: 13
+      TotalMax: 17
+      MixShare: 0.29411764705882354
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: 6b0f6db7f17f2457fb2a09175199b3f0, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: e72e3f80581a94c13a0e828ac2ba928d, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: c0ae46729dfbd40d18938f5fcb34b37e, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: d96e37eab1e1445818a2bde8a117224e, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: a0526fa8004a9413da62cfe2b14c61e7, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: df667d5f39b49411eab58703bdf45166, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: e09837e8f7f464558850fd22e7fc3109, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: 440ea7d66cbca4dc9b3d88828ac9c963, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: f1528c8e63c8f4d33bc1ef76e6de469c, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: d96e37eab1e1445818a2bde8a117224e, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: a0526fa8004a9413da62cfe2b14c61e7, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: df667d5f39b49411eab58703bdf45166, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: e09837e8f7f464558850fd22e7fc3109, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: 440ea7d66cbca4dc9b3d88828ac9c963, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: f1528c8e63c8f4d33bc1ef76e6de469c, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: 82168e9ab178b40c9a67ec13ec8deafd, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: ed0f3fe6082dd488cb7fff12d08c2a4a, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: c2bd551ac4ee6485e9896755600d35d9, type: 2}
+      TotalMin: 12
+      TotalMax: 16
+      MixShare: 0.3333333333333333
+  GroupSizes:
+  - GalaxyLevel: 2
+    GroupSize: 9
+    Members:
+    - EnemyLevel: 1
+      Count: 5
+    - EnemyLevel: 2
+      Count: 4
+  - GalaxyLevel: 2
+    GroupSize: 10
+    Members:
+    - EnemyLevel: 1
+      Count: 5
+    - EnemyLevel: 2
+      Count: 5
+  - GalaxyLevel: 2
+    GroupSize: 11
+    Members:
+    - EnemyLevel: 1
+      Count: 6
+    - EnemyLevel: 2
+      Count: 5
+  - GalaxyLevel: 2
+    GroupSize: 12
+    Members:
+    - EnemyLevel: 1
+      Count: 6
+    - EnemyLevel: 2
+      Count: 6
+  - GalaxyLevel: 2
+    GroupSize: 13
+    Members:
+    - EnemyLevel: 1
+      Count: 7
+    - EnemyLevel: 2
+      Count: 6
+  - GalaxyLevel: 3
+    GroupSize: 11
+    Members:
+    - EnemyLevel: 1
+      Count: 5
+    - EnemyLevel: 2
+      Count: 3
+    - EnemyLevel: 3
+      Count: 3
+  - GalaxyLevel: 3
+    GroupSize: 12
+    Members:
+    - EnemyLevel: 1
+      Count: 5
+    - EnemyLevel: 2
+      Count: 4
+    - EnemyLevel: 3
+      Count: 3
+  - GalaxyLevel: 3
+    GroupSize: 13
+    Members:
+    - EnemyLevel: 1
+      Count: 5
+    - EnemyLevel: 2
+      Count: 4
+    - EnemyLevel: 3
+      Count: 4
+  - GalaxyLevel: 3
+    GroupSize: 14
+    Members:
+    - EnemyLevel: 1
+      Count: 6
+    - EnemyLevel: 2
+      Count: 4
+    - EnemyLevel: 3
+      Count: 4
+  - GalaxyLevel: 3
+    GroupSize: 15
+    Members:
+    - EnemyLevel: 1
+      Count: 6
+    - EnemyLevel: 2
+      Count: 5
+    - EnemyLevel: 3
+      Count: 4
+  - GalaxyLevel: 4
+    GroupSize: 10
+    Members:
+    - EnemyLevel: 2
+      Count: 4
+    - EnemyLevel: 3
+      Count: 3
+    - EnemyLevel: 4
+      Count: 3
+  - GalaxyLevel: 4
+    GroupSize: 11
+    Members:
+    - EnemyLevel: 2
+      Count: 4
+    - EnemyLevel: 3
+      Count: 4
+    - EnemyLevel: 4
+      Count: 3
+  - GalaxyLevel: 4
+    GroupSize: 12
+    Members:
+    - EnemyLevel: 2
+      Count: 5
+    - EnemyLevel: 3
+      Count: 4
+    - EnemyLevel: 4
+      Count: 3
+  - GalaxyLevel: 4
+    GroupSize: 13
+    Members:
+    - EnemyLevel: 2
+      Count: 5
+    - EnemyLevel: 3
+      Count: 5
+    - EnemyLevel: 4
+      Count: 3
+  - GalaxyLevel: 4
+    GroupSize: 14
+    Members:
+    - EnemyLevel: 2
+      Count: 5
+    - EnemyLevel: 3
+      Count: 5
+    - EnemyLevel: 4
+      Count: 4
+  - GalaxyLevel: 5
+    GroupSize: 10
+    Members:
+    - EnemyLevel: 3
+      Count: 4
+    - EnemyLevel: 4
+      Count: 3
+    - EnemyLevel: 5
+      Count: 3
+  - GalaxyLevel: 5
+    GroupSize: 11
+    Members:
+    - EnemyLevel: 3
+      Count: 4
+    - EnemyLevel: 4
+      Count: 4
+    - EnemyLevel: 5
+      Count: 3
+  - GalaxyLevel: 5
+    GroupSize: 12
+    Members:
+    - EnemyLevel: 3
+      Count: 4
+    - EnemyLevel: 4
+      Count: 4
+    - EnemyLevel: 5
+      Count: 4
+  - GalaxyLevel: 5
+    GroupSize: 13
+    Members:
+    - EnemyLevel: 3
+      Count: 5
+    - EnemyLevel: 4
+      Count: 4
+    - EnemyLevel: 5
+      Count: 4
+  - GalaxyLevel: 5
+    GroupSize: 14
+    Members:
+    - EnemyLevel: 3
+      Count: 5
+    - EnemyLevel: 4
+      Count: 5
+    - EnemyLevel: 5
+      Count: 4
+  - GalaxyLevel: 6
+    GroupSize: 12
+    Members:
+    - EnemyLevel: 4
+      Count: 4
+    - EnemyLevel: 5
+      Count: 4
+    - EnemyLevel: 6
+      Count: 4
+  - GalaxyLevel: 6
+    GroupSize: 13
+    Members:
+    - EnemyLevel: 4
+      Count: 5
+    - EnemyLevel: 5
+      Count: 4
+    - EnemyLevel: 6
+      Count: 4
+  - GalaxyLevel: 6
+    GroupSize: 14
+    Members:
+    - EnemyLevel: 4
+      Count: 5
+    - EnemyLevel: 5
+      Count: 5
+    - EnemyLevel: 6
+      Count: 4
+  - GalaxyLevel: 6
+    GroupSize: 15
+    Members:
+    - EnemyLevel: 4
+      Count: 6
+    - EnemyLevel: 5
+      Count: 5
+    - EnemyLevel: 6
+      Count: 4
+  - GalaxyLevel: 6
+    GroupSize: 16
+    Members:
+    - EnemyLevel: 4
+      Count: 6
+    - EnemyLevel: 5
+      Count: 6
+    - EnemyLevel: 6
+      Count: 4
+  - GalaxyLevel: 7
+    GroupSize: 13
+    Members:
+    - EnemyLevel: 5
+      Count: 5
+    - EnemyLevel: 6
+      Count: 4
+    - EnemyLevel: 7
+      Count: 4
+  - GalaxyLevel: 7
+    GroupSize: 14
+    Members:
+    - EnemyLevel: 5
+      Count: 5
+    - EnemyLevel: 6
+      Count: 5
+    - EnemyLevel: 7
+      Count: 4
+  - GalaxyLevel: 7
+    GroupSize: 15
+    Members:
+    - EnemyLevel: 5
+      Count: 5
+    - EnemyLevel: 6
+      Count: 5
+    - EnemyLevel: 7
+      Count: 5
+  - GalaxyLevel: 7
+    GroupSize: 16
+    Members:
+    - EnemyLevel: 5
+      Count: 6
+    - EnemyLevel: 6
+      Count: 5
+    - EnemyLevel: 7
+      Count: 5
+  - GalaxyLevel: 7
+    GroupSize: 17
+    Members:
+    - EnemyLevel: 5
+      Count: 7
+    - EnemyLevel: 6
+      Count: 5
+    - EnemyLevel: 7
+      Count: 5
+  - GalaxyLevel: 8
+    GroupSize: 13
+    Members:
+    - EnemyLevel: 6
+      Count: 5
+    - EnemyLevel: 7
+      Count: 4
+    - EnemyLevel: 8
+      Count: 4
+  - GalaxyLevel: 8
+    GroupSize: 14
+    Members:
+    - EnemyLevel: 6
+      Count: 5
+    - EnemyLevel: 7
+      Count: 5
+    - EnemyLevel: 8
+      Count: 4
+  - GalaxyLevel: 8
+    GroupSize: 15
+    Members:
+    - EnemyLevel: 6
+      Count: 5
+    - EnemyLevel: 7
+      Count: 5
+    - EnemyLevel: 8
+      Count: 5
+  - GalaxyLevel: 8
+    GroupSize: 16
+    Members:
+    - EnemyLevel: 6
+      Count: 6
+    - EnemyLevel: 7
+      Count: 5
+    - EnemyLevel: 8
+      Count: 5
+  - GalaxyLevel: 8
+    GroupSize: 17
+    Members:
+    - EnemyLevel: 6
+      Count: 6
+    - EnemyLevel: 7
+      Count: 6
+    - EnemyLevel: 8
+      Count: 5
+  - GalaxyLevel: 9
+    GroupSize: 12
+    Members:
+    - EnemyLevel: 7
+      Count: 4
+    - EnemyLevel: 8
+      Count: 4
+    - EnemyLevel: 9
+      Count: 4
+  - GalaxyLevel: 9
+    GroupSize: 13
+    Members:
+    - EnemyLevel: 7
+      Count: 5
+    - EnemyLevel: 8
+      Count: 4
+    - EnemyLevel: 9
+      Count: 4
+  - GalaxyLevel: 9
+    GroupSize: 14
+    Members:
+    - EnemyLevel: 7
+      Count: 5
+    - EnemyLevel: 8
+      Count: 5
+    - EnemyLevel: 9
+      Count: 4
+  - GalaxyLevel: 9
+    GroupSize: 15
+    Members:
+    - EnemyLevel: 7
+      Count: 5
+    - EnemyLevel: 8
+      Count: 5
+    - EnemyLevel: 9
+      Count: 5
+  - GalaxyLevel: 9
+    GroupSize: 16
+    Members:
+    - EnemyLevel: 7
+      Count: 6
+    - EnemyLevel: 8
+      Count: 5
+    - EnemyLevel: 9
+      Count: 5
+  - GalaxyLevel: 10
+    GroupSize: 12
+    Members:
+    - EnemyLevel: 8
+      Count: 4
+    - EnemyLevel: 9
+      Count: 4
+    - EnemyLevel: 10
+      Count: 4
+  - GalaxyLevel: 10
+    GroupSize: 13
+    Members:
+    - EnemyLevel: 8
+      Count: 5
+    - EnemyLevel: 9
+      Count: 4
+    - EnemyLevel: 10
+      Count: 4
+  - GalaxyLevel: 10
+    GroupSize: 14
+    Members:
+    - EnemyLevel: 8
+      Count: 5
+    - EnemyLevel: 9
+      Count: 5
+    - EnemyLevel: 10
+      Count: 4
+  - GalaxyLevel: 10
+    GroupSize: 15
+    Members:
+    - EnemyLevel: 8
+      Count: 5
+    - EnemyLevel: 9
+      Count: 5
+    - EnemyLevel: 10
+      Count: 5
+  - GalaxyLevel: 10
+    GroupSize: 16
+    Members:
+    - EnemyLevel: 8
+      Count: 6
+    - EnemyLevel: 9
+      Count: 5
+    - EnemyLevel: 10
+      Count: 5
+  Garrisons:
+  - Target: {fileID: 11400000, guid: a83a5d0f30caa459cbc0b5625d2ab8ae, type: 2}
+    Rows:
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 78172c88849d445a38e39ed596230ceb, type: 2}
+      InitialMin: 3
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 12960
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: dba55c967cfe8461d81e255c35f5cec1, type: 2}
+      InitialMin: 3
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 12960
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 78172c88849d445a38e39ed596230ceb, type: 2}
+      InitialMin: 3
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 12960
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: dba55c967cfe8461d81e255c35f5cec1, type: 2}
+      InitialMin: 2
+      MaxCount: 3
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 12960
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: f5495e2f121d74f25b5d5f582951a22e, type: 2}
+      InitialMin: 2
+      MaxCount: 3
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 12960
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: dba55c967cfe8461d81e255c35f5cec1, type: 2}
+      InitialMin: 3
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 11782
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: f5495e2f121d74f25b5d5f582951a22e, type: 2}
+      InitialMin: 2
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 11782
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: a6d9aac29bea14b0297ce0c7a0474dc8, type: 2}
+      InitialMin: 2
+      MaxCount: 3
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 11782
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: f5495e2f121d74f25b5d5f582951a22e, type: 2}
+      InitialMin: 3
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 10800
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: a6d9aac29bea14b0297ce0c7a0474dc8, type: 2}
+      InitialMin: 2
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 10800
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: c19ad57b7e84a41fdae06e56c12fc350, type: 2}
+      InitialMin: 2
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 10800
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: a6d9aac29bea14b0297ce0c7a0474dc8, type: 2}
+      InitialMin: 3
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 9258
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: c19ad57b7e84a41fdae06e56c12fc350, type: 2}
+      InitialMin: 2
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 9258
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 1de3c55d268ea438da02c383f998a5f0, type: 2}
+      InitialMin: 2
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 9258
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: c19ad57b7e84a41fdae06e56c12fc350, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 8100
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: 1de3c55d268ea438da02c383f998a5f0, type: 2}
+      InitialMin: 3
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 8100
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: 6b0f6db7f17f2457fb2a09175199b3f0, type: 2}
+      InitialMin: 2
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 8100
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: 1de3c55d268ea438da02c383f998a5f0, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 7624
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: 6b0f6db7f17f2457fb2a09175199b3f0, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 7624
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: d96e37eab1e1445818a2bde8a117224e, type: 2}
+      InitialMin: 2
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 7624
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: 6b0f6db7f17f2457fb2a09175199b3f0, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 675
+      QuotaPer45Minutes: 4
+      OfflineIntervalSeconds: 7200
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: d96e37eab1e1445818a2bde8a117224e, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 675
+      QuotaPer45Minutes: 4
+      OfflineIntervalSeconds: 7200
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: e09837e8f7f464558850fd22e7fc3109, type: 2}
+      InitialMin: 2
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 675
+      QuotaPer45Minutes: 4
+      OfflineIntervalSeconds: 7200
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: d96e37eab1e1445818a2bde8a117224e, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 675
+      QuotaPer45Minutes: 4
+      OfflineIntervalSeconds: 7200
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: e09837e8f7f464558850fd22e7fc3109, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 675
+      QuotaPer45Minutes: 4
+      OfflineIntervalSeconds: 7200
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: 82168e9ab178b40c9a67ec13ec8deafd, type: 2}
+      InitialMin: 2
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 675
+      QuotaPer45Minutes: 4
+      OfflineIntervalSeconds: 7200
+  - Target: {fileID: 11400000, guid: c492c9ebe0219443d909888cb8586503, type: 2}
+    Rows:
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 146e2f4e8a3c44a24810666163c1b208, type: 2}
+      InitialMin: 3
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 12960
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 1ea1e20bd521d4e51b33369d3731c499, type: 2}
+      InitialMin: 3
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 12960
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 146e2f4e8a3c44a24810666163c1b208, type: 2}
+      InitialMin: 3
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 12960
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 1ea1e20bd521d4e51b33369d3731c499, type: 2}
+      InitialMin: 2
+      MaxCount: 3
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 12960
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 07bff6792021848a0a31dda1ec0e9df9, type: 2}
+      InitialMin: 2
+      MaxCount: 3
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 12960
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 1ea1e20bd521d4e51b33369d3731c499, type: 2}
+      InitialMin: 3
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 11782
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 07bff6792021848a0a31dda1ec0e9df9, type: 2}
+      InitialMin: 2
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 11782
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 483cc9adcb4ad4d9b9bb5be0bb5a2da1, type: 2}
+      InitialMin: 2
+      MaxCount: 3
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 11782
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 07bff6792021848a0a31dda1ec0e9df9, type: 2}
+      InitialMin: 3
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 10800
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 483cc9adcb4ad4d9b9bb5be0bb5a2da1, type: 2}
+      InitialMin: 2
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 10800
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 1e0e02cd9d60f4b7b97ee75dbd6a98d7, type: 2}
+      InitialMin: 2
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 10800
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 483cc9adcb4ad4d9b9bb5be0bb5a2da1, type: 2}
+      InitialMin: 3
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 9258
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 1e0e02cd9d60f4b7b97ee75dbd6a98d7, type: 2}
+      InitialMin: 2
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 9258
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: f7ac2e99c9963495ab18bc13b8d45c55, type: 2}
+      InitialMin: 2
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 9258
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: 1e0e02cd9d60f4b7b97ee75dbd6a98d7, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 8100
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: f7ac2e99c9963495ab18bc13b8d45c55, type: 2}
+      InitialMin: 3
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 8100
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: e72e3f80581a94c13a0e828ac2ba928d, type: 2}
+      InitialMin: 2
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 8100
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: f7ac2e99c9963495ab18bc13b8d45c55, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 7624
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: e72e3f80581a94c13a0e828ac2ba928d, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 7624
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: a0526fa8004a9413da62cfe2b14c61e7, type: 2}
+      InitialMin: 2
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 7624
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: e72e3f80581a94c13a0e828ac2ba928d, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 675
+      QuotaPer45Minutes: 4
+      OfflineIntervalSeconds: 7200
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: a0526fa8004a9413da62cfe2b14c61e7, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 675
+      QuotaPer45Minutes: 4
+      OfflineIntervalSeconds: 7200
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: 440ea7d66cbca4dc9b3d88828ac9c963, type: 2}
+      InitialMin: 2
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 675
+      QuotaPer45Minutes: 4
+      OfflineIntervalSeconds: 7200
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: a0526fa8004a9413da62cfe2b14c61e7, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 675
+      QuotaPer45Minutes: 4
+      OfflineIntervalSeconds: 7200
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: 440ea7d66cbca4dc9b3d88828ac9c963, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 675
+      QuotaPer45Minutes: 4
+      OfflineIntervalSeconds: 7200
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: ed0f3fe6082dd488cb7fff12d08c2a4a, type: 2}
+      InitialMin: 2
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 675
+      QuotaPer45Minutes: 4
+      OfflineIntervalSeconds: 7200
+  - Target: {fileID: 11400000, guid: 0faa3dd6e7e7249b491f3f389194aa65, type: 2}
+    Rows:
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 4d96febeabd624e52b20e2a7b7eb61de, type: 2}
+      InitialMin: 3
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 12960
+    - GalaxyLevel: 2
+      Enemy: {fileID: 11400000, guid: 1e0a73a36c56c4bc782e8f705456da23, type: 2}
+      InitialMin: 3
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 12960
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 4d96febeabd624e52b20e2a7b7eb61de, type: 2}
+      InitialMin: 3
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 12960
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: 1e0a73a36c56c4bc782e8f705456da23, type: 2}
+      InitialMin: 2
+      MaxCount: 3
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 12960
+    - GalaxyLevel: 3
+      Enemy: {fileID: 11400000, guid: e4be142dd653a4ca383495dd72ae234d, type: 2}
+      InitialMin: 2
+      MaxCount: 3
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 12960
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 1e0a73a36c56c4bc782e8f705456da23, type: 2}
+      InitialMin: 3
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 11782
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: e4be142dd653a4ca383495dd72ae234d, type: 2}
+      InitialMin: 2
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 11782
+    - GalaxyLevel: 4
+      Enemy: {fileID: 11400000, guid: 87706f73b898040ce8afe9de3023055b, type: 2}
+      InitialMin: 2
+      MaxCount: 3
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 11782
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: e4be142dd653a4ca383495dd72ae234d, type: 2}
+      InitialMin: 3
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 10800
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 87706f73b898040ce8afe9de3023055b, type: 2}
+      InitialMin: 2
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 10800
+    - GalaxyLevel: 5
+      Enemy: {fileID: 11400000, guid: 3762e704f5ba044f38c8a0f265f609bc, type: 2}
+      InitialMin: 2
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 1350
+      QuotaPer45Minutes: 2
+      OfflineIntervalSeconds: 10800
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 87706f73b898040ce8afe9de3023055b, type: 2}
+      InitialMin: 3
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 9258
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: 3762e704f5ba044f38c8a0f265f609bc, type: 2}
+      InitialMin: 2
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 9258
+    - GalaxyLevel: 6
+      Enemy: {fileID: 11400000, guid: ec1ee164e07424a088c379a0cc8987a7, type: 2}
+      InitialMin: 2
+      MaxCount: 4
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 9258
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: 3762e704f5ba044f38c8a0f265f609bc, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 8100
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: ec1ee164e07424a088c379a0cc8987a7, type: 2}
+      InitialMin: 3
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 8100
+    - GalaxyLevel: 7
+      Enemy: {fileID: 11400000, guid: c0ae46729dfbd40d18938f5fcb34b37e, type: 2}
+      InitialMin: 2
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 8100
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: ec1ee164e07424a088c379a0cc8987a7, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 7624
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: c0ae46729dfbd40d18938f5fcb34b37e, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 7624
+    - GalaxyLevel: 8
+      Enemy: {fileID: 11400000, guid: df667d5f39b49411eab58703bdf45166, type: 2}
+      InitialMin: 2
+      MaxCount: 5
+      Weight: 1
+      SpawnIntervalSeconds: 900
+      QuotaPer45Minutes: 3
+      OfflineIntervalSeconds: 7624
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: c0ae46729dfbd40d18938f5fcb34b37e, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 675
+      QuotaPer45Minutes: 4
+      OfflineIntervalSeconds: 7200
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: df667d5f39b49411eab58703bdf45166, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 675
+      QuotaPer45Minutes: 4
+      OfflineIntervalSeconds: 7200
+    - GalaxyLevel: 9
+      Enemy: {fileID: 11400000, guid: f1528c8e63c8f4d33bc1ef76e6de469c, type: 2}
+      InitialMin: 2
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 675
+      QuotaPer45Minutes: 4
+      OfflineIntervalSeconds: 7200
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: df667d5f39b49411eab58703bdf45166, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 675
+      QuotaPer45Minutes: 4
+      OfflineIntervalSeconds: 7200
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: f1528c8e63c8f4d33bc1ef76e6de469c, type: 2}
+      InitialMin: 3
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 675
+      QuotaPer45Minutes: 4
+      OfflineIntervalSeconds: 7200
+    - GalaxyLevel: 10
+      Enemy: {fileID: 11400000, guid: c2bd551ac4ee6485e9896755600d35d9, type: 2}
+      InitialMin: 2
+      MaxCount: 6
+      Weight: 1
+      SpawnIntervalSeconds: 675
+      QuotaPer45Minutes: 4
+      OfflineIntervalSeconds: 7200
+  Stations:
+  - Target: {fileID: 11400000, guid: 70e3c1850b2ff4c27924c9614b48fddb, type: 2}
+    Health:
+    - GalaxyLevel: 1
+      StationLevel: 1
+      MaxHealth: 400
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 1
+      StationLevel: 2
+      MaxHealth: 450
+      ExistingHealthPerTick: 4
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 3
+      MaxHealth: 500
+      ExistingHealthPerTick: 6
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 4
+      MaxHealth: 550
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 5
+      MaxHealth: 600
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 6
+      MaxHealth: 650
+      ExistingHealthPerTick: 12
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 7
+      MaxHealth: 700
+      ExistingHealthPerTick: 14
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 8
+      MaxHealth: 750
+      ExistingHealthPerTick: 16
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 9
+      MaxHealth: 800
+      ExistingHealthPerTick: 18
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 10
+      MaxHealth: 850
+      ExistingHealthPerTick: 20
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 1
+      MaxHealth: 498
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 2
+      StationLevel: 2
+      MaxHealth: 560
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 2
+      StationLevel: 3
+      MaxHealth: 622
+      ExistingHealthPerTick: 6
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 4
+      MaxHealth: 685
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 5
+      MaxHealth: 747
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 6
+      MaxHealth: 809
+      ExistingHealthPerTick: 12
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 7
+      MaxHealth: 872
+      ExistingHealthPerTick: 14
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 8
+      MaxHealth: 934
+      ExistingHealthPerTick: 16
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 9
+      MaxHealth: 996
+      ExistingHealthPerTick: 18
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 10
+      MaxHealth: 1058
+      ExistingHealthPerTick: 20
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 1
+      MaxHealth: 664
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 3
+      StationLevel: 2
+      MaxHealth: 747
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 3
+      StationLevel: 3
+      MaxHealth: 829
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 3
+      StationLevel: 4
+      MaxHealth: 912
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 5
+      MaxHealth: 995
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 6
+      MaxHealth: 1078
+      ExistingHealthPerTick: 12
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 7
+      MaxHealth: 1161
+      ExistingHealthPerTick: 14
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 8
+      MaxHealth: 1244
+      ExistingHealthPerTick: 16
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 9
+      MaxHealth: 1327
+      ExistingHealthPerTick: 18
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 10
+      MaxHealth: 1410
+      ExistingHealthPerTick: 20
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 1
+      MaxHealth: 892
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 4
+      StationLevel: 2
+      MaxHealth: 1004
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 4
+      StationLevel: 3
+      MaxHealth: 1115
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 4
+      StationLevel: 4
+      MaxHealth: 1227
+      ExistingHealthPerTick: 8
+      Available: 1
+    - GalaxyLevel: 4
+      StationLevel: 5
+      MaxHealth: 1339
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 6
+      MaxHealth: 1450
+      ExistingHealthPerTick: 12
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 7
+      MaxHealth: 1562
+      ExistingHealthPerTick: 14
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 8
+      MaxHealth: 1673
+      ExistingHealthPerTick: 16
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 9
+      MaxHealth: 1785
+      ExistingHealthPerTick: 18
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 10
+      MaxHealth: 1896
+      ExistingHealthPerTick: 20
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 1
+      MaxHealth: 1344
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 2
+      MaxHealth: 1512
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 3
+      MaxHealth: 1680
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 4
+      MaxHealth: 1848
+      ExistingHealthPerTick: 8
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 5
+      MaxHealth: 2016
+      ExistingHealthPerTick: 10
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 6
+      MaxHealth: 2184
+      ExistingHealthPerTick: 12
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 7
+      MaxHealth: 2352
+      ExistingHealthPerTick: 14
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 8
+      MaxHealth: 2520
+      ExistingHealthPerTick: 16
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 9
+      MaxHealth: 2688
+      ExistingHealthPerTick: 18
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 10
+      MaxHealth: 2856
+      ExistingHealthPerTick: 20
+      Available: 0
+    - GalaxyLevel: 6
+      StationLevel: 1
+      MaxHealth: 1731
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 2
+      MaxHealth: 1948
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 3
+      MaxHealth: 2164
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 4
+      MaxHealth: 2381
+      ExistingHealthPerTick: 8
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 5
+      MaxHealth: 2597
+      ExistingHealthPerTick: 10
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 6
+      MaxHealth: 2814
+      ExistingHealthPerTick: 12
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 7
+      MaxHealth: 3030
+      ExistingHealthPerTick: 14
+      Available: 0
+    - GalaxyLevel: 6
+      StationLevel: 8
+      MaxHealth: 3246
+      ExistingHealthPerTick: 16
+      Available: 0
+    - GalaxyLevel: 6
+      StationLevel: 9
+      MaxHealth: 3463
+      ExistingHealthPerTick: 18
+      Available: 0
+    - GalaxyLevel: 6
+      StationLevel: 10
+      MaxHealth: 3679
+      ExistingHealthPerTick: 20
+      Available: 0
+    - GalaxyLevel: 7
+      StationLevel: 1
+      MaxHealth: 2411
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 2
+      MaxHealth: 2713
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 3
+      MaxHealth: 3014
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 4
+      MaxHealth: 3315
+      ExistingHealthPerTick: 8
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 5
+      MaxHealth: 3617
+      ExistingHealthPerTick: 10
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 6
+      MaxHealth: 3918
+      ExistingHealthPerTick: 12
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 7
+      MaxHealth: 4220
+      ExistingHealthPerTick: 14
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 8
+      MaxHealth: 4521
+      ExistingHealthPerTick: 16
+      Available: 0
+    - GalaxyLevel: 7
+      StationLevel: 9
+      MaxHealth: 4822
+      ExistingHealthPerTick: 18
+      Available: 0
+    - GalaxyLevel: 7
+      StationLevel: 10
+      MaxHealth: 5124
+      ExistingHealthPerTick: 20
+      Available: 0
+    - GalaxyLevel: 8
+      StationLevel: 1
+      MaxHealth: 3288
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 2
+      MaxHealth: 3699
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 3
+      MaxHealth: 4110
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 4
+      MaxHealth: 4521
+      ExistingHealthPerTick: 8
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 5
+      MaxHealth: 4932
+      ExistingHealthPerTick: 10
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 6
+      MaxHealth: 5343
+      ExistingHealthPerTick: 12
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 7
+      MaxHealth: 5754
+      ExistingHealthPerTick: 14
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 8
+      MaxHealth: 6165
+      ExistingHealthPerTick: 16
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 9
+      MaxHealth: 6576
+      ExistingHealthPerTick: 18
+      Available: 0
+    - GalaxyLevel: 8
+      StationLevel: 10
+      MaxHealth: 6987
+      ExistingHealthPerTick: 20
+      Available: 0
+    - GalaxyLevel: 9
+      StationLevel: 1
+      MaxHealth: 4636
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 2
+      MaxHealth: 5216
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 3
+      MaxHealth: 5795
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 4
+      MaxHealth: 6374
+      ExistingHealthPerTick: 8
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 5
+      MaxHealth: 6954
+      ExistingHealthPerTick: 10
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 6
+      MaxHealth: 7534
+      ExistingHealthPerTick: 12
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 7
+      MaxHealth: 8113
+      ExistingHealthPerTick: 14
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 8
+      MaxHealth: 8692
+      ExistingHealthPerTick: 16
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 9
+      MaxHealth: 9272
+      ExistingHealthPerTick: 18
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 10
+      MaxHealth: 9852
+      ExistingHealthPerTick: 20
+      Available: 0
+    - GalaxyLevel: 10
+      StationLevel: 1
+      MaxHealth: 6424
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 2
+      MaxHealth: 7227
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 3
+      MaxHealth: 8030
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 4
+      MaxHealth: 8833
+      ExistingHealthPerTick: 8
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 5
+      MaxHealth: 9636
+      ExistingHealthPerTick: 10
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 6
+      MaxHealth: 10439
+      ExistingHealthPerTick: 12
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 7
+      MaxHealth: 11242
+      ExistingHealthPerTick: 14
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 8
+      MaxHealth: 12045
+      ExistingHealthPerTick: 16
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 9
+      MaxHealth: 12848
+      ExistingHealthPerTick: 18
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 10
+      MaxHealth: 13651
+      ExistingHealthPerTick: 20
+      Available: 1
+  - Target: {fileID: 11400000, guid: 32cb28c08884041bdab028556194b426, type: 2}
+    Health:
+    - GalaxyLevel: 1
+      StationLevel: 1
+      MaxHealth: 400
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 1
+      StationLevel: 2
+      MaxHealth: 450
+      ExistingHealthPerTick: 2
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 3
+      MaxHealth: 500
+      ExistingHealthPerTick: 3
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 4
+      MaxHealth: 550
+      ExistingHealthPerTick: 4
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 5
+      MaxHealth: 600
+      ExistingHealthPerTick: 5
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 6
+      MaxHealth: 650
+      ExistingHealthPerTick: 6
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 7
+      MaxHealth: 700
+      ExistingHealthPerTick: 7
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 8
+      MaxHealth: 750
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 9
+      MaxHealth: 800
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 10
+      MaxHealth: 850
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 1
+      MaxHealth: 498
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 2
+      StationLevel: 2
+      MaxHealth: 560
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 2
+      StationLevel: 3
+      MaxHealth: 622
+      ExistingHealthPerTick: 3
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 4
+      MaxHealth: 685
+      ExistingHealthPerTick: 4
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 5
+      MaxHealth: 747
+      ExistingHealthPerTick: 5
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 6
+      MaxHealth: 809
+      ExistingHealthPerTick: 6
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 7
+      MaxHealth: 872
+      ExistingHealthPerTick: 7
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 8
+      MaxHealth: 934
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 9
+      MaxHealth: 996
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 10
+      MaxHealth: 1058
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 1
+      MaxHealth: 664
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 3
+      StationLevel: 2
+      MaxHealth: 747
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 3
+      StationLevel: 3
+      MaxHealth: 829
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 3
+      StationLevel: 4
+      MaxHealth: 912
+      ExistingHealthPerTick: 4
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 5
+      MaxHealth: 995
+      ExistingHealthPerTick: 5
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 6
+      MaxHealth: 1078
+      ExistingHealthPerTick: 6
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 7
+      MaxHealth: 1161
+      ExistingHealthPerTick: 7
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 8
+      MaxHealth: 1244
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 9
+      MaxHealth: 1327
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 10
+      MaxHealth: 1410
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 1
+      MaxHealth: 892
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 4
+      StationLevel: 2
+      MaxHealth: 1004
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 4
+      StationLevel: 3
+      MaxHealth: 1115
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 4
+      StationLevel: 4
+      MaxHealth: 1227
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 4
+      StationLevel: 5
+      MaxHealth: 1339
+      ExistingHealthPerTick: 5
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 6
+      MaxHealth: 1450
+      ExistingHealthPerTick: 6
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 7
+      MaxHealth: 1562
+      ExistingHealthPerTick: 7
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 8
+      MaxHealth: 1673
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 9
+      MaxHealth: 1785
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 10
+      MaxHealth: 1896
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 1
+      MaxHealth: 1344
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 2
+      MaxHealth: 1512
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 3
+      MaxHealth: 1680
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 4
+      MaxHealth: 1848
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 5
+      MaxHealth: 2016
+      ExistingHealthPerTick: 5
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 6
+      MaxHealth: 2184
+      ExistingHealthPerTick: 6
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 7
+      MaxHealth: 2352
+      ExistingHealthPerTick: 7
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 8
+      MaxHealth: 2520
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 9
+      MaxHealth: 2688
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 10
+      MaxHealth: 2856
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 6
+      StationLevel: 1
+      MaxHealth: 1731
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 2
+      MaxHealth: 1948
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 3
+      MaxHealth: 2164
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 4
+      MaxHealth: 2381
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 5
+      MaxHealth: 2597
+      ExistingHealthPerTick: 5
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 6
+      MaxHealth: 2814
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 7
+      MaxHealth: 3030
+      ExistingHealthPerTick: 7
+      Available: 0
+    - GalaxyLevel: 6
+      StationLevel: 8
+      MaxHealth: 3246
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 6
+      StationLevel: 9
+      MaxHealth: 3463
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 6
+      StationLevel: 10
+      MaxHealth: 3679
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 7
+      StationLevel: 1
+      MaxHealth: 2411
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 2
+      MaxHealth: 2713
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 3
+      MaxHealth: 3014
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 4
+      MaxHealth: 3315
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 5
+      MaxHealth: 3617
+      ExistingHealthPerTick: 5
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 6
+      MaxHealth: 3918
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 7
+      MaxHealth: 4220
+      ExistingHealthPerTick: 7
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 8
+      MaxHealth: 4521
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 7
+      StationLevel: 9
+      MaxHealth: 4822
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 7
+      StationLevel: 10
+      MaxHealth: 5124
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 8
+      StationLevel: 1
+      MaxHealth: 3288
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 2
+      MaxHealth: 3699
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 3
+      MaxHealth: 4110
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 4
+      MaxHealth: 4521
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 5
+      MaxHealth: 4932
+      ExistingHealthPerTick: 5
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 6
+      MaxHealth: 5343
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 7
+      MaxHealth: 5754
+      ExistingHealthPerTick: 7
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 8
+      MaxHealth: 6165
+      ExistingHealthPerTick: 8
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 9
+      MaxHealth: 6576
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 8
+      StationLevel: 10
+      MaxHealth: 6987
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 9
+      StationLevel: 1
+      MaxHealth: 4636
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 2
+      MaxHealth: 5216
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 3
+      MaxHealth: 5795
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 4
+      MaxHealth: 6374
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 5
+      MaxHealth: 6954
+      ExistingHealthPerTick: 5
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 6
+      MaxHealth: 7534
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 7
+      MaxHealth: 8113
+      ExistingHealthPerTick: 7
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 8
+      MaxHealth: 8692
+      ExistingHealthPerTick: 8
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 9
+      MaxHealth: 9272
+      ExistingHealthPerTick: 9
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 10
+      MaxHealth: 9852
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 10
+      StationLevel: 1
+      MaxHealth: 6424
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 2
+      MaxHealth: 7227
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 3
+      MaxHealth: 8030
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 4
+      MaxHealth: 8833
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 5
+      MaxHealth: 9636
+      ExistingHealthPerTick: 5
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 6
+      MaxHealth: 10439
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 7
+      MaxHealth: 11242
+      ExistingHealthPerTick: 7
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 8
+      MaxHealth: 12045
+      ExistingHealthPerTick: 8
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 9
+      MaxHealth: 12848
+      ExistingHealthPerTick: 9
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 10
+      MaxHealth: 13651
+      ExistingHealthPerTick: 10
+      Available: 1
+  - Target: {fileID: 11400000, guid: ef12221a7aea04dfb9c5cc9ac1560266, type: 2}
+    Health:
+    - GalaxyLevel: 1
+      StationLevel: 1
+      MaxHealth: 400
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 1
+      StationLevel: 2
+      MaxHealth: 450
+      ExistingHealthPerTick: 2
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 3
+      MaxHealth: 500
+      ExistingHealthPerTick: 3
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 4
+      MaxHealth: 550
+      ExistingHealthPerTick: 4
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 5
+      MaxHealth: 600
+      ExistingHealthPerTick: 5
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 6
+      MaxHealth: 650
+      ExistingHealthPerTick: 6
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 7
+      MaxHealth: 700
+      ExistingHealthPerTick: 7
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 8
+      MaxHealth: 750
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 9
+      MaxHealth: 800
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 10
+      MaxHealth: 850
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 1
+      MaxHealth: 498
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 2
+      StationLevel: 2
+      MaxHealth: 560
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 2
+      StationLevel: 3
+      MaxHealth: 622
+      ExistingHealthPerTick: 3
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 4
+      MaxHealth: 685
+      ExistingHealthPerTick: 4
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 5
+      MaxHealth: 747
+      ExistingHealthPerTick: 5
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 6
+      MaxHealth: 809
+      ExistingHealthPerTick: 6
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 7
+      MaxHealth: 872
+      ExistingHealthPerTick: 7
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 8
+      MaxHealth: 934
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 9
+      MaxHealth: 996
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 10
+      MaxHealth: 1058
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 1
+      MaxHealth: 664
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 3
+      StationLevel: 2
+      MaxHealth: 747
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 3
+      StationLevel: 3
+      MaxHealth: 829
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 3
+      StationLevel: 4
+      MaxHealth: 912
+      ExistingHealthPerTick: 4
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 5
+      MaxHealth: 995
+      ExistingHealthPerTick: 5
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 6
+      MaxHealth: 1078
+      ExistingHealthPerTick: 6
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 7
+      MaxHealth: 1161
+      ExistingHealthPerTick: 7
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 8
+      MaxHealth: 1244
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 9
+      MaxHealth: 1327
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 10
+      MaxHealth: 1410
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 1
+      MaxHealth: 892
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 4
+      StationLevel: 2
+      MaxHealth: 1004
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 4
+      StationLevel: 3
+      MaxHealth: 1115
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 4
+      StationLevel: 4
+      MaxHealth: 1227
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 4
+      StationLevel: 5
+      MaxHealth: 1339
+      ExistingHealthPerTick: 5
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 6
+      MaxHealth: 1450
+      ExistingHealthPerTick: 6
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 7
+      MaxHealth: 1562
+      ExistingHealthPerTick: 7
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 8
+      MaxHealth: 1673
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 9
+      MaxHealth: 1785
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 10
+      MaxHealth: 1896
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 1
+      MaxHealth: 1344
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 2
+      MaxHealth: 1512
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 3
+      MaxHealth: 1680
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 4
+      MaxHealth: 1848
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 5
+      MaxHealth: 2016
+      ExistingHealthPerTick: 5
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 6
+      MaxHealth: 2184
+      ExistingHealthPerTick: 6
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 7
+      MaxHealth: 2352
+      ExistingHealthPerTick: 7
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 8
+      MaxHealth: 2520
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 9
+      MaxHealth: 2688
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 10
+      MaxHealth: 2856
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 6
+      StationLevel: 1
+      MaxHealth: 1731
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 2
+      MaxHealth: 1948
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 3
+      MaxHealth: 2164
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 4
+      MaxHealth: 2381
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 5
+      MaxHealth: 2597
+      ExistingHealthPerTick: 5
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 6
+      MaxHealth: 2814
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 7
+      MaxHealth: 3030
+      ExistingHealthPerTick: 7
+      Available: 0
+    - GalaxyLevel: 6
+      StationLevel: 8
+      MaxHealth: 3246
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 6
+      StationLevel: 9
+      MaxHealth: 3463
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 6
+      StationLevel: 10
+      MaxHealth: 3679
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 7
+      StationLevel: 1
+      MaxHealth: 2411
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 2
+      MaxHealth: 2713
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 3
+      MaxHealth: 3014
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 4
+      MaxHealth: 3315
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 5
+      MaxHealth: 3617
+      ExistingHealthPerTick: 5
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 6
+      MaxHealth: 3918
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 7
+      MaxHealth: 4220
+      ExistingHealthPerTick: 7
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 8
+      MaxHealth: 4521
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 7
+      StationLevel: 9
+      MaxHealth: 4822
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 7
+      StationLevel: 10
+      MaxHealth: 5124
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 8
+      StationLevel: 1
+      MaxHealth: 3288
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 2
+      MaxHealth: 3699
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 3
+      MaxHealth: 4110
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 4
+      MaxHealth: 4521
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 5
+      MaxHealth: 4932
+      ExistingHealthPerTick: 5
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 6
+      MaxHealth: 5343
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 7
+      MaxHealth: 5754
+      ExistingHealthPerTick: 7
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 8
+      MaxHealth: 6165
+      ExistingHealthPerTick: 8
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 9
+      MaxHealth: 6576
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 8
+      StationLevel: 10
+      MaxHealth: 6987
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 9
+      StationLevel: 1
+      MaxHealth: 4636
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 2
+      MaxHealth: 5216
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 3
+      MaxHealth: 5795
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 4
+      MaxHealth: 6374
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 5
+      MaxHealth: 6954
+      ExistingHealthPerTick: 5
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 6
+      MaxHealth: 7534
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 7
+      MaxHealth: 8113
+      ExistingHealthPerTick: 7
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 8
+      MaxHealth: 8692
+      ExistingHealthPerTick: 8
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 9
+      MaxHealth: 9272
+      ExistingHealthPerTick: 9
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 10
+      MaxHealth: 9852
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 10
+      StationLevel: 1
+      MaxHealth: 6424
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 2
+      MaxHealth: 7227
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 3
+      MaxHealth: 8030
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 4
+      MaxHealth: 8833
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 5
+      MaxHealth: 9636
+      ExistingHealthPerTick: 5
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 6
+      MaxHealth: 10439
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 7
+      MaxHealth: 11242
+      ExistingHealthPerTick: 7
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 8
+      MaxHealth: 12045
+      ExistingHealthPerTick: 8
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 9
+      MaxHealth: 12848
+      ExistingHealthPerTick: 9
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 10
+      MaxHealth: 13651
+      ExistingHealthPerTick: 10
+      Available: 1
+  - Target: {fileID: 11400000, guid: 03af536cb4c83418996d8214c9d2f906, type: 2}
+    Health:
+    - GalaxyLevel: 1
+      StationLevel: 1
+      MaxHealth: 400
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 1
+      StationLevel: 2
+      MaxHealth: 450
+      ExistingHealthPerTick: 2
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 3
+      MaxHealth: 500
+      ExistingHealthPerTick: 3
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 4
+      MaxHealth: 550
+      ExistingHealthPerTick: 4
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 5
+      MaxHealth: 600
+      ExistingHealthPerTick: 5
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 6
+      MaxHealth: 650
+      ExistingHealthPerTick: 6
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 7
+      MaxHealth: 700
+      ExistingHealthPerTick: 7
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 8
+      MaxHealth: 750
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 9
+      MaxHealth: 800
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 10
+      MaxHealth: 850
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 1
+      MaxHealth: 498
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 2
+      StationLevel: 2
+      MaxHealth: 560
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 2
+      StationLevel: 3
+      MaxHealth: 622
+      ExistingHealthPerTick: 3
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 4
+      MaxHealth: 685
+      ExistingHealthPerTick: 4
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 5
+      MaxHealth: 747
+      ExistingHealthPerTick: 5
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 6
+      MaxHealth: 809
+      ExistingHealthPerTick: 6
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 7
+      MaxHealth: 872
+      ExistingHealthPerTick: 7
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 8
+      MaxHealth: 934
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 9
+      MaxHealth: 996
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 10
+      MaxHealth: 1058
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 1
+      MaxHealth: 664
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 3
+      StationLevel: 2
+      MaxHealth: 747
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 3
+      StationLevel: 3
+      MaxHealth: 829
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 3
+      StationLevel: 4
+      MaxHealth: 912
+      ExistingHealthPerTick: 4
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 5
+      MaxHealth: 995
+      ExistingHealthPerTick: 5
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 6
+      MaxHealth: 1078
+      ExistingHealthPerTick: 6
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 7
+      MaxHealth: 1161
+      ExistingHealthPerTick: 7
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 8
+      MaxHealth: 1244
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 9
+      MaxHealth: 1327
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 10
+      MaxHealth: 1410
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 1
+      MaxHealth: 892
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 4
+      StationLevel: 2
+      MaxHealth: 1004
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 4
+      StationLevel: 3
+      MaxHealth: 1115
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 4
+      StationLevel: 4
+      MaxHealth: 1227
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 4
+      StationLevel: 5
+      MaxHealth: 1339
+      ExistingHealthPerTick: 5
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 6
+      MaxHealth: 1450
+      ExistingHealthPerTick: 6
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 7
+      MaxHealth: 1562
+      ExistingHealthPerTick: 7
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 8
+      MaxHealth: 1673
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 9
+      MaxHealth: 1785
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 10
+      MaxHealth: 1896
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 1
+      MaxHealth: 1344
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 2
+      MaxHealth: 1512
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 3
+      MaxHealth: 1680
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 4
+      MaxHealth: 1848
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 5
+      MaxHealth: 2016
+      ExistingHealthPerTick: 5
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 6
+      MaxHealth: 2184
+      ExistingHealthPerTick: 6
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 7
+      MaxHealth: 2352
+      ExistingHealthPerTick: 7
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 8
+      MaxHealth: 2520
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 9
+      MaxHealth: 2688
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 10
+      MaxHealth: 2856
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 6
+      StationLevel: 1
+      MaxHealth: 1731
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 2
+      MaxHealth: 1948
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 3
+      MaxHealth: 2164
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 4
+      MaxHealth: 2381
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 5
+      MaxHealth: 2597
+      ExistingHealthPerTick: 5
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 6
+      MaxHealth: 2814
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 7
+      MaxHealth: 3030
+      ExistingHealthPerTick: 7
+      Available: 0
+    - GalaxyLevel: 6
+      StationLevel: 8
+      MaxHealth: 3246
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 6
+      StationLevel: 9
+      MaxHealth: 3463
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 6
+      StationLevel: 10
+      MaxHealth: 3679
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 7
+      StationLevel: 1
+      MaxHealth: 2411
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 2
+      MaxHealth: 2713
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 3
+      MaxHealth: 3014
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 4
+      MaxHealth: 3315
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 5
+      MaxHealth: 3617
+      ExistingHealthPerTick: 5
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 6
+      MaxHealth: 3918
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 7
+      MaxHealth: 4220
+      ExistingHealthPerTick: 7
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 8
+      MaxHealth: 4521
+      ExistingHealthPerTick: 8
+      Available: 0
+    - GalaxyLevel: 7
+      StationLevel: 9
+      MaxHealth: 4822
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 7
+      StationLevel: 10
+      MaxHealth: 5124
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 8
+      StationLevel: 1
+      MaxHealth: 3288
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 2
+      MaxHealth: 3699
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 3
+      MaxHealth: 4110
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 4
+      MaxHealth: 4521
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 5
+      MaxHealth: 4932
+      ExistingHealthPerTick: 5
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 6
+      MaxHealth: 5343
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 7
+      MaxHealth: 5754
+      ExistingHealthPerTick: 7
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 8
+      MaxHealth: 6165
+      ExistingHealthPerTick: 8
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 9
+      MaxHealth: 6576
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 8
+      StationLevel: 10
+      MaxHealth: 6987
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 9
+      StationLevel: 1
+      MaxHealth: 4636
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 2
+      MaxHealth: 5216
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 3
+      MaxHealth: 5795
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 4
+      MaxHealth: 6374
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 5
+      MaxHealth: 6954
+      ExistingHealthPerTick: 5
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 6
+      MaxHealth: 7534
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 7
+      MaxHealth: 8113
+      ExistingHealthPerTick: 7
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 8
+      MaxHealth: 8692
+      ExistingHealthPerTick: 8
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 9
+      MaxHealth: 9272
+      ExistingHealthPerTick: 9
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 10
+      MaxHealth: 9852
+      ExistingHealthPerTick: 10
+      Available: 0
+    - GalaxyLevel: 10
+      StationLevel: 1
+      MaxHealth: 6424
+      ExistingHealthPerTick: 1
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 2
+      MaxHealth: 7227
+      ExistingHealthPerTick: 2
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 3
+      MaxHealth: 8030
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 4
+      MaxHealth: 8833
+      ExistingHealthPerTick: 4
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 5
+      MaxHealth: 9636
+      ExistingHealthPerTick: 5
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 6
+      MaxHealth: 10439
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 7
+      MaxHealth: 11242
+      ExistingHealthPerTick: 7
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 8
+      MaxHealth: 12045
+      ExistingHealthPerTick: 8
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 9
+      MaxHealth: 12848
+      ExistingHealthPerTick: 9
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 10
+      MaxHealth: 13651
+      ExistingHealthPerTick: 10
+      Available: 1
+  - Target: {fileID: 11400000, guid: 04aeb1336c7054f2dac50670563244ff, type: 2}
+    Health:
+    - GalaxyLevel: 1
+      StationLevel: 1
+      MaxHealth: 400
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 1
+      StationLevel: 2
+      MaxHealth: 450
+      ExistingHealthPerTick: 6
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 3
+      MaxHealth: 500
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 4
+      MaxHealth: 550
+      ExistingHealthPerTick: 12
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 5
+      MaxHealth: 600
+      ExistingHealthPerTick: 15
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 6
+      MaxHealth: 650
+      ExistingHealthPerTick: 18
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 7
+      MaxHealth: 700
+      ExistingHealthPerTick: 21
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 8
+      MaxHealth: 750
+      ExistingHealthPerTick: 24
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 9
+      MaxHealth: 800
+      ExistingHealthPerTick: 27
+      Available: 0
+    - GalaxyLevel: 1
+      StationLevel: 10
+      MaxHealth: 850
+      ExistingHealthPerTick: 30
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 1
+      MaxHealth: 498
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 2
+      StationLevel: 2
+      MaxHealth: 560
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 2
+      StationLevel: 3
+      MaxHealth: 622
+      ExistingHealthPerTick: 9
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 4
+      MaxHealth: 685
+      ExistingHealthPerTick: 12
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 5
+      MaxHealth: 747
+      ExistingHealthPerTick: 15
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 6
+      MaxHealth: 809
+      ExistingHealthPerTick: 18
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 7
+      MaxHealth: 872
+      ExistingHealthPerTick: 21
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 8
+      MaxHealth: 934
+      ExistingHealthPerTick: 24
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 9
+      MaxHealth: 996
+      ExistingHealthPerTick: 27
+      Available: 0
+    - GalaxyLevel: 2
+      StationLevel: 10
+      MaxHealth: 1058
+      ExistingHealthPerTick: 30
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 1
+      MaxHealth: 664
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 3
+      StationLevel: 2
+      MaxHealth: 747
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 3
+      StationLevel: 3
+      MaxHealth: 829
+      ExistingHealthPerTick: 9
+      Available: 1
+    - GalaxyLevel: 3
+      StationLevel: 4
+      MaxHealth: 912
+      ExistingHealthPerTick: 12
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 5
+      MaxHealth: 995
+      ExistingHealthPerTick: 15
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 6
+      MaxHealth: 1078
+      ExistingHealthPerTick: 18
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 7
+      MaxHealth: 1161
+      ExistingHealthPerTick: 21
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 8
+      MaxHealth: 1244
+      ExistingHealthPerTick: 24
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 9
+      MaxHealth: 1327
+      ExistingHealthPerTick: 27
+      Available: 0
+    - GalaxyLevel: 3
+      StationLevel: 10
+      MaxHealth: 1410
+      ExistingHealthPerTick: 30
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 1
+      MaxHealth: 892
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 4
+      StationLevel: 2
+      MaxHealth: 1004
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 4
+      StationLevel: 3
+      MaxHealth: 1115
+      ExistingHealthPerTick: 9
+      Available: 1
+    - GalaxyLevel: 4
+      StationLevel: 4
+      MaxHealth: 1227
+      ExistingHealthPerTick: 12
+      Available: 1
+    - GalaxyLevel: 4
+      StationLevel: 5
+      MaxHealth: 1339
+      ExistingHealthPerTick: 15
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 6
+      MaxHealth: 1450
+      ExistingHealthPerTick: 18
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 7
+      MaxHealth: 1562
+      ExistingHealthPerTick: 21
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 8
+      MaxHealth: 1673
+      ExistingHealthPerTick: 24
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 9
+      MaxHealth: 1785
+      ExistingHealthPerTick: 27
+      Available: 0
+    - GalaxyLevel: 4
+      StationLevel: 10
+      MaxHealth: 1896
+      ExistingHealthPerTick: 30
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 1
+      MaxHealth: 1344
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 2
+      MaxHealth: 1512
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 3
+      MaxHealth: 1680
+      ExistingHealthPerTick: 9
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 4
+      MaxHealth: 1848
+      ExistingHealthPerTick: 12
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 5
+      MaxHealth: 2016
+      ExistingHealthPerTick: 15
+      Available: 1
+    - GalaxyLevel: 5
+      StationLevel: 6
+      MaxHealth: 2184
+      ExistingHealthPerTick: 18
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 7
+      MaxHealth: 2352
+      ExistingHealthPerTick: 21
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 8
+      MaxHealth: 2520
+      ExistingHealthPerTick: 24
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 9
+      MaxHealth: 2688
+      ExistingHealthPerTick: 27
+      Available: 0
+    - GalaxyLevel: 5
+      StationLevel: 10
+      MaxHealth: 2856
+      ExistingHealthPerTick: 30
+      Available: 0
+    - GalaxyLevel: 6
+      StationLevel: 1
+      MaxHealth: 1731
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 2
+      MaxHealth: 1948
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 3
+      MaxHealth: 2164
+      ExistingHealthPerTick: 9
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 4
+      MaxHealth: 2381
+      ExistingHealthPerTick: 12
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 5
+      MaxHealth: 2597
+      ExistingHealthPerTick: 15
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 6
+      MaxHealth: 2814
+      ExistingHealthPerTick: 18
+      Available: 1
+    - GalaxyLevel: 6
+      StationLevel: 7
+      MaxHealth: 3030
+      ExistingHealthPerTick: 21
+      Available: 0
+    - GalaxyLevel: 6
+      StationLevel: 8
+      MaxHealth: 3246
+      ExistingHealthPerTick: 24
+      Available: 0
+    - GalaxyLevel: 6
+      StationLevel: 9
+      MaxHealth: 3463
+      ExistingHealthPerTick: 27
+      Available: 0
+    - GalaxyLevel: 6
+      StationLevel: 10
+      MaxHealth: 3679
+      ExistingHealthPerTick: 30
+      Available: 0
+    - GalaxyLevel: 7
+      StationLevel: 1
+      MaxHealth: 2411
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 2
+      MaxHealth: 2713
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 3
+      MaxHealth: 3014
+      ExistingHealthPerTick: 9
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 4
+      MaxHealth: 3315
+      ExistingHealthPerTick: 12
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 5
+      MaxHealth: 3617
+      ExistingHealthPerTick: 15
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 6
+      MaxHealth: 3918
+      ExistingHealthPerTick: 18
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 7
+      MaxHealth: 4220
+      ExistingHealthPerTick: 21
+      Available: 1
+    - GalaxyLevel: 7
+      StationLevel: 8
+      MaxHealth: 4521
+      ExistingHealthPerTick: 24
+      Available: 0
+    - GalaxyLevel: 7
+      StationLevel: 9
+      MaxHealth: 4822
+      ExistingHealthPerTick: 27
+      Available: 0
+    - GalaxyLevel: 7
+      StationLevel: 10
+      MaxHealth: 5124
+      ExistingHealthPerTick: 30
+      Available: 0
+    - GalaxyLevel: 8
+      StationLevel: 1
+      MaxHealth: 3288
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 2
+      MaxHealth: 3699
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 3
+      MaxHealth: 4110
+      ExistingHealthPerTick: 9
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 4
+      MaxHealth: 4521
+      ExistingHealthPerTick: 12
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 5
+      MaxHealth: 4932
+      ExistingHealthPerTick: 15
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 6
+      MaxHealth: 5343
+      ExistingHealthPerTick: 18
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 7
+      MaxHealth: 5754
+      ExistingHealthPerTick: 21
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 8
+      MaxHealth: 6165
+      ExistingHealthPerTick: 24
+      Available: 1
+    - GalaxyLevel: 8
+      StationLevel: 9
+      MaxHealth: 6576
+      ExistingHealthPerTick: 27
+      Available: 0
+    - GalaxyLevel: 8
+      StationLevel: 10
+      MaxHealth: 6987
+      ExistingHealthPerTick: 30
+      Available: 0
+    - GalaxyLevel: 9
+      StationLevel: 1
+      MaxHealth: 4636
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 2
+      MaxHealth: 5216
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 3
+      MaxHealth: 5795
+      ExistingHealthPerTick: 9
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 4
+      MaxHealth: 6374
+      ExistingHealthPerTick: 12
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 5
+      MaxHealth: 6954
+      ExistingHealthPerTick: 15
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 6
+      MaxHealth: 7534
+      ExistingHealthPerTick: 18
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 7
+      MaxHealth: 8113
+      ExistingHealthPerTick: 21
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 8
+      MaxHealth: 8692
+      ExistingHealthPerTick: 24
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 9
+      MaxHealth: 9272
+      ExistingHealthPerTick: 27
+      Available: 1
+    - GalaxyLevel: 9
+      StationLevel: 10
+      MaxHealth: 9852
+      ExistingHealthPerTick: 30
+      Available: 0
+    - GalaxyLevel: 10
+      StationLevel: 1
+      MaxHealth: 6424
+      ExistingHealthPerTick: 3
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 2
+      MaxHealth: 7227
+      ExistingHealthPerTick: 6
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 3
+      MaxHealth: 8030
+      ExistingHealthPerTick: 9
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 4
+      MaxHealth: 8833
+      ExistingHealthPerTick: 12
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 5
+      MaxHealth: 9636
+      ExistingHealthPerTick: 15
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 6
+      MaxHealth: 10439
+      ExistingHealthPerTick: 18
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 7
+      MaxHealth: 11242
+      ExistingHealthPerTick: 21
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 8
+      MaxHealth: 12045
+      ExistingHealthPerTick: 24
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 9
+      MaxHealth: 12848
+      ExistingHealthPerTick: 27
+      Available: 1
+    - GalaxyLevel: 10
+      StationLevel: 10
+      MaxHealth: 13651
+      ExistingHealthPerTick: 30
+      Available: 1

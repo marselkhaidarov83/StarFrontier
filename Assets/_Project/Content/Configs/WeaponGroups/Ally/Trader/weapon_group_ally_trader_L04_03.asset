@@ -26,7 +26,6 @@ MonoBehaviour:
     when weaponCount > 1."
   icon: {fileID: 0}
   enemyFaction: 0
-  weaponCount: 2
+  weaponCount: 1
   weaponConfigs:
-  - {fileID: 11400000, guid: 953949d0f49a7459198763e7555554e7, type: 2}
-  - {fileID: 11400000, guid: 881ea15eb44af488198516c3db665d50, type: 2}
+  - {fileID: 11400000, guid: e011f69a4a064473c9e1d6fe292ac6fb, type: 2}

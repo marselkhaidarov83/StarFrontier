@@ -20,5 +20,3 @@ MonoBehaviour:
   behaviorWeights:
   - behaviorType: 10
     weight: 100
-  - behaviorType: 20
-    weight: 1

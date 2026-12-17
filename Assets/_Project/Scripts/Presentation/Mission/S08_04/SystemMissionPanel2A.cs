@@ -381,7 +381,7 @@ public sealed class SystemMissionPanel2A : MonoBehaviour, ISystemHudPointerClick
             {
                 if (view != null && view.Planet != null && view.Planet.Id == targetPlanetId)
                 {
-                    view.OnPointerClick(null);
+                    view.SelectForMission();
                     _startingPath?.ObserveFirstDeliverySelectedInSpace(mission.MissionRuntimeId);
                     _startingPath?.ObserveReconRewardRoute(mission.MissionRuntimeId);
                     _startingPath?.ResumeTrainingReturn(mission.MissionRuntimeId);

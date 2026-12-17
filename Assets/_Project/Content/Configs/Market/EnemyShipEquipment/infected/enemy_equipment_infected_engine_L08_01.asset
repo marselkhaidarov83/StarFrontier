@@ -10,11 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4d1d231f51b49198e5e666e13e859ab, type: 3}
-  m_Name: "enemy_equipment_infected_engine_L08_01"
+  m_Name: enemy_equipment_infected_engine_L08_01
   m_EditorClassIdentifier: Data::ShipEquipmentConfig
-  id: "enemy_equipment_infected_engine_L08_01"
-  displayName: "Живой ускоритель «Матка»"
-  description: "Живой ускоритель фракции Заражённых придаёт кораблю тягу и обеспечивает дальние перелёты. Конструкция хранит характерные следы технологий своих создателей."
+  id: enemy_equipment_infected_engine_L08_01
+  displayName: "\u0416\u0438\u0432\u043E\u0439 \u0443\u0441\u043A\u043E\u0440\u0438\u0442\u0435\u043B\u044C
+    \xAB\u041C\u0430\u0442\u043A\u0430\xBB"
+  description: "\u0416\u0438\u0432\u043E\u0439 \u0443\u0441\u043A\u043E\u0440\u0438\u0442\u0435\u043B\u044C
+    \u0444\u0440\u0430\u043A\u0446\u0438\u0438 \u0417\u0430\u0440\u0430\u0436\u0451\u043D\u043D\u044B\u0445
+    \u043F\u0440\u0438\u0434\u0430\u0451\u0442 \u043A\u043E\u0440\u0430\u0431\u043B\u044E
+    \u0442\u044F\u0433\u0443 \u0438 \u043E\u0431\u0435\u0441\u043F\u0435\u0447\u0438\u0432\u0430\u0435\u0442
+    \u0434\u0430\u043B\u044C\u043D\u0438\u0435 \u043F\u0435\u0440\u0435\u043B\u0451\u0442\u044B.
+    \u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0446\u0438\u044F \u0445\u0440\u0430\u043D\u0438\u0442
+    \u0445\u0430\u0440\u0430\u043A\u0442\u0435\u0440\u043D\u044B\u0435 \u0441\u043B\u0435\u0434\u044B
+    \u0442\u0435\u0445\u043D\u043E\u043B\u043E\u0433\u0438\u0439 \u0441\u0432\u043E\u0438\u0445
+    \u0441\u043E\u0437\u0434\u0430\u0442\u0435\u043B\u0435\u0439."
   icon: {fileID: 21300000, guid: ac34736ac2684f4eafd375352e565493, type: 3}
   lootHealth: 1
   itemCategory: 10
@@ -22,14 +31,15 @@ MonoBehaviour:
   marketDevelopmentLevel: 8
   cargoSize: 8
   isLegal: 1
+  enemyOnly: 1
   Level: 8
   Variant: 0
   Slot: 0
   MaximumDurability: 275
   CargoSizeMin: 8
   CargoSizeMax: 9
-  SpeedMin: 380
-  SpeedMax: 400
+  SpeedMin: 170
+  SpeedMax: 190
   EngineRangeMin: 2750
   EngineRangeMax: 2850
   FuelCapacityMin: 0
@@ -46,4 +56,3 @@ MonoBehaviour:
   GrabberRangeMax: 0
   ShieldMin: 0
   ShieldMax: 0
-  enemyOnly: 1

@@ -25,10 +25,8 @@ MonoBehaviour:
     Tier-mix intentionally avoids mono-tier groups when weaponCount > 1."
   icon: {fileID: 0}
   enemyFaction: 0
-  weaponCount: 5
+  weaponCount: 3
   weaponConfigs:
-  - {fileID: 11400000, guid: 841ca11c2ee2f4b6ebe9209953454dad, type: 2}
-  - {fileID: 11400000, guid: 27d4fea4fb5ba4aec870baae27642d9b, type: 2}
   - {fileID: 11400000, guid: 9a6d049fd5ce4433c83ca3c9bfbca890, type: 2}
-  - {fileID: 11400000, guid: 2b3f27cc39a4c44ad9603e1bf1f8eebd, type: 2}
-  - {fileID: 11400000, guid: 9f232a48958454bbb9bea0a2edc2c778, type: 2}
+  - {fileID: 11400000, guid: c90083aac27584d0787d18c83362f913, type: 2}
+  - {fileID: 11400000, guid: dc77e590eec85401ea314d9c2616d0ad, type: 2}

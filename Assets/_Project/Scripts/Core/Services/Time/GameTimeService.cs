@@ -95,6 +95,7 @@ public sealed class GameTimeService : CustomService, IGameTimeService
     {
         if (!paused)
         {
+            if (IsPlayerRecoveryPending()) return;
             _singleStepInProgress = false;
 
             if (!State.IsPaused)
@@ -152,6 +153,7 @@ public sealed class GameTimeService : CustomService, IGameTimeService
 
     public void TogglePause()
     {
+        if (IsPlayerRecoveryPending()) return;
         bool selectedPauseState = !State.IsPaused && !_pauseAfterCurrentTick;
         _eventBus.Publish(new GameTimePauseModeSelectedEvent(selectedPauseState));
 
@@ -179,6 +181,7 @@ public sealed class GameTimeService : CustomService, IGameTimeService
 
     public void StepOneDay()
     {
+        if (IsPlayerRecoveryPending()) return;
         if (!State.IsPaused)
         {
             LogGameTimeDebug(
@@ -216,6 +219,10 @@ public sealed class GameTimeService : CustomService, IGameTimeService
             " | Accumulator=" +
             State.Accumulator.ToString("F2"));
     }
+
+    private static bool IsPlayerRecoveryPending() =>
+        Bootstrapper.Instance?.ServiceRegistry != null &&
+        Bootstrapper.Instance.ServiceRegistry.TryGet<PlayerRecoveryService>(out var recovery) && recovery.IsPending;
 
     public void Tick(float deltaTime)
     {

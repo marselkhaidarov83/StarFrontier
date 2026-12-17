@@ -235,9 +235,11 @@ public sealed class PlayerCombatTargetService : CustomService, IPlayerCombatTarg
         }
 
         var shield = ShipLoadoutRules.Component(activeShip, ShipComponentSlot.ShieldGenerator);
-        int availableShield = shield?.ComponentStats?.ShieldCapacity > 0 && shield.MaximumDurability > 0
-            ? Mathf.Min(activeShip.CurrentShield, ShipLoadoutRules.RemainingShield(shield))
-            : activeShip.CurrentShield;
+        int availableShield = activeShip.CurrentShield;
+        if (shield == null && activeShip.HasModularLoadout)
+            availableShield = 0;
+        else if (shield?.ComponentStats?.ShieldCapacity > 0 && shield.MaximumDurability > 0)
+            availableShield = Mathf.Min(availableShield, ShipLoadoutRules.RemainingShield(shield));
         CombatDamageResult2A result = _damageService.ApplyDamage(
             availableShield,
             activeShip.CurrentHull,

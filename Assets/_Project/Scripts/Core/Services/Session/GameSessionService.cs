@@ -74,7 +74,11 @@ public class GameSessionService : IGameSessionService
             {
                 MigrateInstalledComponents(ship, config);
                 var shield = ShipLoadoutRules.Component(ship, ShipComponentSlot.ShieldGenerator);
-                if (shield != null && config.GetItemConfigById(shield.ComponentConfigId) is ShipEquipmentConfig generator &&
+                if (shield == null)
+                {
+                    ShipLoadoutRules.SetShieldHealth(ship, 0);
+                }
+                else if (config.GetItemConfigById(shield.ComponentConfigId) is ShipEquipmentConfig generator &&
                     shield.GetComponentStats(generator).ShieldCapacity > 0 && shield.MaximumDurability > 0)
                 {
                     // Legacy saves may contain combat damage only on the ship, or wear only on the item.

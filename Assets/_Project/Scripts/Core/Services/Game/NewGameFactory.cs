@@ -81,7 +81,7 @@ public class NewGameFactory
     }
 
     internal ShipRuntimeState CreateShip(AllyConfig starterShipConfig, string shipId, int startFuel,
-        float hullFraction, bool armShip)
+        float hullFraction, bool armShip, WeaponConfig starterWeapon = null)
     {
         HullConfig starterHull = starterShipConfig?.HullGroup?.PickRandom();
         if (starterHull == null) throw new System.InvalidOperationException("Starter ship has no hull group.");
@@ -103,7 +103,8 @@ public class NewGameFactory
             CurrentEnergy = energyCapacity,
             CargoCapacity = cargoCapacity,
             HullCapacity = hullCapacity,
-            EquippedWeaponIds = armShip ? CreateStarterWeaponIds(starterShipConfig) : new List<string>(),
+            EquippedWeaponIds = starterWeapon != null ? new List<string> { starterWeapon.Id } :
+                armShip ? CreateStarterWeaponIds(starterShipConfig) : new List<string>(),
             EquippedModuleIds = new List<string>()
         };
         ShipLoadoutRules.Initialize(ship, starterShipConfig, _configService.GetWeaponConfigById, starterHull);
@@ -198,7 +199,7 @@ public class NewGameFactory
         }
 
         if (weaponIds.Count == 0)
-            weaponIds.Add("weapon_common_pulse_bronze_L01_01");
+            weaponIds.Add(_configService.NewGameConfig?.RangerWeaponReward?.Id ?? "weapon_common_pulse_bronze_L01_01");
 
         return weaponIds;
     }

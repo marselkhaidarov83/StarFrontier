@@ -7,6 +7,7 @@ using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Xml.Linq;
@@ -15,12 +16,14 @@ using UnityEngine;
 using Debug = UnityEngine.Debug;
 using Object = UnityEngine.Object;
 
-public static class BalanceBlockAssetGenerator
+[assembly: InternalsVisibleTo("BalanceGeneratorEditMode")]
+
+public static partial class BalanceBlockAssetGenerator
 {
-    const string Menu = "STAR FRONTIER/Balance/";
     const string Baseline = "c3eddf8b28218a5da32412ab5ab2b42eab2161cd";
-    const string DryKey = "SF.Balance.Block01.DryRun.v177";
+    const string DryKey = "SF.Balance.Block01.DryRun.v177.Bindings";
     const string Root = "Assets/_Project/Content/Configs/";
+    const string SourceFolder = "Assets/Editor/StarFrontierBalanceSources";
     static readonly string[] Types = {"HullConfig", "ShipEquipmentConfig", "WeaponConfig", "EquipmentGroupConfig", "WeaponGroupConfig"};
     static readonly int[] Counts = {82, 280, 200, 41, 400};
     static readonly string[] Slots = {"Engine", "FuelTank", "Radar", "Scanner", "RepairDroid", "Grabber", "ShieldGenerator"};
@@ -29,25 +32,27 @@ public static class BalanceBlockAssetGenerator
     static readonly string[] WeaponFields = {"baseDamageMin", "baseDamageMax", "rangeMin", "rangeMax", "cargoSizeMin", "cargoSizeMax", "maximumDurability", "usesAmmo", "maxAmmoChargesMin", "maxAmmoChargesMax"};
     static string Project => Directory.GetParent(Application.dataPath).FullName;
     static string Full(string path) => Path.Combine(Project, path);
-    sealed class Report
+    internal sealed class Report
     {
         public readonly List<string> Lines = new List<string>();
-        public int Errors, Updated, Same, Missing, Migration;
+        public int Errors, Updated, Same, Missing, Migration, BindingUpdates, Created, Held;
         public void Add(string s) => Lines.Add(s);
         public void Error(string s) { Errors++; Add("ERROR " + s); }
-        public void Save(string mode)
+        public string Summary(string mode) => mode=="Block01_Validate"
+            ? $"{mode}: {(Errors==0 && Updated==0 && Same==1003 && BindingUpdates==0 ? "PASS" : "FAIL")}, errors={Errors}, mismatched_assets={Updated}, matched_assets={Same}, binding_changes={BindingUpdates}, missing={Missing}, migration={Migration}"
+            : $"{mode}: errors={Errors}, create={Created}, planned_update={Updated}, unchanged={Same}, binding_changes={BindingUpdates}, missing={Missing}, migration={Migration}, held={Held}";
+
+        public string Save(string mode)
         {
             var dir = Full("Library/StarFrontierBalanceReports"); Directory.CreateDirectory(dir);
             string path = Path.Combine(dir, DateTime.Now.ToString("yyyyMMdd_HHmmss_fff") + "_" + mode + ".txt");
-            string summary = mode=="Block01_Validate"
-                ? $"{mode}: {(Errors==0 && Updated==0 && Same==1003 ? "PASS" : "FAIL")}, errors={Errors}, mismatched_assets={Updated}, matched_assets={Same}, missing={Missing}, migration={Migration}"
-                : $"{mode}: errors={Errors}, create=0, planned_update={Updated}, unchanged={Same}, missing={Missing}, migration={Migration}";
+            string summary = Summary(mode);
             File.WriteAllLines(path, new[]{summary}.Concat(Lines), new UTF8Encoding(false));
             if (Errors > 0) Debug.LogError(summary + "\n" + path); else Debug.Log(summary + "\n" + path);
-            EditorUtility.DisplayDialog("STAR FRONTIER Balance", summary + "\n\n" + path, "OK");
+            return path;
         }
     }
-    sealed class Row
+    internal sealed class Row
     {
         public string Context;
         public Dictionary<string,string> Cells;
@@ -56,9 +61,10 @@ public static class BalanceBlockAssetGenerator
         public int Int(string name) { if (!int.TryParse(Need(name), NumberStyles.Integer, CultureInfo.InvariantCulture, out int x)) throw new Exception(Context + ": invalid integer " + name); return x; }
     }
     // OOXML reader: uses workbook relationships, shared/inline strings; no formula evaluation.
-    sealed class Book : IDisposable
+    internal sealed class Book : IDisposable
     {
         readonly ZipArchive zip;
+        readonly string fileName;
         readonly Dictionary<string,string> sheets = new Dictionary<string,string>(StringComparer.Ordinal);
         readonly List<string> shared = new List<string>();
         static readonly XNamespace X = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
@@ -67,6 +73,7 @@ public static class BalanceBlockAssetGenerator
         XDocument Doc(string path) { var e = zip.GetEntry(path) ?? throw new Exception("Missing OOXML part " + path); using(var s=e.Open()) return XDocument.Load(s); }
         public Book(string path)
         {
+            fileName = Path.GetFileName(path);
             zip = ZipFile.OpenRead(path);
             try {
                 var rel = Doc("xl/_rels/workbook.xml.rels").Root.Elements(P+"Relationship").ToDictionary(e=>(string)e.Attribute("Id"), e=>(string)e.Attribute("Target"));
@@ -78,9 +85,26 @@ public static class BalanceBlockAssetGenerator
                 if(zip.GetEntry("xl/sharedStrings.xml")!=null) foreach(var si in Doc("xl/sharedStrings.xml").Descendants(X+"si")) shared.Add(string.Concat(si.Descendants(X+"t").Select(t=>t.Value)));
             } catch { zip.Dispose(); throw; }
         }
-        public List<Row> Read(string name)
+        public string ReadCell(string sheet, string address)
         {
-            var data=Doc(sheets[name]).Descendants(X+"sheetData").Single();
+            if (!sheets.TryGetValue(sheet, out string path))
+                throw new InvalidDataException($"{fileName}: missing required sheet '{sheet}'.");
+            var cell = Doc(path).Descendants(X + "c").Single(element => (string)element.Attribute("r") == address);
+            return (string)cell.Attribute("t") switch
+            {
+                "s" => shared[int.Parse((string)cell.Element(X + "v"), CultureInfo.InvariantCulture)],
+                "inlineStr" => string.Concat(cell.Descendants(X + "t").Select(element => element.Value)),
+                _ => (string)cell.Element(X + "v") ?? ""
+            };
+        }
+
+        public List<Row> Read(string name, string headerRow = null, string[] cachedColumns = null,
+            bool allowBlankFormulaCache = false)
+        {
+            if (!sheets.TryGetValue(name, out string sheetPath))
+                throw new InvalidDataException($"{fileName}: missing required sheet '{name}'.");
+
+            var data=Doc(sheetPath).Descendants(X+"sheetData").Single();
             var raw=new List<Dictionary<string,string>>(); var numbers=new List<string>();
             foreach(var r in data.Elements(X+"row")) {
                 var d=new Dictionary<string,string>();
@@ -88,6 +112,17 @@ public static class BalanceBlockAssetGenerator
                     string col=new string(((string)c.Attribute("r")).TakeWhile(char.IsLetter).ToArray());
                     string type=(string)c.Attribute("t"), v=(string)c.Element(X+"v")??"";
                     if(c.Element(X+"f")!=null) {
+                        if (cachedColumns != null && raw.Count > 0 &&
+                            raw[0].TryGetValue(col, out string header) && cachedColumns.Contains(header))
+                        {
+                            bool cachedNumber = (type == null || type == "n") &&
+                                double.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out double result) &&
+                                !double.IsNaN(result) && !double.IsInfinity(result);
+                            if (!cachedNumber && !(allowBlankFormulaCache && type == "str" && v.Length == 0))
+                                throw new InvalidDataException(name + "!" + (string)c.Attribute("r") + ": missing numeric cache");
+                            d.Add(col, v);
+                            continue;
+                        }
                         // Block00 v1.00: the totals footer on "01 Типы" is not
                         // input data. The real counts are checked against the
                         // 38 type rows, 864 assets and 542 field rows below.
@@ -113,10 +148,13 @@ public static class BalanceBlockAssetGenerator
                 if(d.Values.All(string.IsNullOrWhiteSpace)) continue;
                 raw.Add(d); numbers.Add((string)r.Attribute("r"));
             }
-            if(raw.Count==0) throw new Exception("Empty sheet "+name);
-            var headers=raw[0].Where(x=>!string.IsNullOrWhiteSpace(x.Value)).ToDictionary(x=>x.Key,x=>x.Value);
+            int headerIndex = headerRow == null ? 0 : numbers.IndexOf(headerRow);
+            if (headerIndex < 0 || headerIndex >= raw.Count)
+                throw new InvalidDataException($"{fileName}: missing header in sheet '{name}'.");
+
+            var headers=raw[headerIndex].Where(x=>!string.IsNullOrWhiteSpace(x.Value)).ToDictionary(x=>x.Key,x=>x.Value);
             if(headers.Values.Distinct().Count()!=headers.Count) throw new Exception("Duplicate headers "+name);
-            return raw.Skip(1).Select((d,i)=>new Row{Context=name+"!"+numbers[i+1],Cells=headers.ToDictionary(h=>h.Value,h=>d.TryGetValue(h.Key,out var value)?value:"")}).ToList();
+            return raw.Skip(headerIndex + 1).Select((d,i)=>new Row{Context=name+"!"+numbers[headerIndex + 1 + i],Cells=headers.ToDictionary(h=>h.Value,h=>d.TryGetValue(h.Key,out var value)?value:"")}).ToList();
         }
         public void Dispose()=>zip.Dispose();
     }
@@ -148,7 +186,7 @@ public static class BalanceBlockAssetGenerator
     static void CheckPath(string path) { if(!path.StartsWith(Root,StringComparison.Ordinal)||!path.EndsWith(".asset",StringComparison.Ordinal)||path.Contains("..")||path.Contains("\\")||Path.IsPathRooted(path)) throw new Exception("Invalid assetPath "+path); }
     static string Hash(string path) { using(var sha=SHA256.Create()) using(var stream=File.OpenRead(path)) return Convert.ToBase64String(sha.ComputeHash(stream)); }
     static string Fingerprint(IEnumerable<string> lines) { using(var sha=SHA256.Create()) return Convert.ToBase64String(sha.ComputeHash(Encoding.UTF8.GetBytes(string.Join("\n",lines)))); }
-    static void Capture(string path, Dictionary<string,string> snapshot)
+    internal static void Capture(string path, Dictionary<string,string> snapshot)
     {
         foreach(string p in new[]{path,path+".meta"}) { if(!File.Exists(Full(p))) throw new Exception("Missing file "+p); snapshot.Add(p,Hash(Full(p))); }
     }
@@ -205,10 +243,18 @@ public static class BalanceBlockAssetGenerator
             report.Add("Block00: checked paths, exact types, .meta, GUID, baseline git diff, dependencies. No write operation.");
         }
     }
-    sealed class Plan : IDisposable
+    internal sealed class Plan : IDisposable
     {
         public Row Row; public string Type, Id, Path; public BaseConfig Asset; public SerializedObject SO; public bool Changed;
-        public void Dispose()=>SO?.Dispose();
+        public string[] BindingFields;
+        public Action<Plan, Report> PrepareBinding;
+        public bool Create;
+        public void Dispose()
+        {
+            SO?.Dispose();
+            if (Create && Asset != null && !EditorUtility.IsPersistent(Asset))
+                Object.DestroyImmediate(Asset);
+        }
     }
     static SerializedProperty Prop(SerializedObject so,string field) => so.FindProperty(field)??throw new Exception("Serialized property not found: "+field);
     static int ReadInt(SerializedProperty p) { if(p.propertyType==SerializedPropertyType.Boolean)return p.boolValue?1:0; if(p.propertyType==SerializedPropertyType.Integer||p.propertyType==SerializedPropertyType.Enum)return p.intValue; throw new Exception("Expected integer/enum: "+p.propertyPath); }
@@ -236,6 +282,12 @@ public static class BalanceBlockAssetGenerator
     static int Faction(string owner) { switch(owner){case "ally":return 0;case "ai":return 10;case "ancients":return 20;case "infected":return 30;default:throw new Exception("Unknown owner "+owner);} }
     static void Prepare(Plan p, Dictionary<string,Plan> index, Report report)
     {
+        if (p.PrepareBinding != null)
+        {
+            p.PrepareBinding(p, report);
+            return;
+        }
+
         Row r=p.Row; int level;
         switch(p.Type) {
             case "HullConfig":
@@ -336,7 +388,7 @@ public static class BalanceBlockAssetGenerator
                     if(seen.TryGetValue(a.Id,out string other)&&other!=path)report.Error("Duplicate live ID "+a.Id+": "+other+" | "+path);else seen[a.Id]=path;
                 }
             }
-            foreach(var p in plans)try{Prepare(p,index,report);if(p.Changed)report.Updated++;else report.Same++;}catch(Exception e){report.Error(p.Row.Context+" / "+p.Id+": "+e.Message);}
+            PreparePlans(plans, index, report);
             foreach(var p in plans.Where(x=>x.Type=="HullConfig"))try {
                 var g=Resolve(index,p.Row.Need("Audit_EquipmentGroupID"),"EquipmentGroupConfig");int mask=p.Row.Int("Level")==0?ReadInt(Prop(p.SO,"AvailableComponentSlots")):p.Row.Int("AvailableComponentSlots");int available=Enumerable.Range(0,7).Where(i=>g.Row.Get(Slots[i])!="").Aggregate(0,(a,i)=>a|(1<<i));
                 if(g.Row.Int("Level")!=p.Row.Int("Level")||g.Row.Need("owner")!=Owner(p.Id)||(mask&~available)!=0)throw new Exception("Allowed hull slots not covered by equipment group");
@@ -347,10 +399,11 @@ public static class BalanceBlockAssetGenerator
             return plans;
         }catch{foreach(var p in plans)p.Dispose();throw;}
     }
-    static void MigrationAudit(Book book, List<Plan> plans, Dictionary<string,string> protectedFiles, Report report)
+    static Dictionary<string, BaseConfig> MigrationAudit(Book book, List<Plan> plans, Dictionary<string,string> protectedFiles, Report report)
     {
         var rows=book.Read("Migration");if(rows.Count!=240)report.Error("Migration: expected 240 rows, got "+rows.Count);
         var targets=plans.ToDictionary(p=>p.Id,StringComparer.Ordinal);var ids=new HashSet<string>(StringComparer.Ordinal);var oldPaths=new HashSet<string>(StringComparer.Ordinal);var tokens=new Dictionary<string,string>(StringComparer.Ordinal);
+        var mappings = new Dictionary<string, BaseConfig>(StringComparer.Ordinal);
         foreach(var row in rows)try {
             string type=row.Need("configType"),old=row.Need("oldID"),target=row.Need("targetID"),path=row.Need("oldPath"),newPath=row.Need("targetPath");CheckPath(path);CheckPath(newPath);
             if(!ids.Add(old)||!oldPaths.Add(path)||old==target||targets.ContainsKey(old)||protectedFiles.ContainsKey(path)||row.Need("action")!="REMAP_BEFORE_DELETE")throw new Exception("Invalid migration row "+old);
@@ -358,7 +411,7 @@ public static class BalanceBlockAssetGenerator
             var a=AssetDatabase.LoadMainAssetAtPath(path) as BaseConfig;
             if(a!=null){if(a.Id!=old||a.GetType().Name!=type||!File.Exists(Full(path+".meta")))throw new Exception("Legacy ID/type/meta mismatch: "+path);string guid=AssetDatabase.AssetPathToGUID(path);if(string.IsNullOrEmpty(guid))throw new Exception("Missing legacy GUID: "+path);tokens.Add(guid,old);}
             else {report.Add("REVIEW legacy asset absent: "+path);if(File.Exists(Full(path))||File.Exists(Full(path+".meta")))report.Error("Legacy path exists but asset cannot load: "+path);}
-            tokens.Add(old,old);report.Migration++;report.Add("MIGRATION "+old+" -> "+target+" (no writes)");
+            tokens.Add(old,old);mappings.Add(old,p.Asset);report.Migration++;report.Add("MIGRATION "+old+" -> "+target);
         }catch(Exception e){report.Error(row.Context+": "+e.Message);}
         var ext=new HashSet<string>(new[]{".asset",".prefab",".unity",".json",".csv",".txt",".cs",".xml",".yaml",".yml",".controller",".overrideController",".mat"},StringComparer.OrdinalIgnoreCase);
         // Scan text assets, including string IDs; reports candidates, not proof of completed migration.
@@ -381,117 +434,446 @@ public static class BalanceBlockAssetGenerator
                 hits++;if(protectedFiles.ContainsKey(path))protectedHits++;
             }
         }
-        report.Add($"Migration candidates={hits}, protected candidates={protectedHits}. No remap or delete. Actual runtime/save migrations and external saves require separate QA.");
+        report.Add($"Migration candidates={hits}, protected candidates={protectedHits}. This scan is read-only. Asset deletion and save migration are outside the write set.");
+        return mappings;
     }
-    static string Choose(string title) => EditorUtility.OpenFilePanel(title,Project,"xlsx");
-    [MenuItem(Menu+"Block 00/Validate existing assets",false,100)]
-    public static void ValidateBlock00()
+    static string FindSource(string block, Report report)
     {
-        if(EditorApplication.isPlayingOrWillChangePlaymode){Debug.LogError("Balance tool is Edit Mode only");return;}
-        string file=Choose("Select Block00 v1.00 XLSX");if(file=="")return;var report=new Report();
-        try{Head(report);Block00(file,report,new Dictionary<string,string>(StringComparer.Ordinal));}catch(Exception e){report.Error(e.ToString());}
-        report.Save("Block00_Validate");
+        bool isBlock00 = block == "Block00";
+        string version = block switch
+        {
+            "Block00" => "Block00 v1.00",
+            "Block01" => "Block01 Assets v1.77",
+            "Block02" => "Block02 Assets v1.00",
+            "Block03" => "Block03 Assets v1.00",
+            "Block04" => "1.00 RC1",
+            "Block05" => "v1.77 RC1",
+            "Block06" => "1.78 RC1",
+            "Block07" => "B07 v1.00 RC",
+            _ => throw new ArgumentOutOfRangeException(nameof(block))
+        };
+        string prefix = $"STAR_FRONTIER_{block}_Assets_";
+        string directory = Full(SourceFolder);
+        var matches = new List<string>();
+
+        if (Directory.Exists(directory))
+        {
+            foreach (string path in Directory.EnumerateFiles(directory, prefix + "*.xlsx").OrderBy(path => path, StringComparer.Ordinal))
+            {
+                string name = Path.GetFileName(path);
+                try
+                {
+                    using var book = new Book(path);
+                    string actualVersion;
+                    switch (block)
+                    {
+                        case "Block04": actualVersion = book.ReadCell("00 Свод", "B2"); break;
+                        case "Block05": actualVersion = book.ReadCell("B05 Свод", "B2").Split('•')[0]; break;
+                        case "Block06": actualVersion = book.ReadCell("B06 Свод", "B2"); break;
+                        case "Block07": actualVersion = book.ReadCell("README", "B2").Split('/')[0]; break;
+                        default:
+                            var rows = book.Read("00 Пакет", isBlock00 ? "3" : null);
+                            var versionRow = rows.Single(row => row.Get(isBlock00 ? "Параметр" : "Раздел") ==
+                                (isBlock00 ? "Версия выгрузки" : "Версия"));
+                            actualVersion = versionRow.Need(isBlock00 ? "Значение" : "Содержание").Split('•')[0];
+                            break;
+                    }
+                    if (actualVersion.Trim() == version)
+                        matches.Add(path);
+                    else
+                        report.Add($"SKIP SOURCE {name}: {actualVersion}");
+                }
+                catch (Exception e)
+                {
+                    report.Add($"SKIP SOURCE {name}: {e.Message}");
+                }
+            }
+        }
+
+        if (matches.Count == 1)
+        {
+            report.Add("SOURCE " + SourceFolder + "/" + Path.GetFileName(matches[0]));
+            return matches[0];
+        }
+
+        if (matches.Count == 0)
+            report.Error($"No workbook with package version '{version}' found in {SourceFolder}.");
+        else
+            report.Error($"Multiple workbooks with package version '{version}': {string.Join(", ", matches.Select(Path.GetFileName))}.");
+
+        return null;
     }
-    [MenuItem(Menu+"Block 01/Dry Run",false,110)] public static void DryRun()=>Run01(false,false);
-    [MenuItem(Menu+"Block 01/Apply asset changes",false,111)] public static void Apply()=>Run01(true,false);
-    [MenuItem(Menu+"Block 01/Validate",false,112)] public static void ValidateBlock01()=>Run01(false,false,true);
-    [MenuItem(Menu+"Block 01/Migration audit",false,113)] public static void Audit()=>Run01(false,true);
+
+    internal enum Operation
+    {
+        Block00_Validate, Block01_DryRun, Block01_Apply, Block01_Validate,
+        Block02_DryRun, Block02_Apply, Block02_Validate, Block03_DryRun, Block03_Apply, Block03_Validate,
+        Block04_DryRun, Block04_Apply, Block04_Validate, Block05_DryRun, Block05_Apply, Block05_Validate,
+        Block06_DryRun, Block06_Apply, Block06_Validate, Block07_DryRun, Block07_Apply, Block07_Validate
+    }
+
+    internal static void Run(Operation operation, Report report)
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+        {
+            report.Error("Генератор запускается только в режиме редактирования Unity.");
+            return;
+        }
+
+        switch (operation)
+        {
+            case Operation.Block00_Validate: CheckBlock00(report); break;
+            case Operation.Block01_DryRun: CheckBlock01(Block01Mode.DryRun, report); break;
+            case Operation.Block01_Apply: CheckBlock01(Block01Mode.Apply, report); break;
+            case Operation.Block01_Validate: CheckBlock01(Block01Mode.Validate, report); break;
+            case Operation.Block02_DryRun:
+            case Operation.Block02_Apply:
+            case Operation.Block02_Validate:
+                RunBlock02(operation, report);
+                break;
+            case Operation.Block03_DryRun:
+            case Operation.Block03_Apply:
+            case Operation.Block03_Validate:
+                RunBlock03(operation, report);
+                break;
+            default:
+                RunProductiveBalance(operation, report);
+                break;
+        }
+    }
+
+    static void CheckBlock00(Report report)
+    {
+        string file = FindSource("Block00", report);
+        if (file != null)
+        {
+            try
+            {
+                Head(report);
+                Block00(file, report, new Dictionary<string, string>(StringComparer.Ordinal));
+            }
+            catch (Exception e)
+            {
+                report.Error(e.ToString());
+            }
+        }
+    }
+    enum Block01Mode { DryRun, Apply, Validate }
     static string[] Allowed(Plan p)
     {
+        if (p.BindingFields != null)
+            return p.BindingFields;
         switch(p.Type){case "HullConfig":return p.Row.Int("Level")==0?Array.Empty<string>():HullFields;case "ShipEquipmentConfig":return EquipFields.Where(f=>f!="MaximumDurability"||p.Row.Get(f)!="").ToArray();case "WeaponConfig":return WeaponFields;case "EquipmentGroupConfig":return new[]{"Level","slotGroups"};case "WeaponGroupConfig":return new[]{"enemyFaction","weaponCount","weaponConfigs"};default:throw new Exception(p.Type);}
     }
-    // EditorJsonUtility includes serialized private fields and Unity object references.
-    // Compare all top-level values outside the whitelist, allowing Unity to normalize YAML syntax.
-    static Dictionary<string,string> ProtectedValues(Object asset,string[] allowed)
+    static Dictionary<string, uint> ProtectedValues(Object asset, string[] allowed)
     {
-        string json=EditorJsonUtility.ToJson(asset,false);var set=new HashSet<string>(allowed,StringComparer.Ordinal);
-        var values=new Dictionary<string,string>(StringComparer.Ordinal);int i=0;
-        Action ws=()=>{while(i<json.Length&&char.IsWhiteSpace(json[i]))i++;};
-        Func<string> quoted=()=>{
-            if(i>=json.Length||json[i]!='"')throw new Exception("Expected JSON string");int start=i++;
-            while(i<json.Length){char c=json[i++];if(c=='\\'){if(i>=json.Length)throw new Exception("Invalid JSON escape");i++;continue;}if(c=='"')return json.Substring(start,i-start);}
-            throw new Exception("Unterminated JSON string");
-        };
-        ws();if(i>=json.Length||json[i++]!='{')throw new Exception("Expected serialized JSON object");
-        while(true){
-            ws();if(i>=json.Length)throw new Exception("Invalid serialized JSON");if(json[i]=='}')break;
-            string key=quoted();key=key.Substring(1,key.Length-2);ws();if(i>=json.Length||json[i++]!=':')throw new Exception("Expected JSON colon");ws();int start=i,depth=0;
-            while(i<json.Length){char c=json[i];if(c=='"'){quoted();continue;}if(c=='{'||c=='[')depth++;else if(c=='}'||c==']'){if(depth==0)break;depth--;}else if(c==','&&depth==0)break;i++;}
-            if(!set.Contains(key))values.Add(key,json.Substring(start,i-start).Trim());
-            ws();if(i>=json.Length)throw new Exception("Invalid serialized JSON value");if(json[i]=='}')break;if(json[i++]!=',')throw new Exception("Expected JSON delimiter");
+        var allowedFields = new HashSet<string>(allowed, StringComparer.Ordinal);
+        var values = new Dictionary<string, uint>(StringComparer.Ordinal);
+
+        // Use the same property paths for the whitelist and the verification.
+        // A property's content hash also covers nested values and arrays.
+        using var serialized = new SerializedObject(asset);
+        using var property = serialized.GetIterator();
+        if (property.Next(true))
+        {
+            do
+            {
+                if (!allowedFields.Contains(property.propertyPath))
+                    values.Add(property.propertyPath, property.contentHash);
+            } while (property.Next(false));
         }
+
         return values;
     }
-    static bool EqualValues(Dictionary<string,string> a,Dictionary<string,string> b)=>a.Count==b.Count&&a.All(x=>b.TryGetValue(x.Key,out var value)&&value==x.Value);
-    static void Run01(bool apply,bool migrationOnly,bool validateOnly=false)
+
+    static void VerifyProtectedValues(Plan plan, Dictionary<string, uint> before)
     {
-        if(EditorApplication.isPlayingOrWillChangePlaymode){Debug.LogError("Balance tool is Edit Mode only");return;}
-        string file=Choose("Select Block01 v1.77 XLSX");if(file=="")return;
-        string keep=Choose("Select Block00 v1.00 XLSX (protected manifest)");if(keep=="")return;
-        var report=new Report();var protectedFiles=new Dictionary<string,string>(StringComparer.Ordinal);List<Plan> plans=null;
+        var after = ProtectedValues(plan.Asset, Allowed(plan));
+        foreach (var field in before)
+        {
+            if (!after.TryGetValue(field.Key, out var value) || value != field.Value)
+                throw new Exception("Non-whitelisted property changed: " + plan.Path + " / " + field.Key);
+        }
+
+        if (after.Count != before.Count)
+            throw new Exception("Non-whitelisted property added: " + plan.Path);
+    }
+
+    static void CheckBlock01(Block01Mode mode, Report report)
+    {
+        string file = FindSource("Block01", report);
+        string keep = FindSource("Block00", report);
+
+        if (file != null && keep != null)
+            Run01(file, keep, mode, report, ConfirmApply);
+        else if (mode == Block01Mode.DryRun || mode == Block01Mode.Apply)
+            EditorPrefs.DeleteKey(DryKey);
+
+    }
+
+    static bool ConfirmApply(string head, Report report)
+    {
+        // Runtime/validator prerequisites are reviewed independently of the asset audit.
+        if (!EditorUtility.DisplayDialog("TD-025 — prerequisite gate",
+            "Confirm only if the applicable import prerequisites for TD-006, TD-007, TD-016, TD-017, TD-024 and TD-026 have been reviewed on this HEAD. Start and market bindings are included in this import. Existing saves and runtime behavior are verified after import. No assets are deleted.",
+            "I confirm prerequisites", "Cancel"))
+        {
+            report.Add("CANCELLED — prerequisite gate");
+            return false;
+        }
+
+        if (EditorUtility.DisplayDialog("Apply Block01?",
+            $"HEAD: {head}\nОбновить конфиги баланса: {report.Updated}. Обновить стартовый конфиг и профили рынка: {report.BindingUpdates}.\n\nИзменения будут сохранены с резервной копией.",
+            "Apply changes", "Cancel"))
+            return true;
+
+        report.Add("CANCELLED — no writes");
+        return false;
+    }
+
+    static void Run01(string file, string keep, Block01Mode mode, Report report, Func<string, Report, bool> confirmApply)
+    {
+        var protectedFiles = new Dictionary<string, string>(StringComparer.Ordinal);
+        List<Plan> plans = null;
         try {
+            string inputHash = Hash(file);
+            string manifestHash = Hash(keep);
             string head=Head(report);var r00=new Report();Block00(keep,r00,protectedFiles);report.Lines.AddRange(r00.Lines);report.Errors+=r00.Errors;
             report.Add("Block00 validated="+r00.Same+", errors="+r00.Errors);
+            var targetHashes = new Dictionary<string, string>(StringComparer.Ordinal);
             using(var book=new Book(file)) {
                 plans=Build(book,protectedFiles,report);
-                MigrationAudit(book,plans,protectedFiles,report);
+                var mappings = MigrationAudit(book, plans, protectedFiles, report);
+                if (report.Errors == 0)
+                    BuildGameBindings(plans, mappings, protectedFiles, targetHashes, report);
             }
-            var targetHashes=new Dictionary<string,string>(StringComparer.Ordinal);foreach(var p in plans)Capture(p.Path,targetHashes);
+            foreach (var p in plans)
+                Capture(p.Path, targetHashes);
+            if (inputHash != Hash(file) || manifestHash != Hash(keep))
+                throw new IOException("Workbook changed while the Block01 plan was being built");
+
             // Validate compares actual serialized data with the workbook. All edits in
             // Prepare are staged in SerializedObject only; this path never applies them
             // and never grants or clears Dry Run authorization.
-            if(validateOnly) {
-                for(int i=0;i<report.Lines.Count;i++)
-                    if(report.Lines[i].StartsWith("UPDATE ",StringComparison.Ordinal))
-                        report.Lines[i]="DIFF "+report.Lines[i].Substring(7);
-                foreach(var p in plans.Where(p=>p.Changed))
-                    report.Error("Block01 differs from workbook: "+p.Path);
-                if(plans.Count!=Counts.Sum() || report.Same+report.Updated!=Counts.Sum())
-                    report.Error("Incomplete Block01 validation; expected "+Counts.Sum()+" target assets");
+            if(mode == Block01Mode.Validate) {
+                ValidatePlans(plans.Where(p => p.PrepareBinding == null).ToList(), Counts.Sum(), report);
+                foreach (var plan in plans.Where(p => p.PrepareBinding != null && p.Changed))
+                    report.Error("Game binding differs from Block01: " + plan.Path);
                 CompareSnapshot(targetHashes,report);
                 CompareSnapshot(protectedFiles,report);
                 report.Add("VALIDATE: read-only; no asset writes, no migration, no Dry Run authorization.");
                 return;
             }
-            // Require identical source files, exact HEAD and target/protected on-disk contents to the successful dry-run.
-            string fingerprint=Fingerprint(new[]{Project,head,Hash(file),Hash(keep)}.Concat(targetHashes.Concat(protectedFiles).OrderBy(x=>x.Key,StringComparer.Ordinal).Select(x=>x.Key+"="+x.Value)));
-            if(!apply){if(!migrationOnly)EditorPrefs.SetString(DryKey,report.Errors==0?fingerprint:"");return;}
-            if(report.Errors>0)return;
-            if(EditorPrefs.GetString(DryKey,"")!=fingerprint){report.Error("Successful matching Dry Run required; inputs/HEAD/assets changed");return;}
-            // Source contract requires independently resolved runtime/validator blockers. Do not equate asset audit with runtime QA.
-            if(!EditorUtility.DisplayDialog("TD-025 — prerequisite gate","Confirm only if TD-006, TD-007, TD-016, TD-017, TD-024 and TD-026 applicability and runtime/validator blockers have been reviewed and resolved on this HEAD. Migration references are NOT rewritten. No asset deletion. This confirmation is not QA.","I confirm prerequisites","Cancel")){report.Add("CANCELLED — prerequisite gate");return;}
-            if(!EditorUtility.DisplayDialog("Apply Block01?",$"HEAD: {head}\nUpdate {report.Updated} existing assets; preserve {report.Same}. Block00 untouched; no creates, remaps or deletes.\n\nExplicitly authorize writing only whitelisted fields?","Apply changes","Cancel")){report.Add("CANCELLED — no writes");return;}
-            CompareSnapshot(protectedFiles,report);CompareSnapshot(targetHashes,report);if(report.Errors!=0)return;
-            var changed=plans.Where(p=>p.Changed).ToList();var backup=new Dictionary<string,byte[]>(StringComparer.Ordinal);
-            var preserved=changed.ToDictionary(p=>p.Path,p=>ProtectedValues(p.Asset,Allowed(p)),StringComparer.Ordinal);
-            foreach(var p in changed){backup.Add(p.Path,File.ReadAllBytes(Full(p.Path)));backup.Add(p.Path+".meta",File.ReadAllBytes(Full(p.Path+".meta")));}
-            // Keep a recovery copy outside Assets, including Block00, before touching anything.
-            string backupDir=Full("Library/StarFrontierBalanceReports/backup_"+DateTime.Now.ToString("yyyyMMdd_HHmmss_fff"));
-            foreach(string path in targetHashes.Keys.Concat(protectedFiles.Keys).Distinct()){string destination=Path.Combine(backupDir,path);Directory.CreateDirectory(Path.GetDirectoryName(destination));File.Copy(Full(path),destination);}
-            report.Add("Recovery backup: "+backupDir);
-            try {
-                foreach(var p in changed){p.SO.ApplyModifiedPropertiesWithoutUndo();EditorUtility.SetDirty(p.Asset);AssetDatabase.SaveAssetIfDirty(p.Asset);}
-                foreach(var p in changed){
-                    if(!File.ReadAllBytes(Full(p.Path+".meta")).SequenceEqual(backup[p.Path+".meta"]))throw new Exception("GUID/meta changed "+p.Path);
-                    if(!EqualValues(preserved[p.Path],ProtectedValues(p.Asset,Allowed(p))))throw new Exception("Non-whitelisted serialized values changed "+p.Path);
-                    if(p.Asset.Id!=p.Id)throw new Exception("ID changed "+p.Path);
-                }
-                CompareSnapshot(targetHashes.Where(x=>!backup.ContainsKey(x.Key)).ToDictionary(x=>x.Key,x=>x.Value),report);
-                CompareSnapshot(protectedFiles,report);
-                foreach(var path in protectedFiles.Keys.Where(x=>!x.EndsWith(".meta",StringComparison.Ordinal))){var obj=AssetDatabase.LoadMainAssetAtPath(path);if(obj==null||EditorUtility.IsDirty(obj))report.Error("Protected asset became dirty/missing: "+path);}
-                if(report.Errors!=0)throw new Exception("Protected Block00 changed");
-                var postIndex=plans.ToDictionary(x=>x.Id,StringComparer.Ordinal);
-                foreach(var p in plans){p.SO.Update();p.Changed=false;Prepare(p,postIndex,report);if(p.Changed)throw new Exception("Post-save values differ "+p.Path);}
-                report.Add("APPLIED: "+changed.Count+" assets; 0 created/deleted; protected paths unchanged. Post-save whitelist and idempotence verified for current Editor session.");
-                EditorPrefs.SetString(DryKey,"");
-            }catch(Exception e){
-                report.Error("Apply failed, restoring Block01 write set only; Block00 is never written. Backup: "+backupDir+". "+e.Message);
-                foreach(var p in plans)p.SO.Update();
-                foreach(var kv in backup)File.WriteAllBytes(Full(kv.Key),kv.Value);
-                foreach(var p in changed)AssetDatabase.ImportAsset(p.Path,ImportAssetOptions.ForceUpdate);
-                CompareSnapshot(targetHashes,report);CompareSnapshot(protectedFiles,report);EditorPrefs.SetString(DryKey,"");
+            string fingerprint = CreateFingerprintFromHashes(head, inputHash, manifestHash, targetHashes, protectedFiles);
+            if (mode == Block01Mode.DryRun)
+            {
+                EditorPrefs.SetString(DryKey, report.Errors == 0 ? fingerprint : "");
+                return;
             }
-        }catch(Exception e){report.Error(e.ToString());if(!migrationOnly&&!validateOnly)EditorPrefs.SetString(DryKey,"");}
-        finally{if(plans!=null)foreach(var p in plans)p.Dispose();report.Save(validateOnly?"Block01_Validate":migrationOnly?"Block01_Migration":apply?"Block01_Apply":"Block01_DryRun");}
+
+            if (!CanApply(report, EditorPrefs.GetString(DryKey, ""), fingerprint) || !confirmApply(head, report))
+                return;
+
+            CompareSnapshot(protectedFiles, report);
+            CompareSnapshot(targetHashes, report);
+            if (report.Errors != 0)
+                return;
+
+            if (!CanApply(report, fingerprint, CreateFingerprint(GitCheck("rev-parse", "HEAD").Trim(), file, keep, targetHashes, protectedFiles)))
+                return;
+
+            EditorPrefs.DeleteKey(DryKey);
+            string backupDir = Full("Library/StarFrontierBalanceReports/backup_" + DateTime.Now.ToString("yyyyMMdd_HHmmss_fff"));
+            ApplyPlans(plans, targetHashes, protectedFiles, backupDir, report, AssetDatabase.SaveAssetIfDirty);
+        }
+        catch (Exception e)
+        {
+            report.Error(e.ToString());
+            if (mode == Block01Mode.DryRun || mode == Block01Mode.Apply)
+                EditorPrefs.DeleteKey(DryKey);
+        }
+        finally
+        {
+            if (plans != null)
+                foreach (var plan in plans)
+                    plan.Dispose();
+        }
+    }
+
+    internal static void PreparePlans(List<Plan> plans, Dictionary<string, Plan> index, Report report)
+    {
+        foreach (var plan in plans)
+        {
+            try
+            {
+                Prepare(plan, index, report);
+                if (plan.Changed)
+                    report.Updated++;
+                else
+                    report.Same++;
+            }
+            catch (Exception e)
+            {
+                report.Error(plan.Row.Context + " / " + plan.Id + ": " + e.Message);
+            }
+        }
+    }
+
+    internal static void ValidatePlans(List<Plan> plans, int expectedCount, Report report)
+    {
+        for(int i=0;i<report.Lines.Count;i++)
+            if(report.Lines[i].StartsWith("UPDATE ",StringComparison.Ordinal))
+                report.Lines[i]="DIFF "+report.Lines[i].Substring(7);
+        foreach(var p in plans.Where(p=>p.Changed))
+            report.Error("Block01 differs from workbook: "+p.Path);
+        if(plans.Count!=expectedCount || report.Same+report.Updated!=expectedCount)
+            report.Error("Incomplete Block01 validation; expected "+expectedCount+" target assets");
+    }
+
+    internal static string CreateFingerprint(string head, string file, string keep,
+        Dictionary<string, string> targetHashes, Dictionary<string, string> protectedFiles)
+    {
+        return CreateFingerprintFromHashes(head, Hash(file), Hash(keep), targetHashes, protectedFiles);
+    }
+
+    static string CreateFingerprintFromHashes(string head, string inputHash, string manifestHash,
+        Dictionary<string, string> targetHashes, Dictionary<string, string> protectedFiles)
+    {
+        return Fingerprint(new[] { Project, head, inputHash, manifestHash }.Concat(
+            targetHashes.Concat(protectedFiles).OrderBy(entry => entry.Key, StringComparer.Ordinal)
+                .Select(entry => entry.Key + "=" + entry.Value)));
+    }
+
+    internal static bool CanApply(Report report, string approvedFingerprint, string fingerprint)
+    {
+        if (report.Errors != 0)
+            return false;
+        if (!string.IsNullOrEmpty(approvedFingerprint) && approvedFingerprint == fingerprint)
+            return true;
+
+        report.Error("Successful matching Dry Run required; inputs/HEAD/assets changed");
+        return false;
+    }
+
+    internal static void ApplyPlans(List<Plan> plans, Dictionary<string, string> targetHashes,
+        Dictionary<string, string> protectedFiles, string backupDir, Report report, Action<Object> saveAsset)
+    {
+        if (report.Errors != 0)
+            return;
+
+        var changed = plans.Where(plan => plan.Changed).ToList();
+        var existing = changed.Where(plan => !plan.Create).ToList();
+        var backup = new Dictionary<string, byte[]>(StringComparer.Ordinal);
+        var preserved = existing.ToDictionary(plan => plan.Path,
+            plan => ProtectedValues(plan.Asset, Allowed(plan)), StringComparer.Ordinal);
+        var originalValues = existing.ToDictionary(plan => plan.Path,
+            plan => EditorJsonUtility.ToJson(plan.Asset), StringComparer.Ordinal);
+        var applied = new List<Plan>();
+        var created = new List<Plan>();
+        foreach (var plan in existing)
+        {
+            backup.Add(plan.Path, File.ReadAllBytes(Full(plan.Path)));
+            backup.Add(plan.Path + ".meta", File.ReadAllBytes(Full(plan.Path + ".meta")));
+        }
+
+        // Keep a recovery copy outside Assets, including Block00, before touching anything.
+        foreach (string path in targetHashes.Keys.Concat(protectedFiles.Keys).Distinct())
+        {
+            string destination = Path.Combine(backupDir, path);
+            Directory.CreateDirectory(Path.GetDirectoryName(destination));
+            File.Copy(Full(path), destination);
+        }
+
+        report.Add("Recovery backup: " + backupDir);
+        try
+        {
+            foreach (var plan in changed.Where(plan => plan.Create))
+            {
+                EnsureNewAssetPath(plan.Path);
+                created.Add(plan);
+                plan.SO.ApplyModifiedPropertiesWithoutUndo();
+                AssetDatabase.CreateAsset(plan.Asset, plan.Path);
+                saveAsset(plan.Asset);
+                string guid = AssetDatabase.AssetPathToGUID(plan.Path);
+                if (AssetDatabase.LoadMainAssetAtPath(plan.Path) != plan.Asset ||
+                    string.IsNullOrEmpty(guid) || AssetDatabase.GUIDToAssetPath(guid) != plan.Path ||
+                    !File.Exists(Full(plan.Path + ".meta")) || plan.Asset.Id != plan.Id)
+                    throw new Exception("New asset registration failed: " + plan.Path);
+            }
+
+            foreach (var plan in existing)
+            {
+                applied.Add(plan);
+                if (created.Count > 0 && plan.Asset is PopulationConfig)
+                {
+                    // Resolve the links again after the new station rules become persistent assets.
+                    plan.SO.Update();
+                    plan.PrepareBinding(plan, report);
+                }
+                plan.SO.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(plan.Asset);
+                saveAsset(plan.Asset);
+            }
+
+            foreach (var plan in existing)
+            {
+                string meta = plan.Path + ".meta";
+                if (EditorUtility.IsDirty(plan.Asset))
+                    throw new Exception("Asset was not saved: " + plan.Path);
+                if (!File.ReadAllBytes(Full(meta)).SequenceEqual(backup[meta]))
+                    throw new Exception("GUID/meta changed " + plan.Path);
+                VerifyProtectedValues(plan, preserved[plan.Path]);
+                if (plan.Asset.Id != plan.Id)
+                    throw new Exception("ID changed " + plan.Path);
+            }
+
+            CompareSnapshot(targetHashes.Where(entry => !backup.ContainsKey(entry.Key))
+                .ToDictionary(entry => entry.Key, entry => entry.Value), report);
+            CompareSnapshot(protectedFiles, report);
+            foreach (string path in protectedFiles.Keys.Where(path => !path.EndsWith(".meta", StringComparison.Ordinal)))
+            {
+                var asset = AssetDatabase.LoadMainAssetAtPath(path);
+                if (asset == null || EditorUtility.IsDirty(asset))
+                    report.Error("Protected asset became dirty/missing: " + path);
+            }
+
+            if (report.Errors != 0)
+                throw new Exception("Protected or unchanged asset changed");
+
+            var postIndex = plans.ToDictionary(plan => plan.Id, StringComparer.Ordinal);
+            foreach (var plan in plans)
+            {
+                plan.SO.Update();
+                plan.Changed = false;
+                Prepare(plan, postIndex, report);
+                if (plan.Changed)
+                    throw new Exception("Post-save values differ " + plan.Path);
+            }
+
+            report.Add($"APPLIED: {existing.Count} updated, {created.Count} created; post-save verification passed.");
+        }
+        catch (Exception e)
+        {
+            report.Error("Apply failed; restoring files from " + backupDir + ". " + e.Message);
+            foreach (var entry in backup)
+                File.WriteAllBytes(Full(entry.Key), entry.Value);
+            foreach (var plan in applied)
+            {
+                // A failed save can leave the asset dirty in memory even when its file
+                // already matches the backup. Importing that file alone may keep the cached value.
+                EditorJsonUtility.FromJsonOverwrite(originalValues[plan.Path], plan.Asset);
+                EditorUtility.ClearDirty(plan.Asset);
+                AssetDatabase.ImportAsset(plan.Path, ImportAssetOptions.ForceUpdate);
+            }
+            foreach (var plan in created)
+                if ((File.Exists(Full(plan.Path)) || File.Exists(Full(plan.Path + ".meta"))) &&
+                    !AssetDatabase.DeleteAsset(plan.Path))
+                    report.Error("Rollback could not delete new asset: " + plan.Path);
+            foreach (var plan in plans)
+                if (plan.Asset != null)
+                    plan.SO.Update();
+            CompareSnapshot(targetHashes, report);
+            CompareSnapshot(protectedFiles, report);
+        }
     }
 }
