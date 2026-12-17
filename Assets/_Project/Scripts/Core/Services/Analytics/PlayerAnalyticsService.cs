@@ -17,6 +17,8 @@ public sealed class PlayerAnalyticsService : IPlayerAnalytics
     private bool _enabled;
     private bool _isFirstSession;
     private bool _firstSessionFinished;
+    private int _reportedStageCount;
+    private int _reportedFailureCount;
     private DateTime _firstSessionStartedAt;
     private DateTime _previousStageAt;
     private readonly HashSet<string> _reachedStages = new HashSet<string>();
@@ -83,6 +85,8 @@ public sealed class PlayerAnalyticsService : IPlayerAnalytics
         _sessionId = Guid.NewGuid().ToString("N");
         _isFirstSession = _preferences.FirstSessionPending;
         _firstSessionFinished = false;
+        _reportedStageCount = -1;
+        _reportedFailureCount = 0;
         _firstSessionStartedAt = _utcNow();
         _previousStageAt = _firstSessionStartedAt;
         _reachedStages.Clear();
@@ -159,7 +163,12 @@ public sealed class PlayerAnalyticsService : IPlayerAnalytics
     {
         try
         {
-            if (paused) _pausedAt = _utcNow();
+            if (paused)
+            {
+                _pausedAt ??= _utcNow();
+                // Android can kill a backgrounded process without a quit callback.
+                ReportFirstSession(_pausedAt.Value);
+            }
             else if (_enabled && _pausedAt.HasValue &&
                 (_utcNow() - _pausedAt.Value).TotalSeconds >= Math.Max(10, _options.SessionTimeoutSeconds))
             {
@@ -175,14 +184,24 @@ public sealed class PlayerAnalyticsService : IPlayerAnalytics
     public void FinishSession()
     {
         if (!_enabled || !_started || !_isFirstSession || _firstSessionFinished) return;
-        if (_sessionStartRecord == null) return;
+        if (ReportFirstSession(_pausedAt ?? _utcNow()))
+            _firstSessionFinished = true;
+    }
+
+    private bool ReportFirstSession(DateTime reportTime)
+    {
+        if (!_enabled || !_started || !_isFirstSession || _firstSessionFinished || _sessionStartRecord == null)
+            return false;
+        // A brief trip to the background keeps the session open. Only publish again when its report changes.
+        if (_reportedStageCount == _stagePath.Count && _reportedFailureCount == _firstSessionFailureCount)
+            return true;
         try
         {
             var report = (_lastStageRecord ?? _sessionStartRecord).Copy();
             report.event_id = Guid.NewGuid().ToString("N");
             report.action = EventName(PlayerAnalyticsAction.FirstSessionReport);
-            report.occurred_at_utc = _utcNow().ToUniversalTime().ToString("o", CultureInfo.InvariantCulture);
-            report.first_session_elapsed_seconds = SecondsBetween(_firstSessionStartedAt, _utcNow());
+            report.occurred_at_utc = reportTime.ToUniversalTime().ToString("o", CultureInfo.InvariantCulture);
+            report.first_session_elapsed_seconds = SecondsBetween(_firstSessionStartedAt, reportTime);
             report.first_session_step_seconds = 0;
             report.first_session_last_attempt = _lastFailedAttempt;
             report.first_session_last_failure_reason = _lastFailureReason;
@@ -190,12 +209,14 @@ public sealed class PlayerAnalyticsService : IPlayerAnalytics
             report.last_first_session_stage = _lastStageRecord?.first_session_stage ?? "none";
             _transport.Report(report);
             AcceptedEvents++;
-            _firstSessionFinished = true;
+            _reportedStageCount = _stagePath.Count;
+            _reportedFailureCount = _firstSessionFailureCount;
             LogFirstSession("REPORT Path=" + report.first_session_stage_path +
                 " Gaps=" + report.first_session_stage_gaps +
                 " LastStage=" + report.last_first_session_stage);
+            return true;
         }
-        catch { RejectedEvents++; }
+        catch { RejectedEvents++; return false; }
     }
 
     private void TryTrackFirstSessionStage(PlayerAnalyticsAction action, PlayerAnalyticsRecord source)

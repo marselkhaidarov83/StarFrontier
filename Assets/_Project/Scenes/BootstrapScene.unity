@@ -2522,8 +2522,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Core::DebugSettings
   showDebugOverlayInEditor: 0
   showDebugOverlayInMobileBuild: 0
+  fastScannerWearOnAndroid: 1
   showCombatRecorder: 0
-  mobileTestMode: 1
+  mobileTestMode: 0
   mobileTestCurrentFuel: 0
   mobileTestCredits: 99999
   mobileTestDiamonds: 10000

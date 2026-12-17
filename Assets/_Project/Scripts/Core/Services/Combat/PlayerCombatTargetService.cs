@@ -95,22 +95,26 @@ public sealed class PlayerCombatTargetService : CustomService, IPlayerCombatTarg
         if (string.IsNullOrEmpty(player?.CurrentSystemId) || !IsPlayerAvailableInSystem(player.CurrentSystemId) ||
             PlayerRadarRules.Range(player, _configService) <= 0f) return;
         var ship = player.GetActiveShip();
+        bool fastScannerWear = _debugFastSensorWear || _configService?.DebugSettings?.FastScannerWearOnAndroid == true;
         var radar = _debugFastSensorWear ? ShipLoadoutRules.Component(ship, ShipComponentSlot.Radar) : null;
-        var scanner = _debugFastSensorWear ? ShipLoadoutRules.Component(ship, ShipComponentSlot.Scanner) : null;
+        var scanner = fastScannerWear ? ShipLoadoutRules.Component(ship, ShipComponentSlot.Scanner) : null;
         int radarBefore = radar?.CurrentDurability ?? 0;
         int scannerBefore = scanner?.CurrentDurability ?? 0;
 
-        double usageSeconds = _debugFastSensorWear ? tickSeconds * DebugSensorWearMultiplier : tickSeconds;
         PlayerEquipmentWear.SpendComponent(ship, ShipComponentSlot.Radar, _configService,
-            usageSeconds, PlayerEquipmentWear.SensorSeconds);
+            _debugFastSensorWear ? tickSeconds * DebugSensorWearMultiplier : tickSeconds, PlayerEquipmentWear.SensorSeconds);
         PlayerEquipmentWear.SpendComponent(ship, ShipComponentSlot.Scanner, _configService,
-            usageSeconds, PlayerEquipmentWear.SensorSeconds);
+            fastScannerWear ? tickSeconds * DebugSensorWearMultiplier : tickSeconds, PlayerEquipmentWear.SensorSeconds);
 
         if (_debugFastSensorWear && (radarBefore != (radar?.CurrentDurability ?? 0) ||
                                     scannerBefore != (scanner?.CurrentDurability ?? 0)))
         {
             Debug.Log($"Износ датчиков ×120. Радар: {radarBefore} → {radar?.CurrentDurability ?? 0}. " +
                 $"Сканер: {scannerBefore} → {scanner?.CurrentDurability ?? 0}.");
+        }
+        else if (scanner != null && scanner.CurrentDurability != scannerBefore && !_debugFastSensorWear)
+        {
+            Debug.Log($"Износ сканера ×120. Прочность: {scannerBefore} → {scanner.CurrentDurability}.");
         }
     }
 

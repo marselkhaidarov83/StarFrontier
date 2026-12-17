@@ -112,6 +112,27 @@ public sealed class PlayerAnalyticsContractTests
         time = time.AddMinutes(31); s.OnApplicationPause(false);
         Assert.That(t.Events.Last().session_id, Is.Not.EqualTo(t.Events.First().session_id));
     }
+    [Test] public void FirstSessionReport_IsFlushedOnPauseAndUpdatedAfterMoreProgress()
+    {
+        var transport = new Transport();
+        var service = Create(transport);
+        service.Track(PlayerAnalyticsAction.FirstLaunch, true);
+
+        service.OnApplicationPause(true);
+        var firstReport = transport.Events.Single(e => e.action == "sf_first_session_report");
+        Assert.That(firstReport.first_session_stage_path, Is.EqualTo("launch"));
+        Assert.That(transport.Flushes, Is.EqualTo(1));
+
+        service.OnApplicationPause(false);
+        service.Track(PlayerAnalyticsAction.Travel, true);
+        service.OnApplicationPause(true);
+        service.FinishSession();
+
+        var reports = transport.Events.Where(e => e.action == "sf_first_session_report").ToArray();
+        Assert.That(reports.Length, Is.EqualTo(2));
+        Assert.That(reports[1].session_id, Is.EqualTo(firstReport.session_id));
+        Assert.That(reports[1].first_session_stage_path, Is.EqualTo("launch>travel"));
+    }
     [Test] public void NewGameAndLoad_DoNotResetAnalyticsSession()
     {
         var t = new Transport(); var s = Create(t); s.Track(PlayerAnalyticsAction.NewGame, true); s.Track(PlayerAnalyticsAction.ContinueGame, true);

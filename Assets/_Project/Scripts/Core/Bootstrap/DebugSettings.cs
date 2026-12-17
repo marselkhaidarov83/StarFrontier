@@ -9,6 +9,13 @@ public sealed class DebugSettings : MonoBehaviour
     [Tooltip("Показывает или скрывает отладочный интерфейс в Android/iOS-сборке.")]
     public bool showDebugOverlayInMobileBuild = false;
 
+    [SerializeField, InspectorName("Ускорить износ сканера на Android")]
+    [Tooltip("Ускоряет износ сканера в Android Development Build независимо от Mobile Test Mode.")]
+    private bool fastScannerWearOnAndroid;
+
+    public bool FastScannerWearOnAndroid =>
+        fastScannerWearOnAndroid && Application.platform == RuntimePlatform.Android && Debug.isDebugBuild;
+
     [SerializeField, InspectorName("Показывать SF REC")]
     [Tooltip("Показывает кнопку записи боя в Unity Editor и Development Build при включённом Mobile Test Mode.")]
     private bool showCombatRecorder;
