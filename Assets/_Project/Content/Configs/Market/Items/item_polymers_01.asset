@@ -13,9 +13,19 @@ MonoBehaviour:
   m_Name: item_polymers_01
   m_EditorClassIdentifier: Data::ItemConfig
   id: item_polymers_01
-  displayName: "Полимеры"
-  description: "Синтетические материалы для композитов, изоляции, упаковки и производства технических изделий."
+  displayName: "\u041F\u043E\u043B\u0438\u043C\u0435\u0440\u044B"
+  description: "\u0421\u0438\u043D\u0442\u0435\u0442\u0438\u0447\u0435\u0441\u043A\u0438\u0435
+    \u043C\u0430\u0442\u0435\u0440\u0438\u0430\u043B\u044B \u0434\u043B\u044F \u043A\u043E\u043C\u043F\u043E\u0437\u0438\u0442\u043E\u0432,
+    \u0438\u0437\u043E\u043B\u044F\u0446\u0438\u0438, \u0443\u043F\u0430\u043A\u043E\u0432\u043A\u0438
+    \u0438 \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0441\u0442\u0432\u0430
+    \u0442\u0435\u0445\u043D\u0438\u0447\u0435\u0441\u043A\u0438\u0445 \u0438\u0437\u0434\u0435\u043B\u0438\u0439."
   icon: {fileID: 21300000, guid: 6b988c01520a4ac0a7d25b439bdd1eb5, type: 3}
+  lootHealth: 1
+  ModeledUnlockLevel: 4
+  ModeledMinPrice: 184
+  ModeledMaxPrice: 267
+  ModeledStockCapacity: 1491
+  ModeledNetFlowPer20Minutes: 93
   itemCategory: 6
   basePrice: 160
   marketDevelopmentLevel: 4

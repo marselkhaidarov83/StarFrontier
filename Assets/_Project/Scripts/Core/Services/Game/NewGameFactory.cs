@@ -20,7 +20,7 @@ public class NewGameFactory
     private GameRuntimeState CreateNewGame(bool mobileTest)
     {
         var config = _configService.NewGameConfig;
-        bool startPath = !mobileTest && config.RangerShipReward != null && config.RangerWeaponReward != null &&
+        bool startPath = !mobileTest && config.RangerShipReward != null && config.EffectiveE02WeaponReward != null &&
             config.OpeningSystem?.Station?.StationType == StationType.RangerBase;
         var startingSystem = startPath ? config.OpeningSystem : config.StartSystem;
         var save = new GameRuntimeState
@@ -76,7 +76,7 @@ public class NewGameFactory
     {
         var starterShipConfig = ResolveStarterShipConfig(newGameConfig, mobileTest);
         int startFuel = mobileTest ? _configService.DebugSettings.mobileTestCurrentFuel : newGameConfig.StartFuel;
-        return CreateShip(starterShipConfig, "runtime_ship_001", startPath ? int.MaxValue : startFuel,
+        return CreateShip(starterShipConfig, "runtime_ship_001", startPath && !newGameConfig.UseOpeningBalance ? int.MaxValue : startFuel,
             startPath ? newGameConfig.OpeningHullFraction : 1f, armShip: !startPath);
     }
 

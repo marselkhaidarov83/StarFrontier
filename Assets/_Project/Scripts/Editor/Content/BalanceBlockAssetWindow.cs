@@ -66,6 +66,7 @@ internal sealed class BalanceBlockAssetWindow : EditorWindow
                 }
             }
             DrawButton(commands[commands.Length - 1]);
+            DrawButton(Generator.Operation.AllBlocks_Validate);
         }
 
         if (playMode)
@@ -226,6 +227,8 @@ internal sealed class BalanceBlockAssetWindow : EditorWindow
 
     static bool IsSummaryLine(string line) =>
         line.StartsWith("ERROR ", StringComparison.Ordinal) ||
+        line.StartsWith("СВОДКА ", StringComparison.Ordinal) ||
+        line.StartsWith("ПАРАМЕТРЫ ", StringComparison.Ordinal) ||
         line.StartsWith("SOURCE ", StringComparison.Ordinal) ||
         line.StartsWith("SKIP SOURCE ", StringComparison.Ordinal) ||
         line.StartsWith("Block00 ", StringComparison.Ordinal) ||
@@ -245,6 +248,7 @@ internal sealed class BalanceBlockAssetWindow : EditorWindow
 
     static string GetLabel(Generator.Operation operation) => operation switch
     {
+        Generator.Operation.AllBlocks_Validate => "Сверить все блоки 00–07",
         Generator.Operation.Block00_Validate => "Проверить защищённые ассеты",
         Generator.Operation.Block01_DryRun => "Предпросмотр изменений",
         Generator.Operation.Block01_Apply => "Применить изменения",

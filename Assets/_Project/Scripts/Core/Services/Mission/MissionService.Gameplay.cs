@@ -32,12 +32,12 @@ public partial class MissionService
 
     public void ObserveBattleParticipation(string systemId) => RecordBattleProgress(null, systemId);
 
-    public void RecordBattleKill(string npcId, string systemId)
+    public void RecordBattleKill(string npcId, string systemId, int enemyLevel = 0)
     {
-        if (!string.IsNullOrWhiteSpace(npcId)) RecordBattleProgress(npcId, systemId);
+        if (!string.IsNullOrWhiteSpace(npcId)) RecordBattleProgress(npcId, systemId, enemyLevel);
     }
 
-    private void RecordBattleProgress(string npcId, string systemId)
+    private void RecordBattleProgress(string npcId, string systemId, int enemyLevel = 0)
     {
         var state = _gameSessionService.State;
         if (state?.Player?.CurrentSystemId != systemId ||
@@ -87,7 +87,8 @@ public partial class MissionService
                 OutcomeTexts = outcomePatterns?.Format(pattern => (pattern ?? string.Empty).Replace("{targetSystem}", systemName)),
                 Reward = new MissionRewardData(),
                 Objective = new MissionObjectiveData { TargetSystemId = systemId, RequiredAmount = 1,
-                    BattleEncounterId = encounter.EncounterId, BattleInvasionGeneration = InvasionGeneration(systemId), BattleRewardDeflator = deflator }
+                    BattleEncounterId = encounter.EncounterId, BattleInvasionGeneration = InvasionGeneration(systemId), BattleRewardDeflator = deflator,
+                    UseBalanceBattleRewards = settings.GetBalanceRewards(state.Galaxy.GalaxyLevel).HasValue }
             };
             var created = mission;
             Mutate("BattleStarted", () => Block.ActiveMissions.Add(created));
@@ -100,10 +101,22 @@ public partial class MissionService
         {
             mission.Objective.BattleKilledEnemyIds.Add(npcId);
             mission.Objective.CurrentAmount = mission.Objective.BattleKilledEnemyIds.Count;
-            mission.Reward.Credits = MissionBattleRules.Credits(mission.Objective.CurrentAmount, mission.Objective.BattleRewardDeflator);
+            UpdateBattleKillReward(mission, enemyLevel > 0 ? enemyLevel : state.Galaxy.GalaxyLevel);
         });
         Log("BattleKill", mission, "Npc=" + npcId + " | Kills=" + mission.Objective.CurrentAmount);
         PublishMissionChanged(mission);
+    }
+
+    private void UpdateBattleKillReward(MissionInstanceData mission, int enemyLevel)
+    {
+        var objective = mission.Objective;
+        var balance = objective.UseBalanceBattleRewards
+            ? _config.MissionGameplay?.GetBalanceRewards(enemyLevel)
+            : null;
+        mission.Reward.Credits = balance.HasValue
+            ? (int)Math.Min(int.MaxValue, (long)mission.Reward.Credits +
+                (mission.MissionType == MissionType.Liberation ? balance.Value.LiberationPerEnemy : balance.Value.DefensePerEnemy))
+            : MissionBattleRules.Credits(objective.CurrentAmount, objective.BattleRewardDeflator);
     }
 
     public void ResolveBattle(string encounterId, string systemId, bool victory)
@@ -222,6 +235,11 @@ public partial class MissionService
         string descriptionPattern = liberation ? settings.LiberationDescriptionPattern : settings.DefenseDescriptionPattern;
         MissionOutcomeTexts outcomePatterns = liberation
             ? settings.LiberationOutcomeTexts : settings.DefenseOutcomeTexts;
+        var balance = settings.GetBalanceRewards(_gameSessionService.State.Galaxy.GalaxyLevel);
+        int credits = balance.HasValue
+            ? (int)Math.Min(int.MaxValue, (long)personalKills *
+                (liberation ? balance.Value.LiberationPerEnemy : balance.Value.DefensePerEnemy))
+            : MissionBattleRules.Credits(personalKills, deflator);
         string id = "mission_debug_battle_" + Guid.NewGuid().ToString("N");
         var enemyIds = new List<string>(personalKills);
         for (int i = 0; i < personalKills; i++) enemyIds.Add(id + "_enemy_" + (i + 1));
@@ -247,7 +265,7 @@ public partial class MissionService
                 (pattern ?? string.Empty).Replace("{targetSystem}", systemName)),
             Reward = new MissionRewardData
             {
-                Credits = MissionBattleRules.Credits(personalKills, deflator),
+                Credits = credits,
                 Xp = 0
             },
             Objective = new MissionObjectiveData
@@ -258,6 +276,7 @@ public partial class MissionService
                 BattleEncounterId = "debug_" + id,
                 BattleInvasionGeneration = InvasionGeneration(systemId),
                 BattleRewardDeflator = deflator,
+                UseBalanceBattleRewards = balance.HasValue,
                 BattleWon = true,
                 BattleKilledEnemyIds = enemyIds
             }

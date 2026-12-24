@@ -17,6 +17,16 @@ public sealed class InvasionScheduleConfig : BaseConfig
     [SerializeField] private InvasionScheduleLevelEntry[] levelEntries =
         new InvasionScheduleLevelEntry[0];
 
+    [SerializeField] private InvasionScheduleLevelEntry[] alliedSystemCountEntries =
+        Array.Empty<InvasionScheduleLevelEntry>();
+
+    public bool UsesAlliedSystemCount => alliedSystemCountEntries != null && alliedSystemCountEntries.Length > 0;
+
+    public InvasionScheduleLevelEntry GetEntryForAlliedSystemCount(int count) =>
+        UsesAlliedSystemCount
+            ? alliedSystemCountEntries[Mathf.Clamp(count, 0, alliedSystemCountEntries.Length - 1)]
+            : null;
+
     public InvasionScheduleLevelEntry GetEntryForGalaxyLevel(int galaxyLevel)
     {
         int clampedLevel =

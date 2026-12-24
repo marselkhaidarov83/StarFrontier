@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: station_payment_medical_L07
   m_EditorClassIdentifier: Data::StationPaymentOptionsConfig
   id: station_payment_medical_L07
-  displayName: "station_payment_medical_L07"
-  description: ""
+  displayName: station_payment_medical_L07
+  description: 
   icon: {fileID: 0}
   Options:
   - Id: credits_astralites
     Costs:
     - Resource: 0
       Item: {fileID: 0}
-      Amount: 7000
+      Amount: 9680
     - Resource: 1
       Item: {fileID: 11400000, guid: ccee6e78e3194e1792e9587da1c61229, type: 2}
       Amount: 35
@@ -30,5 +30,5 @@ MonoBehaviour:
     Costs:
     - Resource: 2
       Item: {fileID: 0}
-      Amount: 350
+      Amount: 27
     DurationSeconds: 10

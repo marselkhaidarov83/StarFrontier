@@ -4,6 +4,15 @@ using System.Linq;
 
 public sealed partial class PlanetMarketService
 {
+    private static int EquipmentOfferPrice(MarketEquipmentCatalogEntry rule)
+    {
+        int value = EquipmentBalancePrice.For(rule.Component != null ? (BaseConfig)rule.Component : rule.Weapon).Purchase;
+        return value > 0 ? value : rule.NewPrice;
+    }
+
+    private static int HullOfferPrice(MarketHullCatalogEntry rule) =>
+        rule.Hull.BalancePrice.Purchase > 0 ? rule.Hull.BalancePrice.Purchase : rule.NewPrice;
+
     internal bool TryDebugRefreshOffers(out string result)
     {
         if (_advancing || _committing || !Current(out var market, out var profile))
@@ -43,16 +52,16 @@ public sealed partial class PlanetMarketService
         var offered = new HashSet<string>();
         foreach (var listing in market.Equipment)
             if (listing?.Allied == true && listing.ExpiresAtSeconds > market.ElapsedSeconds &&
-                listing.Equipment != null && path.CanBuyTutorialUpgrade(listing.NewPrice) &&
+                listing.Equipment != null && path.CanBuyTutorialUpgrade(EquipmentPrice(listing.Equipment, true)) &&
                 path.IsActualUpgrade(listing.Equipment) && CanCarryEquipment(listing.Equipment))
                 offered.Add(listing.Equipment.EquipmentConfigId);
         if (offered.Count >= 3) return;
         var rules = profile.GetLevel(MarketLevel)?.Equipment;
         if (rules == null) return;
         foreach (var rule in rules.Where(rule => rule?.Allied == true && rule.Weapon != null && ValidEquipmentRule(rule, MarketLevel))
-            .OrderBy(rule => rule.NewPrice).ThenBy(rule => rule.EquipmentId, StringComparer.Ordinal))
+            .OrderBy(EquipmentOfferPrice).ThenBy(rule => rule.EquipmentId, StringComparer.Ordinal))
         {
-            if (offered.Contains(rule.EquipmentId) || !path.CanBuyTutorialUpgrade(rule.NewPrice)) continue;
+            if (offered.Contains(rule.EquipmentId) || !path.CanBuyTutorialUpgrade(EquipmentOfferPrice(rule))) continue;
             string id = OfferId(market, "starting_upgrade_" + rule.EquipmentId, 0);
             if (market.Equipment.Any(listing => listing?.Equipment?.InstanceId == id) ||
                 Ship?.CargoEquipment?.Exists(item => item?.InstanceId == id) == true ||
@@ -63,7 +72,7 @@ public sealed partial class PlanetMarketService
             if (!path.IsActualUpgrade(item) || !CanCarryEquipment(item)) continue;
             market.Equipment.Add(new MarketEquipmentListing
             {
-                Equipment = item, Allied = true, NewPrice = rule.NewPrice,
+                Equipment = item, Allied = true, NewPrice = EquipmentOfferPrice(rule),
                 ExpiresAtSeconds = NextOfferExpiry(market, profile)
             });
             market.Revision++;
@@ -108,7 +117,7 @@ public sealed partial class PlanetMarketService
             string id = OfferId(market, "hull", i);
             market.Hulls.Add(new MarketHullListing
             {
-                Hull = rule.Hull.CreateRuntimeState(id), NewPrice = rule.NewPrice, ExpiresAtSeconds = expiry
+                Hull = rule.Hull.CreateRuntimeState(id), NewPrice = HullOfferPrice(rule), ExpiresAtSeconds = expiry
             });
         }
         AddEquipmentOffers(market, weapons, Math.Max(0, settings.WeaponOfferCount), "weapon", random, expiry);
@@ -126,7 +135,7 @@ public sealed partial class PlanetMarketService
             var item = CreateMarketEquipment(rule, id);
             market.Equipment.Add(new MarketEquipmentListing
             {
-                Equipment = item, NewPrice = rule.NewPrice, Allied = true, ExpiresAtSeconds = expiry
+                Equipment = item, NewPrice = EquipmentOfferPrice(rule), Allied = true, ExpiresAtSeconds = expiry
             });
         }
     }

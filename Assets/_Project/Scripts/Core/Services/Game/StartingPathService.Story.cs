@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -223,11 +224,28 @@ public sealed partial class StartingPathService
         if (CurrentStory != (cue, page) || (int)cue == 0) return;
         if (finish)
         {
+            bool completesTutorial = cue == StartingPathStoryCue.FreeFlight && Step == StartingPathStep.FreeFlightBriefing;
+            if (completesTutorial && Tutorial.UseOpeningBalance && Tutorial.TutorialCompletionAstralites > 0 &&
+                Player?.GetActiveShip()?.Cargo?.AddLootItem("item_astralite_ai_01", Tutorial.TutorialCompletionAstralites) != true)
+                return;
             Progress.PendingStory.RemoveAt(0);
             Progress.SeenStory.Add(cue);
             Progress.StoryPage = 0;
-            if (cue == StartingPathStoryCue.FreeFlight && Step == StartingPathStep.FreeFlightBriefing)
+            if (completesTutorial)
+            {
+                if (Tutorial.UseOpeningBalance)
+                {
+                    Player.Credits = (int)Math.Min(int.MaxValue, (long)Player.Credits + Tutorial.TutorialCompletionCredits);
+                    Player.Diamonds = (int)Math.Min(int.MaxValue, (long)Player.Diamonds + Tutorial.TutorialCompletionDiamonds);
+                }
                 SetStep(StartingPathStep.Completed, save: false);
+                if (Tutorial.UseOpeningBalance)
+                {
+                    _events.PublishSafely(new CreditsChangedEvent(Player.Credits), _ => { });
+                    _events.PublishSafely(new DiamondsChangedEvent(Player.Diamonds), _ => { });
+                    _events.PublishSafely(new CargoChangedEvent(Registry.Get<IInventoryService>().GetUsedCargo()), _ => { });
+                }
+            }
             if (cue == StartingPathStoryCue.ReturnBriefing)
                 ContinueBaseBriefing(save: false);
             if (cue == StartingPathStoryCue.SectorBriefing && GuideSectorMap)

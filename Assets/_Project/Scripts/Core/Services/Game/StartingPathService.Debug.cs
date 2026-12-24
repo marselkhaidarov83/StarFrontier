@@ -62,7 +62,7 @@ public sealed partial class StartingPathService
             player.PlayerName = string.IsNullOrWhiteSpace(registeredName) || registeredName == player.PlayerName
                 ? "Алекс" : registeredName;
             player.Credits = Mathf.Max(0, Tutorial.RangerCreditReward);
-            player.Diamonds = Mathf.Max(0, Tutorial.StartDiamonds);
+            player.Diamonds = Mathf.Max(0, Tutorial.EffectiveRangerDiamondReward);
             player.PlayerShipState = _shipFactory.CreateShip(Tutorial.RangerShipReward,
                 player.PlayerShipState.ActiveShipId, episode is 3 or 4 ? 0 : int.MaxValue,
                 episode == 7 ? .65f : 1f, armShip: false);
@@ -73,7 +73,7 @@ public sealed partial class StartingPathService
                 ShipLoadoutRules.IsComponentMissing(ship, ShipComponentSlot.FuelTank))
                 throw new InvalidOperationException("Для учебного корабля нужны двигатель, бак и оружейный слот.");
 
-            var weapon = Tutorial.RangerWeaponReward;
+            var weapon = Tutorial.EffectiveE02WeaponReward;
             path.WeaponInstanceId = "starting-path:weapon:" + ship.ShipId;
             ship.InstalledWeapons.Add(new SystemNpcWeaponRuntimeState
             {
@@ -112,12 +112,18 @@ public sealed partial class StartingPathService
             player.SystemMapShipPosition = Registry.Get<IOrbitalMotionService>().GetPlanetCurrentPosition(planet.PlanetOrbit);
         }
 
-        if (episode == 4)
+        if (episode >= 4)
         {
             var firstDelivery = Tutorial.FirstDeliveryTemplate;
+            var completedRecon = episode >= 6 ? Tutorial.TrainingReconTemplate : null;
             player.Credits = (int)Math.Min(int.MaxValue,
-                (long)player.Credits + Mathf.Max(0, firstDelivery?.CreditRewardMin ?? 0));
-            player.Experience = Mathf.Max(0, firstDelivery?.XpRewardMin ?? 0);
+                (long)player.Credits + Mathf.Max(0, firstDelivery?.CreditRewardMin ?? 0) +
+                Mathf.Max(0, completedRecon?.RewardCredits ?? 0));
+            player.Experience = (int)Math.Min(int.MaxValue,
+                (long)Mathf.Max(0, firstDelivery?.XpRewardMin ?? 0) + Mathf.Max(0, completedRecon?.XpRewardMin ?? 0));
+        }
+        if (episode == 4)
+        {
             path.DepartedStartingStation = true;
             path.SeenStory.Add(StartingPathStoryCue.FirstPayment);
             path.PendingStory.Add(StartingPathStoryCue.MarketAdvice);

@@ -13,9 +13,19 @@ MonoBehaviour:
   m_Name: item_medicine_01
   m_EditorClassIdentifier: Data::ItemConfig
   id: item_medicine_01
-  displayName: "Медикаменты"
-  description: "Лекарства, перевязочные материалы и медицинские расходники для клиник, станций и кораблей."
+  displayName: "\u041C\u0435\u0434\u0438\u043A\u0430\u043C\u0435\u043D\u0442\u044B"
+  description: "\u041B\u0435\u043A\u0430\u0440\u0441\u0442\u0432\u0430, \u043F\u0435\u0440\u0435\u0432\u044F\u0437\u043E\u0447\u043D\u044B\u0435
+    \u043C\u0430\u0442\u0435\u0440\u0438\u0430\u043B\u044B \u0438 \u043C\u0435\u0434\u0438\u0446\u0438\u043D\u0441\u043A\u0438\u0435
+    \u0440\u0430\u0441\u0445\u043E\u0434\u043D\u0438\u043A\u0438 \u0434\u043B\u044F
+    \u043A\u043B\u0438\u043D\u0438\u043A, \u0441\u0442\u0430\u043D\u0446\u0438\u0439
+    \u0438 \u043A\u043E\u0440\u0430\u0431\u043B\u0435\u0439."
   icon: {fileID: 21300000, guid: 485fff50311c84705a89e13ac440bd34, type: 3}
+  lootHealth: 1
+  ModeledUnlockLevel: 5
+  ModeledMinPrice: 115
+  ModeledMaxPrice: 167
+  ModeledStockCapacity: 1491
+  ModeledNetFlowPer20Minutes: 12
   itemCategory: 2
   basePrice: 100
   marketDevelopmentLevel: 5

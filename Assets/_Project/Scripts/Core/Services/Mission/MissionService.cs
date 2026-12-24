@@ -412,8 +412,7 @@ public partial class MissionService : CustomService, IMissionService
                     objective.BattleKilledEnemyIds ??= new List<string>();
                     objective.BattleKilledEnemyIds.Add("debug_enemy_" + Guid.NewGuid().ToString("N"));
                     objective.CurrentAmount = objective.BattleKilledEnemyIds.Count;
-                    mission.Reward.Credits = MissionBattleRules.Credits(objective.CurrentAmount,
-                        objective.BattleRewardDeflator);
+                    UpdateBattleKillReward(mission, _gameSessionService.State.Galaxy.GalaxyLevel);
                 });
                 break;
             case MissionType.RouteSearch:

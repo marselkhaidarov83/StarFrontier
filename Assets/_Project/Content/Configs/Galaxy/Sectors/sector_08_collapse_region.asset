@@ -16,6 +16,10 @@ MonoBehaviour:
   displayName: Collapse Region
   description: "\u041E\u0431\u043B\u0430\u0441\u0442\u044C \u043A\u043E\u043B\u043B\u0430\u043F\u0441\u0430"
   icon: {fileID: 0}
+  UseBalanceMapPrice: 1
+  MapCredits: 21100
+  MapAstralites: 106
+  MapDiamonds: 64
   systems:
   - {fileID: 11400000, guid: e2a5344a0a8e94750aa03dcb8b391501, type: 2}
   - {fileID: 11400000, guid: a4cf83faa90ab422ab3cb35280a6eb30, type: 2}
@@ -24,8 +28,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 13b584d5d333e492fab874e5509c1321, type: 2}
   order: 8
   IsUnlocked: 0
+  protectedFromFactionWar: 0
   isEnemyAtStart: 1
-  enemyFactionAtStart: 0
   mapPosition: {x: 0, y: 3.3}
   mapSize: {x: 10.8, y: 1.57}
   SectorPreviewImage: {fileID: 21300000, guid: 4d61806f5054c43dd835a38e2cf1a16c, type: 3}

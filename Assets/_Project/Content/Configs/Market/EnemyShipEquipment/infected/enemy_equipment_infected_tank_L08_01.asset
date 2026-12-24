@@ -31,6 +31,10 @@ MonoBehaviour:
   marketDevelopmentLevel: 8
   cargoSize: 8
   isLegal: 1
+  BalancePrice:
+    Purchase: 1440
+    Sale: 1008
+    Repair: 576
   enemyOnly: 1
   Level: 8
   Variant: 0

@@ -4,6 +4,8 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "StarFrontier/Configs/Market/Hull")]
 public sealed class HullConfig : BaseConfig
 {
+    public EquipmentBalancePrice BalancePrice;
+
     [Range(0, 10)] public int Level = 1;
     public AllyConfig Hull;
     public EnemyConfig EnemyHull;
@@ -35,4 +37,20 @@ public sealed class HullConfig : BaseConfig
 
     private static int Roll(System.Random random, int min, int max) =>
         (int)(min + Math.Floor(random.NextDouble() * ((long)Math.Max(min, max) - min + 1)));
+}
+
+[Serializable]
+public struct EquipmentBalancePrice
+{
+    [Min(0)] public int Purchase;
+    [Min(0)] public int Sale;
+    [Min(0)] public int Repair;
+
+    public static EquipmentBalancePrice For(BaseConfig config) => config switch
+    {
+        HullConfig hull => hull.BalancePrice,
+        WeaponConfig weapon => weapon.BalancePrice,
+        ShipEquipmentConfig equipment => equipment.BalancePrice,
+        _ => default
+    };
 }

@@ -48,3 +48,145 @@ MonoBehaviour:
   - galaxyLevel: 10
     maxActiveInvasions: 2
     invasionPeriodSeconds: 180
+  alliedSystemCountEntries:
+  - galaxyLevel: 1
+    maxActiveInvasions: 0
+    invasionPeriodSeconds: 1
+  - galaxyLevel: 1
+    maxActiveInvasions: 1
+    invasionPeriodSeconds: 360000
+  - galaxyLevel: 1
+    maxActiveInvasions: 1
+    invasionPeriodSeconds: 203742.06
+  - galaxyLevel: 1
+    maxActiveInvasions: 1
+    invasionPeriodSeconds: 146037.77
+  - galaxyLevel: 1
+    maxActiveInvasions: 1
+    invasionPeriodSeconds: 115307.85
+  - galaxyLevel: 1
+    maxActiveInvasions: 1
+    invasionPeriodSeconds: 96000
+  - galaxyLevel: 1
+    maxActiveInvasions: 1
+    invasionPeriodSeconds: 70696.74
+  - galaxyLevel: 1
+    maxActiveInvasions: 1
+    invasionPeriodSeconds: 54583.06
+  - galaxyLevel: 1
+    maxActiveInvasions: 1
+    invasionPeriodSeconds: 43625.78
+  - galaxyLevel: 1
+    maxActiveInvasions: 2
+    invasionPeriodSeconds: 35801.863
+  - galaxyLevel: 1
+    maxActiveInvasions: 2
+    invasionPeriodSeconds: 30000
+  - galaxyLevel: 1
+    maxActiveInvasions: 2
+    invasionPeriodSeconds: 25246.002
+  - galaxyLevel: 1
+    maxActiveInvasions: 2
+    invasionPeriodSeconds: 21566.918
+  - galaxyLevel: 1
+    maxActiveInvasions: 2
+    invasionPeriodSeconds: 18657.87
+  - galaxyLevel: 1
+    maxActiveInvasions: 2
+    invasionPeriodSeconds: 16315.547
+  - galaxyLevel: 1
+    maxActiveInvasions: 2
+    invasionPeriodSeconds: 14400
+  - galaxyLevel: 1
+    maxActiveInvasions: 2
+    invasionPeriodSeconds: 12656.25
+  - galaxyLevel: 1
+    maxActiveInvasions: 3
+    invasionPeriodSeconds: 11211.072
+  - galaxyLevel: 1
+    maxActiveInvasions: 3
+    invasionPeriodSeconds: 10000
+  - galaxyLevel: 1
+    maxActiveInvasions: 3
+    invasionPeriodSeconds: 8975.069
+  - galaxyLevel: 1
+    maxActiveInvasions: 3
+    invasionPeriodSeconds: 8100
+  - galaxyLevel: 1
+    maxActiveInvasions: 3
+    invasionPeriodSeconds: 7224.343
+  - galaxyLevel: 1
+    maxActiveInvasions: 3
+    invasionPeriodSeconds: 6477.74
+  - galaxyLevel: 1
+    maxActiveInvasions: 3
+    invasionPeriodSeconds: 5836.533
+  - galaxyLevel: 1
+    maxActiveInvasions: 3
+    invasionPeriodSeconds: 5282.1816
+  - galaxyLevel: 1
+    maxActiveInvasions: 4
+    invasionPeriodSeconds: 4800
+  - galaxyLevel: 1
+    maxActiveInvasions: 4
+    invasionPeriodSeconds: 4300.486
+  - galaxyLevel: 1
+    maxActiveInvasions: 4
+    invasionPeriodSeconds: 3868.9675
+  - galaxyLevel: 1
+    maxActiveInvasions: 4
+    invasionPeriodSeconds: 3494.1614
+  - galaxyLevel: 1
+    maxActiveInvasions: 4
+    invasionPeriodSeconds: 3166.9695
+  - galaxyLevel: 1
+    maxActiveInvasions: 4
+    invasionPeriodSeconds: 2880
+  - galaxyLevel: 1
+    maxActiveInvasions: 4
+    invasionPeriodSeconds: 2624.2346
+  - galaxyLevel: 1
+    maxActiveInvasions: 4
+    invasionPeriodSeconds: 2398.2546
+  - galaxyLevel: 1
+    maxActiveInvasions: 5
+    invasionPeriodSeconds: 2197.8164
+  - galaxyLevel: 1
+    maxActiveInvasions: 5
+    invasionPeriodSeconds: 2019.3853
+  - galaxyLevel: 1
+    maxActiveInvasions: 5
+    invasionPeriodSeconds: 1860
+  - galaxyLevel: 1
+    maxActiveInvasions: 5
+    invasionPeriodSeconds: 1695.739
+  - galaxyLevel: 1
+    maxActiveInvasions: 5
+    invasionPeriodSeconds: 1549.9059
+  - galaxyLevel: 1
+    maxActiveInvasions: 5
+    invasionPeriodSeconds: 1420.0159
+  - galaxyLevel: 1
+    maxActiveInvasions: 5
+    invasionPeriodSeconds: 1303.9727
+  - galaxyLevel: 1
+    maxActiveInvasions: 5
+    invasionPeriodSeconds: 1200
+  - galaxyLevel: 1
+    maxActiveInvasions: 6
+    invasionPeriodSeconds: 1096.4425
+  - galaxyLevel: 1
+    maxActiveInvasions: 6
+    invasionPeriodSeconds: 1004.003
+  - galaxyLevel: 1
+    maxActiveInvasions: 6
+    invasionPeriodSeconds: 921.26434
+  - galaxyLevel: 1
+    maxActiveInvasions: 6
+    invasionPeriodSeconds: 847.0172
+  - galaxyLevel: 1
+    maxActiveInvasions: 6
+    invasionPeriodSeconds: 780.2259
+  - galaxyLevel: 1
+    maxActiveInvasions: 6
+    invasionPeriodSeconds: 720

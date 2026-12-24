@@ -28,7 +28,10 @@ public sealed partial class PlanetMarketService
         if (hull == null || !Current(out var market, out var profile)) return 0;
         int price = market.Hulls.Find(x => x?.Hull?.InstanceId == hull.InstanceId)?.NewPrice
             ?? HullRule(profile, hull.ConfigId)?.NewPrice ?? 0;
-        return MarketEconomyRules.EquipmentSellPrice(price, hull.CurrentDurability, hull.MaximumDurability);
+        var balance = EquipmentBalancePrice.For(FindHullConfig(profile, hull.ConfigId));
+        int configured = buy ? balance.Purchase : balance.Sale;
+        return MarketEconomyRules.EquipmentSellPrice(configured > 0 ? configured : price,
+            hull.CurrentDurability, hull.MaximumDurability);
     }
     private bool CanSellStoredHull(string id)
     {
@@ -83,7 +86,7 @@ public sealed partial class PlanetMarketService
             else
             {
                 market.PersonalHulls.Remove(hull);
-                market.Hulls.Add(new MarketHullListing { Hull = hull, NewPrice = rule.NewPrice,
+                market.Hulls.Add(new MarketHullListing { Hull = hull, NewPrice = HullOfferPrice(rule),
                     ExpiresAtSeconds = NextOfferExpiry(market, profile) });
             }
             State.Player.Credits += buy ? -price : price;

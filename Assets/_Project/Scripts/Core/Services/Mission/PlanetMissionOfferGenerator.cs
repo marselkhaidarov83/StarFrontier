@@ -203,6 +203,27 @@ public class PlanetMissionOfferGenerator : CustomService, IPlanetMissionOfferGen
             Log("TemplateSkipped | Id=" + template.Id + " | Reason=SpecializedTemplateRequired");
             return null;
         }
+        var gameplay = _config.MissionGameplay;
+        var galaxy = _session.State.Galaxy;
+        var balance = gameplay?.GetBalanceRewards(galaxy.GalaxyLevel);
+        if (balance.HasValue)
+        {
+            var amounts = balance.Value;
+            rewardCredits = template.MissionType switch
+            {
+                MissionType.Delivery => amounts.Delivery,
+                MissionType.Recon => amounts.Recon,
+                MissionType.RouteSearch => objective.RouteIsUpgrade ? amounts.RouteUpgrade : amounts.RouteOpen,
+                _ => rewardCredits
+            };
+            if (template.MissionType is MissionType.Delivery or MissionType.Recon)
+            {
+                int level = galaxy.Research?.GetLevel(ResearchUpgrade.MissionCreditReward) ?? 0;
+                double bonus = Math.Min(gameplay.RewardResearchCap, level * gameplay.RewardResearchPerLevel);
+                rewardCredits = (int)Math.Min(int.MaxValue,
+                    Math.Round(rewardCredits * (1d + bonus), MidpointRounding.AwayFromZero));
+            }
+        }
         objective.TargetSystemId = targetSystem.Id;
         var mission = new MissionInstanceData
         {

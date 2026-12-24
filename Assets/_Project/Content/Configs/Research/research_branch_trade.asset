@@ -13,17 +13,31 @@ MonoBehaviour:
   m_Name: research_branch_trade
   m_EditorClassIdentifier: Data::ResearchBranchConfig
   id: research_branch_trade
-  displayName: "Торговля и экономика"
-  description: "Девять исследований открытия товаров и уровней оборудования, снабжения рынков, складов и торговых услуг."
+  displayName: "\u0422\u043E\u0440\u0433\u043E\u0432\u043B\u044F \u0438 \u044D\u043A\u043E\u043D\u043E\u043C\u0438\u043A\u0430"
+  description: "\u0414\u0435\u0432\u044F\u0442\u044C \u0438\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u0439
+    \u043E\u0442\u043A\u0440\u044B\u0442\u0438\u044F \u0442\u043E\u0432\u0430\u0440\u043E\u0432
+    \u0438 \u0443\u0440\u043E\u0432\u043D\u0435\u0439 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F,
+    \u0441\u043D\u0430\u0431\u0436\u0435\u043D\u0438\u044F \u0440\u044B\u043D\u043A\u043E\u0432,
+    \u0441\u043A\u043B\u0430\u0434\u043E\u0432 \u0438 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445
+    \u0443\u0441\u043B\u0443\u0433."
   icon: {fileID: 0}
   StationType: 2
+  ScienceOnly: 0
   Nodes:
   - Upgrade: 25
-    Title: Расширение рынка
-    Description: На уровне 1 открыты 3 торговых товара; каждый следующий уровень добавляет
-      один, до всех 12. Также задаёт доступный уровень корпусов, оружия и оборудования.
-      Товары открываются для производства, потребления и торговли.
-    DesignNotes: ''
+    Title: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435 \u0440\u044B\u043D\u043A\u0430"
+    Description: "\u041D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 1 \u043E\u0442\u043A\u0440\u044B\u0442\u044B
+      3 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0442\u043E\u0432\u0430\u0440\u0430;
+      \u043A\u0430\u0436\u0434\u044B\u0439 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439
+      \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442
+      \u043E\u0434\u0438\u043D, \u0434\u043E \u0432\u0441\u0435\u0445 12. \u0422\u0430\u043A\u0436\u0435
+      \u0437\u0430\u0434\u0430\u0451\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439
+      \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+      \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F.
+      \u0422\u043E\u0432\u0430\u0440\u044B \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u044E\u0442\u0441\u044F
+      \u0434\u043B\u044F \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0441\u0442\u0432\u0430,
+      \u043F\u043E\u0442\u0440\u0435\u0431\u043B\u0435\u043D\u0438\u044F \u0438 \u0442\u043E\u0440\u0433\u043E\u0432\u043B\u0438."
+    DesignNotes: 
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -33,177 +47,537 @@ MonoBehaviour:
       RequiredGalaxyLevel: 1
       Dependencies: []
       PaymentOptions: []
-      EffectDescription: 'Расширение рынка: 3 товаров; Доступный уровень оборудования:
-        1 уровень рынка'
+      EffectDescription: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+        \u0440\u044B\u043D\u043A\u0430: 3 \u0442\u043E\u0432\u0430\u0440\u043E\u0432;
+        \u0414\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439 \u0443\u0440\u043E\u0432\u0435\u043D\u044C
+        \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F:
+        1 \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0440\u044B\u043D\u043A\u0430"
       Effects:
       - Parameter: AvailableTradeGoodsCount
         Value: 3
-        Unit: товаров
-        Details: На уровне 1 открыты 3 торговых товара; каждый следующий уровень добавляет
-          один, до всех 12. Также задаёт доступный уровень корпусов, оружия и оборудования.
-          Товары открываются для производства, потребления и торговли.
+        Unit: "\u0442\u043E\u0432\u0430\u0440\u043E\u0432"
+        Details: "\u041D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 1 \u043E\u0442\u043A\u0440\u044B\u0442\u044B
+          3 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0442\u043E\u0432\u0430\u0440\u0430;
+          \u043A\u0430\u0436\u0434\u044B\u0439 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442
+          \u043E\u0434\u0438\u043D, \u0434\u043E \u0432\u0441\u0435\u0445 12. \u0422\u0430\u043A\u0436\u0435
+          \u0437\u0430\u0434\u0430\u0451\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+          \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F.
+          \u0422\u043E\u0432\u0430\u0440\u044B \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u044E\u0442\u0441\u044F
+          \u0434\u043B\u044F \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0441\u0442\u0432\u0430,
+          \u043F\u043E\u0442\u0440\u0435\u0431\u043B\u0435\u043D\u0438\u044F \u0438
+          \u0442\u043E\u0440\u0433\u043E\u0432\u043B\u0438."
       - Parameter: AvailableEquipmentMarketLevel
         Value: 1
-        Unit: уровень рынка
-        Details: Корпуса, оружие и оборудование уровней не выше уровня исследования.
+        Unit: "\u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0440\u044B\u043D\u043A\u0430"
+        Details: "\u041A\u043E\u0440\u043F\u0443\u0441\u0430, \u043E\u0440\u0443\u0436\u0438\u0435
+          \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u0435
+          \u0443\u0440\u043E\u0432\u043D\u0435\u0439 \u043D\u0435 \u0432\u044B\u0448\u0435
+          \u0443\u0440\u043E\u0432\u043D\u044F \u0438\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 0
+      FullAccelerationDiamondCost: 0
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Расширение рынка: 4 товаров; Доступный уровень оборудования:
-        2 уровень рынка'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+        \u0440\u044B\u043D\u043A\u0430: 4 \u0442\u043E\u0432\u0430\u0440\u043E\u0432;
+        \u0414\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439 \u0443\u0440\u043E\u0432\u0435\u043D\u044C
+        \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F:
+        2 \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0440\u044B\u043D\u043A\u0430"
       Effects:
       - Parameter: AvailableTradeGoodsCount
         Value: 4
-        Unit: товаров
-        Details: На уровне 1 открыты 3 торговых товара; каждый следующий уровень добавляет
-          один, до всех 12. Также задаёт доступный уровень корпусов, оружия и оборудования.
-          Товары открываются для производства, потребления и торговли.
+        Unit: "\u0442\u043E\u0432\u0430\u0440\u043E\u0432"
+        Details: "\u041D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 1 \u043E\u0442\u043A\u0440\u044B\u0442\u044B
+          3 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0442\u043E\u0432\u0430\u0440\u0430;
+          \u043A\u0430\u0436\u0434\u044B\u0439 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442
+          \u043E\u0434\u0438\u043D, \u0434\u043E \u0432\u0441\u0435\u0445 12. \u0422\u0430\u043A\u0436\u0435
+          \u0437\u0430\u0434\u0430\u0451\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+          \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F.
+          \u0422\u043E\u0432\u0430\u0440\u044B \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u044E\u0442\u0441\u044F
+          \u0434\u043B\u044F \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0441\u0442\u0432\u0430,
+          \u043F\u043E\u0442\u0440\u0435\u0431\u043B\u0435\u043D\u0438\u044F \u0438
+          \u0442\u043E\u0440\u0433\u043E\u0432\u043B\u0438."
       - Parameter: AvailableEquipmentMarketLevel
         Value: 2
-        Unit: уровень рынка
-        Details: Корпуса, оружие и оборудование уровней не выше уровня исследования.
+        Unit: "\u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0440\u044B\u043D\u043A\u0430"
+        Details: "\u041A\u043E\u0440\u043F\u0443\u0441\u0430, \u043E\u0440\u0443\u0436\u0438\u0435
+          \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u0435
+          \u0443\u0440\u043E\u0432\u043D\u0435\u0439 \u043D\u0435 \u0432\u044B\u0448\u0435
+          \u0443\u0440\u043E\u0432\u043D\u044F \u0438\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Расширение рынка: 5 товаров; Доступный уровень оборудования:
-        3 уровень рынка'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+        \u0440\u044B\u043D\u043A\u0430: 5 \u0442\u043E\u0432\u0430\u0440\u043E\u0432;
+        \u0414\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439 \u0443\u0440\u043E\u0432\u0435\u043D\u044C
+        \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F:
+        3 \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0440\u044B\u043D\u043A\u0430"
       Effects:
       - Parameter: AvailableTradeGoodsCount
         Value: 5
-        Unit: товаров
-        Details: На уровне 1 открыты 3 торговых товара; каждый следующий уровень добавляет
-          один, до всех 12. Также задаёт доступный уровень корпусов, оружия и оборудования.
-          Товары открываются для производства, потребления и торговли.
+        Unit: "\u0442\u043E\u0432\u0430\u0440\u043E\u0432"
+        Details: "\u041D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 1 \u043E\u0442\u043A\u0440\u044B\u0442\u044B
+          3 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0442\u043E\u0432\u0430\u0440\u0430;
+          \u043A\u0430\u0436\u0434\u044B\u0439 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442
+          \u043E\u0434\u0438\u043D, \u0434\u043E \u0432\u0441\u0435\u0445 12. \u0422\u0430\u043A\u0436\u0435
+          \u0437\u0430\u0434\u0430\u0451\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+          \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F.
+          \u0422\u043E\u0432\u0430\u0440\u044B \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u044E\u0442\u0441\u044F
+          \u0434\u043B\u044F \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0441\u0442\u0432\u0430,
+          \u043F\u043E\u0442\u0440\u0435\u0431\u043B\u0435\u043D\u0438\u044F \u0438
+          \u0442\u043E\u0440\u0433\u043E\u0432\u043B\u0438."
       - Parameter: AvailableEquipmentMarketLevel
         Value: 3
-        Unit: уровень рынка
-        Details: Корпуса, оружие и оборудование уровней не выше уровня исследования.
+        Unit: "\u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0440\u044B\u043D\u043A\u0430"
+        Details: "\u041A\u043E\u0440\u043F\u0443\u0441\u0430, \u043E\u0440\u0443\u0436\u0438\u0435
+          \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u0435
+          \u0443\u0440\u043E\u0432\u043D\u0435\u0439 \u043D\u0435 \u0432\u044B\u0448\u0435
+          \u0443\u0440\u043E\u0432\u043D\u044F \u0438\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Расширение рынка: 6 товаров; Доступный уровень оборудования:
-        4 уровень рынка'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+        \u0440\u044B\u043D\u043A\u0430: 6 \u0442\u043E\u0432\u0430\u0440\u043E\u0432;
+        \u0414\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439 \u0443\u0440\u043E\u0432\u0435\u043D\u044C
+        \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F:
+        4 \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0440\u044B\u043D\u043A\u0430"
       Effects:
       - Parameter: AvailableTradeGoodsCount
         Value: 6
-        Unit: товаров
-        Details: На уровне 1 открыты 3 торговых товара; каждый следующий уровень добавляет
-          один, до всех 12. Также задаёт доступный уровень корпусов, оружия и оборудования.
-          Товары открываются для производства, потребления и торговли.
+        Unit: "\u0442\u043E\u0432\u0430\u0440\u043E\u0432"
+        Details: "\u041D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 1 \u043E\u0442\u043A\u0440\u044B\u0442\u044B
+          3 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0442\u043E\u0432\u0430\u0440\u0430;
+          \u043A\u0430\u0436\u0434\u044B\u0439 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442
+          \u043E\u0434\u0438\u043D, \u0434\u043E \u0432\u0441\u0435\u0445 12. \u0422\u0430\u043A\u0436\u0435
+          \u0437\u0430\u0434\u0430\u0451\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+          \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F.
+          \u0422\u043E\u0432\u0430\u0440\u044B \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u044E\u0442\u0441\u044F
+          \u0434\u043B\u044F \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0441\u0442\u0432\u0430,
+          \u043F\u043E\u0442\u0440\u0435\u0431\u043B\u0435\u043D\u0438\u044F \u0438
+          \u0442\u043E\u0440\u0433\u043E\u0432\u043B\u0438."
       - Parameter: AvailableEquipmentMarketLevel
         Value: 4
-        Unit: уровень рынка
-        Details: Корпуса, оружие и оборудование уровней не выше уровня исследования.
+        Unit: "\u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0440\u044B\u043D\u043A\u0430"
+        Details: "\u041A\u043E\u0440\u043F\u0443\u0441\u0430, \u043E\u0440\u0443\u0436\u0438\u0435
+          \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u0435
+          \u0443\u0440\u043E\u0432\u043D\u0435\u0439 \u043D\u0435 \u0432\u044B\u0448\u0435
+          \u0443\u0440\u043E\u0432\u043D\u044F \u0438\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Расширение рынка: 7 товаров; Доступный уровень оборудования:
-        5 уровень рынка'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+        \u0440\u044B\u043D\u043A\u0430: 7 \u0442\u043E\u0432\u0430\u0440\u043E\u0432;
+        \u0414\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439 \u0443\u0440\u043E\u0432\u0435\u043D\u044C
+        \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F:
+        5 \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0440\u044B\u043D\u043A\u0430"
       Effects:
       - Parameter: AvailableTradeGoodsCount
         Value: 7
-        Unit: товаров
-        Details: На уровне 1 открыты 3 торговых товара; каждый следующий уровень добавляет
-          один, до всех 12. Также задаёт доступный уровень корпусов, оружия и оборудования.
-          Товары открываются для производства, потребления и торговли.
+        Unit: "\u0442\u043E\u0432\u0430\u0440\u043E\u0432"
+        Details: "\u041D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 1 \u043E\u0442\u043A\u0440\u044B\u0442\u044B
+          3 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0442\u043E\u0432\u0430\u0440\u0430;
+          \u043A\u0430\u0436\u0434\u044B\u0439 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442
+          \u043E\u0434\u0438\u043D, \u0434\u043E \u0432\u0441\u0435\u0445 12. \u0422\u0430\u043A\u0436\u0435
+          \u0437\u0430\u0434\u0430\u0451\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+          \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F.
+          \u0422\u043E\u0432\u0430\u0440\u044B \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u044E\u0442\u0441\u044F
+          \u0434\u043B\u044F \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0441\u0442\u0432\u0430,
+          \u043F\u043E\u0442\u0440\u0435\u0431\u043B\u0435\u043D\u0438\u044F \u0438
+          \u0442\u043E\u0440\u0433\u043E\u0432\u043B\u0438."
       - Parameter: AvailableEquipmentMarketLevel
         Value: 5
-        Unit: уровень рынка
-        Details: Корпуса, оружие и оборудование уровней не выше уровня исследования.
+        Unit: "\u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0440\u044B\u043D\u043A\u0430"
+        Details: "\u041A\u043E\u0440\u043F\u0443\u0441\u0430, \u043E\u0440\u0443\u0436\u0438\u0435
+          \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u0435
+          \u0443\u0440\u043E\u0432\u043D\u0435\u0439 \u043D\u0435 \u0432\u044B\u0448\u0435
+          \u0443\u0440\u043E\u0432\u043D\u044F \u0438\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Расширение рынка: 8 товаров; Доступный уровень оборудования:
-        6 уровень рынка'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+        \u0440\u044B\u043D\u043A\u0430: 8 \u0442\u043E\u0432\u0430\u0440\u043E\u0432;
+        \u0414\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439 \u0443\u0440\u043E\u0432\u0435\u043D\u044C
+        \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F:
+        6 \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0440\u044B\u043D\u043A\u0430"
       Effects:
       - Parameter: AvailableTradeGoodsCount
         Value: 8
-        Unit: товаров
-        Details: На уровне 1 открыты 3 торговых товара; каждый следующий уровень добавляет
-          один, до всех 12. Также задаёт доступный уровень корпусов, оружия и оборудования.
-          Товары открываются для производства, потребления и торговли.
+        Unit: "\u0442\u043E\u0432\u0430\u0440\u043E\u0432"
+        Details: "\u041D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 1 \u043E\u0442\u043A\u0440\u044B\u0442\u044B
+          3 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0442\u043E\u0432\u0430\u0440\u0430;
+          \u043A\u0430\u0436\u0434\u044B\u0439 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442
+          \u043E\u0434\u0438\u043D, \u0434\u043E \u0432\u0441\u0435\u0445 12. \u0422\u0430\u043A\u0436\u0435
+          \u0437\u0430\u0434\u0430\u0451\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+          \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F.
+          \u0422\u043E\u0432\u0430\u0440\u044B \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u044E\u0442\u0441\u044F
+          \u0434\u043B\u044F \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0441\u0442\u0432\u0430,
+          \u043F\u043E\u0442\u0440\u0435\u0431\u043B\u0435\u043D\u0438\u044F \u0438
+          \u0442\u043E\u0440\u0433\u043E\u0432\u043B\u0438."
       - Parameter: AvailableEquipmentMarketLevel
         Value: 6
-        Unit: уровень рынка
-        Details: Корпуса, оружие и оборудование уровней не выше уровня исследования.
+        Unit: "\u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0440\u044B\u043D\u043A\u0430"
+        Details: "\u041A\u043E\u0440\u043F\u0443\u0441\u0430, \u043E\u0440\u0443\u0436\u0438\u0435
+          \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u0435
+          \u0443\u0440\u043E\u0432\u043D\u0435\u0439 \u043D\u0435 \u0432\u044B\u0448\u0435
+          \u0443\u0440\u043E\u0432\u043D\u044F \u0438\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Расширение рынка: 9 товаров; Доступный уровень оборудования:
-        7 уровень рынка'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+        \u0440\u044B\u043D\u043A\u0430: 9 \u0442\u043E\u0432\u0430\u0440\u043E\u0432;
+        \u0414\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439 \u0443\u0440\u043E\u0432\u0435\u043D\u044C
+        \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F:
+        7 \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0440\u044B\u043D\u043A\u0430"
       Effects:
       - Parameter: AvailableTradeGoodsCount
         Value: 9
-        Unit: товаров
-        Details: На уровне 1 открыты 3 торговых товара; каждый следующий уровень добавляет
-          один, до всех 12. Также задаёт доступный уровень корпусов, оружия и оборудования.
-          Товары открываются для производства, потребления и торговли.
+        Unit: "\u0442\u043E\u0432\u0430\u0440\u043E\u0432"
+        Details: "\u041D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 1 \u043E\u0442\u043A\u0440\u044B\u0442\u044B
+          3 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0442\u043E\u0432\u0430\u0440\u0430;
+          \u043A\u0430\u0436\u0434\u044B\u0439 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442
+          \u043E\u0434\u0438\u043D, \u0434\u043E \u0432\u0441\u0435\u0445 12. \u0422\u0430\u043A\u0436\u0435
+          \u0437\u0430\u0434\u0430\u0451\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+          \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F.
+          \u0422\u043E\u0432\u0430\u0440\u044B \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u044E\u0442\u0441\u044F
+          \u0434\u043B\u044F \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0441\u0442\u0432\u0430,
+          \u043F\u043E\u0442\u0440\u0435\u0431\u043B\u0435\u043D\u0438\u044F \u0438
+          \u0442\u043E\u0440\u0433\u043E\u0432\u043B\u0438."
       - Parameter: AvailableEquipmentMarketLevel
         Value: 7
-        Unit: уровень рынка
-        Details: Корпуса, оружие и оборудование уровней не выше уровня исследования.
+        Unit: "\u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0440\u044B\u043D\u043A\u0430"
+        Details: "\u041A\u043E\u0440\u043F\u0443\u0441\u0430, \u043E\u0440\u0443\u0436\u0438\u0435
+          \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u0435
+          \u0443\u0440\u043E\u0432\u043D\u0435\u0439 \u043D\u0435 \u0432\u044B\u0448\u0435
+          \u0443\u0440\u043E\u0432\u043D\u044F \u0438\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Расширение рынка: 10 товаров; Доступный уровень оборудования:
-        8 уровень рынка'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+        \u0440\u044B\u043D\u043A\u0430: 10 \u0442\u043E\u0432\u0430\u0440\u043E\u0432;
+        \u0414\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439 \u0443\u0440\u043E\u0432\u0435\u043D\u044C
+        \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F:
+        8 \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0440\u044B\u043D\u043A\u0430"
       Effects:
       - Parameter: AvailableTradeGoodsCount
         Value: 10
-        Unit: товаров
-        Details: На уровне 1 открыты 3 торговых товара; каждый следующий уровень добавляет
-          один, до всех 12. Также задаёт доступный уровень корпусов, оружия и оборудования.
-          Товары открываются для производства, потребления и торговли.
+        Unit: "\u0442\u043E\u0432\u0430\u0440\u043E\u0432"
+        Details: "\u041D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 1 \u043E\u0442\u043A\u0440\u044B\u0442\u044B
+          3 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0442\u043E\u0432\u0430\u0440\u0430;
+          \u043A\u0430\u0436\u0434\u044B\u0439 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442
+          \u043E\u0434\u0438\u043D, \u0434\u043E \u0432\u0441\u0435\u0445 12. \u0422\u0430\u043A\u0436\u0435
+          \u0437\u0430\u0434\u0430\u0451\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+          \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F.
+          \u0422\u043E\u0432\u0430\u0440\u044B \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u044E\u0442\u0441\u044F
+          \u0434\u043B\u044F \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0441\u0442\u0432\u0430,
+          \u043F\u043E\u0442\u0440\u0435\u0431\u043B\u0435\u043D\u0438\u044F \u0438
+          \u0442\u043E\u0440\u0433\u043E\u0432\u043B\u0438."
       - Parameter: AvailableEquipmentMarketLevel
         Value: 8
-        Unit: уровень рынка
-        Details: Корпуса, оружие и оборудование уровней не выше уровня исследования.
+        Unit: "\u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0440\u044B\u043D\u043A\u0430"
+        Details: "\u041A\u043E\u0440\u043F\u0443\u0441\u0430, \u043E\u0440\u0443\u0436\u0438\u0435
+          \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u0435
+          \u0443\u0440\u043E\u0432\u043D\u0435\u0439 \u043D\u0435 \u0432\u044B\u0448\u0435
+          \u0443\u0440\u043E\u0432\u043D\u044F \u0438\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Расширение рынка: 11 товаров; Доступный уровень оборудования:
-        9 уровень рынка'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+        \u0440\u044B\u043D\u043A\u0430: 11 \u0442\u043E\u0432\u0430\u0440\u043E\u0432;
+        \u0414\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439 \u0443\u0440\u043E\u0432\u0435\u043D\u044C
+        \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F:
+        9 \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0440\u044B\u043D\u043A\u0430"
       Effects:
       - Parameter: AvailableTradeGoodsCount
         Value: 11
-        Unit: товаров
-        Details: На уровне 1 открыты 3 торговых товара; каждый следующий уровень добавляет
-          один, до всех 12. Также задаёт доступный уровень корпусов, оружия и оборудования.
-          Товары открываются для производства, потребления и торговли.
+        Unit: "\u0442\u043E\u0432\u0430\u0440\u043E\u0432"
+        Details: "\u041D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 1 \u043E\u0442\u043A\u0440\u044B\u0442\u044B
+          3 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0442\u043E\u0432\u0430\u0440\u0430;
+          \u043A\u0430\u0436\u0434\u044B\u0439 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442
+          \u043E\u0434\u0438\u043D, \u0434\u043E \u0432\u0441\u0435\u0445 12. \u0422\u0430\u043A\u0436\u0435
+          \u0437\u0430\u0434\u0430\u0451\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+          \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F.
+          \u0422\u043E\u0432\u0430\u0440\u044B \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u044E\u0442\u0441\u044F
+          \u0434\u043B\u044F \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0441\u0442\u0432\u0430,
+          \u043F\u043E\u0442\u0440\u0435\u0431\u043B\u0435\u043D\u0438\u044F \u0438
+          \u0442\u043E\u0440\u0433\u043E\u0432\u043B\u0438."
       - Parameter: AvailableEquipmentMarketLevel
         Value: 9
-        Unit: уровень рынка
-        Details: Корпуса, оружие и оборудование уровней не выше уровня исследования.
+        Unit: "\u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0440\u044B\u043D\u043A\u0430"
+        Details: "\u041A\u043E\u0440\u043F\u0443\u0441\u0430, \u043E\u0440\u0443\u0436\u0438\u0435
+          \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u0435
+          \u0443\u0440\u043E\u0432\u043D\u0435\u0439 \u043D\u0435 \u0432\u044B\u0448\u0435
+          \u0443\u0440\u043E\u0432\u043D\u044F \u0438\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Расширение рынка: 12 товаров; Доступный уровень оборудования:
-        10 уровень рынка'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+        \u0440\u044B\u043D\u043A\u0430: 12 \u0442\u043E\u0432\u0430\u0440\u043E\u0432;
+        \u0414\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439 \u0443\u0440\u043E\u0432\u0435\u043D\u044C
+        \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F:
+        10 \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0440\u044B\u043D\u043A\u0430"
       Effects:
       - Parameter: AvailableTradeGoodsCount
         Value: 12
-        Unit: товаров
-        Details: На уровне 1 открыты 3 торговых товара; каждый следующий уровень добавляет
-          один, до всех 12. Также задаёт доступный уровень корпусов, оружия и оборудования.
-          Товары открываются для производства, потребления и торговли.
+        Unit: "\u0442\u043E\u0432\u0430\u0440\u043E\u0432"
+        Details: "\u041D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 1 \u043E\u0442\u043A\u0440\u044B\u0442\u044B
+          3 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0442\u043E\u0432\u0430\u0440\u0430;
+          \u043A\u0430\u0436\u0434\u044B\u0439 \u0441\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442
+          \u043E\u0434\u0438\u043D, \u0434\u043E \u0432\u0441\u0435\u0445 12. \u0422\u0430\u043A\u0436\u0435
+          \u0437\u0430\u0434\u0430\u0451\u0442 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0439
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+          \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F.
+          \u0422\u043E\u0432\u0430\u0440\u044B \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u044E\u0442\u0441\u044F
+          \u0434\u043B\u044F \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0441\u0442\u0432\u0430,
+          \u043F\u043E\u0442\u0440\u0435\u0431\u043B\u0435\u043D\u0438\u044F \u0438
+          \u0442\u043E\u0440\u0433\u043E\u0432\u043B\u0438."
       - Parameter: AvailableEquipmentMarketLevel
         Value: 10
-        Unit: уровень рынка
-        Details: Корпуса, оружие и оборудование уровней не выше уровня исследования.
+        Unit: "\u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0440\u044B\u043D\u043A\u0430"
+        Details: "\u041A\u043E\u0440\u043F\u0443\u0441\u0430, \u043E\u0440\u0443\u0436\u0438\u0435
+          \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u0435
+          \u0443\u0440\u043E\u0432\u043D\u0435\u0439 \u043D\u0435 \u0432\u044B\u0448\u0435
+          \u0443\u0440\u043E\u0432\u043D\u044F \u0438\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
   - Upgrade: 101
-    Title: Межзвёздное снабжение
-    Description: Увеличивает базовую скорость пополнения товарных запасов рынков на
-      5% за уровень, до 50%. Не увеличивает предельный запас.
-    DesignNotes: ''
+    Title: "\u041C\u0435\u0436\u0437\u0432\u0451\u0437\u0434\u043D\u043E\u0435 \u0441\u043D\u0430\u0431\u0436\u0435\u043D\u0438\u0435"
+    Description: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+      \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C
+      \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F \u0442\u043E\u0432\u0430\u0440\u043D\u044B\u0445
+      \u0437\u0430\u043F\u0430\u0441\u043E\u0432 \u0440\u044B\u043D\u043A\u043E\u0432
+      \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E
+      50%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+      \u043F\u0440\u0435\u0434\u0435\u043B\u044C\u043D\u044B\u0439 \u0437\u0430\u043F\u0430\u0441."
+    DesignNotes: 
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -214,136 +588,420 @@ MonoBehaviour:
       Dependencies:
       - Upgrade: 25
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Межзвёздное снабжение: 5 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u041C\u0435\u0436\u0437\u0432\u0451\u0437\u0434\u043D\u043E\u0435
+        \u0441\u043D\u0430\u0431\u0436\u0435\u043D\u0438\u0435: 5 %"
       Effects:
       - Parameter: MarketSupplySpeedBonus
         Value: 5
-        Unit: "%"
-        Details: Увеличивает базовую скорость пополнения товарных запасов рынков на
-          5% за уровень, до 50%. Не увеличивает предельный запас.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C
+          \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F \u0442\u043E\u0432\u0430\u0440\u043D\u044B\u0445
+          \u0437\u0430\u043F\u0430\u0441\u043E\u0432 \u0440\u044B\u043D\u043A\u043E\u0432
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043F\u0440\u0435\u0434\u0435\u043B\u044C\u043D\u044B\u0439 \u0437\u0430\u043F\u0430\u0441."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.05
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 25
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Межзвёздное снабжение: 10 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u041C\u0435\u0436\u0437\u0432\u0451\u0437\u0434\u043D\u043E\u0435
+        \u0441\u043D\u0430\u0431\u0436\u0435\u043D\u0438\u0435: 10 %"
       Effects:
       - Parameter: MarketSupplySpeedBonus
         Value: 10
-        Unit: "%"
-        Details: Увеличивает базовую скорость пополнения товарных запасов рынков на
-          5% за уровень, до 50%. Не увеличивает предельный запас.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C
+          \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F \u0442\u043E\u0432\u0430\u0440\u043D\u044B\u0445
+          \u0437\u0430\u043F\u0430\u0441\u043E\u0432 \u0440\u044B\u043D\u043A\u043E\u0432
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043F\u0440\u0435\u0434\u0435\u043B\u044C\u043D\u044B\u0439 \u0437\u0430\u043F\u0430\u0441."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.1
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 2
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 25
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Межзвёздное снабжение: 15 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u041C\u0435\u0436\u0437\u0432\u0451\u0437\u0434\u043D\u043E\u0435
+        \u0441\u043D\u0430\u0431\u0436\u0435\u043D\u0438\u0435: 15 %"
       Effects:
       - Parameter: MarketSupplySpeedBonus
         Value: 15
-        Unit: "%"
-        Details: Увеличивает базовую скорость пополнения товарных запасов рынков на
-          5% за уровень, до 50%. Не увеличивает предельный запас.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C
+          \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F \u0442\u043E\u0432\u0430\u0440\u043D\u044B\u0445
+          \u0437\u0430\u043F\u0430\u0441\u043E\u0432 \u0440\u044B\u043D\u043A\u043E\u0432
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043F\u0440\u0435\u0434\u0435\u043B\u044C\u043D\u044B\u0439 \u0437\u0430\u043F\u0430\u0441."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.15
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 3
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 25
         RequiredLevel: 4
-      PaymentOptions: []
-      EffectDescription: 'Межзвёздное снабжение: 20 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u041C\u0435\u0436\u0437\u0432\u0451\u0437\u0434\u043D\u043E\u0435
+        \u0441\u043D\u0430\u0431\u0436\u0435\u043D\u0438\u0435: 20 %"
       Effects:
       - Parameter: MarketSupplySpeedBonus
         Value: 20
-        Unit: "%"
-        Details: Увеличивает базовую скорость пополнения товарных запасов рынков на
-          5% за уровень, до 50%. Не увеличивает предельный запас.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C
+          \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F \u0442\u043E\u0432\u0430\u0440\u043D\u044B\u0445
+          \u0437\u0430\u043F\u0430\u0441\u043E\u0432 \u0440\u044B\u043D\u043A\u043E\u0432
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043F\u0440\u0435\u0434\u0435\u043B\u044C\u043D\u044B\u0439 \u0437\u0430\u043F\u0430\u0441."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.2
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 4
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 25
         RequiredLevel: 5
-      PaymentOptions: []
-      EffectDescription: 'Межзвёздное снабжение: 25 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u041C\u0435\u0436\u0437\u0432\u0451\u0437\u0434\u043D\u043E\u0435
+        \u0441\u043D\u0430\u0431\u0436\u0435\u043D\u0438\u0435: 25 %"
       Effects:
       - Parameter: MarketSupplySpeedBonus
         Value: 25
-        Unit: "%"
-        Details: Увеличивает базовую скорость пополнения товарных запасов рынков на
-          5% за уровень, до 50%. Не увеличивает предельный запас.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C
+          \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F \u0442\u043E\u0432\u0430\u0440\u043D\u044B\u0445
+          \u0437\u0430\u043F\u0430\u0441\u043E\u0432 \u0440\u044B\u043D\u043A\u043E\u0432
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043F\u0440\u0435\u0434\u0435\u043B\u044C\u043D\u044B\u0439 \u0437\u0430\u043F\u0430\u0441."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.25
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 5
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 25
         RequiredLevel: 6
-      PaymentOptions: []
-      EffectDescription: 'Межзвёздное снабжение: 30 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u041C\u0435\u0436\u0437\u0432\u0451\u0437\u0434\u043D\u043E\u0435
+        \u0441\u043D\u0430\u0431\u0436\u0435\u043D\u0438\u0435: 30 %"
       Effects:
       - Parameter: MarketSupplySpeedBonus
         Value: 30
-        Unit: "%"
-        Details: Увеличивает базовую скорость пополнения товарных запасов рынков на
-          5% за уровень, до 50%. Не увеличивает предельный запас.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C
+          \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F \u0442\u043E\u0432\u0430\u0440\u043D\u044B\u0445
+          \u0437\u0430\u043F\u0430\u0441\u043E\u0432 \u0440\u044B\u043D\u043A\u043E\u0432
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043F\u0440\u0435\u0434\u0435\u043B\u044C\u043D\u044B\u0439 \u0437\u0430\u043F\u0430\u0441."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.3
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 6
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 25
         RequiredLevel: 7
-      PaymentOptions: []
-      EffectDescription: 'Межзвёздное снабжение: 35 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u041C\u0435\u0436\u0437\u0432\u0451\u0437\u0434\u043D\u043E\u0435
+        \u0441\u043D\u0430\u0431\u0436\u0435\u043D\u0438\u0435: 35 %"
       Effects:
       - Parameter: MarketSupplySpeedBonus
         Value: 35
-        Unit: "%"
-        Details: Увеличивает базовую скорость пополнения товарных запасов рынков на
-          5% за уровень, до 50%. Не увеличивает предельный запас.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C
+          \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F \u0442\u043E\u0432\u0430\u0440\u043D\u044B\u0445
+          \u0437\u0430\u043F\u0430\u0441\u043E\u0432 \u0440\u044B\u043D\u043A\u043E\u0432
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043F\u0440\u0435\u0434\u0435\u043B\u044C\u043D\u044B\u0439 \u0437\u0430\u043F\u0430\u0441."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.35
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 7
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 25
         RequiredLevel: 8
-      PaymentOptions: []
-      EffectDescription: 'Межзвёздное снабжение: 40 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u041C\u0435\u0436\u0437\u0432\u0451\u0437\u0434\u043D\u043E\u0435
+        \u0441\u043D\u0430\u0431\u0436\u0435\u043D\u0438\u0435: 40 %"
       Effects:
       - Parameter: MarketSupplySpeedBonus
         Value: 40
-        Unit: "%"
-        Details: Увеличивает базовую скорость пополнения товарных запасов рынков на
-          5% за уровень, до 50%. Не увеличивает предельный запас.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C
+          \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F \u0442\u043E\u0432\u0430\u0440\u043D\u044B\u0445
+          \u0437\u0430\u043F\u0430\u0441\u043E\u0432 \u0440\u044B\u043D\u043A\u043E\u0432
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043F\u0440\u0435\u0434\u0435\u043B\u044C\u043D\u044B\u0439 \u0437\u0430\u043F\u0430\u0441."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.4
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 8
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 25
         RequiredLevel: 9
-      PaymentOptions: []
-      EffectDescription: 'Межзвёздное снабжение: 45 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u041C\u0435\u0436\u0437\u0432\u0451\u0437\u0434\u043D\u043E\u0435
+        \u0441\u043D\u0430\u0431\u0436\u0435\u043D\u0438\u0435: 45 %"
       Effects:
       - Parameter: MarketSupplySpeedBonus
         Value: 45
-        Unit: "%"
-        Details: Увеличивает базовую скорость пополнения товарных запасов рынков на
-          5% за уровень, до 50%. Не увеличивает предельный запас.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C
+          \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F \u0442\u043E\u0432\u0430\u0440\u043D\u044B\u0445
+          \u0437\u0430\u043F\u0430\u0441\u043E\u0432 \u0440\u044B\u043D\u043A\u043E\u0432
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043F\u0440\u0435\u0434\u0435\u043B\u044C\u043D\u044B\u0439 \u0437\u0430\u043F\u0430\u0441."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.45
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 9
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 25
         RequiredLevel: 10
-      PaymentOptions: []
-      EffectDescription: 'Межзвёздное снабжение: 50 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u041C\u0435\u0436\u0437\u0432\u0451\u0437\u0434\u043D\u043E\u0435
+        \u0441\u043D\u0430\u0431\u0436\u0435\u043D\u0438\u0435: 50 %"
       Effects:
       - Parameter: MarketSupplySpeedBonus
         Value: 50
-        Unit: "%"
-        Details: Увеличивает базовую скорость пополнения товарных запасов рынков на
-          5% за уровень, до 50%. Не увеличивает предельный запас.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0441\u043A\u043E\u0440\u043E\u0441\u0442\u044C
+          \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u044F \u0442\u043E\u0432\u0430\u0440\u043D\u044B\u0445
+          \u0437\u0430\u043F\u0430\u0441\u043E\u0432 \u0440\u044B\u043D\u043A\u043E\u0432
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043F\u0440\u0435\u0434\u0435\u043B\u044C\u043D\u044B\u0439 \u0437\u0430\u043F\u0430\u0441."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.5
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 10
   - Upgrade: 102
-    Title: Складские резервы
-    Description: Добавляет по одной ячейке на каждом личном складе планет и станций
-      за каждые два уровня, до пяти ячеек.
-    DesignNotes: ''
+    Title: "\u0421\u043A\u043B\u0430\u0434\u0441\u043A\u0438\u0435 \u0440\u0435\u0437\u0435\u0440\u0432\u044B"
+    Description: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043F\u043E
+      \u043E\u0434\u043D\u043E\u0439 \u044F\u0447\u0435\u0439\u043A\u0435 \u043D\u0430
+      \u043A\u0430\u0436\u0434\u043E\u043C \u043B\u0438\u0447\u043D\u043E\u043C \u0441\u043A\u043B\u0430\u0434\u0435
+      \u043F\u043B\u0430\u043D\u0435\u0442 \u0438 \u0441\u0442\u0430\u043D\u0446\u0438\u0439
+      \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435 \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F,
+      \u0434\u043E \u043F\u044F\u0442\u0438 \u044F\u0447\u0435\u0435\u043A."
+    DesignNotes: 
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -352,118 +1010,405 @@ MonoBehaviour:
     - Level: 1
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Складские резервы: 0 ячеек'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0421\u043A\u043B\u0430\u0434\u0441\u043A\u0438\u0435
+        \u0440\u0435\u0437\u0435\u0440\u0432\u044B: 0 \u044F\u0447\u0435\u0435\u043A"
       Effects:
       - Parameter: PersonalWarehouseAdditionalSlots
         Value: 0
-        Unit: ячеек
-        Details: Добавляет по одной ячейке на каждом личном складе планет и станций
-          за каждые два уровня, до пяти ячеек.
+        Unit: "\u044F\u0447\u0435\u0435\u043A"
+        Details: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043F\u043E
+          \u043E\u0434\u043D\u043E\u0439 \u044F\u0447\u0435\u0439\u043A\u0435 \u043D\u0430
+          \u043A\u0430\u0436\u0434\u043E\u043C \u043B\u0438\u0447\u043D\u043E\u043C
+          \u0441\u043A\u043B\u0430\u0434\u0435 \u043F\u043B\u0430\u043D\u0435\u0442
+          \u0438 \u0441\u0442\u0430\u043D\u0446\u0438\u0439 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+          \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+          \u044F\u0447\u0435\u0435\u043A."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Складские резервы: 1 ячеек'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0421\u043A\u043B\u0430\u0434\u0441\u043A\u0438\u0435
+        \u0440\u0435\u0437\u0435\u0440\u0432\u044B: 1 \u044F\u0447\u0435\u0435\u043A"
       Effects:
       - Parameter: PersonalWarehouseAdditionalSlots
         Value: 1
-        Unit: ячеек
-        Details: Добавляет по одной ячейке на каждом личном складе планет и станций
-          за каждые два уровня, до пяти ячеек.
+        Unit: "\u044F\u0447\u0435\u0435\u043A"
+        Details: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043F\u043E
+          \u043E\u0434\u043D\u043E\u0439 \u044F\u0447\u0435\u0439\u043A\u0435 \u043D\u0430
+          \u043A\u0430\u0436\u0434\u043E\u043C \u043B\u0438\u0447\u043D\u043E\u043C
+          \u0441\u043A\u043B\u0430\u0434\u0435 \u043F\u043B\u0430\u043D\u0435\u0442
+          \u0438 \u0441\u0442\u0430\u043D\u0446\u0438\u0439 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+          \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+          \u044F\u0447\u0435\u0435\u043A."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Складские резервы: 1 ячеек'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u0421\u043A\u043B\u0430\u0434\u0441\u043A\u0438\u0435
+        \u0440\u0435\u0437\u0435\u0440\u0432\u044B: 1 \u044F\u0447\u0435\u0435\u043A"
       Effects:
       - Parameter: PersonalWarehouseAdditionalSlots
         Value: 1
-        Unit: ячеек
-        Details: Добавляет по одной ячейке на каждом личном складе планет и станций
-          за каждые два уровня, до пяти ячеек.
+        Unit: "\u044F\u0447\u0435\u0435\u043A"
+        Details: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043F\u043E
+          \u043E\u0434\u043D\u043E\u0439 \u044F\u0447\u0435\u0439\u043A\u0435 \u043D\u0430
+          \u043A\u0430\u0436\u0434\u043E\u043C \u043B\u0438\u0447\u043D\u043E\u043C
+          \u0441\u043A\u043B\u0430\u0434\u0435 \u043F\u043B\u0430\u043D\u0435\u0442
+          \u0438 \u0441\u0442\u0430\u043D\u0446\u0438\u0439 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+          \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+          \u044F\u0447\u0435\u0435\u043A."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Складские резервы: 2 ячеек'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u0421\u043A\u043B\u0430\u0434\u0441\u043A\u0438\u0435
+        \u0440\u0435\u0437\u0435\u0440\u0432\u044B: 2 \u044F\u0447\u0435\u0435\u043A"
       Effects:
       - Parameter: PersonalWarehouseAdditionalSlots
         Value: 2
-        Unit: ячеек
-        Details: Добавляет по одной ячейке на каждом личном складе планет и станций
-          за каждые два уровня, до пяти ячеек.
+        Unit: "\u044F\u0447\u0435\u0435\u043A"
+        Details: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043F\u043E
+          \u043E\u0434\u043D\u043E\u0439 \u044F\u0447\u0435\u0439\u043A\u0435 \u043D\u0430
+          \u043A\u0430\u0436\u0434\u043E\u043C \u043B\u0438\u0447\u043D\u043E\u043C
+          \u0441\u043A\u043B\u0430\u0434\u0435 \u043F\u043B\u0430\u043D\u0435\u0442
+          \u0438 \u0441\u0442\u0430\u043D\u0446\u0438\u0439 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+          \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+          \u044F\u0447\u0435\u0435\u043A."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Складские резервы: 2 ячеек'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u0421\u043A\u043B\u0430\u0434\u0441\u043A\u0438\u0435
+        \u0440\u0435\u0437\u0435\u0440\u0432\u044B: 2 \u044F\u0447\u0435\u0435\u043A"
       Effects:
       - Parameter: PersonalWarehouseAdditionalSlots
         Value: 2
-        Unit: ячеек
-        Details: Добавляет по одной ячейке на каждом личном складе планет и станций
-          за каждые два уровня, до пяти ячеек.
+        Unit: "\u044F\u0447\u0435\u0435\u043A"
+        Details: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043F\u043E
+          \u043E\u0434\u043D\u043E\u0439 \u044F\u0447\u0435\u0439\u043A\u0435 \u043D\u0430
+          \u043A\u0430\u0436\u0434\u043E\u043C \u043B\u0438\u0447\u043D\u043E\u043C
+          \u0441\u043A\u043B\u0430\u0434\u0435 \u043F\u043B\u0430\u043D\u0435\u0442
+          \u0438 \u0441\u0442\u0430\u043D\u0446\u0438\u0439 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+          \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+          \u044F\u0447\u0435\u0435\u043A."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Складские резервы: 3 ячеек'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u0421\u043A\u043B\u0430\u0434\u0441\u043A\u0438\u0435
+        \u0440\u0435\u0437\u0435\u0440\u0432\u044B: 3 \u044F\u0447\u0435\u0435\u043A"
       Effects:
       - Parameter: PersonalWarehouseAdditionalSlots
         Value: 3
-        Unit: ячеек
-        Details: Добавляет по одной ячейке на каждом личном складе планет и станций
-          за каждые два уровня, до пяти ячеек.
+        Unit: "\u044F\u0447\u0435\u0435\u043A"
+        Details: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043F\u043E
+          \u043E\u0434\u043D\u043E\u0439 \u044F\u0447\u0435\u0439\u043A\u0435 \u043D\u0430
+          \u043A\u0430\u0436\u0434\u043E\u043C \u043B\u0438\u0447\u043D\u043E\u043C
+          \u0441\u043A\u043B\u0430\u0434\u0435 \u043F\u043B\u0430\u043D\u0435\u0442
+          \u0438 \u0441\u0442\u0430\u043D\u0446\u0438\u0439 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+          \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+          \u044F\u0447\u0435\u0435\u043A."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Складские резервы: 3 ячеек'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u0421\u043A\u043B\u0430\u0434\u0441\u043A\u0438\u0435
+        \u0440\u0435\u0437\u0435\u0440\u0432\u044B: 3 \u044F\u0447\u0435\u0435\u043A"
       Effects:
       - Parameter: PersonalWarehouseAdditionalSlots
         Value: 3
-        Unit: ячеек
-        Details: Добавляет по одной ячейке на каждом личном складе планет и станций
-          за каждые два уровня, до пяти ячеек.
+        Unit: "\u044F\u0447\u0435\u0435\u043A"
+        Details: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043F\u043E
+          \u043E\u0434\u043D\u043E\u0439 \u044F\u0447\u0435\u0439\u043A\u0435 \u043D\u0430
+          \u043A\u0430\u0436\u0434\u043E\u043C \u043B\u0438\u0447\u043D\u043E\u043C
+          \u0441\u043A\u043B\u0430\u0434\u0435 \u043F\u043B\u0430\u043D\u0435\u0442
+          \u0438 \u0441\u0442\u0430\u043D\u0446\u0438\u0439 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+          \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+          \u044F\u0447\u0435\u0435\u043A."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Складские резервы: 4 ячеек'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u0421\u043A\u043B\u0430\u0434\u0441\u043A\u0438\u0435
+        \u0440\u0435\u0437\u0435\u0440\u0432\u044B: 4 \u044F\u0447\u0435\u0435\u043A"
       Effects:
       - Parameter: PersonalWarehouseAdditionalSlots
         Value: 4
-        Unit: ячеек
-        Details: Добавляет по одной ячейке на каждом личном складе планет и станций
-          за каждые два уровня, до пяти ячеек.
+        Unit: "\u044F\u0447\u0435\u0435\u043A"
+        Details: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043F\u043E
+          \u043E\u0434\u043D\u043E\u0439 \u044F\u0447\u0435\u0439\u043A\u0435 \u043D\u0430
+          \u043A\u0430\u0436\u0434\u043E\u043C \u043B\u0438\u0447\u043D\u043E\u043C
+          \u0441\u043A\u043B\u0430\u0434\u0435 \u043F\u043B\u0430\u043D\u0435\u0442
+          \u0438 \u0441\u0442\u0430\u043D\u0446\u0438\u0439 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+          \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+          \u044F\u0447\u0435\u0435\u043A."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Складские резервы: 4 ячеек'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u0421\u043A\u043B\u0430\u0434\u0441\u043A\u0438\u0435
+        \u0440\u0435\u0437\u0435\u0440\u0432\u044B: 4 \u044F\u0447\u0435\u0435\u043A"
       Effects:
       - Parameter: PersonalWarehouseAdditionalSlots
         Value: 4
-        Unit: ячеек
-        Details: Добавляет по одной ячейке на каждом личном складе планет и станций
-          за каждые два уровня, до пяти ячеек.
+        Unit: "\u044F\u0447\u0435\u0435\u043A"
+        Details: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043F\u043E
+          \u043E\u0434\u043D\u043E\u0439 \u044F\u0447\u0435\u0439\u043A\u0435 \u043D\u0430
+          \u043A\u0430\u0436\u0434\u043E\u043C \u043B\u0438\u0447\u043D\u043E\u043C
+          \u0441\u043A\u043B\u0430\u0434\u0435 \u043F\u043B\u0430\u043D\u0435\u0442
+          \u0438 \u0441\u0442\u0430\u043D\u0446\u0438\u0439 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+          \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+          \u044F\u0447\u0435\u0435\u043A."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Складские резервы: 5 ячеек'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u0421\u043A\u043B\u0430\u0434\u0441\u043A\u0438\u0435
+        \u0440\u0435\u0437\u0435\u0440\u0432\u044B: 5 \u044F\u0447\u0435\u0435\u043A"
       Effects:
       - Parameter: PersonalWarehouseAdditionalSlots
         Value: 5
-        Unit: ячеек
-        Details: Добавляет по одной ячейке на каждом личном складе планет и станций
-          за каждые два уровня, до пяти ячеек.
+        Unit: "\u044F\u0447\u0435\u0435\u043A"
+        Details: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043F\u043E
+          \u043E\u0434\u043D\u043E\u0439 \u044F\u0447\u0435\u0439\u043A\u0435 \u043D\u0430
+          \u043A\u0430\u0436\u0434\u043E\u043C \u043B\u0438\u0447\u043D\u043E\u043C
+          \u0441\u043A\u043B\u0430\u0434\u0435 \u043F\u043B\u0430\u043D\u0435\u0442
+          \u0438 \u0441\u0442\u0430\u043D\u0446\u0438\u0439 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+          \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+          \u044F\u0447\u0435\u0435\u043A."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
   - Upgrade: 103
-    Title: Торговая аналитика
-    Description: Открывает актуальную информацию о рынках ближайших планет без посещения.
-      На уровне 10 охват составляет 20% планет.
-    DesignNotes: Охват уровней 1–9, округление и определение ближайших планет не согласованы.
+    Title: "\u0422\u043E\u0440\u0433\u043E\u0432\u0430\u044F \u0430\u043D\u0430\u043B\u0438\u0442\u0438\u043A\u0430"
+    Description: "\u041E\u0442\u043A\u0440\u044B\u0432\u0430\u0435\u0442 \u0430\u043A\u0442\u0443\u0430\u043B\u044C\u043D\u0443\u044E
+      \u0438\u043D\u0444\u043E\u0440\u043C\u0430\u0446\u0438\u044E \u043E \u0440\u044B\u043D\u043A\u0430\u0445
+      \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0438\u0445 \u043F\u043B\u0430\u043D\u0435\u0442
+      \u0431\u0435\u0437 \u043F\u043E\u0441\u0435\u0449\u0435\u043D\u0438\u044F.
+      \u041D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10 \u043E\u0445\u0432\u0430\u0442
+      \u0441\u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u0442 20% \u043F\u043B\u0430\u043D\u0435\u0442."
+    DesignNotes: "\u041E\u0445\u0432\u0430\u0442 \u0443\u0440\u043E\u0432\u043D\u0435\u0439
+      1\u20139, \u043E\u043A\u0440\u0443\u0433\u043B\u0435\u043D\u0438\u0435 \u0438
+      \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435 \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0438\u0445
+      \u043F\u043B\u0430\u043D\u0435\u0442 \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u044B."
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -474,90 +1419,327 @@ MonoBehaviour:
       Dependencies:
       - Upgrade: 25
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 25
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 25
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 25
         RequiredLevel: 4
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 25
         RequiredLevel: 5
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 25
         RequiredLevel: 6
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 25
         RequiredLevel: 7
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 25
         RequiredLevel: 8
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 25
         RequiredLevel: 9
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 25
         RequiredLevel: 10
-      PaymentOptions: []
-      EffectDescription: 'Охват ближайших планет: 20 % планет'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u041E\u0445\u0432\u0430\u0442 \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0438\u0445
+        \u043F\u043B\u0430\u043D\u0435\u0442: 20 % \u043F\u043B\u0430\u043D\u0435\u0442"
       Effects:
       - Parameter: NearestPlanetInformationCoverage
         Value: 20
-        Unit: "% планет"
-        Details: Правила выбора и округления не согласованы.
+        Unit: "% \u043F\u043B\u0430\u043D\u0435\u0442"
+        Details: "\u041F\u0440\u0430\u0432\u0438\u043B\u0430 \u0432\u044B\u0431\u043E\u0440\u0430
+          \u0438 \u043E\u043A\u0440\u0443\u0433\u043B\u0435\u043D\u0438\u044F \u043D\u0435
+          \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u044B."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 25
+      ModeledDependencyLevel: 1
   - Upgrade: 104
-    Title: Топливное чудо
-    Description: Снижает базовую цену топлива на 5% за уровень, до 50%. Не снижает расход
-      топлива на перелёт.
-    DesignNotes: Округление стоимости и минимальная цена не согласованы.
+    Title: "\u0422\u043E\u043F\u043B\u0438\u0432\u043D\u043E\u0435 \u0447\u0443\u0434\u043E"
+    Description: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+      \u0446\u0435\u043D\u0443 \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430
+      5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%.
+      \u041D\u0435 \u0441\u043D\u0438\u0436\u0430\u0435\u0442 \u0440\u0430\u0441\u0445\u043E\u0434
+      \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430 \u043F\u0435\u0440\u0435\u043B\u0451\u0442."
+    DesignNotes: "\u041E\u043A\u0440\u0443\u0433\u043B\u0435\u043D\u0438\u0435 \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u0438
+      \u0438 \u043C\u0438\u043D\u0438\u043C\u0430\u043B\u044C\u043D\u0430\u044F \u0446\u0435\u043D\u0430
+      \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u044B."
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -568,136 +1750,402 @@ MonoBehaviour:
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Топливное чудо: 5 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0422\u043E\u043F\u043B\u0438\u0432\u043D\u043E\u0435
+        \u0447\u0443\u0434\u043E: 5 %"
       Effects:
       - Parameter: FuelPriceReduction
         Value: 5
-        Unit: "%"
-        Details: Снижает базовую цену топлива на 5% за уровень, до 50%. Не снижает расход
-          топлива на перелёт.
+        Unit: '%'
+        Details: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+          \u0446\u0435\u043D\u0443 \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430
+          5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E
+          50%. \u041D\u0435 \u0441\u043D\u0438\u0436\u0430\u0435\u0442 \u0440\u0430\u0441\u0445\u043E\u0434
+          \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430 \u043F\u0435\u0440\u0435\u043B\u0451\u0442."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.05
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Топливное чудо: 10 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0422\u043E\u043F\u043B\u0438\u0432\u043D\u043E\u0435
+        \u0447\u0443\u0434\u043E: 10 %"
       Effects:
       - Parameter: FuelPriceReduction
         Value: 10
-        Unit: "%"
-        Details: Снижает базовую цену топлива на 5% за уровень, до 50%. Не снижает расход
-          топлива на перелёт.
+        Unit: '%'
+        Details: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+          \u0446\u0435\u043D\u0443 \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430
+          5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E
+          50%. \u041D\u0435 \u0441\u043D\u0438\u0436\u0430\u0435\u0442 \u0440\u0430\u0441\u0445\u043E\u0434
+          \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430 \u043F\u0435\u0440\u0435\u043B\u0451\u0442."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.1
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Топливное чудо: 15 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u0422\u043E\u043F\u043B\u0438\u0432\u043D\u043E\u0435
+        \u0447\u0443\u0434\u043E: 15 %"
       Effects:
       - Parameter: FuelPriceReduction
         Value: 15
-        Unit: "%"
-        Details: Снижает базовую цену топлива на 5% за уровень, до 50%. Не снижает расход
-          топлива на перелёт.
+        Unit: '%'
+        Details: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+          \u0446\u0435\u043D\u0443 \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430
+          5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E
+          50%. \u041D\u0435 \u0441\u043D\u0438\u0436\u0430\u0435\u0442 \u0440\u0430\u0441\u0445\u043E\u0434
+          \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430 \u043F\u0435\u0440\u0435\u043B\u0451\u0442."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.15
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 4
-      PaymentOptions: []
-      EffectDescription: 'Топливное чудо: 20 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u0422\u043E\u043F\u043B\u0438\u0432\u043D\u043E\u0435
+        \u0447\u0443\u0434\u043E: 20 %"
       Effects:
       - Parameter: FuelPriceReduction
         Value: 20
-        Unit: "%"
-        Details: Снижает базовую цену топлива на 5% за уровень, до 50%. Не снижает расход
-          топлива на перелёт.
+        Unit: '%'
+        Details: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+          \u0446\u0435\u043D\u0443 \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430
+          5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E
+          50%. \u041D\u0435 \u0441\u043D\u0438\u0436\u0430\u0435\u0442 \u0440\u0430\u0441\u0445\u043E\u0434
+          \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430 \u043F\u0435\u0440\u0435\u043B\u0451\u0442."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.2
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 5
-      PaymentOptions: []
-      EffectDescription: 'Топливное чудо: 25 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u0422\u043E\u043F\u043B\u0438\u0432\u043D\u043E\u0435
+        \u0447\u0443\u0434\u043E: 25 %"
       Effects:
       - Parameter: FuelPriceReduction
         Value: 25
-        Unit: "%"
-        Details: Снижает базовую цену топлива на 5% за уровень, до 50%. Не снижает расход
-          топлива на перелёт.
+        Unit: '%'
+        Details: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+          \u0446\u0435\u043D\u0443 \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430
+          5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E
+          50%. \u041D\u0435 \u0441\u043D\u0438\u0436\u0430\u0435\u0442 \u0440\u0430\u0441\u0445\u043E\u0434
+          \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430 \u043F\u0435\u0440\u0435\u043B\u0451\u0442."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.25
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 6
-      PaymentOptions: []
-      EffectDescription: 'Топливное чудо: 30 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u0422\u043E\u043F\u043B\u0438\u0432\u043D\u043E\u0435
+        \u0447\u0443\u0434\u043E: 30 %"
       Effects:
       - Parameter: FuelPriceReduction
         Value: 30
-        Unit: "%"
-        Details: Снижает базовую цену топлива на 5% за уровень, до 50%. Не снижает расход
-          топлива на перелёт.
+        Unit: '%'
+        Details: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+          \u0446\u0435\u043D\u0443 \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430
+          5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E
+          50%. \u041D\u0435 \u0441\u043D\u0438\u0436\u0430\u0435\u0442 \u0440\u0430\u0441\u0445\u043E\u0434
+          \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430 \u043F\u0435\u0440\u0435\u043B\u0451\u0442."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.3
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 7
-      PaymentOptions: []
-      EffectDescription: 'Топливное чудо: 35 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u0422\u043E\u043F\u043B\u0438\u0432\u043D\u043E\u0435
+        \u0447\u0443\u0434\u043E: 35 %"
       Effects:
       - Parameter: FuelPriceReduction
         Value: 35
-        Unit: "%"
-        Details: Снижает базовую цену топлива на 5% за уровень, до 50%. Не снижает расход
-          топлива на перелёт.
+        Unit: '%'
+        Details: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+          \u0446\u0435\u043D\u0443 \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430
+          5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E
+          50%. \u041D\u0435 \u0441\u043D\u0438\u0436\u0430\u0435\u0442 \u0440\u0430\u0441\u0445\u043E\u0434
+          \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430 \u043F\u0435\u0440\u0435\u043B\u0451\u0442."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.35
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 8
-      PaymentOptions: []
-      EffectDescription: 'Топливное чудо: 40 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u0422\u043E\u043F\u043B\u0438\u0432\u043D\u043E\u0435
+        \u0447\u0443\u0434\u043E: 40 %"
       Effects:
       - Parameter: FuelPriceReduction
         Value: 40
-        Unit: "%"
-        Details: Снижает базовую цену топлива на 5% за уровень, до 50%. Не снижает расход
-          топлива на перелёт.
+        Unit: '%'
+        Details: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+          \u0446\u0435\u043D\u0443 \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430
+          5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E
+          50%. \u041D\u0435 \u0441\u043D\u0438\u0436\u0430\u0435\u0442 \u0440\u0430\u0441\u0445\u043E\u0434
+          \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430 \u043F\u0435\u0440\u0435\u043B\u0451\u0442."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.4
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 9
-      PaymentOptions: []
-      EffectDescription: 'Топливное чудо: 45 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u0422\u043E\u043F\u043B\u0438\u0432\u043D\u043E\u0435
+        \u0447\u0443\u0434\u043E: 45 %"
       Effects:
       - Parameter: FuelPriceReduction
         Value: 45
-        Unit: "%"
-        Details: Снижает базовую цену топлива на 5% за уровень, до 50%. Не снижает расход
-          топлива на перелёт.
+        Unit: '%'
+        Details: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+          \u0446\u0435\u043D\u0443 \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430
+          5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E
+          50%. \u041D\u0435 \u0441\u043D\u0438\u0436\u0430\u0435\u0442 \u0440\u0430\u0441\u0445\u043E\u0434
+          \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430 \u043F\u0435\u0440\u0435\u043B\u0451\u0442."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.45
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 10
-      PaymentOptions: []
-      EffectDescription: 'Топливное чудо: 50 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u0422\u043E\u043F\u043B\u0438\u0432\u043D\u043E\u0435
+        \u0447\u0443\u0434\u043E: 50 %"
       Effects:
       - Parameter: FuelPriceReduction
         Value: 50
-        Unit: "%"
-        Details: Снижает базовую цену топлива на 5% за уровень, до 50%. Не снижает расход
-          топлива на перелёт.
+        Unit: '%'
+        Details: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+          \u0446\u0435\u043D\u0443 \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430
+          5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E
+          50%. \u041D\u0435 \u0441\u043D\u0438\u0436\u0430\u0435\u0442 \u0440\u0430\u0441\u0445\u043E\u0434
+          \u0442\u043E\u043F\u043B\u0438\u0432\u0430 \u043D\u0430 \u043F\u0435\u0440\u0435\u043B\u0451\u0442."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.5
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
   - Upgrade: 105
-    Title: Ремонтное чудо
-    Description: Снижает базовую стоимость ремонта на 2% за уровень, до 20%. Не увеличивает
-      восстанавливаемую прочность.
-    DesignNotes: Округление стоимости и минимальная цена не согласованы.
+    Title: "\u0420\u0435\u043C\u043E\u043D\u0442\u043D\u043E\u0435 \u0447\u0443\u0434\u043E"
+    Description: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+      \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u0440\u0435\u043C\u043E\u043D\u0442\u0430
+      \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E
+      20%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+      \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u043C\u0443\u044E
+      \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C."
+    DesignNotes: "\u041E\u043A\u0440\u0443\u0433\u043B\u0435\u043D\u0438\u0435 \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u0438
+      \u0438 \u043C\u0438\u043D\u0438\u043C\u0430\u043B\u044C\u043D\u0430\u044F \u0446\u0435\u043D\u0430
+      \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u044B."
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -708,137 +2156,418 @@ MonoBehaviour:
       Dependencies:
       - Upgrade: 102
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Ремонтное чудо: 2 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0420\u0435\u043C\u043E\u043D\u0442\u043D\u043E\u0435
+        \u0447\u0443\u0434\u043E: 2 %"
       Effects:
       - Parameter: RepairPriceReduction
         Value: 2
-        Unit: "%"
-        Details: Снижает базовую стоимость ремонта на 2% за уровень, до 20%. Не увеличивает
-          восстанавливаемую прочность.
+        Unit: '%'
+        Details: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+          \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u0440\u0435\u043C\u043E\u043D\u0442\u0430
+          \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u043C\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.02
+      HasModeledDependency: 1
+      ModeledDependency: 102
+      ModeledDependencyLevel: 1
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 102
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Ремонтное чудо: 4 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0420\u0435\u043C\u043E\u043D\u0442\u043D\u043E\u0435
+        \u0447\u0443\u0434\u043E: 4 %"
       Effects:
       - Parameter: RepairPriceReduction
         Value: 4
-        Unit: "%"
-        Details: Снижает базовую стоимость ремонта на 2% за уровень, до 20%. Не увеличивает
-          восстанавливаемую прочность.
+        Unit: '%'
+        Details: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+          \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u0440\u0435\u043C\u043E\u043D\u0442\u0430
+          \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u043C\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.04
+      HasModeledDependency: 1
+      ModeledDependency: 102
+      ModeledDependencyLevel: 1
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 102
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Ремонтное чудо: 6 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u0420\u0435\u043C\u043E\u043D\u0442\u043D\u043E\u0435
+        \u0447\u0443\u0434\u043E: 6 %"
       Effects:
       - Parameter: RepairPriceReduction
         Value: 6
-        Unit: "%"
-        Details: Снижает базовую стоимость ремонта на 2% за уровень, до 20%. Не увеличивает
-          восстанавливаемую прочность.
+        Unit: '%'
+        Details: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+          \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u0440\u0435\u043C\u043E\u043D\u0442\u0430
+          \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u043C\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.06
+      HasModeledDependency: 1
+      ModeledDependency: 102
+      ModeledDependencyLevel: 1
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 102
         RequiredLevel: 4
-      PaymentOptions: []
-      EffectDescription: 'Ремонтное чудо: 8 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u0420\u0435\u043C\u043E\u043D\u0442\u043D\u043E\u0435
+        \u0447\u0443\u0434\u043E: 8 %"
       Effects:
       - Parameter: RepairPriceReduction
         Value: 8
-        Unit: "%"
-        Details: Снижает базовую стоимость ремонта на 2% за уровень, до 20%. Не увеличивает
-          восстанавливаемую прочность.
+        Unit: '%'
+        Details: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+          \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u0440\u0435\u043C\u043E\u043D\u0442\u0430
+          \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u043C\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.08
+      HasModeledDependency: 1
+      ModeledDependency: 102
+      ModeledDependencyLevel: 1
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 102
         RequiredLevel: 5
-      PaymentOptions: []
-      EffectDescription: 'Ремонтное чудо: 10 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u0420\u0435\u043C\u043E\u043D\u0442\u043D\u043E\u0435
+        \u0447\u0443\u0434\u043E: 10 %"
       Effects:
       - Parameter: RepairPriceReduction
         Value: 10
-        Unit: "%"
-        Details: Снижает базовую стоимость ремонта на 2% за уровень, до 20%. Не увеличивает
-          восстанавливаемую прочность.
+        Unit: '%'
+        Details: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+          \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u0440\u0435\u043C\u043E\u043D\u0442\u0430
+          \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u043C\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.1
+      HasModeledDependency: 1
+      ModeledDependency: 102
+      ModeledDependencyLevel: 1
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 102
         RequiredLevel: 6
-      PaymentOptions: []
-      EffectDescription: 'Ремонтное чудо: 12 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u0420\u0435\u043C\u043E\u043D\u0442\u043D\u043E\u0435
+        \u0447\u0443\u0434\u043E: 12 %"
       Effects:
       - Parameter: RepairPriceReduction
         Value: 12
-        Unit: "%"
-        Details: Снижает базовую стоимость ремонта на 2% за уровень, до 20%. Не увеличивает
-          восстанавливаемую прочность.
+        Unit: '%'
+        Details: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+          \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u0440\u0435\u043C\u043E\u043D\u0442\u0430
+          \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u043C\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.12
+      HasModeledDependency: 1
+      ModeledDependency: 102
+      ModeledDependencyLevel: 1
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 102
         RequiredLevel: 7
-      PaymentOptions: []
-      EffectDescription: 'Ремонтное чудо: 14 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u0420\u0435\u043C\u043E\u043D\u0442\u043D\u043E\u0435
+        \u0447\u0443\u0434\u043E: 14 %"
       Effects:
       - Parameter: RepairPriceReduction
         Value: 14
-        Unit: "%"
-        Details: Снижает базовую стоимость ремонта на 2% за уровень, до 20%. Не увеличивает
-          восстанавливаемую прочность.
+        Unit: '%'
+        Details: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+          \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u0440\u0435\u043C\u043E\u043D\u0442\u0430
+          \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u043C\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.14
+      HasModeledDependency: 1
+      ModeledDependency: 102
+      ModeledDependencyLevel: 1
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 102
         RequiredLevel: 8
-      PaymentOptions: []
-      EffectDescription: 'Ремонтное чудо: 16 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u0420\u0435\u043C\u043E\u043D\u0442\u043D\u043E\u0435
+        \u0447\u0443\u0434\u043E: 16 %"
       Effects:
       - Parameter: RepairPriceReduction
         Value: 16
-        Unit: "%"
-        Details: Снижает базовую стоимость ремонта на 2% за уровень, до 20%. Не увеличивает
-          восстанавливаемую прочность.
+        Unit: '%'
+        Details: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+          \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u0440\u0435\u043C\u043E\u043D\u0442\u0430
+          \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u043C\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.16
+      HasModeledDependency: 1
+      ModeledDependency: 102
+      ModeledDependencyLevel: 1
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 102
         RequiredLevel: 9
-      PaymentOptions: []
-      EffectDescription: 'Ремонтное чудо: 18 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u0420\u0435\u043C\u043E\u043D\u0442\u043D\u043E\u0435
+        \u0447\u0443\u0434\u043E: 18 %"
       Effects:
       - Parameter: RepairPriceReduction
         Value: 18
-        Unit: "%"
-        Details: Снижает базовую стоимость ремонта на 2% за уровень, до 20%. Не увеличивает
-          восстанавливаемую прочность.
+        Unit: '%'
+        Details: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+          \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u0440\u0435\u043C\u043E\u043D\u0442\u0430
+          \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u043C\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.18
+      HasModeledDependency: 1
+      ModeledDependency: 102
+      ModeledDependencyLevel: 1
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 102
         RequiredLevel: 10
-      PaymentOptions: []
-      EffectDescription: 'Ремонтное чудо: 20 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u0420\u0435\u043C\u043E\u043D\u0442\u043D\u043E\u0435
+        \u0447\u0443\u0434\u043E: 20 %"
       Effects:
       - Parameter: RepairPriceReduction
         Value: 20
-        Unit: "%"
-        Details: Снижает базовую стоимость ремонта на 2% за уровень, до 20%. Не увеличивает
-          восстанавливаемую прочность.
+        Unit: '%'
+        Details: "\u0421\u043D\u0438\u0436\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u0443\u044E
+          \u0441\u0442\u043E\u0438\u043C\u043E\u0441\u0442\u044C \u0440\u0435\u043C\u043E\u043D\u0442\u0430
+          \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%. \u041D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u043C\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.2
+      HasModeledDependency: 1
+      ModeledDependency: 102
+      ModeledDependencyLevel: 1
   - Upgrade: 106
-    Title: Обновление ассортимента
-    Description: Сокращает базовый интервал обновления предложений корпусов, оружия
-      и оборудования на 5% за уровень, до 50%. Не пополняет торговые товары и не меняет
-      уже купленные предметы или личные склады. Не вызывает мгновенную смену ассортимента.
-    DesignNotes: Правило применения новой длительности к уже идущему таймеру не согласовано.
+    Title: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430"
+    Description: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+      \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+      \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+      \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F
+      \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E
+      50%. \u041D\u0435 \u043F\u043E\u043F\u043E\u043B\u043D\u044F\u0435\u0442 \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0435
+      \u0442\u043E\u0432\u0430\u0440\u044B \u0438 \u043D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442
+      \u0443\u0436\u0435 \u043A\u0443\u043F\u043B\u0435\u043D\u043D\u044B\u0435 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u044B
+      \u0438\u043B\u0438 \u043B\u0438\u0447\u043D\u044B\u0435 \u0441\u043A\u043B\u0430\u0434\u044B.
+      \u041D\u0435 \u0432\u044B\u0437\u044B\u0432\u0430\u0435\u0442 \u043C\u0433\u043D\u043E\u0432\u0435\u043D\u043D\u0443\u044E
+      \u0441\u043C\u0435\u043D\u0443 \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430."
+    DesignNotes: "\u041F\u0440\u0430\u0432\u0438\u043B\u043E \u043F\u0440\u0438\u043C\u0435\u043D\u0435\u043D\u0438\u044F
+      \u043D\u043E\u0432\u043E\u0439 \u0434\u043B\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u0438
+      \u043A \u0443\u0436\u0435 \u0438\u0434\u0443\u0449\u0435\u043C\u0443 \u0442\u0430\u0439\u043C\u0435\u0440\u0443
+      \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E."
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -849,156 +2578,482 @@ MonoBehaviour:
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Обновление ассортимента: 5 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+        \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430:
+        5 %"
       Effects:
       - Parameter: EquipmentRefreshIntervalReduction
         Value: 5
-        Unit: "%"
-        Details: Сокращает базовый интервал обновления предложений корпусов, оружия
-          и оборудования на 5% за уровень, до 50%. Не пополняет торговые товары и не
-          меняет уже купленные предметы или личные склады. Не вызывает мгновенную смену
-          ассортимента.
+        Unit: '%'
+        Details: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+          \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+          \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u043F\u043E\u043F\u043E\u043B\u043D\u044F\u0435\u0442
+          \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0435 \u0442\u043E\u0432\u0430\u0440\u044B
+          \u0438 \u043D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0443\u0436\u0435
+          \u043A\u0443\u043F\u043B\u0435\u043D\u043D\u044B\u0435 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u044B
+          \u0438\u043B\u0438 \u043B\u0438\u0447\u043D\u044B\u0435 \u0441\u043A\u043B\u0430\u0434\u044B.
+          \u041D\u0435 \u0432\u044B\u0437\u044B\u0432\u0430\u0435\u0442 \u043C\u0433\u043D\u043E\u0432\u0435\u043D\u043D\u0443\u044E
+          \u0441\u043C\u0435\u043D\u0443 \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.05
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Обновление ассортимента: 10 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+        \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430:
+        10 %"
       Effects:
       - Parameter: EquipmentRefreshIntervalReduction
         Value: 10
-        Unit: "%"
-        Details: Сокращает базовый интервал обновления предложений корпусов, оружия
-          и оборудования на 5% за уровень, до 50%. Не пополняет торговые товары и не
-          меняет уже купленные предметы или личные склады. Не вызывает мгновенную смену
-          ассортимента.
+        Unit: '%'
+        Details: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+          \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+          \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u043F\u043E\u043F\u043E\u043B\u043D\u044F\u0435\u0442
+          \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0435 \u0442\u043E\u0432\u0430\u0440\u044B
+          \u0438 \u043D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0443\u0436\u0435
+          \u043A\u0443\u043F\u043B\u0435\u043D\u043D\u044B\u0435 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u044B
+          \u0438\u043B\u0438 \u043B\u0438\u0447\u043D\u044B\u0435 \u0441\u043A\u043B\u0430\u0434\u044B.
+          \u041D\u0435 \u0432\u044B\u0437\u044B\u0432\u0430\u0435\u0442 \u043C\u0433\u043D\u043E\u0432\u0435\u043D\u043D\u0443\u044E
+          \u0441\u043C\u0435\u043D\u0443 \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.1
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Обновление ассортимента: 15 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+        \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430:
+        15 %"
       Effects:
       - Parameter: EquipmentRefreshIntervalReduction
         Value: 15
-        Unit: "%"
-        Details: Сокращает базовый интервал обновления предложений корпусов, оружия
-          и оборудования на 5% за уровень, до 50%. Не пополняет торговые товары и не
-          меняет уже купленные предметы или личные склады. Не вызывает мгновенную смену
-          ассортимента.
+        Unit: '%'
+        Details: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+          \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+          \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u043F\u043E\u043F\u043E\u043B\u043D\u044F\u0435\u0442
+          \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0435 \u0442\u043E\u0432\u0430\u0440\u044B
+          \u0438 \u043D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0443\u0436\u0435
+          \u043A\u0443\u043F\u043B\u0435\u043D\u043D\u044B\u0435 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u044B
+          \u0438\u043B\u0438 \u043B\u0438\u0447\u043D\u044B\u0435 \u0441\u043A\u043B\u0430\u0434\u044B.
+          \u041D\u0435 \u0432\u044B\u0437\u044B\u0432\u0430\u0435\u0442 \u043C\u0433\u043D\u043E\u0432\u0435\u043D\u043D\u0443\u044E
+          \u0441\u043C\u0435\u043D\u0443 \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.15
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 4
-      PaymentOptions: []
-      EffectDescription: 'Обновление ассортимента: 20 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+        \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430:
+        20 %"
       Effects:
       - Parameter: EquipmentRefreshIntervalReduction
         Value: 20
-        Unit: "%"
-        Details: Сокращает базовый интервал обновления предложений корпусов, оружия
-          и оборудования на 5% за уровень, до 50%. Не пополняет торговые товары и не
-          меняет уже купленные предметы или личные склады. Не вызывает мгновенную смену
-          ассортимента.
+        Unit: '%'
+        Details: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+          \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+          \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u043F\u043E\u043F\u043E\u043B\u043D\u044F\u0435\u0442
+          \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0435 \u0442\u043E\u0432\u0430\u0440\u044B
+          \u0438 \u043D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0443\u0436\u0435
+          \u043A\u0443\u043F\u043B\u0435\u043D\u043D\u044B\u0435 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u044B
+          \u0438\u043B\u0438 \u043B\u0438\u0447\u043D\u044B\u0435 \u0441\u043A\u043B\u0430\u0434\u044B.
+          \u041D\u0435 \u0432\u044B\u0437\u044B\u0432\u0430\u0435\u0442 \u043C\u0433\u043D\u043E\u0432\u0435\u043D\u043D\u0443\u044E
+          \u0441\u043C\u0435\u043D\u0443 \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.2
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 5
-      PaymentOptions: []
-      EffectDescription: 'Обновление ассортимента: 25 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+        \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430:
+        25 %"
       Effects:
       - Parameter: EquipmentRefreshIntervalReduction
         Value: 25
-        Unit: "%"
-        Details: Сокращает базовый интервал обновления предложений корпусов, оружия
-          и оборудования на 5% за уровень, до 50%. Не пополняет торговые товары и не
-          меняет уже купленные предметы или личные склады. Не вызывает мгновенную смену
-          ассортимента.
+        Unit: '%'
+        Details: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+          \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+          \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u043F\u043E\u043F\u043E\u043B\u043D\u044F\u0435\u0442
+          \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0435 \u0442\u043E\u0432\u0430\u0440\u044B
+          \u0438 \u043D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0443\u0436\u0435
+          \u043A\u0443\u043F\u043B\u0435\u043D\u043D\u044B\u0435 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u044B
+          \u0438\u043B\u0438 \u043B\u0438\u0447\u043D\u044B\u0435 \u0441\u043A\u043B\u0430\u0434\u044B.
+          \u041D\u0435 \u0432\u044B\u0437\u044B\u0432\u0430\u0435\u0442 \u043C\u0433\u043D\u043E\u0432\u0435\u043D\u043D\u0443\u044E
+          \u0441\u043C\u0435\u043D\u0443 \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.25
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 6
-      PaymentOptions: []
-      EffectDescription: 'Обновление ассортимента: 30 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+        \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430:
+        30 %"
       Effects:
       - Parameter: EquipmentRefreshIntervalReduction
         Value: 30
-        Unit: "%"
-        Details: Сокращает базовый интервал обновления предложений корпусов, оружия
-          и оборудования на 5% за уровень, до 50%. Не пополняет торговые товары и не
-          меняет уже купленные предметы или личные склады. Не вызывает мгновенную смену
-          ассортимента.
+        Unit: '%'
+        Details: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+          \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+          \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u043F\u043E\u043F\u043E\u043B\u043D\u044F\u0435\u0442
+          \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0435 \u0442\u043E\u0432\u0430\u0440\u044B
+          \u0438 \u043D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0443\u0436\u0435
+          \u043A\u0443\u043F\u043B\u0435\u043D\u043D\u044B\u0435 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u044B
+          \u0438\u043B\u0438 \u043B\u0438\u0447\u043D\u044B\u0435 \u0441\u043A\u043B\u0430\u0434\u044B.
+          \u041D\u0435 \u0432\u044B\u0437\u044B\u0432\u0430\u0435\u0442 \u043C\u0433\u043D\u043E\u0432\u0435\u043D\u043D\u0443\u044E
+          \u0441\u043C\u0435\u043D\u0443 \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.3
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 7
-      PaymentOptions: []
-      EffectDescription: 'Обновление ассортимента: 35 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+        \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430:
+        35 %"
       Effects:
       - Parameter: EquipmentRefreshIntervalReduction
         Value: 35
-        Unit: "%"
-        Details: Сокращает базовый интервал обновления предложений корпусов, оружия
-          и оборудования на 5% за уровень, до 50%. Не пополняет торговые товары и не
-          меняет уже купленные предметы или личные склады. Не вызывает мгновенную смену
-          ассортимента.
+        Unit: '%'
+        Details: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+          \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+          \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u043F\u043E\u043F\u043E\u043B\u043D\u044F\u0435\u0442
+          \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0435 \u0442\u043E\u0432\u0430\u0440\u044B
+          \u0438 \u043D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0443\u0436\u0435
+          \u043A\u0443\u043F\u043B\u0435\u043D\u043D\u044B\u0435 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u044B
+          \u0438\u043B\u0438 \u043B\u0438\u0447\u043D\u044B\u0435 \u0441\u043A\u043B\u0430\u0434\u044B.
+          \u041D\u0435 \u0432\u044B\u0437\u044B\u0432\u0430\u0435\u0442 \u043C\u0433\u043D\u043E\u0432\u0435\u043D\u043D\u0443\u044E
+          \u0441\u043C\u0435\u043D\u0443 \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.35
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 8
-      PaymentOptions: []
-      EffectDescription: 'Обновление ассортимента: 40 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+        \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430:
+        40 %"
       Effects:
       - Parameter: EquipmentRefreshIntervalReduction
         Value: 40
-        Unit: "%"
-        Details: Сокращает базовый интервал обновления предложений корпусов, оружия
-          и оборудования на 5% за уровень, до 50%. Не пополняет торговые товары и не
-          меняет уже купленные предметы или личные склады. Не вызывает мгновенную смену
-          ассортимента.
+        Unit: '%'
+        Details: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+          \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+          \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u043F\u043E\u043F\u043E\u043B\u043D\u044F\u0435\u0442
+          \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0435 \u0442\u043E\u0432\u0430\u0440\u044B
+          \u0438 \u043D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0443\u0436\u0435
+          \u043A\u0443\u043F\u043B\u0435\u043D\u043D\u044B\u0435 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u044B
+          \u0438\u043B\u0438 \u043B\u0438\u0447\u043D\u044B\u0435 \u0441\u043A\u043B\u0430\u0434\u044B.
+          \u041D\u0435 \u0432\u044B\u0437\u044B\u0432\u0430\u0435\u0442 \u043C\u0433\u043D\u043E\u0432\u0435\u043D\u043D\u0443\u044E
+          \u0441\u043C\u0435\u043D\u0443 \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.4
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 9
-      PaymentOptions: []
-      EffectDescription: 'Обновление ассортимента: 45 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+        \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430:
+        45 %"
       Effects:
       - Parameter: EquipmentRefreshIntervalReduction
         Value: 45
-        Unit: "%"
-        Details: Сокращает базовый интервал обновления предложений корпусов, оружия
-          и оборудования на 5% за уровень, до 50%. Не пополняет торговые товары и не
-          меняет уже купленные предметы или личные склады. Не вызывает мгновенную смену
-          ассортимента.
+        Unit: '%'
+        Details: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+          \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+          \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u043F\u043E\u043F\u043E\u043B\u043D\u044F\u0435\u0442
+          \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0435 \u0442\u043E\u0432\u0430\u0440\u044B
+          \u0438 \u043D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0443\u0436\u0435
+          \u043A\u0443\u043F\u043B\u0435\u043D\u043D\u044B\u0435 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u044B
+          \u0438\u043B\u0438 \u043B\u0438\u0447\u043D\u044B\u0435 \u0441\u043A\u043B\u0430\u0434\u044B.
+          \u041D\u0435 \u0432\u044B\u0437\u044B\u0432\u0430\u0435\u0442 \u043C\u0433\u043D\u043E\u0432\u0435\u043D\u043D\u0443\u044E
+          \u0441\u043C\u0435\u043D\u0443 \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.45
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 10
-      PaymentOptions: []
-      EffectDescription: 'Обновление ассортимента: 50 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+        \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430:
+        50 %"
       Effects:
       - Parameter: EquipmentRefreshIntervalReduction
         Value: 50
-        Unit: "%"
-        Details: Сокращает базовый интервал обновления предложений корпусов, оружия
-          и оборудования на 5% за уровень, до 50%. Не пополняет торговые товары и не
-          меняет уже купленные предметы или личные склады. Не вызывает мгновенную смену
-          ассортимента.
+        Unit: '%'
+        Details: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+          \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+          \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u043F\u043E\u043F\u043E\u043B\u043D\u044F\u0435\u0442
+          \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0435 \u0442\u043E\u0432\u0430\u0440\u044B
+          \u0438 \u043D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0443\u0436\u0435
+          \u043A\u0443\u043F\u043B\u0435\u043D\u043D\u044B\u0435 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u044B
+          \u0438\u043B\u0438 \u043B\u0438\u0447\u043D\u044B\u0435 \u0441\u043A\u043B\u0430\u0434\u044B.
+          \u041D\u0435 \u0432\u044B\u0437\u044B\u0432\u0430\u0435\u0442 \u043C\u0433\u043D\u043E\u0432\u0435\u043D\u043D\u0443\u044E
+          \u0441\u043C\u0435\u043D\u0443 \u0430\u0441\u0441\u043E\u0440\u0442\u0438\u043C\u0435\u043D\u0442\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.5
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
   - Upgrade: 107
-    Title: Рыночные резервы
-    Description: Увеличивает максимальное количество торговых товаров в запасах рынка
-      на 5% за уровень, до 50%. Не ускоряет пополнение.
-    DesignNotes: Правило округления запасов до целых единиц не согласовано.
+    Title: "\u0420\u044B\u043D\u043E\u0447\u043D\u044B\u0435 \u0440\u0435\u0437\u0435\u0440\u0432\u044B"
+    Description: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+      \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0435 \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E
+      \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445 \u0442\u043E\u0432\u0430\u0440\u043E\u0432
+      \u0432 \u0437\u0430\u043F\u0430\u0441\u0430\u0445 \u0440\u044B\u043D\u043A\u0430
+      \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E
+      50%. \u041D\u0435 \u0443\u0441\u043A\u043E\u0440\u044F\u0435\u0442 \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435."
+    DesignNotes: "\u041F\u0440\u0430\u0432\u0438\u043B\u043E \u043E\u043A\u0440\u0443\u0433\u043B\u0435\u043D\u0438\u044F
+      \u0437\u0430\u043F\u0430\u0441\u043E\u0432 \u0434\u043E \u0446\u0435\u043B\u044B\u0445
+      \u0435\u0434\u0438\u043D\u0438\u0446 \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E."
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -1009,137 +3064,425 @@ MonoBehaviour:
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Рыночные резервы: 5 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0420\u044B\u043D\u043E\u0447\u043D\u044B\u0435 \u0440\u0435\u0437\u0435\u0440\u0432\u044B:
+        5 %"
       Effects:
       - Parameter: MarketStockCapacityBonus
         Value: 5
-        Unit: "%"
-        Details: Увеличивает максимальное количество торговых товаров в запасах рынка
-          на 5% за уровень, до 50%. Не ускоряет пополнение.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0435
+          \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445
+          \u0442\u043E\u0432\u0430\u0440\u043E\u0432 \u0432 \u0437\u0430\u043F\u0430\u0441\u0430\u0445
+          \u0440\u044B\u043D\u043A\u0430 \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u0443\u0441\u043A\u043E\u0440\u044F\u0435\u0442
+          \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.05
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Рыночные резервы: 10 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0420\u044B\u043D\u043E\u0447\u043D\u044B\u0435 \u0440\u0435\u0437\u0435\u0440\u0432\u044B:
+        10 %"
       Effects:
       - Parameter: MarketStockCapacityBonus
         Value: 10
-        Unit: "%"
-        Details: Увеличивает максимальное количество торговых товаров в запасах рынка
-          на 5% за уровень, до 50%. Не ускоряет пополнение.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0435
+          \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445
+          \u0442\u043E\u0432\u0430\u0440\u043E\u0432 \u0432 \u0437\u0430\u043F\u0430\u0441\u0430\u0445
+          \u0440\u044B\u043D\u043A\u0430 \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u0443\u0441\u043A\u043E\u0440\u044F\u0435\u0442
+          \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.1
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Рыночные резервы: 15 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u0420\u044B\u043D\u043E\u0447\u043D\u044B\u0435 \u0440\u0435\u0437\u0435\u0440\u0432\u044B:
+        15 %"
       Effects:
       - Parameter: MarketStockCapacityBonus
         Value: 15
-        Unit: "%"
-        Details: Увеличивает максимальное количество торговых товаров в запасах рынка
-          на 5% за уровень, до 50%. Не ускоряет пополнение.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0435
+          \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445
+          \u0442\u043E\u0432\u0430\u0440\u043E\u0432 \u0432 \u0437\u0430\u043F\u0430\u0441\u0430\u0445
+          \u0440\u044B\u043D\u043A\u0430 \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u0443\u0441\u043A\u043E\u0440\u044F\u0435\u0442
+          \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.15
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 4
-      PaymentOptions: []
-      EffectDescription: 'Рыночные резервы: 20 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u0420\u044B\u043D\u043E\u0447\u043D\u044B\u0435 \u0440\u0435\u0437\u0435\u0440\u0432\u044B:
+        20 %"
       Effects:
       - Parameter: MarketStockCapacityBonus
         Value: 20
-        Unit: "%"
-        Details: Увеличивает максимальное количество торговых товаров в запасах рынка
-          на 5% за уровень, до 50%. Не ускоряет пополнение.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0435
+          \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445
+          \u0442\u043E\u0432\u0430\u0440\u043E\u0432 \u0432 \u0437\u0430\u043F\u0430\u0441\u0430\u0445
+          \u0440\u044B\u043D\u043A\u0430 \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u0443\u0441\u043A\u043E\u0440\u044F\u0435\u0442
+          \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.2
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 5
-      PaymentOptions: []
-      EffectDescription: 'Рыночные резервы: 25 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u0420\u044B\u043D\u043E\u0447\u043D\u044B\u0435 \u0440\u0435\u0437\u0435\u0440\u0432\u044B:
+        25 %"
       Effects:
       - Parameter: MarketStockCapacityBonus
         Value: 25
-        Unit: "%"
-        Details: Увеличивает максимальное количество торговых товаров в запасах рынка
-          на 5% за уровень, до 50%. Не ускоряет пополнение.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0435
+          \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445
+          \u0442\u043E\u0432\u0430\u0440\u043E\u0432 \u0432 \u0437\u0430\u043F\u0430\u0441\u0430\u0445
+          \u0440\u044B\u043D\u043A\u0430 \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u0443\u0441\u043A\u043E\u0440\u044F\u0435\u0442
+          \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.25
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 6
-      PaymentOptions: []
-      EffectDescription: 'Рыночные резервы: 30 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u0420\u044B\u043D\u043E\u0447\u043D\u044B\u0435 \u0440\u0435\u0437\u0435\u0440\u0432\u044B:
+        30 %"
       Effects:
       - Parameter: MarketStockCapacityBonus
         Value: 30
-        Unit: "%"
-        Details: Увеличивает максимальное количество торговых товаров в запасах рынка
-          на 5% за уровень, до 50%. Не ускоряет пополнение.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0435
+          \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445
+          \u0442\u043E\u0432\u0430\u0440\u043E\u0432 \u0432 \u0437\u0430\u043F\u0430\u0441\u0430\u0445
+          \u0440\u044B\u043D\u043A\u0430 \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u0443\u0441\u043A\u043E\u0440\u044F\u0435\u0442
+          \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.3
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 7
-      PaymentOptions: []
-      EffectDescription: 'Рыночные резервы: 35 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u0420\u044B\u043D\u043E\u0447\u043D\u044B\u0435 \u0440\u0435\u0437\u0435\u0440\u0432\u044B:
+        35 %"
       Effects:
       - Parameter: MarketStockCapacityBonus
         Value: 35
-        Unit: "%"
-        Details: Увеличивает максимальное количество торговых товаров в запасах рынка
-          на 5% за уровень, до 50%. Не ускоряет пополнение.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0435
+          \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445
+          \u0442\u043E\u0432\u0430\u0440\u043E\u0432 \u0432 \u0437\u0430\u043F\u0430\u0441\u0430\u0445
+          \u0440\u044B\u043D\u043A\u0430 \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u0443\u0441\u043A\u043E\u0440\u044F\u0435\u0442
+          \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.35
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 8
-      PaymentOptions: []
-      EffectDescription: 'Рыночные резервы: 40 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u0420\u044B\u043D\u043E\u0447\u043D\u044B\u0435 \u0440\u0435\u0437\u0435\u0440\u0432\u044B:
+        40 %"
       Effects:
       - Parameter: MarketStockCapacityBonus
         Value: 40
-        Unit: "%"
-        Details: Увеличивает максимальное количество торговых товаров в запасах рынка
-          на 5% за уровень, до 50%. Не ускоряет пополнение.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0435
+          \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445
+          \u0442\u043E\u0432\u0430\u0440\u043E\u0432 \u0432 \u0437\u0430\u043F\u0430\u0441\u0430\u0445
+          \u0440\u044B\u043D\u043A\u0430 \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u0443\u0441\u043A\u043E\u0440\u044F\u0435\u0442
+          \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.4
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 9
-      PaymentOptions: []
-      EffectDescription: 'Рыночные резервы: 45 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u0420\u044B\u043D\u043E\u0447\u043D\u044B\u0435 \u0440\u0435\u0437\u0435\u0440\u0432\u044B:
+        45 %"
       Effects:
       - Parameter: MarketStockCapacityBonus
         Value: 45
-        Unit: "%"
-        Details: Увеличивает максимальное количество торговых товаров в запасах рынка
-          на 5% за уровень, до 50%. Не ускоряет пополнение.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0435
+          \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445
+          \u0442\u043E\u0432\u0430\u0440\u043E\u0432 \u0432 \u0437\u0430\u043F\u0430\u0441\u0430\u0445
+          \u0440\u044B\u043D\u043A\u0430 \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u0443\u0441\u043A\u043E\u0440\u044F\u0435\u0442
+          \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.45
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 101
         RequiredLevel: 10
-      PaymentOptions: []
-      EffectDescription: 'Рыночные резервы: 50 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u0420\u044B\u043D\u043E\u0447\u043D\u044B\u0435 \u0440\u0435\u0437\u0435\u0440\u0432\u044B:
+        50 %"
       Effects:
       - Parameter: MarketStockCapacityBonus
         Value: 50
-        Unit: "%"
-        Details: Увеличивает максимальное количество торговых товаров в запасах рынка
-          на 5% за уровень, до 50%. Не ускоряет пополнение.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u043E\u0435
+          \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u0442\u043E\u0440\u0433\u043E\u0432\u044B\u0445
+          \u0442\u043E\u0432\u0430\u0440\u043E\u0432 \u0432 \u0437\u0430\u043F\u0430\u0441\u0430\u0445
+          \u0440\u044B\u043D\u043A\u0430 \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%. \u041D\u0435 \u0443\u0441\u043A\u043E\u0440\u044F\u0435\u0442
+          \u043F\u043E\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0435."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.5
+      HasModeledDependency: 1
+      ModeledDependency: 101
+      ModeledDependencyLevel: 1
   - Upgrade: 108
-    Title: Особые предложения
-    Description: Повышает веса более высоких доступных уровней корпусов, оружия и оборудования.
-      Не открывает недоступные уровни, не даёт скидку и не увеличивает количество карточек.
-    DesignNotes: Формула перераспределения весов, пределы усиления и базовые веса не
-      согласованы.
+    Title: "\u041E\u0441\u043E\u0431\u044B\u0435 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F"
+    Description: "\u041F\u043E\u0432\u044B\u0448\u0430\u0435\u0442 \u0432\u0435\u0441\u0430
+      \u0431\u043E\u043B\u0435\u0435 \u0432\u044B\u0441\u043E\u043A\u0438\u0445 \u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0445
+      \u0443\u0440\u043E\u0432\u043D\u0435\u0439 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432,
+      \u043E\u0440\u0443\u0436\u0438\u044F \u0438 \u043E\u0431\u043E\u0440\u0443\u0434\u043E\u0432\u0430\u043D\u0438\u044F.
+      \u041D\u0435 \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u0435\u0442 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u044B\u0435
+      \u0443\u0440\u043E\u0432\u043D\u0438, \u043D\u0435 \u0434\u0430\u0451\u0442
+      \u0441\u043A\u0438\u0434\u043A\u0443 \u0438 \u043D\u0435 \u0443\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+      \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u043A\u0430\u0440\u0442\u043E\u0447\u0435\u043A."
+    DesignNotes: "\u0424\u043E\u0440\u043C\u0443\u043B\u0430 \u043F\u0435\u0440\u0435\u0440\u0430\u0441\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u044F
+      \u0432\u0435\u0441\u043E\u0432, \u043F\u0440\u0435\u0434\u0435\u043B\u044B
+      \u0443\u0441\u0438\u043B\u0435\u043D\u0438\u044F \u0438 \u0431\u0430\u0437\u043E\u0432\u044B\u0435
+      \u0432\u0435\u0441\u0430 \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u044B."
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -1150,78 +3493,308 @@ MonoBehaviour:
       Dependencies:
       - Upgrade: 106
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.05
+      HasModeledDependency: 1
+      ModeledDependency: 106
+      ModeledDependencyLevel: 1
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 106
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.1
+      HasModeledDependency: 1
+      ModeledDependency: 106
+      ModeledDependencyLevel: 1
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 106
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.15
+      HasModeledDependency: 1
+      ModeledDependency: 106
+      ModeledDependencyLevel: 1
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 106
         RequiredLevel: 4
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.2
+      HasModeledDependency: 1
+      ModeledDependency: 106
+      ModeledDependencyLevel: 1
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 106
         RequiredLevel: 5
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.25
+      HasModeledDependency: 1
+      ModeledDependency: 106
+      ModeledDependencyLevel: 1
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 106
         RequiredLevel: 6
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.3
+      HasModeledDependency: 1
+      ModeledDependency: 106
+      ModeledDependencyLevel: 1
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 106
         RequiredLevel: 7
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.35
+      HasModeledDependency: 1
+      ModeledDependency: 106
+      ModeledDependencyLevel: 1
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 106
         RequiredLevel: 8
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.4
+      HasModeledDependency: 1
+      ModeledDependency: 106
+      ModeledDependencyLevel: 1
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 106
         RequiredLevel: 9
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.45
+      HasModeledDependency: 1
+      ModeledDependency: 106
+      ModeledDependencyLevel: 1
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 106
         RequiredLevel: 10
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.5
+      HasModeledDependency: 1
+      ModeledDependency: 106
+      ModeledDependencyLevel: 1

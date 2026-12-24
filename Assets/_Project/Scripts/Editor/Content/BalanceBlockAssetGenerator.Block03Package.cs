@@ -1,130 +1,261 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using UnityEditor;
-using UnityEngine;
 
 public static partial class BalanceBlockAssetGenerator
 {
-    const string Block03DryKey = "SF.Balance.Block03.v100.Package";
-    const string Block03PackageId = "block03_war_balance_01";
-    const string Block03PackagePath = Root + "Combat/" + Block03PackageId + ".asset";
+    const string Block03DryKey = "SF.Balance.Block03.Runtime.v1";
 
-    static void ProcessBlock03Package(Operation operation, Book book, Dictionary<BaseConfig, Row[]> rows,
-        IReadOnlyDictionary<string, EnemyConfig> enemies, Dictionary<string, string> snapshot,
+    static void ApplyBlock03Model(Operation operation, Book book, Dictionary<BaseConfig, Row[]> rows,
+        IReadOnlyDictionary<string, EnemyConfig> enemies, Dictionary<string, string> protectedFiles,
         string source, string systemsSource, string head, string sourceHash, string systemsHash, Report report)
     {
-        var draft = ScriptableObject.CreateInstance<Block03WarBalanceConfig>();
+        var sources = new Dictionary<string, string> { [source] = sourceHash, [systemsSource] = systemsHash };
+        var targets = new Dictionary<string, string>(StringComparer.Ordinal);
+        var plans = new List<Plan>();
+        if (operation == Operation.Block03_DryRun)
+            EditorPrefs.DeleteKey(Block03DryKey);
+
+        var compositions = book.Read(Block03ExactGroupsSheet)
+            .GroupBy(row => row.Int("L галактики")).ToDictionary(tier => tier.Key,
+                tier => tier.GroupBy(row => row.Int("Общий N")).OrderBy(size => size.Key)
+                    .Select(size => size.ToDictionary(row => row.Int("L врага"), row => row.Int("Точное число")))
+                    .ToArray());
+
         try
         {
-            PrepareBlock03Draft(draft, book, rows, enemies, sourceHash, systemsHash);
-            foreach (var enemy in draft.InvasionGroups.SelectMany(group => group.Rows).Select(row => row.Enemy).Distinct())
+            foreach (var pair in rows)
+            {
+                string operationInBook = pair.Value[0].Need("action").Split(';')[0];
+                if (operationInBook == "KEEP_EXISTING")
+                    continue;
+
+                string path = AssetDatabase.GetAssetPath(pair.Key);
+                targets.Add(path, protectedFiles[path]);
+                targets.Add(path + ".meta", protectedFiles[path + ".meta"]);
+                protectedFiles.Remove(path);
+                protectedFiles.Remove(path + ".meta");
+
+                string field = pair.Key is InvasionScheduleConfig ? "alliedSystemCountEntries" :
+                    pair.Key is StationTypeConfig ? nameof(StationTypeConfig.Levels) : "levelEntries";
+                var plan = new Plan
+                {
+                    Asset = pair.Key, Id = pair.Key.Id, Path = path, SO = new SerializedObject(pair.Key),
+                    BindingFields = pair.Key is InvasionScheduleConfig
+                        ? new[] { field, "minimumCaptureDelayTicks" }
+                        : new[] { field },
+                    PrepareBinding = (entry, output) =>
+                    {
+                        var property = Prop(entry.SO, field);
+                        switch (entry.Asset)
+                        {
+                            case InvasionScheduleConfig:
+                                PrepareBlock03Schedule(entry, property, pair.Value, output);
+                                break;
+                            case StationTypeConfig:
+                                PrepareBlock03Health(entry, property, pair.Value, output);
+                                break;
+                            case EnemySpawnRuleConfig:
+                                PrepareBlock03Garrison(entry, property, pair.Value, enemies, output);
+                                break;
+                            case EnemyInvasionGroupSpawnRuleConfig:
+                                PrepareBlock03Groups(entry, property, pair.Value, compositions, enemies, output);
+                                break;
+                        }
+                    }
+                };
+                plans.Add(plan);
+                Prepare(plan, null, report);
+            }
+
+            foreach (var enemy in rows.Where(pair => pair.Key is EnemyInvasionGroupSpawnRuleConfig || pair.Key is EnemySpawnRuleConfig)
+                .SelectMany(pair => pair.Value).Select(row => enemies[row.Need("EnemyConfigID")]).Distinct())
             {
                 string path = AssetDatabase.GetAssetPath(enemy);
                 LoadBalanceAsset<EnemyConfig>(path, enemy.Id);
-                Capture(path, snapshot);
+                Capture(path, protectedFiles);
             }
 
-            ManageGeneratedPackage(draft, "Block03", Block03PackagePath, Block03DryKey,
-                operation == Operation.Block03_DryRun, operation == Operation.Block03_Validate, head,
-                new Dictionary<string, string>(StringComparer.Ordinal) { [source] = sourceHash, [systemsSource] = systemsHash },
-                snapshot, report);
+            report.Held = rows.Keys.Count - plans.Count - 1;
+            var geography = book.Read("04 Правила войны").Single(row => row.Need("ID") == "B03-01");
+            if (geography.Need("Статус") != "Согласовано" ||
+                !geography.Need("Правило").StartsWith("Первый сектор (5 систем) всегда безопасен;", StringComparison.Ordinal))
+                throw new InvalidDataException(geography.Context + ": изменилось правило безопасности первого сектора.");
+            var galaxy = (GalaxyConfig)ProductiveRuntimeTarget(3, protectedFiles);
+            if (!galaxy.Sectors.Select(sector => sector.Order).OrderBy(order => order).SequenceEqual(Enumerable.Range(1, 10)))
+                throw new InvalidDataException("Блок 03: ожидаются сектора 1–10.");
+            foreach (var sector in galaxy.Sectors)
+            {
+                string path = AssetDatabase.GetAssetPath(sector);
+                LoadBalanceAsset<SectorConfig>(path, sector.Id);
+                Capture(path, targets);
+                var plan = new Plan
+                {
+                    Asset = sector, Id = sector.Id, Path = path, SO = new SerializedObject(sector),
+                    BindingFields = sector.Order == 1
+                        ? new[] { "protectedFromFactionWar", "isEnemyAtStart" }
+                        : new[] { "protectedFromFactionWar" },
+                    PrepareBinding = (entry, output) =>
+                    {
+                        SetInt(entry, Prop(entry.SO, "protectedFromFactionWar"), sector.Order == 1 ? 1 : 0, output);
+                        if (sector.Order == 1)
+                            SetInt(entry, Prop(entry.SO, "isEnemyAtStart"), 0, output);
+                    }
+                };
+                plans.Add(plan);
+                Prepare(plan, null, report);
+            }
+
+            report.Updated = plans.Count(plan => plan.Changed);
+            report.Same += plans.Count - report.Updated;
+            report.Add("Баланс гарнизона: квота за 45 минут и интервал офлайн-пополнения сохраняются в конфиге.");
+            report.Add("Блок 03: для секторов 2–10 в книге отсутствует начальный владелец, используются действующие значения.");
+            string fingerprint = CreateFingerprintFromHashes(head, Fingerprint(new[] { sourceHash, systemsHash }),
+                "Block03", targets, protectedFiles);
+            ComparePackageSources(sources, head, report);
+            CompareSnapshot(targets, report);
+            CompareSnapshot(protectedFiles, report);
+            if (report.Errors != 0)
+                return;
+
+            if (operation == Operation.Block03_DryRun)
+            {
+                EditorPrefs.SetString(Block03DryKey, fingerprint);
+                return;
+            }
+            if (operation == Operation.Block03_Validate)
+            {
+                foreach (var plan in plans.Where(plan => plan.Changed))
+                    report.Error("Игровой конфиг отличается от Excel: " + plan.Path);
+                return;
+            }
+            if (!CanApply(report, EditorPrefs.GetString(Block03DryKey, ""), fingerprint) || report.Updated == 0)
+                return;
+            if (!EditorUtility.DisplayDialog("Применить блок 03",
+                $"Обновить существующие игровые конфиги: {report.Updated}?", "Применить", "Отмена"))
+            {
+                report.Add("CANCELLED — Block03");
+                return;
+            }
+
+            ComparePackageSources(sources, head, report);
+            CompareSnapshot(targets, report);
+            CompareSnapshot(protectedFiles, report);
+            foreach (var plan in plans.Where(plan => EditorUtility.IsDirty(plan.Asset)))
+                report.Error("Несохранённые изменения: " + plan.Path);
+            if (report.Errors != 0)
+                return;
+
+            EditorPrefs.DeleteKey(Block03DryKey);
+            string backup = Full("Library/StarFrontierBalanceReports/backup_Block03_" +
+                DateTime.Now.ToString("yyyyMMdd_HHmmss_fff"));
+            ApplyPlans(plans, targets, protectedFiles, backup, report, AssetDatabase.SaveAssetIfDirty);
         }
         finally
         {
-            if (draft != null && !EditorUtility.IsPersistent(draft))
-                UnityEngine.Object.DestroyImmediate(draft);
+            foreach (var plan in plans)
+                plan.Dispose();
         }
     }
 
-    static void PrepareBlock03Draft(Block03WarBalanceConfig draft, Book book, Dictionary<BaseConfig, Row[]> rows,
-        IReadOnlyDictionary<string, EnemyConfig> enemies, string sourceHash, string systemsHash)
+    static void PrepareBlock03Schedule(Plan plan, SerializedProperty entries, Row[] rows, Report report)
     {
-        draft.name = Block03PackageId;
-        using (var serialized = new SerializedObject(draft))
+        var schedule = rows.OrderBy(row => row.Int("Proposed_AlliedCount")).ToArray();
+        SetInt(plan, Prop(plan.SO, "minimumCaptureDelayTicks"), schedule[0].Int("minimumCaptureDelayTicks"), report);
+        Size(plan, entries, schedule.Length, report);
+        for (int i = 0; i < schedule.Length; i++)
         {
-            Prop(serialized, "id").stringValue = Block03PackageId;
-            Prop(serialized, "displayName").stringValue = "Блок 03 — баланс войны";
-            serialized.ApplyModifiedPropertiesWithoutUndo();
+            var entry = entries.GetArrayElementAtIndex(i);
+            SetInt(plan, entry.FindPropertyRelative("galaxyLevel"), 1, report);
+            SetInt(plan, entry.FindPropertyRelative("maxActiveInvasions"), schedule[i].Int("Proposed_MaxActive"), report);
+            SetFloat(plan, entry.FindPropertyRelative("invasionPeriodSeconds"),
+                i == 0 ? 1f : NonnegativeFloat(schedule[i], "Proposed_PeriodSeconds"), report);
         }
-
-        draft.SourceHash = sourceHash;
-        draft.SystemBindingsHash = systemsHash;
-        draft.ScheduleTarget = rows.Keys.OfType<InvasionScheduleConfig>().Single();
-        draft.InvasionRuleSet = rows.Keys.OfType<InvasionSpawnRuleSetConfig>().Single();
-        draft.MinimumCaptureDelayTicks = rows[draft.ScheduleTarget][0].Int("minimumCaptureDelayTicks");
-        draft.Schedule = rows[draft.ScheduleTarget].OrderBy(row => row.Int("Proposed_AlliedCount"))
-            .Select(row => new Block03WarBalanceConfig.ScheduleRow
-            {
-                OpenAlliedSystems = row.Int("Proposed_AlliedCount"),
-                PeriodSeconds = row.Get("Proposed_PeriodSeconds") == "" ? 0 : Block03Number(row, "Proposed_PeriodSeconds"),
-                MaxActiveInvasions = row.Int("Proposed_MaxActive")
-            }).ToArray();
-        draft.InvasionGroups = rows.Keys.OfType<EnemyInvasionGroupSpawnRuleConfig>()
-            .OrderBy(asset => asset.Id, StringComparer.Ordinal).Select(asset => new Block03WarBalanceConfig.InvasionGroupProfile
-            {
-                Target = asset,
-                Rows = rows[asset].Select(row => new Block03WarBalanceConfig.InvasionGroupRow
-                {
-                    GalaxyLevel = row.Int("galaxyLevel"),
-                    Enemy = enemies[row.Need("EnemyConfigID")],
-                    TotalMin = row.Int("Proposed_TotalMin"),
-                    TotalMax = row.Int("Proposed_TotalMax"),
-                    MixShare = Block03Number(row, "Proposed_MixShare")
-                }).ToArray()
-            }).ToArray();
-        draft.GroupSizes = book.Read("03 Состав групп")
-            .GroupBy(row => (Tier: row.Int("L галактики"), Size: row.Int("Общий N")))
-            .OrderBy(group => group.Key.Tier).ThenBy(group => group.Key.Size)
-            .Select(group => new Block03WarBalanceConfig.GroupComposition
-            {
-                GalaxyLevel = group.Key.Tier,
-                GroupSize = group.Key.Size,
-                Members = group.OrderBy(row => row.Int("L врага")).Select(row => new Block03WarBalanceConfig.GroupMemberCount
-                {
-                    EnemyLevel = row.Int("L врага"),
-                    Count = row.Int("Точное число")
-                }).ToArray()
-            }).ToArray();
-        draft.Garrisons = rows.Keys.OfType<EnemySpawnRuleConfig>()
-            .OrderBy(asset => asset.Faction).Select(asset => new Block03WarBalanceConfig.GarrisonProfile
-            {
-                Target = asset,
-                Rows = rows[asset].Select(row => new Block03WarBalanceConfig.GarrisonRow
-                {
-                    GalaxyLevel = row.Int("galaxyLevel"),
-                    Enemy = enemies[row.Need("EnemyConfigID")],
-                    InitialMin = row.Int("initialMin"),
-                    MaxCount = row.Int("maxCount"),
-                    Weight = row.Int("weight"),
-                    SpawnIntervalSeconds = Block03Number(row, "spawnIntervalSeconds"),
-                    QuotaPer45Minutes = row.Int("Audit_Quota45min"),
-                    OfflineIntervalSeconds = Block03Number(row, "Proposed_OfflineSec")
-                }).ToArray()
-            }).ToArray();
-        draft.Stations = rows.Keys.OfType<StationTypeConfig>()
-            .OrderBy(asset => asset.StationType).Select(asset => new Block03WarBalanceConfig.StationProfile
-            {
-                Target = asset,
-                Health = rows[asset].Select(row => new Block03WarBalanceConfig.StationHealthRow
-                {
-                    GalaxyLevel = row.Int("galaxyLevel"),
-                    StationLevel = row.Int("stationLevel"),
-                    MaxHealth = row.Int("Proposed_MaxHealth"),
-                    ExistingHealthPerTick = row.Int("HealthPerTick_KEEP"),
-                    Available = row.Need("Availability") == "AVAILABLE"
-                }).ToArray()
-            }).ToArray();
     }
 
-    static double Block03Number(Row row, string field)
+    static void PrepareBlock03Health(Plan plan, SerializedProperty levels, Row[] rows, Report report)
     {
-        if (!double.TryParse(row.Need(field), NumberStyles.Float, CultureInfo.InvariantCulture, out double value) ||
-            !double.IsFinite(value) || value < 0)
-            throw new InvalidDataException(row.Context + ": invalid " + field);
-        return value;
+        var byLevel = rows.ToLookup(row => row.Int("stationLevel"));
+        for (int i = 0; i < levels.arraySize; i++)
+        {
+            var entry = levels.GetArrayElementAtIndex(i);
+            int level = entry.FindPropertyRelative(nameof(StationLevelEffectsSettings.Level)).intValue;
+            var values = byLevel[level].OrderBy(row => row.Int("galaxyLevel")).ToArray();
+            if (values.Length != 10)
+                throw new InvalidDataException("Нет ряда прочности станции для уровня " + level + ": " + plan.Path);
+            var health = entry.FindPropertyRelative("maxHealthByGalaxyLevel");
+            Size(plan, health, values.Length, report);
+            for (int galaxy = 0; galaxy < values.Length; galaxy++)
+                SetInt(plan, health.GetArrayElementAtIndex(galaxy), values[galaxy].Int("Proposed_MaxHealth"), report);
+        }
     }
 
+    static void PrepareBlock03Garrison(Plan plan, SerializedProperty levels, Row[] rows,
+        IReadOnlyDictionary<string, EnemyConfig> enemies, Report report)
+    {
+        foreach (var tier in rows.GroupBy(row => row.Int("galaxyLevel")))
+        {
+            var entry = Block03Level(levels, tier.Key);
+            SetFloat(plan, entry.FindPropertyRelative("spawnIntervalSeconds"),
+                NonnegativeFloat(tier.First(), "spawnIntervalSeconds"), report);
+            SetFloat(plan, entry.FindPropertyRelative("offlineSpawnIntervalSeconds"),
+                NonnegativeFloat(tier.First(), "Proposed_OfflineSec"), report);
+            SetInt(plan, entry.FindPropertyRelative("spawnQuotaPer45Minutes"),
+                tier.First().Int("Audit_Quota45min"), report);
+            var members = entry.FindPropertyRelative("enemies");
+            var ordered = tier.OrderByDescending(row => row.Int("enemyLevel")).ToArray();
+            Size(plan, members, ordered.Length, report);
+            for (int i = 0; i < ordered.Length; i++)
+            {
+                var row = ordered[i];
+                SetBlock03Member(plan, members.GetArrayElementAtIndex(i), enemies[row.Need("EnemyConfigID")],
+                    row.Int("initialMin"), row.Int("maxCount"), row.Int("weight"), report);
+            }
+        }
+    }
+
+    static void PrepareBlock03Groups(Plan plan, SerializedProperty levels, Row[] rows,
+        Dictionary<int, Dictionary<int, int>[]> compositions, IReadOnlyDictionary<string, EnemyConfig> enemies, Report report)
+    {
+        foreach (var tier in rows.GroupBy(row => row.Int("galaxyLevel")))
+        {
+            var entry = Block03Level(levels, tier.Key);
+            var groups = entry.FindPropertyRelative("enemyGroups");
+            var variants = tier.GroupBy(row => row.Int("factionEnum")).OrderBy(faction => faction.Key)
+                .SelectMany(faction => compositions[tier.Key].Select(size => (Faction: faction.Key,
+                    Members: faction.OrderByDescending(row => row.Int("enemyLevel"))
+                        .Select(row => (Enemy: enemies[row.Need("EnemyConfigID")], Count: size[row.Int("enemyLevel")]))
+                        .Where(member => member.Count > 0).ToArray()))).ToArray();
+            Size(plan, groups, variants.Length, report);
+            for (int i = 0; i < variants.Length; i++)
+            {
+                var group = groups.GetArrayElementAtIndex(i);
+                SetInt(plan, group.FindPropertyRelative("faction"), variants[i].Faction, report);
+                SetInt(plan, group.FindPropertyRelative("weight"), 1, report);
+                var members = group.FindPropertyRelative("enemies");
+                Size(plan, members, variants[i].Members.Length, report);
+                for (int j = 0; j < variants[i].Members.Length; j++)
+                {
+                    var member = variants[i].Members[j];
+                    SetBlock03Member(plan, members.GetArrayElementAtIndex(j), member.Enemy,
+                        member.Count, member.Count, 1, report);
+                }
+            }
+        }
+    }
+
+    static SerializedProperty Block03Level(SerializedProperty levels, int galaxyLevel) =>
+        Enumerable.Range(0, levels.arraySize).Select(levels.GetArrayElementAtIndex)
+            .Single(entry => entry.FindPropertyRelative("galaxyLevel").intValue == galaxyLevel);
+
+    static void SetBlock03Member(Plan plan, SerializedProperty member, EnemyConfig enemy, int min, int max,
+        int weight, Report report)
+    {
+        SetRef(plan, member.FindPropertyRelative("enemyConfig"), enemy, report);
+        SetInt(plan, member.FindPropertyRelative("minCount"), min, report);
+        SetInt(plan, member.FindPropertyRelative("maxCount"), max, report);
+        SetInt(plan, member.FindPropertyRelative("weight"), weight, report);
+    }
 }

@@ -24,6 +24,10 @@ MonoBehaviour:
     \u0434\u043E\u043C\u043E\u0439 \u043F\u0440\u0438\u0445\u043E\u0434\u0438\u0442\u0441\u044F
     \u043F\u0440\u043E\u043A\u043B\u0430\u0434\u044B\u0432\u0430\u0442\u044C \u043E\u0433\u043D\u0451\u043C."
   icon: {fileID: 21300000, guid: 41a9a5c47685e4c05acdf08c387aece4, type: 3}
+  BalancePrice:
+    Purchase: 4360
+    Sale: 3052
+    Repair: 1744
   Level: 7
   Hull: {fileID: 11400000, guid: 6ded1bf53ef9546ca9f3247212c75423, type: 2}
   EnemyHull: {fileID: 0}

@@ -25,6 +25,10 @@ MonoBehaviour:
     \u0432\u0441\u043F\u044B\u0448\u043A\u043E\u0439."
   icon: {fileID: 21300000, guid: f17e7def13b42437f9dd41e8f9781110, type: 3}
   lootHealth: 1
+  BalancePrice:
+    Purchase: 1920
+    Sale: 1344
+    Repair: 768
   enemyOnly: 1
   level: 3
   cargoSizeMin: 4

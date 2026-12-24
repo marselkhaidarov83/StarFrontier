@@ -304,7 +304,7 @@ public sealed partial class StartingPathService
         bool discountActive = CanShopForTutorialFood || (AtTradeOrigin &&
             Step is StartingPathStep.RefuelForFirstJump or StartingPathStep.OpenTradeGalaxyMap or
                 StartingPathStep.TradeJump or StartingPathStep.SellTradeCargo);
-        return discountActive && itemId == Tutorial?.TradeCommodity?.Id ? 5L * quantity : ordinaryTotal;
+        return discountActive && itemId == Tutorial?.TradeCommodity?.Id ? (long)Math.Max(1, Tutorial.TutorialFoodPrice) * quantity : ordinaryTotal;
     }
 
     private bool IsBuyingTutorialCargo(string itemId, bool buy, bool warehouse) =>

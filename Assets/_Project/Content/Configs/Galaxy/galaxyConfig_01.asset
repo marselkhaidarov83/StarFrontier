@@ -16,6 +16,22 @@ MonoBehaviour:
   displayName: galaxyConfig_01
   description: galaxyConfig_01
   icon: {fileID: 0}
+  ModeledEconomyRules:
+    SaleFraction: 0.7
+    RepairFraction: 0.4
+    FuelPriceCredits: 3
+    AmmoPriceCreditsPerCharge: 0.27
+    AstralitesPerLiberation: 8
+    OfflineCapHours: 12
+    ScienceReductionPerUnit: 0.01
+    MaxScienceReduction: 0.5
+    MarketFeeFraction: 0.01
+    MinutesPerAccelerationDiamond: 60
+    NpcWearEnabled: 0
+    EnemiesInFirstSector: 0
+    SoloCollectionShare: 1
+    DefenseCollectionShare: 0.2
+    LiberationCollectionShare: 0.5
   Sectors:
   - {fileID: 11400000, guid: 12d3db768e87d49a3b46b00639d37bf1, type: 2}
   - {fileID: 11400000, guid: 4d6bf20c14c344cb1859b15ac92d0389, type: 2}
@@ -27,3 +43,4163 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a575e903ae9c049ce8ee0b371a8aae58, type: 2}
   - {fileID: 11400000, guid: 10b4aa44545c14ba4bdd3a265c3be226, type: 2}
   - {fileID: 11400000, guid: 12d8e96510e20460e8a1742b87ad82ab, type: 2}
+  PopulationModelParameters:
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 2 / 1
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L01_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 2 / 1
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 2 / 1
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 2 / 1
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 2 / 1
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 2 / 1
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 2 / 1
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 12960
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 2 / 2
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L02_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 2 / 2
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 2 / 2
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 2 / 2
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 2 / 2
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 2 / 2
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 2 / 2
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 12960
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 2 / 1
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L01_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 2 / 1
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 2 / 1
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 2 / 1
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 2 / 1
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 2 / 1
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 2 / 1
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 12960
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 2 / 2
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L02_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 2 / 2
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 2 / 2
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 2 / 2
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 2 / 2
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 2 / 2
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 2 / 2
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 12960
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 2 / 1
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L01_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 2 / 1
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 2 / 1
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 2 / 1
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 2 / 1
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 2 / 1
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 2 / 1
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 12960
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 2 / 2
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L02_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 2 / 2
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 2 / 2
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 2 / 2
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 2 / 2
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 2 / 2
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 2 / 2
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 12960
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 1
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L01_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 1
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 1
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 1
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 1
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 1
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 1
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 12960
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 2
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L02_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 2
+    Parameter: initialMin
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 2
+    Parameter: maxCount
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 2
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 2
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 2
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 2
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 12960
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 3
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L03_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 3
+    Parameter: initialMin
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 3
+    Parameter: maxCount
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 3
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 3
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 3
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 3 / 3
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 12960
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 1
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L01_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 1
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 1
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 1
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 1
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 1
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 1
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 12960
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 2
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L02_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 2
+    Parameter: initialMin
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 2
+    Parameter: maxCount
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 2
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 2
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 2
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 2
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 12960
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 3
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L03_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 3
+    Parameter: initialMin
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 3
+    Parameter: maxCount
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 3
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 3
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 3
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 3 / 3
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 12960
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 1
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L01_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 1
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 1
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 1
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 1
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 1
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 1
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 12960
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 2
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L02_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 2
+    Parameter: initialMin
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 2
+    Parameter: maxCount
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 2
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 2
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 2
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 2
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 12960
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 3
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L03_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 3
+    Parameter: initialMin
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 3
+    Parameter: maxCount
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 3
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 3
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 3
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 3 / 3
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 12960
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 2
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L02_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 2
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 2
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 2
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 2
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 2
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 2
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 11782
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 3
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L03_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 3
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 3
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 3
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 3
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 3
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 3
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 11782
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 4
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L04_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 4
+    Parameter: initialMin
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 4
+    Parameter: maxCount
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 4
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 4
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 4
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 4 / 4
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 11782
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 2
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L02_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 2
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 2
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 2
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 2
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 2
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 2
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 11782
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 3
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L03_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 3
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 3
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 3
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 3
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 3
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 3
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 11782
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 4
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L04_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 4
+    Parameter: initialMin
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 4
+    Parameter: maxCount
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 4
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 4
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 4
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 4 / 4
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 11782
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 2
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L02_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 2
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 2
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 2
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 2
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 2
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 2
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 11782
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 3
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L03_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 3
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 3
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 3
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 3
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 3
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 3
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 11782
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 4
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L04_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 4
+    Parameter: initialMin
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 4
+    Parameter: maxCount
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 4
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 4
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 4
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 4 / 4
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 11782
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 3
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L03_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 3
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 3
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 3
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 3
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 3
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 3
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 10800
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 4
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L04_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 4
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 4
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 4
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 4
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 4
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 4
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 10800
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 5
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L05_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 5
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 5
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 5
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 5
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 5
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 5 / 5
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 10800
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 3
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L03_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 3
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 3
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 3
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 3
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 3
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 3
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 10800
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 4
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L04_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 4
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 4
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 4
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 4
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 4
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 4
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 10800
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 5
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L05_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 5
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 5
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 5
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 5
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 5
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 5 / 5
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 10800
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 3
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L03_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 3
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 3
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 3
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 3
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 3
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 3
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 10800
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 4
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L04_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 4
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 4
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 4
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 4
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 4
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 4
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 10800
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 5
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L05_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 5
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 5
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 5
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 5
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 1350
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 5
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 2
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 5 / 5
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 10800
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 4
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L04_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 4
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 4
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 4
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 4
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 4
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 4
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 9258
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 5
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L05_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 5
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 5
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 5
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 5
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 5
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 5
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 9258
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 6
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L06_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 6
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 6
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 6
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 6
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 6
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 6 / 6
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 9258
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 4
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L04_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 4
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 4
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 4
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 4
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 4
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 4
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 9258
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 5
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L05_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 5
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 5
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 5
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 5
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 5
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 5
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 9258
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 6
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L06_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 6
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 6
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 6
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 6
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 6
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 6 / 6
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 9258
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 4
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L04_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 4
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 4
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 4
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 4
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 4
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 4
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 9258
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 5
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L05_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 5
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 5
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 5
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 5
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 5
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 5
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 9258
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 6
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L06_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 6
+    Parameter: initialMin
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 6
+    Parameter: maxCount
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 6
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 6
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 6
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 6 / 6
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 9258
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 5
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L05_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 5
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 5
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 5
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 5
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 5
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 5
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 8100
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 6
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L06_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 6
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 6
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 6
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 6
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 6
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 6
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 8100
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 7
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L07_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 7
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 7
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 7
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 7
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 7
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 7 / 7
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 8100
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 5
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L05_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 5
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 5
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 5
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 5
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 5
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 5
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 8100
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 6
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L06_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 6
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 6
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 6
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 6
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 6
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 6
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 8100
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 7
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L07_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 7
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 7
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 7
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 7
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 7
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 7 / 7
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 8100
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 5
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L05_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 5
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 5
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 5
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 5
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 5
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 5
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 8100
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 6
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L06_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 6
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 6
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 6
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 6
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 6
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 6
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 8100
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 7
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L07_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 7
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 7
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 7
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 7
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 7
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 7 / 7
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 8100
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 6
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L06_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 6
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 6
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 6
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 6
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 6
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 6
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7624
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 7
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L07_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 7
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 7
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 7
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 7
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 7
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 7
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7624
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 8
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L08_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 8
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 8
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 8
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 8
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 8
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 8 / 8
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7624
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 6
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L06_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 6
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 6
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 6
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 6
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 6
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 6
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7624
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 7
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L07_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 7
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 7
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 7
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 7
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 7
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 7
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7624
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 8
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L08_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 8
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 8
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 8
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 8
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 8
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 8 / 8
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7624
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 6
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L06_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 6
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 6
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 6
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 6
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 6
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 6
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7624
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 7
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L07_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 7
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 7
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 7
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 7
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 7
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 7
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7624
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 8
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L08_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 8
+    Parameter: initialMin
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 8
+    Parameter: maxCount
+    Kind: Integer
+    Value: 5
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 8
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 8
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 900
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 8
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 3
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 8 / 8
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7624
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 7
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L07_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 7
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 7
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 7
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 7
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 675
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 7
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 7
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7200
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 8
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L08_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 8
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 8
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 8
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 8
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 675
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 8
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 8
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7200
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 9
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L09_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 9
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 9
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 9
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 9
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 675
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 9
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 9 / 9
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7200
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 7
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L07_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 7
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 7
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 7
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 7
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 675
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 7
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 7
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7200
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 8
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L08_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 8
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 8
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 8
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 8
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 675
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 8
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 8
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7200
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 9
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L09_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 9
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 9
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 9
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 9
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 675
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 9
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 9 / 9
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7200
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 7
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L07_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 7
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 7
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 7
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 7
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 675
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 7
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 7
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7200
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 8
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L08_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 8
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 8
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 8
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 8
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 675
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 8
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 8
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7200
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 9
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L09_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 9
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 9
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 9
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 9
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 675
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 9
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 9 / 9
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7200
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 8
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L08_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 8
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 8
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 8
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 8
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 675
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 8
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 8
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7200
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 9
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L09_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 9
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 9
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 9
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 9
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 675
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 9
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 9
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7200
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 10
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ai_L10_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 10
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 10
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 10
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 10
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 675
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 10
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 10 / 10
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7200
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 8
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L08_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 8
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 8
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 8
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 8
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 675
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 8
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 8
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7200
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 9
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L09_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 9
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 9
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 9
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 9
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 675
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 9
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 9
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7200
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 10
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_ancients_L10_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 10
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 10
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 10
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 10
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 675
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 10
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 10 / 10
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7200
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 8
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L08_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 8
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 8
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 8
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 8
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 675
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 8
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 8
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7200
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 9
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L09_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 9
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 9
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 9
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 9
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 675
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 9
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 9
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7200
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 10
+    Parameter: EnemyConfigID
+    Kind: Text
+    Value: enemy_infected_L10_01
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 10
+    Parameter: initialMin
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 10
+    Parameter: maxCount
+    Kind: Integer
+    Value: 6
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 10
+    Parameter: weight
+    Kind: Integer
+    Value: 1
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 10
+    Parameter: spawnIntervalSeconds
+    Kind: Integer
+    Value: 675
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 10
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 4
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 10 / 10
+    Parameter: Proposed_OfflineSec
+    Kind: Integer
+    Value: 7200
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 1 / 0
+    Parameter: initialMin
+    Kind: Integer
+    Value: 0
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 1 / 0
+    Parameter: maxCount
+    Kind: Integer
+    Value: 0
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 1 / 0
+    Parameter: weight
+    Kind: Integer
+    Value: 0
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ai_01 / 1 / 0
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 0
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 1 / 0
+    Parameter: initialMin
+    Kind: Integer
+    Value: 0
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 1 / 0
+    Parameter: maxCount
+    Kind: Integer
+    Value: 0
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 1 / 0
+    Parameter: weight
+    Kind: Integer
+    Value: 0
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_ancients_01 / 1 / 0
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 0
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 1 / 0
+    Parameter: initialMin
+    Kind: Integer
+    Value: 0
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 1 / 0
+    Parameter: maxCount
+    Kind: Integer
+    Value: 0
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 1 / 0
+    Parameter: weight
+    Kind: Integer
+    Value: 0
+  - Table: EnemySpawnRuleConfig
+    Key: enemy_spawn_rule_infected_01 / 1 / 0
+    Parameter: Audit_Quota45min
+    Kind: Integer
+    Value: 0
+  - Table: 07 Research
+    Key: 1
+    Parameter: "\u041F\u0435\u0440\u0435\u043B\u0451\u0442 P"
+    Kind: Number
+    Value: 0.15
+  - Table: 07 Research
+    Key: 1
+    Parameter: "\u0410\u0442\u0430\u043A\u0430 P"
+    Kind: Number
+    Value: 0.4
+  - Table: 07 Research
+    Key: 1
+    Parameter: "\u0411\u043E\u0435\u0432\u043E\u0439 \u0441\u043F\u0430\u0432\u043D"
+    Kind: Integer
+    Value: 1
+  - Table: 07 Research
+    Key: 1
+    Parameter: "\u041C\u0438\u0440\u043D\u044B\u0439 \u0441\u043F\u0430\u0432\u043D"
+    Kind: Integer
+    Value: 1
+  - Table: 07 Research
+    Key: 2
+    Parameter: "\u041F\u0435\u0440\u0435\u043B\u0451\u0442 P"
+    Kind: Number
+    Value: 0.16666666666666666
+  - Table: 07 Research
+    Key: 2
+    Parameter: "\u0410\u0442\u0430\u043A\u0430 P"
+    Kind: Number
+    Value: 0.4444444444444445
+  - Table: 07 Research
+    Key: 2
+    Parameter: "\u0414\u043E\u043B\u044F \u0438\u0433\u0440\u043E\u043A\u0430 (L
+      \u0433\u0430\u043B.)"
+    Kind: Number
+    Value: 0.6
+  - Table: 07 Research
+    Key: 2
+    Parameter: "\u0411\u043E\u0435\u0432\u043E\u0439 \u0441\u043F\u0430\u0432\u043D"
+    Kind: Integer
+    Value: 2
+  - Table: 07 Research
+    Key: 2
+    Parameter: "\u041C\u0438\u0440\u043D\u044B\u0439 \u0441\u043F\u0430\u0432\u043D"
+    Kind: Integer
+    Value: 2
+  - Table: 07 Research
+    Key: 3
+    Parameter: "\u041F\u0435\u0440\u0435\u043B\u0451\u0442 P"
+    Kind: Number
+    Value: 0.18333333333333332
+  - Table: 07 Research
+    Key: 3
+    Parameter: "\u0410\u0442\u0430\u043A\u0430 P"
+    Kind: Number
+    Value: 0.48888888888888893
+  - Table: 07 Research
+    Key: 3
+    Parameter: "\u0414\u043E\u043B\u044F \u0438\u0433\u0440\u043E\u043A\u0430 (L
+      \u0433\u0430\u043B.)"
+    Kind: Number
+    Value: 0.55
+  - Table: 07 Research
+    Key: 3
+    Parameter: "\u0411\u043E\u0435\u0432\u043E\u0439 \u0441\u043F\u0430\u0432\u043D"
+    Kind: Integer
+    Value: 3
+  - Table: 07 Research
+    Key: 3
+    Parameter: "\u041C\u0438\u0440\u043D\u044B\u0439 \u0441\u043F\u0430\u0432\u043D"
+    Kind: Integer
+    Value: 3
+  - Table: 07 Research
+    Key: 4
+    Parameter: "\u041F\u0435\u0440\u0435\u043B\u0451\u0442 P"
+    Kind: Number
+    Value: 0.19999999999999998
+  - Table: 07 Research
+    Key: 4
+    Parameter: "\u0410\u0442\u0430\u043A\u0430 P"
+    Kind: Number
+    Value: 0.5333333333333334
+  - Table: 07 Research
+    Key: 4
+    Parameter: "\u0414\u043E\u043B\u044F \u0438\u0433\u0440\u043E\u043A\u0430 (L
+      \u0433\u0430\u043B.)"
+    Kind: Number
+    Value: 0.5
+  - Table: 07 Research
+    Key: 4
+    Parameter: "\u0411\u043E\u0435\u0432\u043E\u0439 \u0441\u043F\u0430\u0432\u043D"
+    Kind: Integer
+    Value: 4
+  - Table: 07 Research
+    Key: 4
+    Parameter: "\u041C\u0438\u0440\u043D\u044B\u0439 \u0441\u043F\u0430\u0432\u043D"
+    Kind: Integer
+    Value: 4
+  - Table: 07 Research
+    Key: 5
+    Parameter: "\u041F\u0435\u0440\u0435\u043B\u0451\u0442 P"
+    Kind: Number
+    Value: 0.21666666666666667
+  - Table: 07 Research
+    Key: 5
+    Parameter: "\u0410\u0442\u0430\u043A\u0430 P"
+    Kind: Number
+    Value: 0.5777777777777778
+  - Table: 07 Research
+    Key: 5
+    Parameter: "\u0414\u043E\u043B\u044F \u0438\u0433\u0440\u043E\u043A\u0430 (L
+      \u0433\u0430\u043B.)"
+    Kind: Number
+    Value: 0.45
+  - Table: 07 Research
+    Key: 5
+    Parameter: "\u0411\u043E\u0435\u0432\u043E\u0439 \u0441\u043F\u0430\u0432\u043D"
+    Kind: Integer
+    Value: 6
+  - Table: 07 Research
+    Key: 5
+    Parameter: "\u041C\u0438\u0440\u043D\u044B\u0439 \u0441\u043F\u0430\u0432\u043D"
+    Kind: Integer
+    Value: 5
+  - Table: 07 Research
+    Key: 6
+    Parameter: "\u041F\u0435\u0440\u0435\u043B\u0451\u0442 P"
+    Kind: Number
+    Value: 0.23333333333333334
+  - Table: 07 Research
+    Key: 6
+    Parameter: "\u0410\u0442\u0430\u043A\u0430 P"
+    Kind: Number
+    Value: 0.6222222222222222
+  - Table: 07 Research
+    Key: 6
+    Parameter: "\u0414\u043E\u043B\u044F \u0438\u0433\u0440\u043E\u043A\u0430 (L
+      \u0433\u0430\u043B.)"
+    Kind: Number
+    Value: 0.4
+  - Table: 07 Research
+    Key: 6
+    Parameter: "\u0411\u043E\u0435\u0432\u043E\u0439 \u0441\u043F\u0430\u0432\u043D"
+    Kind: Integer
+    Value: 7
+  - Table: 07 Research
+    Key: 6
+    Parameter: "\u041C\u0438\u0440\u043D\u044B\u0439 \u0441\u043F\u0430\u0432\u043D"
+    Kind: Integer
+    Value: 6
+  - Table: 07 Research
+    Key: 7
+    Parameter: "\u041F\u0435\u0440\u0435\u043B\u0451\u0442 P"
+    Kind: Number
+    Value: 0.25
+  - Table: 07 Research
+    Key: 7
+    Parameter: "\u0410\u0442\u0430\u043A\u0430 P"
+    Kind: Number
+    Value: 0.6666666666666667
+  - Table: 07 Research
+    Key: 7
+    Parameter: "\u0414\u043E\u043B\u044F \u0438\u0433\u0440\u043E\u043A\u0430 (L
+      \u0433\u0430\u043B.)"
+    Kind: Number
+    Value: 0.35
+  - Table: 07 Research
+    Key: 7
+    Parameter: "\u0411\u043E\u0435\u0432\u043E\u0439 \u0441\u043F\u0430\u0432\u043D"
+    Kind: Integer
+    Value: 9
+  - Table: 07 Research
+    Key: 7
+    Parameter: "\u041C\u0438\u0440\u043D\u044B\u0439 \u0441\u043F\u0430\u0432\u043D"
+    Kind: Integer
+    Value: 7
+  - Table: 07 Research
+    Key: 8
+    Parameter: "\u041F\u0435\u0440\u0435\u043B\u0451\u0442 P"
+    Kind: Number
+    Value: 0.26666666666666666
+  - Table: 07 Research
+    Key: 8
+    Parameter: "\u0410\u0442\u0430\u043A\u0430 P"
+    Kind: Number
+    Value: 0.7111111111111111
+  - Table: 07 Research
+    Key: 8
+    Parameter: "\u0414\u043E\u043B\u044F \u0438\u0433\u0440\u043E\u043A\u0430 (L
+      \u0433\u0430\u043B.)"
+    Kind: Number
+    Value: 0.3
+  - Table: 07 Research
+    Key: 8
+    Parameter: "\u0411\u043E\u0435\u0432\u043E\u0439 \u0441\u043F\u0430\u0432\u043D"
+    Kind: Integer
+    Value: 11
+  - Table: 07 Research
+    Key: 8
+    Parameter: "\u041C\u0438\u0440\u043D\u044B\u0439 \u0441\u043F\u0430\u0432\u043D"
+    Kind: Integer
+    Value: 8
+  - Table: 07 Research
+    Key: 9
+    Parameter: "\u041F\u0435\u0440\u0435\u043B\u0451\u0442 P"
+    Kind: Number
+    Value: 0.2833333333333333
+  - Table: 07 Research
+    Key: 9
+    Parameter: "\u0410\u0442\u0430\u043A\u0430 P"
+    Kind: Number
+    Value: 0.7555555555555555
+  - Table: 07 Research
+    Key: 9
+    Parameter: "\u0414\u043E\u043B\u044F \u0438\u0433\u0440\u043E\u043A\u0430 (L
+      \u0433\u0430\u043B.)"
+    Kind: Number
+    Value: 0.3
+  - Table: 07 Research
+    Key: 9
+    Parameter: "\u0411\u043E\u0435\u0432\u043E\u0439 \u0441\u043F\u0430\u0432\u043D"
+    Kind: Integer
+    Value: 13
+  - Table: 07 Research
+    Key: 9
+    Parameter: "\u041C\u0438\u0440\u043D\u044B\u0439 \u0441\u043F\u0430\u0432\u043D"
+    Kind: Integer
+    Value: 9
+  - Table: 07 Research
+    Key: 10
+    Parameter: "\u041F\u0435\u0440\u0435\u043B\u0451\u0442 P"
+    Kind: Number
+    Value: 0.3
+  - Table: 07 Research
+    Key: 10
+    Parameter: "\u0410\u0442\u0430\u043A\u0430 P"
+    Kind: Number
+    Value: 0.8
+  - Table: 07 Research
+    Key: 10
+    Parameter: "\u0414\u043E\u043B\u044F \u0438\u0433\u0440\u043E\u043A\u0430 (L
+      \u0433\u0430\u043B.)"
+    Kind: Number
+    Value: 0.3
+  - Table: 07 Research
+    Key: 10
+    Parameter: "\u0411\u043E\u0435\u0432\u043E\u0439 \u0441\u043F\u0430\u0432\u043D"
+    Kind: Integer
+    Value: 15
+  - Table: 07 Research
+    Key: 10
+    Parameter: "\u041C\u0438\u0440\u043D\u044B\u0439 \u0441\u043F\u0430\u0432\u043D"
+    Kind: Integer
+    Value: 10
+  EconomyModelParameters:
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: sale
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Number
+    Value: 0.7
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: sale
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0434\u043E\u043B\u044F"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: repair
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Number
+    Value: 0.4
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: repair
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0434\u043E\u043B\u044F"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: fuel
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Integer
+    Value: 3
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: fuel
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u043A\u0440./\u0435\u0434."
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: ammo_candidate
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Number
+    Value: 0.27
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: ammo_candidate
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u043A\u0440./\u0437\u0430\u0440\u044F\u0434"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: wear_cost_multiplier
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Number
+    Value: 0.627
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: wear_cost_multiplier
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0434\u043E\u043B\u044F"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: damage_cost_multiplier
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Number
+    Value: 0.2655
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: damage_cost_multiplier
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0434\u043E\u043B\u044F"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: vip_mission_reward
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Number
+    Value: 1.6
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: vip_mission_reward
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u043C\u043D\u043E\u0436\u0438\u0442\u0435\u043B\u044C"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: vip_combat_reward
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Number
+    Value: 1.6
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: vip_combat_reward
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u043C\u043D\u043E\u0436\u0438\u0442\u0435\u043B\u044C"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: vip_expected_loot
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Number
+    Value: 1.09
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: vip_expected_loot
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u043C\u043D\u043E\u0436\u0438\u0442\u0435\u043B\u044C"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: astralite_nonwar_hour_proxy
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Integer
+    Value: 25
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: astralite_nonwar_hour_proxy
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0435\u0434./\u0447"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: astralite_liberation
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Integer
+    Value: 8
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: astralite_liberation
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0435\u0434."
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: offline_cap
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Integer
+    Value: 12
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: offline_cap
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0447"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: active_hours
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Integer
+    Value: 150
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: active_hours
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0447"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: active_days
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Integer
+    Value: 100
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: active_days
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0434\u043D\u0435\u0439"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: science_base_divisor
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Integer
+    Value: 6
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: science_base_divisor
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0434\u0435\u043B\u0438\u0442\u0435\u043B\u044C"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: science_alpha
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Number
+    Value: 0.01
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: science_alpha
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0434\u043E\u043B\u044F/\u0435\u0434. \u043C\u043E\u0449\u043D\u043E\u0441\u0442\u0438"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: science_cap
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Number
+    Value: 0.5
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: science_cap
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0434\u043E\u043B\u044F"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: market_max_order_proof
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Integer
+    Value: 994
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: market_max_order_proof
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0435\u0434."
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: market_fee
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Number
+    Value: 0.01
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: market_fee
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0434\u043E\u043B\u044F"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: market_stock_edge
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Number
+    Value: 0.8
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: market_stock_edge
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0434\u043E\u043B\u044F"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: diamond_acceleration
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Integer
+    Value: 60
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: diamond_acceleration
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u043C\u0438\u043D/\u0430\u043B\u043C\u0430\u0437"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: start_credit
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Integer
+    Value: 2000
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: start_credit
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u043A\u0440."
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: tutorial_diamonds
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Integer
+    Value: 10
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: tutorial_diamonds
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0435\u0434."
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: npc_wear
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Integer
+    Value: 0
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: npc_wear
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0431\u0443\u043B\u0435\u0432\u043E"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: L1_enemy
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Integer
+    Value: 0
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: L1_enemy
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0431\u0443\u043B\u0435\u0432\u043E"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: collection_solo
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Integer
+    Value: 1
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: collection_solo
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0434\u043E\u043B\u044F"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: collection_defense
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Number
+    Value: 0.2
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: collection_defense
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0434\u043E\u043B\u044F"
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: collection_liberation
+    Parameter: "\u0417\u043D\u0430\u0447\u0435\u043D\u0438\u0435"
+    Kind: Number
+    Value: 0.5
+  - Table: "\u041F\u0430\u0440\u0430\u043C\u0435\u0442\u0440\u044B"
+    Key: collection_liberation
+    Parameter: "\u0415\u0434\u0438\u043D\u0438\u0446\u0430"
+    Kind: Text
+    Value: "\u0434\u043E\u043B\u044F"
+  - Table: MarketGoods
+    Key: "\u041F\u0440\u043E\u0434\u043E\u0432\u043E\u043B\u044C\u0441\u0442\u0432\u0438\u0435"
+    Parameter: unlock_proxy
+    Kind: Integer
+    Value: 1
+  - Table: MarketGoods
+    Key: "\u041F\u0440\u043E\u0434\u043E\u0432\u043E\u043B\u044C\u0441\u0442\u0432\u0438\u0435"
+    Parameter: lo_cr
+    Kind: Integer
+    Value: 18
+  - Table: MarketGoods
+    Key: "\u041F\u0440\u043E\u0434\u043E\u0432\u043E\u043B\u044C\u0441\u0442\u0432\u0438\u0435"
+    Parameter: hi_cr
+    Kind: Integer
+    Value: 26
+  - Table: MarketGoods
+    Key: "\u041F\u0440\u043E\u0434\u043E\u0432\u043E\u043B\u044C\u0441\u0442\u0432\u0438\u0435"
+    Parameter: capacity_candidate
+    Kind: Integer
+    Value: 1491
+  - Table: MarketGoods
+    Key: "\u041F\u0440\u043E\u0434\u043E\u0432\u043E\u043B\u044C\u0441\u0442\u0432\u0438\u0435"
+    Parameter: net_flow_20min
+    Kind: Integer
+    Value: 369
+  - Table: MarketGoods
+    Key: "\u041F\u0440\u043E\u043C. \u0434\u0435\u0442\u0430\u043B\u0438"
+    Parameter: unlock_proxy
+    Kind: Integer
+    Value: 1
+  - Table: MarketGoods
+    Key: "\u041F\u0440\u043E\u043C. \u0434\u0435\u0442\u0430\u043B\u0438"
+    Parameter: lo_cr
+    Kind: Integer
+    Value: 46
+  - Table: MarketGoods
+    Key: "\u041F\u0440\u043E\u043C. \u0434\u0435\u0442\u0430\u043B\u0438"
+    Parameter: hi_cr
+    Kind: Integer
+    Value: 67
+  - Table: MarketGoods
+    Key: "\u041F\u0440\u043E\u043C. \u0434\u0435\u0442\u0430\u043B\u0438"
+    Parameter: capacity_candidate
+    Kind: Integer
+    Value: 1491
+  - Table: MarketGoods
+    Key: "\u041F\u0440\u043E\u043C. \u0434\u0435\u0442\u0430\u043B\u0438"
+    Parameter: net_flow_20min
+    Kind: Integer
+    Value: 141
+  - Table: MarketGoods
+    Key: "\u0420\u0443\u0434\u0430"
+    Parameter: unlock_proxy
+    Kind: Integer
+    Value: 1
+  - Table: MarketGoods
+    Key: "\u0420\u0443\u0434\u0430"
+    Parameter: lo_cr
+    Kind: Integer
+    Value: 46
+  - Table: MarketGoods
+    Key: "\u0420\u0443\u0434\u0430"
+    Parameter: hi_cr
+    Kind: Integer
+    Value: 67
+  - Table: MarketGoods
+    Key: "\u0420\u0443\u0434\u0430"
+    Parameter: capacity_candidate
+    Kind: Integer
+    Value: 1491
+  - Table: MarketGoods
+    Key: "\u0420\u0443\u0434\u0430"
+    Parameter: net_flow_20min
+    Kind: Integer
+    Value: 141
+  - Table: MarketGoods
+    Key: "\u0422\u0435\u043A\u0441\u0442\u0438\u043B\u044C"
+    Parameter: unlock_proxy
+    Kind: Integer
+    Value: 2
+  - Table: MarketGoods
+    Key: "\u0422\u0435\u043A\u0441\u0442\u0438\u043B\u044C"
+    Parameter: lo_cr
+    Kind: Integer
+    Value: 95
+  - Table: MarketGoods
+    Key: "\u0422\u0435\u043A\u0441\u0442\u0438\u043B\u044C"
+    Parameter: hi_cr
+    Kind: Integer
+    Value: 138
+  - Table: MarketGoods
+    Key: "\u0422\u0435\u043A\u0441\u0442\u0438\u043B\u044C"
+    Parameter: capacity_candidate
+    Kind: Integer
+    Value: 1491
+  - Table: MarketGoods
+    Key: "\u0422\u0435\u043A\u0441\u0442\u0438\u043B\u044C"
+    Parameter: net_flow_20min
+    Kind: Integer
+    Value: 111
+  - Table: MarketGoods
+    Key: "\u0425\u0438\u043C\u0438\u043A\u0430\u0442\u044B"
+    Parameter: unlock_proxy
+    Kind: Integer
+    Value: 3
+  - Table: MarketGoods
+    Key: "\u0425\u0438\u043C\u0438\u043A\u0430\u0442\u044B"
+    Parameter: lo_cr
+    Kind: Integer
+    Value: 75
+  - Table: MarketGoods
+    Key: "\u0425\u0438\u043C\u0438\u043A\u0430\u0442\u044B"
+    Parameter: hi_cr
+    Kind: Integer
+    Value: 109
+  - Table: MarketGoods
+    Key: "\u0425\u0438\u043C\u0438\u043A\u0430\u0442\u044B"
+    Parameter: capacity_candidate
+    Kind: Integer
+    Value: 1491
+  - Table: MarketGoods
+    Key: "\u0425\u0438\u043C\u0438\u043A\u0430\u0442\u044B"
+    Parameter: net_flow_20min
+    Kind: Integer
+    Value: 186
+  - Table: MarketGoods
+    Key: "\u041F\u043E\u043B\u0438\u043C\u0435\u0440\u044B"
+    Parameter: unlock_proxy
+    Kind: Integer
+    Value: 4
+  - Table: MarketGoods
+    Key: "\u041F\u043E\u043B\u0438\u043C\u0435\u0440\u044B"
+    Parameter: lo_cr
+    Kind: Integer
+    Value: 184
+  - Table: MarketGoods
+    Key: "\u041F\u043E\u043B\u0438\u043C\u0435\u0440\u044B"
+    Parameter: hi_cr
+    Kind: Integer
+    Value: 267
+  - Table: MarketGoods
+    Key: "\u041F\u043E\u043B\u0438\u043C\u0435\u0440\u044B"
+    Parameter: capacity_candidate
+    Kind: Integer
+    Value: 1491
+  - Table: MarketGoods
+    Key: "\u041F\u043E\u043B\u0438\u043C\u0435\u0440\u044B"
+    Parameter: net_flow_20min
+    Kind: Integer
+    Value: 93
+  - Table: MarketGoods
+    Key: "\u041C\u0435\u0434\u0438\u0446\u0438\u043D\u0430"
+    Parameter: unlock_proxy
+    Kind: Integer
+    Value: 5
+  - Table: MarketGoods
+    Key: "\u041C\u0435\u0434\u0438\u0446\u0438\u043D\u0430"
+    Parameter: lo_cr
+    Kind: Integer
+    Value: 115
+  - Table: MarketGoods
+    Key: "\u041C\u0435\u0434\u0438\u0446\u0438\u043D\u0430"
+    Parameter: hi_cr
+    Kind: Integer
+    Value: 167
+  - Table: MarketGoods
+    Key: "\u041C\u0435\u0434\u0438\u0446\u0438\u043D\u0430"
+    Parameter: capacity_candidate
+    Kind: Integer
+    Value: 1491
+  - Table: MarketGoods
+    Key: "\u041C\u0435\u0434\u0438\u0446\u0438\u043D\u0430"
+    Parameter: net_flow_20min
+    Kind: Integer
+    Value: 12
+  - Table: MarketGoods
+    Key: "\u042D\u043B\u0435\u043A\u0442\u0440\u043E\u043D\u0438\u043A\u0430"
+    Parameter: unlock_proxy
+    Kind: Integer
+    Value: 6
+  - Table: MarketGoods
+    Key: "\u042D\u043B\u0435\u043A\u0442\u0440\u043E\u043D\u0438\u043A\u0430"
+    Parameter: lo_cr
+    Kind: Integer
+    Value: 299
+  - Table: MarketGoods
+    Key: "\u042D\u043B\u0435\u043A\u0442\u0440\u043E\u043D\u0438\u043A\u0430"
+    Parameter: hi_cr
+    Kind: Integer
+    Value: 434
+  - Table: MarketGoods
+    Key: "\u042D\u043B\u0435\u043A\u0442\u0440\u043E\u043D\u0438\u043A\u0430"
+    Parameter: capacity_candidate
+    Kind: Integer
+    Value: 1491
+  - Table: MarketGoods
+    Key: "\u042D\u043B\u0435\u043A\u0442\u0440\u043E\u043D\u0438\u043A\u0430"
+    Parameter: net_flow_20min
+    Kind: Integer
+    Value: 5
+  - Table: MarketGoods
+    Key: "\u0422\u0435\u0445. \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B"
+    Parameter: unlock_proxy
+    Kind: Integer
+    Value: 7
+  - Table: MarketGoods
+    Key: "\u0422\u0435\u0445. \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B"
+    Parameter: lo_cr
+    Kind: Integer
+    Value: 196
+  - Table: MarketGoods
+    Key: "\u0422\u0435\u0445. \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B"
+    Parameter: hi_cr
+    Kind: Integer
+    Value: 284
+  - Table: MarketGoods
+    Key: "\u0422\u0435\u0445. \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B"
+    Parameter: capacity_candidate
+    Kind: Integer
+    Value: 1491
+  - Table: MarketGoods
+    Key: "\u0422\u0435\u0445. \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B"
+    Parameter: net_flow_20min
+    Kind: Integer
+    Value: 9
+  - Table: MarketGoods
+    Key: "\u041F\u0440\u0435\u0434\u043C\u0435\u0442\u044B \u0440\u043E\u0441\u043A\u043E\u0448\u0438"
+    Parameter: unlock_proxy
+    Kind: Integer
+    Value: 8
+  - Table: MarketGoods
+    Key: "\u041F\u0440\u0435\u0434\u043C\u0435\u0442\u044B \u0440\u043E\u0441\u043A\u043E\u0448\u0438"
+    Parameter: lo_cr
+    Kind: Integer
+    Value: 506
+  - Table: MarketGoods
+    Key: "\u041F\u0440\u0435\u0434\u043C\u0435\u0442\u044B \u0440\u043E\u0441\u043A\u043E\u0448\u0438"
+    Parameter: hi_cr
+    Kind: Integer
+    Value: 734
+  - Table: MarketGoods
+    Key: "\u041F\u0440\u0435\u0434\u043C\u0435\u0442\u044B \u0440\u043E\u0441\u043A\u043E\u0448\u0438"
+    Parameter: capacity_candidate
+    Kind: Integer
+    Value: 1491
+  - Table: MarketGoods
+    Key: "\u041F\u0440\u0435\u0434\u043C\u0435\u0442\u044B \u0440\u043E\u0441\u043A\u043E\u0448\u0438"
+    Parameter: net_flow_20min
+    Kind: Integer
+    Value: 4
+  - Table: MarketGoods
+    Key: "\u0411\u0438\u043E\u043C\u0430\u0442\u0435\u0440\u0438\u0430\u043B\u044B"
+    Parameter: unlock_proxy
+    Kind: Integer
+    Value: 9
+  - Table: MarketGoods
+    Key: "\u0411\u0438\u043E\u043C\u0430\u0442\u0435\u0440\u0438\u0430\u043B\u044B"
+    Parameter: lo_cr
+    Kind: Integer
+    Value: 334
+  - Table: MarketGoods
+    Key: "\u0411\u0438\u043E\u043C\u0430\u0442\u0435\u0440\u0438\u0430\u043B\u044B"
+    Parameter: hi_cr
+    Kind: Integer
+    Value: 484
+  - Table: MarketGoods
+    Key: "\u0411\u0438\u043E\u043C\u0430\u0442\u0435\u0440\u0438\u0430\u043B\u044B"
+    Parameter: capacity_candidate
+    Kind: Integer
+    Value: 1491
+  - Table: MarketGoods
+    Key: "\u0411\u0438\u043E\u043C\u0430\u0442\u0435\u0440\u0438\u0430\u043B\u044B"
+    Parameter: net_flow_20min
+    Kind: Integer
+    Value: 6
+  - Table: MarketGoods
+    Key: "\u041A\u0432\u0430\u043D\u0442\u043E\u0432\u044B\u0435 \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B"
+    Parameter: unlock_proxy
+    Kind: Integer
+    Value: 10
+  - Table: MarketGoods
+    Key: "\u041A\u0432\u0430\u043D\u0442\u043E\u0432\u044B\u0435 \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B"
+    Parameter: lo_cr
+    Kind: Integer
+    Value: 874
+  - Table: MarketGoods
+    Key: "\u041A\u0432\u0430\u043D\u0442\u043E\u0432\u044B\u0435 \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B"
+    Parameter: hi_cr
+    Kind: Integer
+    Value: 1268
+  - Table: MarketGoods
+    Key: "\u041A\u0432\u0430\u043D\u0442\u043E\u0432\u044B\u0435 \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B"
+    Parameter: capacity_candidate
+    Kind: Integer
+    Value: 1491
+  - Table: MarketGoods
+    Key: "\u041A\u0432\u0430\u043D\u0442\u043E\u0432\u044B\u0435 \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442\u044B"
+    Parameter: net_flow_20min
+    Kind: Integer
+    Value: 2
+  - Table: LootRules
+    Key: condition_10_20
+    Parameter: value_1
+    Kind: Number
+    Value: 0.1
+  - Table: LootRules
+    Key: condition_21_40
+    Parameter: value_1
+    Kind: Number
+    Value: 0.2
+  - Table: LootRules
+    Key: condition_41_60
+    Parameter: value_1
+    Kind: Number
+    Value: 0.4
+  - Table: LootRules
+    Key: condition_61_80
+    Parameter: value_1
+    Kind: Number
+    Value: 0.2
+  - Table: LootRules
+    Key: condition_81_100
+    Parameter: value_1
+    Kind: Number
+    Value: 0.1
+  - Table: LootRules
+    Key: tier_minus2
+    Parameter: value_1
+    Kind: Number
+    Value: 0.2
+  - Table: LootRules
+    Key: tier_minus2
+    Parameter: value_2
+    Kind: Number
+    Value: 0.05
+  - Table: LootRules
+    Key: tier_minus1
+    Parameter: value_1
+    Kind: Number
+    Value: 0.4
+  - Table: LootRules
+    Key: tier_minus1
+    Parameter: value_2
+    Kind: Number
+    Value: 0.25
+  - Table: LootRules
+    Key: tier_same
+    Parameter: value_1
+    Kind: Number
+    Value: 0.4
+  - Table: LootRules
+    Key: tier_same
+    Parameter: value_2
+    Kind: Number
+    Value: 0.7
+  - Table: LootRules
+    Key: count_0
+    Parameter: value_1
+    Kind: Number
+    Value: 0.4
+  - Table: LootRules
+    Key: count_0
+    Parameter: value_2
+    Kind: Number
+    Value: 0.25
+  - Table: LootRules
+    Key: count_0
+    Parameter: value_3
+    Kind: Number
+    Value: 0.1
+  - Table: LootRules
+    Key: count_1
+    Parameter: value_1
+    Kind: Number
+    Value: 0.5
+  - Table: LootRules
+    Key: count_1
+    Parameter: value_2
+    Kind: Number
+    Value: 0.5
+  - Table: LootRules
+    Key: count_1
+    Parameter: value_3
+    Kind: Number
+    Value: 0.4
+  - Table: LootRules
+    Key: count_2
+    Parameter: value_1
+    Kind: Number
+    Value: 0.1
+  - Table: LootRules
+    Key: count_2
+    Parameter: value_2
+    Kind: Number
+    Value: 0.2
+  - Table: LootRules
+    Key: count_2
+    Parameter: value_3
+    Kind: Number
+    Value: 0.35
+  - Table: LootRules
+    Key: count_3
+    Parameter: value_1
+    Kind: Integer
+    Value: 0
+  - Table: LootRules
+    Key: count_3
+    Parameter: value_2
+    Kind: Number
+    Value: 0.05
+  - Table: LootRules
+    Key: count_3
+    Parameter: value_3
+    Kind: Number
+    Value: 0.15
+  - Table: LootRules
+    Key: weapon_share
+    Parameter: value_1
+    Kind: Number
+    Value: 0.5
+  - Table: WearRules
+    Key: Engine
+    Parameter: base_L1
+    Kind: Integer
+    Value: 5
+  - Table: WearRules
+    Key: Engine
+    Parameter: unit
+    Kind: Text
+    Value: moving hours
+  - Table: WearRules
+    Key: Engine
+    Parameter: trigger
+    Kind: Text
+    Value: moving tick
+  - Table: WearRules
+    Key: FuelTank
+    Parameter: base_L1
+    Kind: Integer
+    Value: 50
+  - Table: WearRules
+    Key: FuelTank
+    Parameter: unit
+    Kind: Text
+    Value: full tank equivalent
+  - Table: WearRules
+    Key: FuelTank
+    Parameter: trigger
+    Kind: Text
+    Value: fuel spent
+  - Table: WearRules
+    Key: Weapon
+    Parameter: base_L1
+    Kind: Integer
+    Value: 2
+  - Table: WearRules
+    Key: Weapon
+    Parameter: unit
+    Kind: Text
+    Value: continuous fire hours
+  - Table: WearRules
+    Key: Weapon
+    Parameter: trigger
+    Kind: Text
+    Value: shot; conversion requires timing
+  - Table: WearRules
+    Key: RepairDroid
+    Parameter: base_L1
+    Kind: Integer
+    Value: 20
+  - Table: WearRules
+    Key: RepairDroid
+    Parameter: unit
+    Kind: Text
+    Value: reference hull HP equivalents
+  - Table: WearRules
+    Key: RepairDroid
+    Parameter: trigger
+    Kind: Text
+    Value: HP restored
+  - Table: WearRules
+    Key: Radar
+    Parameter: base_L1
+    Kind: Integer
+    Value: 10
+  - Table: WearRules
+    Key: Radar
+    Parameter: unit
+    Kind: Text
+    Value: active hours
+  - Table: WearRules
+    Key: Radar
+    Parameter: trigger
+    Kind: Text
+    Value: active tick
+  - Table: WearRules
+    Key: Scanner
+    Parameter: base_L1
+    Kind: Integer
+    Value: 10
+  - Table: WearRules
+    Key: Scanner
+    Parameter: unit
+    Kind: Text
+    Value: active hours
+  - Table: WearRules
+    Key: Scanner
+    Parameter: trigger
+    Kind: Text
+    Value: active tick, always active
+  - Table: WearRules
+    Key: Grabber
+    Parameter: base_L1
+    Kind: Integer
+    Value: 200
+  - Table: WearRules
+    Key: Grabber
+    Parameter: unit
+    Kind: Text
+    Value: objects
+  - Table: WearRules
+    Key: Grabber
+    Parameter: trigger
+    Kind: Text
+    Value: collected object
+  - Table: WearRules
+    Key: Hull
+    Parameter: unit
+    Kind: Text
+    Value: damage only
+  - Table: WearRules
+    Key: Hull
+    Parameter: trigger
+    Kind: Text
+    Value: no wear
+  - Table: WearRules
+    Key: ShieldGenerator
+    Parameter: unit
+    Kind: Text
+    Value: damage only
+  - Table: WearRules
+    Key: ShieldGenerator
+    Parameter: trigger
+    Kind: Text
+    Value: no wear
+  - Table: WearLevel
+    Key: 1
+    Parameter: resource_multiplier
+    Kind: Integer
+    Value: 1
+  - Table: WearLevel
+    Key: 2
+    Parameter: resource_multiplier
+    Kind: Number
+    Value: 1.1
+  - Table: WearLevel
+    Key: 3
+    Parameter: resource_multiplier
+    Kind: Number
+    Value: 1.2
+  - Table: WearLevel
+    Key: 4
+    Parameter: resource_multiplier
+    Kind: Number
+    Value: 1.3
+  - Table: WearLevel
+    Key: 5
+    Parameter: resource_multiplier
+    Kind: Number
+    Value: 1.4
+  - Table: WearLevel
+    Key: 6
+    Parameter: resource_multiplier
+    Kind: Number
+    Value: 1.5
+  - Table: WearLevel
+    Key: 7
+    Parameter: resource_multiplier
+    Kind: Number
+    Value: 1.6
+  - Table: WearLevel
+    Key: 8
+    Parameter: resource_multiplier
+    Kind: Number
+    Value: 1.7
+  - Table: WearLevel
+    Key: 9
+    Parameter: resource_multiplier
+    Kind: Number
+    Value: 1.8
+  - Table: WearLevel
+    Key: 10
+    Parameter: resource_multiplier
+    Kind: Integer
+    Value: 2
+  - Table: SciencePower
+    Key: 1
+    Parameter: power_proxy
+    Kind: Integer
+    Value: 1
+  - Table: SciencePower
+    Key: 1
+    Parameter: duration_reduction
+    Kind: Integer
+    Value: 0
+  - Table: SciencePower
+    Key: 2
+    Parameter: power_proxy
+    Kind: Integer
+    Value: 2
+  - Table: SciencePower
+    Key: 2
+    Parameter: duration_reduction
+    Kind: Number
+    Value: 0.01
+  - Table: SciencePower
+    Key: 3
+    Parameter: power_proxy
+    Kind: Integer
+    Value: 5
+  - Table: SciencePower
+    Key: 3
+    Parameter: duration_reduction
+    Kind: Number
+    Value: 0.04
+  - Table: SciencePower
+    Key: 4
+    Parameter: power_proxy
+    Kind: Integer
+    Value: 7
+  - Table: SciencePower
+    Key: 4
+    Parameter: duration_reduction
+    Kind: Number
+    Value: 0.06
+  - Table: SciencePower
+    Key: 5
+    Parameter: power_proxy
+    Kind: Integer
+    Value: 13
+  - Table: SciencePower
+    Key: 5
+    Parameter: duration_reduction
+    Kind: Number
+    Value: 0.12
+  - Table: SciencePower
+    Key: 6
+    Parameter: power_proxy
+    Kind: Integer
+    Value: 19
+  - Table: SciencePower
+    Key: 6
+    Parameter: duration_reduction
+    Kind: Number
+    Value: 0.18
+  - Table: SciencePower
+    Key: 7
+    Parameter: power_proxy
+    Kind: Integer
+    Value: 19
+  - Table: SciencePower
+    Key: 7
+    Parameter: duration_reduction
+    Kind: Number
+    Value: 0.18
+  - Table: SciencePower
+    Key: 8
+    Parameter: power_proxy
+    Kind: Integer
+    Value: 19
+  - Table: SciencePower
+    Key: 8
+    Parameter: duration_reduction
+    Kind: Number
+    Value: 0.18
+  - Table: SciencePower
+    Key: 9
+    Parameter: power_proxy
+    Kind: Integer
+    Value: 22
+  - Table: SciencePower
+    Key: 9
+    Parameter: duration_reduction
+    Kind: Number
+    Value: 0.21
+  - Table: SciencePower
+    Key: 10
+    Parameter: power_proxy
+    Kind: Integer
+    Value: 45
+  - Table: SciencePower
+    Key: 10
+    Parameter: duration_reduction
+    Kind: Number
+    Value: 0.44
+  ModeledWearRules:
+  - EquipmentType: Engine
+    Unit: moving hours
+    Trigger: moving tick
+    HasBaseResource: 1
+    BaseResource: 5
+  - EquipmentType: FuelTank
+    Unit: full tank equivalent
+    Trigger: fuel spent
+    HasBaseResource: 1
+    BaseResource: 50
+  - EquipmentType: Weapon
+    Unit: continuous fire hours
+    Trigger: shot; conversion requires timing
+    HasBaseResource: 1
+    BaseResource: 2
+  - EquipmentType: RepairDroid
+    Unit: reference hull HP equivalents
+    Trigger: HP restored
+    HasBaseResource: 1
+    BaseResource: 20
+  - EquipmentType: Radar
+    Unit: active hours
+    Trigger: active tick
+    HasBaseResource: 1
+    BaseResource: 10
+  - EquipmentType: Scanner
+    Unit: active hours
+    Trigger: active tick, always active
+    HasBaseResource: 1
+    BaseResource: 10
+  - EquipmentType: Grabber
+    Unit: objects
+    Trigger: collected object
+    HasBaseResource: 1
+    BaseResource: 200
+  - EquipmentType: Hull
+    Unit: damage only
+    Trigger: no wear
+    HasBaseResource: 0
+    BaseResource: 0
+  - EquipmentType: ShieldGenerator
+    Unit: damage only
+    Trigger: no wear
+    HasBaseResource: 0
+    BaseResource: 0
+  ModeledWearResourceByLevel:
+  - 1
+  - 1.1
+  - 1.2
+  - 1.3
+  - 1.4
+  - 1.5
+  - 1.6
+  - 1.7
+  - 1.8
+  - 2
+  ModeledLootRules:
+  - Rule: condition_10_20
+    Values:
+    - 0.1
+  - Rule: condition_21_40
+    Values:
+    - 0.2
+  - Rule: condition_41_60
+    Values:
+    - 0.4
+  - Rule: condition_61_80
+    Values:
+    - 0.2
+  - Rule: condition_81_100
+    Values:
+    - 0.1
+  - Rule: tier_minus2
+    Values:
+    - 0.2
+    - 0.05
+  - Rule: tier_minus1
+    Values:
+    - 0.4
+    - 0.25
+  - Rule: tier_same
+    Values:
+    - 0.4
+    - 0.7
+  - Rule: count_0
+    Values:
+    - 0.4
+    - 0.25
+    - 0.1
+  - Rule: count_1
+    Values:
+    - 0.5
+    - 0.5
+    - 0.4
+  - Rule: count_2
+    Values:
+    - 0.1
+    - 0.2
+    - 0.35
+  - Rule: count_3
+    Values:
+    - 0
+    - 0.05
+    - 0.15
+  - Rule: weapon_share
+    Values:
+    - 0.5
+  ModeledScienceByGalaxyLevel:
+  - GalaxyLevel: 1
+    PowerProxy: 1
+    DurationReduction: 0
+  - GalaxyLevel: 2
+    PowerProxy: 2
+    DurationReduction: 0.01
+  - GalaxyLevel: 3
+    PowerProxy: 5
+    DurationReduction: 0.04
+  - GalaxyLevel: 4
+    PowerProxy: 7
+    DurationReduction: 0.06
+  - GalaxyLevel: 5
+    PowerProxy: 13
+    DurationReduction: 0.12
+  - GalaxyLevel: 6
+    PowerProxy: 19
+    DurationReduction: 0.18
+  - GalaxyLevel: 7
+    PowerProxy: 19
+    DurationReduction: 0.18
+  - GalaxyLevel: 8
+    PowerProxy: 19
+    DurationReduction: 0.18
+  - GalaxyLevel: 9
+    PowerProxy: 22
+    DurationReduction: 0.21
+  - GalaxyLevel: 10
+    PowerProxy: 45
+    DurationReduction: 0.44

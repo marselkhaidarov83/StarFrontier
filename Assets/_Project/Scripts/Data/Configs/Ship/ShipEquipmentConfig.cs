@@ -39,6 +39,8 @@ public sealed class ShipEquipmentRuntimeStats
 [CreateAssetMenu(menuName = "StarFrontier/Configs/Ship/Equipment")]
 public sealed class ShipEquipmentConfig : ItemConfig
 {
+    public EquipmentBalancePrice BalancePrice;
+
     [SerializeField, Tooltip("Оборудование врагов. Не попадает в предложения рынка и обратный выкуп.")]
     private bool enemyOnly;
     public bool EnemyOnly => enemyOnly;

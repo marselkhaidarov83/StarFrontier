@@ -8,25 +8,12 @@ public static partial class BalanceBlockAssetGenerator
 {
     const string Block03SourceCommit = "00ffeca93b3c39a9d64ccacfff5c8a2546d97558";
     const string InvasionGroupsSheet = "EnemyInvasionGroupSpawnRule";
+    const string Block03ExactGroupsSheet = "B03 03b Группы";
+    const string BalancedGroupId = "enemy_group_spawn_balanced_01";
+    const string UpdateBalancedGroups = "UPDATE_MODELED_GROUPS";
     static readonly string[] WarFactions = { "ai", "ancients", "infected" };
 
     static void RunBlock03(Operation mode, Report report)
-    {
-        if (mode == Operation.Block03_DryRun)
-            EditorPrefs.DeleteKey(Block03DryKey);
-        try
-        {
-            PrepareBlock03(mode, report);
-        }
-        catch
-        {
-            if (mode != Operation.Block03_Validate)
-                EditorPrefs.DeleteKey(Block03DryKey);
-            throw;
-        }
-    }
-
-    static void PrepareBlock03(Operation mode, Report report)
     {
         string source = FindSource("Block03", report);
         string systemsSource = FindSource("Block02", report);
@@ -77,9 +64,9 @@ public static partial class BalanceBlockAssetGenerator
                 string operation = entry.Need("operation");
                 if (data.Any(row => row.Need("id") != id || row.Need("action").Split(';')[0] != operation))
                     throw new InvalidDataException("Block03 identity or operation differs: " + path);
-                if ((table.Name == nameof(InvasionSpawnRuleSetConfig) && operation != "KEEP_EXISTING") ||
-                    (table.Name != nameof(InvasionSpawnRuleSetConfig) &&
-                        operation != "HOLD_RUNTIME" && !(table.Name == InvasionGroupsSheet && operation == "HOLD_BINDING_AUDIT")))
+                string expectedOperation = table.Name == nameof(InvasionSpawnRuleSetConfig) ? "KEEP_EXISTING" :
+                    table.Name == InvasionGroupsSheet && id == BalancedGroupId ? UpdateBalancedGroups : "HOLD_RUNTIME";
+                if (operation != expectedOperation)
                     throw new InvalidDataException("Block03 live asset has an unsupported operation: " + operation);
 
                 var asset = LoadBalanceAsset<BaseConfig>(path, id);
@@ -100,7 +87,7 @@ public static partial class BalanceBlockAssetGenerator
                         garrisons.Add(garrisonRule.Faction, garrisonRule);
                         break;
                     case InvasionScheduleConfig schedule:
-                        CheckBlock03Schedule(schedule, data);
+                        CheckBlock03Schedule(data);
                         break;
                     case StationTypeConfig station:
                         CheckBlock03Station(station, data, report);
@@ -112,24 +99,23 @@ public static partial class BalanceBlockAssetGenerator
 
                 if (operation == "KEEP_EXISTING")
                     report.Same++;
-                else
-                    report.Held++;
-                report.Add($"{operation} {path} ({data.Length} строк)");
+                report.Add($"SOURCE {operation} {path} ({data.Length} строк)");
             }
         }
 
         if (registry.Count != 14 || visited.Count != registry.Count)
             throw new InvalidDataException("Block03 manifest must cover exactly 14 asset paths.");
         CheckBlock03GroupMatrix(book, groupBounds, groupShares);
+        CheckBlock03Parameters(book, sourceRows, groupBounds, groupShares);
         CheckBlock03WarBindings(systemsBook, snapshot, report, invasionRules, groups, garrisons);
         CompareSnapshot(snapshot, report);
         if (sourceHash != Hash(source) || systemsHash != Hash(systemsSource) ||
             head != GitCheck("rev-parse", "HEAD").Trim())
             report.Error("Исходные книги или HEAD изменились во время проверки блока 03.");
-        report.Add("BLOCK03: 14 существующих ассетов проверены. Модель формируется в отдельном пакете.");
+        report.Add("BLOCK03: 14 существующих ассетов проверены. Проверены исходные таблицы модели.");
         report.Add("BLOCK03: проверены 45 составов групп, 47 строк расписания и 500 строк прочности станций.");
         if (report.Errors == 0)
-            ProcessBlock03Package(mode, book, sourceRows, enemies, snapshot, source, systemsSource,
+            ApplyBlock03Model(mode, book, sourceRows, enemies, snapshot, source, systemsSource,
                 head, sourceHash, systemsHash, report);
     }
 
@@ -199,7 +185,7 @@ public static partial class BalanceBlockAssetGenerator
         }
     }
 
-    static void CheckBlock03Schedule(InvasionScheduleConfig schedule, Row[] rows)
+    static void CheckBlock03Schedule(Row[] rows)
     {
         var byCount = rows.ToDictionary(row => row.Int("Proposed_AlliedCount"));
         float previousPeriod = float.PositiveInfinity;
@@ -207,7 +193,8 @@ public static partial class BalanceBlockAssetGenerator
         {
             var row = byCount[count];
             if (row.Int("Proposed_MaxActive") != (count + 7) / 8 ||
-                row.Int("minimumCaptureDelayTicks") != schedule.MinimumCaptureDelayTicks)
+                row.Int("minimumCaptureDelayTicks") < 0 ||
+                row.Int("minimumCaptureDelayTicks") != byCount[0].Int("minimumCaptureDelayTicks"))
                 throw new InvalidDataException(row.Context + ": invalid invasion cap or capture delay");
             if (count == 0)
             {
@@ -254,13 +241,13 @@ public static partial class BalanceBlockAssetGenerator
         }
         if (liveDifferences.Count > 0)
             report.Add($"HOLD {station.Id}: действующие HP или саморемонт отличаются от базы Excel на уровнях " +
-                string.Join(", ", liveDifferences.OrderBy(level => level)) + ". Значения сохранены.");
+                string.Join(", ", liveDifferences.OrderBy(level => level)) + ". Импорт использует Proposed_MaxHealth и сохраняет действующий саморемонт.");
     }
 
     static void CheckBlock03GroupMatrix(Book book, Dictionary<int, (int Min, int Max)> bounds,
         Dictionary<(int, int), float> shares)
     {
-        var matrix = book.Read("03 Состав групп")
+        var matrix = book.Read(Block03ExactGroupsSheet)
             .GroupBy(row => (Tier: ReadBalanceLevel(row, "L галактики"), Size: row.Int("Общий N")))
             .ToDictionary(group => group.Key, group => group.ToDictionary(row => ReadBalanceLevel(row, "L врага")));
         if (matrix.Count != 45)
@@ -287,6 +274,43 @@ public static partial class BalanceBlockAssetGenerator
                         row.Int("Точное число") != (int)Math.Floor(part.Units) + (i < remaining ? 1 : 0))
                         throw new InvalidDataException(row.Context + ": invalid largest-remainder allocation");
                 }
+            }
+        }
+    }
+
+    static void CheckBlock03Parameters(Book book, Dictionary<BaseConfig, Row[]> sources,
+        Dictionary<int, (int Min, int Max)> bounds, Dictionary<(int, int), float> shares)
+    {
+        var parameters = book.Read("B03 01 Параметры").ToDictionary(row => ReadBalanceLevel(row, "L галактики"));
+        var composition = book.Read("B03 03 Состав").ToDictionary(row =>
+            (ReadBalanceLevel(row, "L галактики"), ReadBalanceLevel(row, "L врага")));
+        if (parameters.Count != 10 || composition.Count != shares.Count)
+            throw new InvalidDataException("Блок 03: неполный набор параметров или состава по уровням.");
+        foreach (var field in new[] { "Invasion Min", "Invasion Max", "Garrison Min", "Garrison Max",
+                     "Online сек/+1", "Offline сек/+1", "Квота/45 мин" })
+            if (parameters[1].Int(field) != 0)
+                throw new InvalidDataException("Блок 03: боевые параметры первого уровня должны быть нулевыми.");
+        foreach (var source in sources.Where(pair => pair.Key is EnemySpawnRuleConfig))
+        foreach (var tier in source.Value.GroupBy(row => row.Int("galaxyLevel")))
+        {
+            var model = parameters[tier.Key];
+            var size = bounds[tier.Key];
+            if (model.Int("Invasion Min") != size.Min || model.Int("Invasion Max") != size.Max ||
+                model.Int("Garrison Min") != tier.Sum(row => row.Int("initialMin")) ||
+                model.Int("Garrison Max") != tier.Sum(row => row.Int("maxCount")))
+                throw new InvalidDataException(model.Context + ": итоговые размеры групп или гарнизона расходятся с таблицами ассетов.");
+            foreach (var row in tier)
+            {
+                var key = (tier.Key, row.Int("enemyLevel"));
+                var member = composition[key];
+                if (Math.Abs(NonnegativeFloat(member, "Доля состава") - shares[key]) > 0.00001f ||
+                    member.Int("Min гарнизона тип") != row.Int("initialMin") ||
+                    member.Int("Max гарнизона тип") != row.Int("maxCount") ||
+                    member.Int("Вес refill (B02)") != row.Int("weight") ||
+                    model.Int("Online сек/+1") != row.Int("spawnIntervalSeconds") ||
+                    model.Int("Offline сек/+1") != row.Int("Proposed_OfflineSec") ||
+                    model.Int("Квота/45 мин") != row.Int("Audit_Quota45min"))
+                    throw new InvalidDataException(row.Context + ": параметры гарнизона расходятся с моделью.");
             }
         }
     }

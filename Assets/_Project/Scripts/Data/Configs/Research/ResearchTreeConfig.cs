@@ -15,6 +15,13 @@ using UnityEngine;
     public StationPaymentOption[] PaymentOptions = Array.Empty<StationPaymentOption>();
     [TextArea] public string EffectDescription;
     public ResearchEffectValue[] Effects = Array.Empty<ResearchEffectValue>();
+    [Min(0)] public float ModeledDurationSecondsAtMaxAcceleration;
+    [Min(0)] public int FullAccelerationDiamondCost;
+    public bool HasModeledEffectFraction;
+    public float ModeledEffectFraction;
+    public bool HasModeledDependency;
+    public ResearchUpgrade ModeledDependency;
+    [Range(0, 10)] public int ModeledDependencyLevel;
 }
 [Serializable] public sealed class ResearchNode
 {
@@ -32,5 +39,7 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "StarFrontier/Configs/Research/Tree")]
 public sealed class ResearchTreeConfig : BaseConfig
 {
+    public ModeledAssetParameter[] ResearchModelParameters = System.Array.Empty<ModeledAssetParameter>();
+
     public ResearchBranchConfig[] Branches = Array.Empty<ResearchBranchConfig>();
 }

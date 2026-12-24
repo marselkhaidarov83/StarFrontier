@@ -112,7 +112,7 @@ public sealed class StationService : IStationService
             StationLifecycleRules.ApplySystemStatus(system.Station, system.SystemStatus);
             PlayerAnalyticsSafe.Track(PlayerAnalyticsAction.StationOperationStarted, true,
                 contentId: kind.ToString(), quantity: quote.TargetLevel, before: before);
-            StationLifecycleRules.Advance(system, 0d, level => config.StationTypeConfig?.GetLevel(level)?.EffectiveMaxHealth ?? StationInfrastructureRules.DefaultMaxHealth(level), HasEnemies(systemId)); // Complete zero-time variants exactly once.
+            StationLifecycleRules.Advance(system, 0d, level => config.StationTypeConfig?.GetLevel(level)?.GetMaxHealth(_session.State.Galaxy.GalaxyLevel) ?? StationInfrastructureRules.DefaultMaxHealth(level), HasEnemies(systemId)); // Complete zero-time variants exactly once.
             Notify(system, "OperationStarted");
             PublishSaveRequest("station_operation_started");
             _events?.PublishSafely(new CreditsChangedEvent(_session.State.Player.Credits), _ => { });
@@ -146,7 +146,7 @@ public sealed class StationService : IStationService
             var station = system.Station;
             bool hadRecovery = station.Recovery != null;
             bool hadDevelopment = station.Development != null;
-            StationLifecycleRules.Advance(system, seconds, level => _resolveSystem(system.SystemId)?.Station?.StationTypeConfig?.GetLevel(level)?.EffectiveMaxHealth ?? StationInfrastructureRules.DefaultMaxHealth(level), HasEnemies(system.SystemId));
+            StationLifecycleRules.Advance(system, seconds, level => _resolveSystem(system.SystemId)?.Station?.StationTypeConfig?.GetLevel(level)?.GetMaxHealth(_session.State.Galaxy.GalaxyLevel) ?? StationInfrastructureRules.DefaultMaxHealth(level), HasEnemies(system.SystemId));
             bool completed = (hadRecovery && station.Recovery == null) ||
                 (hadDevelopment && station.Development == null);
             Notify(system, completed ? "OperationCompleted" : "Progress");
@@ -263,7 +263,7 @@ public sealed class StationService : IStationService
         }
         // Saved type/level and accepted duration/costs are authoritative even after an asset edit/removal.
         StationLifecycleRules.Normalize(system);
-        if (StationInfrastructureRules.EnsureHealth(system, config?.StationTypeConfig?.GetLevel(station.Level)?.EffectiveMaxHealth ?? 0))
+        if (StationInfrastructureRules.EnsureHealth(system, config?.StationTypeConfig?.GetLevel(station.Level)?.GetMaxHealth(_session.State.Galaxy.GalaxyLevel) ?? 0))
             Log("HEALTH", system.SystemId, "Health=" + station.Health + "/" + station.MaxHealth);
         var previousPause = station.Development?.PauseReason;
         StationLifecycleRules.RefreshDevelopmentPause(system, HasEnemies(system.SystemId));

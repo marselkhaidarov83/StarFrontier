@@ -60,8 +60,8 @@ MonoBehaviour:
     RouteObjectiveUnavailable: 
   durationDays: 0
   creditRewardMode: 2
-  creditRewardMin: 40
-  creditRewardMax: 80
+  creditRewardMin: 623
+  creditRewardMax: 623
   xpRewardMin: 15
   xpRewardMax: 25
   rewardCredits: 0

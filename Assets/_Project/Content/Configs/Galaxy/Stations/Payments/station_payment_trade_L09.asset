@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: station_payment_trade_L09
   m_EditorClassIdentifier: Data::StationPaymentOptionsConfig
   id: station_payment_trade_L09
-  displayName: "station_payment_trade_L09"
-  description: ""
+  displayName: station_payment_trade_L09
+  description: 
   icon: {fileID: 0}
   Options:
   - Id: credits_astralites
     Costs:
     - Resource: 0
       Item: {fileID: 0}
-      Amount: 9000
+      Amount: 7460
     - Resource: 1
       Item: {fileID: 11400000, guid: ccee6e78e3194e1792e9587da1c61229, type: 2}
       Amount: 45
@@ -30,5 +30,5 @@ MonoBehaviour:
     Costs:
     - Resource: 2
       Item: {fileID: 0}
-      Amount: 450
+      Amount: 24
     DurationSeconds: 10

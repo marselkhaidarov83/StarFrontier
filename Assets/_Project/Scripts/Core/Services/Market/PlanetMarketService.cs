@@ -535,12 +535,18 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
     private MarketEquipmentCatalogEntry EquipmentRule(MarketProfileConfig profile, SystemNpcWeaponRuntimeState item) =>
         (MarketEquipmentCatalogEntry)profile.GetLevel(MarketLevel)?.Equipment?.Find(x => x?.Matches(item) == true)
         ?? _config.EquipmentCatalog?.FirstOrDefault(x => x?.Matches(item) == true);
+    private EquipmentBalancePrice BalancePrice(SystemNpcWeaponRuntimeState equipment) =>
+        EquipmentBalancePrice.For(equipment.IsComponent
+            ? (BaseConfig)_config.GetItemConfigById(equipment.ComponentConfigId)
+            : _config.GetWeaponConfigById(equipment.WeaponConfigId));
+
     public int EquipmentPrice(SystemNpcWeaponRuntimeState equipment, bool buy)
     {
         if (equipment == null || !Current(out var market, out var profile)) return 0;
         var listing = market.Equipment.Find(x => x?.Equipment?.InstanceId == equipment.InstanceId);
-        int basic = listing?.NewPrice ?? EquipmentBasePrice(profile, equipment);
-        // Buying used equipment never costs less than its current sale quote.
+        var balance = BalancePrice(equipment);
+        int basic = buy ? balance.Purchase : balance.Sale;
+        if (basic <= 0) basic = listing?.NewPrice ?? EquipmentBasePrice(profile, equipment);
         return MarketEconomyRules.EquipmentSellPrice(basic, equipment.CurrentDurability, equipment.MaximumDurability);
     }
     private int EquipmentBasePrice(MarketProfileConfig profile, SystemNpcWeaponRuntimeState item)
@@ -582,7 +588,7 @@ public sealed partial class PlanetMarketService : IPlanetMarketService
         var rule = EquipmentRule(profile, equipment);
         if (buy && (IsEnemyEquipment(equipment) || !ValidEquipmentRule(rule, MarketLevel))) return false;
         int basePrice = buy ? listing.NewPrice : EquipmentBasePrice(profile, equipment);
-        int price = MarketEconomyRules.EquipmentSellPrice(basePrice, equipment.CurrentDurability, equipment.MaximumDurability);
+        int price = EquipmentPrice(equipment, buy);
         if (!HasEquipmentConfig(equipment) || price <= 0) return false;
         if (buy && (State.Player.Credits < price || (!warehouse &&
             (!CanCarryEquipment(equipment) || StartingPath?.CanBuyTutorialUpgrade(price) == false))))

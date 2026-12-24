@@ -64,7 +64,7 @@ public static class StationUpgradeDebug2A
         }
         // Finish an already paid improvement as well; never charge or refund its payment.
         station.Development.ElapsedSeconds = station.Development.DurationSeconds;
-        StationLifecycleRules.Advance(system, 0, _ => settings.EffectiveMaxHealth, false);
+        StationLifecycleRules.Advance(system, 0, _ => settings.GetMaxHealth(galaxyLevel), false);
         reason = station.Level == target ? string.Empty : "UpgradeNotCompleted";
         return station.Level == target;
     }

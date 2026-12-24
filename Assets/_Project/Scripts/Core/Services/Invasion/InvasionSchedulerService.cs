@@ -76,7 +76,9 @@ public sealed class InvasionSchedulerService :
             GetCurrentGalaxyLevel();
 
         InvasionScheduleLevelEntry levelEntry =
-            scheduleConfig.GetEntryForGalaxyLevel(galaxyLevel);
+            scheduleConfig.UsesAlliedSystemCount
+                ? scheduleConfig.GetEntryForAlliedSystemCount(CountOpenAlliedSystems())
+                : scheduleConfig.GetEntryForGalaxyLevel(galaxyLevel);
 
         if (levelEntry == null)
         {
@@ -85,6 +87,13 @@ public sealed class InvasionSchedulerService :
                 "Scheduled invasion skipped: no level entry. GalaxyLevel=" +
                 galaxyLevel);
 
+            return;
+        }
+
+        if ((scheduleConfig.UsesAlliedSystemCount && galaxyLevel == 1) ||
+            GetMaxActiveInvasions(levelEntry) == 0)
+        {
+            _elapsedSeconds = 0f;
             return;
         }
 
@@ -379,6 +388,20 @@ public sealed class InvasionSchedulerService :
 
 
 
+
+    private int CountOpenAlliedSystems()
+    {
+        var galaxy = _gameSessionService.State.Galaxy;
+        var unlocked = new HashSet<string>(galaxy.Sectors.Where(sector => sector != null && sector.IsUnlocked)
+            .Select(sector => sector.SectorId));
+        var allied = new HashSet<string>(galaxy.Systems.Where(system => system != null &&
+            !system.ProtectedFromFactionWar && system.SystemStatus != StarSystemStatus.Captured)
+            .Select(system => system.SystemId));
+
+        return _configService.GetAllSectors().Where(sector => sector != null && unlocked.Contains(sector.Id))
+            .SelectMany(sector => sector.Systems).Where(system => system != null && allied.Contains(system.Id))
+            .Select(system => system.Id).Distinct().Count();
+    }
 
     private int GetCurrentGalaxyLevel()
     {

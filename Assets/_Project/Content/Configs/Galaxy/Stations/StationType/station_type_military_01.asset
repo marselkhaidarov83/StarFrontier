@@ -20,24 +20,153 @@ MonoBehaviour:
     \u043A\u043E\u043D\u0442\u0440\u043E\u043B\u044F \u0438 \u0437\u0430\u0449\u0438\u0442\u044B
     \u043C\u0430\u0440\u0448\u0440\u0443\u0442\u043E\u0432"
   icon: {fileID: 21300000, guid: 5a3c9395712f34e97911526f60d150ce, type: 3}
-  stationType: 0
   hasMarket: 1
   hasMissions: 1
   hasRepair: 1
   hasMedical: 0
   hasResearch: 0
   hasSpecializedResearch: 1
-  operationInteractionDistance: 300
   hasRangerBoard: 0
   hasMilitaryContracts: 1
-  defaultMarketProfile: {fileID: 11400000, guid: c8495eecf57c4c73b8c49581e4f77b70, type: 2}
-  defaultMissionPool: {fileID: 11400000, guid: 634e9f9cf07249ee9cdaeb03e0387454, type: 2}
+  marketIllustration: {fileID: 21300000, guid: 419429d9a76a440f84fa771ae455536b, type: 3}
   missionIllustration: {fileID: 21300000, guid: fd75b62c2648401f8bcc50e0531607e3, type: 3}
   refuelIllustration: {fileID: 21300000, guid: e7e892a5efd14d3aa3140e1fbc35f20a, type: 3}
   researchIllustration: {fileID: 21300000, guid: fd75b62c2648401f8bcc50e0531607e3, type: 3}
   repairIllustration: {fileID: 21300000, guid: b7491af7cbb04385b6a4775ac322abd3, type: 3}
-  localOffset: {x: 0, y: 0}
-  marketIllustration: {fileID: 21300000, guid: 419429d9a76a440f84fa771ae455536b, type: 3}
+  stationType: 0
+  operationInteractionDistance: 300
+  Levels:
+  - Level: 1
+    MaxHealth: 400
+    maxHealthByGalaxyLevel: 90010000f2010000980200007c03000040050000c30600006b090000d80c00001c12000018190000
+    RangerAttackProbability: 0
+    ScienceRate: 0
+    HealthPerTick: 2
+    ModeledRecoveryMinutesPerPercent: 1
+    ModeledCivilianPopulationMultiplier: 1
+    ModeledRangerPopulationMultiplier: 1
+    ModeledMilitaryPopulationMultiplier: 1
+    ModeledMilitarySpawnIntervalMultiplier: 1
+    RecoveryPayment: {fileID: 11400000, guid: 9d3294ff4a5fbb92d27bc3db5a660a86, type: 2}
+    RequiredGalaxyLevel: 1
+  - Level: 2
+    MaxHealth: 450
+    maxHealthByGalaxyLevel: c201000030020000eb020000ec030000e80500009c070000990a0000730e0000601400003b1c0000
+    RangerAttackProbability: 0
+    ScienceRate: 0
+    HealthPerTick: 4
+    ModeledRecoveryMinutesPerPercent: 2
+    ModeledCivilianPopulationMultiplier: 1.1283
+    ModeledRangerPopulationMultiplier: 1.06415
+    ModeledMilitaryPopulationMultiplier: 1.096225
+    ModeledMilitarySpawnIntervalMultiplier: 0.95
+    RecoveryPayment: {fileID: 11400000, guid: d018fbd44fe5272113fcf69277108585, type: 2}
+    RequiredGalaxyLevel: 2
+  - Level: 3
+    MaxHealth: 500
+    maxHealthByGalaxyLevel: f40100006e0200003d0300005b0400009006000074080000c60b00000e100000a31600005e1f0000
+    RangerAttackProbability: 0
+    ScienceRate: 0
+    HealthPerTick: 6
+    ModeledRecoveryMinutesPerPercent: 3
+    ModeledCivilianPopulationMultiplier: 1.305151
+    ModeledRangerPopulationMultiplier: 1.152575
+    ModeledMilitaryPopulationMultiplier: 1.228863
+    ModeledMilitarySpawnIntervalMultiplier: 0.9
+    RecoveryPayment: {fileID: 11400000, guid: 9c555c42ab2c8c2908f745f6237b31e2, type: 2}
+    RequiredGalaxyLevel: 3
+  - Level: 4
+    MaxHealth: 550
+    maxHealthByGalaxyLevel: 26020000ad02000090030000cb040000380700004d090000f30c0000a9110000e618000081220000
+    RangerAttackProbability: 0
+    ScienceRate: 0
+    HealthPerTick: 8
+    ModeledRecoveryMinutesPerPercent: 4
+    ModeledCivilianPopulationMultiplier: 1.506557
+    ModeledRangerPopulationMultiplier: 1.253279
+    ModeledMilitaryPopulationMultiplier: 1.379918
+    ModeledMilitarySpawnIntervalMultiplier: 0.85
+    RecoveryPayment: {fileID: 11400000, guid: da6d9ca3c19011360c61e95060321641, type: 2}
+    RequiredGalaxyLevel: 4
+  - Level: 5
+    MaxHealth: 600
+    maxHealthByGalaxyLevel: 58020000eb020000e30300003b050000e0070000250a0000210e0000441300002a1b0000a4250000
+    RangerAttackProbability: 0
+    ScienceRate: 0
+    HealthPerTick: 10
+    ModeledRecoveryMinutesPerPercent: 5
+    ModeledCivilianPopulationMultiplier: 1.725775
+    ModeledRangerPopulationMultiplier: 1.362887
+    ModeledMilitaryPopulationMultiplier: 1.544331
+    ModeledMilitarySpawnIntervalMultiplier: 0.8
+    RecoveryPayment: {fileID: 11400000, guid: cc4cc44ba5b19e7af7f0a56ed0f86f5f, type: 2}
+    RequiredGalaxyLevel: 5
+  - Level: 6
+    MaxHealth: 650
+    maxHealthByGalaxyLevel: 8a0200002903000036040000aa05000088080000fe0a00004e0f0000df1400006e1d0000c7280000
+    RangerAttackProbability: 0
+    ScienceRate: 0
+    HealthPerTick: 12
+    ModeledRecoveryMinutesPerPercent: 6
+    ModeledCivilianPopulationMultiplier: 1.959267
+    ModeledRangerPopulationMultiplier: 1.479633
+    ModeledMilitaryPopulationMultiplier: 1.71945
+    ModeledMilitarySpawnIntervalMultiplier: 0.75
+    RecoveryPayment: {fileID: 11400000, guid: f02abbfba106c91ea1bad4f1d8eccd99, type: 2}
+    RequiredGalaxyLevel: 6
+  - Level: 7
+    MaxHealth: 700
+    maxHealthByGalaxyLevel: bc02000068030000890400001a06000030090000d60b00007c1000007a160000b11f0000ea2b0000
+    RangerAttackProbability: 0
+    ScienceRate: 0
+    HealthPerTick: 14
+    ModeledRecoveryMinutesPerPercent: 7
+    ModeledCivilianPopulationMultiplier: 2.204803
+    ModeledRangerPopulationMultiplier: 1.602401
+    ModeledMilitaryPopulationMultiplier: 1.903602
+    ModeledMilitarySpawnIntervalMultiplier: 0.7
+    RecoveryPayment: {fileID: 11400000, guid: a358dadffbbebe4ab8c42b0f01df0135, type: 2}
+    RequiredGalaxyLevel: 7
+  - Level: 8
+    MaxHealth: 750
+    maxHealthByGalaxyLevel: ee020000a6030000dc04000089060000d8090000ae0c0000a911000015180000f42100000d2f0000
+    RangerAttackProbability: 0
+    ScienceRate: 0
+    HealthPerTick: 16
+    ModeledRecoveryMinutesPerPercent: 8
+    ModeledCivilianPopulationMultiplier: 2.460829
+    ModeledRangerPopulationMultiplier: 1.730415
+    ModeledMilitaryPopulationMultiplier: 2.095622
+    ModeledMilitarySpawnIntervalMultiplier: 0.65
+    RecoveryPayment: {fileID: 11400000, guid: a178efc12d264f39a7be706091d3aaee, type: 2}
+    RequiredGalaxyLevel: 8
+  - Level: 9
+    MaxHealth: 800
+    maxHealthByGalaxyLevel: 20030000e40300002f050000f9060000800a0000870d0000d6120000b01900003824000030320000
+    RangerAttackProbability: 0
+    ScienceRate: 0
+    HealthPerTick: 18
+    ModeledRecoveryMinutesPerPercent: 9
+    ModeledCivilianPopulationMultiplier: 2.726193
+    ModeledRangerPopulationMultiplier: 1.863096
+    ModeledMilitaryPopulationMultiplier: 2.294645
+    ModeledMilitarySpawnIntervalMultiplier: 0.6
+    RecoveryPayment: {fileID: 11400000, guid: 4af617158e9ee1136c1d1b94e76fc9a2, type: 2}
+    RequiredGalaxyLevel: 9
+  - Level: 10
+    MaxHealth: 850
+    maxHealthByGalaxyLevel: 52030000220400008205000068070000280b00005f0e0000041400004b1b00007c26000053350000
+    RangerAttackProbability: 0
+    ScienceRate: 0
+    HealthPerTick: 20
+    ModeledRecoveryMinutesPerPercent: 10
+    ModeledCivilianPopulationMultiplier: 3
+    ModeledRangerPopulationMultiplier: 2
+    ModeledMilitaryPopulationMultiplier: 2.5
+    ModeledMilitarySpawnIntervalMultiplier: 0.55
+    RecoveryPayment: {fileID: 11400000, guid: cd5f05a0bb2a40077494589aa0204bc5, type: 2}
+    RequiredGalaxyLevel: 10
+  population: {fileID: 11400000, guid: 4f28bc239a5753a88cb1e5a43a88f6d8, type: 2}
   upgradeSettings:
   - TargetLevel: 1
     Payment: {fileID: 11400000, guid: dce7f713cbdcb34f7714d02a2530a33b, type: 2}
@@ -59,75 +188,6 @@ MonoBehaviour:
     Payment: {fileID: 11400000, guid: 6511165d8ed73c5751ce7691b96df017, type: 2}
   - TargetLevel: 10
     Payment: {fileID: 11400000, guid: 0b31cbc72aa600cb2bd3de65e144d0f0, type: 2}
-  population: {fileID: 11400000, guid: 4f28bc239a5753a88cb1e5a43a88f6d8, type: 2}
-  Levels:
-  - Level: 1
-    MaxHealth: 400
-    RangerAttackProbability: 0
-    ScienceRate: 0
-    HealthPerTick: 2
-    RecoveryPayment: {fileID: 11400000, guid: 9d3294ff4a5fbb92d27bc3db5a660a86, type: 2}
-    RequiredGalaxyLevel: 1
-  - Level: 2
-    MaxHealth: 450
-    RangerAttackProbability: 0
-    ScienceRate: 0
-    HealthPerTick: 4
-    RecoveryPayment: {fileID: 11400000, guid: d018fbd44fe5272113fcf69277108585, type: 2}
-    RequiredGalaxyLevel: 2
-  - Level: 3
-    MaxHealth: 500
-    RangerAttackProbability: 0
-    ScienceRate: 0
-    HealthPerTick: 6
-    RecoveryPayment: {fileID: 11400000, guid: 9c555c42ab2c8c2908f745f6237b31e2, type: 2}
-    RequiredGalaxyLevel: 3
-  - Level: 4
-    MaxHealth: 550
-    RangerAttackProbability: 0
-    ScienceRate: 0
-    HealthPerTick: 8
-    RecoveryPayment: {fileID: 11400000, guid: da6d9ca3c19011360c61e95060321641, type: 2}
-    RequiredGalaxyLevel: 4
-  - Level: 5
-    MaxHealth: 600
-    RangerAttackProbability: 0
-    ScienceRate: 0
-    HealthPerTick: 10
-    RecoveryPayment: {fileID: 11400000, guid: cc4cc44ba5b19e7af7f0a56ed0f86f5f, type: 2}
-    RequiredGalaxyLevel: 5
-  - Level: 6
-    MaxHealth: 650
-    RangerAttackProbability: 0
-    ScienceRate: 0
-    HealthPerTick: 12
-    RecoveryPayment: {fileID: 11400000, guid: f02abbfba106c91ea1bad4f1d8eccd99, type: 2}
-    RequiredGalaxyLevel: 6
-  - Level: 7
-    MaxHealth: 700
-    RangerAttackProbability: 0
-    ScienceRate: 0
-    HealthPerTick: 14
-    RecoveryPayment: {fileID: 11400000, guid: a358dadffbbebe4ab8c42b0f01df0135, type: 2}
-    RequiredGalaxyLevel: 7
-  - Level: 8
-    MaxHealth: 750
-    RangerAttackProbability: 0
-    ScienceRate: 0
-    HealthPerTick: 16
-    RecoveryPayment: {fileID: 11400000, guid: a178efc12d264f39a7be706091d3aaee, type: 2}
-    RequiredGalaxyLevel: 8
-  - Level: 9
-    MaxHealth: 800
-    RangerAttackProbability: 0
-    ScienceRate: 0
-    HealthPerTick: 18
-    RecoveryPayment: {fileID: 11400000, guid: 4af617158e9ee1136c1d1b94e76fc9a2, type: 2}
-    RequiredGalaxyLevel: 9
-  - Level: 10
-    MaxHealth: 850
-    RangerAttackProbability: 0
-    ScienceRate: 0
-    HealthPerTick: 20
-    RecoveryPayment: {fileID: 11400000, guid: cd5f05a0bb2a40077494589aa0204bc5, type: 2}
-    RequiredGalaxyLevel: 10
+  defaultMarketProfile: {fileID: 11400000, guid: c8495eecf57c4c73b8c49581e4f77b70, type: 2}
+  defaultMissionPool: {fileID: 11400000, guid: 634e9f9cf07249ee9cdaeb03e0387454, type: 2}
+  localOffset: {x: 0, y: 0}

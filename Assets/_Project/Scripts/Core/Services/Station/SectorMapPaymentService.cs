@@ -23,7 +23,10 @@ public sealed class SectorMapPaymentService : IStationCardService
     private string _ticket, _signature, _option;
 
     public int Order => _target?.Order ?? 0;
-    public bool IsZeroCost => Order > 0 && Prices[Order] == (0, 0, 0);
+    private (int credits, int astralites, int diamonds) Price => _target?.UseBalanceMapPrice == true
+        ? (_target.MapCredits, _target.MapAstralites, _target.MapDiamonds)
+        : Prices[Order];
+    public bool IsZeroCost => Order > 0 && Price == (0, 0, 0);
     public string ControlNotice { get; private set; }
 
     public SectorMapPaymentService(IGameSessionService session, IConfigService config, IStationCardService stations,
@@ -93,7 +96,7 @@ public sealed class SectorMapPaymentService : IStationCardService
         var card = GetCard(systemId);
         if (!CanOpen(card)) return Array.Empty<StationActionOffer>();
         bool control = HasControl();
-        var price = Prices[Order];
+        var price = Price;
         StationActionOffer Offer(string id, params StationPaymentCostSnapshot[] costs)
         {
             var quote = new StationOperationRuntimeState { Kind = StationOperationKind.Upgrade,

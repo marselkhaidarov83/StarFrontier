@@ -162,7 +162,7 @@ public static partial class BalanceBlockAssetGenerator
                         BuildPopulation(path, id, rows, stationRules, plans, snapshot, report);
                         break;
                     case EnemyRulesSheet:
-                        CheckHeldEnemyRule(path, id, rows, enemies, snapshot, report);
+                        BuildNormalEnemyRule(path, id, rows, enemies, plans, report);
                         break;
                     case RouteSheet:
                         BuildRouteFuel(path, id, entry, rows.Single(), plans, snapshot, report);
@@ -174,6 +174,16 @@ public static partial class BalanceBlockAssetGenerator
         if (usedPaths.Count != registry.Count)
             throw new InvalidDataException("Block02 manifest contains paths without source rows.");
         CheckSystemBindings(book, snapshot, report);
+        var galaxy = (GalaxyConfig)ProductiveRuntimeTarget(2, snapshot);
+        string galaxyPath = AssetDatabase.GetAssetPath(galaxy);
+        snapshot.Remove(galaxyPath);
+        snapshot.Remove(galaxyPath + ".meta");
+        protectedFiles.Remove(galaxyPath);
+        protectedFiles.Remove(galaxyPath + ".meta");
+        var modeledParameters = book.Read(ModeledParametersSheet);
+        const string modelField = nameof(GalaxyConfig.PopulationModelParameters);
+        AddBlock02Plan(plans, galaxy, galaxyPath, galaxy.Id, false, new[] { modelField },
+            (plan, output) => WriteModeledParameters(plan, modelField, modeledParameters, 607, output), report);
         foreach (var plan in plans)
         {
             if (plan.Changed && protectedFiles.ContainsKey(plan.Path))
@@ -186,7 +196,7 @@ public static partial class BalanceBlockAssetGenerator
             $"{report.BindingUpdates} файлов привязок станций. Отложено {report.Held} ассетов.");
         int routeFuelChanges = plans.Count(plan => plan.Asset is RouteConfig && plan.Changed);
         report.Add($"BLOCK02: маршрутов с изменением расхода топлива: {routeFuelChanges}.");
-        report.Add("HOLD: правила появления врагов и веса рейнджеров. Расход маршрута на HOLD сохраняется.");
+        report.Add("Блок 02: обычный спавн записывается в normalLevelEntries каждой фракции. Гарнизон блока 03 использует levelEntries.");
     }
 
     static void BuildRouteFuel(string path, string id, Row entry, Row row, List<Plan> plans,
@@ -477,14 +487,14 @@ public static partial class BalanceBlockAssetGenerator
         }, report);
     }
 
-    static void CheckHeldEnemyRule(string path, string id, Row[] rows, Dictionary<string, EnemyConfig> enemies,
-        Dictionary<string, string> snapshot, Report report)
+    static void BuildNormalEnemyRule(string path, string id, Row[] rows, Dictionary<string, EnemyConfig> enemies,
+        List<Plan> plans, Report report)
     {
         var asset = LoadBalanceAsset<EnemySpawnRuleConfig>(path, id);
         if (rows.Any(row => !row.Need("action").StartsWith("HOLD_RUNTIME;", StringComparison.Ordinal) ||
             !string.Equals(row.Need("faction"), asset.Faction.ToString(), StringComparison.OrdinalIgnoreCase)))
             throw new InvalidDataException("Enemy spawn HOLD or faction is invalid: " + path);
-        var levels = rows.GroupBy(row => ReadBalanceLevel(row, "galaxyLevel")).ToArray();
+        var levels = rows.GroupBy(row => ReadBalanceLevel(row, "galaxyLevel")).OrderBy(level => level.Key).ToArray();
         if (levels.Length != 10)
             throw new InvalidDataException("Enemy rule must cover galaxy levels 1–10: " + path);
         foreach (var level in levels)
@@ -492,7 +502,7 @@ public static partial class BalanceBlockAssetGenerator
             if (level.Key == 1)
             {
                 var row = level.Single();
-                if (row.Get("EnemyConfigID") != "" || row.Int("maxCount") != 0)
+                if (row.Get("EnemyConfigID") != "" || row.Int("initialMin") != 0 || row.Int("maxCount") != 0)
                     throw new InvalidDataException(row.Context + ": model level 1 must be empty");
                 continue;
             }
@@ -501,15 +511,45 @@ public static partial class BalanceBlockAssetGenerator
             foreach (var row in level)
             {
                 string enemyId = row.Need("EnemyConfigID");
-                if (!seen.Add(enemyId) || !enemies.ContainsKey(enemyId) ||
+                if (!seen.Add(enemyId) || !enemies.TryGetValue(enemyId, out var enemy) ||
+                    enemy.LootSpecies != asset.Faction || enemy.Level != row.Int("enemyLevel") ||
                     row.Int("initialMin") < 0 || row.Int("maxCount") < row.Int("initialMin") || row.Int("weight") < 1)
                     throw new InvalidDataException(row.Context + ": invalid enemy source");
             }
         }
-        Capture(path, snapshot);
-        report.Held++;
-        if (asset.HasValidEnemiesForGalaxyLevel(1))
-            report.Add("HOLD " + path + ": модель требует пустой L1, живое правило пока сохранено.");
+        const string field = "normalLevelEntries";
+        AddBlock02Plan(plans, asset, path, id, false, new[] { field }, (plan, output) =>
+        {
+            var entries = Prop(plan.SO, field);
+            Size(plan, entries, levels.Length, output);
+            for (int i = 0; i < levels.Length; i++)
+            {
+                var tier = levels[i];
+                var source = tier.First();
+                var entry = entries.GetArrayElementAtIndex(i);
+                var candidates = tier.Key == 1 ? Array.Empty<Row>() : tier.OrderBy(row => row.Int("enemyLevel")).ToArray();
+                float online = tier.Key == 1 ? 0f : NonnegativeFloat(source, "spawnIntervalSeconds");
+                float offline = tier.Key == 1 ? 0f : NonnegativeFloat(source, "Proposed_OfflineSec");
+                int quota = source.Int("Audit_Quota45min");
+                if (quota < 0 || candidates.Any(row => NonnegativeFloat(row, "spawnIntervalSeconds") != online ||
+                        NonnegativeFloat(row, "Proposed_OfflineSec") != offline || row.Int("Audit_Quota45min") != quota))
+                    throw new InvalidDataException(source.Context + ": несовместимые интервалы или квота обычного спавна.");
+                SetInt(plan, entry.FindPropertyRelative("galaxyLevel"), tier.Key, output);
+                SetFloat(plan, entry.FindPropertyRelative("spawnIntervalSeconds"), online, output);
+                SetFloat(plan, entry.FindPropertyRelative("offlineSpawnIntervalSeconds"), offline, output);
+                SetInt(plan, entry.FindPropertyRelative("spawnQuotaPer45Minutes"), quota, output);
+                var members = entry.FindPropertyRelative("enemies");
+                Size(plan, members, candidates.Length, output);
+                for (int j = 0; j < candidates.Length; j++)
+                {
+                    var row = candidates[j];
+                    SetBlock03Member(plan, members.GetArrayElementAtIndex(j), enemies[row.Need("EnemyConfigID")],
+                        row.Int("initialMin"), row.Int("maxCount"), row.Int("weight"), output);
+                }
+            }
+        }, report);
+        foreach (var enemy in rows.Select(row => row.Get("EnemyConfigID")).Where(enemyId => enemyId.Length != 0).Distinct())
+            report.Add($"SOURCE {path}: {enemy}");
     }
 
     static List<(StarSystemConfig System, int Sector)> CheckSystemBindings(Book book,

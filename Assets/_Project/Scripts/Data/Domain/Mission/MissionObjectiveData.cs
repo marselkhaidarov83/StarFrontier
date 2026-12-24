@@ -23,6 +23,7 @@ using System.Collections.Generic;
 
         public string BattleEncounterId;
         public int BattleInvasionGeneration;
+        public bool UseBalanceBattleRewards;
         public int BattleRewardDeflator;
         public bool BattleWon;
         public List<string> BattleKilledEnemyIds = new();

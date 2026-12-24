@@ -13,22 +13,22 @@ MonoBehaviour:
   m_Name: station_recovery_payment_military_L04
   m_EditorClassIdentifier: Data::StationPaymentOptionsConfig
   id: station_recovery_payment_military_L04
-  displayName: "station_recovery_payment_military_L04"
-  description: ""
+  displayName: station_recovery_payment_military_L04
+  description: 
   icon: {fileID: 0}
   Options:
   - Id: credits_astralites
     Costs:
     - Resource: 0
       Item: {fileID: 0}
-      Amount: 2800
+      Amount: 1400
     - Resource: 1
       Item: {fileID: 11400000, guid: ccee6e78e3194e1792e9587da1c61229, type: 2}
-      Amount: 16
+      Amount: 8
     DurationSeconds: 0
   - Id: diamonds
     Costs:
     - Resource: 2
       Item: {fileID: 0}
-      Amount: 140
+      Amount: 5
     DurationSeconds: 0

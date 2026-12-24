@@ -5,6 +5,11 @@ using UnityEngine.Serialization;
 [CreateAssetMenu(fileName = "SectorConfig", menuName = "StarFrontier/Configs/Galaxy/Sector")]
 public class SectorConfig : BaseConfig
 {
+    public bool UseBalanceMapPrice;
+    [Min(0)] public int MapCredits;
+    [Min(0)] public int MapAstralites;
+    [Min(0)] public int MapDiamonds;
+
     [Header("World Structure")]
     [Tooltip("Параметр systems. Используется связанными игровыми системами этого конфига.")]
     [SerializeField] private StarSystemConfig[] systems;

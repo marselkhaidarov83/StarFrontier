@@ -19,7 +19,12 @@ public sealed class EnemySpawnRuleConfig : BaseConfig
     private EnemySpawnLevelEntryConfig[] levelEntries =
         new EnemySpawnLevelEntryConfig[0];
 
+    [SerializeField] private EnemySpawnLevelEntryConfig[] normalLevelEntries =
+        Array.Empty<EnemySpawnLevelEntryConfig>();
+
     public EnemyFaction2A Faction => faction;
+
+    public IReadOnlyList<EnemySpawnLevelEntryConfig> NormalLevelEntries => normalLevelEntries;
 
     public IReadOnlyList<EnemySpawnLevelEntryConfig> LevelEntries =>
         levelEntries;
@@ -127,6 +132,12 @@ public sealed class EnemySpawnLevelEntryConfig
     [Min(0f)]
     [Tooltip("Пауза между попытками появления группы в секундах.")]
     private float spawnIntervalSeconds = 180f;
+
+    [SerializeField, Min(0f)] private float offlineSpawnIntervalSeconds;
+    [SerializeField, Min(0)] private int spawnQuotaPer45Minutes;
+
+    public float OfflineSpawnIntervalSeconds => offlineSpawnIntervalSeconds;
+    public int SpawnQuotaPer45Minutes => spawnQuotaPer45Minutes;
 
     [Header("Spawn Limits")]
     [SerializeField]

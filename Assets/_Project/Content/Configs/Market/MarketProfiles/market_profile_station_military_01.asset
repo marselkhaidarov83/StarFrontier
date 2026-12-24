@@ -23,6 +23,1447 @@ MonoBehaviour:
     \u0442\u043E\u0440\u0433\u043E\u0432\u043B\u0438 \u043F\u043E \u0443\u0440\u043E\u0432\u043D\u044F\u043C
     \u0433\u0430\u043B\u0430\u043A\u0442\u0438\u043A\u0438."
   icon: {fileID: 0}
+  ModeledCommodities:
+  - MarketLevel: 1
+    Item: {fileID: 11400000, guid: bb1e71b2c1c345bf84f6b018fa62c8cf, type: 2}
+    BasePrice: 334
+    MaximumPrice: 334
+    Quantity: 8
+    StockChange: -1
+    MaximumStock: 40
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 1
+    Item: {fileID: 11400000, guid: 78b1e22f389642d8b3aacddcc1cc80b0, type: 2}
+    BasePrice: 75
+    MaximumPrice: 75
+    Quantity: 8
+    StockChange: -1
+    MaximumStock: 40
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 1
+    Item: {fileID: 11400000, guid: a006717fb8e04459b994235b87140afa, type: 2}
+    BasePrice: 299
+    MaximumPrice: 299
+    Quantity: 8
+    StockChange: -2
+    MaximumStock: 40
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 1
+    Item: {fileID: 11400000, guid: 03007b53fda4544a8ad4c6fcfeaa20a7, type: 2}
+    BasePrice: 18
+    MaximumPrice: 20
+    Quantity: 8
+    StockChange: -1
+    MaximumStock: 40
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 1
+    Item: {fileID: 11400000, guid: 1ad3f906422f1487db63326c84bb636d, type: 2}
+    BasePrice: 46
+    MaximumPrice: 48
+    Quantity: 8
+    StockChange: -2
+    MaximumStock: 40
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 1
+    Item: {fileID: 11400000, guid: e2fd42c98c51f482fb98403b71f6d36c, type: 2}
+    BasePrice: 506
+    MaximumPrice: 506
+    Quantity: 8
+    StockChange: -1
+    MaximumStock: 40
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 1
+    Item: {fileID: 11400000, guid: c18106c37564547fcaa292fec4fe5866, type: 2}
+    BasePrice: 115
+    MaximumPrice: 115
+    Quantity: 8
+    StockChange: -1
+    MaximumStock: 40
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 1
+    Item: {fileID: 11400000, guid: 428d2c88302a6432292246d686d3aa33, type: 2}
+    BasePrice: 46
+    MaximumPrice: 48
+    Quantity: 8
+    StockChange: -1
+    MaximumStock: 40
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 1
+    Item: {fileID: 11400000, guid: d1cbb11fd6884632b0ba09c86e131cbe, type: 2}
+    BasePrice: 184
+    MaximumPrice: 184
+    Quantity: 8
+    StockChange: -1
+    MaximumStock: 40
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 1
+    Item: {fileID: 11400000, guid: 57ffb1afd1a8485695757a44898b369a, type: 2}
+    BasePrice: 874
+    MaximumPrice: 874
+    Quantity: 8
+    StockChange: -1
+    MaximumStock: 40
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 1
+    Item: {fileID: 11400000, guid: d75f4106697cd44e2856cdf8c0ed902a, type: 2}
+    BasePrice: 196
+    MaximumPrice: 196
+    Quantity: 8
+    StockChange: -1
+    MaximumStock: 40
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 1
+    Item: {fileID: 11400000, guid: b299a324f76a43e0851fab6a7b78415b, type: 2}
+    BasePrice: 95
+    MaximumPrice: 95
+    Quantity: 8
+    StockChange: -1
+    MaximumStock: 40
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 2
+    Item: {fileID: 11400000, guid: bb1e71b2c1c345bf84f6b018fa62c8cf, type: 2}
+    BasePrice: 351
+    MaximumPrice: 351
+    Quantity: 9
+    StockChange: -1
+    MaximumStock: 45
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 2
+    Item: {fileID: 11400000, guid: 78b1e22f389642d8b3aacddcc1cc80b0, type: 2}
+    BasePrice: 79
+    MaximumPrice: 79
+    Quantity: 9
+    StockChange: -1
+    MaximumStock: 45
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 2
+    Item: {fileID: 11400000, guid: a006717fb8e04459b994235b87140afa, type: 2}
+    BasePrice: 314
+    MaximumPrice: 314
+    Quantity: 9
+    StockChange: -2
+    MaximumStock: 45
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 2
+    Item: {fileID: 11400000, guid: 03007b53fda4544a8ad4c6fcfeaa20a7, type: 2}
+    BasePrice: 19
+    MaximumPrice: 21
+    Quantity: 9
+    StockChange: -1
+    MaximumStock: 45
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 2
+    Item: {fileID: 11400000, guid: 1ad3f906422f1487db63326c84bb636d, type: 2}
+    BasePrice: 49
+    MaximumPrice: 51
+    Quantity: 9
+    StockChange: -2
+    MaximumStock: 45
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 2
+    Item: {fileID: 11400000, guid: e2fd42c98c51f482fb98403b71f6d36c, type: 2}
+    BasePrice: 532
+    MaximumPrice: 532
+    Quantity: 9
+    StockChange: -1
+    MaximumStock: 45
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 2
+    Item: {fileID: 11400000, guid: c18106c37564547fcaa292fec4fe5866, type: 2}
+    BasePrice: 121
+    MaximumPrice: 121
+    Quantity: 9
+    StockChange: -1
+    MaximumStock: 45
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 2
+    Item: {fileID: 11400000, guid: 428d2c88302a6432292246d686d3aa33, type: 2}
+    BasePrice: 49
+    MaximumPrice: 51
+    Quantity: 9
+    StockChange: -1
+    MaximumStock: 45
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 2
+    Item: {fileID: 11400000, guid: d1cbb11fd6884632b0ba09c86e131cbe, type: 2}
+    BasePrice: 194
+    MaximumPrice: 194
+    Quantity: 9
+    StockChange: -1
+    MaximumStock: 45
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 2
+    Item: {fileID: 11400000, guid: 57ffb1afd1a8485695757a44898b369a, type: 2}
+    BasePrice: 918
+    MaximumPrice: 918
+    Quantity: 9
+    StockChange: -1
+    MaximumStock: 45
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 2
+    Item: {fileID: 11400000, guid: d75f4106697cd44e2856cdf8c0ed902a, type: 2}
+    BasePrice: 206
+    MaximumPrice: 206
+    Quantity: 9
+    StockChange: -1
+    MaximumStock: 45
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 2
+    Item: {fileID: 11400000, guid: b299a324f76a43e0851fab6a7b78415b, type: 2}
+    BasePrice: 100
+    MaximumPrice: 100
+    Quantity: 9
+    StockChange: -1
+    MaximumStock: 45
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 3
+    Item: {fileID: 11400000, guid: bb1e71b2c1c345bf84f6b018fa62c8cf, type: 2}
+    BasePrice: 367
+    MaximumPrice: 367
+    Quantity: 10
+    StockChange: -1
+    MaximumStock: 50
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 3
+    Item: {fileID: 11400000, guid: 78b1e22f389642d8b3aacddcc1cc80b0, type: 2}
+    BasePrice: 83
+    MaximumPrice: 86
+    Quantity: 10
+    StockChange: -1
+    MaximumStock: 50
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 3
+    Item: {fileID: 11400000, guid: a006717fb8e04459b994235b87140afa, type: 2}
+    BasePrice: 329
+    MaximumPrice: 329
+    Quantity: 10
+    StockChange: -2
+    MaximumStock: 50
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 3
+    Item: {fileID: 11400000, guid: 03007b53fda4544a8ad4c6fcfeaa20a7, type: 2}
+    BasePrice: 19
+    MaximumPrice: 22
+    Quantity: 10
+    StockChange: -1
+    MaximumStock: 50
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 3
+    Item: {fileID: 11400000, guid: 1ad3f906422f1487db63326c84bb636d, type: 2}
+    BasePrice: 51
+    MaximumPrice: 54
+    Quantity: 10
+    StockChange: -2
+    MaximumStock: 50
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 3
+    Item: {fileID: 11400000, guid: e2fd42c98c51f482fb98403b71f6d36c, type: 2}
+    BasePrice: 557
+    MaximumPrice: 557
+    Quantity: 10
+    StockChange: -1
+    MaximumStock: 50
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 3
+    Item: {fileID: 11400000, guid: c18106c37564547fcaa292fec4fe5866, type: 2}
+    BasePrice: 127
+    MaximumPrice: 127
+    Quantity: 10
+    StockChange: -1
+    MaximumStock: 50
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 3
+    Item: {fileID: 11400000, guid: 428d2c88302a6432292246d686d3aa33, type: 2}
+    BasePrice: 51
+    MaximumPrice: 57
+    Quantity: 10
+    StockChange: -1
+    MaximumStock: 50
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 3
+    Item: {fileID: 11400000, guid: d1cbb11fd6884632b0ba09c86e131cbe, type: 2}
+    BasePrice: 203
+    MaximumPrice: 203
+    Quantity: 10
+    StockChange: -1
+    MaximumStock: 50
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 3
+    Item: {fileID: 11400000, guid: 57ffb1afd1a8485695757a44898b369a, type: 2}
+    BasePrice: 962
+    MaximumPrice: 962
+    Quantity: 10
+    StockChange: -1
+    MaximumStock: 50
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 3
+    Item: {fileID: 11400000, guid: d75f4106697cd44e2856cdf8c0ed902a, type: 2}
+    BasePrice: 216
+    MaximumPrice: 216
+    Quantity: 10
+    StockChange: -1
+    MaximumStock: 50
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 3
+    Item: {fileID: 11400000, guid: b299a324f76a43e0851fab6a7b78415b, type: 2}
+    BasePrice: 105
+    MaximumPrice: 109
+    Quantity: 10
+    StockChange: -1
+    MaximumStock: 50
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 4
+    Item: {fileID: 11400000, guid: bb1e71b2c1c345bf84f6b018fa62c8cf, type: 2}
+    BasePrice: 384
+    MaximumPrice: 384
+    Quantity: 11
+    StockChange: -1
+    MaximumStock: 55
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 4
+    Item: {fileID: 11400000, guid: 78b1e22f389642d8b3aacddcc1cc80b0, type: 2}
+    BasePrice: 86
+    MaximumPrice: 90
+    Quantity: 11
+    StockChange: -1
+    MaximumStock: 55
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 4
+    Item: {fileID: 11400000, guid: a006717fb8e04459b994235b87140afa, type: 2}
+    BasePrice: 344
+    MaximumPrice: 344
+    Quantity: 11
+    StockChange: -2
+    MaximumStock: 55
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 4
+    Item: {fileID: 11400000, guid: 03007b53fda4544a8ad4c6fcfeaa20a7, type: 2}
+    BasePrice: 20
+    MaximumPrice: 23
+    Quantity: 11
+    StockChange: -1
+    MaximumStock: 55
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 4
+    Item: {fileID: 11400000, guid: 1ad3f906422f1487db63326c84bb636d, type: 2}
+    BasePrice: 53
+    MaximumPrice: 56
+    Quantity: 11
+    StockChange: -2
+    MaximumStock: 55
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 4
+    Item: {fileID: 11400000, guid: e2fd42c98c51f482fb98403b71f6d36c, type: 2}
+    BasePrice: 582
+    MaximumPrice: 582
+    Quantity: 11
+    StockChange: -1
+    MaximumStock: 55
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 4
+    Item: {fileID: 11400000, guid: c18106c37564547fcaa292fec4fe5866, type: 2}
+    BasePrice: 133
+    MaximumPrice: 133
+    Quantity: 11
+    StockChange: -1
+    MaximumStock: 55
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 4
+    Item: {fileID: 11400000, guid: 428d2c88302a6432292246d686d3aa33, type: 2}
+    BasePrice: 53
+    MaximumPrice: 57
+    Quantity: 11
+    StockChange: -1
+    MaximumStock: 55
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 4
+    Item: {fileID: 11400000, guid: d1cbb11fd6884632b0ba09c86e131cbe, type: 2}
+    BasePrice: 212
+    MaximumPrice: 216
+    Quantity: 11
+    StockChange: -1
+    MaximumStock: 55
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 4
+    Item: {fileID: 11400000, guid: 57ffb1afd1a8485695757a44898b369a, type: 2}
+    BasePrice: 1006
+    MaximumPrice: 1006
+    Quantity: 11
+    StockChange: -1
+    MaximumStock: 55
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 4
+    Item: {fileID: 11400000, guid: d75f4106697cd44e2856cdf8c0ed902a, type: 2}
+    BasePrice: 225
+    MaximumPrice: 225
+    Quantity: 11
+    StockChange: -1
+    MaximumStock: 55
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 4
+    Item: {fileID: 11400000, guid: b299a324f76a43e0851fab6a7b78415b, type: 2}
+    BasePrice: 110
+    MaximumPrice: 114
+    Quantity: 11
+    StockChange: -1
+    MaximumStock: 55
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 5
+    Item: {fileID: 11400000, guid: bb1e71b2c1c345bf84f6b018fa62c8cf, type: 2}
+    BasePrice: 401
+    MaximumPrice: 401
+    Quantity: 12
+    StockChange: -1
+    MaximumStock: 60
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 5
+    Item: {fileID: 11400000, guid: 78b1e22f389642d8b3aacddcc1cc80b0, type: 2}
+    BasePrice: 90
+    MaximumPrice: 95
+    Quantity: 12
+    StockChange: -1
+    MaximumStock: 60
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 5
+    Item: {fileID: 11400000, guid: a006717fb8e04459b994235b87140afa, type: 2}
+    BasePrice: 359
+    MaximumPrice: 359
+    Quantity: 12
+    StockChange: -2
+    MaximumStock: 60
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 5
+    Item: {fileID: 11400000, guid: 03007b53fda4544a8ad4c6fcfeaa20a7, type: 2}
+    BasePrice: 21
+    MaximumPrice: 24
+    Quantity: 12
+    StockChange: -1
+    MaximumStock: 60
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 5
+    Item: {fileID: 11400000, guid: 1ad3f906422f1487db63326c84bb636d, type: 2}
+    BasePrice: 56
+    MaximumPrice: 59
+    Quantity: 12
+    StockChange: -2
+    MaximumStock: 60
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 5
+    Item: {fileID: 11400000, guid: e2fd42c98c51f482fb98403b71f6d36c, type: 2}
+    BasePrice: 608
+    MaximumPrice: 608
+    Quantity: 12
+    StockChange: -1
+    MaximumStock: 60
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 5
+    Item: {fileID: 11400000, guid: c18106c37564547fcaa292fec4fe5866, type: 2}
+    BasePrice: 138
+    MaximumPrice: 141
+    Quantity: 12
+    StockChange: -1
+    MaximumStock: 60
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 5
+    Item: {fileID: 11400000, guid: 428d2c88302a6432292246d686d3aa33, type: 2}
+    BasePrice: 56
+    MaximumPrice: 59
+    Quantity: 12
+    StockChange: -1
+    MaximumStock: 60
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 5
+    Item: {fileID: 11400000, guid: d1cbb11fd6884632b0ba09c86e131cbe, type: 2}
+    BasePrice: 221
+    MaximumPrice: 224
+    Quantity: 12
+    StockChange: -1
+    MaximumStock: 60
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 5
+    Item: {fileID: 11400000, guid: 57ffb1afd1a8485695757a44898b369a, type: 2}
+    BasePrice: 1049
+    MaximumPrice: 1049
+    Quantity: 12
+    StockChange: -1
+    MaximumStock: 60
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 5
+    Item: {fileID: 11400000, guid: d75f4106697cd44e2856cdf8c0ed902a, type: 2}
+    BasePrice: 235
+    MaximumPrice: 235
+    Quantity: 12
+    StockChange: -1
+    MaximumStock: 60
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 5
+    Item: {fileID: 11400000, guid: b299a324f76a43e0851fab6a7b78415b, type: 2}
+    BasePrice: 114
+    MaximumPrice: 117
+    Quantity: 12
+    StockChange: -1
+    MaximumStock: 60
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 6
+    Item: {fileID: 11400000, guid: bb1e71b2c1c345bf84f6b018fa62c8cf, type: 2}
+    BasePrice: 417
+    MaximumPrice: 417
+    Quantity: 13
+    StockChange: -1
+    MaximumStock: 65
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 6
+    Item: {fileID: 11400000, guid: 78b1e22f389642d8b3aacddcc1cc80b0, type: 2}
+    BasePrice: 94
+    MaximumPrice: 97
+    Quantity: 13
+    StockChange: -1
+    MaximumStock: 65
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 6
+    Item: {fileID: 11400000, guid: a006717fb8e04459b994235b87140afa, type: 2}
+    BasePrice: 374
+    MaximumPrice: 377
+    Quantity: 13
+    StockChange: -2
+    MaximumStock: 65
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 6
+    Item: {fileID: 11400000, guid: 03007b53fda4544a8ad4c6fcfeaa20a7, type: 2}
+    BasePrice: 22
+    MaximumPrice: 25
+    Quantity: 13
+    StockChange: -1
+    MaximumStock: 65
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 6
+    Item: {fileID: 11400000, guid: 1ad3f906422f1487db63326c84bb636d, type: 2}
+    BasePrice: 58
+    MaximumPrice: 61
+    Quantity: 13
+    StockChange: -2
+    MaximumStock: 65
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 6
+    Item: {fileID: 11400000, guid: e2fd42c98c51f482fb98403b71f6d36c, type: 2}
+    BasePrice: 633
+    MaximumPrice: 633
+    Quantity: 13
+    StockChange: -1
+    MaximumStock: 65
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 6
+    Item: {fileID: 11400000, guid: c18106c37564547fcaa292fec4fe5866, type: 2}
+    BasePrice: 144
+    MaximumPrice: 148
+    Quantity: 13
+    StockChange: -1
+    MaximumStock: 65
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 6
+    Item: {fileID: 11400000, guid: 428d2c88302a6432292246d686d3aa33, type: 2}
+    BasePrice: 58
+    MaximumPrice: 62
+    Quantity: 13
+    StockChange: -1
+    MaximumStock: 65
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 6
+    Item: {fileID: 11400000, guid: d1cbb11fd6884632b0ba09c86e131cbe, type: 2}
+    BasePrice: 230
+    MaximumPrice: 234
+    Quantity: 13
+    StockChange: -1
+    MaximumStock: 65
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 6
+    Item: {fileID: 11400000, guid: 57ffb1afd1a8485695757a44898b369a, type: 2}
+    BasePrice: 1093
+    MaximumPrice: 1093
+    Quantity: 13
+    StockChange: -1
+    MaximumStock: 65
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 6
+    Item: {fileID: 11400000, guid: d75f4106697cd44e2856cdf8c0ed902a, type: 2}
+    BasePrice: 245
+    MaximumPrice: 245
+    Quantity: 13
+    StockChange: -1
+    MaximumStock: 65
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 6
+    Item: {fileID: 11400000, guid: b299a324f76a43e0851fab6a7b78415b, type: 2}
+    BasePrice: 119
+    MaximumPrice: 125
+    Quantity: 13
+    StockChange: -1
+    MaximumStock: 65
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 7
+    Item: {fileID: 11400000, guid: bb1e71b2c1c345bf84f6b018fa62c8cf, type: 2}
+    BasePrice: 434
+    MaximumPrice: 434
+    Quantity: 14
+    StockChange: -1
+    MaximumStock: 70
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 7
+    Item: {fileID: 11400000, guid: 78b1e22f389642d8b3aacddcc1cc80b0, type: 2}
+    BasePrice: 98
+    MaximumPrice: 102
+    Quantity: 14
+    StockChange: -1
+    MaximumStock: 70
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 7
+    Item: {fileID: 11400000, guid: a006717fb8e04459b994235b87140afa, type: 2}
+    BasePrice: 389
+    MaximumPrice: 392
+    Quantity: 14
+    StockChange: -2
+    MaximumStock: 70
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 7
+    Item: {fileID: 11400000, guid: 03007b53fda4544a8ad4c6fcfeaa20a7, type: 2}
+    BasePrice: 23
+    MaximumPrice: 26
+    Quantity: 14
+    StockChange: -1
+    MaximumStock: 70
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 7
+    Item: {fileID: 11400000, guid: 1ad3f906422f1487db63326c84bb636d, type: 2}
+    BasePrice: 60
+    MaximumPrice: 65
+    Quantity: 14
+    StockChange: -2
+    MaximumStock: 70
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 7
+    Item: {fileID: 11400000, guid: e2fd42c98c51f482fb98403b71f6d36c, type: 2}
+    BasePrice: 658
+    MaximumPrice: 658
+    Quantity: 14
+    StockChange: -1
+    MaximumStock: 70
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 7
+    Item: {fileID: 11400000, guid: c18106c37564547fcaa292fec4fe5866, type: 2}
+    BasePrice: 150
+    MaximumPrice: 153
+    Quantity: 14
+    StockChange: -1
+    MaximumStock: 70
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 7
+    Item: {fileID: 11400000, guid: 428d2c88302a6432292246d686d3aa33, type: 2}
+    BasePrice: 60
+    MaximumPrice: 64
+    Quantity: 14
+    StockChange: -1
+    MaximumStock: 70
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 7
+    Item: {fileID: 11400000, guid: d1cbb11fd6884632b0ba09c86e131cbe, type: 2}
+    BasePrice: 240
+    MaximumPrice: 244
+    Quantity: 14
+    StockChange: -1
+    MaximumStock: 70
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 7
+    Item: {fileID: 11400000, guid: 57ffb1afd1a8485695757a44898b369a, type: 2}
+    BasePrice: 1137
+    MaximumPrice: 1137
+    Quantity: 14
+    StockChange: -1
+    MaximumStock: 70
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 7
+    Item: {fileID: 11400000, guid: d75f4106697cd44e2856cdf8c0ed902a, type: 2}
+    BasePrice: 255
+    MaximumPrice: 258
+    Quantity: 14
+    StockChange: -1
+    MaximumStock: 70
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 7
+    Item: {fileID: 11400000, guid: b299a324f76a43e0851fab6a7b78415b, type: 2}
+    BasePrice: 124
+    MaximumPrice: 128
+    Quantity: 14
+    StockChange: -1
+    MaximumStock: 70
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 8
+    Item: {fileID: 11400000, guid: bb1e71b2c1c345bf84f6b018fa62c8cf, type: 2}
+    BasePrice: 451
+    MaximumPrice: 451
+    Quantity: 15
+    StockChange: -1
+    MaximumStock: 75
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 8
+    Item: {fileID: 11400000, guid: 78b1e22f389642d8b3aacddcc1cc80b0, type: 2}
+    BasePrice: 101
+    MaximumPrice: 105
+    Quantity: 15
+    StockChange: -1
+    MaximumStock: 75
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 8
+    Item: {fileID: 11400000, guid: a006717fb8e04459b994235b87140afa, type: 2}
+    BasePrice: 404
+    MaximumPrice: 408
+    Quantity: 15
+    StockChange: -2
+    MaximumStock: 75
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 8
+    Item: {fileID: 11400000, guid: 03007b53fda4544a8ad4c6fcfeaa20a7, type: 2}
+    BasePrice: 24
+    MaximumPrice: 26
+    Quantity: 15
+    StockChange: -1
+    MaximumStock: 75
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 8
+    Item: {fileID: 11400000, guid: 1ad3f906422f1487db63326c84bb636d, type: 2}
+    BasePrice: 63
+    MaximumPrice: 67
+    Quantity: 15
+    StockChange: -2
+    MaximumStock: 75
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 8
+    Item: {fileID: 11400000, guid: e2fd42c98c51f482fb98403b71f6d36c, type: 2}
+    BasePrice: 684
+    MaximumPrice: 689
+    Quantity: 15
+    StockChange: -1
+    MaximumStock: 75
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 8
+    Item: {fileID: 11400000, guid: c18106c37564547fcaa292fec4fe5866, type: 2}
+    BasePrice: 156
+    MaximumPrice: 160
+    Quantity: 15
+    StockChange: -1
+    MaximumStock: 75
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 8
+    Item: {fileID: 11400000, guid: 428d2c88302a6432292246d686d3aa33, type: 2}
+    BasePrice: 63
+    MaximumPrice: 68
+    Quantity: 15
+    StockChange: -1
+    MaximumStock: 75
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 8
+    Item: {fileID: 11400000, guid: d1cbb11fd6884632b0ba09c86e131cbe, type: 2}
+    BasePrice: 249
+    MaximumPrice: 254
+    Quantity: 15
+    StockChange: -1
+    MaximumStock: 75
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 8
+    Item: {fileID: 11400000, guid: 57ffb1afd1a8485695757a44898b369a, type: 2}
+    BasePrice: 1180
+    MaximumPrice: 1180
+    Quantity: 15
+    StockChange: -1
+    MaximumStock: 75
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 8
+    Item: {fileID: 11400000, guid: d75f4106697cd44e2856cdf8c0ed902a, type: 2}
+    BasePrice: 264
+    MaximumPrice: 268
+    Quantity: 15
+    StockChange: -1
+    MaximumStock: 75
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 8
+    Item: {fileID: 11400000, guid: b299a324f76a43e0851fab6a7b78415b, type: 2}
+    BasePrice: 129
+    MaximumPrice: 135
+    Quantity: 15
+    StockChange: -1
+    MaximumStock: 75
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 9
+    Item: {fileID: 11400000, guid: bb1e71b2c1c345bf84f6b018fa62c8cf, type: 2}
+    BasePrice: 467
+    MaximumPrice: 471
+    Quantity: 16
+    StockChange: -1
+    MaximumStock: 80
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 9
+    Item: {fileID: 11400000, guid: 78b1e22f389642d8b3aacddcc1cc80b0, type: 2}
+    BasePrice: 105
+    MaximumPrice: 109
+    Quantity: 16
+    StockChange: -1
+    MaximumStock: 80
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 9
+    Item: {fileID: 11400000, guid: a006717fb8e04459b994235b87140afa, type: 2}
+    BasePrice: 419
+    MaximumPrice: 423
+    Quantity: 16
+    StockChange: -2
+    MaximumStock: 80
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 9
+    Item: {fileID: 11400000, guid: 03007b53fda4544a8ad4c6fcfeaa20a7, type: 2}
+    BasePrice: 25
+    MaximumPrice: 29
+    Quantity: 16
+    StockChange: -1
+    MaximumStock: 80
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 9
+    Item: {fileID: 11400000, guid: 1ad3f906422f1487db63326c84bb636d, type: 2}
+    BasePrice: 65
+    MaximumPrice: 67
+    Quantity: 16
+    StockChange: -2
+    MaximumStock: 80
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 9
+    Item: {fileID: 11400000, guid: e2fd42c98c51f482fb98403b71f6d36c, type: 2}
+    BasePrice: 709
+    MaximumPrice: 716
+    Quantity: 16
+    StockChange: -1
+    MaximumStock: 80
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 9
+    Item: {fileID: 11400000, guid: c18106c37564547fcaa292fec4fe5866, type: 2}
+    BasePrice: 161
+    MaximumPrice: 163
+    Quantity: 16
+    StockChange: -1
+    MaximumStock: 80
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 9
+    Item: {fileID: 11400000, guid: 428d2c88302a6432292246d686d3aa33, type: 2}
+    BasePrice: 65
+    MaximumPrice: 70
+    Quantity: 16
+    StockChange: -1
+    MaximumStock: 80
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 9
+    Item: {fileID: 11400000, guid: d1cbb11fd6884632b0ba09c86e131cbe, type: 2}
+    BasePrice: 258
+    MaximumPrice: 263
+    Quantity: 16
+    StockChange: -1
+    MaximumStock: 80
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 9
+    Item: {fileID: 11400000, guid: 57ffb1afd1a8485695757a44898b369a, type: 2}
+    BasePrice: 1224
+    MaximumPrice: 1224
+    Quantity: 16
+    StockChange: -1
+    MaximumStock: 80
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 9
+    Item: {fileID: 11400000, guid: d75f4106697cd44e2856cdf8c0ed902a, type: 2}
+    BasePrice: 274
+    MaximumPrice: 278
+    Quantity: 16
+    StockChange: -1
+    MaximumStock: 80
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 9
+    Item: {fileID: 11400000, guid: b299a324f76a43e0851fab6a7b78415b, type: 2}
+    BasePrice: 133
+    MaximumPrice: 138
+    Quantity: 16
+    StockChange: -1
+    MaximumStock: 80
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 10
+    Item: {fileID: 11400000, guid: bb1e71b2c1c345bf84f6b018fa62c8cf, type: 2}
+    BasePrice: 484
+    MaximumPrice: 488
+    Quantity: 17
+    StockChange: -1
+    MaximumStock: 85
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 10
+    Item: {fileID: 11400000, guid: 78b1e22f389642d8b3aacddcc1cc80b0, type: 2}
+    BasePrice: 109
+    MaximumPrice: 112
+    Quantity: 17
+    StockChange: -1
+    MaximumStock: 85
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 10
+    Item: {fileID: 11400000, guid: a006717fb8e04459b994235b87140afa, type: 2}
+    BasePrice: 434
+    MaximumPrice: 437
+    Quantity: 17
+    StockChange: -2
+    MaximumStock: 85
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 10
+    Item: {fileID: 11400000, guid: 03007b53fda4544a8ad4c6fcfeaa20a7, type: 2}
+    BasePrice: 26
+    MaximumPrice: 29
+    Quantity: 17
+    StockChange: -1
+    MaximumStock: 85
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 10
+    Item: {fileID: 11400000, guid: 1ad3f906422f1487db63326c84bb636d, type: 2}
+    BasePrice: 67
+    MaximumPrice: 73
+    Quantity: 17
+    StockChange: -2
+    MaximumStock: 85
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 10
+    Item: {fileID: 11400000, guid: e2fd42c98c51f482fb98403b71f6d36c, type: 2}
+    BasePrice: 734
+    MaximumPrice: 738
+    Quantity: 17
+    StockChange: -1
+    MaximumStock: 85
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 10
+    Item: {fileID: 11400000, guid: c18106c37564547fcaa292fec4fe5866, type: 2}
+    BasePrice: 167
+    MaximumPrice: 170
+    Quantity: 17
+    StockChange: -1
+    MaximumStock: 85
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 10
+    Item: {fileID: 11400000, guid: 428d2c88302a6432292246d686d3aa33, type: 2}
+    BasePrice: 67
+    MaximumPrice: 71
+    Quantity: 17
+    StockChange: -1
+    MaximumStock: 85
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 10
+    Item: {fileID: 11400000, guid: d1cbb11fd6884632b0ba09c86e131cbe, type: 2}
+    BasePrice: 267
+    MaximumPrice: 271
+    Quantity: 17
+    StockChange: -1
+    MaximumStock: 85
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 10
+    Item: {fileID: 11400000, guid: 57ffb1afd1a8485695757a44898b369a, type: 2}
+    BasePrice: 1268
+    MaximumPrice: 1272
+    Quantity: 17
+    StockChange: -1
+    MaximumStock: 85
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 10
+    Item: {fileID: 11400000, guid: d75f4106697cd44e2856cdf8c0ed902a, type: 2}
+    BasePrice: 284
+    MaximumPrice: 287
+    Quantity: 17
+    StockChange: -1
+    MaximumStock: 85
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
+  - MarketLevel: 10
+    Item: {fileID: 11400000, guid: b299a324f76a43e0851fab6a7b78415b, type: 2}
+    BasePrice: 138
+    MaximumPrice: 142
+    Quantity: 17
+    StockChange: -1
+    MaximumStock: 85
+    HasItemAssumptions: 0
+    UnlockLevel: 0
+    Scale: 0
+    Mass: 0
+    Legal: 0
   OfferRefreshIntervalSeconds: 300
   GalaxyLevels:
   - GalaxyLevel: 1

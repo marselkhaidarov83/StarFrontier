@@ -16,7 +16,7 @@ public interface IMissionService
     void RemoveUnacceptedOffersInSystem(string systemId);
     void ObserveReconTargets();
     void ObserveBattleParticipation(string systemId);
-    void RecordBattleKill(string npcId, string systemId);
+    void RecordBattleKill(string npcId, string systemId, int enemyLevel = 0);
     void ResolveBattle(string encounterId, string systemId, bool victory);
     void ObserveMissionTravel(TravelFinishedEvent travel);
     MissionInstanceData GetMissionById(string missionRuntimeId);

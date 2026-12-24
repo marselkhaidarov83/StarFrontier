@@ -13,17 +13,29 @@ MonoBehaviour:
   m_Name: research_branch_missions
   m_EditorClassIdentifier: Data::ResearchBranchConfig
   id: research_branch_missions
-  displayName: "Миссии"
-  description: "Восемь исследований разнообразия миссий, предложений, наград, лимита активных заданий и дальности назначения."
+  displayName: "\u041C\u0438\u0441\u0441\u0438\u0438"
+  description: "\u0412\u043E\u0441\u0435\u043C\u044C \u0438\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u0439
+    \u0440\u0430\u0437\u043D\u043E\u043E\u0431\u0440\u0430\u0437\u0438\u044F \u043C\u0438\u0441\u0441\u0438\u0439,
+    \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439, \u043D\u0430\u0433\u0440\u0430\u0434,
+    \u043B\u0438\u043C\u0438\u0442\u0430 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+    \u0437\u0430\u0434\u0430\u043D\u0438\u0439 \u0438 \u0434\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u0438
+    \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F."
   icon: {fileID: 0}
   StationType: 3
   ScienceOnly: 1
   Nodes:
   - Upgrade: 93
-    Title: Разнообразие миссий
-    Description: 'Последовательно открывает семь видов миссий: доставка, защита, освобождение,
-      новый маршрут, улучшение маршрута, разведка, возврат потерянного груза.'
-    DesignNotes: ''
+    Title: "\u0420\u0430\u0437\u043D\u043E\u043E\u0431\u0440\u0430\u0437\u0438\u0435
+      \u043C\u0438\u0441\u0441\u0438\u0439"
+    Description: "\u041F\u043E\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u043D\u043E
+      \u043E\u0442\u043A\u0440\u044B\u0432\u0430\u0435\u0442 \u0441\u0435\u043C\u044C
+      \u0432\u0438\u0434\u043E\u0432 \u043C\u0438\u0441\u0441\u0438\u0439: \u0434\u043E\u0441\u0442\u0430\u0432\u043A\u0430,
+      \u0437\u0430\u0449\u0438\u0442\u0430, \u043E\u0441\u0432\u043E\u0431\u043E\u0436\u0434\u0435\u043D\u0438\u0435,
+      \u043D\u043E\u0432\u044B\u0439 \u043C\u0430\u0440\u0448\u0440\u0443\u0442,
+      \u0443\u043B\u0443\u0447\u0448\u0435\u043D\u0438\u0435 \u043C\u0430\u0440\u0448\u0440\u0443\u0442\u0430,
+      \u0440\u0430\u0437\u0432\u0435\u0434\u043A\u0430, \u0432\u043E\u0437\u0432\u0440\u0430\u0442
+      \u043F\u043E\u0442\u0435\u0440\u044F\u043D\u043D\u043E\u0433\u043E \u0433\u0440\u0443\u0437\u0430."
+    DesignNotes: 
     Icon: {fileID: 0}
     MaxLevel: 7
     RequiredGalaxyLevel: 1
@@ -33,77 +45,256 @@ MonoBehaviour:
       RequiredGalaxyLevel: 1
       Dependencies: []
       PaymentOptions: []
-      EffectDescription: Доставка товаров; ранее открытые ступени сохраняются.
+      EffectDescription: "\u0414\u043E\u0441\u0442\u0430\u0432\u043A\u0430 \u0442\u043E\u0432\u0430\u0440\u043E\u0432;
+        \u0440\u0430\u043D\u0435\u0435 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435
+        \u0441\u0442\u0443\u043F\u0435\u043D\u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
       Effects:
       - Parameter: UnlockedMissionType
         Value: 1
-        Unit: ступень
-        Details: Доставка товаров; ранее открытые ступени сохраняются.
+        Unit: "\u0441\u0442\u0443\u043F\u0435\u043D\u044C"
+        Details: "\u0414\u043E\u0441\u0442\u0430\u0432\u043A\u0430 \u0442\u043E\u0432\u0430\u0440\u043E\u0432;
+          \u0440\u0430\u043D\u0435\u0435 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435
+          \u0441\u0442\u0443\u043F\u0435\u043D\u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 0
+      FullAccelerationDiamondCost: 0
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: Защита; ранее открытые ступени сохраняются.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0417\u0430\u0449\u0438\u0442\u0430; \u0440\u0430\u043D\u0435\u0435
+        \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435 \u0441\u0442\u0443\u043F\u0435\u043D\u0438
+        \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
       Effects:
       - Parameter: UnlockedMissionType
         Value: 2
-        Unit: ступень
-        Details: Защита; ранее открытые ступени сохраняются.
+        Unit: "\u0441\u0442\u0443\u043F\u0435\u043D\u044C"
+        Details: "\u0417\u0430\u0449\u0438\u0442\u0430; \u0440\u0430\u043D\u0435\u0435
+          \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435 \u0441\u0442\u0443\u043F\u0435\u043D\u0438
+          \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: Освобождение; ранее открытые ступени сохраняются.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u041E\u0441\u0432\u043E\u0431\u043E\u0436\u0434\u0435\u043D\u0438\u0435;
+        \u0440\u0430\u043D\u0435\u0435 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435
+        \u0441\u0442\u0443\u043F\u0435\u043D\u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
       Effects:
       - Parameter: UnlockedMissionType
         Value: 3
-        Unit: ступень
-        Details: Освобождение; ранее открытые ступени сохраняются.
+        Unit: "\u0441\u0442\u0443\u043F\u0435\u043D\u044C"
+        Details: "\u041E\u0441\u0432\u043E\u0431\u043E\u0436\u0434\u0435\u043D\u0438\u0435;
+          \u0440\u0430\u043D\u0435\u0435 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435
+          \u0441\u0442\u0443\u043F\u0435\u043D\u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: Открытие нового маршрута; ранее открытые ступени сохраняются.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u041E\u0442\u043A\u0440\u044B\u0442\u0438\u0435 \u043D\u043E\u0432\u043E\u0433\u043E
+        \u043C\u0430\u0440\u0448\u0440\u0443\u0442\u0430; \u0440\u0430\u043D\u0435\u0435
+        \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435 \u0441\u0442\u0443\u043F\u0435\u043D\u0438
+        \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
       Effects:
       - Parameter: UnlockedMissionType
         Value: 4
-        Unit: ступень
-        Details: Открытие нового маршрута; ранее открытые ступени сохраняются.
+        Unit: "\u0441\u0442\u0443\u043F\u0435\u043D\u044C"
+        Details: "\u041E\u0442\u043A\u0440\u044B\u0442\u0438\u0435 \u043D\u043E\u0432\u043E\u0433\u043E
+          \u043C\u0430\u0440\u0448\u0440\u0443\u0442\u0430; \u0440\u0430\u043D\u0435\u0435
+          \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435 \u0441\u0442\u0443\u043F\u0435\u043D\u0438
+          \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: Улучшение маршрута; ранее открытые ступени сохраняются.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u0423\u043B\u0443\u0447\u0448\u0435\u043D\u0438\u0435
+        \u043C\u0430\u0440\u0448\u0440\u0443\u0442\u0430; \u0440\u0430\u043D\u0435\u0435
+        \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435 \u0441\u0442\u0443\u043F\u0435\u043D\u0438
+        \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
       Effects:
       - Parameter: UnlockedMissionType
         Value: 5
-        Unit: ступень
-        Details: Улучшение маршрута; ранее открытые ступени сохраняются.
+        Unit: "\u0441\u0442\u0443\u043F\u0435\u043D\u044C"
+        Details: "\u0423\u043B\u0443\u0447\u0448\u0435\u043D\u0438\u0435 \u043C\u0430\u0440\u0448\u0440\u0443\u0442\u0430;
+          \u0440\u0430\u043D\u0435\u0435 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435
+          \u0441\u0442\u0443\u043F\u0435\u043D\u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: Разведка; ранее открытые ступени сохраняются.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u0420\u0430\u0437\u0432\u0435\u0434\u043A\u0430; \u0440\u0430\u043D\u0435\u0435
+        \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435 \u0441\u0442\u0443\u043F\u0435\u043D\u0438
+        \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
       Effects:
       - Parameter: UnlockedMissionType
         Value: 6
-        Unit: ступень
-        Details: Разведка; ранее открытые ступени сохраняются.
+        Unit: "\u0441\u0442\u0443\u043F\u0435\u043D\u044C"
+        Details: "\u0420\u0430\u0437\u0432\u0435\u0434\u043A\u0430; \u0440\u0430\u043D\u0435\u0435
+          \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435 \u0441\u0442\u0443\u043F\u0435\u043D\u0438
+          \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: Возврат потерянного груза; ранее открытые ступени сохраняются.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u0412\u043E\u0437\u0432\u0440\u0430\u0442 \u043F\u043E\u0442\u0435\u0440\u044F\u043D\u043D\u043E\u0433\u043E
+        \u0433\u0440\u0443\u0437\u0430; \u0440\u0430\u043D\u0435\u0435 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435
+        \u0441\u0442\u0443\u043F\u0435\u043D\u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
       Effects:
       - Parameter: UnlockedMissionType
         Value: 7
-        Unit: ступень
-        Details: Возврат потерянного груза; ранее открытые ступени сохраняются.
+        Unit: "\u0441\u0442\u0443\u043F\u0435\u043D\u044C"
+        Details: "\u0412\u043E\u0437\u0432\u0440\u0430\u0442 \u043F\u043E\u0442\u0435\u0440\u044F\u043D\u043D\u043E\u0433\u043E
+          \u0433\u0440\u0443\u0437\u0430; \u0440\u0430\u043D\u0435\u0435 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435
+          \u0441\u0442\u0443\u043F\u0435\u043D\u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
   - Upgrade: 94
-    Title: Расширение предложений
-    Description: Добавляет одно предложение миссии на планете или станции за каждые
-      два уровня, до пяти дополнительных предложений. Не меняет лимит активных заданий.
-    DesignNotes: Базовое число предложений не определено.
+    Title: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
+    Description: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043E\u0434\u043D\u043E
+      \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u043C\u0438\u0441\u0441\u0438\u0438
+      \u043D\u0430 \u043F\u043B\u0430\u043D\u0435\u0442\u0435 \u0438\u043B\u0438
+      \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+      \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+      \u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0445
+      \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439. \u041D\u0435
+      \u043C\u0435\u043D\u044F\u0435\u0442 \u043B\u0438\u043C\u0438\u0442 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+      \u0437\u0430\u0434\u0430\u043D\u0438\u0439."
+    DesignNotes: "\u0411\u0430\u0437\u043E\u0432\u043E\u0435 \u0447\u0438\u0441\u043B\u043E
+      \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043D\u0435
+      \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u043E."
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -114,136 +305,439 @@ MonoBehaviour:
       Dependencies:
       - Upgrade: 93
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Расширение предложений: 0 предложений'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+        \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439: 0 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
       Effects:
       - Parameter: AdditionalMissionOffers
         Value: 0
-        Unit: предложений
-        Details: Добавляет одно предложение миссии на планете или станции за каждые
-          два уровня, до пяти дополнительных предложений. Не меняет лимит активных заданий.
+        Unit: "\u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
+        Details: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043E\u0434\u043D\u043E
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u043D\u0430 \u043F\u043B\u0430\u043D\u0435\u0442\u0435 \u0438\u043B\u0438
+          \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+          \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+          \u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0445
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439. \u041D\u0435
+          \u043C\u0435\u043D\u044F\u0435\u0442 \u043B\u0438\u043C\u0438\u0442 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u0437\u0430\u0434\u0430\u043D\u0438\u0439."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 93
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Расширение предложений: 1 предложений'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+        \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439: 1 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
       Effects:
       - Parameter: AdditionalMissionOffers
         Value: 1
-        Unit: предложений
-        Details: Добавляет одно предложение миссии на планете или станции за каждые
-          два уровня, до пяти дополнительных предложений. Не меняет лимит активных заданий.
+        Unit: "\u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
+        Details: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043E\u0434\u043D\u043E
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u043D\u0430 \u043F\u043B\u0430\u043D\u0435\u0442\u0435 \u0438\u043B\u0438
+          \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+          \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+          \u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0445
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439. \u041D\u0435
+          \u043C\u0435\u043D\u044F\u0435\u0442 \u043B\u0438\u043C\u0438\u0442 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u0437\u0430\u0434\u0430\u043D\u0438\u0439."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 93
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Расширение предложений: 1 предложений'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+        \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439: 1 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
       Effects:
       - Parameter: AdditionalMissionOffers
         Value: 1
-        Unit: предложений
-        Details: Добавляет одно предложение миссии на планете или станции за каждые
-          два уровня, до пяти дополнительных предложений. Не меняет лимит активных заданий.
+        Unit: "\u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
+        Details: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043E\u0434\u043D\u043E
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u043D\u0430 \u043F\u043B\u0430\u043D\u0435\u0442\u0435 \u0438\u043B\u0438
+          \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+          \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+          \u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0445
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439. \u041D\u0435
+          \u043C\u0435\u043D\u044F\u0435\u0442 \u043B\u0438\u043C\u0438\u0442 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u0437\u0430\u0434\u0430\u043D\u0438\u0439."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 93
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Расширение предложений: 2 предложений'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+        \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439: 2 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
       Effects:
       - Parameter: AdditionalMissionOffers
         Value: 2
-        Unit: предложений
-        Details: Добавляет одно предложение миссии на планете или станции за каждые
-          два уровня, до пяти дополнительных предложений. Не меняет лимит активных заданий.
+        Unit: "\u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
+        Details: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043E\u0434\u043D\u043E
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u043D\u0430 \u043F\u043B\u0430\u043D\u0435\u0442\u0435 \u0438\u043B\u0438
+          \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+          \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+          \u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0445
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439. \u041D\u0435
+          \u043C\u0435\u043D\u044F\u0435\u0442 \u043B\u0438\u043C\u0438\u0442 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u0437\u0430\u0434\u0430\u043D\u0438\u0439."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 93
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Расширение предложений: 2 предложений'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+        \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439: 2 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
       Effects:
       - Parameter: AdditionalMissionOffers
         Value: 2
-        Unit: предложений
-        Details: Добавляет одно предложение миссии на планете или станции за каждые
-          два уровня, до пяти дополнительных предложений. Не меняет лимит активных заданий.
+        Unit: "\u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
+        Details: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043E\u0434\u043D\u043E
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u043D\u0430 \u043F\u043B\u0430\u043D\u0435\u0442\u0435 \u0438\u043B\u0438
+          \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+          \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+          \u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0445
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439. \u041D\u0435
+          \u043C\u0435\u043D\u044F\u0435\u0442 \u043B\u0438\u043C\u0438\u0442 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u0437\u0430\u0434\u0430\u043D\u0438\u0439."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 93
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Расширение предложений: 3 предложений'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+        \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439: 3 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
       Effects:
       - Parameter: AdditionalMissionOffers
         Value: 3
-        Unit: предложений
-        Details: Добавляет одно предложение миссии на планете или станции за каждые
-          два уровня, до пяти дополнительных предложений. Не меняет лимит активных заданий.
+        Unit: "\u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
+        Details: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043E\u0434\u043D\u043E
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u043D\u0430 \u043F\u043B\u0430\u043D\u0435\u0442\u0435 \u0438\u043B\u0438
+          \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+          \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+          \u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0445
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439. \u041D\u0435
+          \u043C\u0435\u043D\u044F\u0435\u0442 \u043B\u0438\u043C\u0438\u0442 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u0437\u0430\u0434\u0430\u043D\u0438\u0439."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 93
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Расширение предложений: 3 предложений'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+        \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439: 3 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
       Effects:
       - Parameter: AdditionalMissionOffers
         Value: 3
-        Unit: предложений
-        Details: Добавляет одно предложение миссии на планете или станции за каждые
-          два уровня, до пяти дополнительных предложений. Не меняет лимит активных заданий.
+        Unit: "\u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
+        Details: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043E\u0434\u043D\u043E
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u043D\u0430 \u043F\u043B\u0430\u043D\u0435\u0442\u0435 \u0438\u043B\u0438
+          \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+          \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+          \u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0445
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439. \u041D\u0435
+          \u043C\u0435\u043D\u044F\u0435\u0442 \u043B\u0438\u043C\u0438\u0442 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u0437\u0430\u0434\u0430\u043D\u0438\u0439."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 93
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Расширение предложений: 4 предложений'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+        \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439: 4 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
       Effects:
       - Parameter: AdditionalMissionOffers
         Value: 4
-        Unit: предложений
-        Details: Добавляет одно предложение миссии на планете или станции за каждые
-          два уровня, до пяти дополнительных предложений. Не меняет лимит активных заданий.
+        Unit: "\u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
+        Details: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043E\u0434\u043D\u043E
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u043D\u0430 \u043F\u043B\u0430\u043D\u0435\u0442\u0435 \u0438\u043B\u0438
+          \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+          \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+          \u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0445
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439. \u041D\u0435
+          \u043C\u0435\u043D\u044F\u0435\u0442 \u043B\u0438\u043C\u0438\u0442 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u0437\u0430\u0434\u0430\u043D\u0438\u0439."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 93
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Расширение предложений: 4 предложений'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+        \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439: 4 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
       Effects:
       - Parameter: AdditionalMissionOffers
         Value: 4
-        Unit: предложений
-        Details: Добавляет одно предложение миссии на планете или станции за каждые
-          два уровня, до пяти дополнительных предложений. Не меняет лимит активных заданий.
+        Unit: "\u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
+        Details: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043E\u0434\u043D\u043E
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u043D\u0430 \u043F\u043B\u0430\u043D\u0435\u0442\u0435 \u0438\u043B\u0438
+          \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+          \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+          \u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0445
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439. \u041D\u0435
+          \u043C\u0435\u043D\u044F\u0435\u0442 \u043B\u0438\u043C\u0438\u0442 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u0437\u0430\u0434\u0430\u043D\u0438\u0439."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 93
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Расширение предложений: 5 предложений'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u0420\u0430\u0441\u0448\u0438\u0440\u0435\u043D\u0438\u0435
+        \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439: 5 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
       Effects:
       - Parameter: AdditionalMissionOffers
         Value: 5
-        Unit: предложений
-        Details: Добавляет одно предложение миссии на планете или станции за каждые
-          два уровня, до пяти дополнительных предложений. Не меняет лимит активных заданий.
+        Unit: "\u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"
+        Details: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u043E\u0434\u043D\u043E
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u043D\u0430 \u043F\u043B\u0430\u043D\u0435\u0442\u0435 \u0438\u043B\u0438
+          \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u0437\u0430 \u043A\u0430\u0436\u0434\u044B\u0435
+          \u0434\u0432\u0430 \u0443\u0440\u043E\u0432\u043D\u044F, \u0434\u043E \u043F\u044F\u0442\u0438
+          \u0434\u043E\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0445
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439. \u041D\u0435
+          \u043C\u0435\u043D\u044F\u0435\u0442 \u043B\u0438\u043C\u0438\u0442 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u0437\u0430\u0434\u0430\u043D\u0438\u0439."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
   - Upgrade: 95
-    Title: Обновление миссий
-    Description: Сокращает базовый интервал обновления предложений миссий на 5% за уровень,
-      до 50%.
-    DesignNotes: ''
+    Title: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435 \u043C\u0438\u0441\u0441\u0438\u0439"
+    Description: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+      \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+      \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043C\u0438\u0441\u0441\u0438\u0439
+      \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E
+      50%."
+    DesignNotes: 
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -254,256 +748,807 @@ MonoBehaviour:
       Dependencies:
       - Upgrade: 94
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Обновление миссий: 5 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+        \u043C\u0438\u0441\u0441\u0438\u0439: 5 %"
       Effects:
       - Parameter: MissionRefreshIntervalReduction
         Value: 5
-        Unit: "%"
-        Details: Сокращает базовый интервал обновления предложений миссий на 5% за уровень,
-          до 50%.
+        Unit: '%'
+        Details: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+          \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043C\u0438\u0441\u0441\u0438\u0439
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.05
+      HasModeledDependency: 1
+      ModeledDependency: 94
+      ModeledDependencyLevel: 1
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 94
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Обновление миссий: 10 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+        \u043C\u0438\u0441\u0441\u0438\u0439: 10 %"
       Effects:
       - Parameter: MissionRefreshIntervalReduction
         Value: 10
-        Unit: "%"
-        Details: Сокращает базовый интервал обновления предложений миссий на 5% за уровень,
-          до 50%.
+        Unit: '%'
+        Details: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+          \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043C\u0438\u0441\u0441\u0438\u0439
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.1
+      HasModeledDependency: 1
+      ModeledDependency: 94
+      ModeledDependencyLevel: 1
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 94
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Обновление миссий: 15 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+        \u043C\u0438\u0441\u0441\u0438\u0439: 15 %"
       Effects:
       - Parameter: MissionRefreshIntervalReduction
         Value: 15
-        Unit: "%"
-        Details: Сокращает базовый интервал обновления предложений миссий на 5% за уровень,
-          до 50%.
+        Unit: '%'
+        Details: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+          \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043C\u0438\u0441\u0441\u0438\u0439
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.15
+      HasModeledDependency: 1
+      ModeledDependency: 94
+      ModeledDependencyLevel: 1
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 94
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Обновление миссий: 20 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+        \u043C\u0438\u0441\u0441\u0438\u0439: 20 %"
       Effects:
       - Parameter: MissionRefreshIntervalReduction
         Value: 20
-        Unit: "%"
-        Details: Сокращает базовый интервал обновления предложений миссий на 5% за уровень,
-          до 50%.
+        Unit: '%'
+        Details: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+          \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043C\u0438\u0441\u0441\u0438\u0439
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.2
+      HasModeledDependency: 1
+      ModeledDependency: 94
+      ModeledDependencyLevel: 1
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 94
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Обновление миссий: 25 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+        \u043C\u0438\u0441\u0441\u0438\u0439: 25 %"
       Effects:
       - Parameter: MissionRefreshIntervalReduction
         Value: 25
-        Unit: "%"
-        Details: Сокращает базовый интервал обновления предложений миссий на 5% за уровень,
-          до 50%.
+        Unit: '%'
+        Details: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+          \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043C\u0438\u0441\u0441\u0438\u0439
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.25
+      HasModeledDependency: 1
+      ModeledDependency: 94
+      ModeledDependencyLevel: 1
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 94
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Обновление миссий: 30 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+        \u043C\u0438\u0441\u0441\u0438\u0439: 30 %"
       Effects:
       - Parameter: MissionRefreshIntervalReduction
         Value: 30
-        Unit: "%"
-        Details: Сокращает базовый интервал обновления предложений миссий на 5% за уровень,
-          до 50%.
+        Unit: '%'
+        Details: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+          \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043C\u0438\u0441\u0441\u0438\u0439
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.3
+      HasModeledDependency: 1
+      ModeledDependency: 94
+      ModeledDependencyLevel: 1
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 94
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Обновление миссий: 35 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+        \u043C\u0438\u0441\u0441\u0438\u0439: 35 %"
       Effects:
       - Parameter: MissionRefreshIntervalReduction
         Value: 35
-        Unit: "%"
-        Details: Сокращает базовый интервал обновления предложений миссий на 5% за уровень,
-          до 50%.
+        Unit: '%'
+        Details: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+          \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043C\u0438\u0441\u0441\u0438\u0439
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.35
+      HasModeledDependency: 1
+      ModeledDependency: 94
+      ModeledDependencyLevel: 1
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 94
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Обновление миссий: 40 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+        \u043C\u0438\u0441\u0441\u0438\u0439: 40 %"
       Effects:
       - Parameter: MissionRefreshIntervalReduction
         Value: 40
-        Unit: "%"
-        Details: Сокращает базовый интервал обновления предложений миссий на 5% за уровень,
-          до 50%.
+        Unit: '%'
+        Details: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+          \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043C\u0438\u0441\u0441\u0438\u0439
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.4
+      HasModeledDependency: 1
+      ModeledDependency: 94
+      ModeledDependencyLevel: 1
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 94
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Обновление миссий: 45 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+        \u043C\u0438\u0441\u0441\u0438\u0439: 45 %"
       Effects:
       - Parameter: MissionRefreshIntervalReduction
         Value: 45
-        Unit: "%"
-        Details: Сокращает базовый интервал обновления предложений миссий на 5% за уровень,
-          до 50%.
+        Unit: '%'
+        Details: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+          \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043C\u0438\u0441\u0441\u0438\u0439
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.45
+      HasModeledDependency: 1
+      ModeledDependency: 94
+      ModeledDependencyLevel: 1
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 94
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Обновление миссий: 50 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u041E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u0435
+        \u043C\u0438\u0441\u0441\u0438\u0439: 50 %"
       Effects:
       - Parameter: MissionRefreshIntervalReduction
         Value: 50
-        Unit: "%"
-        Details: Сокращает базовый интервал обновления предложений миссий на 5% за уровень,
-          до 50%.
+        Unit: '%'
+        Details: "\u0421\u043E\u043A\u0440\u0430\u0449\u0430\u0435\u0442 \u0431\u0430\u0437\u043E\u0432\u044B\u0439
+          \u0438\u043D\u0442\u0435\u0440\u0432\u0430\u043B \u043E\u0431\u043D\u043E\u0432\u043B\u0435\u043D\u0438\u044F
+          \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439 \u043C\u0438\u0441\u0441\u0438\u0439
+          \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 50%."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.5
+      HasModeledDependency: 1
+      ModeledDependency: 94
+      ModeledDependencyLevel: 1
   - Upgrade: 96
-    Title: Параллельные миссии
-    Description: 'Лимит одновременно принятых активных миссий равен числу полных пар
-      уровней: от одной миссии на уровне 2 до пяти на уровне 10.'
-    DesignNotes: ''
+    Title: "\u041F\u0430\u0440\u0430\u043B\u043B\u0435\u043B\u044C\u043D\u044B\u0435
+      \u043C\u0438\u0441\u0441\u0438\u0438"
+    Description: "\u041B\u0438\u043C\u0438\u0442 \u043E\u0434\u043D\u043E\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E
+      \u043F\u0440\u0438\u043D\u044F\u0442\u044B\u0445 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+      \u043C\u0438\u0441\u0441\u0438\u0439 \u0440\u0430\u0432\u0435\u043D \u0447\u0438\u0441\u043B\u0443
+      \u043F\u043E\u043B\u043D\u044B\u0445 \u043F\u0430\u0440 \u0443\u0440\u043E\u0432\u043D\u0435\u0439:
+      \u043E\u0442 \u043E\u0434\u043D\u043E\u0439 \u043C\u0438\u0441\u0441\u0438\u0438
+      \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2 \u0434\u043E \u043F\u044F\u0442\u0438
+      \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+    DesignNotes: 
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
-    StartingLevel: 2
+    StartingLevel: 0
     Levels:
     - Level: 1
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Параллельные миссии: 0 миссий'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u041F\u0430\u0440\u0430\u043B\u043B\u0435\u043B\u044C\u043D\u044B\u0435
+        \u043C\u0438\u0441\u0441\u0438\u0438: 0 \u043C\u0438\u0441\u0441\u0438\u0439"
       Effects:
       - Parameter: ActiveMissionLimit
         Value: 0
-        Unit: миссий
-        Details: 'Лимит одновременно принятых активных миссий равен числу полных пар
-          уровней: от одной миссии на уровне 2 до пяти на уровне 10.'
+        Unit: "\u043C\u0438\u0441\u0441\u0438\u0439"
+        Details: "\u041B\u0438\u043C\u0438\u0442 \u043E\u0434\u043D\u043E\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E
+          \u043F\u0440\u0438\u043D\u044F\u0442\u044B\u0445 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u043C\u0438\u0441\u0441\u0438\u0439 \u0440\u0430\u0432\u0435\u043D \u0447\u0438\u0441\u043B\u0443
+          \u043F\u043E\u043B\u043D\u044B\u0445 \u043F\u0430\u0440 \u0443\u0440\u043E\u0432\u043D\u0435\u0439:
+          \u043E\u0442 \u043E\u0434\u043D\u043E\u0439 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2 \u0434\u043E \u043F\u044F\u0442\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Параллельные миссии: 1 миссий'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u041F\u0430\u0440\u0430\u043B\u043B\u0435\u043B\u044C\u043D\u044B\u0435
+        \u043C\u0438\u0441\u0441\u0438\u0438: 1 \u043C\u0438\u0441\u0441\u0438\u0439"
       Effects:
       - Parameter: ActiveMissionLimit
         Value: 1
-        Unit: миссий
-        Details: 'Лимит одновременно принятых активных миссий равен числу полных пар
-          уровней: от одной миссии на уровне 2 до пяти на уровне 10.'
+        Unit: "\u043C\u0438\u0441\u0441\u0438\u0439"
+        Details: "\u041B\u0438\u043C\u0438\u0442 \u043E\u0434\u043D\u043E\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E
+          \u043F\u0440\u0438\u043D\u044F\u0442\u044B\u0445 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u043C\u0438\u0441\u0441\u0438\u0439 \u0440\u0430\u0432\u0435\u043D \u0447\u0438\u0441\u043B\u0443
+          \u043F\u043E\u043B\u043D\u044B\u0445 \u043F\u0430\u0440 \u0443\u0440\u043E\u0432\u043D\u0435\u0439:
+          \u043E\u0442 \u043E\u0434\u043D\u043E\u0439 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2 \u0434\u043E \u043F\u044F\u0442\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Параллельные миссии: 1 миссий'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u041F\u0430\u0440\u0430\u043B\u043B\u0435\u043B\u044C\u043D\u044B\u0435
+        \u043C\u0438\u0441\u0441\u0438\u0438: 1 \u043C\u0438\u0441\u0441\u0438\u0439"
       Effects:
       - Parameter: ActiveMissionLimit
         Value: 1
-        Unit: миссий
-        Details: 'Лимит одновременно принятых активных миссий равен числу полных пар
-          уровней: от одной миссии на уровне 2 до пяти на уровне 10.'
+        Unit: "\u043C\u0438\u0441\u0441\u0438\u0439"
+        Details: "\u041B\u0438\u043C\u0438\u0442 \u043E\u0434\u043D\u043E\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E
+          \u043F\u0440\u0438\u043D\u044F\u0442\u044B\u0445 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u043C\u0438\u0441\u0441\u0438\u0439 \u0440\u0430\u0432\u0435\u043D \u0447\u0438\u0441\u043B\u0443
+          \u043F\u043E\u043B\u043D\u044B\u0445 \u043F\u0430\u0440 \u0443\u0440\u043E\u0432\u043D\u0435\u0439:
+          \u043E\u0442 \u043E\u0434\u043D\u043E\u0439 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2 \u0434\u043E \u043F\u044F\u0442\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Параллельные миссии: 2 миссий'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u041F\u0430\u0440\u0430\u043B\u043B\u0435\u043B\u044C\u043D\u044B\u0435
+        \u043C\u0438\u0441\u0441\u0438\u0438: 2 \u043C\u0438\u0441\u0441\u0438\u0439"
       Effects:
       - Parameter: ActiveMissionLimit
         Value: 2
-        Unit: миссий
-        Details: 'Лимит одновременно принятых активных миссий равен числу полных пар
-          уровней: от одной миссии на уровне 2 до пяти на уровне 10.'
+        Unit: "\u043C\u0438\u0441\u0441\u0438\u0439"
+        Details: "\u041B\u0438\u043C\u0438\u0442 \u043E\u0434\u043D\u043E\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E
+          \u043F\u0440\u0438\u043D\u044F\u0442\u044B\u0445 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u043C\u0438\u0441\u0441\u0438\u0439 \u0440\u0430\u0432\u0435\u043D \u0447\u0438\u0441\u043B\u0443
+          \u043F\u043E\u043B\u043D\u044B\u0445 \u043F\u0430\u0440 \u0443\u0440\u043E\u0432\u043D\u0435\u0439:
+          \u043E\u0442 \u043E\u0434\u043D\u043E\u0439 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2 \u0434\u043E \u043F\u044F\u0442\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Параллельные миссии: 2 миссий'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u041F\u0430\u0440\u0430\u043B\u043B\u0435\u043B\u044C\u043D\u044B\u0435
+        \u043C\u0438\u0441\u0441\u0438\u0438: 2 \u043C\u0438\u0441\u0441\u0438\u0439"
       Effects:
       - Parameter: ActiveMissionLimit
         Value: 2
-        Unit: миссий
-        Details: 'Лимит одновременно принятых активных миссий равен числу полных пар
-          уровней: от одной миссии на уровне 2 до пяти на уровне 10.'
+        Unit: "\u043C\u0438\u0441\u0441\u0438\u0439"
+        Details: "\u041B\u0438\u043C\u0438\u0442 \u043E\u0434\u043D\u043E\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E
+          \u043F\u0440\u0438\u043D\u044F\u0442\u044B\u0445 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u043C\u0438\u0441\u0441\u0438\u0439 \u0440\u0430\u0432\u0435\u043D \u0447\u0438\u0441\u043B\u0443
+          \u043F\u043E\u043B\u043D\u044B\u0445 \u043F\u0430\u0440 \u0443\u0440\u043E\u0432\u043D\u0435\u0439:
+          \u043E\u0442 \u043E\u0434\u043D\u043E\u0439 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2 \u0434\u043E \u043F\u044F\u0442\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Параллельные миссии: 3 миссий'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u041F\u0430\u0440\u0430\u043B\u043B\u0435\u043B\u044C\u043D\u044B\u0435
+        \u043C\u0438\u0441\u0441\u0438\u0438: 3 \u043C\u0438\u0441\u0441\u0438\u0439"
       Effects:
       - Parameter: ActiveMissionLimit
         Value: 3
-        Unit: миссий
-        Details: 'Лимит одновременно принятых активных миссий равен числу полных пар
-          уровней: от одной миссии на уровне 2 до пяти на уровне 10.'
+        Unit: "\u043C\u0438\u0441\u0441\u0438\u0439"
+        Details: "\u041B\u0438\u043C\u0438\u0442 \u043E\u0434\u043D\u043E\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E
+          \u043F\u0440\u0438\u043D\u044F\u0442\u044B\u0445 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u043C\u0438\u0441\u0441\u0438\u0439 \u0440\u0430\u0432\u0435\u043D \u0447\u0438\u0441\u043B\u0443
+          \u043F\u043E\u043B\u043D\u044B\u0445 \u043F\u0430\u0440 \u0443\u0440\u043E\u0432\u043D\u0435\u0439:
+          \u043E\u0442 \u043E\u0434\u043D\u043E\u0439 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2 \u0434\u043E \u043F\u044F\u0442\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Параллельные миссии: 3 миссий'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u041F\u0430\u0440\u0430\u043B\u043B\u0435\u043B\u044C\u043D\u044B\u0435
+        \u043C\u0438\u0441\u0441\u0438\u0438: 3 \u043C\u0438\u0441\u0441\u0438\u0439"
       Effects:
       - Parameter: ActiveMissionLimit
         Value: 3
-        Unit: миссий
-        Details: 'Лимит одновременно принятых активных миссий равен числу полных пар
-          уровней: от одной миссии на уровне 2 до пяти на уровне 10.'
+        Unit: "\u043C\u0438\u0441\u0441\u0438\u0439"
+        Details: "\u041B\u0438\u043C\u0438\u0442 \u043E\u0434\u043D\u043E\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E
+          \u043F\u0440\u0438\u043D\u044F\u0442\u044B\u0445 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u043C\u0438\u0441\u0441\u0438\u0439 \u0440\u0430\u0432\u0435\u043D \u0447\u0438\u0441\u043B\u0443
+          \u043F\u043E\u043B\u043D\u044B\u0445 \u043F\u0430\u0440 \u0443\u0440\u043E\u0432\u043D\u0435\u0439:
+          \u043E\u0442 \u043E\u0434\u043D\u043E\u0439 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2 \u0434\u043E \u043F\u044F\u0442\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Параллельные миссии: 4 миссий'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u041F\u0430\u0440\u0430\u043B\u043B\u0435\u043B\u044C\u043D\u044B\u0435
+        \u043C\u0438\u0441\u0441\u0438\u0438: 4 \u043C\u0438\u0441\u0441\u0438\u0439"
       Effects:
       - Parameter: ActiveMissionLimit
         Value: 4
-        Unit: миссий
-        Details: 'Лимит одновременно принятых активных миссий равен числу полных пар
-          уровней: от одной миссии на уровне 2 до пяти на уровне 10.'
+        Unit: "\u043C\u0438\u0441\u0441\u0438\u0439"
+        Details: "\u041B\u0438\u043C\u0438\u0442 \u043E\u0434\u043D\u043E\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E
+          \u043F\u0440\u0438\u043D\u044F\u0442\u044B\u0445 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u043C\u0438\u0441\u0441\u0438\u0439 \u0440\u0430\u0432\u0435\u043D \u0447\u0438\u0441\u043B\u0443
+          \u043F\u043E\u043B\u043D\u044B\u0445 \u043F\u0430\u0440 \u0443\u0440\u043E\u0432\u043D\u0435\u0439:
+          \u043E\u0442 \u043E\u0434\u043D\u043E\u0439 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2 \u0434\u043E \u043F\u044F\u0442\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Параллельные миссии: 4 миссий'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u041F\u0430\u0440\u0430\u043B\u043B\u0435\u043B\u044C\u043D\u044B\u0435
+        \u043C\u0438\u0441\u0441\u0438\u0438: 4 \u043C\u0438\u0441\u0441\u0438\u0439"
       Effects:
       - Parameter: ActiveMissionLimit
         Value: 4
-        Unit: миссий
-        Details: 'Лимит одновременно принятых активных миссий равен числу полных пар
-          уровней: от одной миссии на уровне 2 до пяти на уровне 10.'
+        Unit: "\u043C\u0438\u0441\u0441\u0438\u0439"
+        Details: "\u041B\u0438\u043C\u0438\u0442 \u043E\u0434\u043D\u043E\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E
+          \u043F\u0440\u0438\u043D\u044F\u0442\u044B\u0445 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u043C\u0438\u0441\u0441\u0438\u0439 \u0440\u0430\u0432\u0435\u043D \u0447\u0438\u0441\u043B\u0443
+          \u043F\u043E\u043B\u043D\u044B\u0445 \u043F\u0430\u0440 \u0443\u0440\u043E\u0432\u043D\u0435\u0439:
+          \u043E\u0442 \u043E\u0434\u043D\u043E\u0439 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2 \u0434\u043E \u043F\u044F\u0442\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Параллельные миссии: 5 миссий'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u041F\u0430\u0440\u0430\u043B\u043B\u0435\u043B\u044C\u043D\u044B\u0435
+        \u043C\u0438\u0441\u0441\u0438\u0438: 5 \u043C\u0438\u0441\u0441\u0438\u0439"
       Effects:
       - Parameter: ActiveMissionLimit
         Value: 5
-        Unit: миссий
-        Details: 'Лимит одновременно принятых активных миссий равен числу полных пар
-          уровней: от одной миссии на уровне 2 до пяти на уровне 10.'
+        Unit: "\u043C\u0438\u0441\u0441\u0438\u0439"
+        Details: "\u041B\u0438\u043C\u0438\u0442 \u043E\u0434\u043D\u043E\u0432\u0440\u0435\u043C\u0435\u043D\u043D\u043E
+          \u043F\u0440\u0438\u043D\u044F\u0442\u044B\u0445 \u0430\u043A\u0442\u0438\u0432\u043D\u044B\u0445
+          \u043C\u0438\u0441\u0441\u0438\u0439 \u0440\u0430\u0432\u0435\u043D \u0447\u0438\u0441\u043B\u0443
+          \u043F\u043E\u043B\u043D\u044B\u0445 \u043F\u0430\u0440 \u0443\u0440\u043E\u0432\u043D\u0435\u0439:
+          \u043E\u0442 \u043E\u0434\u043D\u043E\u0439 \u043C\u0438\u0441\u0441\u0438\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2 \u0434\u043E \u043F\u044F\u0442\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
   - Upgrade: 97
-    Title: Вознаграждение
-    Description: Увеличивает денежную награду за успешную миссию на 3% за уровень, до
-      30%. Не меняет репутацию, опыт и предметные награды.
-    DesignNotes: ''
+    Title: "\u0412\u043E\u0437\u043D\u0430\u0433\u0440\u0430\u0436\u0434\u0435\u043D\u0438\u0435"
+    Description: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+      \u0434\u0435\u043D\u0435\u0436\u043D\u0443\u044E \u043D\u0430\u0433\u0440\u0430\u0434\u0443
+      \u0437\u0430 \u0443\u0441\u043F\u0435\u0448\u043D\u0443\u044E \u043C\u0438\u0441\u0441\u0438\u044E
+      \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E
+      30%. \u041D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0440\u0435\u043F\u0443\u0442\u0430\u0446\u0438\u044E,
+      \u043E\u043F\u044B\u0442 \u0438 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u043D\u044B\u0435
+      \u043D\u0430\u0433\u0440\u0430\u0434\u044B."
+    DesignNotes: 
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -514,256 +1559,839 @@ MonoBehaviour:
       Dependencies:
       - Upgrade: 93
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Вознаграждение: 3 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0412\u043E\u0437\u043D\u0430\u0433\u0440\u0430\u0436\u0434\u0435\u043D\u0438\u0435:
+        3 %"
       Effects:
       - Parameter: MissionCreditRewardBonus
         Value: 3
-        Unit: "%"
-        Details: Увеличивает денежную награду за успешную миссию на 3% за уровень, до
-          30%. Не меняет репутацию, опыт и предметные награды.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0434\u0435\u043D\u0435\u0436\u043D\u0443\u044E \u043D\u0430\u0433\u0440\u0430\u0434\u0443
+          \u0437\u0430 \u0443\u0441\u043F\u0435\u0448\u043D\u0443\u044E \u043C\u0438\u0441\u0441\u0438\u044E
+          \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0440\u0435\u043F\u0443\u0442\u0430\u0446\u0438\u044E,
+          \u043E\u043F\u044B\u0442 \u0438 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u043D\u044B\u0435
+          \u043D\u0430\u0433\u0440\u0430\u0434\u044B."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.02
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 93
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Вознаграждение: 6 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0412\u043E\u0437\u043D\u0430\u0433\u0440\u0430\u0436\u0434\u0435\u043D\u0438\u0435:
+        6 %"
       Effects:
       - Parameter: MissionCreditRewardBonus
         Value: 6
-        Unit: "%"
-        Details: Увеличивает денежную награду за успешную миссию на 3% за уровень, до
-          30%. Не меняет репутацию, опыт и предметные награды.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0434\u0435\u043D\u0435\u0436\u043D\u0443\u044E \u043D\u0430\u0433\u0440\u0430\u0434\u0443
+          \u0437\u0430 \u0443\u0441\u043F\u0435\u0448\u043D\u0443\u044E \u043C\u0438\u0441\u0441\u0438\u044E
+          \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0440\u0435\u043F\u0443\u0442\u0430\u0446\u0438\u044E,
+          \u043E\u043F\u044B\u0442 \u0438 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u043D\u044B\u0435
+          \u043D\u0430\u0433\u0440\u0430\u0434\u044B."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.04
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 93
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Вознаграждение: 9 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u0412\u043E\u0437\u043D\u0430\u0433\u0440\u0430\u0436\u0434\u0435\u043D\u0438\u0435:
+        9 %"
       Effects:
       - Parameter: MissionCreditRewardBonus
         Value: 9
-        Unit: "%"
-        Details: Увеличивает денежную награду за успешную миссию на 3% за уровень, до
-          30%. Не меняет репутацию, опыт и предметные награды.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0434\u0435\u043D\u0435\u0436\u043D\u0443\u044E \u043D\u0430\u0433\u0440\u0430\u0434\u0443
+          \u0437\u0430 \u0443\u0441\u043F\u0435\u0448\u043D\u0443\u044E \u043C\u0438\u0441\u0441\u0438\u044E
+          \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0440\u0435\u043F\u0443\u0442\u0430\u0446\u0438\u044E,
+          \u043E\u043F\u044B\u0442 \u0438 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u043D\u044B\u0435
+          \u043D\u0430\u0433\u0440\u0430\u0434\u044B."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.06
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 93
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Вознаграждение: 12 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u0412\u043E\u0437\u043D\u0430\u0433\u0440\u0430\u0436\u0434\u0435\u043D\u0438\u0435:
+        12 %"
       Effects:
       - Parameter: MissionCreditRewardBonus
         Value: 12
-        Unit: "%"
-        Details: Увеличивает денежную награду за успешную миссию на 3% за уровень, до
-          30%. Не меняет репутацию, опыт и предметные награды.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0434\u0435\u043D\u0435\u0436\u043D\u0443\u044E \u043D\u0430\u0433\u0440\u0430\u0434\u0443
+          \u0437\u0430 \u0443\u0441\u043F\u0435\u0448\u043D\u0443\u044E \u043C\u0438\u0441\u0441\u0438\u044E
+          \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0440\u0435\u043F\u0443\u0442\u0430\u0446\u0438\u044E,
+          \u043E\u043F\u044B\u0442 \u0438 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u043D\u044B\u0435
+          \u043D\u0430\u0433\u0440\u0430\u0434\u044B."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.08
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 93
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Вознаграждение: 15 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u0412\u043E\u0437\u043D\u0430\u0433\u0440\u0430\u0436\u0434\u0435\u043D\u0438\u0435:
+        15 %"
       Effects:
       - Parameter: MissionCreditRewardBonus
         Value: 15
-        Unit: "%"
-        Details: Увеличивает денежную награду за успешную миссию на 3% за уровень, до
-          30%. Не меняет репутацию, опыт и предметные награды.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0434\u0435\u043D\u0435\u0436\u043D\u0443\u044E \u043D\u0430\u0433\u0440\u0430\u0434\u0443
+          \u0437\u0430 \u0443\u0441\u043F\u0435\u0448\u043D\u0443\u044E \u043C\u0438\u0441\u0441\u0438\u044E
+          \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0440\u0435\u043F\u0443\u0442\u0430\u0446\u0438\u044E,
+          \u043E\u043F\u044B\u0442 \u0438 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u043D\u044B\u0435
+          \u043D\u0430\u0433\u0440\u0430\u0434\u044B."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.1
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 93
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Вознаграждение: 18 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u0412\u043E\u0437\u043D\u0430\u0433\u0440\u0430\u0436\u0434\u0435\u043D\u0438\u0435:
+        18 %"
       Effects:
       - Parameter: MissionCreditRewardBonus
         Value: 18
-        Unit: "%"
-        Details: Увеличивает денежную награду за успешную миссию на 3% за уровень, до
-          30%. Не меняет репутацию, опыт и предметные награды.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0434\u0435\u043D\u0435\u0436\u043D\u0443\u044E \u043D\u0430\u0433\u0440\u0430\u0434\u0443
+          \u0437\u0430 \u0443\u0441\u043F\u0435\u0448\u043D\u0443\u044E \u043C\u0438\u0441\u0441\u0438\u044E
+          \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0440\u0435\u043F\u0443\u0442\u0430\u0446\u0438\u044E,
+          \u043E\u043F\u044B\u0442 \u0438 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u043D\u044B\u0435
+          \u043D\u0430\u0433\u0440\u0430\u0434\u044B."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.12
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 93
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Вознаграждение: 21 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u0412\u043E\u0437\u043D\u0430\u0433\u0440\u0430\u0436\u0434\u0435\u043D\u0438\u0435:
+        21 %"
       Effects:
       - Parameter: MissionCreditRewardBonus
         Value: 21
-        Unit: "%"
-        Details: Увеличивает денежную награду за успешную миссию на 3% за уровень, до
-          30%. Не меняет репутацию, опыт и предметные награды.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0434\u0435\u043D\u0435\u0436\u043D\u0443\u044E \u043D\u0430\u0433\u0440\u0430\u0434\u0443
+          \u0437\u0430 \u0443\u0441\u043F\u0435\u0448\u043D\u0443\u044E \u043C\u0438\u0441\u0441\u0438\u044E
+          \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0440\u0435\u043F\u0443\u0442\u0430\u0446\u0438\u044E,
+          \u043E\u043F\u044B\u0442 \u0438 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u043D\u044B\u0435
+          \u043D\u0430\u0433\u0440\u0430\u0434\u044B."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.14
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 93
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Вознаграждение: 24 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u0412\u043E\u0437\u043D\u0430\u0433\u0440\u0430\u0436\u0434\u0435\u043D\u0438\u0435:
+        24 %"
       Effects:
       - Parameter: MissionCreditRewardBonus
         Value: 24
-        Unit: "%"
-        Details: Увеличивает денежную награду за успешную миссию на 3% за уровень, до
-          30%. Не меняет репутацию, опыт и предметные награды.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0434\u0435\u043D\u0435\u0436\u043D\u0443\u044E \u043D\u0430\u0433\u0440\u0430\u0434\u0443
+          \u0437\u0430 \u0443\u0441\u043F\u0435\u0448\u043D\u0443\u044E \u043C\u0438\u0441\u0441\u0438\u044E
+          \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0440\u0435\u043F\u0443\u0442\u0430\u0446\u0438\u044E,
+          \u043E\u043F\u044B\u0442 \u0438 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u043D\u044B\u0435
+          \u043D\u0430\u0433\u0440\u0430\u0434\u044B."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.16
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 93
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Вознаграждение: 27 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u0412\u043E\u0437\u043D\u0430\u0433\u0440\u0430\u0436\u0434\u0435\u043D\u0438\u0435:
+        27 %"
       Effects:
       - Parameter: MissionCreditRewardBonus
         Value: 27
-        Unit: "%"
-        Details: Увеличивает денежную награду за успешную миссию на 3% за уровень, до
-          30%. Не меняет репутацию, опыт и предметные награды.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0434\u0435\u043D\u0435\u0436\u043D\u0443\u044E \u043D\u0430\u0433\u0440\u0430\u0434\u0443
+          \u0437\u0430 \u0443\u0441\u043F\u0435\u0448\u043D\u0443\u044E \u043C\u0438\u0441\u0441\u0438\u044E
+          \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0440\u0435\u043F\u0443\u0442\u0430\u0446\u0438\u044E,
+          \u043E\u043F\u044B\u0442 \u0438 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u043D\u044B\u0435
+          \u043D\u0430\u0433\u0440\u0430\u0434\u044B."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.18
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 93
         RequiredLevel: 1
-      PaymentOptions: []
-      EffectDescription: 'Вознаграждение: 30 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u0412\u043E\u0437\u043D\u0430\u0433\u0440\u0430\u0436\u0434\u0435\u043D\u0438\u0435:
+        30 %"
       Effects:
       - Parameter: MissionCreditRewardBonus
         Value: 30
-        Unit: "%"
-        Details: Увеличивает денежную награду за успешную миссию на 3% за уровень, до
-          30%. Не меняет репутацию, опыт и предметные награды.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0434\u0435\u043D\u0435\u0436\u043D\u0443\u044E \u043D\u0430\u0433\u0440\u0430\u0434\u0443
+          \u0437\u0430 \u0443\u0441\u043F\u0435\u0448\u043D\u0443\u044E \u043C\u0438\u0441\u0441\u0438\u044E
+          \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0440\u0435\u043F\u0443\u0442\u0430\u0446\u0438\u044E,
+          \u043E\u043F\u044B\u0442 \u0438 \u043F\u0440\u0435\u0434\u043C\u0435\u0442\u043D\u044B\u0435
+          \u043D\u0430\u0433\u0440\u0430\u0434\u044B."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.2
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
   - Upgrade: 98
-    Title: География миссий
-    Description: 'Увеличивает дальность назначения миссий: один переход на уровне 2,
-      два на уровне 4, три на уровне 6, четыре на уровне 8, пять на уровне 10.'
-    DesignNotes: ''
+    Title: "\u0413\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u044F \u043C\u0438\u0441\u0441\u0438\u0439"
+    Description: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+      \u0434\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F
+      \u043C\u0438\u0441\u0441\u0438\u0439: \u043E\u0434\u0438\u043D \u043F\u0435\u0440\u0435\u0445\u043E\u0434
+      \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2, \u0434\u0432\u0430 \u043D\u0430
+      \u0443\u0440\u043E\u0432\u043D\u0435 4, \u0442\u0440\u0438 \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435
+      6, \u0447\u0435\u0442\u044B\u0440\u0435 \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435
+      8, \u043F\u044F\u0442\u044C \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435
+      10."
+    DesignNotes: 
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
-    StartingLevel: 2
+    StartingLevel: 0
     Levels:
     - Level: 1
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'География миссий: 0 переходов'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0413\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u044F
+        \u043C\u0438\u0441\u0441\u0438\u0439: 0 \u043F\u0435\u0440\u0435\u0445\u043E\u0434\u043E\u0432"
       Effects:
       - Parameter: MissionDestinationMaxHops
         Value: 0
-        Unit: переходов
-        Details: 'Увеличивает дальность назначения миссий: один переход на уровне 2,
-          два на уровне 4, три на уровне 6, четыре на уровне 8, пять на уровне 10.'
+        Unit: "\u043F\u0435\u0440\u0435\u0445\u043E\u0434\u043E\u0432"
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0434\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F
+          \u043C\u0438\u0441\u0441\u0438\u0439: \u043E\u0434\u0438\u043D \u043F\u0435\u0440\u0435\u0445\u043E\u0434
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2, \u0434\u0432\u0430
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 4, \u0442\u0440\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 6, \u0447\u0435\u0442\u044B\u0440\u0435
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 8, \u043F\u044F\u0442\u044C
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'География миссий: 1 переходов'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0413\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u044F
+        \u043C\u0438\u0441\u0441\u0438\u0439: 1 \u043F\u0435\u0440\u0435\u0445\u043E\u0434\u043E\u0432"
       Effects:
       - Parameter: MissionDestinationMaxHops
         Value: 1
-        Unit: переходов
-        Details: 'Увеличивает дальность назначения миссий: один переход на уровне 2,
-          два на уровне 4, три на уровне 6, четыре на уровне 8, пять на уровне 10.'
+        Unit: "\u043F\u0435\u0440\u0435\u0445\u043E\u0434\u043E\u0432"
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0434\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F
+          \u043C\u0438\u0441\u0441\u0438\u0439: \u043E\u0434\u0438\u043D \u043F\u0435\u0440\u0435\u0445\u043E\u0434
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2, \u0434\u0432\u0430
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 4, \u0442\u0440\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 6, \u0447\u0435\u0442\u044B\u0440\u0435
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 8, \u043F\u044F\u0442\u044C
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'География миссий: 1 переходов'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u0413\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u044F
+        \u043C\u0438\u0441\u0441\u0438\u0439: 1 \u043F\u0435\u0440\u0435\u0445\u043E\u0434\u043E\u0432"
       Effects:
       - Parameter: MissionDestinationMaxHops
         Value: 1
-        Unit: переходов
-        Details: 'Увеличивает дальность назначения миссий: один переход на уровне 2,
-          два на уровне 4, три на уровне 6, четыре на уровне 8, пять на уровне 10.'
+        Unit: "\u043F\u0435\u0440\u0435\u0445\u043E\u0434\u043E\u0432"
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0434\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F
+          \u043C\u0438\u0441\u0441\u0438\u0439: \u043E\u0434\u0438\u043D \u043F\u0435\u0440\u0435\u0445\u043E\u0434
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2, \u0434\u0432\u0430
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 4, \u0442\u0440\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 6, \u0447\u0435\u0442\u044B\u0440\u0435
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 8, \u043F\u044F\u0442\u044C
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'География миссий: 2 переходов'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u0413\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u044F
+        \u043C\u0438\u0441\u0441\u0438\u0439: 2 \u043F\u0435\u0440\u0435\u0445\u043E\u0434\u043E\u0432"
       Effects:
       - Parameter: MissionDestinationMaxHops
         Value: 2
-        Unit: переходов
-        Details: 'Увеличивает дальность назначения миссий: один переход на уровне 2,
-          два на уровне 4, три на уровне 6, четыре на уровне 8, пять на уровне 10.'
+        Unit: "\u043F\u0435\u0440\u0435\u0445\u043E\u0434\u043E\u0432"
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0434\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F
+          \u043C\u0438\u0441\u0441\u0438\u0439: \u043E\u0434\u0438\u043D \u043F\u0435\u0440\u0435\u0445\u043E\u0434
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2, \u0434\u0432\u0430
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 4, \u0442\u0440\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 6, \u0447\u0435\u0442\u044B\u0440\u0435
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 8, \u043F\u044F\u0442\u044C
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'География миссий: 2 переходов'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u0413\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u044F
+        \u043C\u0438\u0441\u0441\u0438\u0439: 2 \u043F\u0435\u0440\u0435\u0445\u043E\u0434\u043E\u0432"
       Effects:
       - Parameter: MissionDestinationMaxHops
         Value: 2
-        Unit: переходов
-        Details: 'Увеличивает дальность назначения миссий: один переход на уровне 2,
-          два на уровне 4, три на уровне 6, четыре на уровне 8, пять на уровне 10.'
+        Unit: "\u043F\u0435\u0440\u0435\u0445\u043E\u0434\u043E\u0432"
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0434\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F
+          \u043C\u0438\u0441\u0441\u0438\u0439: \u043E\u0434\u0438\u043D \u043F\u0435\u0440\u0435\u0445\u043E\u0434
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2, \u0434\u0432\u0430
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 4, \u0442\u0440\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 6, \u0447\u0435\u0442\u044B\u0440\u0435
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 8, \u043F\u044F\u0442\u044C
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'География миссий: 3 переходов'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u0413\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u044F
+        \u043C\u0438\u0441\u0441\u0438\u0439: 3 \u043F\u0435\u0440\u0435\u0445\u043E\u0434\u043E\u0432"
       Effects:
       - Parameter: MissionDestinationMaxHops
         Value: 3
-        Unit: переходов
-        Details: 'Увеличивает дальность назначения миссий: один переход на уровне 2,
-          два на уровне 4, три на уровне 6, четыре на уровне 8, пять на уровне 10.'
+        Unit: "\u043F\u0435\u0440\u0435\u0445\u043E\u0434\u043E\u0432"
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0434\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F
+          \u043C\u0438\u0441\u0441\u0438\u0439: \u043E\u0434\u0438\u043D \u043F\u0435\u0440\u0435\u0445\u043E\u0434
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2, \u0434\u0432\u0430
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 4, \u0442\u0440\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 6, \u0447\u0435\u0442\u044B\u0440\u0435
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 8, \u043F\u044F\u0442\u044C
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'География миссий: 3 переходов'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u0413\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u044F
+        \u043C\u0438\u0441\u0441\u0438\u0439: 3 \u043F\u0435\u0440\u0435\u0445\u043E\u0434\u043E\u0432"
       Effects:
       - Parameter: MissionDestinationMaxHops
         Value: 3
-        Unit: переходов
-        Details: 'Увеличивает дальность назначения миссий: один переход на уровне 2,
-          два на уровне 4, три на уровне 6, четыре на уровне 8, пять на уровне 10.'
+        Unit: "\u043F\u0435\u0440\u0435\u0445\u043E\u0434\u043E\u0432"
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0434\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F
+          \u043C\u0438\u0441\u0441\u0438\u0439: \u043E\u0434\u0438\u043D \u043F\u0435\u0440\u0435\u0445\u043E\u0434
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2, \u0434\u0432\u0430
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 4, \u0442\u0440\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 6, \u0447\u0435\u0442\u044B\u0440\u0435
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 8, \u043F\u044F\u0442\u044C
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'География миссий: 4 переходов'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u0413\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u044F
+        \u043C\u0438\u0441\u0441\u0438\u0439: 4 \u043F\u0435\u0440\u0435\u0445\u043E\u0434\u043E\u0432"
       Effects:
       - Parameter: MissionDestinationMaxHops
         Value: 4
-        Unit: переходов
-        Details: 'Увеличивает дальность назначения миссий: один переход на уровне 2,
-          два на уровне 4, три на уровне 6, четыре на уровне 8, пять на уровне 10.'
+        Unit: "\u043F\u0435\u0440\u0435\u0445\u043E\u0434\u043E\u0432"
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0434\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F
+          \u043C\u0438\u0441\u0441\u0438\u0439: \u043E\u0434\u0438\u043D \u043F\u0435\u0440\u0435\u0445\u043E\u0434
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2, \u0434\u0432\u0430
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 4, \u0442\u0440\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 6, \u0447\u0435\u0442\u044B\u0440\u0435
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 8, \u043F\u044F\u0442\u044C
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'География миссий: 4 переходов'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u0413\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u044F
+        \u043C\u0438\u0441\u0441\u0438\u0439: 4 \u043F\u0435\u0440\u0435\u0445\u043E\u0434\u043E\u0432"
       Effects:
       - Parameter: MissionDestinationMaxHops
         Value: 4
-        Unit: переходов
-        Details: 'Увеличивает дальность назначения миссий: один переход на уровне 2,
-          два на уровне 4, три на уровне 6, четыре на уровне 8, пять на уровне 10.'
+        Unit: "\u043F\u0435\u0440\u0435\u0445\u043E\u0434\u043E\u0432"
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0434\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F
+          \u043C\u0438\u0441\u0441\u0438\u0439: \u043E\u0434\u0438\u043D \u043F\u0435\u0440\u0435\u0445\u043E\u0434
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2, \u0434\u0432\u0430
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 4, \u0442\u0440\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 6, \u0447\u0435\u0442\u044B\u0440\u0435
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 8, \u043F\u044F\u0442\u044C
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'География миссий: 5 переходов'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u0413\u0435\u043E\u0433\u0440\u0430\u0444\u0438\u044F
+        \u043C\u0438\u0441\u0441\u0438\u0439: 5 \u043F\u0435\u0440\u0435\u0445\u043E\u0434\u043E\u0432"
       Effects:
       - Parameter: MissionDestinationMaxHops
         Value: 5
-        Unit: переходов
-        Details: 'Увеличивает дальность назначения миссий: один переход на уровне 2,
-          два на уровне 4, три на уровне 6, четыре на уровне 8, пять на уровне 10.'
+        Unit: "\u043F\u0435\u0440\u0435\u0445\u043E\u0434\u043E\u0432"
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0434\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u044C \u043D\u0430\u0437\u043D\u0430\u0447\u0435\u043D\u0438\u044F
+          \u043C\u0438\u0441\u0441\u0438\u0439: \u043E\u0434\u0438\u043D \u043F\u0435\u0440\u0435\u0445\u043E\u0434
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 2, \u0434\u0432\u0430
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 4, \u0442\u0440\u0438
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 6, \u0447\u0435\u0442\u044B\u0440\u0435
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 8, \u043F\u044F\u0442\u044C
+          \u043D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435 10."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
   - Upgrade: 99
-    Title: Авансовая оплата
-    Description: Выплачивает при принятии миссии 5% денежной награды за уровень, до
-      50%. Остаток выдаётся при успешном выполнении.
-    DesignNotes: Правило возврата аванса при отмене или провале не согласовано.
+    Title: "\u0410\u0432\u0430\u043D\u0441\u043E\u0432\u0430\u044F \u043E\u043F\u043B\u0430\u0442\u0430"
+    Description: "\u0412\u044B\u043F\u043B\u0430\u0447\u0438\u0432\u0430\u0435\u0442
+      \u043F\u0440\u0438 \u043F\u0440\u0438\u043D\u044F\u0442\u0438\u0438 \u043C\u0438\u0441\u0441\u0438\u0438
+      5% \u0434\u0435\u043D\u0435\u0436\u043D\u043E\u0439 \u043D\u0430\u0433\u0440\u0430\u0434\u044B
+      \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%.
+      \u041E\u0441\u0442\u0430\u0442\u043E\u043A \u0432\u044B\u0434\u0430\u0451\u0442\u0441\u044F
+      \u043F\u0440\u0438 \u0443\u0441\u043F\u0435\u0448\u043D\u043E\u043C \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0438."
+    DesignNotes: "\u041F\u0440\u0430\u0432\u0438\u043B\u043E \u0432\u043E\u0437\u0432\u0440\u0430\u0442\u0430
+      \u0430\u0432\u0430\u043D\u0441\u0430 \u043F\u0440\u0438 \u043E\u0442\u043C\u0435\u043D\u0435
+      \u0438\u043B\u0438 \u043F\u0440\u043E\u0432\u0430\u043B\u0435 \u043D\u0435
+      \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u043E."
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -774,137 +2402,419 @@ MonoBehaviour:
       Dependencies:
       - Upgrade: 97
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Авансовая оплата: 5 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0410\u0432\u0430\u043D\u0441\u043E\u0432\u0430\u044F
+        \u043E\u043F\u043B\u0430\u0442\u0430: 5 %"
       Effects:
       - Parameter: MissionAdvanceRewardShare
         Value: 5
-        Unit: "%"
-        Details: Выплачивает при принятии миссии 5% денежной награды за уровень, до
-          50%. Остаток выдаётся при успешном выполнении.
+        Unit: '%'
+        Details: "\u0412\u044B\u043F\u043B\u0430\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043F\u0440\u0438 \u043F\u0440\u0438\u043D\u044F\u0442\u0438\u0438 \u043C\u0438\u0441\u0441\u0438\u0438
+          5% \u0434\u0435\u043D\u0435\u0436\u043D\u043E\u0439 \u043D\u0430\u0433\u0440\u0430\u0434\u044B
+          \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%.
+          \u041E\u0441\u0442\u0430\u0442\u043E\u043A \u0432\u044B\u0434\u0430\u0451\u0442\u0441\u044F
+          \u043F\u0440\u0438 \u0443\u0441\u043F\u0435\u0448\u043D\u043E\u043C \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0438."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.05
+      HasModeledDependency: 1
+      ModeledDependency: 97
+      ModeledDependencyLevel: 1
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 97
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Авансовая оплата: 10 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0410\u0432\u0430\u043D\u0441\u043E\u0432\u0430\u044F
+        \u043E\u043F\u043B\u0430\u0442\u0430: 10 %"
       Effects:
       - Parameter: MissionAdvanceRewardShare
         Value: 10
-        Unit: "%"
-        Details: Выплачивает при принятии миссии 5% денежной награды за уровень, до
-          50%. Остаток выдаётся при успешном выполнении.
+        Unit: '%'
+        Details: "\u0412\u044B\u043F\u043B\u0430\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043F\u0440\u0438 \u043F\u0440\u0438\u043D\u044F\u0442\u0438\u0438 \u043C\u0438\u0441\u0441\u0438\u0438
+          5% \u0434\u0435\u043D\u0435\u0436\u043D\u043E\u0439 \u043D\u0430\u0433\u0440\u0430\u0434\u044B
+          \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%.
+          \u041E\u0441\u0442\u0430\u0442\u043E\u043A \u0432\u044B\u0434\u0430\u0451\u0442\u0441\u044F
+          \u043F\u0440\u0438 \u0443\u0441\u043F\u0435\u0448\u043D\u043E\u043C \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0438."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.1
+      HasModeledDependency: 1
+      ModeledDependency: 97
+      ModeledDependencyLevel: 1
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 97
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Авансовая оплата: 15 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u0410\u0432\u0430\u043D\u0441\u043E\u0432\u0430\u044F
+        \u043E\u043F\u043B\u0430\u0442\u0430: 15 %"
       Effects:
       - Parameter: MissionAdvanceRewardShare
         Value: 15
-        Unit: "%"
-        Details: Выплачивает при принятии миссии 5% денежной награды за уровень, до
-          50%. Остаток выдаётся при успешном выполнении.
+        Unit: '%'
+        Details: "\u0412\u044B\u043F\u043B\u0430\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043F\u0440\u0438 \u043F\u0440\u0438\u043D\u044F\u0442\u0438\u0438 \u043C\u0438\u0441\u0441\u0438\u0438
+          5% \u0434\u0435\u043D\u0435\u0436\u043D\u043E\u0439 \u043D\u0430\u0433\u0440\u0430\u0434\u044B
+          \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%.
+          \u041E\u0441\u0442\u0430\u0442\u043E\u043A \u0432\u044B\u0434\u0430\u0451\u0442\u0441\u044F
+          \u043F\u0440\u0438 \u0443\u0441\u043F\u0435\u0448\u043D\u043E\u043C \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0438."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.15
+      HasModeledDependency: 1
+      ModeledDependency: 97
+      ModeledDependencyLevel: 1
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 97
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Авансовая оплата: 20 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u0410\u0432\u0430\u043D\u0441\u043E\u0432\u0430\u044F
+        \u043E\u043F\u043B\u0430\u0442\u0430: 20 %"
       Effects:
       - Parameter: MissionAdvanceRewardShare
         Value: 20
-        Unit: "%"
-        Details: Выплачивает при принятии миссии 5% денежной награды за уровень, до
-          50%. Остаток выдаётся при успешном выполнении.
+        Unit: '%'
+        Details: "\u0412\u044B\u043F\u043B\u0430\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043F\u0440\u0438 \u043F\u0440\u0438\u043D\u044F\u0442\u0438\u0438 \u043C\u0438\u0441\u0441\u0438\u0438
+          5% \u0434\u0435\u043D\u0435\u0436\u043D\u043E\u0439 \u043D\u0430\u0433\u0440\u0430\u0434\u044B
+          \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%.
+          \u041E\u0441\u0442\u0430\u0442\u043E\u043A \u0432\u044B\u0434\u0430\u0451\u0442\u0441\u044F
+          \u043F\u0440\u0438 \u0443\u0441\u043F\u0435\u0448\u043D\u043E\u043C \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0438."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.2
+      HasModeledDependency: 1
+      ModeledDependency: 97
+      ModeledDependencyLevel: 1
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 97
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Авансовая оплата: 25 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u0410\u0432\u0430\u043D\u0441\u043E\u0432\u0430\u044F
+        \u043E\u043F\u043B\u0430\u0442\u0430: 25 %"
       Effects:
       - Parameter: MissionAdvanceRewardShare
         Value: 25
-        Unit: "%"
-        Details: Выплачивает при принятии миссии 5% денежной награды за уровень, до
-          50%. Остаток выдаётся при успешном выполнении.
+        Unit: '%'
+        Details: "\u0412\u044B\u043F\u043B\u0430\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043F\u0440\u0438 \u043F\u0440\u0438\u043D\u044F\u0442\u0438\u0438 \u043C\u0438\u0441\u0441\u0438\u0438
+          5% \u0434\u0435\u043D\u0435\u0436\u043D\u043E\u0439 \u043D\u0430\u0433\u0440\u0430\u0434\u044B
+          \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%.
+          \u041E\u0441\u0442\u0430\u0442\u043E\u043A \u0432\u044B\u0434\u0430\u0451\u0442\u0441\u044F
+          \u043F\u0440\u0438 \u0443\u0441\u043F\u0435\u0448\u043D\u043E\u043C \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0438."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.25
+      HasModeledDependency: 1
+      ModeledDependency: 97
+      ModeledDependencyLevel: 1
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 97
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Авансовая оплата: 30 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u0410\u0432\u0430\u043D\u0441\u043E\u0432\u0430\u044F
+        \u043E\u043F\u043B\u0430\u0442\u0430: 30 %"
       Effects:
       - Parameter: MissionAdvanceRewardShare
         Value: 30
-        Unit: "%"
-        Details: Выплачивает при принятии миссии 5% денежной награды за уровень, до
-          50%. Остаток выдаётся при успешном выполнении.
+        Unit: '%'
+        Details: "\u0412\u044B\u043F\u043B\u0430\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043F\u0440\u0438 \u043F\u0440\u0438\u043D\u044F\u0442\u0438\u0438 \u043C\u0438\u0441\u0441\u0438\u0438
+          5% \u0434\u0435\u043D\u0435\u0436\u043D\u043E\u0439 \u043D\u0430\u0433\u0440\u0430\u0434\u044B
+          \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%.
+          \u041E\u0441\u0442\u0430\u0442\u043E\u043A \u0432\u044B\u0434\u0430\u0451\u0442\u0441\u044F
+          \u043F\u0440\u0438 \u0443\u0441\u043F\u0435\u0448\u043D\u043E\u043C \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0438."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.3
+      HasModeledDependency: 1
+      ModeledDependency: 97
+      ModeledDependencyLevel: 1
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 97
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Авансовая оплата: 35 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u0410\u0432\u0430\u043D\u0441\u043E\u0432\u0430\u044F
+        \u043E\u043F\u043B\u0430\u0442\u0430: 35 %"
       Effects:
       - Parameter: MissionAdvanceRewardShare
         Value: 35
-        Unit: "%"
-        Details: Выплачивает при принятии миссии 5% денежной награды за уровень, до
-          50%. Остаток выдаётся при успешном выполнении.
+        Unit: '%'
+        Details: "\u0412\u044B\u043F\u043B\u0430\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043F\u0440\u0438 \u043F\u0440\u0438\u043D\u044F\u0442\u0438\u0438 \u043C\u0438\u0441\u0441\u0438\u0438
+          5% \u0434\u0435\u043D\u0435\u0436\u043D\u043E\u0439 \u043D\u0430\u0433\u0440\u0430\u0434\u044B
+          \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%.
+          \u041E\u0441\u0442\u0430\u0442\u043E\u043A \u0432\u044B\u0434\u0430\u0451\u0442\u0441\u044F
+          \u043F\u0440\u0438 \u0443\u0441\u043F\u0435\u0448\u043D\u043E\u043C \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0438."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.35
+      HasModeledDependency: 1
+      ModeledDependency: 97
+      ModeledDependencyLevel: 1
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 97
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Авансовая оплата: 40 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u0410\u0432\u0430\u043D\u0441\u043E\u0432\u0430\u044F
+        \u043E\u043F\u043B\u0430\u0442\u0430: 40 %"
       Effects:
       - Parameter: MissionAdvanceRewardShare
         Value: 40
-        Unit: "%"
-        Details: Выплачивает при принятии миссии 5% денежной награды за уровень, до
-          50%. Остаток выдаётся при успешном выполнении.
+        Unit: '%'
+        Details: "\u0412\u044B\u043F\u043B\u0430\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043F\u0440\u0438 \u043F\u0440\u0438\u043D\u044F\u0442\u0438\u0438 \u043C\u0438\u0441\u0441\u0438\u0438
+          5% \u0434\u0435\u043D\u0435\u0436\u043D\u043E\u0439 \u043D\u0430\u0433\u0440\u0430\u0434\u044B
+          \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%.
+          \u041E\u0441\u0442\u0430\u0442\u043E\u043A \u0432\u044B\u0434\u0430\u0451\u0442\u0441\u044F
+          \u043F\u0440\u0438 \u0443\u0441\u043F\u0435\u0448\u043D\u043E\u043C \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0438."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.4
+      HasModeledDependency: 1
+      ModeledDependency: 97
+      ModeledDependencyLevel: 1
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 97
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Авансовая оплата: 45 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u0410\u0432\u0430\u043D\u0441\u043E\u0432\u0430\u044F
+        \u043E\u043F\u043B\u0430\u0442\u0430: 45 %"
       Effects:
       - Parameter: MissionAdvanceRewardShare
         Value: 45
-        Unit: "%"
-        Details: Выплачивает при принятии миссии 5% денежной награды за уровень, до
-          50%. Остаток выдаётся при успешном выполнении.
+        Unit: '%'
+        Details: "\u0412\u044B\u043F\u043B\u0430\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043F\u0440\u0438 \u043F\u0440\u0438\u043D\u044F\u0442\u0438\u0438 \u043C\u0438\u0441\u0441\u0438\u0438
+          5% \u0434\u0435\u043D\u0435\u0436\u043D\u043E\u0439 \u043D\u0430\u0433\u0440\u0430\u0434\u044B
+          \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%.
+          \u041E\u0441\u0442\u0430\u0442\u043E\u043A \u0432\u044B\u0434\u0430\u0451\u0442\u0441\u044F
+          \u043F\u0440\u0438 \u0443\u0441\u043F\u0435\u0448\u043D\u043E\u043C \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0438."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.45
+      HasModeledDependency: 1
+      ModeledDependency: 97
+      ModeledDependencyLevel: 1
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 97
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Авансовая оплата: 50 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u0410\u0432\u0430\u043D\u0441\u043E\u0432\u0430\u044F
+        \u043E\u043F\u043B\u0430\u0442\u0430: 50 %"
       Effects:
       - Parameter: MissionAdvanceRewardShare
         Value: 50
-        Unit: "%"
-        Details: Выплачивает при принятии миссии 5% денежной награды за уровень, до
-          50%. Остаток выдаётся при успешном выполнении.
+        Unit: '%'
+        Details: "\u0412\u044B\u043F\u043B\u0430\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043F\u0440\u0438 \u043F\u0440\u0438\u043D\u044F\u0442\u0438\u0438 \u043C\u0438\u0441\u0441\u0438\u0438
+          5% \u0434\u0435\u043D\u0435\u0436\u043D\u043E\u0439 \u043D\u0430\u0433\u0440\u0430\u0434\u044B
+          \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%.
+          \u041E\u0441\u0442\u0430\u0442\u043E\u043A \u0432\u044B\u0434\u0430\u0451\u0442\u0441\u044F
+          \u043F\u0440\u0438 \u0443\u0441\u043F\u0435\u0448\u043D\u043E\u043C \u0432\u044B\u043F\u043E\u043B\u043D\u0435\u043D\u0438\u0438."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.5
+      HasModeledDependency: 1
+      ModeledDependency: 97
+      ModeledDependencyLevel: 1
   - Upgrade: 100
-    Title: Галактическая доска заданий
-    Description: Позволяет удалённо смотреть предложения миссий ближайших планет. На
-      уровне 10 охват составляет 20% планет. Не даёт удалённого принятия миссий.
-    DesignNotes: Охват уровней 1–9, округление и определение ближайших планет не согласованы.
-      Ограничение ранее посещёнными планетами не вводится.
+    Title: "\u0413\u0430\u043B\u0430\u043A\u0442\u0438\u0447\u0435\u0441\u043A\u0430\u044F
+      \u0434\u043E\u0441\u043A\u0430 \u0437\u0430\u0434\u0430\u043D\u0438\u0439"
+    Description: "\u041F\u043E\u0437\u0432\u043E\u043B\u044F\u0435\u0442 \u0443\u0434\u0430\u043B\u0451\u043D\u043D\u043E
+      \u0441\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F
+      \u043C\u0438\u0441\u0441\u0438\u0439 \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0438\u0445
+      \u043F\u043B\u0430\u043D\u0435\u0442. \u041D\u0430 \u0443\u0440\u043E\u0432\u043D\u0435
+      10 \u043E\u0445\u0432\u0430\u0442 \u0441\u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u0442
+      20% \u043F\u043B\u0430\u043D\u0435\u0442. \u041D\u0435 \u0434\u0430\u0451\u0442
+      \u0443\u0434\u0430\u043B\u0451\u043D\u043D\u043E\u0433\u043E \u043F\u0440\u0438\u043D\u044F\u0442\u0438\u044F
+      \u043C\u0438\u0441\u0441\u0438\u0439."
+    DesignNotes: "\u041E\u0445\u0432\u0430\u0442 \u0443\u0440\u043E\u0432\u043D\u0435\u0439
+      1\u20139, \u043E\u043A\u0440\u0443\u0433\u043B\u0435\u043D\u0438\u0435 \u0438
+      \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u0435 \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0438\u0445
+      \u043F\u043B\u0430\u043D\u0435\u0442 \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u044B.
+      \u041E\u0433\u0440\u0430\u043D\u0438\u0447\u0435\u043D\u0438\u0435 \u0440\u0430\u043D\u0435\u0435
+      \u043F\u043E\u0441\u0435\u0449\u0451\u043D\u043D\u044B\u043C\u0438 \u043F\u043B\u0430\u043D\u0435\u0442\u0430\u043C\u0438
+      \u043D\u0435 \u0432\u0432\u043E\u0434\u0438\u0442\u0441\u044F."
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -915,82 +2825,314 @@ MonoBehaviour:
       Dependencies:
       - Upgrade: 98
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.05
+      HasModeledDependency: 1
+      ModeledDependency: 98
+      ModeledDependencyLevel: 1
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 98
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.1
+      HasModeledDependency: 1
+      ModeledDependency: 98
+      ModeledDependencyLevel: 1
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 98
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.15
+      HasModeledDependency: 1
+      ModeledDependency: 98
+      ModeledDependencyLevel: 1
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 98
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.2
+      HasModeledDependency: 1
+      ModeledDependency: 98
+      ModeledDependencyLevel: 1
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 98
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.25
+      HasModeledDependency: 1
+      ModeledDependency: 98
+      ModeledDependencyLevel: 1
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 98
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.3
+      HasModeledDependency: 1
+      ModeledDependency: 98
+      ModeledDependencyLevel: 1
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 98
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.35
+      HasModeledDependency: 1
+      ModeledDependency: 98
+      ModeledDependencyLevel: 1
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 98
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.4
+      HasModeledDependency: 1
+      ModeledDependency: 98
+      ModeledDependencyLevel: 1
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 98
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: Числовая формула не согласована.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u0427\u0438\u0441\u043B\u043E\u0432\u0430\u044F \u0444\u043E\u0440\u043C\u0443\u043B\u0430
+        \u043D\u0435 \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u0430."
       Effects: []
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.45
+      HasModeledDependency: 1
+      ModeledDependency: 98
+      ModeledDependencyLevel: 1
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 98
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Охват ближайших планет: 20 % планет'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u041E\u0445\u0432\u0430\u0442 \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0438\u0445
+        \u043F\u043B\u0430\u043D\u0435\u0442: 20 % \u043F\u043B\u0430\u043D\u0435\u0442"
       Effects:
       - Parameter: NearestPlanetInformationCoverage
         Value: 20
-        Unit: "% планет"
-        Details: Правила выбора и округления не согласованы.
+        Unit: "% \u043F\u043B\u0430\u043D\u0435\u0442"
+        Details: "\u041F\u0440\u0430\u0432\u0438\u043B\u0430 \u0432\u044B\u0431\u043E\u0440\u0430
+          \u0438 \u043E\u043A\u0440\u0443\u0433\u043B\u0435\u043D\u0438\u044F \u043D\u0435
+          \u0441\u043E\u0433\u043B\u0430\u0441\u043E\u0432\u0430\u043D\u044B."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: -0.5
+      HasModeledDependency: 1
+      ModeledDependency: 98
+      ModeledDependencyLevel: 1

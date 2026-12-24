@@ -99,7 +99,16 @@ public enum ResearchUpgrade
     TradeRepairWonder = 105,
     TradeAssortmentRefresh = 106,
     TradeMarketReserves = 107,
-    TradeSpecialOffers = 108
+    TradeSpecialOffers = 108,
+    MilitaryShipManeuverability = 109,
+    ScienceEngineBoost = 110,
+    ScienceJumpRange = 111,
+    ScienceFuelTankCapacity = 112,
+    ScienceRadarBoost = 113,
+    ScienceRepairDroidEfficiency = 114,
+    ScienceTractorCapacity = 115,
+    ScienceTractorRange = 116,
+    ScienceTractorSpeed = 117
 }
 [Serializable] public sealed class ResearchUpgradeLevel
 {

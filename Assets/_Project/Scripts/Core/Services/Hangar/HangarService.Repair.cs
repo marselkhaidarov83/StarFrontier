@@ -81,9 +81,10 @@ public partial class HangarService
             long missing = (long)ship.HullCapacity - Math.Max(0, ship.CurrentHull);
             if (missing > 0)
             {
-                if (hullPrice <= 0) return null;
+                int fullRepair = _market.GetHullConfig(ship.InstalledHull?.ConfigId)?.BalancePrice.Repair ?? 0;
+                if (hullPrice <= 0 && fullRepair <= 0) return null;
                 plan.RepairActiveHull = true;
-                plan.Price = missing * hullPrice;
+                plan.Price = RepairCost(fullRepair, hullPrice, missing, ship.HullCapacity);
             }
         }
 
@@ -107,9 +108,10 @@ public partial class HangarService
                 int missing = hull.MaximumDurability - hull.CurrentDurability;
                 if (missing > 0)
                 {
-                    if (hullPrice <= 0) return null;
+                    int fullRepair = _market.GetHullConfig(hull.ConfigId)?.BalancePrice.Repair ?? 0;
+                    if (hullPrice <= 0 && fullRepair <= 0) return null;
                     plan.StoredHull = hull;
-                    plan.Price = (long)missing * hullPrice;
+                    plan.Price = RepairCost(fullRepair, hullPrice, missing, hull.MaximumDurability);
                 }
             }
             else if (!AddEquipmentRepair(plan, SelectedEquipment(ship, market, slot, itemId, warehouse)))
@@ -127,14 +129,21 @@ public partial class HangarService
             ? (component != null ? LocationServicePrices.ComponentRepairItemId(component.Slot) : null)
             : LocationServicePrices.WeaponRepairItemId;
         int unitPrice = LocationServicePrices.Price(_configService, priceItemId);
-        if (unitPrice <= 0) return false;
+        int fullRepair = EquipmentBalancePrice.For(item.IsComponent
+            ? (BaseConfig)component : _configService.GetWeaponConfigById(item.WeaponConfigId)).Repair;
+        if (unitPrice <= 0 && fullRepair <= 0) return false;
         long missing = (long)item.MaximumDurability - Math.Max(0, item.CurrentDurability);
-        long cost = Math.Max(1L, missing) * unitPrice;
+        long cost = RepairCost(fullRepair, unitPrice, Math.Max(1L, missing), item.MaximumDurability);
         if (cost > int.MaxValue - plan.Price) return false;
         plan.Equipment.Add(item);
         plan.Price += cost;
         return true;
     }
+
+    private static long RepairCost(int fullPrice, int unitPrice, long missing, int maximum) =>
+        fullPrice > 0 && maximum > 0
+            ? Math.Max(1L, (fullPrice * missing + maximum - 1) / maximum)
+            : missing * unitPrice;
 
     private static void RestoreHull(HullEquipmentRuntimeState hull)
     {

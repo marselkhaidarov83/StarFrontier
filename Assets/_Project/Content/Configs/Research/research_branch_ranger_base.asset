@@ -13,16 +13,25 @@ MonoBehaviour:
   m_Name: research_branch_ranger_base
   m_EditorClassIdentifier: Data::ResearchBranchConfig
   id: research_branch_ranger_base
-  displayName: "Подготовка рейнджеров"
-  description: "Девять исследований усиления союзных рейнджеров и военных NPC, дозора и защиты станций."
+  displayName: "\u041F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432"
+  description: "\u0414\u0435\u0432\u044F\u0442\u044C \u0438\u0441\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u043D\u0438\u0439
+    \u0443\u0441\u0438\u043B\u0435\u043D\u0438\u044F \u0441\u043E\u044E\u0437\u043D\u044B\u0445
+    \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432 \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445
+    NPC, \u0434\u043E\u0437\u043E\u0440\u0430 \u0438 \u0437\u0430\u0449\u0438\u0442\u044B
+    \u0441\u0442\u0430\u043D\u0446\u0438\u0439."
   icon: {fileID: 0}
   StationType: 1
+  ScienceOnly: 0
   Nodes:
   - Upgrade: 74
-    Title: Боевая подготовка
-    Description: Увеличивает урон союзных рейнджеров и военных NPC на 2% за уровень,
-      до 20%. Не действует на корабль игрока.
-    DesignNotes: ''
+    Title: "\u0411\u043E\u0435\u0432\u0430\u044F \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430"
+    Description: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+      \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+      \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 2% \u0437\u0430
+      \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 20%. \u041D\u0435
+      \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442 \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C
+      \u0438\u0433\u0440\u043E\u043A\u0430."
+    DesignNotes: 
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -31,118 +40,392 @@ MonoBehaviour:
     - Level: 1
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Боевая подготовка: 2 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0411\u043E\u0435\u0432\u0430\u044F \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430:
+        2 %"
       Effects:
       - Parameter: AlliedRangerMilitaryDamageBonus
         Value: 2
-        Unit: "%"
-        Details: Увеличивает урон союзных рейнджеров и военных NPC на 2% за уровень,
-          до 20%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 2% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 20%. \u041D\u0435
+          \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442 \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C
+          \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.02
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Боевая подготовка: 4 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0411\u043E\u0435\u0432\u0430\u044F \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430:
+        4 %"
       Effects:
       - Parameter: AlliedRangerMilitaryDamageBonus
         Value: 4
-        Unit: "%"
-        Details: Увеличивает урон союзных рейнджеров и военных NPC на 2% за уровень,
-          до 20%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 2% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 20%. \u041D\u0435
+          \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442 \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C
+          \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.04
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Боевая подготовка: 6 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u0411\u043E\u0435\u0432\u0430\u044F \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430:
+        6 %"
       Effects:
       - Parameter: AlliedRangerMilitaryDamageBonus
         Value: 6
-        Unit: "%"
-        Details: Увеличивает урон союзных рейнджеров и военных NPC на 2% за уровень,
-          до 20%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 2% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 20%. \u041D\u0435
+          \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442 \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C
+          \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.06
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Боевая подготовка: 8 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u0411\u043E\u0435\u0432\u0430\u044F \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430:
+        8 %"
       Effects:
       - Parameter: AlliedRangerMilitaryDamageBonus
         Value: 8
-        Unit: "%"
-        Details: Увеличивает урон союзных рейнджеров и военных NPC на 2% за уровень,
-          до 20%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 2% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 20%. \u041D\u0435
+          \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442 \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C
+          \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.08
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Боевая подготовка: 10 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u0411\u043E\u0435\u0432\u0430\u044F \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430:
+        10 %"
       Effects:
       - Parameter: AlliedRangerMilitaryDamageBonus
         Value: 10
-        Unit: "%"
-        Details: Увеличивает урон союзных рейнджеров и военных NPC на 2% за уровень,
-          до 20%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 2% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 20%. \u041D\u0435
+          \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442 \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C
+          \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.1
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Боевая подготовка: 12 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u0411\u043E\u0435\u0432\u0430\u044F \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430:
+        12 %"
       Effects:
       - Parameter: AlliedRangerMilitaryDamageBonus
         Value: 12
-        Unit: "%"
-        Details: Увеличивает урон союзных рейнджеров и военных NPC на 2% за уровень,
-          до 20%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 2% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 20%. \u041D\u0435
+          \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442 \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C
+          \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.12
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Боевая подготовка: 14 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u0411\u043E\u0435\u0432\u0430\u044F \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430:
+        14 %"
       Effects:
       - Parameter: AlliedRangerMilitaryDamageBonus
         Value: 14
-        Unit: "%"
-        Details: Увеличивает урон союзных рейнджеров и военных NPC на 2% за уровень,
-          до 20%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 2% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 20%. \u041D\u0435
+          \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442 \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C
+          \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.14
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Боевая подготовка: 16 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u0411\u043E\u0435\u0432\u0430\u044F \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430:
+        16 %"
       Effects:
       - Parameter: AlliedRangerMilitaryDamageBonus
         Value: 16
-        Unit: "%"
-        Details: Увеличивает урон союзных рейнджеров и военных NPC на 2% за уровень,
-          до 20%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 2% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 20%. \u041D\u0435
+          \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442 \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C
+          \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.16
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Боевая подготовка: 18 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u0411\u043E\u0435\u0432\u0430\u044F \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430:
+        18 %"
       Effects:
       - Parameter: AlliedRangerMilitaryDamageBonus
         Value: 18
-        Unit: "%"
-        Details: Увеличивает урон союзных рейнджеров и военных NPC на 2% за уровень,
-          до 20%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 2% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 20%. \u041D\u0435
+          \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442 \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C
+          \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.18
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Боевая подготовка: 20 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u0411\u043E\u0435\u0432\u0430\u044F \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430:
+        20 %"
       Effects:
       - Parameter: AlliedRangerMilitaryDamageBonus
         Value: 20
-        Unit: "%"
-        Details: Увеличивает урон союзных рейнджеров и военных NPC на 2% за уровень,
-          до 20%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 2% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 20%. \u041D\u0435
+          \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442 \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C
+          \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.2
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
   - Upgrade: 75
-    Title: Защитные системы
-    Description: Увеличивает максимальную ёмкость щитов союзных рейнджеров и военных
-      NPC на 3% за уровень, до 30%. Не добавляет регенерацию.
-    DesignNotes: ''
+    Title: "\u0417\u0430\u0449\u0438\u0442\u043D\u044B\u0435 \u0441\u0438\u0441\u0442\u0435\u043C\u044B"
+    Description: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+      \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E \u0451\u043C\u043A\u043E\u0441\u0442\u044C
+      \u0449\u0438\u0442\u043E\u0432 \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+      \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 3% \u0437\u0430
+      \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 30%. \u041D\u0435
+      \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u0440\u0435\u0433\u0435\u043D\u0435\u0440\u0430\u0446\u0438\u044E."
+    DesignNotes: 
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -151,118 +434,403 @@ MonoBehaviour:
     - Level: 1
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Защитные системы: 3 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0417\u0430\u0449\u0438\u0442\u043D\u044B\u0435 \u0441\u0438\u0441\u0442\u0435\u043C\u044B:
+        3 %"
       Effects:
       - Parameter: AlliedRangerMilitaryShieldBonus
         Value: 3
-        Unit: "%"
-        Details: Увеличивает максимальную ёмкость щитов союзных рейнджеров и военных
-          NPC на 3% за уровень, до 30%. Не добавляет регенерацию.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u0451\u043C\u043A\u043E\u0441\u0442\u044C \u0449\u0438\u0442\u043E\u0432
+          \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 3% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 30%. \u041D\u0435
+          \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u0440\u0435\u0433\u0435\u043D\u0435\u0440\u0430\u0446\u0438\u044E."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.03
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Защитные системы: 6 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0417\u0430\u0449\u0438\u0442\u043D\u044B\u0435 \u0441\u0438\u0441\u0442\u0435\u043C\u044B:
+        6 %"
       Effects:
       - Parameter: AlliedRangerMilitaryShieldBonus
         Value: 6
-        Unit: "%"
-        Details: Увеличивает максимальную ёмкость щитов союзных рейнджеров и военных
-          NPC на 3% за уровень, до 30%. Не добавляет регенерацию.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u0451\u043C\u043A\u043E\u0441\u0442\u044C \u0449\u0438\u0442\u043E\u0432
+          \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 3% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 30%. \u041D\u0435
+          \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u0440\u0435\u0433\u0435\u043D\u0435\u0440\u0430\u0446\u0438\u044E."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.06
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Защитные системы: 9 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u0417\u0430\u0449\u0438\u0442\u043D\u044B\u0435 \u0441\u0438\u0441\u0442\u0435\u043C\u044B:
+        9 %"
       Effects:
       - Parameter: AlliedRangerMilitaryShieldBonus
         Value: 9
-        Unit: "%"
-        Details: Увеличивает максимальную ёмкость щитов союзных рейнджеров и военных
-          NPC на 3% за уровень, до 30%. Не добавляет регенерацию.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u0451\u043C\u043A\u043E\u0441\u0442\u044C \u0449\u0438\u0442\u043E\u0432
+          \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 3% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 30%. \u041D\u0435
+          \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u0440\u0435\u0433\u0435\u043D\u0435\u0440\u0430\u0446\u0438\u044E."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.09
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Защитные системы: 12 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u0417\u0430\u0449\u0438\u0442\u043D\u044B\u0435 \u0441\u0438\u0441\u0442\u0435\u043C\u044B:
+        12 %"
       Effects:
       - Parameter: AlliedRangerMilitaryShieldBonus
         Value: 12
-        Unit: "%"
-        Details: Увеличивает максимальную ёмкость щитов союзных рейнджеров и военных
-          NPC на 3% за уровень, до 30%. Не добавляет регенерацию.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u0451\u043C\u043A\u043E\u0441\u0442\u044C \u0449\u0438\u0442\u043E\u0432
+          \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 3% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 30%. \u041D\u0435
+          \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u0440\u0435\u0433\u0435\u043D\u0435\u0440\u0430\u0446\u0438\u044E."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.12
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Защитные системы: 15 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u0417\u0430\u0449\u0438\u0442\u043D\u044B\u0435 \u0441\u0438\u0441\u0442\u0435\u043C\u044B:
+        15 %"
       Effects:
       - Parameter: AlliedRangerMilitaryShieldBonus
         Value: 15
-        Unit: "%"
-        Details: Увеличивает максимальную ёмкость щитов союзных рейнджеров и военных
-          NPC на 3% за уровень, до 30%. Не добавляет регенерацию.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u0451\u043C\u043A\u043E\u0441\u0442\u044C \u0449\u0438\u0442\u043E\u0432
+          \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 3% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 30%. \u041D\u0435
+          \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u0440\u0435\u0433\u0435\u043D\u0435\u0440\u0430\u0446\u0438\u044E."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.15
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Защитные системы: 18 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u0417\u0430\u0449\u0438\u0442\u043D\u044B\u0435 \u0441\u0438\u0441\u0442\u0435\u043C\u044B:
+        18 %"
       Effects:
       - Parameter: AlliedRangerMilitaryShieldBonus
         Value: 18
-        Unit: "%"
-        Details: Увеличивает максимальную ёмкость щитов союзных рейнджеров и военных
-          NPC на 3% за уровень, до 30%. Не добавляет регенерацию.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u0451\u043C\u043A\u043E\u0441\u0442\u044C \u0449\u0438\u0442\u043E\u0432
+          \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 3% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 30%. \u041D\u0435
+          \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u0440\u0435\u0433\u0435\u043D\u0435\u0440\u0430\u0446\u0438\u044E."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.18
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Защитные системы: 21 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u0417\u0430\u0449\u0438\u0442\u043D\u044B\u0435 \u0441\u0438\u0441\u0442\u0435\u043C\u044B:
+        21 %"
       Effects:
       - Parameter: AlliedRangerMilitaryShieldBonus
         Value: 21
-        Unit: "%"
-        Details: Увеличивает максимальную ёмкость щитов союзных рейнджеров и военных
-          NPC на 3% за уровень, до 30%. Не добавляет регенерацию.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u0451\u043C\u043A\u043E\u0441\u0442\u044C \u0449\u0438\u0442\u043E\u0432
+          \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 3% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 30%. \u041D\u0435
+          \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u0440\u0435\u0433\u0435\u043D\u0435\u0440\u0430\u0446\u0438\u044E."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.21
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Защитные системы: 24 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u0417\u0430\u0449\u0438\u0442\u043D\u044B\u0435 \u0441\u0438\u0441\u0442\u0435\u043C\u044B:
+        24 %"
       Effects:
       - Parameter: AlliedRangerMilitaryShieldBonus
         Value: 24
-        Unit: "%"
-        Details: Увеличивает максимальную ёмкость щитов союзных рейнджеров и военных
-          NPC на 3% за уровень, до 30%. Не добавляет регенерацию.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u0451\u043C\u043A\u043E\u0441\u0442\u044C \u0449\u0438\u0442\u043E\u0432
+          \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 3% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 30%. \u041D\u0435
+          \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u0440\u0435\u0433\u0435\u043D\u0435\u0440\u0430\u0446\u0438\u044E."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.24
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Защитные системы: 27 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u0417\u0430\u0449\u0438\u0442\u043D\u044B\u0435 \u0441\u0438\u0441\u0442\u0435\u043C\u044B:
+        27 %"
       Effects:
       - Parameter: AlliedRangerMilitaryShieldBonus
         Value: 27
-        Unit: "%"
-        Details: Увеличивает максимальную ёмкость щитов союзных рейнджеров и военных
-          NPC на 3% за уровень, до 30%. Не добавляет регенерацию.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u0451\u043C\u043A\u043E\u0441\u0442\u044C \u0449\u0438\u0442\u043E\u0432
+          \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 3% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 30%. \u041D\u0435
+          \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u0440\u0435\u0433\u0435\u043D\u0435\u0440\u0430\u0446\u0438\u044E."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.27
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Защитные системы: 30 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u0417\u0430\u0449\u0438\u0442\u043D\u044B\u0435 \u0441\u0438\u0441\u0442\u0435\u043C\u044B:
+        30 %"
       Effects:
       - Parameter: AlliedRangerMilitaryShieldBonus
         Value: 30
-        Unit: "%"
-        Details: Увеличивает максимальную ёмкость щитов союзных рейнджеров и военных
-          NPC на 3% за уровень, до 30%. Не добавляет регенерацию.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u0451\u043C\u043A\u043E\u0441\u0442\u044C \u0449\u0438\u0442\u043E\u0432
+          \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 3% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 30%. \u041D\u0435
+          \u0434\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 \u0440\u0435\u0433\u0435\u043D\u0435\u0440\u0430\u0446\u0438\u044E."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.3
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
   - Upgrade: 76
-    Title: Усиление корпусов
-    Description: Увеличивает максимальную прочность союзных рейнджеров и военных NPC
-      на 3% за уровень, до 30%. Не действует на корабль игрока.
-    DesignNotes: ''
+    Title: "\u0423\u0441\u0438\u043B\u0435\u043D\u0438\u0435 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432"
+    Description: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+      \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C
+      \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+      \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043D\u0430 3% \u0437\u0430
+      \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 30%. \u041D\u0435
+      \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442 \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C
+      \u0438\u0433\u0440\u043E\u043A\u0430."
+    DesignNotes: 
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -271,118 +839,403 @@ MonoBehaviour:
     - Level: 1
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Усиление корпусов: 3 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0423\u0441\u0438\u043B\u0435\u043D\u0438\u0435 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432:
+        3 %"
       Effects:
       - Parameter: AlliedRangerMilitaryHullBonus
         Value: 3
-        Unit: "%"
-        Details: Увеличивает максимальную прочность союзных рейнджеров и военных NPC
-          на 3% за уровень, до 30%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u043E\u044E\u0437\u043D\u044B\u0445
+          \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432 \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445
+          NPC \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+          \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.03
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Усиление корпусов: 6 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0423\u0441\u0438\u043B\u0435\u043D\u0438\u0435 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432:
+        6 %"
       Effects:
       - Parameter: AlliedRangerMilitaryHullBonus
         Value: 6
-        Unit: "%"
-        Details: Увеличивает максимальную прочность союзных рейнджеров и военных NPC
-          на 3% за уровень, до 30%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u043E\u044E\u0437\u043D\u044B\u0445
+          \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432 \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445
+          NPC \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+          \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.06
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Усиление корпусов: 9 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u0423\u0441\u0438\u043B\u0435\u043D\u0438\u0435 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432:
+        9 %"
       Effects:
       - Parameter: AlliedRangerMilitaryHullBonus
         Value: 9
-        Unit: "%"
-        Details: Увеличивает максимальную прочность союзных рейнджеров и военных NPC
-          на 3% за уровень, до 30%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u043E\u044E\u0437\u043D\u044B\u0445
+          \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432 \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445
+          NPC \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+          \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.09
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Усиление корпусов: 12 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u0423\u0441\u0438\u043B\u0435\u043D\u0438\u0435 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432:
+        12 %"
       Effects:
       - Parameter: AlliedRangerMilitaryHullBonus
         Value: 12
-        Unit: "%"
-        Details: Увеличивает максимальную прочность союзных рейнджеров и военных NPC
-          на 3% за уровень, до 30%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u043E\u044E\u0437\u043D\u044B\u0445
+          \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432 \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445
+          NPC \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+          \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.12
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Усиление корпусов: 15 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u0423\u0441\u0438\u043B\u0435\u043D\u0438\u0435 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432:
+        15 %"
       Effects:
       - Parameter: AlliedRangerMilitaryHullBonus
         Value: 15
-        Unit: "%"
-        Details: Увеличивает максимальную прочность союзных рейнджеров и военных NPC
-          на 3% за уровень, до 30%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u043E\u044E\u0437\u043D\u044B\u0445
+          \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432 \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445
+          NPC \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+          \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.15
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Усиление корпусов: 18 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u0423\u0441\u0438\u043B\u0435\u043D\u0438\u0435 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432:
+        18 %"
       Effects:
       - Parameter: AlliedRangerMilitaryHullBonus
         Value: 18
-        Unit: "%"
-        Details: Увеличивает максимальную прочность союзных рейнджеров и военных NPC
-          на 3% за уровень, до 30%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u043E\u044E\u0437\u043D\u044B\u0445
+          \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432 \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445
+          NPC \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+          \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.18
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Усиление корпусов: 21 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u0423\u0441\u0438\u043B\u0435\u043D\u0438\u0435 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432:
+        21 %"
       Effects:
       - Parameter: AlliedRangerMilitaryHullBonus
         Value: 21
-        Unit: "%"
-        Details: Увеличивает максимальную прочность союзных рейнджеров и военных NPC
-          на 3% за уровень, до 30%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u043E\u044E\u0437\u043D\u044B\u0445
+          \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432 \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445
+          NPC \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+          \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.21
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Усиление корпусов: 24 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u0423\u0441\u0438\u043B\u0435\u043D\u0438\u0435 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432:
+        24 %"
       Effects:
       - Parameter: AlliedRangerMilitaryHullBonus
         Value: 24
-        Unit: "%"
-        Details: Увеличивает максимальную прочность союзных рейнджеров и военных NPC
-          на 3% за уровень, до 30%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u043E\u044E\u0437\u043D\u044B\u0445
+          \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432 \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445
+          NPC \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+          \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.24
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Усиление корпусов: 27 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u0423\u0441\u0438\u043B\u0435\u043D\u0438\u0435 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432:
+        27 %"
       Effects:
       - Parameter: AlliedRangerMilitaryHullBonus
         Value: 27
-        Unit: "%"
-        Details: Увеличивает максимальную прочность союзных рейнджеров и военных NPC
-          на 3% за уровень, до 30%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u043E\u044E\u0437\u043D\u044B\u0445
+          \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432 \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445
+          NPC \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+          \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.27
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Усиление корпусов: 30 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u0423\u0441\u0438\u043B\u0435\u043D\u0438\u0435 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432:
+        30 %"
       Effects:
       - Parameter: AlliedRangerMilitaryHullBonus
         Value: 30
-        Unit: "%"
-        Details: Увеличивает максимальную прочность союзных рейнджеров и военных NPC
-          на 3% за уровень, до 30%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u043E\u044E\u0437\u043D\u044B\u0445
+          \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432 \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445
+          NPC \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+          \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.3
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
   - Upgrade: 77
-    Title: Противовторженческая подготовка
-    Description: Увеличивает урон союзных рейнджеров и военных NPC против участников
-      вторжения на 2% за уровень, до 20%.
-    DesignNotes: ''
+    Title: "\u041F\u0440\u043E\u0442\u0438\u0432\u043E\u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0447\u0435\u0441\u043A\u0430\u044F
+      \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430"
+    Description: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+      \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+      \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u043E\u0442\u0438\u0432
+      \u0443\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F
+      \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E
+      20%."
+    DesignNotes: 
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -393,136 +1246,413 @@ MonoBehaviour:
       Dependencies:
       - Upgrade: 74
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Противовторженческая подготовка: 2 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u041F\u0440\u043E\u0442\u0438\u0432\u043E\u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0447\u0435\u0441\u043A\u0430\u044F
+        \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430: 2 %"
       Effects:
       - Parameter: AlliedAntiInvasionDamageBonus
         Value: 2
-        Unit: "%"
-        Details: Увеличивает урон союзных рейнджеров и военных NPC против участников
-          вторжения на 2% за уровень, до 20%.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u043E\u0442\u0438\u0432
+          \u0443\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F
+          \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.02
+      HasModeledDependency: 1
+      ModeledDependency: 74
+      ModeledDependencyLevel: 1
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 74
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Противовторженческая подготовка: 4 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u041F\u0440\u043E\u0442\u0438\u0432\u043E\u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0447\u0435\u0441\u043A\u0430\u044F
+        \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430: 4 %"
       Effects:
       - Parameter: AlliedAntiInvasionDamageBonus
         Value: 4
-        Unit: "%"
-        Details: Увеличивает урон союзных рейнджеров и военных NPC против участников
-          вторжения на 2% за уровень, до 20%.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u043E\u0442\u0438\u0432
+          \u0443\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F
+          \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.04
+      HasModeledDependency: 1
+      ModeledDependency: 74
+      ModeledDependencyLevel: 1
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 74
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Противовторженческая подготовка: 6 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u041F\u0440\u043E\u0442\u0438\u0432\u043E\u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0447\u0435\u0441\u043A\u0430\u044F
+        \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430: 6 %"
       Effects:
       - Parameter: AlliedAntiInvasionDamageBonus
         Value: 6
-        Unit: "%"
-        Details: Увеличивает урон союзных рейнджеров и военных NPC против участников
-          вторжения на 2% за уровень, до 20%.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u043E\u0442\u0438\u0432
+          \u0443\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F
+          \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.06
+      HasModeledDependency: 1
+      ModeledDependency: 74
+      ModeledDependencyLevel: 1
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 74
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Противовторженческая подготовка: 8 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u041F\u0440\u043E\u0442\u0438\u0432\u043E\u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0447\u0435\u0441\u043A\u0430\u044F
+        \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430: 8 %"
       Effects:
       - Parameter: AlliedAntiInvasionDamageBonus
         Value: 8
-        Unit: "%"
-        Details: Увеличивает урон союзных рейнджеров и военных NPC против участников
-          вторжения на 2% за уровень, до 20%.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u043E\u0442\u0438\u0432
+          \u0443\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F
+          \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.08
+      HasModeledDependency: 1
+      ModeledDependency: 74
+      ModeledDependencyLevel: 1
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 74
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Противовторженческая подготовка: 10 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u041F\u0440\u043E\u0442\u0438\u0432\u043E\u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0447\u0435\u0441\u043A\u0430\u044F
+        \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430: 10 %"
       Effects:
       - Parameter: AlliedAntiInvasionDamageBonus
         Value: 10
-        Unit: "%"
-        Details: Увеличивает урон союзных рейнджеров и военных NPC против участников
-          вторжения на 2% за уровень, до 20%.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u043E\u0442\u0438\u0432
+          \u0443\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F
+          \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.1
+      HasModeledDependency: 1
+      ModeledDependency: 74
+      ModeledDependencyLevel: 1
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 74
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Противовторженческая подготовка: 12 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u041F\u0440\u043E\u0442\u0438\u0432\u043E\u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0447\u0435\u0441\u043A\u0430\u044F
+        \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430: 12 %"
       Effects:
       - Parameter: AlliedAntiInvasionDamageBonus
         Value: 12
-        Unit: "%"
-        Details: Увеличивает урон союзных рейнджеров и военных NPC против участников
-          вторжения на 2% за уровень, до 20%.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u043E\u0442\u0438\u0432
+          \u0443\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F
+          \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.12
+      HasModeledDependency: 1
+      ModeledDependency: 74
+      ModeledDependencyLevel: 1
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 74
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Противовторженческая подготовка: 14 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u041F\u0440\u043E\u0442\u0438\u0432\u043E\u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0447\u0435\u0441\u043A\u0430\u044F
+        \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430: 14 %"
       Effects:
       - Parameter: AlliedAntiInvasionDamageBonus
         Value: 14
-        Unit: "%"
-        Details: Увеличивает урон союзных рейнджеров и военных NPC против участников
-          вторжения на 2% за уровень, до 20%.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u043E\u0442\u0438\u0432
+          \u0443\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F
+          \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.14
+      HasModeledDependency: 1
+      ModeledDependency: 74
+      ModeledDependencyLevel: 1
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 74
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Противовторженческая подготовка: 16 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u041F\u0440\u043E\u0442\u0438\u0432\u043E\u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0447\u0435\u0441\u043A\u0430\u044F
+        \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430: 16 %"
       Effects:
       - Parameter: AlliedAntiInvasionDamageBonus
         Value: 16
-        Unit: "%"
-        Details: Увеличивает урон союзных рейнджеров и военных NPC против участников
-          вторжения на 2% за уровень, до 20%.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u043E\u0442\u0438\u0432
+          \u0443\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F
+          \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.16
+      HasModeledDependency: 1
+      ModeledDependency: 74
+      ModeledDependencyLevel: 1
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 74
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Противовторженческая подготовка: 18 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u041F\u0440\u043E\u0442\u0438\u0432\u043E\u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0447\u0435\u0441\u043A\u0430\u044F
+        \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430: 18 %"
       Effects:
       - Parameter: AlliedAntiInvasionDamageBonus
         Value: 18
-        Unit: "%"
-        Details: Увеличивает урон союзных рейнджеров и военных NPC против участников
-          вторжения на 2% за уровень, до 20%.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u043E\u0442\u0438\u0432
+          \u0443\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F
+          \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.18
+      HasModeledDependency: 1
+      ModeledDependency: 74
+      ModeledDependencyLevel: 1
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 74
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Противовторженческая подготовка: 20 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u041F\u0440\u043E\u0442\u0438\u0432\u043E\u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0447\u0435\u0441\u043A\u0430\u044F
+        \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430: 20 %"
       Effects:
       - Parameter: AlliedAntiInvasionDamageBonus
         Value: 20
-        Unit: "%"
-        Details: Увеличивает урон союзных рейнджеров и военных NPC против участников
-          вторжения на 2% за уровень, до 20%.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0441\u043E\u044E\u0437\u043D\u044B\u0445 \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u043E\u0442\u0438\u0432
+          \u0443\u0447\u0430\u0441\u0442\u043D\u0438\u043A\u043E\u0432 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F
+          \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.2
+      HasModeledDependency: 1
+      ModeledDependency: 74
+      ModeledDependencyLevel: 1
   - Upgrade: 78
-    Title: Дальний дозор
-    Description: Даёт сведения об уже обнаруженных врагах в одной ближайшей системе
-      за уровень, до 10. Не предсказывает будущие вторжения.
-    DesignNotes: Точка отсчёта ближайших систем не определена.
+    Title: "\u0414\u0430\u043B\u044C\u043D\u0438\u0439 \u0434\u043E\u0437\u043E\u0440"
+    Description: "\u0414\u0430\u0451\u0442 \u0441\u0432\u0435\u0434\u0435\u043D\u0438\u044F
+      \u043E\u0431 \u0443\u0436\u0435 \u043E\u0431\u043D\u0430\u0440\u0443\u0436\u0435\u043D\u043D\u044B\u0445
+      \u0432\u0440\u0430\u0433\u0430\u0445 \u0432 \u043E\u0434\u043D\u043E\u0439
+      \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0435\u0439 \u0441\u0438\u0441\u0442\u0435\u043C\u0435
+      \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 10. \u041D\u0435
+      \u043F\u0440\u0435\u0434\u0441\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442
+      \u0431\u0443\u0434\u0443\u0449\u0438\u0435 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F."
+    DesignNotes: "\u0422\u043E\u0447\u043A\u0430 \u043E\u0442\u0441\u0447\u0451\u0442\u0430
+      \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0438\u0445 \u0441\u0438\u0441\u0442\u0435\u043C
+      \u043D\u0435 \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0430."
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -531,118 +1661,405 @@ MonoBehaviour:
     - Level: 1
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Дальний дозор: 1 систем'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0414\u0430\u043B\u044C\u043D\u0438\u0439 \u0434\u043E\u0437\u043E\u0440:
+        1 \u0441\u0438\u0441\u0442\u0435\u043C"
       Effects:
       - Parameter: DetectedThreatSystemCount
         Value: 1
-        Unit: систем
-        Details: Даёт сведения об уже обнаруженных врагах в одной ближайшей системе
-          за уровень, до 10. Не предсказывает будущие вторжения.
+        Unit: "\u0441\u0438\u0441\u0442\u0435\u043C"
+        Details: "\u0414\u0430\u0451\u0442 \u0441\u0432\u0435\u0434\u0435\u043D\u0438\u044F
+          \u043E\u0431 \u0443\u0436\u0435 \u043E\u0431\u043D\u0430\u0440\u0443\u0436\u0435\u043D\u043D\u044B\u0445
+          \u0432\u0440\u0430\u0433\u0430\u0445 \u0432 \u043E\u0434\u043D\u043E\u0439
+          \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0435\u0439 \u0441\u0438\u0441\u0442\u0435\u043C\u0435
+          \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 10.
+          \u041D\u0435 \u043F\u0440\u0435\u0434\u0441\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442
+          \u0431\u0443\u0434\u0443\u0449\u0438\u0435 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Дальний дозор: 2 систем'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0414\u0430\u043B\u044C\u043D\u0438\u0439 \u0434\u043E\u0437\u043E\u0440:
+        2 \u0441\u0438\u0441\u0442\u0435\u043C"
       Effects:
       - Parameter: DetectedThreatSystemCount
         Value: 2
-        Unit: систем
-        Details: Даёт сведения об уже обнаруженных врагах в одной ближайшей системе
-          за уровень, до 10. Не предсказывает будущие вторжения.
+        Unit: "\u0441\u0438\u0441\u0442\u0435\u043C"
+        Details: "\u0414\u0430\u0451\u0442 \u0441\u0432\u0435\u0434\u0435\u043D\u0438\u044F
+          \u043E\u0431 \u0443\u0436\u0435 \u043E\u0431\u043D\u0430\u0440\u0443\u0436\u0435\u043D\u043D\u044B\u0445
+          \u0432\u0440\u0430\u0433\u0430\u0445 \u0432 \u043E\u0434\u043D\u043E\u0439
+          \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0435\u0439 \u0441\u0438\u0441\u0442\u0435\u043C\u0435
+          \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 10.
+          \u041D\u0435 \u043F\u0440\u0435\u0434\u0441\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442
+          \u0431\u0443\u0434\u0443\u0449\u0438\u0435 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Дальний дозор: 3 систем'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u0414\u0430\u043B\u044C\u043D\u0438\u0439 \u0434\u043E\u0437\u043E\u0440:
+        3 \u0441\u0438\u0441\u0442\u0435\u043C"
       Effects:
       - Parameter: DetectedThreatSystemCount
         Value: 3
-        Unit: систем
-        Details: Даёт сведения об уже обнаруженных врагах в одной ближайшей системе
-          за уровень, до 10. Не предсказывает будущие вторжения.
+        Unit: "\u0441\u0438\u0441\u0442\u0435\u043C"
+        Details: "\u0414\u0430\u0451\u0442 \u0441\u0432\u0435\u0434\u0435\u043D\u0438\u044F
+          \u043E\u0431 \u0443\u0436\u0435 \u043E\u0431\u043D\u0430\u0440\u0443\u0436\u0435\u043D\u043D\u044B\u0445
+          \u0432\u0440\u0430\u0433\u0430\u0445 \u0432 \u043E\u0434\u043D\u043E\u0439
+          \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0435\u0439 \u0441\u0438\u0441\u0442\u0435\u043C\u0435
+          \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 10.
+          \u041D\u0435 \u043F\u0440\u0435\u0434\u0441\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442
+          \u0431\u0443\u0434\u0443\u0449\u0438\u0435 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Дальний дозор: 4 систем'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u0414\u0430\u043B\u044C\u043D\u0438\u0439 \u0434\u043E\u0437\u043E\u0440:
+        4 \u0441\u0438\u0441\u0442\u0435\u043C"
       Effects:
       - Parameter: DetectedThreatSystemCount
         Value: 4
-        Unit: систем
-        Details: Даёт сведения об уже обнаруженных врагах в одной ближайшей системе
-          за уровень, до 10. Не предсказывает будущие вторжения.
+        Unit: "\u0441\u0438\u0441\u0442\u0435\u043C"
+        Details: "\u0414\u0430\u0451\u0442 \u0441\u0432\u0435\u0434\u0435\u043D\u0438\u044F
+          \u043E\u0431 \u0443\u0436\u0435 \u043E\u0431\u043D\u0430\u0440\u0443\u0436\u0435\u043D\u043D\u044B\u0445
+          \u0432\u0440\u0430\u0433\u0430\u0445 \u0432 \u043E\u0434\u043D\u043E\u0439
+          \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0435\u0439 \u0441\u0438\u0441\u0442\u0435\u043C\u0435
+          \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 10.
+          \u041D\u0435 \u043F\u0440\u0435\u0434\u0441\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442
+          \u0431\u0443\u0434\u0443\u0449\u0438\u0435 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Дальний дозор: 5 систем'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u0414\u0430\u043B\u044C\u043D\u0438\u0439 \u0434\u043E\u0437\u043E\u0440:
+        5 \u0441\u0438\u0441\u0442\u0435\u043C"
       Effects:
       - Parameter: DetectedThreatSystemCount
         Value: 5
-        Unit: систем
-        Details: Даёт сведения об уже обнаруженных врагах в одной ближайшей системе
-          за уровень, до 10. Не предсказывает будущие вторжения.
+        Unit: "\u0441\u0438\u0441\u0442\u0435\u043C"
+        Details: "\u0414\u0430\u0451\u0442 \u0441\u0432\u0435\u0434\u0435\u043D\u0438\u044F
+          \u043E\u0431 \u0443\u0436\u0435 \u043E\u0431\u043D\u0430\u0440\u0443\u0436\u0435\u043D\u043D\u044B\u0445
+          \u0432\u0440\u0430\u0433\u0430\u0445 \u0432 \u043E\u0434\u043D\u043E\u0439
+          \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0435\u0439 \u0441\u0438\u0441\u0442\u0435\u043C\u0435
+          \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 10.
+          \u041D\u0435 \u043F\u0440\u0435\u0434\u0441\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442
+          \u0431\u0443\u0434\u0443\u0449\u0438\u0435 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Дальний дозор: 6 систем'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u0414\u0430\u043B\u044C\u043D\u0438\u0439 \u0434\u043E\u0437\u043E\u0440:
+        6 \u0441\u0438\u0441\u0442\u0435\u043C"
       Effects:
       - Parameter: DetectedThreatSystemCount
         Value: 6
-        Unit: систем
-        Details: Даёт сведения об уже обнаруженных врагах в одной ближайшей системе
-          за уровень, до 10. Не предсказывает будущие вторжения.
+        Unit: "\u0441\u0438\u0441\u0442\u0435\u043C"
+        Details: "\u0414\u0430\u0451\u0442 \u0441\u0432\u0435\u0434\u0435\u043D\u0438\u044F
+          \u043E\u0431 \u0443\u0436\u0435 \u043E\u0431\u043D\u0430\u0440\u0443\u0436\u0435\u043D\u043D\u044B\u0445
+          \u0432\u0440\u0430\u0433\u0430\u0445 \u0432 \u043E\u0434\u043D\u043E\u0439
+          \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0435\u0439 \u0441\u0438\u0441\u0442\u0435\u043C\u0435
+          \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 10.
+          \u041D\u0435 \u043F\u0440\u0435\u0434\u0441\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442
+          \u0431\u0443\u0434\u0443\u0449\u0438\u0435 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Дальний дозор: 7 систем'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u0414\u0430\u043B\u044C\u043D\u0438\u0439 \u0434\u043E\u0437\u043E\u0440:
+        7 \u0441\u0438\u0441\u0442\u0435\u043C"
       Effects:
       - Parameter: DetectedThreatSystemCount
         Value: 7
-        Unit: систем
-        Details: Даёт сведения об уже обнаруженных врагах в одной ближайшей системе
-          за уровень, до 10. Не предсказывает будущие вторжения.
+        Unit: "\u0441\u0438\u0441\u0442\u0435\u043C"
+        Details: "\u0414\u0430\u0451\u0442 \u0441\u0432\u0435\u0434\u0435\u043D\u0438\u044F
+          \u043E\u0431 \u0443\u0436\u0435 \u043E\u0431\u043D\u0430\u0440\u0443\u0436\u0435\u043D\u043D\u044B\u0445
+          \u0432\u0440\u0430\u0433\u0430\u0445 \u0432 \u043E\u0434\u043D\u043E\u0439
+          \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0435\u0439 \u0441\u0438\u0441\u0442\u0435\u043C\u0435
+          \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 10.
+          \u041D\u0435 \u043F\u0440\u0435\u0434\u0441\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442
+          \u0431\u0443\u0434\u0443\u0449\u0438\u0435 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Дальний дозор: 8 систем'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u0414\u0430\u043B\u044C\u043D\u0438\u0439 \u0434\u043E\u0437\u043E\u0440:
+        8 \u0441\u0438\u0441\u0442\u0435\u043C"
       Effects:
       - Parameter: DetectedThreatSystemCount
         Value: 8
-        Unit: систем
-        Details: Даёт сведения об уже обнаруженных врагах в одной ближайшей системе
-          за уровень, до 10. Не предсказывает будущие вторжения.
+        Unit: "\u0441\u0438\u0441\u0442\u0435\u043C"
+        Details: "\u0414\u0430\u0451\u0442 \u0441\u0432\u0435\u0434\u0435\u043D\u0438\u044F
+          \u043E\u0431 \u0443\u0436\u0435 \u043E\u0431\u043D\u0430\u0440\u0443\u0436\u0435\u043D\u043D\u044B\u0445
+          \u0432\u0440\u0430\u0433\u0430\u0445 \u0432 \u043E\u0434\u043D\u043E\u0439
+          \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0435\u0439 \u0441\u0438\u0441\u0442\u0435\u043C\u0435
+          \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 10.
+          \u041D\u0435 \u043F\u0440\u0435\u0434\u0441\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442
+          \u0431\u0443\u0434\u0443\u0449\u0438\u0435 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Дальний дозор: 9 систем'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u0414\u0430\u043B\u044C\u043D\u0438\u0439 \u0434\u043E\u0437\u043E\u0440:
+        9 \u0441\u0438\u0441\u0442\u0435\u043C"
       Effects:
       - Parameter: DetectedThreatSystemCount
         Value: 9
-        Unit: систем
-        Details: Даёт сведения об уже обнаруженных врагах в одной ближайшей системе
-          за уровень, до 10. Не предсказывает будущие вторжения.
+        Unit: "\u0441\u0438\u0441\u0442\u0435\u043C"
+        Details: "\u0414\u0430\u0451\u0442 \u0441\u0432\u0435\u0434\u0435\u043D\u0438\u044F
+          \u043E\u0431 \u0443\u0436\u0435 \u043E\u0431\u043D\u0430\u0440\u0443\u0436\u0435\u043D\u043D\u044B\u0445
+          \u0432\u0440\u0430\u0433\u0430\u0445 \u0432 \u043E\u0434\u043D\u043E\u0439
+          \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0435\u0439 \u0441\u0438\u0441\u0442\u0435\u043C\u0435
+          \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 10.
+          \u041D\u0435 \u043F\u0440\u0435\u0434\u0441\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442
+          \u0431\u0443\u0434\u0443\u0449\u0438\u0435 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Дальний дозор: 10 систем'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u0414\u0430\u043B\u044C\u043D\u0438\u0439 \u0434\u043E\u0437\u043E\u0440:
+        10 \u0441\u0438\u0441\u0442\u0435\u043C"
       Effects:
       - Parameter: DetectedThreatSystemCount
         Value: 10
-        Unit: систем
-        Details: Даёт сведения об уже обнаруженных врагах в одной ближайшей системе
-          за уровень, до 10. Не предсказывает будущие вторжения.
+        Unit: "\u0441\u0438\u0441\u0442\u0435\u043C"
+        Details: "\u0414\u0430\u0451\u0442 \u0441\u0432\u0435\u0434\u0435\u043D\u0438\u044F
+          \u043E\u0431 \u0443\u0436\u0435 \u043E\u0431\u043D\u0430\u0440\u0443\u0436\u0435\u043D\u043D\u044B\u0445
+          \u0432\u0440\u0430\u0433\u0430\u0445 \u0432 \u043E\u0434\u043D\u043E\u0439
+          \u0431\u043B\u0438\u0436\u0430\u0439\u0448\u0435\u0439 \u0441\u0438\u0441\u0442\u0435\u043C\u0435
+          \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 10.
+          \u041D\u0435 \u043F\u0440\u0435\u0434\u0441\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442
+          \u0431\u0443\u0434\u0443\u0449\u0438\u0435 \u0432\u0442\u043E\u0440\u0436\u0435\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
   - Upgrade: 79
-    Title: Оценка угроз
-    Description: Последовательно раскрывает количество врагов, типы кораблей, уровень
-      силы, состояние корпусов и щитов, общую оценку силы группировки.
-    DesignNotes: Формула общей оценки силы группировки не определена.
+    Title: "\u041E\u0446\u0435\u043D\u043A\u0430 \u0443\u0433\u0440\u043E\u0437"
+    Description: "\u041F\u043E\u0441\u043B\u0435\u0434\u043E\u0432\u0430\u0442\u0435\u043B\u044C\u043D\u043E
+      \u0440\u0430\u0441\u043A\u0440\u044B\u0432\u0430\u0435\u0442 \u043A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E
+      \u0432\u0440\u0430\u0433\u043E\u0432, \u0442\u0438\u043F\u044B \u043A\u043E\u0440\u0430\u0431\u043B\u0435\u0439,
+      \u0443\u0440\u043E\u0432\u0435\u043D\u044C \u0441\u0438\u043B\u044B, \u0441\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435
+      \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432 \u0438 \u0449\u0438\u0442\u043E\u0432,
+      \u043E\u0431\u0449\u0443\u044E \u043E\u0446\u0435\u043D\u043A\u0443 \u0441\u0438\u043B\u044B
+      \u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u043A\u0438."
+    DesignNotes: "\u0424\u043E\u0440\u043C\u0443\u043B\u0430 \u043E\u0431\u0449\u0435\u0439
+      \u043E\u0446\u0435\u043D\u043A\u0438 \u0441\u0438\u043B\u044B \u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u043A\u0438
+      \u043D\u0435 \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0430."
     Icon: {fileID: 0}
     MaxLevel: 5
     RequiredGalaxyLevel: 1
@@ -653,67 +2070,214 @@ MonoBehaviour:
       Dependencies:
       - Upgrade: 78
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: Количество вражеских кораблей; ранее открытые ступени сохраняются.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E
+        \u0432\u0440\u0430\u0436\u0435\u0441\u043A\u0438\u0445 \u043A\u043E\u0440\u0430\u0431\u043B\u0435\u0439;
+        \u0440\u0430\u043D\u0435\u0435 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435
+        \u0441\u0442\u0443\u043F\u0435\u043D\u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
       Effects:
       - Parameter: UnlockedInformationTier
         Value: 1
-        Unit: ступень
-        Details: Количество вражеских кораблей; ранее открытые ступени сохраняются.
+        Unit: "\u0441\u0442\u0443\u043F\u0435\u043D\u044C"
+        Details: "\u041A\u043E\u043B\u0438\u0447\u0435\u0441\u0442\u0432\u043E \u0432\u0440\u0430\u0436\u0435\u0441\u043A\u0438\u0445
+          \u043A\u043E\u0440\u0430\u0431\u043B\u0435\u0439; \u0440\u0430\u043D\u0435\u0435
+          \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435 \u0441\u0442\u0443\u043F\u0435\u043D\u0438
+          \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 78
+      ModeledDependencyLevel: 1
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 78
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: Типы кораблей; ранее открытые ступени сохраняются.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0422\u0438\u043F\u044B \u043A\u043E\u0440\u0430\u0431\u043B\u0435\u0439;
+        \u0440\u0430\u043D\u0435\u0435 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435
+        \u0441\u0442\u0443\u043F\u0435\u043D\u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
       Effects:
       - Parameter: UnlockedInformationTier
         Value: 2
-        Unit: ступень
-        Details: Типы кораблей; ранее открытые ступени сохраняются.
+        Unit: "\u0441\u0442\u0443\u043F\u0435\u043D\u044C"
+        Details: "\u0422\u0438\u043F\u044B \u043A\u043E\u0440\u0430\u0431\u043B\u0435\u0439;
+          \u0440\u0430\u043D\u0435\u0435 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435
+          \u0441\u0442\u0443\u043F\u0435\u043D\u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 78
+      ModeledDependencyLevel: 1
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 78
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: Уровень силы противников; ранее открытые ступени сохраняются.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u0423\u0440\u043E\u0432\u0435\u043D\u044C \u0441\u0438\u043B\u044B
+        \u043F\u0440\u043E\u0442\u0438\u0432\u043D\u0438\u043A\u043E\u0432; \u0440\u0430\u043D\u0435\u0435
+        \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435 \u0441\u0442\u0443\u043F\u0435\u043D\u0438
+        \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
       Effects:
       - Parameter: UnlockedInformationTier
         Value: 3
-        Unit: ступень
-        Details: Уровень силы противников; ранее открытые ступени сохраняются.
+        Unit: "\u0441\u0442\u0443\u043F\u0435\u043D\u044C"
+        Details: "\u0423\u0440\u043E\u0432\u0435\u043D\u044C \u0441\u0438\u043B\u044B
+          \u043F\u0440\u043E\u0442\u0438\u0432\u043D\u0438\u043A\u043E\u0432; \u0440\u0430\u043D\u0435\u0435
+          \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435 \u0441\u0442\u0443\u043F\u0435\u043D\u0438
+          \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 78
+      ModeledDependencyLevel: 1
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 78
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: Состояние корпусов и щитов; ранее открытые ступени сохраняются.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u0421\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435
+        \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432 \u0438 \u0449\u0438\u0442\u043E\u0432;
+        \u0440\u0430\u043D\u0435\u0435 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435
+        \u0441\u0442\u0443\u043F\u0435\u043D\u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
       Effects:
       - Parameter: UnlockedInformationTier
         Value: 4
-        Unit: ступень
-        Details: Состояние корпусов и щитов; ранее открытые ступени сохраняются.
+        Unit: "\u0441\u0442\u0443\u043F\u0435\u043D\u044C"
+        Details: "\u0421\u043E\u0441\u0442\u043E\u044F\u043D\u0438\u0435 \u043A\u043E\u0440\u043F\u0443\u0441\u043E\u0432
+          \u0438 \u0449\u0438\u0442\u043E\u0432; \u0440\u0430\u043D\u0435\u0435 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435
+          \u0441\u0442\u0443\u043F\u0435\u043D\u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 78
+      ModeledDependencyLevel: 1
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 78
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: Общая оценка силы группировки; ранее открытые ступени сохраняются.
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u041E\u0431\u0449\u0430\u044F \u043E\u0446\u0435\u043D\u043A\u0430
+        \u0441\u0438\u043B\u044B \u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u043A\u0438;
+        \u0440\u0430\u043D\u0435\u0435 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435
+        \u0441\u0442\u0443\u043F\u0435\u043D\u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
       Effects:
       - Parameter: UnlockedInformationTier
         Value: 5
-        Unit: ступень
-        Details: Общая оценка силы группировки; ранее открытые ступени сохраняются.
+        Unit: "\u0441\u0442\u0443\u043F\u0435\u043D\u044C"
+        Details: "\u041E\u0431\u0449\u0430\u044F \u043E\u0446\u0435\u043D\u043A\u0430
+          \u0441\u0438\u043B\u044B \u0433\u0440\u0443\u043F\u043F\u0438\u0440\u043E\u0432\u043A\u0438;
+          \u0440\u0430\u043D\u0435\u0435 \u043E\u0442\u043A\u0440\u044B\u0442\u044B\u0435
+          \u0441\u0442\u0443\u043F\u0435\u043D\u0438 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u044E\u0442\u0441\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 0
+      ModeledEffectFraction: 0
+      HasModeledDependency: 1
+      ModeledDependency: 78
+      ModeledDependencyLevel: 1
   - Upgrade: 80
-    Title: Приоритет обороны
-    Description: Увеличивает базовую вероятность перенаправления рейнджерского патруля
-      в атакованную систему на 5% за уровень, до 50%. Это относительный бонус, не процентные
-      пункты. Не распространяется автоматически на военных NPC.
-    DesignNotes: Базовая вероятность и правила перенаправления не определены.
+    Title: "\u041F\u0440\u0438\u043E\u0440\u0438\u0442\u0435\u0442 \u043E\u0431\u043E\u0440\u043E\u043D\u044B"
+    Description: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+      \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0432\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C
+      \u043F\u0435\u0440\u0435\u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F
+      \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u0441\u043A\u043E\u0433\u043E
+      \u043F\u0430\u0442\u0440\u0443\u043B\u044F \u0432 \u0430\u0442\u0430\u043A\u043E\u0432\u0430\u043D\u043D\u0443\u044E
+      \u0441\u0438\u0441\u0442\u0435\u043C\u0443 \u043D\u0430 5% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+      \u0434\u043E 50%. \u042D\u0442\u043E \u043E\u0442\u043D\u043E\u0441\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439
+      \u0431\u043E\u043D\u0443\u0441, \u043D\u0435 \u043F\u0440\u043E\u0446\u0435\u043D\u0442\u043D\u044B\u0435
+      \u043F\u0443\u043D\u043A\u0442\u044B. \u041D\u0435 \u0440\u0430\u0441\u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u044F\u0435\u0442\u0441\u044F
+      \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+      \u043D\u0430 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC."
+    DesignNotes: "\u0411\u0430\u0437\u043E\u0432\u0430\u044F \u0432\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C
+      \u0438 \u043F\u0440\u0430\u0432\u0438\u043B\u0430 \u043F\u0435\u0440\u0435\u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F
+      \u043D\u0435 \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u044B."
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -724,146 +2288,474 @@ MonoBehaviour:
       Dependencies:
       - Upgrade: 78
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Приоритет обороны: 5 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u041F\u0440\u0438\u043E\u0440\u0438\u0442\u0435\u0442
+        \u043E\u0431\u043E\u0440\u043E\u043D\u044B: 5 %"
       Effects:
       - Parameter: RangerRedirectionProbabilityBonus
         Value: 5
-        Unit: "%"
-        Details: Увеличивает базовую вероятность перенаправления рейнджерского патруля
-          в атакованную систему на 5% за уровень, до 50%. Это относительный бонус, не
-          процентные пункты. Не распространяется автоматически на военных NPC.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0432\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C
+          \u043F\u0435\u0440\u0435\u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F
+          \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u0441\u043A\u043E\u0433\u043E
+          \u043F\u0430\u0442\u0440\u0443\u043B\u044F \u0432 \u0430\u0442\u0430\u043A\u043E\u0432\u0430\u043D\u043D\u0443\u044E
+          \u0441\u0438\u0441\u0442\u0435\u043C\u0443 \u043D\u0430 5% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%. \u042D\u0442\u043E
+          \u043E\u0442\u043D\u043E\u0441\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439
+          \u0431\u043E\u043D\u0443\u0441, \u043D\u0435 \u043F\u0440\u043E\u0446\u0435\u043D\u0442\u043D\u044B\u0435
+          \u043F\u0443\u043D\u043A\u0442\u044B. \u041D\u0435 \u0440\u0430\u0441\u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u044F\u0435\u0442\u0441\u044F
+          \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+          \u043D\u0430 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.05
+      HasModeledDependency: 1
+      ModeledDependency: 78
+      ModeledDependencyLevel: 1
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 78
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Приоритет обороны: 10 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u041F\u0440\u0438\u043E\u0440\u0438\u0442\u0435\u0442
+        \u043E\u0431\u043E\u0440\u043E\u043D\u044B: 10 %"
       Effects:
       - Parameter: RangerRedirectionProbabilityBonus
         Value: 10
-        Unit: "%"
-        Details: Увеличивает базовую вероятность перенаправления рейнджерского патруля
-          в атакованную систему на 5% за уровень, до 50%. Это относительный бонус, не
-          процентные пункты. Не распространяется автоматически на военных NPC.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0432\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C
+          \u043F\u0435\u0440\u0435\u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F
+          \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u0441\u043A\u043E\u0433\u043E
+          \u043F\u0430\u0442\u0440\u0443\u043B\u044F \u0432 \u0430\u0442\u0430\u043A\u043E\u0432\u0430\u043D\u043D\u0443\u044E
+          \u0441\u0438\u0441\u0442\u0435\u043C\u0443 \u043D\u0430 5% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%. \u042D\u0442\u043E
+          \u043E\u0442\u043D\u043E\u0441\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439
+          \u0431\u043E\u043D\u0443\u0441, \u043D\u0435 \u043F\u0440\u043E\u0446\u0435\u043D\u0442\u043D\u044B\u0435
+          \u043F\u0443\u043D\u043A\u0442\u044B. \u041D\u0435 \u0440\u0430\u0441\u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u044F\u0435\u0442\u0441\u044F
+          \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+          \u043D\u0430 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.1
+      HasModeledDependency: 1
+      ModeledDependency: 78
+      ModeledDependencyLevel: 1
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 78
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Приоритет обороны: 15 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u041F\u0440\u0438\u043E\u0440\u0438\u0442\u0435\u0442
+        \u043E\u0431\u043E\u0440\u043E\u043D\u044B: 15 %"
       Effects:
       - Parameter: RangerRedirectionProbabilityBonus
         Value: 15
-        Unit: "%"
-        Details: Увеличивает базовую вероятность перенаправления рейнджерского патруля
-          в атакованную систему на 5% за уровень, до 50%. Это относительный бонус, не
-          процентные пункты. Не распространяется автоматически на военных NPC.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0432\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C
+          \u043F\u0435\u0440\u0435\u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F
+          \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u0441\u043A\u043E\u0433\u043E
+          \u043F\u0430\u0442\u0440\u0443\u043B\u044F \u0432 \u0430\u0442\u0430\u043A\u043E\u0432\u0430\u043D\u043D\u0443\u044E
+          \u0441\u0438\u0441\u0442\u0435\u043C\u0443 \u043D\u0430 5% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%. \u042D\u0442\u043E
+          \u043E\u0442\u043D\u043E\u0441\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439
+          \u0431\u043E\u043D\u0443\u0441, \u043D\u0435 \u043F\u0440\u043E\u0446\u0435\u043D\u0442\u043D\u044B\u0435
+          \u043F\u0443\u043D\u043A\u0442\u044B. \u041D\u0435 \u0440\u0430\u0441\u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u044F\u0435\u0442\u0441\u044F
+          \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+          \u043D\u0430 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.15
+      HasModeledDependency: 1
+      ModeledDependency: 78
+      ModeledDependencyLevel: 1
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 78
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Приоритет обороны: 20 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u041F\u0440\u0438\u043E\u0440\u0438\u0442\u0435\u0442
+        \u043E\u0431\u043E\u0440\u043E\u043D\u044B: 20 %"
       Effects:
       - Parameter: RangerRedirectionProbabilityBonus
         Value: 20
-        Unit: "%"
-        Details: Увеличивает базовую вероятность перенаправления рейнджерского патруля
-          в атакованную систему на 5% за уровень, до 50%. Это относительный бонус, не
-          процентные пункты. Не распространяется автоматически на военных NPC.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0432\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C
+          \u043F\u0435\u0440\u0435\u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F
+          \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u0441\u043A\u043E\u0433\u043E
+          \u043F\u0430\u0442\u0440\u0443\u043B\u044F \u0432 \u0430\u0442\u0430\u043A\u043E\u0432\u0430\u043D\u043D\u0443\u044E
+          \u0441\u0438\u0441\u0442\u0435\u043C\u0443 \u043D\u0430 5% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%. \u042D\u0442\u043E
+          \u043E\u0442\u043D\u043E\u0441\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439
+          \u0431\u043E\u043D\u0443\u0441, \u043D\u0435 \u043F\u0440\u043E\u0446\u0435\u043D\u0442\u043D\u044B\u0435
+          \u043F\u0443\u043D\u043A\u0442\u044B. \u041D\u0435 \u0440\u0430\u0441\u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u044F\u0435\u0442\u0441\u044F
+          \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+          \u043D\u0430 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.2
+      HasModeledDependency: 1
+      ModeledDependency: 78
+      ModeledDependencyLevel: 1
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 78
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Приоритет обороны: 25 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u041F\u0440\u0438\u043E\u0440\u0438\u0442\u0435\u0442
+        \u043E\u0431\u043E\u0440\u043E\u043D\u044B: 25 %"
       Effects:
       - Parameter: RangerRedirectionProbabilityBonus
         Value: 25
-        Unit: "%"
-        Details: Увеличивает базовую вероятность перенаправления рейнджерского патруля
-          в атакованную систему на 5% за уровень, до 50%. Это относительный бонус, не
-          процентные пункты. Не распространяется автоматически на военных NPC.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0432\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C
+          \u043F\u0435\u0440\u0435\u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F
+          \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u0441\u043A\u043E\u0433\u043E
+          \u043F\u0430\u0442\u0440\u0443\u043B\u044F \u0432 \u0430\u0442\u0430\u043A\u043E\u0432\u0430\u043D\u043D\u0443\u044E
+          \u0441\u0438\u0441\u0442\u0435\u043C\u0443 \u043D\u0430 5% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%. \u042D\u0442\u043E
+          \u043E\u0442\u043D\u043E\u0441\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439
+          \u0431\u043E\u043D\u0443\u0441, \u043D\u0435 \u043F\u0440\u043E\u0446\u0435\u043D\u0442\u043D\u044B\u0435
+          \u043F\u0443\u043D\u043A\u0442\u044B. \u041D\u0435 \u0440\u0430\u0441\u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u044F\u0435\u0442\u0441\u044F
+          \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+          \u043D\u0430 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.25
+      HasModeledDependency: 1
+      ModeledDependency: 78
+      ModeledDependencyLevel: 1
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 78
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Приоритет обороны: 30 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u041F\u0440\u0438\u043E\u0440\u0438\u0442\u0435\u0442
+        \u043E\u0431\u043E\u0440\u043E\u043D\u044B: 30 %"
       Effects:
       - Parameter: RangerRedirectionProbabilityBonus
         Value: 30
-        Unit: "%"
-        Details: Увеличивает базовую вероятность перенаправления рейнджерского патруля
-          в атакованную систему на 5% за уровень, до 50%. Это относительный бонус, не
-          процентные пункты. Не распространяется автоматически на военных NPC.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0432\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C
+          \u043F\u0435\u0440\u0435\u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F
+          \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u0441\u043A\u043E\u0433\u043E
+          \u043F\u0430\u0442\u0440\u0443\u043B\u044F \u0432 \u0430\u0442\u0430\u043A\u043E\u0432\u0430\u043D\u043D\u0443\u044E
+          \u0441\u0438\u0441\u0442\u0435\u043C\u0443 \u043D\u0430 5% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%. \u042D\u0442\u043E
+          \u043E\u0442\u043D\u043E\u0441\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439
+          \u0431\u043E\u043D\u0443\u0441, \u043D\u0435 \u043F\u0440\u043E\u0446\u0435\u043D\u0442\u043D\u044B\u0435
+          \u043F\u0443\u043D\u043A\u0442\u044B. \u041D\u0435 \u0440\u0430\u0441\u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u044F\u0435\u0442\u0441\u044F
+          \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+          \u043D\u0430 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.3
+      HasModeledDependency: 1
+      ModeledDependency: 78
+      ModeledDependencyLevel: 1
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 78
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Приоритет обороны: 35 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u041F\u0440\u0438\u043E\u0440\u0438\u0442\u0435\u0442
+        \u043E\u0431\u043E\u0440\u043E\u043D\u044B: 35 %"
       Effects:
       - Parameter: RangerRedirectionProbabilityBonus
         Value: 35
-        Unit: "%"
-        Details: Увеличивает базовую вероятность перенаправления рейнджерского патруля
-          в атакованную систему на 5% за уровень, до 50%. Это относительный бонус, не
-          процентные пункты. Не распространяется автоматически на военных NPC.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0432\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C
+          \u043F\u0435\u0440\u0435\u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F
+          \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u0441\u043A\u043E\u0433\u043E
+          \u043F\u0430\u0442\u0440\u0443\u043B\u044F \u0432 \u0430\u0442\u0430\u043A\u043E\u0432\u0430\u043D\u043D\u0443\u044E
+          \u0441\u0438\u0441\u0442\u0435\u043C\u0443 \u043D\u0430 5% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%. \u042D\u0442\u043E
+          \u043E\u0442\u043D\u043E\u0441\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439
+          \u0431\u043E\u043D\u0443\u0441, \u043D\u0435 \u043F\u0440\u043E\u0446\u0435\u043D\u0442\u043D\u044B\u0435
+          \u043F\u0443\u043D\u043A\u0442\u044B. \u041D\u0435 \u0440\u0430\u0441\u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u044F\u0435\u0442\u0441\u044F
+          \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+          \u043D\u0430 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.35
+      HasModeledDependency: 1
+      ModeledDependency: 78
+      ModeledDependencyLevel: 1
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 78
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Приоритет обороны: 40 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u041F\u0440\u0438\u043E\u0440\u0438\u0442\u0435\u0442
+        \u043E\u0431\u043E\u0440\u043E\u043D\u044B: 40 %"
       Effects:
       - Parameter: RangerRedirectionProbabilityBonus
         Value: 40
-        Unit: "%"
-        Details: Увеличивает базовую вероятность перенаправления рейнджерского патруля
-          в атакованную систему на 5% за уровень, до 50%. Это относительный бонус, не
-          процентные пункты. Не распространяется автоматически на военных NPC.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0432\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C
+          \u043F\u0435\u0440\u0435\u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F
+          \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u0441\u043A\u043E\u0433\u043E
+          \u043F\u0430\u0442\u0440\u0443\u043B\u044F \u0432 \u0430\u0442\u0430\u043A\u043E\u0432\u0430\u043D\u043D\u0443\u044E
+          \u0441\u0438\u0441\u0442\u0435\u043C\u0443 \u043D\u0430 5% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%. \u042D\u0442\u043E
+          \u043E\u0442\u043D\u043E\u0441\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439
+          \u0431\u043E\u043D\u0443\u0441, \u043D\u0435 \u043F\u0440\u043E\u0446\u0435\u043D\u0442\u043D\u044B\u0435
+          \u043F\u0443\u043D\u043A\u0442\u044B. \u041D\u0435 \u0440\u0430\u0441\u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u044F\u0435\u0442\u0441\u044F
+          \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+          \u043D\u0430 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.4
+      HasModeledDependency: 1
+      ModeledDependency: 78
+      ModeledDependencyLevel: 1
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 78
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Приоритет обороны: 45 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u041F\u0440\u0438\u043E\u0440\u0438\u0442\u0435\u0442
+        \u043E\u0431\u043E\u0440\u043E\u043D\u044B: 45 %"
       Effects:
       - Parameter: RangerRedirectionProbabilityBonus
         Value: 45
-        Unit: "%"
-        Details: Увеличивает базовую вероятность перенаправления рейнджерского патруля
-          в атакованную систему на 5% за уровень, до 50%. Это относительный бонус, не
-          процентные пункты. Не распространяется автоматически на военных NPC.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0432\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C
+          \u043F\u0435\u0440\u0435\u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F
+          \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u0441\u043A\u043E\u0433\u043E
+          \u043F\u0430\u0442\u0440\u0443\u043B\u044F \u0432 \u0430\u0442\u0430\u043A\u043E\u0432\u0430\u043D\u043D\u0443\u044E
+          \u0441\u0438\u0441\u0442\u0435\u043C\u0443 \u043D\u0430 5% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%. \u042D\u0442\u043E
+          \u043E\u0442\u043D\u043E\u0441\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439
+          \u0431\u043E\u043D\u0443\u0441, \u043D\u0435 \u043F\u0440\u043E\u0446\u0435\u043D\u0442\u043D\u044B\u0435
+          \u043F\u0443\u043D\u043A\u0442\u044B. \u041D\u0435 \u0440\u0430\u0441\u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u044F\u0435\u0442\u0441\u044F
+          \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+          \u043D\u0430 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.45
+      HasModeledDependency: 1
+      ModeledDependency: 78
+      ModeledDependencyLevel: 1
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 78
         RequiredLevel: 3
-      PaymentOptions: []
-      EffectDescription: 'Приоритет обороны: 50 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u041F\u0440\u0438\u043E\u0440\u0438\u0442\u0435\u0442
+        \u043E\u0431\u043E\u0440\u043E\u043D\u044B: 50 %"
       Effects:
       - Parameter: RangerRedirectionProbabilityBonus
         Value: 50
-        Unit: "%"
-        Details: Увеличивает базовую вероятность перенаправления рейнджерского патруля
-          в атакованную систему на 5% за уровень, до 50%. Это относительный бонус, не
-          процентные пункты. Не распространяется автоматически на военных NPC.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0431\u0430\u0437\u043E\u0432\u0443\u044E \u0432\u0435\u0440\u043E\u044F\u0442\u043D\u043E\u0441\u0442\u044C
+          \u043F\u0435\u0440\u0435\u043D\u0430\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F
+          \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u0441\u043A\u043E\u0433\u043E
+          \u043F\u0430\u0442\u0440\u0443\u043B\u044F \u0432 \u0430\u0442\u0430\u043A\u043E\u0432\u0430\u043D\u043D\u0443\u044E
+          \u0441\u0438\u0441\u0442\u0435\u043C\u0443 \u043D\u0430 5% \u0437\u0430
+          \u0443\u0440\u043E\u0432\u0435\u043D\u044C, \u0434\u043E 50%. \u042D\u0442\u043E
+          \u043E\u0442\u043D\u043E\u0441\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0439
+          \u0431\u043E\u043D\u0443\u0441, \u043D\u0435 \u043F\u0440\u043E\u0446\u0435\u043D\u0442\u043D\u044B\u0435
+          \u043F\u0443\u043D\u043A\u0442\u044B. \u041D\u0435 \u0440\u0430\u0441\u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u044F\u0435\u0442\u0441\u044F
+          \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+          \u043D\u0430 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.5
+      HasModeledDependency: 1
+      ModeledDependency: 78
+      ModeledDependencyLevel: 1
   - Upgrade: 81
-    Title: Укрепление станций
-    Description: Увеличивает максимальную прочность станций всех пяти типов на 3% за
-      уровень, до 30%. Не восстанавливает автоматически полученные повреждения.
-    DesignNotes: Порядок пересчёта текущей прочности при изменении максимума не определён.
+    Title: "\u0423\u043A\u0440\u0435\u043F\u043B\u0435\u043D\u0438\u0435 \u0441\u0442\u0430\u043D\u0446\u0438\u0439"
+    Description: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+      \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C
+      \u0441\u0442\u0430\u043D\u0446\u0438\u0439 \u0432\u0441\u0435\u0445 \u043F\u044F\u0442\u0438
+      \u0442\u0438\u043F\u043E\u0432 \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+      \u0434\u043E 30%. \u041D\u0435 \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442
+      \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+      \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u043D\u044B\u0435 \u043F\u043E\u0432\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u044F."
+    DesignNotes: "\u041F\u043E\u0440\u044F\u0434\u043E\u043A \u043F\u0435\u0440\u0435\u0441\u0447\u0451\u0442\u0430
+      \u0442\u0435\u043A\u0443\u0449\u0435\u0439 \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u0438
+      \u043F\u0440\u0438 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u0438 \u043C\u0430\u043A\u0441\u0438\u043C\u0443\u043C\u0430
+      \u043D\u0435 \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0451\u043D."
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -872,118 +2764,414 @@ MonoBehaviour:
     - Level: 1
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Укрепление станций: 3 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0423\u043A\u0440\u0435\u043F\u043B\u0435\u043D\u0438\u0435
+        \u0441\u0442\u0430\u043D\u0446\u0438\u0439: 3 %"
       Effects:
       - Parameter: AllStationHullBonus
         Value: 3
-        Unit: "%"
-        Details: Увеличивает максимальную прочность станций всех пяти типов на 3% за
-          уровень, до 30%. Не восстанавливает автоматически полученные повреждения.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u0442\u0430\u043D\u0446\u0438\u0439
+          \u0432\u0441\u0435\u0445 \u043F\u044F\u0442\u0438 \u0442\u0438\u043F\u043E\u0432
+          \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442
+          \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+          \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u043D\u044B\u0435 \u043F\u043E\u0432\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.03
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Укрепление станций: 6 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u0423\u043A\u0440\u0435\u043F\u043B\u0435\u043D\u0438\u0435
+        \u0441\u0442\u0430\u043D\u0446\u0438\u0439: 6 %"
       Effects:
       - Parameter: AllStationHullBonus
         Value: 6
-        Unit: "%"
-        Details: Увеличивает максимальную прочность станций всех пяти типов на 3% за
-          уровень, до 30%. Не восстанавливает автоматически полученные повреждения.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u0442\u0430\u043D\u0446\u0438\u0439
+          \u0432\u0441\u0435\u0445 \u043F\u044F\u0442\u0438 \u0442\u0438\u043F\u043E\u0432
+          \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442
+          \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+          \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u043D\u044B\u0435 \u043F\u043E\u0432\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.06
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Укрепление станций: 9 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u0423\u043A\u0440\u0435\u043F\u043B\u0435\u043D\u0438\u0435
+        \u0441\u0442\u0430\u043D\u0446\u0438\u0439: 9 %"
       Effects:
       - Parameter: AllStationHullBonus
         Value: 9
-        Unit: "%"
-        Details: Увеличивает максимальную прочность станций всех пяти типов на 3% за
-          уровень, до 30%. Не восстанавливает автоматически полученные повреждения.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u0442\u0430\u043D\u0446\u0438\u0439
+          \u0432\u0441\u0435\u0445 \u043F\u044F\u0442\u0438 \u0442\u0438\u043F\u043E\u0432
+          \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442
+          \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+          \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u043D\u044B\u0435 \u043F\u043E\u0432\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.09
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Укрепление станций: 12 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u0423\u043A\u0440\u0435\u043F\u043B\u0435\u043D\u0438\u0435
+        \u0441\u0442\u0430\u043D\u0446\u0438\u0439: 12 %"
       Effects:
       - Parameter: AllStationHullBonus
         Value: 12
-        Unit: "%"
-        Details: Увеличивает максимальную прочность станций всех пяти типов на 3% за
-          уровень, до 30%. Не восстанавливает автоматически полученные повреждения.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u0442\u0430\u043D\u0446\u0438\u0439
+          \u0432\u0441\u0435\u0445 \u043F\u044F\u0442\u0438 \u0442\u0438\u043F\u043E\u0432
+          \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442
+          \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+          \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u043D\u044B\u0435 \u043F\u043E\u0432\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.12
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Укрепление станций: 15 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u0423\u043A\u0440\u0435\u043F\u043B\u0435\u043D\u0438\u0435
+        \u0441\u0442\u0430\u043D\u0446\u0438\u0439: 15 %"
       Effects:
       - Parameter: AllStationHullBonus
         Value: 15
-        Unit: "%"
-        Details: Увеличивает максимальную прочность станций всех пяти типов на 3% за
-          уровень, до 30%. Не восстанавливает автоматически полученные повреждения.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u0442\u0430\u043D\u0446\u0438\u0439
+          \u0432\u0441\u0435\u0445 \u043F\u044F\u0442\u0438 \u0442\u0438\u043F\u043E\u0432
+          \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442
+          \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+          \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u043D\u044B\u0435 \u043F\u043E\u0432\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.15
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Укрепление станций: 18 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u0423\u043A\u0440\u0435\u043F\u043B\u0435\u043D\u0438\u0435
+        \u0441\u0442\u0430\u043D\u0446\u0438\u0439: 18 %"
       Effects:
       - Parameter: AllStationHullBonus
         Value: 18
-        Unit: "%"
-        Details: Увеличивает максимальную прочность станций всех пяти типов на 3% за
-          уровень, до 30%. Не восстанавливает автоматически полученные повреждения.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u0442\u0430\u043D\u0446\u0438\u0439
+          \u0432\u0441\u0435\u0445 \u043F\u044F\u0442\u0438 \u0442\u0438\u043F\u043E\u0432
+          \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442
+          \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+          \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u043D\u044B\u0435 \u043F\u043E\u0432\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.18
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Укрепление станций: 21 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u0423\u043A\u0440\u0435\u043F\u043B\u0435\u043D\u0438\u0435
+        \u0441\u0442\u0430\u043D\u0446\u0438\u0439: 21 %"
       Effects:
       - Parameter: AllStationHullBonus
         Value: 21
-        Unit: "%"
-        Details: Увеличивает максимальную прочность станций всех пяти типов на 3% за
-          уровень, до 30%. Не восстанавливает автоматически полученные повреждения.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u0442\u0430\u043D\u0446\u0438\u0439
+          \u0432\u0441\u0435\u0445 \u043F\u044F\u0442\u0438 \u0442\u0438\u043F\u043E\u0432
+          \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442
+          \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+          \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u043D\u044B\u0435 \u043F\u043E\u0432\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.21
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Укрепление станций: 24 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u0423\u043A\u0440\u0435\u043F\u043B\u0435\u043D\u0438\u0435
+        \u0441\u0442\u0430\u043D\u0446\u0438\u0439: 24 %"
       Effects:
       - Parameter: AllStationHullBonus
         Value: 24
-        Unit: "%"
-        Details: Увеличивает максимальную прочность станций всех пяти типов на 3% за
-          уровень, до 30%. Не восстанавливает автоматически полученные повреждения.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u0442\u0430\u043D\u0446\u0438\u0439
+          \u0432\u0441\u0435\u0445 \u043F\u044F\u0442\u0438 \u0442\u0438\u043F\u043E\u0432
+          \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442
+          \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+          \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u043D\u044B\u0435 \u043F\u043E\u0432\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.24
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Укрепление станций: 27 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u0423\u043A\u0440\u0435\u043F\u043B\u0435\u043D\u0438\u0435
+        \u0441\u0442\u0430\u043D\u0446\u0438\u0439: 27 %"
       Effects:
       - Parameter: AllStationHullBonus
         Value: 27
-        Unit: "%"
-        Details: Увеличивает максимальную прочность станций всех пяти типов на 3% за
-          уровень, до 30%. Не восстанавливает автоматически полученные повреждения.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u0442\u0430\u043D\u0446\u0438\u0439
+          \u0432\u0441\u0435\u0445 \u043F\u044F\u0442\u0438 \u0442\u0438\u043F\u043E\u0432
+          \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442
+          \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+          \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u043D\u044B\u0435 \u043F\u043E\u0432\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.27
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies: []
-      PaymentOptions: []
-      EffectDescription: 'Укрепление станций: 30 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u0423\u043A\u0440\u0435\u043F\u043B\u0435\u043D\u0438\u0435
+        \u0441\u0442\u0430\u043D\u0446\u0438\u0439: 30 %"
       Effects:
       - Parameter: AllStationHullBonus
         Value: 30
-        Unit: "%"
-        Details: Увеличивает максимальную прочность станций всех пяти типов на 3% за
-          уровень, до 30%. Не восстанавливает автоматически полученные повреждения.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u043C\u0430\u043A\u0441\u0438\u043C\u0430\u043B\u044C\u043D\u0443\u044E
+          \u043F\u0440\u043E\u0447\u043D\u043E\u0441\u0442\u044C \u0441\u0442\u0430\u043D\u0446\u0438\u0439
+          \u0432\u0441\u0435\u0445 \u043F\u044F\u0442\u0438 \u0442\u0438\u043F\u043E\u0432
+          \u043D\u0430 3% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 30%. \u041D\u0435 \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u0430\u0432\u043B\u0438\u0432\u0430\u0435\u0442
+          \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438
+          \u043F\u043E\u043B\u0443\u0447\u0435\u043D\u043D\u044B\u0435 \u043F\u043E\u0432\u0440\u0435\u0436\u0434\u0435\u043D\u0438\u044F."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.3
+      HasModeledDependency: 0
+      ModeledDependency: 0
+      ModeledDependencyLevel: 0
   - Upgrade: 82
-    Title: Оборона инфраструктуры
-    Description: Увеличивает урон рейнджеров и военных NPC при защите дружественной
-      станции любого типа на 2% за уровень, до 20%. Не действует на корабль игрока.
-    DesignNotes: ''
+    Title: "\u041E\u0431\u043E\u0440\u043E\u043D\u0430 \u0438\u043D\u0444\u0440\u0430\u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u044B"
+    Description: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+      \u0443\u0440\u043E\u043D \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+      \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u0438 \u0437\u0430\u0449\u0438\u0442\u0435
+      \u0434\u0440\u0443\u0436\u0435\u0441\u0442\u0432\u0435\u043D\u043D\u043E\u0439
+      \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u043B\u044E\u0431\u043E\u0433\u043E
+      \u0442\u0438\u043F\u0430 \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+      \u0434\u043E 20%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+      \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+    DesignNotes: 
     Icon: {fileID: 0}
     MaxLevel: 10
     RequiredGalaxyLevel: 1
@@ -994,128 +3182,418 @@ MonoBehaviour:
       Dependencies:
       - Upgrade: 81
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Оборона инфраструктуры: 2 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 60
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u041E\u0431\u043E\u0440\u043E\u043D\u0430 \u0438\u043D\u0444\u0440\u0430\u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u044B:
+        2 %"
       Effects:
       - Parameter: AlliedStationDefenceDamageBonus
         Value: 2
-        Unit: "%"
-        Details: Увеличивает урон рейнджеров и военных NPC при защите дружественной
-          станции любого типа на 2% за уровень, до 20%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u0438
+          \u0437\u0430\u0449\u0438\u0442\u0435 \u0434\u0440\u0443\u0436\u0435\u0441\u0442\u0432\u0435\u043D\u043D\u043E\u0439
+          \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u043B\u044E\u0431\u043E\u0433\u043E
+          \u0442\u0438\u043F\u0430 \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+          \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.02
+      HasModeledDependency: 1
+      ModeledDependency: 74
+      ModeledDependencyLevel: 1
     - Level: 2
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 81
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Оборона инфраструктуры: 4 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 150
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 50
+      EffectDescription: "\u041E\u0431\u043E\u0440\u043E\u043D\u0430 \u0438\u043D\u0444\u0440\u0430\u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u044B:
+        4 %"
       Effects:
       - Parameter: AlliedStationDefenceDamageBonus
         Value: 4
-        Unit: "%"
-        Details: Увеличивает урон рейнджеров и военных NPC при защите дружественной
-          станции любого типа на 2% за уровень, до 20%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u0438
+          \u0437\u0430\u0449\u0438\u0442\u0435 \u0434\u0440\u0443\u0436\u0435\u0441\u0442\u0432\u0435\u043D\u043D\u043E\u0439
+          \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u043B\u044E\u0431\u043E\u0433\u043E
+          \u0442\u0438\u043F\u0430 \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+          \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 25
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.04
+      HasModeledDependency: 1
+      ModeledDependency: 74
+      ModeledDependencyLevel: 1
     - Level: 3
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 81
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Оборона инфраструктуры: 6 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 250
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 200
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 1
+        DurationSeconds: 200
+      EffectDescription: "\u041E\u0431\u043E\u0440\u043E\u043D\u0430 \u0438\u043D\u0444\u0440\u0430\u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u044B:
+        6 %"
       Effects:
       - Parameter: AlliedStationDefenceDamageBonus
         Value: 6
-        Unit: "%"
-        Details: Увеличивает урон рейнджеров и военных NPC при защите дружественной
-          станции любого типа на 2% за уровень, до 20%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u0438
+          \u0437\u0430\u0449\u0438\u0442\u0435 \u0434\u0440\u0443\u0436\u0435\u0441\u0442\u0432\u0435\u043D\u043D\u043E\u0439
+          \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u043B\u044E\u0431\u043E\u0433\u043E
+          \u0442\u0438\u043F\u0430 \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+          \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 100
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.06
+      HasModeledDependency: 1
+      ModeledDependency: 74
+      ModeledDependencyLevel: 1
     - Level: 4
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 81
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Оборона инфраструктуры: 8 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 360
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 500
+      EffectDescription: "\u041E\u0431\u043E\u0440\u043E\u043D\u0430 \u0438\u043D\u0444\u0440\u0430\u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u044B:
+        8 %"
       Effects:
       - Parameter: AlliedStationDefenceDamageBonus
         Value: 8
-        Unit: "%"
-        Details: Увеличивает урон рейнджеров и военных NPC при защите дружественной
-          станции любого типа на 2% за уровень, до 20%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u0438
+          \u0437\u0430\u0449\u0438\u0442\u0435 \u0434\u0440\u0443\u0436\u0435\u0441\u0442\u0432\u0435\u043D\u043D\u043E\u0439
+          \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u043B\u044E\u0431\u043E\u0433\u043E
+          \u0442\u0438\u043F\u0430 \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+          \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 250
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.08
+      HasModeledDependency: 1
+      ModeledDependency: 74
+      ModeledDependencyLevel: 1
     - Level: 5
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 81
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Оборона инфраструктуры: 10 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 480
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 2
+        DurationSeconds: 1000
+      EffectDescription: "\u041E\u0431\u043E\u0440\u043E\u043D\u0430 \u0438\u043D\u0444\u0440\u0430\u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u044B:
+        10 %"
       Effects:
       - Parameter: AlliedStationDefenceDamageBonus
         Value: 10
-        Unit: "%"
-        Details: Увеличивает урон рейнджеров и военных NPC при защите дружественной
-          станции любого типа на 2% за уровень, до 20%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u0438
+          \u0437\u0430\u0449\u0438\u0442\u0435 \u0434\u0440\u0443\u0436\u0435\u0441\u0442\u0432\u0435\u043D\u043D\u043E\u0439
+          \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u043B\u044E\u0431\u043E\u0433\u043E
+          \u0442\u0438\u043F\u0430 \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+          \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 500
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.1
+      HasModeledDependency: 1
+      ModeledDependency: 74
+      ModeledDependencyLevel: 1
     - Level: 6
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 81
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Оборона инфраструктуры: 12 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 610
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 1750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 1750
+      EffectDescription: "\u041E\u0431\u043E\u0440\u043E\u043D\u0430 \u0438\u043D\u0444\u0440\u0430\u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u044B:
+        12 %"
       Effects:
       - Parameter: AlliedStationDefenceDamageBonus
         Value: 12
-        Unit: "%"
-        Details: Увеличивает урон рейнджеров и военных NPC при защите дружественной
-          станции любого типа на 2% за уровень, до 20%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u0438
+          \u0437\u0430\u0449\u0438\u0442\u0435 \u0434\u0440\u0443\u0436\u0435\u0441\u0442\u0432\u0435\u043D\u043D\u043E\u0439
+          \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u043B\u044E\u0431\u043E\u0433\u043E
+          \u0442\u0438\u043F\u0430 \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+          \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 875
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.12
+      HasModeledDependency: 1
+      ModeledDependency: 74
+      ModeledDependencyLevel: 1
     - Level: 7
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 81
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Оборона инфраструктуры: 14 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 740
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 2750
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 2750
+      EffectDescription: "\u041E\u0431\u043E\u0440\u043E\u043D\u0430 \u0438\u043D\u0444\u0440\u0430\u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u044B:
+        14 %"
       Effects:
       - Parameter: AlliedStationDefenceDamageBonus
         Value: 14
-        Unit: "%"
-        Details: Увеличивает урон рейнджеров и военных NPC при защите дружественной
-          станции любого типа на 2% за уровень, до 20%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u0438
+          \u0437\u0430\u0449\u0438\u0442\u0435 \u0434\u0440\u0443\u0436\u0435\u0441\u0442\u0432\u0435\u043D\u043D\u043E\u0439
+          \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u043B\u044E\u0431\u043E\u0433\u043E
+          \u0442\u0438\u043F\u0430 \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+          \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 1375
+      FullAccelerationDiamondCost: 1
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.14
+      HasModeledDependency: 1
+      ModeledDependency: 74
+      ModeledDependencyLevel: 1
     - Level: 8
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 81
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Оборона инфраструктуры: 16 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 880
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 5
+        DurationSeconds: 4100
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 3
+        DurationSeconds: 4100
+      EffectDescription: "\u041E\u0431\u043E\u0440\u043E\u043D\u0430 \u0438\u043D\u0444\u0440\u0430\u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u044B:
+        16 %"
       Effects:
       - Parameter: AlliedStationDefenceDamageBonus
         Value: 16
-        Unit: "%"
-        Details: Увеличивает урон рейнджеров и военных NPC при защите дружественной
-          станции любого типа на 2% за уровень, до 20%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u0438
+          \u0437\u0430\u0449\u0438\u0442\u0435 \u0434\u0440\u0443\u0436\u0435\u0441\u0442\u0432\u0435\u043D\u043D\u043E\u0439
+          \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u043B\u044E\u0431\u043E\u0433\u043E
+          \u0442\u0438\u043F\u0430 \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+          \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 2050
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.16
+      HasModeledDependency: 1
+      ModeledDependency: 74
+      ModeledDependencyLevel: 1
     - Level: 9
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 81
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Оборона инфраструктуры: 18 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1030
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 5850
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 5850
+      EffectDescription: "\u041E\u0431\u043E\u0440\u043E\u043D\u0430 \u0438\u043D\u0444\u0440\u0430\u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u044B:
+        18 %"
       Effects:
       - Parameter: AlliedStationDefenceDamageBonus
         Value: 18
-        Unit: "%"
-        Details: Увеличивает урон рейнджеров и военных NPC при защите дружественной
-          станции любого типа на 2% за уровень, до 20%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u0438
+          \u0437\u0430\u0449\u0438\u0442\u0435 \u0434\u0440\u0443\u0436\u0435\u0441\u0442\u0432\u0435\u043D\u043D\u043E\u0439
+          \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u043B\u044E\u0431\u043E\u0433\u043E
+          \u0442\u0438\u043F\u0430 \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+          \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 2925
+      FullAccelerationDiamondCost: 2
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.18
+      HasModeledDependency: 1
+      ModeledDependency: 74
+      ModeledDependencyLevel: 1
     - Level: 10
       RequiredGalaxyLevel: 1
       Dependencies:
       - Upgrade: 81
         RequiredLevel: 2
-      PaymentOptions: []
-      EffectDescription: 'Оборона инфраструктуры: 20 %'
+      PaymentOptions:
+      - Id: standard
+        Costs:
+        - Resource: 0
+          Item: {fileID: 0}
+          Amount: 1180
+        - Resource: 1
+          Item: {fileID: 0}
+          Amount: 6
+        DurationSeconds: 8000
+      - Id: diamonds
+        Costs:
+        - Resource: 2
+          Item: {fileID: 0}
+          Amount: 4
+        DurationSeconds: 8000
+      EffectDescription: "\u041E\u0431\u043E\u0440\u043E\u043D\u0430 \u0438\u043D\u0444\u0440\u0430\u0441\u0442\u0440\u0443\u043A\u0442\u0443\u0440\u044B:
+        20 %"
       Effects:
       - Parameter: AlliedStationDefenceDamageBonus
         Value: 20
-        Unit: "%"
-        Details: Увеличивает урон рейнджеров и военных NPC при защите дружественной
-          станции любого типа на 2% за уровень, до 20%. Не действует на корабль игрока.
+        Unit: '%'
+        Details: "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0432\u0430\u0435\u0442
+          \u0443\u0440\u043E\u043D \u0440\u0435\u0439\u043D\u0434\u0436\u0435\u0440\u043E\u0432
+          \u0438 \u0432\u043E\u0435\u043D\u043D\u044B\u0445 NPC \u043F\u0440\u0438
+          \u0437\u0430\u0449\u0438\u0442\u0435 \u0434\u0440\u0443\u0436\u0435\u0441\u0442\u0432\u0435\u043D\u043D\u043E\u0439
+          \u0441\u0442\u0430\u043D\u0446\u0438\u0438 \u043B\u044E\u0431\u043E\u0433\u043E
+          \u0442\u0438\u043F\u0430 \u043D\u0430 2% \u0437\u0430 \u0443\u0440\u043E\u0432\u0435\u043D\u044C,
+          \u0434\u043E 20%. \u041D\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u0435\u0442
+          \u043D\u0430 \u043A\u043E\u0440\u0430\u0431\u043B\u044C \u0438\u0433\u0440\u043E\u043A\u0430."
+      ModeledDurationSecondsAtMaxAcceleration: 4000
+      FullAccelerationDiamondCost: 3
+      HasModeledEffectFraction: 1
+      ModeledEffectFraction: 0.2
+      HasModeledDependency: 1
+      ModeledDependency: 74
+      ModeledDependencyLevel: 1

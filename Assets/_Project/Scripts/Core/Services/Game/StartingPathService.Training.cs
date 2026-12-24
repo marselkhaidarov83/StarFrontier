@@ -240,8 +240,27 @@ public sealed partial class StartingPathService
     private const string DroneProfile = "enemy_ai_L01_01";
     private const string DroneWeapon = "weapon_ai_pulse_silver_L01_01";
 
-    private const int DroneDamage = 3;
     private const float DroneClearance = 60f;
+
+    private int CalculateDroneDamage()
+    {
+        var weapons = Player?.GetActiveShip()?.InstalledWeapons;
+        var playerWeapon = weapons?.Find(weapon => weapon != null && weapon.CurrentDurability > 0 &&
+                                                   weapon.RolledStats.Damage > 0 && weapon.InstanceId == Progress.WeaponInstanceId)
+            ?? weapons?.Find(weapon => weapon != null && weapon.CurrentDurability > 0 && weapon.RolledStats.Damage > 0);
+        int playerDamage = playerWeapon?.RolledStats.Damage ?? Tutorial.EffectiveE02WeaponReward?.RollRuntimeStats(0).Damage ?? 1;
+        return Mathf.Max(1, Mathf.CeilToInt(playerDamage * Tutorial.TrainingDamageFraction));
+    }
+
+    private (int Hull, int Shield) CalculateDroneHealth()
+    {
+        var ship = Player.GetActiveShip();
+        int hull = Mathf.Max(1, ship?.HullCapacity ?? 0);
+        var shieldItem = ShipLoadoutRules.Component(ship, ShipComponentSlot.ShieldGenerator);
+        var shieldConfig = _config.GetItemConfigById(shieldItem?.ComponentConfigId) as ShipEquipmentConfig;
+        int maxShield = shieldItem?.GetComponentStats(shieldConfig)?.ShieldCapacity ?? 0;
+        return (hull, Mathf.CeilToInt(Mathf.Max(0, maxShield) * 0.5f));
+    }
 
     private void StopDroneApproach()
     {
@@ -406,15 +425,35 @@ public sealed partial class StartingPathService
         var npcs = Registry.Get<ISystemNpcRuntimeService>();
         string systemId = TradeSystem.Id;
         npcs.TryGetNpc(id, out var existing);
+        int droneDamage = isDrone ? CalculateDroneDamage() : 0;
+        var (maxHull, maxShield) = isDrone ? CalculateDroneHealth() : (1, 0);
         if (isDrone)
         {
-            // Existing E06 saves retain the stats rolled at spawn.
             var saved = existing ?? Progress.TrainingObject;
-            if (saved?.RuntimeNpcId == id && saved.TrainingCombatant && saved.Weapons?.Count > 0 &&
-                saved.Weapons[0] is SystemNpcWeaponRuntimeState slot && slot.RolledStats.Damage != DroneDamage)
+            if (saved?.RuntimeNpcId == id && saved.TrainingCombatant && saved.IsAlive)
             {
-                slot.RolledStats.Damage = DroneDamage;
-                RequestPathSave();
+                bool changed = saved.MaxHull != maxHull || saved.MaxShield != maxShield;
+                if (saved.MaxHull != maxHull)
+                {
+                    int hullDamage = Mathf.Max(0, saved.MaxHull - saved.CurrentHull);
+                    saved.MaxHull = maxHull;
+                    saved.CurrentHull = Mathf.Clamp(maxHull - hullDamage, 1, maxHull);
+                }
+                if (saved.MaxShield != maxShield)
+                {
+                    bool shieldDown = saved.MaxShield > 0 && saved.CurrentShield <= 0;
+                    int shieldDamage = Mathf.Max(0, saved.MaxShield - saved.CurrentShield);
+                    saved.MaxShield = maxShield;
+                    saved.CurrentShield = shieldDown ? 0 : Mathf.Max(0, maxShield - shieldDamage);
+                }
+                if (saved.Weapons?.Count > 0 && saved.Weapons[0] is SystemNpcWeaponRuntimeState slot &&
+                    slot.RolledStats.Damage != droneDamage)
+                {
+                    slot.RolledStats.Damage = droneDamage;
+                    changed = true;
+                }
+                if (changed)
+                    RequestPathSave();
             }
         }
         if (existing != null && existing.IsAlive &&
@@ -447,13 +486,13 @@ public sealed partial class StartingPathService
             npc.CurrentBehavior = SystemNpcBehaviorType.None;
             npc.HasActiveBehavior = false;
             npc.CombatState = SystemNpcCombatState.None;
-            npc.MaxHull = npc.CurrentHull = isDrone ? Mathf.Max(1, Tutorial.TrainingDroneHull) : 1;
-            npc.MaxShield = npc.CurrentShield = isDrone ? Mathf.Max(0, Tutorial.TrainingDroneShield) : 0;
+            npc.MaxHull = npc.CurrentHull = maxHull;
+            npc.MaxShield = npc.CurrentShield = maxShield;
             npc.Weapons.Clear();
             if (isDrone)
             {
                 var stats = weapon.RollRuntimeStats(0);
-                stats.Damage = DroneDamage;
+                stats.Damage = droneDamage;
                 npc.Weapons.Add(new SystemNpcWeaponRuntimeState
                 {
                     InstanceId = Guid.NewGuid().ToString("N"), LastShotTick = -1,

@@ -6,6 +6,8 @@ using UnityEngine;
 [Serializable]
 public class WeaponConfig : SpaceLootCombatConfig
 {
+    public EquipmentBalancePrice BalancePrice;
+
     [SerializeField, Tooltip("Оружие врагов. Не попадает в предложения рынка и обратный выкуп.")]
     private bool enemyOnly;
     public bool EnemyOnly => enemyOnly;

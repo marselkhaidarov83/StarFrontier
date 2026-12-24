@@ -13,22 +13,22 @@ MonoBehaviour:
   m_Name: station_recovery_payment_ranger_base_L05
   m_EditorClassIdentifier: Data::StationPaymentOptionsConfig
   id: station_recovery_payment_ranger_base_L05
-  displayName: "station_recovery_payment_ranger_base_L05"
-  description: ""
+  displayName: station_recovery_payment_ranger_base_L05
+  description: 
   icon: {fileID: 0}
   Options:
   - Id: credits_astralites
     Costs:
     - Resource: 0
       Item: {fileID: 0}
-      Amount: 3000
+      Amount: 1500
     - Resource: 1
       Item: {fileID: 11400000, guid: ccee6e78e3194e1792e9587da1c61229, type: 2}
-      Amount: 15
+      Amount: 8
     DurationSeconds: 0
   - Id: diamonds
     Costs:
     - Resource: 2
       Item: {fileID: 0}
-      Amount: 150
+      Amount: 5
     DurationSeconds: 0

@@ -10,11 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4d1d231f51b49198e5e666e13e859ab, type: 3}
-  m_Name: "enemy_equipment_ai_grabber_L02_01"
+  m_Name: enemy_equipment_ai_grabber_L02_01
   m_EditorClassIdentifier: Data::ShipEquipmentConfig
-  id: "enemy_equipment_ai_grabber_L02_01"
-  displayName: "Магнитный манипулятор «Контур»"
-  description: "Магнитный манипулятор фракции ИИ удерживает добычу и подтягивает её к кораблю. Конструкция хранит характерные следы технологий своих создателей."
+  id: enemy_equipment_ai_grabber_L02_01
+  displayName: "\u041C\u0430\u0433\u043D\u0438\u0442\u043D\u044B\u0439 \u043C\u0430\u043D\u0438\u043F\u0443\u043B\u044F\u0442\u043E\u0440
+    \xAB\u041A\u043E\u043D\u0442\u0443\u0440\xBB"
+  description: "\u041C\u0430\u0433\u043D\u0438\u0442\u043D\u044B\u0439 \u043C\u0430\u043D\u0438\u043F\u0443\u043B\u044F\u0442\u043E\u0440
+    \u0444\u0440\u0430\u043A\u0446\u0438\u0438 \u0418\u0418 \u0443\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442
+    \u0434\u043E\u0431\u044B\u0447\u0443 \u0438 \u043F\u043E\u0434\u0442\u044F\u0433\u0438\u0432\u0430\u0435\u0442
+    \u0435\u0451 \u043A \u043A\u043E\u0440\u0430\u0431\u043B\u044E. \u041A\u043E\u043D\u0441\u0442\u0440\u0443\u043A\u0446\u0438\u044F
+    \u0445\u0440\u0430\u043D\u0438\u0442 \u0445\u0430\u0440\u0430\u043A\u0442\u0435\u0440\u043D\u044B\u0435
+    \u0441\u043B\u0435\u0434\u044B \u0442\u0435\u0445\u043D\u043E\u043B\u043E\u0433\u0438\u0439
+    \u0441\u0432\u043E\u0438\u0445 \u0441\u043E\u0437\u0434\u0430\u0442\u0435\u043B\u0435\u0439."
   icon: {fileID: 21300000, guid: a12f094fcc8c4b4ea71feea38b1a0e81, type: 3}
   lootHealth: 1
   itemCategory: 10
@@ -22,6 +29,11 @@ MonoBehaviour:
   marketDevelopmentLevel: 2
   cargoSize: 2
   isLegal: 1
+  BalancePrice:
+    Purchase: 180
+    Sale: 126
+    Repair: 72
+  enemyOnly: 1
   Level: 2
   Variant: 0
   Slot: 5
@@ -46,4 +58,3 @@ MonoBehaviour:
   GrabberRangeMax: 160
   ShieldMin: 0
   ShieldMax: 0
-  enemyOnly: 1

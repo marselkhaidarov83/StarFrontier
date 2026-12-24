@@ -30,6 +30,25 @@ public sealed class MarketHullRule : MarketHullCatalogEntry
 [CreateAssetMenu(fileName = "MarketProfile", menuName = "StarFrontier/Configs/Market/MarketProfile")]
 public class MarketProfileConfig : BaseConfig
 {
+    [Serializable]
+    public struct ModeledCommodity
+    {
+        public int MarketLevel;
+        public ItemConfig Item;
+        public int BasePrice;
+        public int MaximumPrice;
+        public int Quantity;
+        public int StockChange;
+        public int MaximumStock;
+        public bool HasItemAssumptions;
+        public int UnlockLevel;
+        public float Scale;
+        public int Mass;
+        public bool Legal;
+    }
+
+    public ModeledCommodity[] ModeledCommodities = Array.Empty<ModeledCommodity>();
+
     [Tooltip("Период полной замены непроданных корпусов, оружия и оборудования.")]
     [Min(1)] public int OfferRefreshIntervalSeconds = 300;
     public List<MarketGalaxyLevelSettings> GalaxyLevels = new List<MarketGalaxyLevelSettings>();

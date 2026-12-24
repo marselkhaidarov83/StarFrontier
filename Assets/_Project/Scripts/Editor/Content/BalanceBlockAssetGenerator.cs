@@ -36,6 +36,7 @@ public static partial class BalanceBlockAssetGenerator
     {
         public readonly List<string> Lines = new List<string>();
         public int Errors, Updated, Same, Missing, Migration, BindingUpdates, Created, Held;
+        public int ModelRows, ModelMatches, ModelDifferences, ModelMissing, ModelExtra;
         public void Add(string s) => Lines.Add(s);
         public void Error(string s) { Errors++; Add("ERROR " + s); }
         public string Summary(string mode) => mode=="Block01_Validate"
@@ -58,7 +59,16 @@ public static partial class BalanceBlockAssetGenerator
         public Dictionary<string,string> Cells;
         public string Get(string name) { if (!Cells.TryGetValue(name, out var s)) throw new Exception(Context + ": missing column " + name); return s; }
         public string Need(string name) { string s = Get(name); if (string.IsNullOrWhiteSpace(s)) throw new Exception(Context + ": empty " + name); return s; }
-        public int Int(string name) { if (!int.TryParse(Need(name), NumberStyles.Integer, CultureInfo.InvariantCulture, out int x)) throw new Exception(Context + ": invalid integer " + name); return x; }
+        public int Int(string name)
+        {
+            string value = Need(name);
+            if (int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int integer))
+                return integer;
+            if (decimal.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out decimal number) &&
+                number >= int.MinValue && number <= int.MaxValue && number == decimal.Truncate(number))
+                return (int)number;
+            throw new InvalidDataException(Context + ": invalid integer " + name);
+        }
     }
     // OOXML reader: uses workbook relationships, shared/inline strings; no formula evaluation.
     internal sealed class Book : IDisposable
@@ -208,6 +218,87 @@ public static partial class BalanceBlockAssetGenerator
             if(string.IsNullOrEmpty(AssetDatabase.GUIDToAssetPath(guid)))report.Error(path+": unresolved serialized GUID "+guid);
         }
     }
+    static readonly string[] SectorMapPriceFields =
+    {
+        nameof(SectorConfig.UseBalanceMapPrice), nameof(SectorConfig.MapCredits),
+        nameof(SectorConfig.MapAstralites), nameof(SectorConfig.MapDiamonds)
+    };
+
+    static bool SectorDiffIsOnlyBalanceFields(string path)
+    {
+        if (!System.Text.RegularExpressions.Regex.IsMatch(path,
+                @"\AAssets/_Project/Content/Configs/Galaxy/Sectors/[a-zA-Z0-9_]+\.asset\z"))
+            return false;
+
+        var balanceField = new System.Text.RegularExpressions.Regex(
+            @"\A  (?:(?:" + string.Join("|", SectorMapPriceFields) + @"): [0-9]+|" +
+            @"(?:protectedFromFactionWar|isEnemyAtStart|isEnemyOwnedAtStart): [01]|" +
+            @"(?:enemyFactionAtStart|initialEnemyFactionId): [a-zA-Z0-9_]*)\z");
+        var baseline = GitCheck("show", Baseline + ":" + path).Replace("\r\n", "\n").Split('\n');
+        var current = File.ReadAllText(Full(path)).Replace("\r\n", "\n").Split('\n');
+        return baseline.Where(line => !balanceField.IsMatch(line))
+            .SequenceEqual(current.Where(line => !balanceField.IsMatch(line)), StringComparer.Ordinal);
+    }
+
+    static bool DiffIsOnlyModelParameters(string path, string[] modelFields)
+    {
+        IEnumerable<string> ProtectedLines(string yaml)
+        {
+            string[] lines = yaml.Replace("\r\n", "\n").Split('\n');
+            bool insideModelParameters = false;
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string line = lines[i];
+                if (modelFields.Any(field => line.StartsWith("  " + field + ":", StringComparison.Ordinal)))
+                {
+                    insideModelParameters = true;
+                    continue;
+                }
+                if (insideModelParameters && (line.StartsWith("  - ", StringComparison.Ordinal) ||
+                                              line.StartsWith("    ", StringComparison.Ordinal)))
+                    continue;
+                insideModelParameters = false;
+                // Unity may reflow and Unicode-escape these strings when reserializing an asset.
+                if (line.StartsWith("  displayName: \"", StringComparison.Ordinal) ||
+                    line.StartsWith("  description: \"", StringComparison.Ordinal))
+                {
+                    int separator = line.IndexOf('"');
+                    string value = line.Substring(separator + 1);
+                    while (!value.EndsWith("\"", StringComparison.Ordinal) && i + 1 < lines.Length &&
+                           lines[i + 1].StartsWith("    ", StringComparison.Ordinal))
+                        value += " " + lines[++i].TrimStart();
+                    if (value.EndsWith("\"", StringComparison.Ordinal))
+                    {
+                        yield return line.Substring(0, separator) +
+                            System.Text.RegularExpressions.Regex.Unescape(value.Substring(0, value.Length - 1));
+                        continue;
+                    }
+                    throw new InvalidDataException("Malformed quoted text in protected asset: " + path);
+                }
+                yield return line;
+            }
+        }
+
+        return ProtectedLines(GitCheck("show", Baseline + ":" + path))
+            .SequenceEqual(ProtectedLines(File.ReadAllText(Full(path))), StringComparer.Ordinal);
+    }
+
+    static bool HasOnlyAllowedBlock00Changes(string path, string type)
+    {
+        if (type == nameof(SectorConfig))
+            return SectorDiffIsOnlyBalanceFields(path);
+        if (type == nameof(GalaxyConfig) && path == Root + "Galaxy/galaxyConfig_01.asset")
+            return DiffIsOnlyModelParameters(path, new[]
+            {
+                nameof(GalaxyConfig.PopulationModelParameters), nameof(GalaxyConfig.EconomyModelParameters),
+                nameof(GalaxyConfig.ModeledWearRules), nameof(GalaxyConfig.ModeledWearResourceByLevel),
+                nameof(GalaxyConfig.ModeledLootRules), nameof(GalaxyConfig.ModeledScienceByGalaxyLevel),
+                nameof(GalaxyConfig.ModeledEconomyRules)
+            });
+        return type == nameof(ResearchTreeConfig) && path == Root + "Research/research_tree_galaxy.asset" &&
+            DiffIsOnlyModelParameters(path, new[] { nameof(ResearchTreeConfig.ResearchModelParameters) });
+    }
+
     static void Block00(string file, Report report, Dictionary<string,string> snapshot)
     {
         using(var book=new Book(file)) {
@@ -224,7 +315,8 @@ public static partial class BalanceBlockAssetGenerator
                 foreach(var protectedPath in new[]{path,path+".meta"}) {
                     if(!baselinePaths.Contains(protectedPath))
                         report.Error("Block00 path absent from baseline git tree: "+protectedPath);
-                    if(changed.Contains(protectedPath))
+                    if(changed.Contains(protectedPath) &&
+                        !(protectedPath == path && HasOnlyAllowedBlock00Changes(path, type)))
                         report.Error("Block00 local git diff against baseline: "+protectedPath);
                 }
                 Capture(path,snapshot);
@@ -509,7 +601,8 @@ public static partial class BalanceBlockAssetGenerator
         Block00_Validate, Block01_DryRun, Block01_Apply, Block01_Validate,
         Block02_DryRun, Block02_Apply, Block02_Validate, Block03_DryRun, Block03_Apply, Block03_Validate,
         Block04_DryRun, Block04_Apply, Block04_Validate, Block05_DryRun, Block05_Apply, Block05_Validate,
-        Block06_DryRun, Block06_Apply, Block06_Validate, Block07_DryRun, Block07_Apply, Block07_Validate
+        Block06_DryRun, Block06_Apply, Block06_Validate, Block07_DryRun, Block07_Apply, Block07_Validate,
+        AllBlocks_Validate
     }
 
     internal static void Run(Operation operation, Report report)
@@ -522,6 +615,7 @@ public static partial class BalanceBlockAssetGenerator
 
         switch (operation)
         {
+            case Operation.AllBlocks_Validate: ValidateAllBlocks(report); break;
             case Operation.Block00_Validate: CheckBlock00(report); break;
             case Operation.Block01_DryRun: CheckBlock01(Block01Mode.DryRun, report); break;
             case Operation.Block01_Apply: CheckBlock01(Block01Mode.Apply, report); break;
@@ -540,6 +634,52 @@ public static partial class BalanceBlockAssetGenerator
                 RunProductiveBalance(operation, report);
                 break;
         }
+    }
+
+    static void ValidateAllBlocks(Report report)
+    {
+        var commands = new[]
+        {
+            Operation.Block00_Validate, Operation.Block01_Validate, Operation.Block02_Validate,
+            Operation.Block03_Validate, Operation.Block04_Validate, Operation.Block05_Validate,
+            Operation.Block06_Validate, Operation.Block07_Validate
+        };
+        var details = new List<string>();
+        report.Add("СВОДКА 00–07: число совпадений по ассетам суммируется по блокам.");
+        foreach (var command in commands)
+        {
+            var result = new Report();
+            try
+            {
+                Run(command, result);
+            }
+            catch (Exception exception)
+            {
+                result.Error(exception.ToString());
+            }
+            report.Errors += result.Errors;
+            report.Updated += result.Updated;
+            report.Same += result.Same;
+            report.Missing += result.Missing;
+            report.Migration += result.Migration;
+            report.BindingUpdates += result.BindingUpdates;
+            report.Created += result.Created;
+            report.Held += result.Held;
+            report.ModelRows += result.ModelRows;
+            report.ModelMatches += result.ModelMatches;
+            report.ModelDifferences += result.ModelDifferences;
+            report.ModelMissing += result.ModelMissing;
+            report.ModelExtra += result.ModelExtra;
+            report.Add("СВОДКА " + result.Summary(command.ToString()));
+            details.AddRange(result.Lines.Select(line =>
+                line.StartsWith("ERROR ", StringComparison.Ordinal)
+                    ? $"ERROR [{command}] {line.Substring(6)}"
+                    : line));
+        }
+        report.Add($"СВОДКА листов «Параметры для ассетов»: задано={report.ModelRows}, " +
+            $"совпало={report.ModelMatches}, отличается={report.ModelDifferences}, " +
+            $"отсутствует={report.ModelMissing}, лишних={report.ModelExtra}.");
+        report.Lines.AddRange(details);
     }
 
     static void CheckBlock00(Report report)

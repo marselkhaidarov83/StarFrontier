@@ -80,7 +80,7 @@ public sealed partial class StartingPathService : ITickable
         var active = player.GetActiveShip();
         var config = _config.NewGameConfig;
         if (active == null || config?.RangerShipReward?.Level != 1 ||
-            config.RangerShipReward.HullGroup == null || config.RangerWeaponReward == null) return false;
+            config.RangerShipReward.HullGroup == null || config.EffectiveE02WeaponReward == null) return false;
         int shipIndex = player.PlayerShipState.OwnedShips.IndexOf(active);
         if (shipIndex < 0) return false;
 
@@ -92,7 +92,7 @@ public sealed partial class StartingPathService : ITickable
             return false;
 
         string instanceId = "starting-path:weapon:" + ship.ShipId;
-        var weapon = config.RangerWeaponReward;
+        var weapon = config.EffectiveE02WeaponReward;
         ship.Cargo = active.Cargo;
         if (active.CargoEquipment != null) ship.CargoEquipment.AddRange(active.CargoEquipment);
         ship.CargoEquipment.Add(new SystemNpcWeaponRuntimeState
@@ -121,8 +121,11 @@ public sealed partial class StartingPathService : ITickable
         if (path?.StartingAllowancePending != true || Tutorial == null) return;
 
         var player = Player;
+        if (Tutorial.UseOpeningBalance && Tutorial.RangerAstraliteReward > 0 &&
+            player.GetActiveShip()?.Cargo?.AddLootItem("item_astralite_ai_01", Tutorial.RangerAstraliteReward) != true)
+            return;
         player.Credits = (int)Math.Min(int.MaxValue, (long)player.Credits + Mathf.Max(0, Tutorial.RangerCreditReward));
-        player.Diamonds = (int)Math.Min(int.MaxValue, (long)player.Diamonds + Mathf.Max(0, Tutorial.StartDiamonds));
+        player.Diamonds = (int)Math.Min(int.MaxValue, (long)player.Diamonds + Mathf.Max(0, Tutorial.EffectiveRangerDiamondReward));
         path.StartingAllowancePending = false;
         _events.PublishSafely(new CreditsChangedEvent(player.Credits), _ => { });
         _events.PublishSafely(new DiamondsChangedEvent(player.Diamonds), _ => { });

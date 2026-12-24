@@ -63,6 +63,8 @@ public sealed class NpcLootTriggerRule
 [CreateAssetMenu(fileName = "npc_loot_table_", menuName = "StarFrontier/Configs/Npc/Loot Table")]
 public sealed class NpcLootTableConfig : BaseConfig
 {
+    public NpcLootTriggerRule ModeledDeathLoot = new NpcLootTriggerRule { DamageThresholdPercent = 100 };
+
     [Header("Начальный груз: каждая запись — отдельная партия")]
     public NpcLootCargoDefinition[] InitialCargo = Array.Empty<NpcLootCargoDefinition>();
 

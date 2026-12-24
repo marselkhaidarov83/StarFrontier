@@ -3,6 +3,12 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "ItemConfig", menuName = "StarFrontier/Configs/Market/Item")]
 public class ItemConfig : SpaceLootCombatConfig
 {
+    [Min(0)] public int ModeledUnlockLevel;
+    [Min(0)] public int ModeledMinPrice;
+    [Min(0)] public int ModeledMaxPrice;
+    [Min(0)] public int ModeledStockCapacity;
+    [Min(0)] public int ModeledNetFlowPer20Minutes;
+
     [Header("Market Data")]
     [SerializeField] private ItemCategory itemCategory;
     [SerializeField] private int basePrice;

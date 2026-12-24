@@ -1,5 +1,15 @@
 using UnityEngine;
 
+[System.Serializable]
+public struct ModeledAssetParameter
+{
+    public string Table;
+    public string Key;
+    public string Parameter;
+    public string Kind;
+    public string Value;
+}
+
 public abstract class BaseConfig : ScriptableObject
 {
     [Header("Common Info")]

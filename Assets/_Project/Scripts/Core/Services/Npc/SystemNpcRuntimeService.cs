@@ -281,7 +281,8 @@ public sealed class SystemNpcRuntimeService : CustomService, ISystemNpcRuntimeSe
         npc.NextRespawnTick = npc.IsTraining ? 0 : ScheduleRespawn(npc);
 
         if (npc.IsEnemy && killedByPlayer && Bootstrapper.Instance.ServiceRegistry.TryGet<IMissionService>(out var missions))
-            missions.RecordBattleKill(npc.RuntimeNpcId + ":" + npc.DestroyedAtTick, npc.CurrentSystemId);
+            missions.RecordBattleKill(npc.RuntimeNpcId + ":" + npc.DestroyedAtTick, npc.CurrentSystemId,
+                Bootstrapper.Instance.ServiceRegistry.Get<IConfigService>().GetEnemyConfigById(npc.ConfigId)?.Level ?? 0);
 
         if (_encounterService?.Current?.SystemId == npc.CurrentSystemId)
         {
