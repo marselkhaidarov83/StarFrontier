@@ -308,9 +308,13 @@ public sealed class StationInfrastructureAndPaymentsEditModeTests
         Assert.That(system.Station.IsDestroyed, Is.False); Assert.That(system.InfrastructureDamage, Is.Zero);
     }
 
-    [TestCase("trade", 500, 2, 25)] [TestCase("ranger_base", 600, 3, 30)]
-    [TestCase("military", 700, 4, 35)] [TestCase("science", 800, 5, 40)] [TestCase("medical", 900, 6, 45)]
-    public void RecoveryPrices_UseStationTypeAndReachedLevel_ForBothPaymentChoices(string kind, int credits, int astralites, int diamonds)
+    [TestCase("trade", 250, new int[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }, new int[] { 1, 2, 3, 3, 4, 5, 5, 6, 7, 7 })]
+    [TestCase("ranger_base", 300, new int[] { 2, 3, 5, 6, 8, 9, 11, 12, 14, 15 }, new int[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 9 })]
+    [TestCase("military", 350, new int[] { 2, 4, 6, 8, 10, 12, 14, 16, 18, 20 }, new int[] { 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 })]
+    [TestCase("science", 400, new int[] { 3, 5, 8, 10, 13, 15, 18, 20, 23, 25 }, new int[] { 2, 3, 4, 6, 7, 8, 10, 11, 12, 13 })]
+    [TestCase("medical", 450, new int[] { 3, 6, 9, 12, 15, 18, 21, 24, 27, 30 }, new int[] { 2, 3, 5, 6, 8, 9, 11, 12, 14, 15 })]
+    public void RecoveryPrices_UseStationTypeAndReachedLevel_ForBothPaymentChoices(
+        string kind, int creditsPerLevel, int[] astralitesByLevel, int[] diamondsByLevel)
     {
         var profile = UnityEditor.AssetDatabase.LoadAssetAtPath<StationTypeConfig>(
             "Assets/_Project/Content/Configs/Galaxy/Stations/StationType/station_type_" + kind + "_01.asset");
@@ -318,16 +322,19 @@ public sealed class StationInfrastructureAndPaymentsEditModeTests
         var config = Asset<StationConfig>(); Set(config, "stationTypeConfig", profile);
         for (int level = 1; level <= 10; level++)
         {
-            Assert.That(config.TryCreateOperation(StationOperationKind.Recovery, level, "credits_astralites", out var ordinary), Is.True);
-            Assert.That(config.TryCreateOperation(StationOperationKind.Recovery, level, "diamonds", out var accelerated), Is.True);
+            string context = kind + " station level " + level;
+            Assert.That(config.TryCreateOperation(StationOperationKind.Recovery, level, "credits_astralites", out var ordinary), Is.True, context);
+            Assert.That(config.TryCreateOperation(StationOperationKind.Recovery, level, "diamonds", out var accelerated), Is.True, context);
             Assert.That(ordinary.TargetLevel, Is.EqualTo(level)); Assert.That(accelerated.TargetLevel, Is.EqualTo(level));
             Assert.That(ordinary.DurationSeconds, Is.Zero); Assert.That(accelerated.DurationSeconds, Is.Zero);
             Assert.That(ordinary.PaidCosts.Length, Is.EqualTo(2));
-            Assert.That(Array.Find(ordinary.PaidCosts, c => c.Resource == StationPaymentResource.Credits).Amount, Is.EqualTo(credits * level));
-            Assert.That(Array.Find(ordinary.PaidCosts, c => c.Resource == StationPaymentResource.Astralites).Amount, Is.EqualTo(astralites * level));
+            Assert.That(Array.Find(ordinary.PaidCosts, c => c.Resource == StationPaymentResource.Credits).Amount,
+                Is.EqualTo(creditsPerLevel * level), context + " credits");
+            Assert.That(Array.Find(ordinary.PaidCosts, c => c.Resource == StationPaymentResource.Astralites).Amount,
+                Is.EqualTo(astralitesByLevel[level - 1]), context + " astralites");
             Assert.That(accelerated.PaidCosts.Length, Is.EqualTo(1));
             Assert.That(accelerated.PaidCosts[0].Resource, Is.EqualTo(StationPaymentResource.Diamonds));
-            Assert.That(accelerated.PaidCosts[0].Amount, Is.EqualTo(diamonds * level));
+            Assert.That(accelerated.PaidCosts[0].Amount, Is.EqualTo(diamondsByLevel[level - 1]), context + " diamonds");
         }
     }
 

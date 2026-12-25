@@ -1,3 +1,4 @@
+using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
 
@@ -217,9 +218,9 @@ public sealed class S04_02_ConfigAssetTests
                 rule.Id + " L10 EnemyGroups list is null.");
 
             Assert.AreEqual(
-                3,
+                15,
                 levelTenEntry.EnemyGroups.Count,
-                rule.Id + " L10 must contain one enemy group per faction.");
+                rule.Id + " L10 must contain five groups per faction.");
 
             for (int groupIndex = 0;
                  groupIndex < levelTenEntry.EnemyGroups.Count;
@@ -236,10 +237,26 @@ public sealed class S04_02_ConfigAssetTests
                     group.Enemies,
                     rule.Id + " L10 enemy group has null Enemies at index " + groupIndex);
 
-                Assert.AreEqual(
-                    3,
-                    group.Enemies.Count,
-                    rule.Id + " L10 enemy group must contain L10, L09 and L08 entries together.");
+                string groupContext = rule.Id + " L10 group " + groupIndex;
+                foreach (EnemyGroupEntryConfig enemy in group.Enemies)
+                {
+                    Assert.That(enemy, Is.Not.Null, groupContext);
+                    Assert.That(enemy.IsValid(), Is.True, groupContext);
+                    Assert.That(enemy.EnemyConfig.LootSpecies, Is.EqualTo(group.Faction), groupContext);
+                    Assert.That(enemy.MinCount, Is.EqualTo(enemy.MaxCount), groupContext);
+                }
+
+                Assert.That(group.Enemies.Select(enemy => enemy.EnemyConfig.Level),
+                    Is.EquivalentTo(new[] { 8, 9, 10 }), groupContext);
+            }
+
+            var expectedGroupSizes = new[] { 12, 13, 14, 15, 16 };
+            foreach (var faction in new[] { EnemyFaction2A.AI, EnemyFaction2A.Ancients, EnemyFaction2A.Infected })
+            {
+                var groupSizes = levelTenEntry.EnemyGroups
+                    .Where(group => group.Faction == faction)
+                    .Select(group => group.GetMaxEnemyCount());
+                Assert.That(groupSizes, Is.EquivalentTo(expectedGroupSizes), rule.Id + " L10 " + faction);
             }
         }
     }

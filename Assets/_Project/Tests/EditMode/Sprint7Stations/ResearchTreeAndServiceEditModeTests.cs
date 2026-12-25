@@ -275,25 +275,39 @@ public sealed class ResearchTreeAndServiceEditModeTests
         Assert.That(ResearchRules.TryQuote(_tree, state, next.Upgrade, "pay", out _, out string reason, 2), Is.False);
         Assert.That(reason, Is.EqualTo("GalaxyLevelRequired"));
     }
-    [Test] public void ProductionResearchTree_HasFiveBranchesAndFortyEightResearchNodes()
+    [Test] public void ProductionResearchTree_HasFiveBranchesAndFiftySevenResearchNodes()
     {
         var tree = UnityEditor.AssetDatabase.LoadAssetAtPath<ResearchTreeConfig>(
             "Assets/_Project/Content/Configs/Research/research_tree_galaxy.asset");
         Assert.That(tree, Is.Not.Null); Assert.That(ResearchRules.Errors(tree), Is.Empty);
         Assert.That(tree.Branches.Length, Is.EqualTo(5));
-        var counts = new Dictionary<string, int> { ["research_branch_science"] = 12, ["research_branch_trade"] = 9,
-            ["research_branch_military"] = 10, ["research_branch_ranger_base"] = 9, ["research_branch_missions"] = 8 };
-        Assert.That(tree.Branches.Sum(b => b.Nodes.Length), Is.EqualTo(48));
+        var counts = new Dictionary<string, int>
+        {
+            ["research_branch_science"] = 20,
+            ["research_branch_trade"] = 9,
+            ["research_branch_military"] = 11,
+            ["research_branch_ranger_base"] = 9,
+            ["research_branch_missions"] = 8
+        };
+        Assert.That(tree.Branches.Sum(b => b.Nodes.Length), Is.EqualTo(57));
+        var expectedPaymentOptions = new[] { "standard", "diamonds" };
         foreach (var branch in tree.Branches)
         {
             Assert.That(branch.Nodes.Length, Is.EqualTo(counts[branch.Id]));
             for (int i = 0; i < branch.Nodes.Length; i++)
             {
-                Assert.That(branch.Nodes[i].Levels.Length, Is.EqualTo(branch.Nodes[i].MaxLevel));
-                Assert.That(branch.Nodes[i].Levels.All(l => l.PaymentOptions.Length == 0), Is.True);
-                foreach (var level in branch.Nodes[i].Levels)
+                var node = branch.Nodes[i];
+                Assert.That(node.Levels.Length, Is.EqualTo(node.MaxLevel));
+                foreach (var level in node.Levels)
                 {
                     Assert.That(level, Is.Not.Null);
+                    string context = node.Upgrade + " level " + level.Level;
+                    if (level.Level <= node.StartingLevel)
+                        Assert.That(level.PaymentOptions, Is.Empty, context);
+                    else
+                        Assert.That(level.PaymentOptions.Select(option => option.Id),
+                            Is.EquivalentTo(expectedPaymentOptions), context);
+
                     foreach (var dependency in level.Dependencies ?? Array.Empty<ResearchDependency>())
                     {
                         Assert.That(dependency, Is.Not.Null);
